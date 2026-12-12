@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 02:55:28 (PST)
+Last modified: 2026-12-12 15:37:05 (PST)
 
 ## Welcome
 
@@ -24,7 +24,7 @@ The planned topics still to come are:
 - [KL divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) and its link to fitting models to data
 - proofs of the [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding), and codes that approach [capacity](channel-capacity.llms.md#def-channel-capacity)
 
-[Entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy), [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) and [KL divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) are defined in [*Probability for Data Science*](https://morrison-lab.github.io/pds/expectation.html#sec-entropy); pages here link to those definitions rather than repeating them. Computational complexity has its own library, [*Computational Complexity for Data Science*](https://morrison-lab.github.io/ccds/). [Kolmogorov complexity](https://morrison-lab.github.io/ccds/kolmogorov-complexity.html), which relates the shortest description of a single string to [Shannon entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy), is covered there.
+[Entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy), [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) and [KL divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) are defined in [*Probability for Data Science*](https://morrison-lab.github.io/pds/expectation.html#sec-entropy); pages here link to those definitions rather than repeating them. Computational complexity has its own library, [*Algorithmic Computability and Complexity*](https://morrison-lab.github.io/acc/). [Kolmogorov complexity](https://morrison-lab.github.io/acc/kolmogorov-complexity.html), which relates the shortest description of a single string to [Shannon entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy), is covered there.
 
 ## Where to read about the planned topics
 

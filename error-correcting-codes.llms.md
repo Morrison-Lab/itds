@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-12 02:55:28 (PST)
+Last modified: 2026-12-12 15:37:05 (PST)
 
 An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and [Reed–Solomon codes](#def-reed-solomon-code), and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.
 
@@ -126,7 +126,7 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 
 ## 4 From codes to complexity
 
-Complexity theory uses codes that can be decoded by reading only a few symbols of the received word. The [*Computational Complexity for Data Science*](https://morrison-lab.github.io/ccds/) library covers the complexity classes these results are about.
+Complexity theory uses codes that can be decoded by reading only a few symbols of the received word. The [*Algorithmic Computability and Complexity*](https://morrison-lab.github.io/acc/) library covers the complexity classes these results are about.
 
 > **NOTE:**
 >
