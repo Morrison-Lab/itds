@@ -6,7 +6,7 @@ Take the chain of noisy copies $X_1$, $X_2$, $X_3$ from @exm-entropy-chain-rule-
 Once $X_2$ is known,
 $X_1$ adds nothing to the [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) of $X_3$,
 so $\entropyf{X_3 \mid X_1, X_2} = \entropyf{X_3 \mid X_2}$,
-and both equal the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $h$ of a coin with flip [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$.
+which is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $h$ of a coin with flip [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$.
 The chunk computes the [conditional mutual information](#def-conditional-mutual-information).
 
 ```{r}

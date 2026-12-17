@@ -1,7 +1,7 @@
 ::: {#exm-hamming-code}
 #### The (7,4) Hamming code
 
-Let $H$ be the $3 \times 7$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with entries 0 and 1, whose $j$th [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column)
+Let $H$ be the $3 \times 7$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) with entries 0 and 1, whose $j$th column
 is the number $j$ written in base 2, most significant digit on top:
 
 $$
@@ -12,9 +12,9 @@ H = \begin{pmatrix}
 \end{pmatrix}.
 $$ {#eq-hamming-code}
 
-Columns 1, 2 and 4 of $H$ are $(0, 0, 1)$, $(0, 1, 0)$ and $(1, 0, 0)$, so $H$ has [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) 3.
+Columns 1, 2 and 4 of $H$ are $(0, 0, 1)$, $(0, 1, 0)$ and $(1, 0, 0)$, so $H$ has [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) 3.
 Taking $H$ as the [parity-check matrix](#def-linear-code) therefore gives a [linear code](#def-linear-code)
-of [dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) $k = 7 - 3 = 4$, with $2^4 = 16$ codewords.
+of [dimension](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-dimension) $k = 7 - 3 = 4$, with $2^4 = 16$ codewords.
 By @rem-linear-code-weight, $d$ is the smallest [weight](#def-weight) of a nonzero codeword, and $d = 3$:
 
 - No codeword has weight 1, because no column of $H$ is zero.
