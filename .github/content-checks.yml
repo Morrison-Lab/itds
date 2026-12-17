@@ -1,0 +1,8 @@
+# Settings for content-checks.yml (gha's bundled diff-scoped content checks).
+checks:
+  # check-term-links.yml already runs this check with `terms-from` set to the
+  # prerequisite sites (mds, pds, sds). The bundled copy runs without those
+  # terms, so it reports an allow pragma for a term only they define as
+  # `stale-allow`, while the full run requires that pragma. Run it once, with
+  # the full term list.
+  check-term-links: false

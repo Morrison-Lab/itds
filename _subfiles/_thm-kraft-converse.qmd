@@ -38,7 +38,7 @@ this integer part is $N_i$.
 
 But $a_k = a_i + \sumof{i \le j < k} 2^{-\ell_j} \ge a_i + 2^{-\ell_i}$,
 so $2^{\ell_i} a_k \ge N_i + 1$,
-whose integer part is therefore at least $N_i + 1$, not $N_i$.
+which makes the integer part of $2^{\ell_i} a_k$ at least $N_i + 1$, not $N_i$.
 This [contradiction](https://morrison-lab.github.io/mcs/chapters/equivalence-negation.html#def-contradiction)
 shows that no $c_i$ with $i < k$ begins $c_k$.
 Nor can $c_k$ be the beginning of $c_i$ with $i < k$:
