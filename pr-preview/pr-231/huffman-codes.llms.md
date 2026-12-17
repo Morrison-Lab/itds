@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 14:55:17 (PST)
+Last modified: 2026-12-17 15:05:54 (PST)
 
 [Source coding](source-coding.llms.md) shows that the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a source is the least average length of a [code](source-coding.llms.md#def-code) for it, up to one [bit](entropy.llms.md#def-bit). This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.
 
@@ -64,7 +64,7 @@ Last modified: 2026-12-17 14:55:17 (PST)
 >
 > Suppose that $c_i$ were the beginning of $c_k$ for some $i < k$. The first $\ell_i$ digits of $c_k$ are the base-2 digits of the integer part of $N_k / 2^{\ell_k - \ell_i} = 2^{\ell_i} a_k$. Because $c_i$ is these digits, this integer part is $N_i$.
 >
-> But $a_k = a_i + {s_{i \le j < k}} 2^{-\ell_j} \ge a_i + 2^{-\ell_i}$, so $2^{\ell_i} a_k \ge N_i + 1$, whose integer part is therefore at least $N_i + 1$, not $N_i$. This [contradiction](https://morrison-lab.github.io/mcs/chapters/equivalence-negation.html#def-contradiction) shows that no $c_i$ with $i < k$ begins $c_k$. Nor can $c_k$ be the beginning of $c_i$ with $i < k$: that would give $\ell_k \le \ell_i$, so $\ell_k = \ell_i$ and $c_k = c_i$, which the first case excludes.
+> But $a_k = a_i + {s_{i \le j < k}} 2^{-\ell_j} \ge a_i + 2^{-\ell_i}$, so $2^{\ell_i} a_k \ge N_i + 1$, which makes the integer part of $2^{\ell_i} a_k$ at least $N_i + 1$, not $N_i$. This [contradiction](https://morrison-lab.github.io/mcs/chapters/equivalence-negation.html#def-contradiction) shows that no $c_i$ with $i < k$ begins $c_k$. Nor can $c_k$ be the beginning of $c_i$ with $i < k$: that would give $\ell_k \le \ell_i$, so $\ell_k = \ell_i$ and $c_k = c_i$, which the first case excludes.
 
 > **NOTE:**
 >
