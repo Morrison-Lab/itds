@@ -6,7 +6,7 @@ In the game of twenty questions,
 one player thinks of an object,
 and the other identifies it by asking [polar questions](#def-polar-question).
 @mackay2003information [p. 70] simplifies the game to "sixty-three":
-find an [integer](https://morrison-lab.github.io/mcs/number-systems.html#def-integers) $X$ between $0$ and $63$, each equally likely, using polar questions.
+find an [integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers) $X$ between $0$ and $63$, each equally likely, using polar questions.
 Six questions suffice:
 
 1. Is $X \ge 32$?
@@ -24,7 +24,7 @@ so each answer has [probability](https://morrison-lab.github.io/pds/probability-
 and carries $1$ [bit](#def-bit),
 the most that @cor-question-information-bound allows for a polar question.
 The six answers carry $6$ bits in all,
-which is the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) $\entropyf{X} = \log_2 64 = 6$ bits.
+which is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{X} = \log_2 64 = 6$ bits.
 No strategy can be sure to finish in fewer than six polar questions:
 five polar questions have at most $2^5 = 32$ combinations of answers,
 too few to tell $64$ values apart.

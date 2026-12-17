@@ -1,7 +1,7 @@
 ::: {#rem-cross-entropy-wrong-code}
 #### Cross-entropy is the cost of the wrong code
 
-@thm-cross-entropy-decomposition splits the [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) into the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) and the divergence.
+@thm-cross-entropy-decomposition splits the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) into the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the divergence.
 By @thm-source-coding, no [uniquely decodable code](#def-uniquely-decodable) averages fewer than $\entropyf{p}$ [bits](entropy.qmd#def-bit).
 By @thm-wrong-code, a code built for $q$
 costs about $\kldivf{p}{q}$ bits per value more than that.

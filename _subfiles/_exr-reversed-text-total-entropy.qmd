@@ -12,6 +12,6 @@ $$
 $$ {#eq-exr-reversed-text-total-entropy}
 
 where the term for $t = 1$ on the left and the term for $t = n$ on the right
-are unconditional [entropies](https://morrison-lab.github.io/pds/expectation.html#def-entropy).
+are unconditional [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
 
 :::

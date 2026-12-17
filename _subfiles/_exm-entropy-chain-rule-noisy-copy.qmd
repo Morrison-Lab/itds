@@ -8,7 +8,7 @@ it equals $X$ with [probability](https://morrison-lab.github.io/pds/probability-
 and the other value with probability $0.2$.
 The [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) gives probability $0.4$ to $(0, 0)$ and $(1, 1)$,
 and $0.1$ to $(0, 1)$ and $(1, 0)$.
-The chunk computes each [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) from its definition,
+The chunk computes each [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) from its definition,
 in [bits](#def-bit).
 
 ```{r}
@@ -28,7 +28,7 @@ h_y <- entropy(p_y)
 c(h_xy = h_xy, h_x_given_y = h_x_given_y, h_y = h_y)
 ```
 
-The chunk computes $\entropyf{X \mid Y}$ as the average of the [entropies](https://morrison-lab.github.io/pds/expectation.html#def-entropy) given each value of $Y$,
+The chunk computes $\entropyf{X \mid Y}$ as the average of the [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) given each value of $Y$,
 as in @thm-conditional-entropy-average with $X$ and $Y$ exchanged.
 Here $\entropyf{X, Y} = `r round(h_xy, 3)`$ bits,
 $\entropyf{X \mid Y} = `r round(h_x_given_y, 3)`$ bits

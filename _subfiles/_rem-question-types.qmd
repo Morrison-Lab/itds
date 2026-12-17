@@ -2,7 +2,7 @@
 #### Kinds of questions in grammar
 
 @huddleston1994contrast sorts questions into three kinds,
-by how each kind defines the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of its replies:
+by how each kind defines the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of its replies:
 
 - A [polar question](#def-polar-question), such as "Is it raining?", has the two replies yes and no.
 - An *alternative question*, such as "Is it red or green?", has one reply for each alternative it lists.

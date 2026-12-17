@@ -11,7 +11,7 @@ drives its chance of a wrong answer as low as needed.
 Decoding to the nearest codeword, as in @thm-distance-corrects-errors,
 instead reads the whole received word.
 The Hadamard code pays for local decoding with [block length](#def-block-code) $2^k$;
-[polynomial](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial) codes in several variables,
+[polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) codes in several variables,
 which extend [Reed--Solomon codes](#def-reed-solomon-code),
 trade a few more queries for much shorter codewords
 [@arora2009computational, chapter 19].

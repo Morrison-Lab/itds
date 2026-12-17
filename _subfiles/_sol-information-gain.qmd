@@ -10,7 +10,7 @@
    \end{aligned}
    $$ {#eq-sol-information-gain}
 
-2. A branch holding one color only has [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) $0$.
+2. A branch holding one color only has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $0$.
    For split A, the "no" branch holds $6$ red and $10$ green points of $16$:
 
    $$

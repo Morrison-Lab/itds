@@ -1,7 +1,7 @@
 ::: {#rem-entropy-expected-surprisal}
 #### Entropy is expected surprisal
 
-The [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy)
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ is the
 [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation)
 of its [surprisal](#def-surprisal):

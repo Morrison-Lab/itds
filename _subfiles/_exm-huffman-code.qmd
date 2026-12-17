@@ -7,7 +7,7 @@ Let $X$ have five values with [probability mass function](https://morrison-lab.g
 The code below carries out the construction of @def-huffman-code,
 breaking ties in favor of the node listed first.
 It then computes the [expected length](source-coding.qmd#def-expected-length) $L$ of the code,
-the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) $\entropyf{X}$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm),
+the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{X}$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm),
 and the sum $\sumof{x} 2^{-\ell(x)}$ of @thm-kraft-inequality.
 
 ```{r}

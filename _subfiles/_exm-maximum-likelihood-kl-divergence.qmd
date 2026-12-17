@@ -10,7 +10,7 @@ for the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def
 with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $0.1, 0.2, \ldots, 0.9$.
 It prints the divergence of each model from the [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution),
 the average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik),
-and minus the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of the empirical distribution minus the divergence.
+and minus the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the empirical distribution minus the divergence.
 
 ```{r}
 #| label: maximum-likelihood-kl-divergence

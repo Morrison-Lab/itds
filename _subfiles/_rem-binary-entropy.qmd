@@ -1,7 +1,7 @@
 ::: {#rem-binary-entropy}
 #### Binary entropy is the entropy of a coin
 
-$h(\epsilon)$ is the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy),
+$h(\epsilon)$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
 in [bits](entropy.qmd#def-bit), of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that takes one of two values,
 one of them with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$.
 It is $0$

@@ -12,7 +12,7 @@ the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) 
 At a value $x$ with a density above $0$,
 the rarity $\rarityf{x}$ is the reciprocal of $\p(x)$,
 and the surprisal $\surprisalf{x}$ is the
-[surprisal of a continuous value](https://morrison-lab.github.io/pds/expectation.html#def-surprisal-continuous).
+[surprisal of a continuous value](https://morrison-lab.github.io/pds/entropy.html#def-surprisal-continuous).
 Their values are in the right column.
 
 | | Mass $\P(X=x)$ | Density $\p(x)$ |
@@ -27,7 +27,7 @@ Their values are in the right column.
   So no mass gives a rarity below $1$ or a surprisal below $0$.
 - **Density.**
   A density can be arbitrarily large, as in the
-  [uniform example](https://morrison-lab.github.io/pds/expectation.html#exm-entropy-uniform),
+  [uniform example](https://morrison-lab.github.io/pds/entropy.html#exm-entropy-uniform),
   so the rarity can fall below $1$ and the surprisal can fall below $0$.
 - **Zero.**
   A mass or density of $0$ gives a rarity and a surprisal of $\infty$.

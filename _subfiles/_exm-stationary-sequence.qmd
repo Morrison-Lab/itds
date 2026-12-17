@@ -12,7 +12,7 @@ because
 $$\P(X_t = 1) = 0.9 \cdot \tfrac{1}{2} + 0.1 \cdot \tfrac{1}{2},$$ {#eq-exm-stationary-sequence}
 
 which is $1/2$.
-So, by [induction](https://morrison-lab.github.io/mcs/induction.html#def-proof-by-induction) on $t$, every $X_t$ is $0$ or $1$ with probability $1/2$.
+So, by [induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction) on $t$, every $X_t$ is $0$ or $1$ with probability $1/2$.
 The probability that $k$ consecutive tosses take given values
 is then $1/2$ times $0.9$ for each repeat and $0.1$ for each switch.
 That product does not depend on which toss the run starts at,

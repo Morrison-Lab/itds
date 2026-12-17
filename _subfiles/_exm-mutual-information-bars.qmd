@@ -3,7 +3,7 @@
 
 Take the fair coin $X$ and its noisy copy $Y$
 from @exm-entropy-chain-rule-noisy-copy.
-@fig-mutual-information-bars draws each [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) as a bar
+@fig-mutual-information-bars draws each [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) as a bar
 whose length is its value in [bits](#def-bit),
 adapting the bar diagram of the same entropies
 in MacKay's book [@mackay2003information, Figure 8.1].
