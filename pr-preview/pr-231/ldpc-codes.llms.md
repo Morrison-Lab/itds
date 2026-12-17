@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 14:47:01 (PST)
+Last modified: 2026-12-17 14:55:17 (PST)
 
 A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by a [parity-check matrix](error-correcting-codes.llms.md#def-linear-code). When it has few ones, each check involves only a few positions of the word.
 
@@ -61,7 +61,7 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 >
 > *Proof*. Let $H$ be as in the definition of $C$, with $m$ rows and $n$ columns. Count the ones of $H$ in two ways. Each of the $n$ columns holds $j$ ones, so $H$ has $n j$ ones. Each of the $m$ rows holds $k$ ones, so $H$ has $m k$ ones. So $n j = m k$, and $m = n j / k$.
 >
-> The codewords are the words $y$ with $H y = 0$, so their number is $2^{n - r}$, where $r$ is the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of $H$. The rank of $H$ is at most its number of rows, so $r \le m$, and $C$ has at least $2^{n - m}$ codewords. Its [rate](channel-capacity.llms.md#def-code-rate) is $(n - r) / n$, which is at least $(n - m) / n = 1 - j / k$.
+> The codewords are the words $y$ with $H y = 0$, so their number is $2^{n - r}$, where $r$ is the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of $H$. The rank of $H$ is at most its number $m$ of rows, so $C$ has at least $2^{n - m}$ codewords. Its [rate](channel-capacity.llms.md#def-code-rate) is $(n - r) / n$, which is at least $(n - m) / n = 1 - j / k$.
 
 > **NOTE:**
 >

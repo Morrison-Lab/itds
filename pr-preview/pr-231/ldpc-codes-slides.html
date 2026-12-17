@@ -328,7 +328,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 14:47:01 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 14:55:17 (PST)</p>
 </section><section class="slide level2"><p>A <a href="./error-correcting-codes.html#def-linear-code">linear code</a> is described by a <a href="./error-correcting-codes.html#def-linear-code">parity-check matrix</a>. When it has few ones, each check involves only a few positions of the word.</p>
 </section><section id="sec-sparse-parity-checks" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Sparse parity checks</h2>
@@ -366,7 +366,7 @@
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(H\)</span> be as in the definition of <span class="math inline">\(C\)</span>, with <span class="math inline">\(m\)</span> rows and <span class="math inline">\(n\)</span> columns. Count the ones of <span class="math inline">\(H\)</span> in two ways. Each of the <span class="math inline">\(n\)</span> columns holds <span class="math inline">\(j\)</span> ones, so <span class="math inline">\(H\)</span> has <span class="math inline">\(n j\)</span> ones. Each of the <span class="math inline">\(m\)</span> rows holds <span class="math inline">\(k\)</span> ones, so <span class="math inline">\(H\)</span> has <span class="math inline">\(m k\)</span> ones. So <span class="math inline">\(n j = m k\)</span>, and <span class="math inline">\(m = n j / k\)</span>.</p>
-<p>The codewords are the words <span class="math inline">\(y\)</span> with <span class="math inline">\(H y = 0\)</span>, so their number is <span class="math inline">\(2^{n - r}\)</span>, where <span class="math inline">\(r\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank">rank</a> of <span class="math inline">\(H\)</span>. The rank of <span class="math inline">\(H\)</span> is at most its number of rows, so <span class="math inline">\(r \le m\)</span>, and <span class="math inline">\(C\)</span> has at least <span class="math inline">\(2^{n - m}\)</span> codewords. Its <a href="./channel-capacity.html#def-code-rate">rate</a> is <span class="math inline">\((n - r) / n\)</span>, which is at least <span class="math inline">\((n - m) / n = 1 - j / k\)</span>.</p>
+<p>The codewords are the words <span class="math inline">\(y\)</span> with <span class="math inline">\(H y = 0\)</span>, so their number is <span class="math inline">\(2^{n - r}\)</span>, where <span class="math inline">\(r\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank">rank</a> of <span class="math inline">\(H\)</span>. The rank of <span class="math inline">\(H\)</span> is at most its number <span class="math inline">\(m\)</span> of rows, so <span class="math inline">\(C\)</span> has at least <span class="math inline">\(2^{n - m}\)</span> codewords. Its <a href="./channel-capacity.html#def-code-rate">rate</a> is <span class="math inline">\((n - r) / n\)</span>, which is at least <span class="math inline">\((n - m) / n = 1 - j / k\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-ldpc-rate" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (The rate of the length-6 code)</strong></span> &nbsp;</p>

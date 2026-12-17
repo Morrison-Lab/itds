@@ -1168,6 +1168,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log"
   },
   {
+   "id": "mds/algebra-exponentials#def-polynomial",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "def-polynomial",
+   "kind": "def",
+   "title": "polynomial",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial"
+  },
+  {
    "id": "mds/algebra-polynomials#def-polynomial",
    "site": "mds",
    "page": "algebra-polynomials",
@@ -2801,7 +2811,7 @@
   ],
   [
    "ids/error-correcting-codes#def-reed-solomon-code",
-   "mds/algebra-polynomials#def-polynomial"
+   "mds/algebra-exponentials#def-polynomial"
   ],
   [
    "ids/error-correcting-codes#thm-distance-corrects-errors",

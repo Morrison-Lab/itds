@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 14:47:01 (PST)
+Last modified: 2026-12-17 14:55:17 (PST)
 
 ## 1 Codes
 
@@ -149,7 +149,7 @@ Last modified: 2026-12-17 14:47:01 (PST)
 >
 > **Example 2 (Cross-entropy, entropy and divergence for a uniform code)**  
 >
-> Let $p = (1/2, 1/4, 1/4)$ be the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a three-valued [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), and let $q = (1/3, 1/3, 1/3)$ assign $1/3$ to each of the three values. The code below computes the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy), the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [bits](entropy.llms.md#def-bit).
+> Let $p = (1/2, 1/4, 1/4)$ be the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a three-valued [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), and let $q = (1/3, 1/3, 1/3)$ assign $1/3$ to each of the three values. The chunk computes the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy), the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [bits](entropy.llms.md#def-bit).
 >
 > Show code
 >
