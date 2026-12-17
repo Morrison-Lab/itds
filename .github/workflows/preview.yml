@@ -38,21 +38,26 @@ jobs:
       # `_quarto.yml` already selects the `website` profile by default.
       render-profile: ''
       # One bare `quarto render` of every format the project declares (html,
-      # revealjs, pdf, docx), so slide decks are built in every preview. Never
-      # leave this empty: empty selects a legacy branch that renders html plus
+      # revealjs, pdf, and docx unless skipped below), so slide decks are built
+      # in every preview. Never leave this empty: empty selects a legacy branch that renders html plus
       # only the formats requested by `preview:*` labels.
       formats: default
+      # Word files are left out of previews to save build time (itds#229); the
+      # publish build still renders them. Label a PR `preview:docx` to get its
+      # Word files, with tracked changes, in the preview.
+      skip-formats: docx
       timezone: America/Los_Angeles
       # Rebuild when this label is added or removed (it toggles highlighting below).
       extra-preview-labels: '["no-preview-highlights"]'
       # Compare against the published render: banner on the home page naming the
-      # changed pages, highlighted changed text, and Word files with tracked
-      # changes. Highlighting is off while the PR carries the
+      # changed pages, highlighted changed text, and (with `preview:docx`) Word
+      # files with tracked changes. Highlighting is off while the PR carries the
       # `no-preview-highlights` label. The per-page banners are added by the
       # `page-banners` job below.
       changed-chapters-banner: true
       highlight-changes: ${{ !contains(github.event.pull_request.labels.*.name, 'no-preview-highlights') }}
-      docx-tracked-changes: true
+      # Tracked changes force docx back into the render, so tie them to the label.
+      docx-tracked-changes: ${{ contains(github.event.pull_request.labels.*.name, 'preview:docx') }}
       # Pages render at the site root, beside their slide decks
       # (gha's default `chapters/*.html` and `chapters/*.docx` would miss them).
       changed-chapters-glob: '**/*.html'
