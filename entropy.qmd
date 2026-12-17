@@ -13,7 +13,7 @@ format:
 {{< include latex-macros/macros.qmd >}}
 
 This page builds on the definitions of
-[entropy, cross-entropy and Kullback--Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#sec-entropy)
+[entropy, cross-entropy and Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#sec-entropy)
 in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 ## Surprisal {#sec-surprisal}

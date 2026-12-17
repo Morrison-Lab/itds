@@ -11,7 +11,7 @@ Then its [expected length](#def-expected-length) $L$ under $p$ satisfies
 $$\crossentropyf{p}{q} \le L < \crossentropyf{p}{q} + 1,$$ {#eq-wrong-code}
 
 where $\crossentropyf{p}{q}$ is the
-[cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy)
+[cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy)
 of $q$ relative to $p$, with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 
 :::

@@ -6,7 +6,7 @@ and let $\ep$ be their [empirical distribution](https://morrison-lab.github.io/s
 Let $q_\theta$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) with $q_\theta(v) > 0$ wherever $\ep(v) > 0$,
 for parameter values $\theta$.
 Then $\theta$ maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) $\prod_{i=1}^n q_\theta(x_i)$
-exactly when it minimizes the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) $\kldivf{\ep}{q_\theta}$.
+exactly when it minimizes the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{\ep}{q_\theta}$.
 
 :::
 
@@ -20,12 +20,12 @@ Group the terms of the [log-likelihood](https://morrison-lab.github.io/sds/intro
 $$\sum_{i=1}^n \log_2 q_\theta(x_i) = \sum_v n \, \ep(v) \log_2 q_\theta(v).$$ {#eq-thm-maximum-likelihood-kl-divergence}
 
 Divide by $n$.
-The right side is minus the [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) $\crossentropyf{\ep}{q_\theta}$:
+The right side is minus the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) $\crossentropyf{\ep}{q_\theta}$:
 
 $$\frac{1}{n} \sum_{i=1}^n \log_2 q_\theta(x_i) = -\crossentropyf{\ep}{q_\theta}.$$ {#eq-thm-maximum-likelihood-kl-divergence-2}
 
 By the [cross-entropy decomposition](source-coding.qmd#thm-cross-entropy-decomposition),
-the cross-entropy is the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of $\ep$ plus the divergence:
+the cross-entropy is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $\ep$ plus the divergence:
 
 $$-\crossentropyf{\ep}{q_\theta} = -\entropyf{\ep} - \kldivf{\ep}{q_\theta}.$$ {#eq-thm-maximum-likelihood-kl-divergence-3}
 

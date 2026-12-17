@@ -2,7 +2,7 @@
 #### The collision entropy is at most the Shannon entropy
 
 Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with values $x_1, \ldots, x_n$.
-Then the [collision entropy](#def-renyi-entropy) is at most the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy):
+Then the [collision entropy](#def-renyi-entropy) is at most the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy):
 
 $$\renyientropyf{2}{X} \le \entropyf{X}.$$ {#eq-collision-entropy-at-most-entropy}
 
@@ -13,8 +13,8 @@ The two coincide exactly when each value that $X$ takes with positive [probabili
 ::: proof
 
 Write $\Pf{X}$ for the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) evaluated at $X$.
-The function $-\log$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-sums.html#def-convex-function),
-so [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-sums.html#thm-jensen) gives
+The function $-\log$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function),
+so [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) gives
 
 $$\E{-\log \Pf{X}} \ge -\log \E{\Pf{X}},$$ {#eq-collision-entropy-at-most-entropy-2}
 

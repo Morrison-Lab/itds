@@ -2,7 +2,7 @@
 #### Mutual information from the conditional entropies
 
 For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$
-with finite [entropies](https://morrison-lab.github.io/pds/expectation.html#def-entropy),
+with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
 
 $$\mutinfof{X}{Y} = \entropyf{X, Y} - \sb{\entropyf{X \mid Y} + \entropyf{Y \mid X}}.$$ {#eq-mutual-information-joint-minus-conditionals}
 
@@ -11,7 +11,7 @@ $$\mutinfof{X}{Y} = \entropyf{X, Y} - \sb{\entropyf{X \mid Y} + \entropyf{Y \mid
 ::: {.proof}
 
 By @cor-conditional-entropy-difference and the [chain rule](#thm-entropy-chain-rule),
-the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of each variable
+the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of each variable
 is the [joint entropy](#def-joint-entropy)
 minus a [conditional entropy](#def-conditional-entropy):
 

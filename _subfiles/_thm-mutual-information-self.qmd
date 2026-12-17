@@ -2,7 +2,7 @@
 #### Mutual information of a variable with itself
 
 For a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$
-with finite [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy),
+with finite [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
 
 $$\mutinfof{X}{X} = \entropyf{X}.$$ {#eq-thm-mutual-information-self}
 

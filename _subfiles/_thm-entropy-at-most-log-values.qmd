@@ -4,9 +4,9 @@
 Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv)
 with exactly $k$ [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization)
 of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
-for a [positive integer](https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer) $k$.
+for a [positive integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-positive-integer) $k$.
 With base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm),
-the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of $X$ is at most $\log_2 k$:
+the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ is at most $\log_2 k$:
 
 $$\entropyf{X} \le \log_2 k,$$ {#eq-thm-entropy-at-most-log-values}
 
@@ -29,7 +29,7 @@ $$
 \end{aligned}
 $$ {#eq-thm-entropy-at-most-log-values-2}
 
-The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) of $q$ from $p$
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from $p$
 is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the surprisal measured by $q$ minus the surprisal measured by $p$:
 
 $$
@@ -42,7 +42,7 @@ $$
 \end{aligned}
 $$ {#eq-thm-entropy-at-most-log-values-3}
 
-The sum in @thm-kl-divergence-nonnegative has [finitely many](https://morrison-lab.github.io/mcs/functions.html#def-finite-set) terms,
+The sum in @thm-kl-divergence-nonnegative has [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) terms,
 so it is finite,
 and @thm-kl-divergence-nonnegative then gives $\kldivf{p}{q} \ge 0$,
 with equality exactly when $q = p$.

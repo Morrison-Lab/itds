@@ -18,7 +18,7 @@ So $n j = m k$, and $m = n j / k$.
 
 The codewords are the words $y$ with $H y = 0$,
 so their number is $2^{n - r}$,
-where $r$ is the [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) of $H$.
+where $r$ is the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of $H$.
 The rank of $H$ is at most its number of rows,
 so $r \le m$,
 and $C$ has at least $2^{n - m}$ codewords.

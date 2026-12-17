@@ -2,8 +2,8 @@
 #### Mutual information as a reduction in entropy
 
 For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$
-with finite [entropies](https://morrison-lab.github.io/pds/expectation.html#def-entropy),
-the [mutual information](#def-mutual-information) is the reduction in the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of either variable
+with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+the [mutual information](#def-mutual-information) is the reduction in the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of either variable
 from learning the other:
 
 $$\mutinfof{X}{Y} = \entropyf{Y} - \entropyf{Y \mid X} = \entropyf{X} - \entropyf{X \mid Y}.$$ {#eq-mutual-information-reduction}

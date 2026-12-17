@@ -12,7 +12,7 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) of one model from another
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of one model from another
 is the number of [bits](entropy.qmd#def-bit) per value that a code built for the model wastes,
 by the [cross-entropy decomposition](source-coding.qmd#thm-cross-entropy-decomposition).
 This page applies that to data,
