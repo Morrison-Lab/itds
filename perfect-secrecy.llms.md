@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 03:09:33 (PST)
+Last modified: 2026-12-17 03:22:56 (PST)
 
 A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mutual information](entropy.llms.md#def-mutual-information) says exactly how much the ciphertext can reveal, and so how much key a cipher needs.
 
