@@ -212,6 +212,10 @@ format:
     number-depth: 3
     df-print: paged
   docx:
+    # Word math cannot show \vecf's under-tilde (\smash, \raise, \hbox), so
+    # this filter rewrites each vector with an over-tilde for Word (ids#216).
+    filters:
+      - latex-macros/docx-vecf.lua
     number-sections: true
     number-depth: 3
     df-print: tibble
