@@ -25,7 +25,7 @@ The right side is minus the [cross-entropy](https://morrison-lab.github.io/pds/e
 $$\frac{1}{n} \sum_{i=1}^n \log_2 q_\theta(x_i) = -\crossentropyf{\ep}{q_\theta}.$$ {#eq-thm-maximum-likelihood-kl-divergence-2}
 
 By the [cross-entropy decomposition](source-coding.qmd#thm-cross-entropy-decomposition),
-the cross-entropy is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $\ep$ plus the divergence:
+the cross-entropy is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $\ep$ plus the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence):
 
 $$-\crossentropyf{\ep}{q_\theta} = -\entropyf{\ep} - \kldivf{\ep}{q_\theta}.$$ {#eq-thm-maximum-likelihood-kl-divergence-3}
 

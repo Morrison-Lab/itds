@@ -6,7 +6,7 @@
 The [Huffman code](#def-huffman-code) of @exm-huffman-code
 has the [codeword length](source-coding.qmd#def-code)s $(2, 2, 2, 3, 3)$
 for the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(0.4, 0.2, 0.2, 0.1, 0.1)$.
-The code below computes its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
+The code below computes its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) <!-- check-term-links: allow: 'code' here is the R code of the chunk, not a code in the coding-theory sense -->
 and [expected length](source-coding.qmd#def-expected-length).
 
 ```{r}
