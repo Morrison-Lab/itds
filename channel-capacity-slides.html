@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 03:22:56 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 21:59:44 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -341,7 +341,7 @@ p(y \mid x) =
 <section class="slide level2">
 
 <div id="rem-binary-entropy" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Binary entropy is the entropy of a coin). </span><span class="math inline">\(h(\epsilon)\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-entropy">entropy</a>, in <a href="./entropy.html#def-bit">bits</a>, of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> that takes one of two values, one of them with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\epsilon\)</span>. It is <span class="math inline">\(0\)</span> when the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> is certain and largest, <span class="math inline">\(1\)</span> <a href="./entropy.html#def-bit">bit</a>, at <span class="math inline">\(\epsilon = 1/2\)</span>.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Binary entropy is the entropy of a coin). </span><span class="math inline">\(h(\epsilon)\)</span> is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, in <a href="./entropy.html#def-bit">bits</a>, of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> that takes one of two values, one of them with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\epsilon\)</span>. It is <span class="math inline">\(0\)</span> when the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> is certain and largest, <span class="math inline">\(1\)</span> <a href="./entropy.html#def-bit">bit</a>, at <span class="math inline">\(\epsilon = 1/2\)</span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -481,7 +481,7 @@ h(0.1)
 <div id="thm-channel-coding" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Noisy-channel coding theorem)</strong></span> Let <span class="math inline">\(C\)</span> be the <a href="#/def-channel-capacity">capacity</a> of a <a href="#/def-channel">discrete memoryless channel</a>.</p>
 <ol type="1">
-<li><p>For every <a href="#/def-code-rate">rate</a> <span class="math inline">\(R &lt; C\)</span> there is a <a href="https://morrison-lab.github.io/mcs/functions.html#def-sequence">sequence</a> of <span class="math inline">\((\lceil 2^{nR} \rceil, n)\)</span> <a href="#/def-channel-code">channel codes</a>, for <span class="math inline">\(n = 1, 2, \dots\)</span>, whose <a href="#/def-maximal-probability-of-error">maximal probability of error</a> <span class="math inline">\(\lambda^{(n)}\)</span> tends to <span class="math inline">\(0\)</span>.</p></li>
+<li><p>For every <a href="#/def-code-rate">rate</a> <span class="math inline">\(R &lt; C\)</span> there is a <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence">sequence</a> of <span class="math inline">\((\lceil 2^{nR} \rceil, n)\)</span> <a href="#/def-channel-code">channel codes</a>, for <span class="math inline">\(n = 1, 2, \dots\)</span>, whose <a href="#/def-maximal-probability-of-error">maximal probability of error</a> <span class="math inline">\(\lambda^{(n)}\)</span> tends to <span class="math inline">\(0\)</span>.</p></li>
 <li><p>Conversely, any sequence of <span class="math inline">\((\lceil 2^{nR} \rceil, n)\)</span> codes with <span class="math inline">\(\lambda^{(n)} \to 0\)</span> has <span class="math inline">\(R \le C\)</span>.</p></li>
 </ol>
 </div>

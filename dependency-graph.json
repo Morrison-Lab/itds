@@ -1038,134 +1038,74 @@
    "external": false
   },
   {
-   "id": "mcs/functions#def-finite-set",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-finite-set",
+   "id": "lads/linear-algebra-bases#def-dimension",
+   "site": "lads",
+   "page": "linear-algebra-bases",
+   "div": "def-dimension",
    "kind": "def",
-   "title": "finite set",
+   "title": "dimension",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-finite-set"
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension"
   },
   {
-   "id": "mcs/functions#def-image",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-image",
+   "id": "lads/linear-algebra-linear-maps#def-linear-map",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-linear-map",
    "kind": "def",
-   "title": "image",
+   "title": "linear map",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-image"
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-map"
   },
   {
-   "id": "mcs/functions#def-sequence",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-sequence",
+   "id": "lads/linear-algebra-matrices#def-matrix",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix",
    "kind": "def",
-   "title": "sequence",
+   "title": "matrix",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-sequence"
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
   },
   {
-   "id": "mcs/induction#def-proof-by-induction",
-   "site": "mcs",
-   "page": "induction",
-   "div": "def-proof-by-induction",
+   "id": "lads/linear-algebra-subspaces#def-rank",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-rank",
    "kind": "def",
-   "title": "proof by induction",
+   "title": "rank",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/induction.html#def-proof-by-induction"
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank"
   },
   {
-   "id": "mcs/number-systems#def-integers",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-integers",
+   "id": "lads/linear-algebra-subspaces#def-subspace",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-subspace",
    "kind": "def",
-   "title": "integers",
+   "title": "subspace",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-integers"
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-subspace"
   },
   {
-   "id": "mcs/number-systems#def-positive-integer",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-positive-integer",
+   "id": "lads/linear-algebra-vectors#def-column-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-column-vector",
    "kind": "def",
-   "title": "positive integer",
+   "title": "column vector",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer"
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
   },
   {
-   "id": "mcs/number-systems#def-reciprocal",
-   "site": "mcs",
-   "page": "number-systems",
-   "div": "def-reciprocal",
+   "id": "lads/linear-algebra-vectors#def-scalar",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-scalar",
    "kind": "def",
-   "title": "reciprocal",
+   "title": "scalar",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-reciprocal"
-  },
-  {
-   "id": "mcs/proof-writing#def-contradiction",
-   "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-contradiction",
-   "kind": "def",
-   "title": "contradiction",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-contradiction"
-  },
-  {
-   "id": "mcs/proof-writing#def-proof-by-induction",
-   "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-proof-by-induction",
-   "kind": "def",
-   "title": "proof by induction",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction"
-  },
-  {
-   "id": "mcs/sets#def-collection",
-   "site": "mcs",
-   "page": "sets",
-   "div": "def-collection",
-   "kind": "def",
-   "title": "collection",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-collection"
-  },
-  {
-   "id": "mcs/sets#def-set",
-   "site": "mcs",
-   "page": "sets",
-   "div": "def-set",
-   "kind": "def",
-   "title": "set",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-set"
-  },
-  {
-   "id": "mcs/sets#def-subset",
-   "site": "mcs",
-   "page": "sets",
-   "div": "def-subset",
-   "kind": "def",
-   "title": "subset",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-subset"
-  },
-  {
-   "id": "mcs/sets#def-union",
-   "site": "mcs",
-   "page": "sets",
-   "div": "def-union",
-   "kind": "def",
-   "title": "union",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-union"
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar"
   },
   {
    "id": "mds/algebra-basics#def-maximum",
@@ -1176,6 +1116,26 @@
    "title": "maximum",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum"
+  },
+  {
+   "id": "mds/algebra-convexity#def-convex-function",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-convex-function",
+   "kind": "def",
+   "title": "convex function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function"
+  },
+  {
+   "id": "mds/algebra-convexity#thm-jensen",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "thm-jensen",
+   "kind": "thm",
+   "title": "jensen",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen"
   },
   {
    "id": "mds/algebra-exponentials#def-exponential-function",
@@ -1218,24 +1178,24 @@
    "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial"
   },
   {
-   "id": "mds/algebra-exponentials#def-polynomial-degree",
+   "id": "mds/algebra-polynomials#def-polynomial",
    "site": "mds",
-   "page": "algebra-exponentials",
+   "page": "algebra-polynomials",
+   "div": "def-polynomial",
+   "kind": "def",
+   "title": "polynomial",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-polynomial-degree",
+   "site": "mds",
+   "page": "algebra-polynomials",
    "div": "def-polynomial-degree",
    "kind": "def",
    "title": "polynomial degree",
    "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial-degree"
-  },
-  {
-   "id": "mds/algebra-sums#def-convex-function",
-   "site": "mds",
-   "page": "algebra-sums",
-   "div": "def-convex-function",
-   "kind": "def",
-   "title": "convex function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-convex-function"
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree"
   },
   {
    "id": "mds/algebra-sums#def-summation",
@@ -1248,86 +1208,6 @@
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-summation"
   },
   {
-   "id": "mds/algebra-sums#thm-jensen",
-   "site": "mds",
-   "page": "algebra-sums",
-   "div": "thm-jensen",
-   "kind": "thm",
-   "title": "jensen",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#thm-jensen"
-  },
-  {
-   "id": "mds/linear-algebra-matrices#def-linear-map",
-   "site": "mds",
-   "page": "linear-algebra-matrices",
-   "div": "def-linear-map",
-   "kind": "def",
-   "title": "linear map",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-linear-map"
-  },
-  {
-   "id": "mds/linear-algebra-matrices#def-matrix",
-   "site": "mds",
-   "page": "linear-algebra-matrices",
-   "div": "def-matrix",
-   "kind": "def",
-   "title": "matrix",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix"
-  },
-  {
-   "id": "mds/linear-algebra-subspaces#def-dimension",
-   "site": "mds",
-   "page": "linear-algebra-subspaces",
-   "div": "def-dimension",
-   "kind": "def",
-   "title": "dimension",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-dimension"
-  },
-  {
-   "id": "mds/linear-algebra-subspaces#def-rank",
-   "site": "mds",
-   "page": "linear-algebra-subspaces",
-   "div": "def-rank",
-   "kind": "def",
-   "title": "rank",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank"
-  },
-  {
-   "id": "mds/linear-algebra-subspaces#def-subspace",
-   "site": "mds",
-   "page": "linear-algebra-subspaces",
-   "div": "def-subspace",
-   "kind": "def",
-   "title": "subspace",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-subspace"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-column-vector",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-column-vector",
-   "kind": "def",
-   "title": "column vector",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-column-vector"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-scalar",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-scalar",
-   "kind": "def",
-   "title": "scalar",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-scalar"
-  },
-  {
    "id": "mds/measures-integrals#def-absolutely-integrable",
    "site": "mds",
    "page": "measures-integrals",
@@ -1338,14 +1218,34 @@
    "url": "https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable"
   },
   {
-   "id": "mds/optimization-convexity#cor-log-below-tangent",
-   "site": "mds",
-   "page": "optimization-convexity",
-   "div": "cor-log-below-tangent",
-   "kind": "cor",
-   "title": "log below tangent",
+   "id": "pds/entropy#def-cross-entropy",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-cross-entropy",
+   "kind": "def",
+   "title": "cross entropy",
    "external": true,
-   "url": "https://morrison-lab.github.io/mds/optimization-convexity.html#cor-log-below-tangent"
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy"
+  },
+  {
+   "id": "pds/entropy#def-entropy",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-entropy",
+   "kind": "def",
+   "title": "entropy",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-entropy"
+  },
+  {
+   "id": "pds/entropy#def-kl-divergence",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-kl-divergence",
+   "kind": "def",
+   "title": "kl divergence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence"
   },
   {
    "id": "pds/entropy#def-surprisal",
@@ -1358,6 +1258,26 @@
    "url": "https://morrison-lab.github.io/pds/entropy.html#def-surprisal"
   },
   {
+   "id": "pds/entropy#thm-kl-divergence-discrete",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-kl-divergence-discrete",
+   "kind": "thm",
+   "title": "kl divergence discrete",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-discrete"
+  },
+  {
+   "id": "pds/entropy#thm-kl-divergence-nonnegative",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-kl-divergence-nonnegative",
+   "kind": "thm",
+   "title": "kl divergence nonnegative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative"
+  },
+  {
    "id": "pds/expectation#def-cond-expectation",
    "site": "pds",
    "page": "expectation",
@@ -1366,26 +1286,6 @@
    "title": "cond expectation",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation"
-  },
-  {
-   "id": "pds/expectation#def-cross-entropy",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-cross-entropy",
-   "kind": "def",
-   "title": "cross entropy",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy"
-  },
-  {
-   "id": "pds/expectation#def-entropy",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-entropy",
-   "kind": "def",
-   "title": "entropy",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-entropy"
   },
   {
    "id": "pds/expectation#def-expectation",
@@ -1398,16 +1298,6 @@
    "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
   },
   {
-   "id": "pds/expectation#def-kl-divergence",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-kl-divergence",
-   "kind": "def",
-   "title": "kl divergence",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence"
-  },
-  {
    "id": "pds/expectation#thm-fubini-tonelli-measure",
    "site": "pds",
    "page": "expectation",
@@ -1416,26 +1306,6 @@
    "title": "fubini tonelli measure",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/expectation.html#thm-fubini-tonelli-measure"
-  },
-  {
-   "id": "pds/expectation#thm-kl-divergence-discrete",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-kl-divergence-discrete",
-   "kind": "thm",
-   "title": "kl divergence discrete",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#thm-kl-divergence-discrete"
-  },
-  {
-   "id": "pds/expectation#thm-kl-divergence-nonnegative",
-   "site": "pds",
-   "page": "expectation",
-   "div": "thm-kl-divergence-nonnegative",
-   "kind": "thm",
-   "title": "kl divergence nonnegative",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#thm-kl-divergence-nonnegative"
   },
   {
    "id": "pds/expectation#thm-lie",
@@ -1686,6 +1556,16 @@
    "title": "empirical distribution",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution"
+  },
+  {
+   "id": "vcods/optimization-convexity#cor-log-below-tangent",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "cor-log-below-tangent",
+   "kind": "cor",
+   "title": "log below tangent",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent"
   }
  ],
  "edges": [
@@ -1822,16 +1702,12 @@
    "ids/channel-capacity#def-maximal-probability-of-error"
   ],
   [
-   "ids/channel-capacity#thm-channel-coding",
-   "mcs/functions#def-sequence"
-  ],
-  [
    "ids/entropy#cor-conditional-entropy-difference",
    "ids/entropy#cor-entropy-chain-rule-reversed"
   ],
   [
    "ids/entropy#cor-conditional-entropy-difference",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#cor-conditional-entropy-difference",
@@ -1851,7 +1727,7 @@
   ],
   [
    "ids/entropy#cor-conditioning-reduces-entropy",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#cor-conditioning-reduces-entropy",
@@ -1907,19 +1783,11 @@
   ],
   [
    "ids/entropy#cor-question-information-bound",
-   "mcs/functions#def-finite-set"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "mcs/sets#def-set"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
    "mds/algebra-exponentials#def-logarithm"
   ],
   [
    "ids/entropy#cor-question-information-bound",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#cor-question-information-bound",
@@ -2011,7 +1879,7 @@
   ],
   [
    "ids/entropy#def-conditional-mutual-information",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#def-conditional-mutual-information",
@@ -2063,7 +1931,7 @@
   ],
   [
    "ids/entropy#def-information-gain",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#def-joint-entropy",
@@ -2099,7 +1967,7 @@
   ],
   [
    "ids/entropy#def-mutual-information",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#def-mutual-information",
@@ -2108,14 +1976,6 @@
   [
    "ids/entropy#def-mutual-information",
    "pds/random-variables#def-marginal"
-  ],
-  [
-   "ids/entropy#def-n-gram-model",
-   "mcs/functions#def-sequence"
-  ],
-  [
-   "ids/entropy#def-n-gram-model",
-   "mcs/number-systems#def-integers"
   ],
   [
    "ids/entropy#def-n-gram-model",
@@ -2163,7 +2023,7 @@
   ],
   [
    "ids/entropy#def-perplexity",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#def-perplexity",
@@ -2182,26 +2042,6 @@
    "ids/entropy#def-question"
   ],
   [
-   "ids/entropy#def-possible-answer",
-   "mcs/sets#def-subset"
-  ],
-  [
-   "ids/entropy#def-question",
-   "mcs/sets#def-collection"
-  ],
-  [
-   "ids/entropy#def-question",
-   "mcs/sets#def-set"
-  ],
-  [
-   "ids/entropy#def-question",
-   "mcs/sets#def-subset"
-  ],
-  [
-   "ids/entropy#def-question",
-   "mcs/sets#def-union"
-  ],
-  [
    "ids/entropy#def-question",
    "pds/probability-basics#def-mutually-exclusive"
   ],
@@ -2216,10 +2056,6 @@
   [
    "ids/entropy#def-question",
    "pds/random-variables#def-realization"
-  ],
-  [
-   "ids/entropy#def-rarity",
-   "mcs/number-systems#def-reciprocal"
   ],
   [
    "ids/entropy#def-rarity",
@@ -2247,7 +2083,7 @@
   ],
   [
    "ids/entropy#def-renyi-entropy",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#def-renyi-entropy",
@@ -2271,10 +2107,6 @@
   ],
   [
    "ids/entropy#def-stationary-sequence",
-   "mcs/functions#def-sequence"
-  ],
-  [
-   "ids/entropy#def-stationary-sequence",
    "pds/random-variables#def-discrete-rv"
   ],
   [
@@ -2295,7 +2127,7 @@
   ],
   [
    "ids/entropy#lem-markov-chain-conditional-mutual-information",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#lem-surprisal-chain-rule-reversed",
@@ -2339,7 +2171,7 @@
   ],
   [
    "ids/entropy#thm-answer-information",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-answer-information",
@@ -2359,15 +2191,15 @@
   ],
   [
    "ids/entropy#thm-collision-entropy-at-most-entropy",
-   "mds/algebra-sums#def-convex-function"
+   "mds/algebra-convexity#def-convex-function"
   ],
   [
    "ids/entropy#thm-collision-entropy-at-most-entropy",
-   "mds/algebra-sums#thm-jensen"
+   "mds/algebra-convexity#thm-jensen"
   ],
   [
    "ids/entropy#thm-collision-entropy-at-most-entropy",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-collision-entropy-at-most-entropy",
@@ -2451,7 +2283,7 @@
   ],
   [
    "ids/entropy#thm-conditional-mutual-information-nonnegative",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-conditional-mutual-information-nonnegative",
@@ -2483,7 +2315,7 @@
   ],
   [
    "ids/entropy#thm-data-processing-inequality",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-entropy-at-most-log-values",
@@ -2491,27 +2323,19 @@
   ],
   [
    "ids/entropy#thm-entropy-at-most-log-values",
-   "mcs/functions#def-finite-set"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "mcs/number-systems#def-positive-integer"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
    "mds/algebra-exponentials#def-logarithm"
   ],
   [
    "ids/entropy#thm-entropy-at-most-log-values",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/entropy#thm-entropy-at-most-log-values",
+   "pds/entropy#def-kl-divergence"
   ],
   [
    "ids/entropy#thm-entropy-at-most-log-values",
    "pds/expectation#def-expectation"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "pds/expectation#def-kl-divergence"
   ],
   [
    "ids/entropy#thm-entropy-at-most-log-values",
@@ -2579,7 +2403,7 @@
   ],
   [
    "ids/entropy#thm-entropy-chain-rule-n",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-entropy-chain-rule-n",
@@ -2603,7 +2427,7 @@
   ],
   [
    "ids/entropy#thm-entropy-sum-decomposition",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-entropy-sum-decomposition",
@@ -2631,10 +2455,6 @@
   ],
   [
    "ids/entropy#thm-kl-divergence-nonnegative",
-   "mcs/functions#def-finite-set"
-  ],
-  [
-   "ids/entropy#thm-kl-divergence-nonnegative",
    "mds/algebra-exponentials#def-logarithm"
   ],
   [
@@ -2643,19 +2463,19 @@
   ],
   [
    "ids/entropy#thm-kl-divergence-nonnegative",
-   "mds/optimization-convexity#cor-log-below-tangent"
+   "pds/entropy#def-kl-divergence"
   ],
   [
    "ids/entropy#thm-kl-divergence-nonnegative",
-   "pds/expectation#def-kl-divergence"
-  ],
-  [
-   "ids/entropy#thm-kl-divergence-nonnegative",
-   "pds/expectation#thm-kl-divergence-nonnegative"
+   "pds/entropy#thm-kl-divergence-nonnegative"
   ],
   [
    "ids/entropy#thm-kl-divergence-nonnegative",
    "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/entropy#thm-kl-divergence-nonnegative",
+   "vcods/optimization-convexity#cor-log-below-tangent"
   ],
   [
    "ids/entropy#thm-mutual-information-chain-rule",
@@ -2667,7 +2487,7 @@
   ],
   [
    "ids/entropy#thm-mutual-information-chain-rule",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-mutual-information-chain-rule",
@@ -2695,7 +2515,7 @@
   ],
   [
    "ids/entropy#thm-mutual-information-joint-minus-conditionals",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-mutual-information-joint-minus-conditionals",
@@ -2711,19 +2531,19 @@
   ],
   [
    "ids/entropy#thm-mutual-information-kl",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/entropy#thm-mutual-information-kl",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/entropy#thm-mutual-information-kl",
+   "pds/entropy#thm-kl-divergence-discrete"
   ],
   [
    "ids/entropy#thm-mutual-information-kl",
    "pds/expectation#def-expectation"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "pds/expectation#def-kl-divergence"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "pds/expectation#thm-kl-divergence-discrete"
   ],
   [
    "ids/entropy#thm-mutual-information-kl",
@@ -2767,7 +2587,7 @@
   ],
   [
    "ids/entropy#thm-mutual-information-nonnegative",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-mutual-information-nonnegative",
@@ -2795,7 +2615,7 @@
   ],
   [
    "ids/entropy#thm-mutual-information-reduction",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-mutual-information-reduction",
@@ -2811,7 +2631,7 @@
   ],
   [
    "ids/entropy#thm-mutual-information-self",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-mutual-information-self",
@@ -2835,7 +2655,7 @@
   ],
   [
    "ids/entropy#thm-mutual-information-symmetric",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-mutual-information-symmetric",
@@ -2868,10 +2688,6 @@
   [
    "ids/entropy#thm-surprisal-chain-rule-n",
    "ids/entropy#thm-surprisal-chain-rule"
-  ],
-  [
-   "ids/entropy#thm-surprisal-chain-rule-n",
-   "mcs/induction#def-proof-by-induction"
   ],
   [
    "ids/entropy#thm-surprisal-chain-rule-n",
@@ -2943,23 +2759,11 @@
   ],
   [
    "ids/entropy#thm-twice-mutual-information",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/entropy#thm-twice-mutual-information",
    "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/error-correcting-codes#def-block-code",
-   "mcs/functions#def-image"
-  ],
-  [
-   "ids/error-correcting-codes#def-block-code",
-   "mcs/number-systems#def-positive-integer"
-  ],
-  [
-   "ids/error-correcting-codes#def-block-code",
-   "mcs/sets#def-set"
   ],
   [
    "ids/error-correcting-codes#def-hadamard-code",
@@ -2979,27 +2783,23 @@
   ],
   [
    "ids/error-correcting-codes#def-linear-code",
-   "mcs/sets#def-set"
+   "lads/linear-algebra-bases#def-dimension"
   ],
   [
    "ids/error-correcting-codes#def-linear-code",
-   "mds/linear-algebra-matrices#def-matrix"
+   "lads/linear-algebra-matrices#def-matrix"
   ],
   [
    "ids/error-correcting-codes#def-linear-code",
-   "mds/linear-algebra-subspaces#def-dimension"
+   "lads/linear-algebra-subspaces#def-rank"
   ],
   [
    "ids/error-correcting-codes#def-linear-code",
-   "mds/linear-algebra-subspaces#def-rank"
+   "lads/linear-algebra-subspaces#def-subspace"
   ],
   [
    "ids/error-correcting-codes#def-linear-code",
-   "mds/linear-algebra-subspaces#def-subspace"
-  ],
-  [
-   "ids/error-correcting-codes#def-linear-code",
-   "mds/linear-algebra-vectors#def-column-vector"
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "ids/error-correcting-codes#def-locally-decodable",
@@ -3039,7 +2839,7 @@
   ],
   [
    "ids/error-correcting-codes#thm-hadamard-distance",
-   "mds/linear-algebra-matrices#def-linear-map"
+   "lads/linear-algebra-linear-maps#def-linear-map"
   ],
   [
    "ids/error-correcting-codes#thm-hadamard-local-decoding",
@@ -3071,23 +2871,23 @@
   ],
   [
    "ids/error-correcting-codes#thm-reed-solomon-distance",
-   "mds/algebra-exponentials#def-polynomial"
+   "lads/linear-algebra-linear-maps#def-linear-map"
   ],
   [
    "ids/error-correcting-codes#thm-reed-solomon-distance",
-   "mds/algebra-exponentials#def-polynomial-degree"
+   "lads/linear-algebra-subspaces#def-subspace"
   ],
   [
    "ids/error-correcting-codes#thm-reed-solomon-distance",
-   "mds/linear-algebra-matrices#def-linear-map"
+   "lads/linear-algebra-vectors#def-scalar"
   ],
   [
    "ids/error-correcting-codes#thm-reed-solomon-distance",
-   "mds/linear-algebra-subspaces#def-subspace"
+   "mds/algebra-polynomials#def-polynomial"
   ],
   [
    "ids/error-correcting-codes#thm-reed-solomon-distance",
-   "mds/linear-algebra-vectors#def-scalar"
+   "mds/algebra-polynomials#def-polynomial-degree"
   ],
   [
    "ids/error-correcting-codes#thm-singleton-bound",
@@ -3151,7 +2951,7 @@
   ],
   [
    "ids/huffman-codes#thm-huffman-entropy-bound",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/huffman-codes#thm-huffman-entropy-bound",
@@ -3180,10 +2980,6 @@
   [
    "ids/huffman-codes#thm-huffman-optimal",
    "ids/source-coding#def-expected-length"
-  ],
-  [
-   "ids/huffman-codes#thm-huffman-optimal",
-   "mcs/proof-writing#def-proof-by-induction"
   ],
   [
    "ids/huffman-codes#thm-huffman-optimal",
@@ -3218,18 +3014,6 @@
    "ids/source-coding#def-code"
   ],
   [
-   "ids/huffman-codes#thm-kraft-converse",
-   "mcs/number-systems#def-integers"
-  ],
-  [
-   "ids/huffman-codes#thm-kraft-converse",
-   "mcs/number-systems#def-positive-integer"
-  ],
-  [
-   "ids/huffman-codes#thm-kraft-converse",
-   "mcs/proof-writing#def-contradiction"
-  ],
-  [
    "ids/huffman-codes#thm-kraft-inequality",
    "ids/entropy#def-bit"
   ],
@@ -3255,15 +3039,15 @@
   ],
   [
    "ids/kl-divergence#thm-maximum-likelihood-kl-divergence",
-   "pds/expectation#def-cross-entropy"
+   "pds/entropy#def-cross-entropy"
   ],
   [
    "ids/kl-divergence#thm-maximum-likelihood-kl-divergence",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/kl-divergence#thm-maximum-likelihood-kl-divergence",
-   "pds/expectation#def-kl-divergence"
+   "pds/entropy#def-kl-divergence"
   ],
   [
    "ids/kl-divergence#thm-maximum-likelihood-kl-divergence",
@@ -3294,10 +3078,6 @@
    "ids/error-correcting-codes#def-linear-code"
   ],
   [
-   "ids/ldpc-codes#def-ldpc-code",
-   "mcs/number-systems#def-integers"
-  ],
-  [
    "ids/ldpc-codes#def-tanner-graph",
    "ids/error-correcting-codes#def-linear-code"
   ],
@@ -3311,7 +3091,7 @@
   ],
   [
    "ids/ldpc-codes#thm-ldpc-rate",
-   "mds/linear-algebra-subspaces#def-rank"
+   "lads/linear-algebra-subspaces#def-rank"
   ],
   [
    "ids/min-entropy#def-min-entropy",
@@ -3391,7 +3171,7 @@
   ],
   [
    "ids/perfect-secrecy#def-perfect-secrecy",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/perfect-secrecy#def-perfect-secrecy",
@@ -3419,7 +3199,7 @@
   ],
   [
    "ids/perfect-secrecy#thm-perfect-secrecy-key-entropy",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/perfect-secrecy#thm-perfect-secrecy-key-entropy",
@@ -3428,10 +3208,6 @@
   [
    "ids/reed-solomon-codes#def-list-decodable-code",
    "ids/error-correcting-codes#def-block-code"
-  ],
-  [
-   "ids/reed-solomon-codes#def-list-decodable-code",
-   "mcs/number-systems#def-integers"
   ],
   [
    "ids/reed-solomon-codes#thm-reed-solomon-list-size",
@@ -3470,10 +3246,6 @@
    "ids/source-coding#def-code"
   ],
   [
-   "ids/source-coding#def-uniquely-decodable",
-   "mcs/functions#def-sequence"
-  ],
-  [
    "ids/source-coding#thm-cross-entropy-decomposition",
    "mds/algebra-exponentials#def-logarithm"
   ],
@@ -3483,15 +3255,15 @@
   ],
   [
    "ids/source-coding#thm-cross-entropy-decomposition",
-   "pds/expectation#def-cross-entropy"
+   "pds/entropy#def-cross-entropy"
   ],
   [
    "ids/source-coding#thm-cross-entropy-decomposition",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/source-coding#thm-cross-entropy-decomposition",
-   "pds/expectation#def-kl-divergence"
+   "pds/entropy#def-kl-divergence"
   ],
   [
    "ids/source-coding#thm-cross-entropy-decomposition",
@@ -3504,10 +3276,6 @@
   [
    "ids/source-coding#thm-expected-length-sum",
    "ids/source-coding#def-expected-length"
-  ],
-  [
-   "ids/source-coding#thm-expected-length-sum",
-   "mcs/sets#def-union"
   ],
   [
    "ids/source-coding#thm-expected-length-sum",
@@ -3555,7 +3323,7 @@
   ],
   [
    "ids/source-coding#thm-source-coding",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/source-coding#thm-source-coding",
@@ -3583,7 +3351,7 @@
   ],
   [
    "ids/source-coding#thm-wrong-code",
-   "pds/expectation#def-cross-entropy"
+   "pds/entropy#def-cross-entropy"
   ],
   [
    "ids/source-coding#thm-wrong-code",
@@ -3647,7 +3415,7 @@
   ],
   [
    "ids/stream-codes#thm-arithmetic-code-length",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/stream-codes#thm-arithmetic-code-length",
@@ -3707,7 +3475,7 @@
   ],
   [
    "ids/stream-codes#thm-lempel-ziv-optimality",
-   "pds/expectation#def-entropy"
+   "pds/entropy#def-entropy"
   ],
   [
    "ids/stream-codes#thm-lempel-ziv-optimality",
@@ -3755,7 +3523,7 @@
   ],
   [
    "ids/variational-inference#thm-evidence-lower-bound-decomposition",
-   "pds/expectation#def-kl-divergence"
+   "pds/entropy#def-kl-divergence"
   ],
   [
    "ids/variational-inference#thm-evidence-lower-bound-decomposition",

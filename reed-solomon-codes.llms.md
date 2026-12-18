@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 03:22:56 (PST)
+Last modified: 2026-12-17 21:59:44 (PST)
 
 A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) recovers the message when fewer than $d / 2$ symbols are corrupted, where $d$ is its [minimum distance](error-correcting-codes.llms.md#def-hamming-distance). Past that point a received word can be near several codewords, and a decoder can return all of them as a list.
 
@@ -22,7 +22,7 @@ A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) re
 
 > **NOTE:**
 >
-> **Definition 1 (List-decodable code)** Let $C$ be a [block code](error-correcting-codes.llms.md#def-block-code) of length $n$ over the alphabet $\Sigma$, and let $e \ge 0$ and $L \ge 1$ be [integers](https://morrison-lab.github.io/mcs/number-systems.html#def-integers). Then $C$ is $(e, L)$-list-decodable if every received word $r \in \Sigma^n$ has at most $L$ codewords $c$ with ${\Delta\mathopen{}\left(c, r\right)\mathclose{}} \le e$. To **list decode** a received word $r$ is to find all of those codewords.
+> **Definition 1 (List-decodable code)** Let $C$ be a [block code](error-correcting-codes.llms.md#def-block-code) of length $n$ over the alphabet $\Sigma$, and let $e \ge 0$ and $L \ge 1$ be [integers](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers). Then $C$ is $(e, L)$-list-decodable if every received word $r \in \Sigma^n$ has at most $L$ codewords $c$ with ${\Delta\mathopen{}\left(c, r\right)\mathclose{}} \le e$. To **list decode** a received word $r$ is to find all of those codewords.
 
 > **NOTE:**
 >

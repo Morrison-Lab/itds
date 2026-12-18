@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-17 03:22:56 (PST)
+Last modified: 2026-12-17 21:59:44 (PST)
 
-A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whole number of [bits](entropy.llms.md#def-bit), so its [expected length](source-coding.llms.md#def-expected-length) can exceed the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.
+A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whole number of [bits](entropy.llms.md#def-bit), so its [expected length](source-coding.llms.md#def-expected-length) can exceed the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.
 
 ## 1 Arithmetic coding
 
@@ -107,7 +107,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 
 > **NOTE:**
 >
-> **Theorem 2 (The expected length of an arithmetic code)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes a finite number of values, each with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be its [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm). Then the [arithmetic code](#def-arithmetic-code) for $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of $X$ has [expected length](source-coding.llms.md#def-expected-length)
+> **Theorem 2 (The expected length of an arithmetic code)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes a finite number of values, each with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm). Then the [arithmetic code](#def-arithmetic-code) for $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of $X$ has [expected length](source-coding.llms.md#def-expected-length)
 >
 > $$L< n {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 2, \tag{2}$$
 >
@@ -200,7 +200,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 
 > **NOTE:**
 >
-> **Theorem 3 (The Lempel–Ziv code reaches the entropy)** Let $X_1, X_2, \ldots$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ that takes a finite number of values, and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be its [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm). Let ${\ell\mathopen{}\left(x\right)\mathclose{}}$ be the number of [bits](entropy.llms.md#def-bit) that the [Lempel–Ziv code](#def-lempel-ziv-code) uses for the message $x = (X_1, \ldots, X_n)$. Then with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one,
+> **Theorem 3 (The Lempel–Ziv code reaches the entropy)** Let $X_1, X_2, \ldots$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ that takes a finite number of values, and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm). Let ${\ell\mathopen{}\left(x\right)\mathclose{}}$ be the number of [bits](entropy.llms.md#def-bit) that the [Lempel–Ziv code](#def-lempel-ziv-code) uses for the message $x = (X_1, \ldots, X_n)$. Then with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one,
 >
 > $$\lim_{n \to \infty} \frac{{\ell\mathopen{}\left(x\right)\mathclose{}}}{n} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{4}$$
 
@@ -210,7 +210,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 
 > **NOTE:**
 >
-> *Remark 2* (Where the Lempel–Ziv code comes from). Cover and Thomas ([2006, sec. 13.4](#ref-cover2006elements)) describe the [incremental parsing](#def-lempel-ziv-parsing) of this code, and a second form of the code that points back into the message instead. The code needs no knowledge of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), yet [Theorem 3](#thm-lempel-ziv-optimality) shows that it still reaches the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy).
+> *Remark 2* (Where the Lempel–Ziv code comes from). Cover and Thomas ([2006, sec. 13.4](#ref-cover2006elements)) describe the [incremental parsing](#def-lempel-ziv-parsing) of this code, and a second form of the code that points back into the message instead. The code needs no knowledge of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), yet [Theorem 3](#thm-lempel-ziv-optimality) shows that it still reaches the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
 
 ## References
 

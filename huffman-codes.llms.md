@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-17 03:22:56 (PST)
+Last modified: 2026-12-17 21:59:44 (PST)
 
-[Source coding](source-coding.llms.md) shows that the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of a source is the least average length of a code for it, up to one [bit](entropy.llms.md#def-bit). This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.
+[Source coding](source-coding.llms.md) shows that the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a source is the least average length of a [code](source-coding.llms.md#def-code) for it, up to one [bit](entropy.llms.md#def-bit). This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.
 
 ## 1 Prefix codes
 
@@ -46,7 +46,7 @@ Last modified: 2026-12-17 03:22:56 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Prefix codes exist for lengths that satisfy Kraft’s inequality)** Let $\ell_1 \le \ell_2 \le \cdots \le \ell_n$ be [positive integer](https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer)s with
+> **Theorem 2 (Prefix codes exist for lengths that satisfy Kraft’s inequality)** Let $\ell_1 \le \ell_2 \le \cdots \le \ell_n$ be [positive integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-positive-integer)s with
 >
 > $$\sum_{i=1}^{n} 2^{-\ell_i} \le 1. \tag{3}$$
 >
@@ -60,11 +60,11 @@ Last modified: 2026-12-17 03:22:56 (PST)
 >
 > so that $a_1 = 0$. Let the codeword $c_i$ be the $\ell_i$ [bits](entropy.llms.md#def-bit) that spell $N_i = 2^{\ell_i} a_i$ as a base-2 number, with zeros added at the front to reach $\ell_i$ digits.
 >
-> This is possible if $N_i$ is an [integer](https://morrison-lab.github.io/mcs/number-systems.html#def-integers) with $0 \le N_i < 2^{\ell_i}$. Each term of $N_i = {s_{j < i}} 2^{\ell_i - \ell_j}$ is an integer, because $\ell_j \le \ell_i$. By the assumption, $a_i + 2^{-\ell_i} \le {s_{j \le i}} 2^{-\ell_j} \le 1$, so $N_i \le 2^{\ell_i} - 1 < 2^{\ell_i}$.
+> This is possible if $N_i$ is an [integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers) with $0 \le N_i < 2^{\ell_i}$. Each term of $N_i = {s_{j < i}} 2^{\ell_i - \ell_j}$ is an integer, because $\ell_j \le \ell_i$. By the assumption, $a_i + 2^{-\ell_i} \le {s_{j \le i}} 2^{-\ell_j} \le 1$, so $N_i \le 2^{\ell_i} - 1 < 2^{\ell_i}$.
 >
 > Suppose that $c_i$ were the beginning of $c_k$ for some $i < k$. The first $\ell_i$ digits of $c_k$ are the base-2 digits of the integer part of $N_k / 2^{\ell_k - \ell_i} = 2^{\ell_i} a_k$. Because $c_i$ is these digits, this integer part is $N_i$.
 >
-> But $a_k = a_i + {s_{i \le j < k}} 2^{-\ell_j} \ge a_i + 2^{-\ell_i}$, so $2^{\ell_i} a_k \ge N_i + 1$, and the integer part of $2^{\ell_i} a_k$ is at least $N_i + 1$, not $N_i$. This [contradiction](https://morrison-lab.github.io/mcs/proof-writing.html#def-contradiction) shows that no $c_i$ with $i < k$ begins $c_k$. Nor can $c_k$ be the beginning of $c_i$ with $i < k$: that would give $\ell_k \le \ell_i$, so $\ell_k = \ell_i$ and $c_k = c_i$, which the first case excludes.
+> But $a_k = a_i + {s_{i \le j < k}} 2^{-\ell_j} \ge a_i + 2^{-\ell_i}$, so $2^{\ell_i} a_k \ge N_i + 1$, which makes the integer part of $2^{\ell_i} a_k$ at least $N_i + 1$, not $N_i$. This [contradiction](https://morrison-lab.github.io/mcs/chapters/equivalence-negation.html#def-contradiction) shows that no $c_i$ with $i < k$ begins $c_k$. Nor can $c_k$ be the beginning of $c_i$ with $i < k$: that would give $\ell_k \le \ell_i$, so $\ell_k = \ell_i$ and $c_k = c_i$, which the first case excludes.
 
 > **NOTE:**
 >
@@ -130,7 +130,7 @@ Last modified: 2026-12-17 03:22:56 (PST)
 >
 > **Example 2 (A Huffman code for a five-valued variable)**  
 >
-> Let $X$ have five values with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (0.4, 0.2, 0.2, 0.1, 0.1)$. The code below carries out the construction of [Definition 2](#def-huffman-code), breaking ties in favor of the node listed first. It then computes the [expected length](source-coding.llms.md#def-expected-length) $L$ of the code, the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), and the sum ${s_{x}} 2^{-\ell(x)}$ of [Theorem 1](#thm-kraft-inequality).
+> Let $X$ have five values with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (0.4, 0.2, 0.2, 0.1, 0.1)$. The code below carries out the construction of [Definition 2](#def-huffman-code), breaking ties in favor of the node listed first. It then computes the [expected length](source-coding.llms.md#def-expected-length) $L$ of the code, the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), and the sum ${s_{x}} 2^{-\ell(x)}$ of [Theorem 1](#thm-kraft-inequality).
 >
 > Show code
 >
@@ -184,7 +184,7 @@ Last modified: 2026-12-17 03:22:56 (PST)
 
 > **NOTE:**
 >
-> *Proof*. We use [induction](https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction) on $n$. For $n = 2$, every [prefix code](#def-prefix-code) gives each value a codeword of at least one [bit](entropy.llms.md#def-bit), and the [Huffman code](#def-huffman-code) gives them the codewords $0$ and $1$, so no prefix code is shorter.
+> *Proof*. We use [induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction) on $n$. For $n = 2$, every [prefix code](#def-prefix-code) gives each value a codeword of at least one [bit](entropy.llms.md#def-bit), and the [Huffman code](#def-huffman-code) gives them the codewords $0$ and $1$, so no prefix code is shorter.
 >
 > Let $n > 2$, and suppose the claim holds for $n - 1$ values. Let $x$ and $y$ be two values with the smallest [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), the pair that the first step of the construction merges.
 >
@@ -230,7 +230,7 @@ Last modified: 2026-12-17 03:22:56 (PST)
 >
 > $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le L< {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 1, \tag{6}$$
 >
-> where ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ is the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of $X$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
+> where ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 
 > **NOTE:**
 >
@@ -244,7 +244,7 @@ Last modified: 2026-12-17 03:22:56 (PST)
 >
 > **Example 4 (The bound for the Huffman code of the earlier example)**  
 >
-> The [Huffman code](#def-huffman-code) of [Example 2](#exm-huffman-code) has the [codeword length](source-coding.llms.md#def-code)s $(2, 2, 2, 3, 3)$ for the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(0.4, 0.2, 0.2, 0.1, 0.1)$. The code below computes its [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) and [expected length](source-coding.llms.md#def-expected-length).
+> The [Huffman code](#def-huffman-code) of [Example 2](#exm-huffman-code) has the [codeword length](source-coding.llms.md#def-code)s $(2, 2, 2, 3, 3)$ for the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(0.4, 0.2, 0.2, 0.1, 0.1)$. The chunk computes its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [expected length](source-coding.llms.md#def-expected-length).
 >
 > Show code
 >

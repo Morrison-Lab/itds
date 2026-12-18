@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-17 03:22:56 (PST)
+Last modified: 2026-12-17 21:59:44 (PST)
 
-The [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) averages its [surprisal](entropy.llms.md#def-surprisal). Other summaries of its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) answer other questions. This page adds the smallest of them, the [min-entropy](#def-min-entropy), to the [collision entropy](entropy.llms.md#def-renyi-entropy).
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) its [surprisal](entropy.llms.md#def-surprisal). Other summaries of its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) answer other questions. This page adds the smallest of them, the [min-entropy](#def-min-entropy), to the [collision entropy](entropy.llms.md#def-renyi-entropy).
 
 ## 1 Min-entropy
 
@@ -73,7 +73,7 @@ The [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) o
 >
 > **Example 2 (Three entropies of one random variable)**  
 >
-> The R chunk below computes the [min-entropy](#def-min-entropy), the [collision entropy](entropy.llms.md#def-renyi-entropy) and the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of [Example 1](#exm-min-entropy).
+> The R chunk below computes the [min-entropy](#def-min-entropy), the [collision entropy](entropy.llms.md#def-renyi-entropy) and the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of [Example 1](#exm-min-entropy).
 >
 > Show code
 >
@@ -95,7 +95,7 @@ The [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) o
 
 > **NOTE:**
 >
-> *Remark 1* (Min-entropy measures the chance of a single guess). The best single guess at the value of $X$ is its most probable value, and that guess is right with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2^{-{\mathbb{H}_{\infty}\mathopen{}\left(X\right)\mathclose{}}}$. So a [min-entropy](#def-min-entropy) of $k$ [bits](entropy.llms.md#def-bit) says that no guess succeeds with probability above $2^{-k}$. The [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) gives no such guarantee, because it can be large while one value is very likely. That is why min-entropy is the measure of a secret’s unpredictability.
+> *Remark 1* (Min-entropy measures the chance of a single guess). The best single guess at the value of $X$ is its most probable value, and that guess is right with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2^{-{\mathbb{H}_{\infty}\mathopen{}\left(X\right)\mathclose{}}}$. So a [min-entropy](#def-min-entropy) of $k$ [bits](entropy.llms.md#def-bit) says that no guess succeeds with probability above $2^{-k}$. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) gives no such guarantee, because it can be large while one value is very likely. That is why min-entropy is the measure of a secret’s unpredictability.
 
 ## References
 

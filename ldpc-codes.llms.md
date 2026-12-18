@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 03:22:56 (PST)
+Last modified: 2026-12-17 21:59:44 (PST)
 
 A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by a [parity-check matrix](error-correcting-codes.llms.md#def-linear-code). When it has few ones, each check involves only a few positions of the word.
 
@@ -22,7 +22,7 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 
 > **NOTE:**
 >
-> **Definition 1 (Regular low-density parity-check code)** Let $j, k \ge 1$ be [integers](https://morrison-lab.github.io/mcs/number-systems.html#def-integers). A $(j, k)$-regular LDPC code (low-density parity-check code) consists of the words $y \in \mathbb{F}_{2}^n$ with $H y = 0$, where $H$ has $j$ ones in every column and $k$ ones in every row, and zeros elsewhere. The rows of $H$ need not be independent. When no row is a sum of other rows, $H$ is a [parity-check matrix](error-correcting-codes.llms.md#def-linear-code) of this [linear code](error-correcting-codes.llms.md#def-linear-code).
+> **Definition 1 (Regular low-density parity-check code)** Let $j, k \ge 1$ be [integers](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers). A $(j, k)$-regular LDPC code (low-density parity-check code) consists of the words $y \in \mathbb{F}_{2}^n$ with $H y = 0$, where $H$ has $j$ ones in every column and $k$ ones in every row, and zeros elsewhere. The rows of $H$ need not be independent. When no row is a sum of other rows, $H$ is a [parity-check matrix](error-correcting-codes.llms.md#def-linear-code) of this [linear code](error-correcting-codes.llms.md#def-linear-code).
 
 > **NOTE:**
 >
@@ -51,7 +51,7 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 > #> [1] 8
 > ```
 >
-> There are 8 codewords, so the [dimension](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-dimension) is $\log_2$ of that number, which is 3.
+> There are 8 codewords, so the [dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) is $\log_2$ of that number, which is 3.
 
 > **NOTE:**
 >
@@ -61,7 +61,7 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 >
 > *Proof*. Let $H$ be as in the definition of $C$, with $m$ rows and $n$ columns. Count the ones of $H$ in two ways. Each of the $n$ columns holds $j$ ones, so $H$ has $n j$ ones. Each of the $m$ rows holds $k$ ones, so $H$ has $m k$ ones. So $n j = m k$, and $m = n j / k$.
 >
-> The codewords are the words $y$ with $H y = 0$, so their number is $2^{n - r}$, where $r$ is the [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) of $H$. The rank of $H$ is at most its number of rows, so $r \le m$, and $C$ has at least $2^{n - m}$ codewords. Its [rate](channel-capacity.llms.md#def-code-rate) is $(n - r) / n$, which is at least $(n - m) / n = 1 - j / k$.
+> The codewords are the words $y$ with $H y = 0$, so their number is $2^{n - r}$, where $r$ is the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of $H$. The rank of $H$ is at most its number $m$ of rows, so $C$ has at least $2^{n - m}$ codewords. Its [rate](channel-capacity.llms.md#def-code-rate) is $(n - r) / n$, which is at least $(n - m) / n = 1 - j / k$.
 
 > **NOTE:**
 >
@@ -78,7 +78,7 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 > #> [1] 0.5
 > ```
 >
-> The rate is $1/2$, which is larger than $1/3$. The four rows of $H$ add to zero modulo 2, because every column has two ones, so $H$ has [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) 3, not 4.
+> The rate is $1/2$, which is larger than $1/3$. The four rows of $H$ add to zero modulo 2, because every column has two ones, so $H$ has [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) 3, not 4.
 
 > **NOTE:**
 >

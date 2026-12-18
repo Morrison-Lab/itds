@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 03:22:56 (PST)
+Last modified: 2026-12-17 21:59:44 (PST)
 
 ## 1 Codes
 
@@ -24,7 +24,7 @@ Last modified: 2026-12-17 03:22:56 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Uniquely decodable code)** A [binary code](#def-code) is **uniquely decodable** if every finite [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of codewords, written one after another, can be split back into codewords in only one way.
+> **Definition 2 (Uniquely decodable code)** A [binary code](#def-code) is **uniquely decodable** if every finite [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) of codewords, written one after another, can be split back into codewords in only one way.
 
 > **NOTE:**
 >
@@ -44,7 +44,7 @@ Last modified: 2026-12-17 03:22:56 (PST)
 >
 > $$L = \sum_{k} k \, \mathbb{P}(\ell(X) = k). \tag{3}$$
 >
-> The [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $\ell(X) = k$ is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union) of the [disjoint](https://morrison-lab.github.io/pds/probability-basics.html#def-mutually-exclusive) [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $X = x$ over the values $x$ with $\ell(x) = k$. So $\mathbb{P}(\ell(X) = k) = \sum_{x : \ell(x) = k} p(x)$, and
+> The [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $\ell(X) = k$ is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the [disjoint](https://morrison-lab.github.io/pds/probability-basics.html#def-mutually-exclusive) [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $X = x$ over the values $x$ with $\ell(x) = k$. So $\mathbb{P}(\ell(X) = k) = \sum_{x : \ell(x) = k} p(x)$, and
 >
 > $$L = \sum_{k} \sum_{x : \ell(x) = k} k \, p(x). \tag{4}$$
 >
@@ -86,7 +86,7 @@ Last modified: 2026-12-17 03:22:56 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Source coding theorem)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes a finite number of values, at least two of them with nonzero [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be its [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
+> **Theorem 2 (Source coding theorem)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes a finite number of values, at least two of them with nonzero [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 >
 > 1.  Every [uniquely decodable](#def-uniquely-decodable) [binary code](#def-code) for $X$ has [expected length](#def-expected-length) $L \ge {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$.
 >
@@ -96,7 +96,7 @@ Last modified: 2026-12-17 03:22:56 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Where the theorem comes from). Shannon ([1948](#ref-shannon1948mathematical)) proved that no compression of the output of a source can beat its [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy). Cover and Thomas ([2006, sec. 5.3](#ref-cover2006elements) to 5.5) prove each part of [Theorem 2](#thm-source-coding). For part 2, they give each value $x$ with $p(x) > 0$ the length $\ell(x) = \lceil -\log_2 p(x) \rceil$, its [surprisal](entropy.llms.md#def-surprisal) in [bits](entropy.llms.md#def-bit) rounded up; Kraft’s condition ([Cover and Thomas 2006, sec. 5.2](#ref-cover2006elements)) guarantees that there is a code with these lengths.
+> *Remark 2* (Where the theorem comes from). Shannon ([1948](#ref-shannon1948mathematical)) proved that no compression of the output of a source can beat its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy). Cover and Thomas ([2006, sec. 5.3](#ref-cover2006elements) to 5.5) prove each part of [Theorem 2](#thm-source-coding). For part 2, they give each value $x$ with $p(x) > 0$ the length $\ell(x) = \lceil -\log_2 p(x) \rceil$, its [surprisal](entropy.llms.md#def-surprisal) in [bits](entropy.llms.md#def-bit) rounded up; Kraft’s condition ([Cover and Thomas 2006, sec. 5.2](#ref-cover2006elements)) guarantees that there is a code with these lengths.
 
 ## 3 Coding with the wrong distribution
 
@@ -106,7 +106,7 @@ Last modified: 2026-12-17 03:22:56 (PST)
 >
 > $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} \le L < {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} + 1, \tag{6}$$
 >
-> where ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ is the [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) of $q$ relative to $p$, with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
+> where ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ is the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) of $q$ relative to $p$, with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 
 > **NOTE:**
 >
@@ -125,7 +125,7 @@ Last modified: 2026-12-17 03:22:56 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (Cross-entropy is entropy plus divergence)** Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the values $x_1, \ldots, x_n$, with $q(x) > 0$ wherever $p(x) > 0$. Write ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}$ for the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of $p$, ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ for the [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) of $q$ relative to $p$, and ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ for the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) of $q$ from $p$, all with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm). Then
+> **Theorem 4 (Cross-entropy is entropy plus divergence)** Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the values $x_1, \ldots, x_n$, with $q(x) > 0$ wherever $p(x) > 0$. Write ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}$ for the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $p$, ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ for the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) of $q$ relative to $p$, and ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ for the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from $p$, all with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm). Then
 >
 > $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(p\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}. \tag{9}$$
 
@@ -149,7 +149,7 @@ Last modified: 2026-12-17 03:22:56 (PST)
 >
 > **Example 2 (Cross-entropy, entropy and divergence for a uniform code)**  
 >
-> Let $p = (1/2, 1/4, 1/4)$ be the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a three-valued [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), and let $q = (1/3, 1/3, 1/3)$ assign $1/3$ to each of the three values. The code below computes the [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy), the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) and the divergence in [bits](entropy.llms.md#def-bit).
+> Let $p = (1/2, 1/4, 1/4)$ be the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a three-valued [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), and let $q = (1/3, 1/3, 1/3)$ assign $1/3$ to each of the three values. The chunk computes the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy), the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [bits](entropy.llms.md#def-bit).
 >
 > Show code
 >
@@ -172,13 +172,13 @@ Last modified: 2026-12-17 03:22:56 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Cross-entropy is the cost of the wrong code). [Theorem 4](#thm-cross-entropy-decomposition) splits the [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) into the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) and the divergence. By [Theorem 2](#thm-source-coding), no [uniquely decodable code](#def-uniquely-decodable) averages fewer than ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}$ [bits](entropy.llms.md#def-bit). By [Theorem 3](#thm-wrong-code), a code built for $q$ costs about ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ bits per value more than that. By the [divergence theorem](entropy.llms.md#thm-kl-divergence-nonnegative), the excess vanishes only when the code was built for $p$ ([Cover and Thomas 2006, sec. 2.6](#ref-cover2006elements); [Yeung 2008, sec. 2.5](#ref-yeung2008information)). Cover and Thomas ([2006, sec. 5.4](#ref-cover2006elements)) state [Theorem 3](#thm-wrong-code) in this form, with ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ in place of ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$.
+> *Remark 3* (Cross-entropy is the cost of the wrong code). [Theorem 4](#thm-cross-entropy-decomposition) splits the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) into the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). By [Theorem 2](#thm-source-coding), no [uniquely decodable code](#def-uniquely-decodable) averages fewer than ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}$ [bits](entropy.llms.md#def-bit). By [Theorem 3](#thm-wrong-code), a code built for $q$ costs about ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ bits per value more than that. By the [divergence theorem](entropy.llms.md#thm-kl-divergence-nonnegative), the excess vanishes only when the code was built for $p$ ([Cover and Thomas 2006, sec. 2.6](#ref-cover2006elements); [Yeung 2008, sec. 2.5](#ref-yeung2008information)). Cover and Thomas ([2006, sec. 5.4](#ref-cover2006elements)) state [Theorem 3](#thm-wrong-code) in this form, with ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ in place of ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> *Remark 4* (Why models are fit by minimizing cross-entropy). Fitting a classifier by minimizing [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) chooses the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $q$ the model assigns so that a code built for $q$ would spend as few [bits](entropy.llms.md#def-bit) as possible on the observed labels. By [Remark 3](#rem-cross-entropy-wrong-code), that pushes $q$ toward the probabilities the labels came from.
+> *Remark 4* (Why models are fit by minimizing cross-entropy). Fitting a classifier by minimizing [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) chooses the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $q$ the model assigns so that a code built for $q$ would spend as few [bits](entropy.llms.md#def-bit) as possible on the observed labels. By [Remark 3](#rem-cross-entropy-wrong-code), that pushes $q$ toward the probabilities the labels came from.
 >
-> For a single labeled example, let $e$ put all its mass on the observed label. Then ${\mathbb{H}\mathopen{}\left(e\right)\mathclose{}} = 0$ ([as for a coin that always lands heads](https://morrison-lab.github.io/pds/expectation.html#exm-entropy-coin)), so the example’s cross-entropy ${\mathbb{H}\mathopen{}\left(e, q\right)\mathclose{}}$ equals ${{D_{\mathrm{KL}}}\mathopen{}\left(e \,\Vert\, q\right)\mathclose{}}$: every [bit](entropy.llms.md#def-bit) it reports is a wasted one.
+> For a single labeled example, let $e$ put all its mass on the observed label. Then ${\mathbb{H}\mathopen{}\left(e\right)\mathclose{}} = 0$ ([as for a coin that always lands heads](https://morrison-lab.github.io/pds/entropy.html#exm-entropy-coin)), so the example’s cross-entropy ${\mathbb{H}\mathopen{}\left(e, q\right)\mathclose{}}$ equals ${{D_{\mathrm{KL}}}\mathopen{}\left(e \,\Vert\, q\right)\mathclose{}}$: every [bit](entropy.llms.md#def-bit) it reports is a wasted one.
 
 ## References
 

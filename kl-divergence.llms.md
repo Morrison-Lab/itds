@@ -14,15 +14,15 @@ Code
 
 Published
 
-Last modified: 2026-12-17 03:22:56 (PST)
+Last modified: 2026-12-17 21:59:44 (PST)
 
-The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) of one model from another is the number of [bits](entropy.llms.md#def-bit) per value that a code built for the model wastes, by the [cross-entropy decomposition](source-coding.llms.md#thm-cross-entropy-decomposition). This page applies that to data, and shows that the model a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) picks is the model with the least waste.
+The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of one model from another is the number of [bits](entropy.llms.md#def-bit) per value that a code built for the model wastes, by the [cross-entropy decomposition](source-coding.llms.md#thm-cross-entropy-decomposition). This page applies that to data, and shows that the model a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) picks is the model with the least waste.
 
 ## 1 Maximum likelihood
 
 > **NOTE:**
 >
-> **Theorem 1 (Maximum likelihood minimizes the divergence from the data)** Let $x_1, \ldots, x_n$ be data, and let $\mathop{\hat{\mathbb{p}}}\nolimits$ be their [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution). Let $q_\theta$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) with $q_\theta(v) > 0$ wherever $\mathop{\hat{\mathbb{p}}}\nolimits(v) > 0$, for parameter values $\theta$. Then $\theta$ maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) $\prod_{i=1}^n q_\theta(x_i)$ exactly when it minimizes the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits \,\Vert\, q_\theta\right)\mathclose{}}$.
+> **Theorem 1 (Maximum likelihood minimizes the divergence from the data)** Let $x_1, \ldots, x_n$ be data, and let $\mathop{\hat{\mathbb{p}}}\nolimits$ be their [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution). Let $q_\theta$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) with $q_\theta(v) > 0$ wherever $\mathop{\hat{\mathbb{p}}}\nolimits(v) > 0$, for parameter values $\theta$. Then $\theta$ maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) $\prod_{i=1}^n q_\theta(x_i)$ exactly when it minimizes the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits \,\Vert\, q_\theta\right)\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -32,11 +32,11 @@ The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/expectati
 >
 > $$\sum_{i=1}^n \log_2 q_\theta(x_i) = \sum_v n \, \mathop{\hat{\mathbb{p}}}\nolimits(v) \log_2 q_\theta(v). \tag{1}$$
 >
-> Divide by $n$. The right side is minus the [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits, q_\theta\right)\mathclose{}}$:
+> Divide by $n$. The right side is minus the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits, q_\theta\right)\mathclose{}}$:
 >
 > $$\frac{1}{n} \sum_{i=1}^n \log_2 q_\theta(x_i) = -{\mathbb{H}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits, q_\theta\right)\mathclose{}}. \tag{2}$$
 >
-> By the [cross-entropy decomposition](source-coding.llms.md#thm-cross-entropy-decomposition), the cross-entropy is the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of $\mathop{\hat{\mathbb{p}}}\nolimits$ plus the divergence:
+> By the [cross-entropy decomposition](source-coding.llms.md#thm-cross-entropy-decomposition), the cross-entropy is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $\mathop{\hat{\mathbb{p}}}\nolimits$ plus the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence):
 >
 > $$-{\mathbb{H}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits, q_\theta\right)\mathclose{}} = -{\mathbb{H}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits\right)\mathclose{}} - {{D_{\mathrm{KL}}}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits \,\Vert\, q_\theta\right)\mathclose{}}. \tag{3}$$
 >
@@ -46,7 +46,7 @@ The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/expectati
 >
 > **Example 1 (The divergence from the data for coin flips)**  
 >
-> A coin is flipped $100$ times, and it lands heads $70$ times. The chunk below follows [Theorem 1](#thm-maximum-likelihood-kl-divergence) for the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) models with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $0.1, 0.2, \ldots, 0.9$. It prints the divergence of each model from the [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution), the average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), and minus the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of the empirical distribution minus the divergence.
+> A coin is flipped $100$ times, and it lands heads $70$ times. The chunk below follows [Theorem 1](#thm-maximum-likelihood-kl-divergence) for the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) models with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $0.1, 0.2, \ldots, 0.9$. It prints the divergence of each model from the [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution), the average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), and minus the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the empirical distribution minus the divergence.
 >
 > Show code
 >

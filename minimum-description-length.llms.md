@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 03:22:56 (PST)
+Last modified: 2026-12-17 21:59:44 (PST)
 
 A model that fits the data well gives the data a short [code](source-coding.llms.md#def-code), but a model that is itself long to describe costs [bits](entropy.llms.md#def-bit) of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.
 
@@ -100,7 +100,7 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 > #> [1] 0.7
 > ```
 >
-> Both models have the probability of heads $0.7$, as the [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem) says.
+> Both models have the probability of heads $0.7$, as the [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) says.
 
 > **NOTE:**
 >

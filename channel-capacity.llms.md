@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 03:22:56 (PST)
+Last modified: 2026-12-17 21:59:44 (PST)
 
 A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the [mutual information](entropy.llms.md#sec-mutual-information) between what goes in and what comes out.
 
@@ -71,7 +71,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
-> *Remark 3* (Binary entropy is the entropy of a coin). $h(\epsilon)$ is the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy), in [bits](entropy.llms.md#def-bit), of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that takes one of two values, one of them with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$. It is $0$ when the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is certain and largest, $1$ [bit](entropy.llms.md#def-bit), at $\epsilon = 1/2$.
+> *Remark 3* (Binary entropy is the entropy of a coin). $h(\epsilon)$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), in [bits](entropy.llms.md#def-bit), of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that takes one of two values, one of them with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$. It is $0$ when the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is certain and largest, $1$ [bit](entropy.llms.md#def-bit), at $\epsilon = 1/2$.
 
 > **NOTE:**
 >
@@ -215,7 +215,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > **Theorem 2 (Noisy-channel coding theorem)** Let $C$ be the [capacity](#def-channel-capacity) of a [discrete memoryless channel](#def-channel).
 >
-> 1.  For every [rate](#def-code-rate) $R < C$ there is a [sequence](https://morrison-lab.github.io/mcs/functions.html#def-sequence) of $(\lceil 2^{nR} \rceil, n)$ [channel codes](#def-channel-code), for $n = 1, 2, \dots$, whose [maximal probability of error](#def-maximal-probability-of-error) $\lambda^{(n)}$ tends to $0$.
+> 1.  For every [rate](#def-code-rate) $R < C$ there is a [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) of $(\lceil 2^{nR} \rceil, n)$ [channel codes](#def-channel-code), for $n = 1, 2, \dots$, whose [maximal probability of error](#def-maximal-probability-of-error) $\lambda^{(n)}$ tends to $0$.
 >
 > 2.  Conversely, any sequence of $(\lceil 2^{nR} \rceil, n)$ codes with $\lambda^{(n)} \to 0$ has $R \le C$.
 
