@@ -5,6 +5,9 @@ The **rate** of an $(M, n)$ [channel code](#def-channel-code) is
 
 $$R \eqdef \frac{\log_2 M}{n} \text{ bits per channel use}.$$ {#eq-code-rate}
 
+It is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) in the general sense of a [quotient](https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient) of two quantities.
 This is the definition of @cover2006elements [section 7.5].
+
+<!-- local-definition-ok: a code's rate is bits of message per channel use, a special case of mds's quotient -->
 
 :::
