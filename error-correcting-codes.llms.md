@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 21:59:44 (PST)
+Last modified: 2026-12-18 02:39:56 (PST)
 
 An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and [Reed–Solomon codes](#def-reed-solomon-code), and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.
 
@@ -12,7 +12,7 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 
 > **NOTE:**
 >
-> **Definition 1 (Block code)** Let $\Sigma$ be a finite alphabet with $q \ge 2$ symbols, and let $k \le n$ be [positive integers](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-positive-integer). A **block code** with message length $k$ and block length $n$ is a one-to-one map $E : \Sigma^k \to \Sigma^n$. Its [image](https://morrison-lab.github.io/mcs/chapters/functions.html#def-image) $C = {\mathopen{}\left\{E(m) : m \in \Sigma^k\right\}\mathclose{}}$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of *codewords*, and its **rate** is $R \stackrel{\text{def}}{=}k/n$, the number of message symbols carried per symbol sent.
+> **Definition 1 (Block code)** Let $\Sigma$ be a finite alphabet with $q \ge 2$ symbols, and let $k \le n$ be [positive integers](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-positive-integer). A **block code** with message length $k$ and block length $n$ is a one-to-one map $E : \Sigma^k \to \Sigma^n$. Its [image](https://morrison-lab.github.io/mcs/chapters/functions.html#def-image) $C = {\mathopen{}\left\{E(m) : m \in \Sigma^k\right\}\mathclose{}}$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of *codewords*. As the encoder of a $(q^k, n)$ [channel code](channel-capacity.llms.md#def-channel-code) for a [discrete memoryless channel](channel-capacity.llms.md#def-channel) whose [input](channel-capacity.llms.md#def-channel) alphabet is $\Sigma$, it has [rate](channel-capacity.llms.md#def-code-rate) $k \log_2(q) / n$ [bits](entropy.llms.md#def-bit) per channel use, which is $k / n$ when $q = 2$.
 
 > **NOTE:**
 >

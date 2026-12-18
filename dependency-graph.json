@@ -1198,6 +1198,26 @@
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree"
   },
   {
+   "id": "mds/algebra-sums#def-quotient",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-quotient",
+   "kind": "def",
+   "title": "quotient",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient"
+  },
+  {
+   "id": "mds/algebra-sums#def-rate",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-rate",
+   "kind": "def",
+   "title": "rate",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-rate"
+  },
+  {
    "id": "mds/algebra-sums#def-summation",
    "site": "mds",
    "page": "algebra-sums",
@@ -1628,6 +1648,14 @@
   [
    "ids/channel-capacity#def-code-rate",
    "ids/channel-capacity#def-channel-code"
+  ],
+  [
+   "ids/channel-capacity#def-code-rate",
+   "mds/algebra-sums#def-quotient"
+  ],
+  [
+   "ids/channel-capacity#def-code-rate",
+   "mds/algebra-sums#def-rate"
   ],
   [
    "ids/channel-capacity#def-maximal-probability-of-error",
@@ -2764,6 +2792,22 @@
   [
    "ids/entropy#thm-twice-mutual-information",
    "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/error-correcting-codes#def-block-code",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/error-correcting-codes#def-block-code",
+   "ids/channel-capacity#def-channel-code"
+  ],
+  [
+   "ids/error-correcting-codes#def-block-code",
+   "ids/channel-capacity#def-code-rate"
+  ],
+  [
+   "ids/error-correcting-codes#def-block-code",
+   "ids/entropy#def-bit"
   ],
   [
    "ids/error-correcting-codes#def-hadamard-code",

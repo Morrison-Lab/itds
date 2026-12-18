@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 21:59:44 (PST)
+Last modified: 2026-12-18 02:39:56 (PST)
 
 A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the [mutual information](entropy.llms.md#sec-mutual-information) between what goes in and what comes out.
 
@@ -191,7 +191,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > $$R \stackrel{\text{def}}{=}\frac{\log_2 M}{n} \text{ bits per channel use}. \tag{15}$$
 >
-> This is the definition of Cover and Thomas ([2006, sec. 7.5](#ref-cover2006elements)).
+> It is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) in the general sense of a [quotient](https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient) of two quantities. This is the definition of Cover and Thomas ([2006, sec. 7.5](#ref-cover2006elements)).
 
 > **NOTE:**
 >
