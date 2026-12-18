@@ -6,7 +6,8 @@ and let $k \le n$ be [positive integers](https://morrison-lab.github.io/mcs/chap
 A **block code** with message length $k$ and block length $n$
 is a one-to-one map $E : \codealph^k \to \codealph^n$.
 Its [image](https://morrison-lab.github.io/mcs/chapters/functions.html#def-image) $C = \set{E(m) : m \in \codealph^k}$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of *codewords*.
-As the encoder of a $(q^k, n)$ [channel code](channel-capacity.qmd#def-channel-code),
+As the encoder of a $(q^k, n)$ [channel code](channel-capacity.qmd#def-channel-code)
+for a [discrete memoryless channel](channel-capacity.qmd#def-channel) whose [input](channel-capacity.qmd#def-channel) alphabet is $\codealph$,
 it has [rate](channel-capacity.qmd#def-code-rate) $k \log_2(q) / n$ [bits](entropy.qmd#def-bit) per channel use,
 which is $k / n$ when $q = 2$.
 
