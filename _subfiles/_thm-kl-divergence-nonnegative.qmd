@@ -2,7 +2,7 @@
 #### The divergence is nonnegative
 
 Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the values $x_1, x_2, \ldots$,
-with $q(x) > 0$ wherever $p(x) > 0$,
+with $q(x)$ positive wherever $p(x)$ is positive,
 and suppose that
 
 $$\sum_x p(x) \, \bigl\lvert \log_2 \bigl( p(x) / q(x) \bigr) \bigr\rvert < \infty.$$ {#eq-thm-kl-divergence-nonnegative}
@@ -14,6 +14,8 @@ satisfies
 $$\kldivf{p}{q} \ge 0,$$ {#eq-thm-kl-divergence-nonnegative-2}
 
 with $\kldivf{p}{q} = 0$ exactly when $q = p$.
+
+<!-- local-definition-ok: extends pds's Gibbs' inequality from finitely many values to infinitely many, when the sum in the statement is finite -->
 
 :::
 
