@@ -88,7 +88,8 @@ so those links go to copies in the Internet Archive's Wayback Machine:
   Its textbook, Duchi's *Information Theory, Learning, and Statistics*,
   is a draft that Cambridge University Press let him keep free online before publication,
   as the course's [book page](https://web.archive.org/web/20260519064218/https://web.stanford.edu/class/ee377/book.html) explains.
-  Stanford now forbids access to that draft too, and the Wayback Machine has no copy of it.
+  Stanford now forbids access to that draft too,
+  and as of 2026-12-18 the Wayback Machine has no copy of it.
   An earlier version, Duchi's *Lecture Notes on Statistics and Information Theory* (2023),
   is still [online at the course's site](https://web.stanford.edu/class/stats311/lecture-notes.pdf).
 
