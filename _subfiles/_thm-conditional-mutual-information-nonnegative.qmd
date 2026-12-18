@@ -2,7 +2,7 @@
 #### Conditional mutual information is nonnegative
 
 For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$, $Y$ and $Z$
-with finite [entropies](https://morrison-lab.github.io/pds/expectation.html#def-entropy),
+with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
 
 $$\cmutinfof{X}{Y}{Z} \ge 0.$$ {#eq-thm-conditional-mutual-information-nonnegative}
 

@@ -18,7 +18,7 @@ By the [definition of expectation](https://morrison-lab.github.io/pds/expectatio
 $$L = \sum_{k} k \, \P(\ell(X) = k).$$ {#eq-thm-expected-length-sum-2}
 
 The [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $\ell(X) = k$
-is the [union](https://morrison-lab.github.io/mcs/sets.html#def-union)
+is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union)
 of the [disjoint](https://morrison-lab.github.io/pds/probability-basics.html#def-mutually-exclusive)
 [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $X = x$
 over the values $x$ with $\ell(x) = k$.

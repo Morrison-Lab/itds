@@ -1,7 +1,7 @@
 ::: {#rem-codes-pcp}
 #### Codes in the PCP theorem
 
-The PCP [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem) says that every statement in NP
+The PCP [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) says that every statement in NP
 has a proof that a randomized verifier can check
 by reading a constant number of its [bits](entropy.qmd#def-bit)
 and flipping only $\asymub{\log n}$ coins,

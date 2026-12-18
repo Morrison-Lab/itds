@@ -6,7 +6,7 @@
 Let $X$ be the roll of the loaded die from @exm-rarity-die,
 where a six has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$
 and each other face has probability $1/10$.
-The code computes the [perplexity](#def-perplexity) from the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) in [bits](#def-bit),
+The chunk computes the [perplexity](#def-perplexity) from the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) in [bits](#def-bit),
 and then from the [rarities](#def-rarity) by @thm-perplexity-geometric-mean.
 
 ```{r}

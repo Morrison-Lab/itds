@@ -3,7 +3,7 @@
 
 Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv),
 and let $A$ be the [answer](#def-answer) to a [question](#def-question) about $X$.
-If $X$ and $A$ have finite [entropies](https://morrison-lab.github.io/pds/expectation.html#def-entropy),
+If $X$ and $A$ have finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
 then the [mutual information](#def-mutual-information) between $X$ and the answer
 is the entropy of the answer:
 

@@ -16,8 +16,8 @@ Information theory quantifies uncertainty and information:
 how many [bits](entropy.qmd#def-bit) a message needs, how much one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
 tells us about another, and how fast data can cross a noisy channel.
 Data science uses its quantities directly:
-[cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) is the quantity that [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) and neural networks minimize,
-[Kullback--Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) links the fit of a model to the data it describes,
+[cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) is the quantity that [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) and neural networks minimize,
+[Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) links the fit of a model to the data it describes,
 and [mutual information](entropy.qmd#def-mutual-information) drives the [information gain](entropy.qmd#def-information-gain) of decision trees.
 
 These notes gather the information theory that data science courses use.
@@ -28,7 +28,7 @@ The pages written so far are:
   [surprisal](entropy.qmd#def-surprisal), joint and [conditional entropy](entropy.qmd#def-conditional-entropy), mutual information,
   and the [information gain](entropy.qmd#def-information-gain) of decision trees
 - [Source coding](source-coding.qmd):
-  the source coding [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem), and [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) as the cost of coding
+  the source coding [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem), and [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) as the cost of coding
   with a code built for the wrong source
 - [Huffman codes](huffman-codes.qmd):
   [prefix codes](huffman-codes.qmd#def-prefix-code), the [Huffman code](huffman-codes.qmd#def-huffman-code) and its optimality, and its length within one [bit](entropy.qmd#def-bit) of the entropy
@@ -44,17 +44,17 @@ The pages written so far are:
 
 The planned topics still to come are:
 
-- [KL divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) and its link to fitting models to data
+- [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and its link to fitting models to data
 - proofs of the [noisy-channel coding theorem](channel-capacity.qmd#thm-channel-coding), and codes that approach [capacity](channel-capacity.qmd#def-channel-capacity)
 
-[Entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy), [cross-entropy](https://morrison-lab.github.io/pds/expectation.html#def-cross-entropy) and [KL divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) are defined in
-[*Probability for Data Science*](https://morrison-lab.github.io/pds/expectation.html#sec-entropy);
+[Entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) and [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) are defined in
+[*Probability for Data Science*](https://morrison-lab.github.io/pds/entropy.html#sec-entropy);
 pages here link to those definitions rather than repeating them.
 Computational complexity has its own library,
 [*Algorithmic Computability and Complexity*](https://morrison-lab.github.io/acc/).
 [Kolmogorov complexity](https://morrison-lab.github.io/acc/kolmogorov-complexity.html),
 which relates the shortest description of a single string
-to [Shannon entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy), is covered there.
+to [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), is covered there.
 
 ## Where to read about the planned topics {.unnumbered}
 
@@ -62,7 +62,7 @@ Stanford's information theory courses cover many of the planned topics above,
 and they publish their course pages:
 
 - [EE 276, *Information Theory*](https://web.stanford.edu/class/ee276/)
-  (Tsachy Weissman) covers [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) and [mutual information](entropy.qmd#def-mutual-information),
+  (Tsachy Weissman) covers [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [mutual information](entropy.qmd#def-mutual-information),
   the asymptotic equipartition property, [prefix codes](huffman-codes.qmd#def-prefix-code) and [Huffman codes](huffman-codes.qmd#def-huffman-code),
   [channel capacity](channel-capacity.qmd#def-channel-capacity) and the [channel coding theorem](channel-capacity.qmd#thm-channel-coding), and lossy compression.
   Its [reading page](https://web.stanford.edu/class/ee276/reading.html)
@@ -74,14 +74,14 @@ and they publish their course pages:
   (John Duchi) applies these tools to statistics and machine learning.
   It covers:
 
-  - [KL divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) and other divergences
+  - [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and other [divergences](https://morrison-lab.github.io/pds/entropy.html#def-divergence)
   - the [data processing inequality](entropy.qmd#thm-data-processing-inequality)
-  - concentration inequalities and PAC-Bayes [bounds](https://morrison-lab.github.io/mds/algebra-sums.html#def-upper-bound)
+  - concentration inequalities and PAC-Bayes [bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound)
   - differential privacy
-  - [lower bounds](https://morrison-lab.github.io/mds/algebra-sums.html#def-lower-bound)
+  - [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound)
     on [estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error),
     by the methods of Le Cam, Fano and Assouad
-  - proper [loss functions](https://morrison-lab.github.io/pds/expectation.html#def-loss-function) and calibration
+  - proper [loss functions](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) and calibration
 
   Its textbook, Duchi's *Information Theory, Learning, and Statistics*,
   is a draft that Cambridge University Press lets him keep

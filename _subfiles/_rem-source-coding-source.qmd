@@ -2,7 +2,7 @@
 #### Where the theorem comes from
 
 @shannon1948mathematical proved that no compression of the output of a source
-can beat its [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy).
+can beat its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
 @cover2006elements [sections 5.3 to 5.5] prove each part of @thm-source-coding.
 For part 2, they give each value $x$ with $p(x) > 0$ the length
 $\ell(x) = \lceil -\log_2 p(x) \rceil$,

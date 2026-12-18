@@ -16,6 +16,6 @@ success_prob[which.min(total_bits)]
 ```
 
 Both models have the probability of heads $`r success_prob[which.max(likelihood)]`$,
-as the [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem) says.
+as the [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) says.
 
 :::

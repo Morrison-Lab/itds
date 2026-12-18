@@ -24,7 +24,7 @@ The second line is the [$N$-gram model](#def-n-gram-model),
 which applies
 because $s > N$.
 The third line takes the factor that does not depend on $x_1, \ldots, x_{t-1}$ out of the sum.
-The fourth line uses that a [conditional probability mass function](https://morrison-lab.github.io/pds/expectation.html#def-cond-pmf) sums to $1$.
+The fourth line uses that a [conditional probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) sums to $1$.
 Because $s - N + 1 \ge t + 1$,
 the same holds with $t + 1$ in place of $t$.
 

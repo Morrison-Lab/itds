@@ -1,7 +1,7 @@
 :::{#thm-mutual-information-symmetric}
 #### Mutual information is symmetric
 
-For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/expectation.html#def-entropy),
+For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
 
 $$\mutinfof{X}{Y} = \mutinfof{Y}{X}.$$ {#eq-mutual-information-symmetric}
 
@@ -11,7 +11,7 @@ $$\mutinfof{X}{Y} = \mutinfof{Y}{X}.$$ {#eq-mutual-information-symmetric}
 
 The [joint entropy](#def-joint-entropy) of the pair $(X, Y)$ equals
 that of $(Y, X)$,
-because both are the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of the same two values,
+because both are the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the same two values,
 listed in either order.
 So @def-mutual-information gives
 

@@ -12,7 +12,7 @@ where the term for $i = 1$ is $\surprisalf{x_1}$.
 
 ::: {.proof}
 
-The proof is by [induction](https://morrison-lab.github.io/mcs/induction.html#def-proof-by-induction) on $n$.
+The proof is by [induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction) on $n$.
 The claim for $n = 1$ is $\surprisalf{x_1} = \surprisalf{x_1}$.
 
 Let $n \ge 2$,

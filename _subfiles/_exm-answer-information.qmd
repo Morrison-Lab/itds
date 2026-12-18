@@ -9,7 +9,7 @@ and use base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponenti
 - **"Is $X \ge 32$?"**
   Each [possible answer](#def-possible-answer) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $32/64 = 1/2$,
   so its [surprisal](#def-surprisal) is $1$ [bit](#def-bit),
-  and the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of the answer, its [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) surprisal, is $1$ bit.
+  and the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the answer, its [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) surprisal, is $1$ bit.
   By @thm-answer-information, the answer carries $\mutinfof{X}{A} = 1$ bit about $X$.
 - **"Is $X = 0$?"**
   The possible answer "yes" has probability $1/64$ and the possible answer "no" has probability $63/64$,

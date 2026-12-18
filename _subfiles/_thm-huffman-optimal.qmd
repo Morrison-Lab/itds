@@ -12,7 +12,7 @@ among all [prefix codes](#def-prefix-code) for $X$.
 
 ::: {.proof}
 
-We use [induction](https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction) on $n$.
+We use [induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction) on $n$.
 For $n = 2$,
 every [prefix code](#def-prefix-code) gives each value a codeword of at least one [bit](entropy.qmd#def-bit),
 and the [Huffman code](#def-huffman-code) gives them the codewords $0$ and $1$,

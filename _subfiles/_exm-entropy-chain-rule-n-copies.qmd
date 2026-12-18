@@ -7,7 +7,7 @@ Let $X_2$ be a noisy copy of $X_1$ that flips it with [probability](https://morr
 and let $X_3$ be a noisy copy of $X_2$ that flips it with probability $0.2$,
 independently of $X_1$ given $X_2$.
 The chunk builds the [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) of $(X_1, X_2, X_3)$
-and compares their [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy), in [bits](#def-bit),
+and compares their [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), in [bits](#def-bit),
 with the sum in @thm-entropy-chain-rule-n.
 
 ```{r}

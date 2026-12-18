@@ -2,16 +2,16 @@
 #### Differential entropy differs from entropy
 
 A [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) value is not a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
-so the [surprisal of a continuous value](https://morrison-lab.github.io/pds/expectation.html#def-surprisal-continuous)
-and the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)
-(the [differential entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy))
+so the [surprisal of a continuous value](https://morrison-lab.github.io/pds/entropy.html#def-surprisal-continuous)
+and the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)
+(the [differential entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy))
 behave differently from their counterparts for a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv):
 
 - **Sign.**
   A density can exceed $1$,
   so the [surprisal](#def-surprisal) $\surprisalf{x}$ and the differential entropy can fall below $0$,
   as in the
-  [uniform example](https://morrison-lab.github.io/pds/expectation.html#exm-entropy-uniform)
+  [uniform example](https://morrison-lab.github.io/pds/entropy.html#exm-entropy-uniform)
   [@cover2006elements, section 8.1].
   The entropy of a discrete random variable is never negative.
 - **Units.**

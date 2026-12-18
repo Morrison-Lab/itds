@@ -3,7 +3,7 @@
 
 The **mutual information** between
 [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$
-with finite [entropies](https://morrison-lab.github.io/pds/expectation.html#def-entropy)
+with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 is the sum of their [marginal](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) entropies
 minus their [joint entropy](#def-joint-entropy):
 

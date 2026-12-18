@@ -2,7 +2,7 @@
 #### Chain rule for mutual information
 
 For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$, $Y$ and $Z$
-whose [entropies](https://morrison-lab.github.io/pds/expectation.html#def-entropy) $\entropyf{X}$, $\entropyf{Y}$ and $\entropyf{Z}$ are finite,
+whose [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{X}$, $\entropyf{Y}$ and $\entropyf{Z}$ are finite,
 
 $$\mutinfof{X, Z}{Y} = \mutinfof{Z}{Y} + \cmutinfof{X}{Y}{Z}.$$ {#eq-mutual-information-chain-rule}
 

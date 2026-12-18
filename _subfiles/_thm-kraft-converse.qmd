@@ -2,7 +2,7 @@
 #### Prefix codes exist for lengths that satisfy Kraft's inequality
 
 Let $\ell_1 \le \ell_2 \le \cdots \le \ell_n$
-be [positive integer](https://morrison-lab.github.io/mcs/number-systems.html#def-positive-integer)s with
+be [positive integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-positive-integer)s with
 
 $$\sumto{i}{n} 2^{-\ell_i} \le 1.$$ {#eq-kraft-converse}
 
@@ -22,7 +22,7 @@ Let the codeword $c_i$ be the $\ell_i$ [bits](entropy.qmd#def-bit)
 that spell $N_i = 2^{\ell_i} a_i$ as a base-2 number,
 with zeros added at the front to reach $\ell_i$ digits.
 
-This is possible if $N_i$ is an [integer](https://morrison-lab.github.io/mcs/number-systems.html#def-integers)
+This is possible if $N_i$ is an [integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers)
 with $0 \le N_i < 2^{\ell_i}$.
 Each term of $N_i = \sumof{j < i} 2^{\ell_i - \ell_j}$ is an integer,
 because $\ell_j \le \ell_i$.
@@ -38,8 +38,8 @@ this integer part is $N_i$.
 
 But $a_k = a_i + \sumof{i \le j < k} 2^{-\ell_j} \ge a_i + 2^{-\ell_i}$,
 so $2^{\ell_i} a_k \ge N_i + 1$,
-and the integer part of $2^{\ell_i} a_k$ is at least $N_i + 1$, not $N_i$.
-This [contradiction](https://morrison-lab.github.io/mcs/proof-writing.html#def-contradiction)
+which makes the integer part of $2^{\ell_i} a_k$ at least $N_i + 1$, not $N_i$.
+This [contradiction](https://morrison-lab.github.io/mcs/chapters/equivalence-negation.html#def-contradiction)
 shows that no $c_i$ with $i < k$ begins $c_k$.
 Nor can $c_k$ be the beginning of $c_i$ with $i < k$:
 that would give $\ell_k \le \ell_i$,

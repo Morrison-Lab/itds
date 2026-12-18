@@ -7,7 +7,7 @@ Each value's subscript says which variable takes it.
 
 For values $x_1, \ldots, x_{t-1}$ with $p(x_1, \ldots, x_{t-1}) > 0$,
 @def-entropy-given-value makes $\entropyf{X_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1}}$
-a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of the [conditional probability mass function](https://morrison-lab.github.io/pds/expectation.html#def-cond-pmf) $p(\cdot \mid x_1, \ldots, x_{t-1})$ alone.
+a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the [conditional probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) $p(\cdot \mid x_1, \ldots, x_{t-1})$ alone.
 The [$N$-gram model](#def-n-gram-model) makes that conditional probability mass function equal to $p(\cdot \mid x_{t-N+1}, \ldots, x_{t-1})$,
 so
 
@@ -52,7 +52,7 @@ $$
 = \entropyf{X_{t-N+1}, \ldots, X_t} - \entropyf{X_{t-N+1}, \ldots, X_{t-1}}.
 $$ {#eq-sol-forward-n-gram-conditional-entropy-4}
 
-An [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) depends only on the [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf).
+An [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) depends only on the [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf).
 The [stationary sequence](#def-stationary-sequence) with shift $s = t - N$ gives
 $(X_{t-N+1}, \ldots, X_t)$ the same joint probability mass function as $(X_1, \ldots, X_N)$,
 and $(X_{t-N+1}, \ldots, X_{t-1})$ the same one as $(X_1, \ldots, X_{N-1})$.

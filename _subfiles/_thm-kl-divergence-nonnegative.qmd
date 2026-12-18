@@ -7,7 +7,7 @@ and suppose that
 
 $$\sum_x p(x) \, \bigl\lvert \log_2 \bigl( p(x) / q(x) \bigr) \bigr\rvert < \infty.$$ {#eq-thm-kl-divergence-nonnegative}
 
-Then the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence),
+Then the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence),
 with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm),
 satisfies
 
@@ -20,10 +20,10 @@ with $\kldivf{p}{q} = 0$ exactly when $q = p$.
 ::: {.proof}
 
 Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) here runs over the values $x$ with $p(x) > 0$.
-For every $t > 0$, [the logarithm lies below its tangent line](https://morrison-lab.github.io/mds/optimization-convexity.html#cor-log-below-tangent):
+For every $t > 0$, [the logarithm lies below its tangent line](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent):
 $\ln t \le t - 1$, with equality exactly when $t = 1$.
 Apply this with $t = q(x) / p(x)$, and multiply by $p(x) > 0$,
-as in the proof of [Gibbs' inequality](https://morrison-lab.github.io/pds/expectation.html#thm-kl-divergence-nonnegative) for [finitely many](https://morrison-lab.github.io/mcs/functions.html#def-finite-set) values:
+as in the proof of [Gibbs' inequality](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) for [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) values:
 
 $$
 p(x) \ln \frac{q(x)}{p(x)} \le q(x) - p(x),

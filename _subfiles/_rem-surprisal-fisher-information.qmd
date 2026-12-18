@@ -28,7 +28,7 @@ $$
 $$ {#eq-surprisal-fisher-information-3}
 
 It is also the second derivative, at the true parameter value,
-of the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence)
+of the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence)
 between the model at that value and the model at the varying value
 ([proved in the sds notes](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-fisher-kl-curvature)):
 

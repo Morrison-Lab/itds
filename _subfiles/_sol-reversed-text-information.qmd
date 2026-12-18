@@ -13,7 +13,7 @@ People find the backward game harder
 because their guesses are worse,
 not because the text holds more information.
 A reader who guesses with a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $g$
-in place of the true [conditional probability mass function](https://morrison-lab.github.io/pds/expectation.html#def-cond-pmf) $f$
+in place of the true [conditional probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) $f$
 spends $\crossentropyf{f}{g}$ [bits](#def-bit) per character on average,
 which exceeds $\entropyf{f}$ by $\kldivf{f}{g}$,
 by the [decomposition of cross-entropy](source-coding.qmd#thm-cross-entropy-decomposition).

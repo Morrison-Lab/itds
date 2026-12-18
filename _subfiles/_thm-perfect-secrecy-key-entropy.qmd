@@ -3,7 +3,7 @@
 
 Let $M$, $K$ and $C$ be as in @def-perfect-secrecy,
 and suppose the cipher has [perfect secrecy](#def-perfect-secrecy).
-Then the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of the key is at least the entropy of the message:
+Then the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the key is at least the entropy of the message:
 
 $$\entropyf{K} \ge \entropyf{M}.$$ {#eq-thm-perfect-secrecy-key-entropy}
 
