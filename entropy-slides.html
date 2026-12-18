@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-18 02:39:56 (PST)</p>
+  <p class="date">Last modified: 2026-12-18 13:15:10 (PST)</p>
 </section><section class="slide level2"><p>This page builds on the definitions of <a href="https://morrison-lab.github.io/pds/entropy.html#sec-entropy">entropy, cross-entropy and Kullback–Leibler divergence</a> in <em><a href="https://morrison-lab.github.io/pds/">Probability for Data Science</a></em>.</p>
 </section><section id="sec-surprisal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Surprisal</h2>
@@ -1224,11 +1224,12 @@ Figure&nbsp;1: The entropies of a fair coin <span class="math inline">\(X\)</spa
 <p>So <span class="math inline">\({\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = 0.278\)</span> bits. This matches <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\)</span>, which is <span class="math inline">\(1\)</span> <a href="#/def-bit">bit</a> minus the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of a coin with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(0.8\)</span> and <span class="math inline">\(0.2\)</span>. That is <span class="math inline">\(1 - 0.722\)</span> bits.</p>
 </div>
 </section><section class="slide level2"><div id="thm-kl-divergence-nonnegative" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 17 (The divergence is nonnegative)</strong></span> Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on the values <span class="math inline">\(x_1, x_2, \ldots\)</span>, with <span class="math inline">\(q(x) &gt; 0\)</span> wherever <span class="math inline">\(p(x) &gt; 0\)</span>, and suppose that</p>
+<p><span class="theorem-title"><strong>Theorem 17 (The divergence is nonnegative)</strong></span> Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on the values <span class="math inline">\(x_1, x_2, \ldots\)</span>, with <span class="math inline">\(q(x)\)</span> positive wherever <span class="math inline">\(p(x)\)</span> is positive, and suppose that</p>
 <p><span id="eq-thm-kl-divergence-nonnegative"><span class="math display">\[\sum_x p(x) \, \bigl\lvert \log_2 \bigl( p(x) / q(x) \bigr) \bigr\rvert &lt; \infty. \tag{77}\]</span></span></p>
 <p>Then the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>, with base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>, satisfies</p>
 <p><span id="eq-thm-kl-divergence-nonnegative-2"><span class="math display">\[{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0, \tag{78}\]</span></span></p>
 <p>with <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0\)</span> exactly when <span class="math inline">\(q = p\)</span>.</p>
+<!-- local-definition-ok: extends pds's Gibbs' inequality from finitely many values to infinitely many, when the sum in the statement is finite -->
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Every <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> here runs over the values <span class="math inline">\(x\)</span> with <span class="math inline">\(p(x) &gt; 0\)</span>. For every <span class="math inline">\(t &gt; 0\)</span>, <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent">the logarithm lies below its tangent line</a>: <span class="math inline">\(\ln t \le t - 1\)</span>, with equality exactly when <span class="math inline">\(t = 1\)</span>. Apply this with <span class="math inline">\(t = q(x) / p(x)\)</span>, and multiply by <span class="math inline">\(p(x) &gt; 0\)</span>, as in the proof of <a href="https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative">Gibbs’ inequality</a> for <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set">finitely many</a> values:</p>
