@@ -32,6 +32,13 @@ exclude = [
   "https://math.stackexchange.com/.*",
   "https://stats.stackexchange.com/.*",
   "https://www.etymonline.com/.*",
+  # Since 2026-12-18, web.stanford.edu answers 403 "Access forbidden" for
+  # these course pages and John Duchi's home directory to GitHub runners and
+  # other cloud clients, while its other class pages still answer 200.
+  # Search engines still index the pages. Recheck them by hand (itds#238).
+  "^https://web\\.stanford\\.edu/class/ee276/",
+  "^https://web\\.stanford\\.edu/class/ee377/",
+  "^https://web\\.stanford\\.edu/~jduchi/",
 ]
 
 # `ids` is a symlink to the repository root, so include paths read
