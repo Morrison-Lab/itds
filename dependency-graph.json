@@ -1,6 +1,72 @@
 {
  "site": "ids",
+ "pages": "",
+ "base": "https://morrison-lab.github.io/ids/",
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
+ "modules": [
+  {
+   "title": "Measuring information",
+   "pages": [
+    {
+     "page": "entropy",
+     "title": "Entropy and mutual information"
+    },
+    {
+     "page": "min-entropy",
+     "title": "Min-entropy"
+    }
+   ]
+  },
+  {
+   "title": "Coding",
+   "pages": [
+    {
+     "page": "source-coding",
+     "title": "Source coding"
+    },
+    {
+     "page": "huffman-codes",
+     "title": "Huffman codes"
+    },
+    {
+     "page": "stream-codes",
+     "title": "Stream codes"
+    },
+    {
+     "page": "minimum-description-length",
+     "title": "Minimum description length"
+    },
+    {
+     "page": "channel-capacity",
+     "title": "Channel capacity"
+    },
+    {
+     "page": "kl-divergence",
+     "title": "KL divergence and maximum likelihood"
+    },
+    {
+     "page": "variational-inference",
+     "title": "Variational inference"
+    },
+    {
+     "page": "error-correcting-codes",
+     "title": "Error-correcting codes"
+    },
+    {
+     "page": "perfect-secrecy",
+     "title": "Perfect secrecy"
+    },
+    {
+     "page": "reed-solomon-codes",
+     "title": "Reed--Solomon codes and list decoding"
+    },
+    {
+     "page": "ldpc-codes",
+     "title": "Low-density parity-check codes"
+    }
+   ]
+  }
+ ],
  "nodes": [
   {
    "id": "ids/channel-capacity#def-binary-entropy",
@@ -9,7 +75,8 @@
    "div": "def-binary-entropy",
    "kind": "def",
    "title": "Binary entropy function",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "ids/channel-capacity#def-binary-erasure-channel",
@@ -18,7 +85,8 @@
    "div": "def-binary-erasure-channel",
    "kind": "def",
    "title": "Binary erasure channel",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "ids/channel-capacity#def-binary-symmetric-channel",
@@ -27,7 +95,8 @@
    "div": "def-binary-symmetric-channel",
    "kind": "def",
    "title": "Binary symmetric channel",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "ids/channel-capacity#def-channel",
@@ -36,7 +105,8 @@
    "div": "def-channel",
    "kind": "def",
    "title": "Discrete memoryless channel",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/channel-capacity#def-channel-capacity",
@@ -45,7 +115,8 @@
    "div": "def-channel-capacity",
    "kind": "def",
    "title": "Channel capacity",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "ids/channel-capacity#def-channel-code",
@@ -54,7 +125,8 @@
    "div": "def-channel-code",
    "kind": "def",
    "title": "Channel code",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "ids/channel-capacity#def-code-rate",
@@ -63,7 +135,8 @@
    "div": "def-code-rate",
    "kind": "def",
    "title": "Rate of a channel code",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "ids/channel-capacity#def-maximal-probability-of-error",
@@ -72,7 +145,8 @@
    "div": "def-maximal-probability-of-error",
    "kind": "def",
    "title": "Maximal probability of error",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "ids/channel-capacity#thm-bsc-capacity",
@@ -81,7 +155,8 @@
    "div": "thm-bsc-capacity",
    "kind": "thm",
    "title": "Capacity of the binary symmetric channel",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "ids/channel-capacity#thm-channel-coding",
@@ -90,7 +165,8 @@
    "div": "thm-channel-coding",
    "kind": "thm",
    "title": "Noisy-channel coding theorem",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "ids/entropy#cor-conditional-entropy-difference",
@@ -99,7 +175,8 @@
    "div": "cor-conditional-entropy-difference",
    "kind": "cor",
    "title": "Conditional entropy as a difference",
-   "external": false
+   "external": false,
+   "position": 26
   },
   {
    "id": "ids/entropy#cor-conditional-surprisal-difference",
@@ -108,7 +185,8 @@
    "div": "cor-conditional-surprisal-difference",
    "kind": "cor",
    "title": "Conditional surprisal as a difference",
-   "external": false
+   "external": false,
+   "position": 17
   },
   {
    "id": "ids/entropy#cor-conditioning-reduces-entropy",
@@ -117,7 +195,8 @@
    "div": "cor-conditioning-reduces-entropy",
    "kind": "cor",
    "title": "Conditioning reduces entropy",
-   "external": false
+   "external": false,
+   "position": 37
   },
   {
    "id": "ids/entropy#cor-entropy-chain-rule-reversed",
@@ -126,7 +205,8 @@
    "div": "cor-entropy-chain-rule-reversed",
    "kind": "cor",
    "title": "Chain rule for entropy, other order",
-   "external": false
+   "external": false,
+   "position": 25
   },
   {
    "id": "ids/entropy#cor-question-information-bound",
@@ -135,7 +215,8 @@
    "div": "cor-question-information-bound",
    "kind": "cor",
    "title": "An answer carries at most the logarithm of the number of possible answers",
-   "external": false
+   "external": false,
+   "position": 45
   },
   {
    "id": "ids/entropy#cor-surprisal-discrete-nonnegative",
@@ -144,7 +225,8 @@
    "div": "cor-surprisal-discrete-nonnegative",
    "kind": "cor",
    "title": "Surprisal of a discrete value is nonnegative",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "ids/entropy#def-answer",
@@ -153,7 +235,8 @@
    "div": "def-answer",
    "kind": "def",
    "title": "Answer",
-   "external": false
+   "external": false,
+   "position": 42
   },
   {
    "id": "ids/entropy#def-bit",
@@ -162,7 +245,8 @@
    "div": "def-bit",
    "kind": "def",
    "title": "Bit (shannon)",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "ids/entropy#def-collision-probability",
@@ -171,7 +255,8 @@
    "div": "def-collision-probability",
    "kind": "def",
    "title": "Collision probability",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "ids/entropy#def-conditional-entropy",
@@ -180,7 +265,8 @@
    "div": "def-conditional-entropy",
    "kind": "def",
    "title": "Conditional entropy",
-   "external": false
+   "external": false,
+   "position": 21
   },
   {
    "id": "ids/entropy#def-conditional-mutual-information",
@@ -189,7 +275,8 @@
    "div": "def-conditional-mutual-information",
    "kind": "def",
    "title": "Conditional mutual information",
-   "external": false
+   "external": false,
+   "position": 48
   },
   {
    "id": "ids/entropy#def-conditional-surprisal",
@@ -198,7 +285,8 @@
    "div": "def-conditional-surprisal",
    "kind": "def",
    "title": "Conditional surprisal",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "ids/entropy#def-entropy-given-value",
@@ -207,7 +295,8 @@
    "div": "def-entropy-given-value",
    "kind": "def",
    "title": "Entropy given one value",
-   "external": false
+   "external": false,
+   "position": 20
   },
   {
    "id": "ids/entropy#def-hartley",
@@ -216,7 +305,8 @@
    "div": "def-hartley",
    "kind": "def",
    "title": "Hartley (ban, dit)",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "ids/entropy#def-information-gain",
@@ -225,7 +315,8 @@
    "div": "def-information-gain",
    "kind": "def",
    "title": "Information gain",
-   "external": false
+   "external": false,
+   "position": 39
   },
   {
    "id": "ids/entropy#def-joint-entropy",
@@ -234,7 +325,8 @@
    "div": "def-joint-entropy",
    "kind": "def",
    "title": "Joint entropy",
-   "external": false
+   "external": false,
+   "position": 19
   },
   {
    "id": "ids/entropy#def-joint-surprisal",
@@ -243,7 +335,8 @@
    "div": "def-joint-surprisal",
    "kind": "def",
    "title": "Joint surprisal",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "ids/entropy#def-markov-chain",
@@ -252,7 +345,8 @@
    "div": "def-markov-chain",
    "kind": "def",
    "title": "Markov chain of three random variables",
-   "external": false
+   "external": false,
+   "position": 51
   },
   {
    "id": "ids/entropy#def-mutual-information",
@@ -261,7 +355,8 @@
    "div": "def-mutual-information",
    "kind": "def",
    "title": "Mutual information",
-   "external": false
+   "external": false,
+   "position": 27
   },
   {
    "id": "ids/entropy#def-n-gram-model",
@@ -270,7 +365,8 @@
    "div": "def-n-gram-model",
    "kind": "def",
    "title": "$N$-gram model",
-   "external": false
+   "external": false,
+   "position": 55
   },
   {
    "id": "ids/entropy#def-nat",
@@ -279,7 +375,8 @@
    "div": "def-nat",
    "kind": "def",
    "title": "Nat",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "ids/entropy#def-perplexity",
@@ -288,7 +385,8 @@
    "div": "def-perplexity",
    "kind": "def",
    "title": "Perplexity",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "ids/entropy#def-polar-question",
@@ -297,7 +395,8 @@
    "div": "def-polar-question",
    "kind": "def",
    "title": "Polar question, yes-no question",
-   "external": false
+   "external": false,
+   "position": 43
   },
   {
    "id": "ids/entropy#def-possible-answer",
@@ -306,7 +405,8 @@
    "div": "def-possible-answer",
    "kind": "def",
    "title": "Possible answer",
-   "external": false
+   "external": false,
+   "position": 41
   },
   {
    "id": "ids/entropy#def-question",
@@ -315,7 +415,8 @@
    "div": "def-question",
    "kind": "def",
    "title": "Question",
-   "external": false
+   "external": false,
+   "position": 40
   },
   {
    "id": "ids/entropy#def-rarity",
@@ -324,7 +425,8 @@
    "div": "def-rarity",
    "kind": "def",
    "title": "Rarity",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/entropy#def-renyi-entropy",
@@ -333,7 +435,8 @@
    "div": "def-renyi-entropy",
    "kind": "def",
    "title": "R\u00e9nyi entropy of order 2 (collision entropy)",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "ids/entropy#def-stationary-sequence",
@@ -342,7 +445,8 @@
    "div": "def-stationary-sequence",
    "kind": "def",
    "title": "Stationary sequence",
-   "external": false
+   "external": false,
+   "position": 54
   },
   {
    "id": "ids/entropy#lem-markov-chain-conditional-mutual-information",
@@ -351,7 +455,8 @@
    "div": "lem-markov-chain-conditional-mutual-information",
    "kind": "lem",
    "title": "Conditional mutual information along a Markov chain",
-   "external": false
+   "external": false,
+   "position": 52
   },
   {
    "id": "ids/entropy#lem-surprisal-chain-rule-reversed",
@@ -360,7 +465,8 @@
    "div": "lem-surprisal-chain-rule-reversed",
    "kind": "lem",
    "title": "Chain rule for surprisal with the conditioning reversed",
-   "external": false
+   "external": false,
+   "position": 18
   },
   {
    "id": "ids/entropy#thm-answer-information",
@@ -369,7 +475,8 @@
    "div": "thm-answer-information",
    "kind": "thm",
    "title": "The information in an answer is its entropy",
-   "external": false
+   "external": false,
+   "position": 44
   },
   {
    "id": "ids/entropy#thm-collision-entropy-at-most-entropy",
@@ -378,7 +485,8 @@
    "div": "thm-collision-entropy-at-most-entropy",
    "kind": "thm",
    "title": "The collision entropy is at most the Shannon entropy",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "ids/entropy#thm-conditional-entropy-average",
@@ -387,7 +495,8 @@
    "div": "thm-conditional-entropy-average",
    "kind": "thm",
    "title": "Conditional entropy as an average of entropies given a value",
-   "external": false
+   "external": false,
+   "position": 23
   },
   {
    "id": "ids/entropy#thm-conditional-entropy-iterated",
@@ -396,7 +505,8 @@
    "div": "thm-conditional-entropy-iterated",
    "kind": "thm",
    "title": "Conditional entropy as an iterated expectation",
-   "external": false
+   "external": false,
+   "position": 22
   },
   {
    "id": "ids/entropy#thm-conditional-mutual-information-nonnegative",
@@ -405,7 +515,8 @@
    "div": "thm-conditional-mutual-information-nonnegative",
    "kind": "thm",
    "title": "Conditional mutual information is nonnegative",
-   "external": false
+   "external": false,
+   "position": 50
   },
   {
    "id": "ids/entropy#thm-data-processing-inequality",
@@ -414,7 +525,8 @@
    "div": "thm-data-processing-inequality",
    "kind": "thm",
    "title": "Data processing inequality",
-   "external": false
+   "external": false,
+   "position": 53
   },
   {
    "id": "ids/entropy#thm-entropy-at-most-log-values",
@@ -423,7 +535,8 @@
    "div": "thm-entropy-at-most-log-values",
    "kind": "thm",
    "title": "Entropy is at most the logarithm of the number of values",
-   "external": false
+   "external": false,
+   "position": 35
   },
   {
    "id": "ids/entropy#thm-entropy-chain-rule",
@@ -432,7 +545,8 @@
    "div": "thm-entropy-chain-rule",
    "kind": "thm",
    "title": "Chain rule for entropy",
-   "external": false
+   "external": false,
+   "position": 24
   },
   {
    "id": "ids/entropy#thm-entropy-chain-rule-n",
@@ -441,7 +555,8 @@
    "div": "thm-entropy-chain-rule-n",
    "kind": "thm",
    "title": "Chain rule for entropy, many variables",
-   "external": false
+   "external": false,
+   "position": 47
   },
   {
    "id": "ids/entropy#thm-entropy-sum-decomposition",
@@ -450,7 +565,8 @@
    "div": "thm-entropy-sum-decomposition",
    "kind": "thm",
    "title": "Decomposition of the sum of entropies",
-   "external": false
+   "external": false,
+   "position": 31
   },
   {
    "id": "ids/entropy#thm-expected-probability-collision",
@@ -459,7 +575,8 @@
    "div": "thm-expected-probability-collision",
    "kind": "thm",
    "title": "The expected probability is the collision probability",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "ids/entropy#thm-kl-divergence-nonnegative",
@@ -468,7 +585,8 @@
    "div": "thm-kl-divergence-nonnegative",
    "kind": "thm",
    "title": "The divergence is nonnegative",
-   "external": false
+   "external": false,
+   "position": 34
   },
   {
    "id": "ids/entropy#thm-mutual-information-chain-rule",
@@ -477,7 +595,8 @@
    "div": "thm-mutual-information-chain-rule",
    "kind": "thm",
    "title": "Chain rule for mutual information",
-   "external": false
+   "external": false,
+   "position": 49
   },
   {
    "id": "ids/entropy#thm-mutual-information-joint-minus-conditionals",
@@ -486,7 +605,8 @@
    "div": "thm-mutual-information-joint-minus-conditionals",
    "kind": "thm",
    "title": "Mutual information from the conditional entropies",
-   "external": false
+   "external": false,
+   "position": 30
   },
   {
    "id": "ids/entropy#thm-mutual-information-kl",
@@ -495,7 +615,8 @@
    "div": "thm-mutual-information-kl",
    "kind": "thm",
    "title": "Mutual information as a divergence",
-   "external": false
+   "external": false,
+   "position": 33
   },
   {
    "id": "ids/entropy#thm-mutual-information-nonnegative",
@@ -504,7 +625,8 @@
    "div": "thm-mutual-information-nonnegative",
    "kind": "thm",
    "title": "Mutual information is nonnegative",
-   "external": false
+   "external": false,
+   "position": 36
   },
   {
    "id": "ids/entropy#thm-mutual-information-reduction",
@@ -513,7 +635,8 @@
    "div": "thm-mutual-information-reduction",
    "kind": "thm",
    "title": "Mutual information as a reduction in entropy",
-   "external": false
+   "external": false,
+   "position": 29
   },
   {
    "id": "ids/entropy#thm-mutual-information-self",
@@ -522,7 +645,8 @@
    "div": "thm-mutual-information-self",
    "kind": "thm",
    "title": "Mutual information of a variable with itself",
-   "external": false
+   "external": false,
+   "position": 38
   },
   {
    "id": "ids/entropy#thm-mutual-information-symmetric",
@@ -531,7 +655,8 @@
    "div": "thm-mutual-information-symmetric",
    "kind": "thm",
    "title": "Mutual information is symmetric",
-   "external": false
+   "external": false,
+   "position": 28
   },
   {
    "id": "ids/entropy#thm-perplexity-geometric-mean",
@@ -540,7 +665,8 @@
    "div": "thm-perplexity-geometric-mean",
    "kind": "thm",
    "title": "Perplexity is the probability-weighted geometric mean of the rarities",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "ids/entropy#thm-surprisal-chain-rule",
@@ -549,7 +675,8 @@
    "div": "thm-surprisal-chain-rule",
    "kind": "thm",
    "title": "Chain rule for surprisal",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "ids/entropy#thm-surprisal-chain-rule-n",
@@ -558,7 +685,8 @@
    "div": "thm-surprisal-chain-rule-n",
    "kind": "thm",
    "title": "Chain rule for surprisal, many variables",
-   "external": false
+   "external": false,
+   "position": 46
   },
   {
    "id": "ids/entropy#thm-surprisal-log-half",
@@ -567,7 +695,8 @@
    "div": "thm-surprisal-log-half",
    "kind": "thm",
    "title": "Surprisal as a logarithm to base one half",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "ids/entropy#thm-surprisal-log-rarity",
@@ -576,7 +705,8 @@
    "div": "thm-surprisal-log-rarity",
    "kind": "thm",
    "title": "Surprisal of a discrete value is the logarithm of the rarity",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "ids/entropy#thm-surprisal-log-rarity-continuous",
@@ -585,7 +715,8 @@
    "div": "thm-surprisal-log-rarity-continuous",
    "kind": "thm",
    "title": "Surprisal of a continuous value is the logarithm of the rarity",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "ids/entropy#thm-twice-mutual-information",
@@ -594,7 +725,8 @@
    "div": "thm-twice-mutual-information",
    "kind": "thm",
    "title": "Twice the mutual information",
-   "external": false
+   "external": false,
+   "position": 32
   },
   {
    "id": "ids/error-correcting-codes#def-block-code",
@@ -603,7 +735,8 @@
    "div": "def-block-code",
    "kind": "def",
    "title": "Block code",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/error-correcting-codes#def-hadamard-code",
@@ -612,7 +745,8 @@
    "div": "def-hadamard-code",
    "kind": "def",
    "title": "Hadamard code",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "ids/error-correcting-codes#def-hamming-distance",
@@ -621,7 +755,8 @@
    "div": "def-hamming-distance",
    "kind": "def",
    "title": "Hamming distance and minimum distance",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "ids/error-correcting-codes#def-linear-code",
@@ -630,7 +765,8 @@
    "div": "def-linear-code",
    "kind": "def",
    "title": "Linear code",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "ids/error-correcting-codes#def-locally-decodable",
@@ -639,7 +775,8 @@
    "div": "def-locally-decodable",
    "kind": "def",
    "title": "Locally decodable code",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "ids/error-correcting-codes#def-reed-solomon-code",
@@ -648,7 +785,8 @@
    "div": "def-reed-solomon-code",
    "kind": "def",
    "title": "Reed--Solomon code",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "ids/error-correcting-codes#def-weight",
@@ -657,7 +795,8 @@
    "div": "def-weight",
    "kind": "def",
    "title": "Weight",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "ids/error-correcting-codes#thm-distance-corrects-errors",
@@ -666,7 +805,8 @@
    "div": "thm-distance-corrects-errors",
    "kind": "thm",
    "title": "Minimum distance sets how many errors a code handles",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "ids/error-correcting-codes#thm-hadamard-distance",
@@ -675,7 +815,8 @@
    "div": "thm-hadamard-distance",
    "kind": "thm",
    "title": "Minimum distance of the Hadamard code",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "ids/error-correcting-codes#thm-hadamard-local-decoding",
@@ -684,7 +825,8 @@
    "div": "thm-hadamard-local-decoding",
    "kind": "thm",
    "title": "Two-query decoding of the Hadamard code",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "ids/error-correcting-codes#thm-reed-solomon-distance",
@@ -693,7 +835,8 @@
    "div": "thm-reed-solomon-distance",
    "kind": "thm",
    "title": "Reed--Solomon codes meet the Singleton bound",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "ids/error-correcting-codes#thm-singleton-bound",
@@ -702,7 +845,8 @@
    "div": "thm-singleton-bound",
    "kind": "thm",
    "title": "Singleton bound",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "ids/huffman-codes#def-huffman-code",
@@ -711,7 +855,8 @@
    "div": "def-huffman-code",
    "kind": "def",
    "title": "Huffman code",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "ids/huffman-codes#def-prefix-code",
@@ -720,7 +865,8 @@
    "div": "def-prefix-code",
    "kind": "def",
    "title": "Prefix code",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/huffman-codes#thm-huffman-entropy-bound",
@@ -729,7 +875,8 @@
    "div": "thm-huffman-entropy-bound",
    "kind": "thm",
    "title": "A Huffman code is within one bit of the entropy",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "ids/huffman-codes#thm-huffman-optimal",
@@ -738,7 +885,8 @@
    "div": "thm-huffman-optimal",
    "kind": "thm",
    "title": "Huffman codes are optimal",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "ids/huffman-codes#thm-huffman-prefix-code",
@@ -747,7 +895,8 @@
    "div": "thm-huffman-prefix-code",
    "kind": "thm",
    "title": "Huffman codes are prefix codes",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "ids/huffman-codes#thm-kraft-converse",
@@ -756,7 +905,8 @@
    "div": "thm-kraft-converse",
    "kind": "thm",
    "title": "Prefix codes exist for lengths that satisfy Kraft's inequality",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "ids/huffman-codes#thm-kraft-inequality",
@@ -765,7 +915,8 @@
    "div": "thm-kraft-inequality",
    "kind": "thm",
    "title": "Kraft's inequality",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "ids/kl-divergence#thm-maximum-likelihood-kl-divergence",
@@ -774,7 +925,8 @@
    "div": "thm-maximum-likelihood-kl-divergence",
    "kind": "thm",
    "title": "Maximum likelihood minimizes the divergence from the data",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/ldpc-codes#def-bit-flipping-decoder",
@@ -783,7 +935,8 @@
    "div": "def-bit-flipping-decoder",
    "kind": "def",
    "title": "Bit-flipping decoder",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "ids/ldpc-codes#def-ldpc-code",
@@ -792,7 +945,8 @@
    "div": "def-ldpc-code",
    "kind": "def",
    "title": "Regular low-density parity-check code",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/ldpc-codes#def-tanner-graph",
@@ -801,7 +955,8 @@
    "div": "def-tanner-graph",
    "kind": "def",
    "title": "Tanner graph",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "ids/ldpc-codes#thm-ldpc-rate",
@@ -810,7 +965,8 @@
    "div": "thm-ldpc-rate",
    "kind": "thm",
    "title": "The rate of a regular LDPC code",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "ids/min-entropy#def-min-entropy",
@@ -819,7 +975,8 @@
    "div": "def-min-entropy",
    "kind": "def",
    "title": "Min-entropy",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/min-entropy#thm-min-entropy-at-most-collision-entropy",
@@ -828,7 +985,8 @@
    "div": "thm-min-entropy-at-most-collision-entropy",
    "kind": "thm",
    "title": "The min-entropy is at most the collision entropy",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "ids/minimum-description-length#def-minimum-description-length",
@@ -837,7 +995,8 @@
    "div": "def-minimum-description-length",
    "kind": "def",
    "title": "Minimum description length principle",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "ids/minimum-description-length#def-two-part-description-length",
@@ -846,7 +1005,8 @@
    "div": "def-two-part-description-length",
    "kind": "def",
    "title": "Two-part description length",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/minimum-description-length#thm-minimum-description-length-maximum-likelihood",
@@ -855,7 +1015,8 @@
    "div": "thm-minimum-description-length-maximum-likelihood",
    "kind": "thm",
    "title": "Minimum description length and maximum likelihood",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "ids/perfect-secrecy#def-perfect-secrecy",
@@ -864,7 +1025,8 @@
    "div": "def-perfect-secrecy",
    "kind": "def",
    "title": "Perfect secrecy",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/perfect-secrecy#thm-perfect-secrecy-key-entropy",
@@ -873,7 +1035,8 @@
    "div": "thm-perfect-secrecy-key-entropy",
    "kind": "thm",
    "title": "Perfect secrecy needs a key with at least the entropy of the message",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "ids/reed-solomon-codes#def-list-decodable-code",
@@ -882,7 +1045,8 @@
    "div": "def-list-decodable-code",
    "kind": "def",
    "title": "List-decodable code",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/reed-solomon-codes#thm-reed-solomon-list-size",
@@ -891,7 +1055,8 @@
    "div": "thm-reed-solomon-list-size",
    "kind": "thm",
    "title": "A bound on the list size of a Reed--Solomon code",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "ids/source-coding#def-code",
@@ -900,7 +1065,8 @@
    "div": "def-code",
    "kind": "def",
    "title": "Binary code",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/source-coding#def-expected-length",
@@ -909,7 +1075,8 @@
    "div": "def-expected-length",
    "kind": "def",
    "title": "Expected length",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "ids/source-coding#def-uniquely-decodable",
@@ -918,7 +1085,8 @@
    "div": "def-uniquely-decodable",
    "kind": "def",
    "title": "Uniquely decodable code",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "ids/source-coding#thm-cross-entropy-decomposition",
@@ -927,7 +1095,8 @@
    "div": "thm-cross-entropy-decomposition",
    "kind": "thm",
    "title": "Cross-entropy is entropy plus divergence",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "ids/source-coding#thm-expected-length-sum",
@@ -936,7 +1105,8 @@
    "div": "thm-expected-length-sum",
    "kind": "thm",
    "title": "Expected length as a sum over values",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "ids/source-coding#thm-source-coding",
@@ -945,7 +1115,8 @@
    "div": "thm-source-coding",
    "kind": "thm",
    "title": "Source coding theorem",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "ids/source-coding#thm-wrong-code",
@@ -954,7 +1125,8 @@
    "div": "thm-wrong-code",
    "kind": "thm",
    "title": "The cost of coding with the wrong distribution",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "ids/stream-codes#def-arithmetic-code",
@@ -963,7 +1135,8 @@
    "div": "def-arithmetic-code",
    "kind": "def",
    "title": "Arithmetic code",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/stream-codes#def-lempel-ziv-code",
@@ -972,7 +1145,8 @@
    "div": "def-lempel-ziv-code",
    "kind": "def",
    "title": "Lempel--Ziv code",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "ids/stream-codes#def-lempel-ziv-parsing",
@@ -981,7 +1155,8 @@
    "div": "def-lempel-ziv-parsing",
    "kind": "def",
    "title": "Incremental parsing",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "ids/stream-codes#lem-arithmetic-interval",
@@ -990,7 +1165,8 @@
    "div": "lem-arithmetic-interval",
    "kind": "lem",
    "title": "The intervals of an arithmetic code",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "ids/stream-codes#thm-arithmetic-code-length",
@@ -999,7 +1175,8 @@
    "div": "thm-arithmetic-code-length",
    "kind": "thm",
    "title": "The expected length of an arithmetic code",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "ids/stream-codes#thm-arithmetic-prefix-code",
@@ -1008,7 +1185,8 @@
    "div": "thm-arithmetic-prefix-code",
    "kind": "thm",
    "title": "Arithmetic codes are prefix codes",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "ids/stream-codes#thm-lempel-ziv-optimality",
@@ -1017,7 +1195,8 @@
    "div": "thm-lempel-ziv-optimality",
    "kind": "thm",
    "title": "The Lempel--Ziv code reaches the entropy",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "ids/variational-inference#def-evidence-lower-bound",
@@ -1026,7 +1205,8 @@
    "div": "def-evidence-lower-bound",
    "kind": "def",
    "title": "Evidence lower bound (ELBO)",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "ids/variational-inference#thm-evidence-lower-bound-decomposition",
@@ -1035,7 +1215,8 @@
    "div": "thm-evidence-lower-bound-decomposition",
    "kind": "thm",
    "title": "The log evidence is the ELBO plus a divergence",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "lads/linear-algebra-bases#def-dimension",
