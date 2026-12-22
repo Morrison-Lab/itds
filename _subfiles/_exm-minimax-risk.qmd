@@ -1,0 +1,24 @@
+:::{#exm-minimax-risk}
+#### One estimator gives an upper bound on the minimax risk
+
+The [minimax risk](#def-minimax-risk) is at most the [worst-case mean squared error](#def-worst-case-mse) of any one [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator).
+For a coin with any [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads,
+the second estimator in @exm-worst-case-mse gives
+
+$$
+\minimaxriskf{\nobs}{\sb{0, 1}} \le \frac{1}{4 \paren{\sqrt{\nobs} + 1}^2}.
+$$ {#eq-exm-minimax-risk}
+
+With $16$ flips this [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) is $0.01$,
+the height of the dashed line in @fig-worst-case-mse.
+A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is harder to find,
+because it must hold for every estimator.
+The rest of this page proves lower bounds.
+
+For this problem,
+the [minimax risk](#def-minimax-risk) is known,
+and it is equal to the upper bound [@wikipedia_minimax_estimator].
+For most problems it is not known,
+and the methods below still give a lower bound.
+
+:::

@@ -1,0 +1,16 @@
+:::{#exm-many-coins-minimax-risk}
+#### The success probabilities of 20 treatments
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example evaluates two formulas -->
+
+A trial gives each of $k = 20$ treatments to its own group of $\nobs = 100$ patients,
+and all the results are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the $20$ success [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) by the $20$ observed fractions of successes.
+The [mean squared error](#def-mse-parameter-value) for the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $20$ probabilities is at most $20 / 400 = 0.05$.
+By @cor-many-coins-minimax-risk,
+every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a mean squared error of at least $\tfrac{3 \times 20}{256 \times 100} \approx 0.0023$ for some list of success probabilities.
+With $40$ treatments,
+twice as many patients per treatment are needed to keep both numbers the same.
+
+:::

@@ -63,6 +63,7 @@ website:
           - variational-inference.qmd
           - testing-two-distributions.qmd
           - fano-inequality.qmd
+          - minimax-lower-bounds.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/ids
@@ -95,6 +96,7 @@ website:
           - variational-inference.qmd
           - testing-two-distributions.qmd
           - fano-inequality.qmd
+          - minimax-lower-bounds.qmd
 
 callouty-theorem:
   thm:

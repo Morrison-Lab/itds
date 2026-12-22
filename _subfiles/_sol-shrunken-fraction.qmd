@@ -1,0 +1,35 @@
+:::{#sol-shrunken-fraction}
+
+<!-- check-literal-math-letters: ignore-file -->
+
+<!-- restated-ok: exm-worst-case-mse states this result -->
+
+We rewrite the difference $\eparam - \param$ as a sum of two terms over one [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator):
+
+$$
+\ba
+\eparam - \param
+&= \frac{H + \sqrt{\nobs} / 2 - \paren{\nobs + \sqrt{\nobs}} \param}{\nobs + \sqrt{\nobs}} && \text{(common denominator)} \\
+&= \frac{\devof{H}{\nobs \param} + \sqrt{\nobs} \devof{\tfrac{1}{2}}{\param}}{\nobs + \sqrt{\nobs}}. && \text{(group the terms)}
+\ea
+$$ {#eq-sol-shrunken-fraction-error}
+
+The number of heads $H$ is [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial),
+with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\nobs \param$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\nobs \param (1 - \param)$.
+So the first term of the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) has mean $0$.
+The second term is a constant,
+so the product of the two terms has mean $0$ too:
+
+$$
+\ba
+\MSEat{\param}{\eparam}
+&= \frac{\Expfc{\param}{\devof{H}{\nobs \param}^2} + \nobs \devof{\tfrac{1}{2}}{\param}^2}{\paren{\nobs + \sqrt{\nobs}}^2} && \text{(square, and take the mean)} \\
+&= \frac{\nobs \param (1 - \param) + \nobs \devof{\tfrac{1}{2}}{\param}^2}{\paren{\nobs + \sqrt{\nobs}}^2} && \text{(variance of } H \text{)} \\
+&= \frac{\nobs \paren{\param - \param^2 + \tfrac{1}{4} - \param + \param^2}}{\paren{\nobs + \sqrt{\nobs}}^2} && \text{(expand)} \\
+&= \frac{\nobs / 4}{\paren{\nobs + \sqrt{\nobs}}^2} && \text{(cancel)} \\
+&= \frac{\nobs / 4}{\nobs \paren{\sqrt{\nobs} + 1}^2} && \text{(factor out } \sqrt{\nobs} \text{)} \\
+&= \frac{1}{4 \paren{\sqrt{\nobs} + 1}^2}. && \text{(cancel } \nobs \text{)}
+\ea
+$$ {#eq-sol-shrunken-fraction}
+
+:::

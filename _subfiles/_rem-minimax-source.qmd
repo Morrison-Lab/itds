@@ -1,0 +1,15 @@
+:::{#rem-minimax-source}
+#### Sources, and more general forms
+
+Chapter 9 of @duchi2026information covers the same three methods for [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) on any set and for other kinds of error.
+Its Proposition 9.2.1 is the source of @lem-estimate-to-guess,
+and its [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) (9.3.3) and Proposition 9.4.3 correspond to @thm-le-cam and @thm-fano-minimax.
+Its [Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 9.5.2 and the simpler form (9.5.3) correspond to @thm-assouad.
+Its Example 9.3.1 finds a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for one coin.
+
+A lower bound on the [minimax risk](#def-minimax-risk) is about the hardest value of the parameter,
+not about every value.
+The [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) that is always $\tfrac{1}{2}$ has no error for a fair coin,
+and it has a [worst-case mean squared error](#def-worst-case-mse) of $\tfrac{1}{4}$ over all coins.
+
+:::

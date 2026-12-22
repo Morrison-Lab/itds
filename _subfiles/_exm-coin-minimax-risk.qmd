@@ -1,0 +1,77 @@
+:::{#exm-coin-minimax-risk}
+#### Accuracy that no estimator can beat
+
+@fig-coin-minimax-risk shows both sides of @cor-coin-minimax-risk as errors on the scale of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads,
+by taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root).
+With $\nobs = 100$ flips,
+the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) has a [root mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-rmse) of at most $\sqrt{1 / 400} = 0.05$.
+Every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a root mean squared error of at least $\sqrt{3 / 25600} \approx 0.011$ for some coin.
+Both numbers are halved
+when the number of flips is multiplied by $4$.
+So the [worst-case mean squared error](#def-worst-case-mse) of the fraction of heads falls as fast as that of any estimator,
+apart from a constant factor.
+
+::: {#fig-coin-minimax-risk fig-alt="Root mean squared error against the number of flips, both on logarithmic scales, from 3 to 10000 flips.
+Two parallel straight lines fall from left to right, and the solid line is above the dashed one.
+The solid line falls from about 0.29 to 0.005.
+The dashed line falls from about 0.06 to 0.001.
+The region between the lines is shaded."}
+
+```{r}
+#| label: coin-minimax-risk
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# worst-case root mean squared error: fraction of heads, and the lower bound
+n_flips <- 10^seq(log10(3), 4, length.out = 200)
+rmse_fraction <- sqrt(1 / (4 * n_flips))
+rmse_bound <- sqrt(3 / (256 * n_flips))
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = n_flips,
+  y = rmse_fraction,
+  type = "n",
+  log = "xy",
+  xaxt = "n",
+  yaxt = "n",
+  ylim = c(0.001, 0.3),
+  xlab = "Number of flips",
+  ylab = ""
+)
+title(ylab = "Root mean squared error", line = 3.8)
+ticks <- c(3, 10, 100, 1000, 10000)
+axis(
+  side = 1,
+  at = ticks,
+  labels = format(ticks, scientific = FALSE, trim = TRUE)
+)
+axis(side = 2, at = c(0.001, 0.01, 0.1), labels = c("0.001", "0.01", "0.1"))
+polygon(
+  x = c(n_flips, rev(n_flips)),
+  y = c(rmse_fraction, rev(rmse_bound)),
+  col = "#DDDDDD",
+  border = NA
+)
+lines(x = n_flips, y = rmse_fraction, lwd = 2, col = "#0072B2")
+lines(x = n_flips, y = rmse_bound, lwd = 2, lty = 2, col = "#D55E00")
+box()
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("fraction of heads", "lower bound")
+)
+par(old_par)
+```
+
+[Square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [worst-case mean squared error](#def-worst-case-mse) of the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) and of the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [minimax risk](#def-minimax-risk).
+The square root of the minimax risk is in the shaded region.
+:::
+
+:::

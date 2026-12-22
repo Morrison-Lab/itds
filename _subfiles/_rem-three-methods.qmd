@@ -1,0 +1,22 @@
+:::{#rem-three-methods}
+#### Choosing among the three methods
+
+- [Le Cam's method](#thm-le-cam) compares two values of the parameter.
+  It is the simplest,
+  and it often suffices
+  when the parameter is one number.
+- [Fano's method](#thm-fano-minimax) compares many values.
+  It is useful
+  when the difficulty is to find which one of many possibilities is true.
+- [Assouad's method](#thm-assouad) changes one component at a time.
+  It is useful
+  when every entry of a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is unknown.
+
+In each method,
+we choose the [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) $\change$.
+A large $\change$ makes the [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) of each wrong [guess](fano-inequality.qmd#def-guess) larger,
+and it also makes the [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) differ more,
+so wrong guesses are less frequent.
+@exr-le-cam-separation finds the best choice for one coin.
+
+:::

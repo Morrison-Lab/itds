@@ -1,0 +1,15 @@
+:::{#exr-le-cam-separation}
+#### The best distance for Le Cam's method
+
+Let $\change$ be a positive number that is at most $\tfrac{1}{4}$,
+and suppose that the coin is flipped at least $6$ times.
+In the proof of @cor-coin-minimax-risk,
+the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) from @thm-le-cam is at least
+
+$$
+\frac{\change^2}{8} \paren{1 - \change \sqrt{\tfrac{4 \nobs}{3}}}.
+$$ {#eq-exr-le-cam-separation}
+
+Find the largest lower bound that @eq-exr-le-cam-separation gives.
+
+:::

@@ -1,0 +1,55 @@
+:::{#lem-estimate-to-guess}
+#### An accurate estimator gives an accurate guess
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\param_1, \ldots, \param_m$ be values in the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) $\Paramspace$.
+Suppose that the [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) $\norm{\param_x - \param_z}$ between every two of them is at least a positive number $\change$.
+Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $\set{1, \ldots, m}$,
+and given $X = x$, let the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ be computed from $\nobs$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from $p_{\param_x}$.
+Let $\est{X}$ be the number of the value nearest to $\eparam$,
+or the smallest such number
+if there is a tie.
+The average [mean squared error](#def-mse-parameter-value) of the estimator is at least $\change^2 / 4$ times the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\Prf{\est{X} \ne X}$ that this [guess](fano-inequality.qmd#def-guess) is wrong,
+and the [worst-case mean squared error](#def-worst-case-mse) is at least the average:
+
+$$
+\maxMSE{\eparam}
+\ge \avgto{x}{m} \MSEat{\param_x}{\eparam}
+\ge \frac{\change^2}{4} \Prf{\est{X} \ne X}.
+$$ {#eq-estimate-to-guess}
+
+:::
+
+::: proof
+
+The [worst-case mean squared error](#def-worst-case-mse) is at least each of the $m$ values $\MSEat{\param_x}{\eparam}$,
+so it is at least their average.
+This fact proves the first [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+
+For the second,
+suppose that the true number is $X = x$,
+and that the [guess](fano-inequality.qmd#def-guess) is a different number $\est{X} = z$.
+Then
+
+$$
+\ba
+\change
+&\le \norm{\param_x - \param_z} && \text{(distance between two of the values)} \\
+&\le \norm{\param_x - \eparam} + \norm{\eparam - \param_z} && \text{(triangle inequality)} \\
+&\le 2 \norm{\eparam - \param_x}. && \text{(} \param_z \text{ is at least as near as } \param_x \text{)}
+\ea
+$$ {#eq-estimate-to-guess-distance}
+
+The second step is the [triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-triangle-inequality).
+So whenever the guess is wrong,
+$\normsq{\eparam - \param_x}$ is at least $\change^2 / 4$.
+Taking the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
+
+$$
+\MSEat{\param_x}{\eparam} \ge \frac{\change^2}{4} \condPr{\est{X} \ne x}{X = x}.
+$$ {#eq-estimate-to-guess-one}
+
+The average of the right side over $x$ is $\tfrac{\change^2}{4} \Prf{\est{X} \ne X}$.
+
+:::

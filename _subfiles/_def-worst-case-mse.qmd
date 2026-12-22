@@ -1,0 +1,10 @@
+:::{#def-worst-case-mse}
+#### Worst-case mean squared error
+
+The **worst-case mean squared error** of an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ is the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) of its [mean squared error](#def-mse-parameter-value) over the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) $\Paramspace$ [@duchi2026information, section 9.1]:
+
+$$
+\maxMSE{\eparam} \eqdef \sup_{\param \in \Paramspace} \MSEat{\param}{\eparam}.
+$$ {#eq-worst-case-mse}
+
+:::

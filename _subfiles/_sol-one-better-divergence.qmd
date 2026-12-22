@@ -1,0 +1,40 @@
+:::{#sol-one-better-divergence}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- restated-ok: this inequality is one step toward exr-one-better-treatment -->
+
+The results of the treatments are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is a sum with one term for each treatment.
+The term is zero for every treatment other than $x$ and $z$,
+because its results have the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) under $p_x$ and $p_z$.
+Treatment $x$ adds the divergence from a coin with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2} + \smallconst$ to a fair coin,
+and treatment $z$ adds the divergence in the other order.
+In [nats](entropy.qmd#def-nat),
+these two terms are
+
+$$
+\ba
+\kldivf{p_x}{p_z}
+&= \paren{\tfrac{1}{2} + \smallconst} \lnf{\frac{1/2 + \smallconst}{1/2}} + \paren{\tfrac{1}{2} - \smallconst} \lnf{\frac{1/2 - \smallconst}{1/2}} \\
+&\quad + \tfrac{1}{2} \lnf{\frac{1/2}{1/2 + \smallconst}} + \tfrac{1}{2} \lnf{\frac{1/2}{1/2 - \smallconst}}. && \text{(definition)}
+\ea
+$$ {#eq-sol-one-better-divergence-terms}
+
+The [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in the second line are the negatives of those in the first,
+so
+
+$$
+\ba
+\kldivf{p_x}{p_z}
+&= \smallconst \lnf{\frac{1/2 + \smallconst}{1/2}} - \smallconst \lnf{\frac{1/2 - \smallconst}{1/2}} && \text{(collect the terms)} \\
+&= \smallconst \lnf{\frac{1 + 2 \smallconst}{1 - 2 \smallconst}} && \text{(difference of logarithms)} \\
+&\le \smallconst \paren{\frac{1 + 2 \smallconst}{1 - 2 \smallconst} - 1} && \text{(} \ln t \le t - 1 \text{)} \\
+&= \frac{4 \smallconst^2}{1 - 2 \smallconst} && \text{(common denominator)} \\
+&\le 8 \smallconst^2. && \text{(} \smallconst \text{ is at most } \tfrac{1}{4} \text{)}
+\ea
+$$ {#eq-sol-one-better-divergence}
+
+One nat is less than $1.5$ [bits](entropy.qmd#def-bit),
+so $8 \smallconst^2$ nats are less than $12 \smallconst^2$ bits.
+
+:::

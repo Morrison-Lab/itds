@@ -1,0 +1,50 @@
+:::{#thm-le-cam}
+#### Le Cam's method: the minimax risk is large if two similar distributions have distant parameters
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\param_1$ and $\param_2$ be two values in the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) $\Paramspace$,
+at a [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) $\norm{\param_1 - \param_2}$ of at least a positive number $\change$.
+Suppose that every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under $p_{\param_1}$ also has positive probability under $p_{\param_2}$.
+With the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [nats](entropy.qmd#def-nat),
+every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ from $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) has average [mean squared error](#def-mse-parameter-value)
+
+$$
+\ba
+&\tfrac{1}{2} \MSEat{\param_1}{\eparam} + \tfrac{1}{2} \MSEat{\param_2}{\eparam} \\
+&\quad \ge \frac{\change^2}{8} \paren{1 - \sqrt{\tfrac{\nobs}{2} \kldivf{p_{\param_1}}{p_{\param_2}}}}.
+\ea
+$$ {#eq-le-cam}
+
+The [minimax risk](#def-minimax-risk) $\minimaxriskf{\nobs}{\Paramspace}$ is at least the right side too.
+
+:::
+
+::: proof
+
+Apply @lem-estimate-to-guess with $m = 2$.
+The [guess](fano-inequality.qmd#def-guess) $\est{X}$ depends only on the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
+so it is a [test between](testing-two-distributions.qmd#def-two-distribution-test) the [$\nobs$-fold products](testing-two-distributions.qmd#def-n-fold-mass-function) of $p_{\param_1}$ and $p_{\param_2}$.
+We call this [test](testing-two-distributions.qmd#def-two-distribution-test) $\hyptest$.
+It chooses the first [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution)
+when $\est{X} = 1$,
+and the second one
+when $\est{X} = 2$.
+Each value of $X$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2}$,
+so the guess is wrong with half of the [total error](testing-two-distributions.qmd#def-total-testing-error) of this test:
+
+$$
+\ba
+\Prf{\est{X} \ne X}
+&= \tfrac{1}{2} \hyptesterrf{\iidpmf{p_{\param_1}}{\nobs}}{\iidpmf{p_{\param_2}}{\nobs}}{\hyptest} && \text{(average over } X \text{)} \\
+&\ge \tfrac{1}{2} \paren{1 - \sqrt{\tfrac{\nobs}{2} \kldivf{p_{\param_1}}{p_{\param_2}}}}. && \text{(a small divergence)}
+\ea
+$$ {#eq-le-cam-proof}
+
+The second step is the [lower bound on the total error of a test from many observations](testing-two-distributions.qmd#thm-testing-sample-size).
+With the factor $\change^2 / 4$ from @lem-estimate-to-guess,
+we get @eq-le-cam.
+The [worst-case mean squared error](#def-worst-case-mse) of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is at least the average on the left,
+so the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) over estimators is at least the right side.
+
+:::
