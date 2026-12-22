@@ -1,0 +1,173 @@
+---
+title: "Differential privacy"
+format:
+  html: default
+  revealjs:
+    output-file: differential-privacy-slides.html
+  pdf:
+    output-file: differential-privacy-handout.pdf
+    number-sections: true
+  docx:
+    output-file: differential-privacy.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+A published number can reveal something about one person in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+[Differential privacy](#def-differential-privacy) requires that the published output has nearly the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution)
+when one person's reply changes.
+So an output that depends on the sample must be partly [random](https://morrison-lab.github.io/pds/notation.html#def-random).
+For the two [mechanisms](#def-mechanism) on this page,
+more privacy gives a less accurate result.
+Privacy also gives an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the outputs for two similar samples,
+and on the [information](entropy.qmd#def-mutual-information) that the output contains about the sample.
+So a [test](testing-two-distributions.qmd#def-two-distribution-test) that uses private replies needs more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+so divergences are in [nats](entropy.qmd#def-nat).
+
+# Defining privacy {#sec-privacy-definition}
+
+<!-- No slidebreak here: the heading shares its slide with the def-neighboring-samples div. -->
+
+{{< include ids/_subfiles/_def-neighboring-samples.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-neighboring-samples.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-mechanism.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-differential-privacy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-exact-count.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-private-values.qmd >}}
+
+# Random reports {#sec-randomized-response}
+
+<!-- No slidebreak here: the heading shares its slide with the def-randomized-response div. -->
+
+{{< include ids/_subfiles/_def-randomized-response.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-randomized-response-private.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-randomized-response-coins.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-randomized-response-estimate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-randomized-response-estimate.qmd >}}
+
+# A random change to a published number {#sec-laplace-mechanism}
+
+<!-- No slidebreak here: the heading shares its slide with the def-global-sensitivity div. -->
+
+{{< include ids/_subfiles/_def-global-sensitivity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-global-sensitivity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-laplace-mechanism.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-laplace-mechanism-private.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-laplace-mechanism.qmd >}}
+
+# Using a private output, and using the data again {#sec-privacy-composition}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-post-processing div. -->
+
+{{< include ids/_subfiles/_thm-post-processing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-composition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-composition.qmd >}}
+
+# Limits on the information in a private output {#sec-privacy-information}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-private-testing div. -->
+
+{{< include ids/_subfiles/_thm-private-testing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-private-testing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-private-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-private-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-private-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-private-selection-gap.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-private-selection-gap.qmd >}}
+
+# The cost of private reports {#sec-local-privacy}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-local-privacy-contraction div. -->
+
+{{< include ids/_subfiles/_thm-local-privacy-contraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-local-privacy-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-local-privacy-sample-size.qmd >}}
+
+# Sources and exercises {#sec-privacy-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-privacy-sources div. -->
+
+{{< include ids/_subfiles/_rem-privacy-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-private-odds.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-private-odds.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

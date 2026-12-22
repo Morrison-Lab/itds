@@ -1,0 +1,79 @@
+:::{#exm-laplace-mechanism}
+#### A researcher who holds the true replies can publish a more accurate number
+
+<!-- check-literal-math-letters: ignore-file -->
+
+A researcher has the true replies of the $236$ students in @exm-exact-count,
+and publishes the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of smokers through the [Laplace mechanism](#def-laplace-mechanism).
+The [global sensitivity](#def-global-sensitivity) of the proportion is $1 / 236$.
+For $\privparam = \lnf{3}$, the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the published number is
+
+$$
+\frac{\sqrt{2}}{236 \lnf{3}} \approx 0.0055.
+$$ {#eq-laplace-mechanism-example}
+
+With [randomized response](#def-randomized-response) and the same $\privparam$, the standard deviation of the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is $0.056$,
+about ten times as large (@exm-randomized-response-estimate).
+But randomized response also hides the true replies from the researcher.
+
+@fig-privacy-noise compares the two for other values of $\privparam$.
+The dotted line shows the error that is present without any privacy.
+In a large [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) where $20\%$ smoke,
+the proportion of smokers among $236$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) draws has standard deviation $0.026$.
+
+::: {#fig-privacy-noise fig-alt="Two falling curves of standard deviation against the privacy parameter from 0.25 to 4, with a logarithmic vertical axis.
+A solid line for the private reports falls from about 0.26 to 0.009.
+A dashed line for the published number falls from about 0.024 to 0.0015, and is below the solid line everywhere.
+A dotted horizontal line for the sampling error is at 0.026."}
+
+```{r}
+#| label: privacy-noise
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.4
+# standard deviation added by two private mechanisms, for 236 students
+students <- 236
+privacy <- seq(0.25, 4, by = 0.01)
+curves <- cbind(
+  sqrt(exp(privacy) / students) / (exp(privacy) - 1),
+  sqrt(2) / (students * privacy)
+)
+line_colors <- c("#D55E00", "#0072B2", "black")
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = privacy,
+  y = curves,
+  type = "l",
+  log = "y",
+  lty = 1:2,
+  lwd = 2,
+  col = line_colors[1:2],
+  ylim = c(0.001, 0.5),
+  yaxt = "n",
+  xlab = "Privacy parameter",
+  ylab = ""
+)
+axis(2, at = c(0.001, 0.01, 0.1), labels = c("0.001", "0.01", "0.1"))
+title(ylab = "Standard deviation", line = 4)
+abline(h = sqrt(0.2 * 0.8 / students), lty = 3, lwd = 2)
+legend(
+  "top",
+  legend = c("randomized response", "Laplace mechanism", "random sampling"),
+  col = line_colors,
+  lty = 1:3,
+  lwd = 2,
+  horiz = TRUE,
+  bty = "n",
+  inset = c(0, -0.13),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+[Standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) that each [mechanism](#def-mechanism) adds to the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of smokers among $236$ students.
+The dotted line is the standard deviation of the proportion among $236$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) draws
+from a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) where $20\%$ smoke.
+:::
+
+:::

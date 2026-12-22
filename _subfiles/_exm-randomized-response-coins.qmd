@@ -1,0 +1,21 @@
+:::{#exm-randomized-response-coins}
+#### Two coin flips give a privacy parameter of $\lnf{3}$
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example computes one number -->
+
+Each person flips a fair coin in secret.
+If it shows heads,
+then the person gives the true reply.
+If it shows tails,
+then the person flips again,
+and reports yes for heads and no for tails.
+
+The report is the true reply with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2 + 1/4 = 3/4$.
+This survey uses [randomized response](#def-randomized-response) with $e^{\privparam} / (1 + e^{\privparam}) = 3/4$.
+The solution is $\privparam = \lnf{3} \approx 1.10$.
+
+A report of yes does not prove that the true reply is yes,
+because a person whose true reply is no reports yes with probability $1/4$.
+
+:::

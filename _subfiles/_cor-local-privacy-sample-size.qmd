@@ -1,0 +1,39 @@
+:::{#cor-local-privacy-sample-size}
+#### A test from private reports requires a minimum number of people
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In the setting of @thm-local-privacy-contraction,
+let $p$ and $q$ be different.
+Let $\nobs$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) all come from $p$ or all come from $q$.
+Each person gives one report through $M$,
+and the reports are also independent.
+Suppose that a [test](testing-two-distributions.qmd#def-two-distribution-test) uses the reports to choose between $p$ and $q$,
+and has [total error](testing-two-distributions.qmd#def-total-testing-error) at most $1/2$.
+Then the number of people has the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound)
+
+$$
+\nobs \ge \frac{1}{\powf{e^{\privparam} - 1}{2} \, \tvdistf{p}{q}^2}.
+$$ {#eq-local-privacy-sample-size}
+
+:::
+
+::: proof
+
+The smaller of the two [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is at most half of their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
+The [total error](testing-two-distributions.qmd#def-total-testing-error) does not change when we exchange $p$ and $q$
+and also exchange the two choices of the [test](testing-two-distributions.qmd#def-two-distribution-test),
+so we can suppose that $\kldivf{p_M}{q_M}$ is the smaller one.
+By the [theorem on small divergences and total error](testing-two-distributions.qmd#thm-testing-sample-size),
+the total error is at least
+
+$$
+1 - \sqrt{\tfrac{\nobs}{2} \kldivf{p_M}{q_M}}
+\ge 1 - \tfrac{1}{2} \sqrt{\nobs} \paren{e^{\privparam} - 1} \tvdistf{p}{q}.
+$$ {#eq-local-privacy-sample-size-proof}
+
+If the total error is at most $1/2$,
+then the subtracted term is at least $1/2$.
+We solve for $\nobs$.
+
+:::

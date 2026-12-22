@@ -1,0 +1,35 @@
+:::{#thm-laplace-mechanism-private}
+#### The Laplace mechanism is differentially private
+
+<!-- check-literal-math-letters: ignore-file -->
+
+The [Laplace mechanism](#def-laplace-mechanism) $M$ is [$\privparam$-differentially private](#def-differential-privacy).
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of its output are
+
+$$
+\E{M(s)} = f(s) \quad \text{and} \quad \Var{M(s)} = \frac{2 \globsensf{f}^2}{\privparam^2}.
+$$ {#eq-laplace-mechanism-moments}
+
+:::
+
+::: proof
+
+Let $\beta = \globsensf{f} / \privparam$.
+The [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $M(s)$ is $p_s(y) = \frac{1}{2 \beta} \expf{-\abs{y - f(s)} / \beta}$.
+Let $s$ and $s'$ be [neighboring samples](#def-neighboring-samples).
+Then
+
+$$
+\ba
+\frac{p_s(y)}{p_{s'}(y)}
+&= \expf{\frac{\abs{y - f(s')} - \abs{y - f(s)}}{\beta}} && \text{(density)} \\
+&\le \expf{\frac{\abs{f(s) - f(s')}}{\beta}} && \text{(triangle inequality)} \\
+&\le \expf{\frac{\globsensf{f}}{\beta}} = e^{\privparam}. && \text{(sensitivity)}
+\ea
+$$ {#eq-laplace-mechanism-proof}
+
+The second line uses the [triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-triangle-inequality).
+@lem-private-values gives the first claim.
+The second claim follows from the [formulas for the mean and the variance of a Laplace variable](https://morrison-lab.github.io/pds/distributions.html#thm-laplace-moments).
+
+:::

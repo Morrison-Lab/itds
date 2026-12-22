@@ -1,0 +1,25 @@
+:::{#def-randomized-response}
+#### Randomized response
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- def-lhs-ok: the procedure has a name, and its symbols are defined in the sentence -->
+<!-- check-example-placement: allow: the example follows the theorem that this procedure is private -->
+
+Let $\privparam$ be a positive number.
+Let $x_1, \ldots, x_{\nobs}$ be the true replies of $\nobs$ people to a question,
+with $1$ for yes and $0$ for no.
+In **randomized response**,
+person $i$ does not tell the true reply $x_i$,
+but gives a [random](https://morrison-lab.github.io/pds/notation.html#def-random) report
+
+$$
+Z_i \eqdef \begin{cases}
+x_i & \text{with probability } \dfrac{e^{\privparam}}{1 + e^{\privparam}} \\[2ex]
+1 - x_i & \text{with probability } \dfrac{1}{1 + e^{\privparam}}.
+\end{cases}
+$$ {#eq-randomized-response}
+
+The reports of different people are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [@wikipedia_randomized_response;
+@duchi2026information, example 8.1.1].
+
+:::

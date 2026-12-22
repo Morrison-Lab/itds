@@ -1,0 +1,32 @@
+:::{#thm-randomized-response-private}
+#### Randomized response is differentially private
+
+<!-- check-literal-math-letters: ignore-file -->
+
+The [mechanism](#def-mechanism) that takes the true replies
+and gives the reports $(Z_1, \ldots, Z_{\nobs})$ of [randomized response](#def-randomized-response)
+is [$\privparam$-differentially private](#def-differential-privacy).
+Its privacy parameter is the number in @eq-randomized-response:
+if $M(s) = (Z_1, \ldots, Z_{\nobs})$,
+then for every two [neighboring samples](#def-neighboring-samples) $s$ and $s'$ and every [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$,
+
+$$
+\Prf{M(s) \in A} \le e^{\privparam} \, \Prf{M(s') \in A}.
+$$ {#eq-randomized-response-private}
+
+:::
+
+::: proof
+
+Let $p_s$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of the reports when the true replies are $s$.
+The reports are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so $p_s(z_1, \ldots, z_{\nobs})$ is a product of $\nobs$ factors.
+Factor $i$ depends only on $x_i$ and $z_i$.
+
+Let $s$ and $s'$ be [neighboring samples](#def-neighboring-samples).
+At most one factor differs between $p_s$ and $p_{s'}$.
+This factor is either $e^{\privparam} / (1 + e^{\privparam})$ or $1 / (1 + e^{\privparam})$,
+so the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two products is at most $e^{\privparam}$.
+@lem-private-values gives the result.
+
+:::

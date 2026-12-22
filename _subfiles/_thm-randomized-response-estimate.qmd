@@ -1,0 +1,62 @@
+:::{#thm-randomized-response-estimate}
+#### The true proportion has an unbiased estimator that uses only the reports
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $m$ be the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of the true replies $x_1, \ldots, x_{\nobs}$ that are yes.
+Let $\bar{Z}$ be the proportion of the reports of [randomized response](#def-randomized-response) that are yes,
+and let
+
+$$
+\est{m} = \frac{\paren{1 + e^{\privparam}} \bar{Z} - 1}{e^{\privparam} - 1}.
+$$ {#eq-randomized-response-estimate}
+
+The true replies are fixed,
+and only the reports are [random](https://morrison-lab.github.io/pds/notation.html#def-random).
+Then the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\est{m}$ is [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) for $m$,
+and its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is
+
+$$
+\Var{\est{m}} = \frac{e^{\privparam}}{\nobs \powf{e^{\privparam} - 1}{2}}.
+$$ {#eq-randomized-response-variance}
+
+:::
+
+::: proof
+
+Let $r = e^{\privparam} / (1 + e^{\privparam})$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a report is true.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Z_i$ is $r$ if $x_i = 1$ and $1 - r$ if $x_i = 0$.
+One formula covers both values of $x_i$:
+
+$$
+\E{Z_i} = 1 - r + (2r - 1) x_i.
+$$ {#eq-randomized-response-mean}
+
+The average over the $\nobs$ people is $\E{\bar{Z}} = 1 - r + (2r - 1) m$.
+The definition of $r$ gives
+
+$$
+1 - r = \frac{1}{1 + e^{\privparam}}
+\quad \text{and} \quad
+2r - 1 = \frac{e^{\privparam} - 1}{1 + e^{\privparam}}.
+$$ {#eq-randomized-response-r}
+
+With these two formulas, @eq-randomized-response-estimate becomes
+
+$$
+\est{m} = \frac{\bar{Z} - (1 - r)}{2r - 1}.
+$$ {#eq-randomized-response-debias}
+
+The mean of the right side is $m$.
+
+Each $Z_i$ has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $r (1 - r)$.
+The reports are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so [their variances add](https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-sum-indpt):
+
+$$
+\Var{\est{m}}
+= \frac{r (1 - r)}{\nobs (2r - 1)^2}
+= \frac{e^{\privparam}}{\nobs \powf{e^{\privparam} - 1}{2}}.
+$$ {#eq-randomized-response-variance-proof}
+
+:::

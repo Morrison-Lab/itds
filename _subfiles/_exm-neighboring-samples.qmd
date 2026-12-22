@@ -1,0 +1,14 @@
+:::{#exm-neighboring-samples}
+#### One student changes a reply
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares two short tuples -->
+
+Four students say whether they smoke.
+We record $1$ for yes and $0$ for no.
+The [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $(1, 0, 0, 1)$ and $(1, 0, 1, 1)$ are [neighboring samples](#def-neighboring-samples),
+because only the third student's reply differs.
+The samples $(1, 0, 0, 1)$ and $(0, 1, 0, 1)$ are not,
+because two replies differ.
+
+:::

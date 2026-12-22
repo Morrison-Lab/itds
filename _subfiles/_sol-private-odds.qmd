@@ -1,0 +1,19 @@
+:::{#sol-private-odds}
+
+<!-- restated-ok: the exercise already states the result -->
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $p_s(y)$ and $p_{s'}(y)$ be the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the output $y$ for the two [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+The output $y$ is possible for one of the samples,
+so by @lem-private-values it is possible for both.
+By [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes), the [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of $s$ after seeing $y$ are
+
+$$
+\frac{w \, p_s(y)}{(1 - w) \, p_{s'}(y)}.
+$$ {#eq-sol-private-odds}
+
+The odds before are $w / (1 - w)$.
+By @lem-private-values, the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_s(y) / p_{s'}(y)$ is at most $e^{\privparam}$ [@duchi2026information, proposition 8.1.6].
+
+:::

@@ -1,0 +1,36 @@
+:::{#thm-composition}
+#### The privacy parameters of two mechanisms add
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $M_1$ and $M_2$ be [mechanisms](#def-mechanism) that are [differentially private](#def-differential-privacy) with parameters $\privparam_1$ and $\privparam_2$.
+Suppose that for each [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $s$ the outputs $M_1(s)$ and $M_2(s)$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+Suppose also that both outputs have [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) or both have [densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf),
+and that these satisfy @eq-private-values with $\privparam_1$ for $M_1$ and $\privparam_2$ for $M_2$.
+Then the mechanism $M(s) = (M_1(s), M_2(s))$ is differentially private,
+and its parameter is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two parameters.
+Its mass function or density satisfies @eq-private-values with this sum,
+and every two [neighboring samples](#def-neighboring-samples) $s$ and $s'$ and every [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ satisfy
+
+$$
+\Prf{M(s) \in A} \le e^{\privparam_1 + \privparam_2} \, \Prf{M(s') \in A}.
+$$ {#eq-composition}
+
+:::
+
+::: proof
+
+Let $p_s$ and $q_s$ be the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) or [densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $M_1(s)$ and $M_2(s)$.
+The outputs are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so the pair has the mass function or density $p_s(y) q_s(z)$.
+For [neighboring samples](#def-neighboring-samples) $s$ and $s'$,
+
+$$
+p_s(y) q_s(z)
+\le e^{\privparam_1} p_{s'}(y) \, e^{\privparam_2} q_{s'}(z)
+= e^{\privparam_1 + \privparam_2} p_{s'}(y) q_{s'}(z).
+$$ {#eq-composition-proof}
+
+@lem-private-values gives the result.
+
+:::

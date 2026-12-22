@@ -1,0 +1,19 @@
+:::{#def-differential-privacy}
+#### Differential privacy
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- def-lhs-ok: the property has a name and no symbol -->
+
+Let $\privparam > 0$.
+A [mechanism](#def-mechanism) $M$ is **$\privparam$-differentially private**
+if every two [neighboring samples](#def-neighboring-samples) $s$ and $s'$
+and every [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ about the output satisfy
+
+$$
+\Prf{M(s) \in A} \le e^{\privparam} \, \Prf{M(s') \in A}.
+$$ {#eq-differential-privacy}
+
+The number $\privparam$ is the privacy parameter [@wikipedia_differential_privacy;
+@duchi2026information, definition 8.1].
+
+:::

@@ -1,0 +1,74 @@
+:::{#thm-local-privacy-contraction}
+#### The divergence between private reports has an upper bound that uses the total variation distance
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- check-example-placement: allow: the corollary after this theorem has the example -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+Let $M$ be an [$\privparam$-differentially private](#def-differential-privacy) [mechanism](#def-mechanism) for a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
+with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) possible outputs.
+Let $p_M$ and $q_M$ be the mass functions of its output
+when the observation comes from $p$ and from $q$.
+Then the [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between $p_M$ and $q_M$ have an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) that uses the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between $p$ and $q$:
+
+$$
+\ba
+&\kldivf{p_M}{q_M} + \kldivf{q_M}{p_M} \\
+&\quad \le \powf{e^{\privparam} - 1}{2} \, \tvdistf{p}{q}^2.
+\ea
+$$ {#eq-local-privacy-contraction}
+
+:::
+
+::: proof
+
+Let $v_x(y)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the output $y$ when the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is $x$.
+We leave out each output that has probability zero for every $x$.
+By @lem-private-values, every other output has positive probability for every $x$.
+Fix $y$, let $c$ be the smallest of the numbers $v_1(y), \ldots, v_K(y)$,
+and let $d(x) = p(x) - q(x)$.
+Then $c > 0$.
+Two [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of one observation are always [neighboring samples](#def-neighboring-samples),
+so @lem-private-values gives $v_x(y) - c \le \paren{e^{\privparam} - 1} c$ for every $x$.
+
+The numbers $d(x)$ add to zero,
+so we can subtract $c$ from each $v_x(y)$:
+
+$$
+p_M(y) - q_M(y) = \sumto{x}{K} d(x) v_x(y) = \sumto{x}{K} d(x) \paren{v_x(y) - c}.
+$$ {#eq-local-privacy-difference}
+
+[The absolute values of the numbers $d(x)$ add to](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum) $2 \tvdistf{p}{q}$.
+So the positive ones add to $\tvdistf{p}{q}$,
+and the negative ones add to $-\tvdistf{p}{q}$.
+So the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the difference is at most $\tvdistf{p}{q} \paren{e^{\privparam} - 1} c$.
+Both $p_M(y)$ and $q_M(y)$ are [weighted averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the $v_x(y)$,
+so $c$ is at most each of them.
+
+For every positive number $t$, [$\lnf{t}$ is at most $t - 1$](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent).
+Let $a$ and $b$ be numbers that are at least $c$,
+and suppose first that $a$ is the larger one.
+Then the choice $t = a / b$ gives
+
+$$
+(a - b) \lnf{\frac{a}{b}} \le \frac{(a - b)^2}{c}.
+$$ {#eq-local-privacy-log}
+
+Both sides keep their values when we exchange $a$ and $b$,
+so @eq-local-privacy-log also holds if $b$ is the larger one.
+We take $a = p_M(y)$ and $b = q_M(y)$:
+
+$$
+\ba
+\paren{p_M(y) - q_M(y)} \lnf{\frac{p_M(y)}{q_M(y)}}
+&\le \frac{\paren{p_M(y) - q_M(y)}^2}{c} \\
+&\le \powf{e^{\privparam} - 1}{2} \, \tvdistf{p}{q}^2 \, c \\
+&\le \powf{e^{\privparam} - 1}{2} \, \tvdistf{p}{q}^2 \, p_M(y).
+\ea
+$$ {#eq-local-privacy-contraction-proof}
+
+We add this over $y$.
+The left sides add to the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence),
+and the numbers $p_M(y)$ add to $1$.
+
+:::

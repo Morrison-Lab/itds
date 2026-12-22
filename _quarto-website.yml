@@ -67,6 +67,7 @@ website:
           - van-trees-inequality.qmd
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
+          - differential-privacy.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/ids
@@ -103,6 +104,7 @@ website:
           - van-trees-inequality.qmd
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
+          - differential-privacy.qmd
 
 callouty-theorem:
   thm:

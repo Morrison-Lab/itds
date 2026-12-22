@@ -1,0 +1,34 @@
+<!-- check-example-placement: allow: the theorems on randomized response and Laplace noise apply this lemma, and have examples -->
+
+:::{#lem-private-values}
+#### A mechanism is private if its output probabilities have bounded ratios at every value
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\privparam$ be a positive number.
+Suppose that the output $M(s)$ has a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p_s$ for every [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $s$,
+or that it has a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $p_s$ for every sample $s$.
+Suppose that every two [neighboring samples](#def-neighboring-samples) $s$ and $s'$
+and every value $y$ satisfy the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound)
+
+$$
+p_s(y) \le e^{\privparam} \, p_{s'}(y).
+$$ {#eq-private-values}
+
+Then the [mechanism](#def-mechanism) $M$ is [$\privparam$-differentially private](#def-differential-privacy).
+If the outputs have mass functions,
+then the [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse) is also true.
+
+:::
+
+::: proof
+
+Let $A$ be an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) about the output.
+We add @eq-private-values over the values $y$ in $A$ for a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf),
+and we [integrate](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) it over $A$ for a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf).
+The result is @eq-differential-privacy.
+
+For the [converse](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-converse),
+we apply @eq-differential-privacy to the event that the output is $y$.
+
+:::
