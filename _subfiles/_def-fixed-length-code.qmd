@@ -5,6 +5,7 @@
 
 A **fixed-length code** with length $\codelen$
 assigns different [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $\codelen$ binary digits to the [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) in some [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $B$ [@wikipedia_prefix_code].
+<!-- The cited article defines the term: when every word in the code has the same length, "the code is called a fixed-length code". -->
 There are $2^{\codelen}$ such strings,
 so $B$ has at most $2^{\codelen}$ sequences:
 
