@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 08:45:11 (PST)
+Last modified: 2026-12-22 11:40:06 (PST)
 
 ## Welcome
 
@@ -21,6 +21,7 @@ These notes gather the information theory that data science courses use. They ar
 - [Testing between two distributions](testing-two-distributions.llms.md): the least [total error of a test](testing-two-distributions.llms.md#def-total-testing-error), Pinsker’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality), and the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that a [test](testing-two-distributions.llms.md#def-two-distribution-test) needs
 - [Fano’s inequality](fano-inequality.llms.md): how often a [guess](fano-inequality.llms.md#def-guess) among many possibilities must be wrong, and how the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) needed grow with their number
 - [Minimax lower bounds](minimax-lower-bounds.llms.md): an error that every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) must have for some value of the parameter, by the methods of Le Cam, Fano, and Assouad
+- [Fisher information and the Van Trees inequality](van-trees-inequality.llms.md): a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the average error of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), from the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in the data
 
 The planned topics still to come are:
 

@@ -80,6 +80,10 @@
     {
      "page": "minimax-lower-bounds",
      "title": "Minimax lower bounds"
+    },
+    {
+     "page": "van-trees-inequality",
+     "title": "Fisher information and the Van Trees inequality"
     }
    ]
   }
@@ -1496,6 +1500,106 @@
    "position": 8
   },
   {
+   "id": "ids/van-trees-inequality#cor-coin-minimax-limit",
+   "site": "ids",
+   "page": "van-trees-inequality",
+   "div": "cor-coin-minimax-limit",
+   "kind": "cor",
+   "title": "For many flips, the fraction of heads has almost the smallest worst-case error",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/van-trees-inequality#cor-local-testing",
+   "site": "ids",
+   "page": "van-trees-inequality",
+   "div": "cor-local-testing",
+   "kind": "cor",
+   "title": "Two values are hard to tell apart when their distance is about one over the square root of the total information",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/van-trees-inequality#cor-van-trees-minimax",
+   "site": "ids",
+   "page": "van-trees-inequality",
+   "div": "cor-van-trees-minimax",
+   "kind": "cor",
+   "title": "No estimator is accurate at every value near a given one",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/van-trees-inequality#def-average-mse",
+   "site": "ids",
+   "page": "van-trees-inequality",
+   "div": "def-average-mse",
+   "kind": "def",
+   "title": "Average mean squared error",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/van-trees-inequality#def-prior-information",
+   "site": "ids",
+   "page": "van-trees-inequality",
+   "div": "def-prior-information",
+   "kind": "def",
+   "title": "Information of a prior density",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/van-trees-inequality#def-smooth-family",
+   "site": "ids",
+   "page": "van-trees-inequality",
+   "div": "def-smooth-family",
+   "kind": "def",
+   "title": "Smooth family of mass functions",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/van-trees-inequality#lem-error-score",
+   "site": "ids",
+   "page": "van-trees-inequality",
+   "div": "lem-error-score",
+   "kind": "lem",
+   "title": "The error of every estimator is correlated with the score",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/van-trees-inequality#lem-information-sum",
+   "site": "ids",
+   "page": "van-trees-inequality",
+   "div": "lem-information-sum",
+   "kind": "lem",
+   "title": "The expected information is the average squared score",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/van-trees-inequality#thm-local-kl-divergence",
+   "site": "ids",
+   "page": "van-trees-inequality",
+   "div": "thm-local-kl-divergence",
+   "kind": "thm",
+   "title": "Between nearby values, the divergence is about half the information times the squared difference",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/van-trees-inequality#thm-van-trees",
+   "site": "ids",
+   "page": "van-trees-inequality",
+   "div": "thm-van-trees",
+   "kind": "thm",
+   "title": "Van Trees inequality: the average mean squared error is at least one over the total information",
+   "external": false,
+   "position": 7
+  },
+  {
    "id": "ids/variational-inference#def-evidence-lower-bound",
    "site": "ids",
    "page": "variational-inference",
@@ -1624,6 +1728,16 @@
    "title": "minimum",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum"
+  },
+  {
+   "id": "mds/algebra-basics#def-square",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-square",
+   "kind": "def",
+   "title": "square",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
   },
   {
    "id": "mds/algebra-basics#def-square-root",
@@ -1756,6 +1870,26 @@
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree"
   },
   {
+   "id": "mds/algebra-sums#def-denominator",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-denominator",
+   "kind": "def",
+   "title": "denominator",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator"
+  },
+  {
+   "id": "mds/algebra-sums#def-fraction",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-fraction",
+   "kind": "def",
+   "title": "fraction",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction"
+  },
+  {
    "id": "mds/algebra-sums#def-quotient",
    "site": "mds",
    "page": "algebra-sums",
@@ -1774,6 +1908,16 @@
    "title": "rate",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-rate"
+  },
+  {
+   "id": "mds/algebra-sums#def-ratio",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-ratio",
+   "kind": "def",
+   "title": "ratio",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio"
   },
   {
    "id": "mds/algebra-sums#def-summation",
@@ -1804,6 +1948,86 @@
    "title": "limit",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-one-sided-derivative",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-one-sided-derivative",
+   "kind": "def",
+   "title": "one sided derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-second-derivative",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-second-derivative",
+   "kind": "def",
+   "title": "second derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative"
+  },
+  {
+   "id": "mds/calculus-derivatives#thm-chain-rule",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "thm-chain-rule",
+   "kind": "thm",
+   "title": "chain rule",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
+  },
+  {
+   "id": "mds/calculus-derivatives#thm-product-rule",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "thm-product-rule",
+   "kind": "thm",
+   "title": "product rule",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule"
+  },
+  {
+   "id": "mds/calculus-ftc#thm-ftc-part2",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-ftc-part2",
+   "kind": "thm",
+   "title": "ftc part2",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2"
+  },
+  {
+   "id": "mds/calculus-integration#def-continuous",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "def-continuous",
+   "kind": "def",
+   "title": "continuous",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous"
+  },
+  {
+   "id": "mds/calculus-integration#def-continuous-on-interval",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "def-continuous-on-interval",
+   "kind": "def",
+   "title": "continuous on interval",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval"
+  },
+  {
+   "id": "mds/calculus-integration#def-riemann-integral",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "def-riemann-integral",
+   "kind": "def",
+   "title": "riemann integral",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral"
   },
   {
    "id": "mds/measures-integrals#def-absolutely-integrable",
@@ -2076,6 +2300,16 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-distribution"
   },
   {
+   "id": "pds/random-variables#def-joint-density-mass",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-joint-density-mass",
+   "kind": "def",
+   "title": "joint density mass",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-joint-density-mass"
+  },
+  {
    "id": "pds/random-variables#def-joint-distribution",
    "site": "pds",
    "page": "random-variables",
@@ -2196,6 +2430,16 @@
    "url": "https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior"
   },
   {
+   "id": "sds/bayesian-inference#def-prior",
+   "site": "sds",
+   "page": "bayesian-inference",
+   "div": "def-prior",
+   "kind": "def",
+   "title": "prior",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior"
+  },
+  {
    "id": "sds/estimation#def-estimate",
    "site": "sds",
    "page": "estimation",
@@ -2236,6 +2480,16 @@
    "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion"
   },
   {
+   "id": "sds/intro-MLEs#def-einf",
+   "site": "sds",
+   "page": "intro-MLEs",
+   "div": "def-einf",
+   "kind": "def",
+   "title": "einf",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf"
+  },
+  {
    "id": "sds/intro-MLEs#def-lik",
    "site": "sds",
    "page": "intro-MLEs",
@@ -2266,6 +2520,16 @@
    "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle"
   },
   {
+   "id": "sds/intro-MLEs#def-score",
+   "site": "sds",
+   "page": "intro-MLEs",
+   "div": "def-score",
+   "kind": "def",
+   "title": "score",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-score"
+  },
+  {
    "id": "sds/nonparametric-models#def-empirical-distribution",
    "site": "sds",
    "page": "nonparametric-models",
@@ -2284,6 +2548,16 @@
    "title": "log below tangent",
    "external": true,
    "url": "https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent"
+  },
+  {
+   "id": "vcods/optimization-optimality#thm-taylor-1d",
+   "site": "vcods",
+   "page": "optimization-optimality",
+   "div": "thm-taylor-1d",
+   "kind": "thm",
+   "title": "taylor 1d",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/optimization-optimality.html#thm-taylor-1d"
   }
  ],
  "edges": [
@@ -5250,6 +5524,430 @@
   [
    "ids/testing-two-distributions#thm-testing-sample-size",
    "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/van-trees-inequality#cor-coin-minimax-limit",
+   "ids/minimax-lower-bounds#def-minimax-risk"
+  ],
+  [
+   "ids/van-trees-inequality#cor-coin-minimax-limit",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/van-trees-inequality#cor-coin-minimax-limit",
+   "ids/van-trees-inequality#cor-van-trees-minimax"
+  ],
+  [
+   "ids/van-trees-inequality#cor-coin-minimax-limit",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/van-trees-inequality#cor-coin-minimax-limit",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/van-trees-inequality#cor-coin-minimax-limit",
+   "sds/exploratory-descriptive#def-sample-proportion"
+  ],
+  [
+   "ids/van-trees-inequality#cor-coin-minimax-limit",
+   "sds/intro-MLEs#def-einf"
+  ],
+  [
+   "ids/van-trees-inequality#cor-local-testing",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/van-trees-inequality#cor-local-testing",
+   "ids/testing-two-distributions#thm-testing-sample-size"
+  ],
+  [
+   "ids/van-trees-inequality#cor-local-testing",
+   "ids/van-trees-inequality#def-smooth-family"
+  ],
+  [
+   "ids/van-trees-inequality#cor-local-testing",
+   "ids/van-trees-inequality#thm-local-kl-divergence"
+  ],
+  [
+   "ids/van-trees-inequality#cor-local-testing",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "ids/van-trees-inequality#cor-local-testing",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/van-trees-inequality#cor-local-testing",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/van-trees-inequality#cor-local-testing",
+   "sds/intro-MLEs#def-einf"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "ids/minimax-lower-bounds#def-minimax-risk"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "ids/van-trees-inequality#def-average-mse"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "ids/van-trees-inequality#def-prior-information"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "ids/van-trees-inequality#def-smooth-family"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "ids/van-trees-inequality#lem-information-sum"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "ids/van-trees-inequality#thm-van-trees"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/van-trees-inequality#cor-van-trees-minimax",
+   "sds/intro-MLEs#def-einf"
+  ],
+  [
+   "ids/van-trees-inequality#def-average-mse",
+   "ids/minimax-lower-bounds#def-mse-parameter-value"
+  ],
+  [
+   "ids/van-trees-inequality#def-average-mse",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/van-trees-inequality#def-average-mse",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/van-trees-inequality#def-average-mse",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/van-trees-inequality#def-average-mse",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/van-trees-inequality#def-average-mse",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/van-trees-inequality#def-average-mse",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/van-trees-inequality#def-prior-information",
+   "mds/algebra-sums#def-fraction"
+  ],
+  [
+   "ids/van-trees-inequality#def-prior-information",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/van-trees-inequality#def-prior-information",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "ids/van-trees-inequality#def-prior-information",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "ids/van-trees-inequality#def-prior-information",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "ids/van-trees-inequality#def-prior-information",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "ids/van-trees-inequality#def-prior-information",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/van-trees-inequality#def-prior-information",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/van-trees-inequality#def-prior-information",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/van-trees-inequality#def-prior-information",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "ids/van-trees-inequality#def-smooth-family",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/van-trees-inequality#def-smooth-family",
+   "mds/calculus-derivatives#def-one-sided-derivative"
+  ],
+  [
+   "ids/van-trees-inequality#def-smooth-family",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "ids/van-trees-inequality#def-smooth-family",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "ids/van-trees-inequality#def-smooth-family",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/van-trees-inequality#def-smooth-family",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/van-trees-inequality#def-smooth-family",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "ids/van-trees-inequality#def-prior-information"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "ids/van-trees-inequality#def-smooth-family"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "ids/van-trees-inequality#lem-information-sum"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "mds/calculus-derivatives#thm-product-rule"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "mds/calculus-ftc#thm-ftc-part2"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "pds/random-variables#def-joint-density-mass"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/van-trees-inequality#lem-error-score",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "ids/van-trees-inequality#lem-information-sum",
+   "ids/van-trees-inequality#def-smooth-family"
+  ],
+  [
+   "ids/van-trees-inequality#lem-information-sum",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/van-trees-inequality#lem-information-sum",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/van-trees-inequality#lem-information-sum",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "ids/van-trees-inequality#lem-information-sum",
+   "mds/calculus-derivatives#thm-chain-rule"
+  ],
+  [
+   "ids/van-trees-inequality#lem-information-sum",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/van-trees-inequality#lem-information-sum",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/van-trees-inequality#lem-information-sum",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/van-trees-inequality#lem-information-sum",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/van-trees-inequality#lem-information-sum",
+   "sds/intro-MLEs#def-einf"
+  ],
+  [
+   "ids/van-trees-inequality#lem-information-sum",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "ids/van-trees-inequality#thm-local-kl-divergence",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/van-trees-inequality#thm-local-kl-divergence",
+   "ids/van-trees-inequality#def-smooth-family"
+  ],
+  [
+   "ids/van-trees-inequality#thm-local-kl-divergence",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/van-trees-inequality#thm-local-kl-divergence",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "ids/van-trees-inequality#thm-local-kl-divergence",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "ids/van-trees-inequality#thm-local-kl-divergence",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/van-trees-inequality#thm-local-kl-divergence",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/van-trees-inequality#thm-local-kl-divergence",
+   "sds/intro-MLEs#def-einf"
+  ],
+  [
+   "ids/van-trees-inequality#thm-local-kl-divergence",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "ids/van-trees-inequality#thm-local-kl-divergence",
+   "vcods/optimization-optimality#thm-taylor-1d"
+  ],
+  [
+   "ids/van-trees-inequality#thm-van-trees",
+   "ids/van-trees-inequality#def-average-mse"
+  ],
+  [
+   "ids/van-trees-inequality#thm-van-trees",
+   "ids/van-trees-inequality#def-prior-information"
+  ],
+  [
+   "ids/van-trees-inequality#thm-van-trees",
+   "ids/van-trees-inequality#def-smooth-family"
+  ],
+  [
+   "ids/van-trees-inequality#thm-van-trees",
+   "ids/van-trees-inequality#lem-error-score"
+  ],
+  [
+   "ids/van-trees-inequality#thm-van-trees",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/van-trees-inequality#thm-van-trees",
+   "mds/algebra-sums#def-denominator"
+  ],
+  [
+   "ids/van-trees-inequality#thm-van-trees",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/van-trees-inequality#thm-van-trees",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/van-trees-inequality#thm-van-trees",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/van-trees-inequality#thm-van-trees",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/van-trees-inequality#thm-van-trees",
+   "sds/exploratory-descriptive#def-observation"
   ],
   [
    "ids/variational-inference#def-evidence-lower-bound",
