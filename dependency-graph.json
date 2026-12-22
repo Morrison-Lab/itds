@@ -41,14 +41,6 @@
      "title": "Channel capacity"
     },
     {
-     "page": "kl-divergence",
-     "title": "KL divergence and maximum likelihood"
-    },
-    {
-     "page": "variational-inference",
-     "title": "Variational inference"
-    },
-    {
      "page": "error-correcting-codes",
      "title": "Error-correcting codes"
     },
@@ -63,6 +55,23 @@
     {
      "page": "ldpc-codes",
      "title": "Low-density parity-check codes"
+    }
+   ]
+  },
+  {
+   "title": "Statistics",
+   "pages": [
+    {
+     "page": "kl-divergence",
+     "title": "KL divergence and maximum likelihood"
+    },
+    {
+     "page": "variational-inference",
+     "title": "Variational inference"
+    },
+    {
+     "page": "testing-two-distributions",
+     "title": "Testing between two distributions"
     }
    ]
   }
@@ -1199,6 +1208,116 @@
    "position": 6
   },
   {
+   "id": "ids/testing-two-distributions#cor-flips-small-bias",
+   "site": "ids",
+   "page": "testing-two-distributions",
+   "div": "cor-flips-small-bias",
+   "kind": "cor",
+   "title": "The number of flips needed is between two constants over the squared difference",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "ids/testing-two-distributions#cor-testing-sample-size",
+   "site": "ids",
+   "page": "testing-two-distributions",
+   "div": "cor-testing-sample-size",
+   "kind": "cor",
+   "title": "A test with a small total error needs at least a constant over the divergence in observations",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/testing-two-distributions#def-n-fold-mass-function",
+   "site": "ids",
+   "page": "testing-two-distributions",
+   "div": "def-n-fold-mass-function",
+   "kind": "def",
+   "title": "Mass function of independent observations",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/testing-two-distributions#def-total-testing-error",
+   "site": "ids",
+   "page": "testing-two-distributions",
+   "div": "def-total-testing-error",
+   "kind": "def",
+   "title": "Total error of a test",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/testing-two-distributions#def-two-distribution-test",
+   "site": "ids",
+   "page": "testing-two-distributions",
+   "div": "def-two-distribution-test",
+   "kind": "def",
+   "title": "Test between two distributions",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/testing-two-distributions#lem-kl-divergence-two-groups",
+   "site": "ids",
+   "page": "testing-two-distributions",
+   "div": "lem-kl-divergence-two-groups",
+   "kind": "lem",
+   "title": "Merging outcomes into two groups does not increase the divergence",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/testing-two-distributions#lem-pinsker-two-outcomes",
+   "site": "ids",
+   "page": "testing-two-distributions",
+   "div": "lem-pinsker-two-outcomes",
+   "kind": "lem",
+   "title": "With two outcomes, the divergence is at least twice the squared difference",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/testing-two-distributions#thm-kl-divergence-n-fold",
+   "site": "ids",
+   "page": "testing-two-distributions",
+   "div": "thm-kl-divergence-n-fold",
+   "kind": "thm",
+   "title": "The divergence grows in proportion to the number of observations",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/testing-two-distributions#thm-least-testing-error",
+   "site": "ids",
+   "page": "testing-two-distributions",
+   "div": "thm-least-testing-error",
+   "kind": "thm",
+   "title": "The least total error is one minus the total variation distance",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/testing-two-distributions#thm-pinsker",
+   "site": "ids",
+   "page": "testing-two-distributions",
+   "div": "thm-pinsker",
+   "kind": "thm",
+   "title": "Pinsker's inequality: the total variation distance is at most the square root of half the divergence",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/testing-two-distributions#thm-testing-sample-size",
+   "site": "ids",
+   "page": "testing-two-distributions",
+   "div": "thm-testing-sample-size",
+   "kind": "thm",
+   "title": "A small divergence keeps the total error large",
+   "external": false,
+   "position": 8
+  },
+  {
    "id": "ids/variational-inference#def-evidence-lower-bound",
    "site": "ids",
    "page": "variational-inference",
@@ -1297,6 +1416,26 @@
    "title": "maximum",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum"
+  },
+  {
+   "id": "mds/algebra-basics#def-minimum",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-minimum",
+   "kind": "def",
+   "title": "minimum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum"
+  },
+  {
+   "id": "mds/algebra-basics#def-square-root",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-square-root",
+   "kind": "def",
+   "title": "square root",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root"
   },
   {
    "id": "mds/algebra-convexity#def-convex-function",
@@ -1409,6 +1548,26 @@
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-summation"
   },
   {
+   "id": "mds/calculus-derivatives#def-derivative",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-derivative",
+   "kind": "def",
+   "title": "derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-limit",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-limit",
+   "kind": "def",
+   "title": "limit",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit"
+  },
+  {
    "id": "mds/measures-integrals#def-absolutely-integrable",
    "site": "mds",
    "page": "measures-integrals",
@@ -1459,6 +1618,16 @@
    "url": "https://morrison-lab.github.io/pds/entropy.html#def-surprisal"
   },
   {
+   "id": "pds/entropy#def-tv-distance",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-tv-distance",
+   "kind": "def",
+   "title": "tv distance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-tv-distance"
+  },
+  {
    "id": "pds/entropy#thm-kl-divergence-discrete",
    "site": "pds",
    "page": "entropy",
@@ -1479,6 +1648,16 @@
    "url": "https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative"
   },
   {
+   "id": "pds/entropy#thm-tv-distance-half-sum",
+   "site": "pds",
+   "page": "entropy",
+   "div": "thm-tv-distance-half-sum",
+   "kind": "thm",
+   "title": "tv distance half sum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum"
+  },
+  {
    "id": "pds/expectation#def-cond-expectation",
    "site": "pds",
    "page": "expectation",
@@ -1497,6 +1676,16 @@
    "title": "expectation",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
+  },
+  {
+   "id": "pds/expectation#lem-linearity-finite-sum",
+   "site": "pds",
+   "page": "expectation",
+   "div": "lem-linearity-finite-sum",
+   "kind": "lem",
+   "title": "linearity finite sum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/expectation.html#lem-linearity-finite-sum"
   },
   {
    "id": "pds/expectation#thm-fubini-tonelli-measure",
@@ -1547,6 +1736,16 @@
    "title": "indpt",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/independence.html#def-indpt"
+  },
+  {
+   "id": "pds/probability-basics#def-complement",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-complement",
+   "kind": "def",
+   "title": "complement",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-complement"
   },
   {
    "id": "pds/probability-basics#def-conditional-prob",
@@ -1717,6 +1916,16 @@
    "title": "posterior",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior"
+  },
+  {
+   "id": "sds/exploratory-descriptive#def-observation",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "def-observation",
+   "kind": "def",
+   "title": "observation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation"
   },
   {
    "id": "sds/intro-MLEs#def-lik",
@@ -3713,6 +3922,330 @@
   [
    "ids/stream-codes#thm-lempel-ziv-optimality",
    "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/testing-two-distributions#cor-flips-small-bias",
+   "ids/testing-two-distributions#cor-testing-sample-size"
+  ],
+  [
+   "ids/testing-two-distributions#cor-flips-small-bias",
+   "ids/testing-two-distributions#def-total-testing-error"
+  ],
+  [
+   "ids/testing-two-distributions#cor-flips-small-bias",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/testing-two-distributions#cor-flips-small-bias",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/testing-two-distributions#cor-flips-small-bias",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/testing-two-distributions#cor-testing-sample-size",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/testing-two-distributions#cor-testing-sample-size",
+   "ids/testing-two-distributions#def-n-fold-mass-function"
+  ],
+  [
+   "ids/testing-two-distributions#cor-testing-sample-size",
+   "ids/testing-two-distributions#def-total-testing-error"
+  ],
+  [
+   "ids/testing-two-distributions#cor-testing-sample-size",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/testing-two-distributions#cor-testing-sample-size",
+   "ids/testing-two-distributions#thm-testing-sample-size"
+  ],
+  [
+   "ids/testing-two-distributions#cor-testing-sample-size",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/testing-two-distributions#cor-testing-sample-size",
+   "pds/entropy#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/testing-two-distributions#cor-testing-sample-size",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/testing-two-distributions#cor-testing-sample-size",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/testing-two-distributions#cor-testing-sample-size",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/testing-two-distributions#cor-testing-sample-size",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/testing-two-distributions#def-n-fold-mass-function",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/testing-two-distributions#def-n-fold-mass-function",
+   "pds/random-variables#def-joint-pmf"
+  ],
+  [
+   "ids/testing-two-distributions#def-n-fold-mass-function",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/testing-two-distributions#def-n-fold-mass-function",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/testing-two-distributions#def-total-testing-error",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/testing-two-distributions#def-total-testing-error",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/testing-two-distributions#def-total-testing-error",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/testing-two-distributions#def-two-distribution-test",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/testing-two-distributions#def-two-distribution-test",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/testing-two-distributions#lem-kl-divergence-two-groups",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/testing-two-distributions#lem-kl-divergence-two-groups",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "ids/testing-two-distributions#lem-kl-divergence-two-groups",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/testing-two-distributions#lem-kl-divergence-two-groups",
+   "pds/entropy#thm-kl-divergence-discrete"
+  ],
+  [
+   "ids/testing-two-distributions#lem-kl-divergence-two-groups",
+   "pds/probability-basics#def-complement"
+  ],
+  [
+   "ids/testing-two-distributions#lem-kl-divergence-two-groups",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "ids/testing-two-distributions#lem-kl-divergence-two-groups",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/testing-two-distributions#lem-kl-divergence-two-groups",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/testing-two-distributions#lem-kl-divergence-two-groups",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/testing-two-distributions#lem-kl-divergence-two-groups",
+   "vcods/optimization-convexity#cor-log-below-tangent"
+  ],
+  [
+   "ids/testing-two-distributions#lem-pinsker-two-outcomes",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/testing-two-distributions#lem-pinsker-two-outcomes",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/testing-two-distributions#lem-pinsker-two-outcomes",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "ids/testing-two-distributions#lem-pinsker-two-outcomes",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/testing-two-distributions#lem-pinsker-two-outcomes",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/testing-two-distributions#thm-kl-divergence-n-fold",
+   "ids/testing-two-distributions#def-n-fold-mass-function"
+  ],
+  [
+   "ids/testing-two-distributions#thm-kl-divergence-n-fold",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/testing-two-distributions#thm-kl-divergence-n-fold",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/testing-two-distributions#thm-kl-divergence-n-fold",
+   "pds/expectation#lem-linearity-finite-sum"
+  ],
+  [
+   "ids/testing-two-distributions#thm-kl-divergence-n-fold",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/testing-two-distributions#thm-kl-divergence-n-fold",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/testing-two-distributions#thm-kl-divergence-n-fold",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/testing-two-distributions#thm-kl-divergence-n-fold",
+   "pds/random-variables#def-joint-pmf"
+  ],
+  [
+   "ids/testing-two-distributions#thm-kl-divergence-n-fold",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/testing-two-distributions#thm-kl-divergence-n-fold",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/testing-two-distributions#thm-least-testing-error",
+   "ids/testing-two-distributions#def-total-testing-error"
+  ],
+  [
+   "ids/testing-two-distributions#thm-least-testing-error",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/testing-two-distributions#thm-least-testing-error",
+   "mds/algebra-basics#def-minimum"
+  ],
+  [
+   "ids/testing-two-distributions#thm-least-testing-error",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/testing-two-distributions#thm-least-testing-error",
+   "pds/entropy#thm-tv-distance-half-sum"
+  ],
+  [
+   "ids/testing-two-distributions#thm-least-testing-error",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "ids/testing-two-distributions#thm-least-testing-error",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/testing-two-distributions#thm-least-testing-error",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/testing-two-distributions#thm-pinsker",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/testing-two-distributions#thm-pinsker",
+   "ids/testing-two-distributions#lem-kl-divergence-two-groups"
+  ],
+  [
+   "ids/testing-two-distributions#thm-pinsker",
+   "ids/testing-two-distributions#lem-pinsker-two-outcomes"
+  ],
+  [
+   "ids/testing-two-distributions#thm-pinsker",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "ids/testing-two-distributions#thm-pinsker",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/testing-two-distributions#thm-pinsker",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/testing-two-distributions#thm-pinsker",
+   "pds/entropy#thm-tv-distance-half-sum"
+  ],
+  [
+   "ids/testing-two-distributions#thm-pinsker",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "ids/testing-two-distributions#thm-pinsker",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/testing-two-distributions#thm-pinsker",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/testing-two-distributions#thm-pinsker",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/testing-two-distributions#thm-testing-sample-size",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/testing-two-distributions#thm-testing-sample-size",
+   "ids/testing-two-distributions#def-n-fold-mass-function"
+  ],
+  [
+   "ids/testing-two-distributions#thm-testing-sample-size",
+   "ids/testing-two-distributions#def-total-testing-error"
+  ],
+  [
+   "ids/testing-two-distributions#thm-testing-sample-size",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/testing-two-distributions#thm-testing-sample-size",
+   "ids/testing-two-distributions#thm-kl-divergence-n-fold"
+  ],
+  [
+   "ids/testing-two-distributions#thm-testing-sample-size",
+   "ids/testing-two-distributions#thm-least-testing-error"
+  ],
+  [
+   "ids/testing-two-distributions#thm-testing-sample-size",
+   "ids/testing-two-distributions#thm-pinsker"
+  ],
+  [
+   "ids/testing-two-distributions#thm-testing-sample-size",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "ids/testing-two-distributions#thm-testing-sample-size",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/testing-two-distributions#thm-testing-sample-size",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/testing-two-distributions#thm-testing-sample-size",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/testing-two-distributions#thm-testing-sample-size",
+   "pds/random-variables#def-pmf"
   ],
   [
    "ids/variational-inference#def-evidence-lower-bound",
