@@ -2,6 +2,7 @@
 #### Average surprisal of a sequence
 
 <!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: p, x and i are generic letters here, and no macro in macros.qmd names a generic one; see issue 15 -->
 
 Let $p$ be a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf),
 and let $\dsn{x}$ be a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with $p(x_i) > 0$ for every $i$.

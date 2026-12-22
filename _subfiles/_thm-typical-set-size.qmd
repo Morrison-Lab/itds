@@ -2,6 +2,7 @@
 #### The typical set has at most $2^{\nobs \paren{\entropyf{X} + \tolout}}$ sequences
 
 <!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: X, T and x are generic letters here, and no macro in macros.qmd names a generic one; see issue 15 -->
 
 Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{X}$ in [bits](entropy.qmd#def-bit).
 The [number of elements](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-cardinality) of its [typical set](#def-typical-set) $T_{\nobs, \tolout}$ is

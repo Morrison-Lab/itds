@@ -2,6 +2,7 @@
 #### The perplexity is an effective number of values
 
 <!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: K and X are generic letters here, and no macro in macros.qmd names a generic one; see issue 15 -->
 
 A variable with $K$ equally likely [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) has $K^{\nobs}$ equally likely [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of length $\nobs$.
 For any variable with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,

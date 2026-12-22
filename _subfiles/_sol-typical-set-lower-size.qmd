@@ -1,6 +1,7 @@
 :::{#sol-typical-set-lower-size}
 
 <!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: X, T and x are generic letters here, and no macro in macros.qmd names a generic one; see issue 15 -->
 
 $$
 \ba
@@ -12,7 +13,8 @@ $$
 $$ {#eq-sol-typical-set-lower-size}
 
 Dividing both sides by $2^{-\nobs \paren{\entropyf{X} - \tolout}}$ gives the claim.
-With @thm-typical-set-size,
-the size of the [typical set](#def-typical-set) is near $2^{\nobs \entropyf{X}}$ in the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent).
+So the size of the [typical set](#def-typical-set) is between $1 - \failprob$ times $2^{\nobs \paren{\entropyf{X} - \tolout}}$ and,
+by @thm-typical-set-size,
+$2^{\nobs \paren{\entropyf{X} + \tolout}}$.
 
 :::

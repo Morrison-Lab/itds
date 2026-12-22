@@ -2,6 +2,7 @@
 #### Fixed-length code
 
 <!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: B is a generic letter here, and no macro in macros.qmd names a generic one; see issue 15 -->
 
 A **fixed-length code** with length $\codelen$
 assigns different [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $\codelen$ binary digits to the [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) in some [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $B$ [@wikipedia_prefix_code].

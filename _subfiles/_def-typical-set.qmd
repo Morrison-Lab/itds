@@ -2,6 +2,7 @@
 #### Typical set
 
 <!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: X, p, T and x are generic letters here, and no macro in macros.qmd names a generic one; see issue 15 -->
 
 Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ and [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{X}$,
 and let $\tolout$ be a positive number.
