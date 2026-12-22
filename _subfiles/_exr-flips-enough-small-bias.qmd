@@ -1,0 +1,18 @@
+:::{#exr-flips-enough-small-bias}
+#### Counting heads detects a slightly biased coin
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p = \paren{\tfrac{1}{2}, \tfrac{1}{2}}$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a fair coin,
+and let $q = \paren{\tfrac{1}{2} + \change, \tfrac{1}{2} - \change}$ be the mass function of a coin that is biased toward heads,
+which is [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $1$.
+The difference $\change$ is a positive number, at most $\tfrac{1}{4}$.
+Let $\failprob$ be in $\paren{0, 1}$.
+Consider the [test between](#def-two-distribution-test) $\iidpmf{p}{\nobs}$ and $\iidpmf{q}{\nobs}$ that chooses $\iidpmf{q}{\nobs}$ exactly
+when the fraction of heads is more than $\tfrac{1}{2} + \tfrac{\change}{2}$.
+
+Show from [Hoeffding's inequality](https://morrison-lab.github.io/pds/limit-theorems.html#thm-hoeffding) that this [test](#def-two-distribution-test) has [total error](#def-total-testing-error) at most $\failprob$
+whenever the number of flips $\nobs$ is at least $\tfrac{2}{\change^2} \lnf{\tfrac{2}{\failprob}}$.
+
+:::

@@ -1,0 +1,26 @@
+:::{#exm-n-fold-mass-function}
+#### Two flips of a biased coin
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+<!-- no-figure: the example is a table of four probabilities -->
+
+Let $q = (0.9, 0.1)$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a coin that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$,
+where [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $1$ is heads.
+Its [2-fold product](#def-n-fold-mass-function) gives each pair of flips a probability:
+
+| First flip | Second flip | Probability under $\iidpmf{q}{2}$ |
+|:-----------|:------------|:----------------------------------|
+| heads      | heads       | $0.9 \times 0.9 = 0.81$           |
+| heads      | tails       | $0.9 \times 0.1 = 0.09$           |
+| tails      | heads       | $0.1 \times 0.9 = 0.09$           |
+| tails      | tails       | $0.1 \times 0.1 = 0.01$           |
+
+The four probabilities add up to $1$.
+Number the four [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) from $1$ to $4$,
+and $\iidpmf{q}{2}$ is a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, 4}$.
+In the same way, $\iidpmf{q}{\nobs}$ is a probability mass function on $K^{\nobs}$ outcomes,
+so every definition and result for $p$ and $q$ also applies to $\iidpmf{p}{\nobs}$ and $\iidpmf{q}{\nobs}$.
+
+:::

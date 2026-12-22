@@ -1,0 +1,39 @@
+:::{#thm-kl-divergence-n-fold}
+#### The divergence grows in proportion to the number of observations
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$,
+where every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_k$ under $p$ also has a positive probability $q_k$ under $q$.
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between their [$\nobs$-fold products](#def-n-fold-mass-function) is $\nobs$ times the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between $p$ and $q$:
+
+$$
+\kldivf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}} = \nobs \, \kldivf{p}{q}.
+$$ {#eq-kl-divergence-n-fold}
+
+:::
+
+::: proof
+
+Let $\dsn{X}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), each with [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$,
+so that their [joint mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) is $\iidpmf{p}{\nobs}$.
+Each $p_{X_i}$ is positive with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$,
+and so is each $q_{X_i}$,
+so every [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) below is finite.
+Then
+
+$$
+\ba
+\kldivf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}
+&= \E{\log \frac{\prodto{i}{\nobs} p_{X_i}}{\prodto{i}{\nobs} q_{X_i}}} && \text{(definition of the divergence)} \\
+&= \E{\sumto{i}{\nobs} \log \frac{p_{X_i}}{q_{X_i}}} && \text{(logarithm of a product)} \\
+&= \sumto{i}{\nobs} \E{\log \frac{p_{X_i}}{q_{X_i}}} && \text{(linearity of expectation)} \\
+&= \sumto{i}{\nobs} \kldivf{p}{q} && \text{(each } X_i \text{ has mass function } p \text{)} \\
+&= \nobs \, \kldivf{p}{q}. && \text{(} \nobs \text{ equal terms)}
+\ea
+$$ {#eq-kl-divergence-n-fold-proof}
+
+The third step is [linearity of expectation](https://morrison-lab.github.io/pds/expectation.html#lem-linearity-finite-sum).
+
+:::

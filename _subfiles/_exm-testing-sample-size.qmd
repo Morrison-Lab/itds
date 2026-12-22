@@ -1,0 +1,86 @@
+:::{#exm-testing-sample-size}
+#### Flips needed to notice a slightly biased coin
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+A coin shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.6$,
+and it is flipped $\nobs$ times.
+@fig-testing-sample-size shows the least [total error of a test](#def-total-testing-error), from @thm-least-testing-error,
+and the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [total error](#def-total-testing-error) from @thm-testing-sample-size.
+Two [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of flips with the same number of heads have the same probability under each coin,
+so the least total error is the sum,
+over the possible numbers of heads,
+of the smaller of the two [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) probabilities.
+
+::: {#fig-testing-sample-size fig-alt="Two falling curves against the number of flips, from 0 to 400.
+Both start at 1.
+A dashed curve falls faster and reaches 0 just before 100 flips.
+A solid curve falls more slowly and is about 0.04 at 400 flips.
+At every number of flips,
+the solid curve is at or above the dashed one."}
+
+```{r}
+#| label: testing-sample-size
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# least total error of a test between coins with heads probability 0.5 and 0.6
+least_error <- function(n_flips) {
+  n_heads <- 0:n_flips
+  sum(pmin(
+    dbinom(n_heads, size = n_flips, prob = 0.5),
+    dbinom(n_heads, size = n_flips, prob = 0.6)
+  ))
+}
+flips <- 0:400
+exact_error <- sapply(X = flips, FUN = least_error)
+kl_coins <- 0.5 * log(0.5 / 0.6) + 0.5 * log(0.5 / 0.4)
+error_bound <- pmax(0, 1 - sqrt(flips * kl_coins / 2))
+old_par <- par(mar = c(4, 4, 2.5, 1), las = 1)
+plot(
+  x = flips,
+  y = exact_error,
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 1),
+  xlab = "Number of flips",
+  ylab = "Total error"
+)
+lines(x = flips, y = error_bound, lwd = 2, lty = 2, col = "#D55E00")
+legend(
+  x = "top",
+  inset = c(0, -0.14),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("least total error of any test", "lower bound")
+)
+par(old_par)
+max_error <- 0.1
+flips_bound <- ceiling(2 * (1 - max_error)^2 / kl_coins)
+flips_needed <- min(flips[exact_error <= max_error])
+```
+
+Least [total error of a test](#def-total-testing-error) between a fair coin and a coin that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$,
+and the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on it from the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+Where the formula for the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is negative,
+the figure shows $0$.
+:::
+
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is $\kldivf{p}{q} \approx `r round(kl_coins, 4)`$ [nats](entropy.qmd#def-nat) per flip.
+By @thm-kl-divergence-n-fold,
+it is $`r flips_bound`$ times as large, or about $`r round(flips_bound * kl_coins, 2)`$ nats,
+for $`r flips_bound`$ flips.
+For a [total error](#def-total-testing-error) of at most $`r max_error`$,
+@cor-testing-sample-size says that at least $`r flips_bound`$ flips are needed.
+The best [test](#def-two-distribution-test) first reaches that total error at $`r flips_needed`$ flips,
+so the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is correct,
+but it is less than the number of flips needed.
+
+:::

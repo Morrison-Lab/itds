@@ -1,0 +1,20 @@
+:::{#sol-flips-needed-small-bias}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+<!-- restated-ok: cor-flips-small-bias restates this inequality as its left side -->
+
+$$
+\ba
+\nobs
+&\ge \frac{2 (1 - \failprob)^2}{\kldivf{p}{q}} && \text{(number of observations a test needs)} \\
+&\ge \frac{2 (1 - \failprob)^2}{\tfrac{8}{3} \change^2} && \text{(the divergence is at most } \tfrac{8}{3} \change^2 \text{)} \\
+&= \frac{3 (1 - \failprob)^2}{4 \change^2}. && \text{(simplify)}
+\ea
+$$ {#eq-sol-flips-needed-small-bias}
+
+The first step is @cor-testing-sample-size,
+and the second is @exr-kl-divergence-small-bias.
+
+:::

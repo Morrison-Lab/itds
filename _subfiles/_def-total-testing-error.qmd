@@ -1,0 +1,17 @@
+:::{#def-total-testing-error}
+#### Total error of a test
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $\hyptest$ be a [test between](#def-two-distribution-test) $p$ and $q$.
+The **total error** of the [test](#def-two-distribution-test) $\hyptest$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong choice
+when the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) comes from $p$,
+plus the probability of a wrong choice
+when the outcome comes from $q$:
+
+$$
+\hyptesterrf{p}{q}{\hyptest} \eqdef \sum_{k : \hyptestf{k} = 1} p_k + \sum_{k : \hyptestf{k} = 0} q_k.
+$$ {#eq-total-testing-error}
+
+:::

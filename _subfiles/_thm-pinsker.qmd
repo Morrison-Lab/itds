@@ -1,0 +1,58 @@
+:::{#thm-pinsker}
+#### Pinsker's inequality: the total variation distance is at most the square root of half the divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+Their [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) $\tvdistf{p}{q}$ is at most the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of half their [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{p}{q}$ in [nats](entropy.qmd#def-nat):
+
+$$
+\tvdistf{p}{q} \le \sqrt{\tfrac{1}{2} \kldivf{p}{q}}.
+$$ {#eq-pinsker}
+
+:::
+
+::: proof
+
+If $p = q$, both sides are $0$.
+If some [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under $p$ and probability $0$ under $q$,
+the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is infinite,
+and there is nothing to prove.
+In the remaining case,
+let $A = \setbuild{k}{p_k > q_k}$,
+and let $a = \sum_{k \in A} p_k$ and $b = \sum_{k \in A} q_k$.
+The [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ [attains the largest absolute difference](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum) between the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under $p$ and $q$, so
+
+$$
+a - b = \tvdistf{p}{q}.
+$$ {#eq-pinsker-proof-event}
+
+Since $p$ and $q$ are different,
+this [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is positive,
+and $a$ is larger than $b$.
+
+The number $b$ is in $\paren{0, 1}$.
+It is less than $1$
+because it is less than $a$,
+which is at most $1$.
+It is positive
+because $a$ is positive:
+some outcome in $A$ has a positive probability under $p$,
+and then also under $q$.
+Both [lemmas](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma) apply:
+
+$$
+\ba
+\kldivf{p}{q}
+&\ge \kldivf{(a, 1 - a)}{(b, 1 - b)} && \text{(merge the outcomes into two groups)} \\
+&\ge 2 \devof{a}{b}^2 && \text{(inequality for two outcomes)} \\
+&= 2 \, \tvdistf{p}{q}^2. && \text{(} a - b \text{ is the distance)}
+\ea
+$$ {#eq-pinsker-proof}
+
+The first step is @lem-kl-divergence-two-groups,
+and the second is @lem-pinsker-two-outcomes.
+Dividing by $2$ and taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) gives @eq-pinsker.
+
+:::

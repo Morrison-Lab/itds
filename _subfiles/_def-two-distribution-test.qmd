@@ -1,0 +1,19 @@
+:::{#def-two-distribution-test}
+#### Test between two distributions
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+A **test** between $p$ and $q$ is a function that maps each [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) to one of two choices, $0$ or $1$ [@wikipedia_statistical_hypothesis_test]: <!-- check-serial-comma: allow -->
+
+$$
+\hyptest : \set{1, \ldots, K} \to \set{0, 1}.
+$$ {#eq-two-distribution-test}
+
+The test observes one outcome $k$,
+which came from $p$ or from $q$.
+It chooses $p$ if $\hyptestf{k} = 0$,
+and it chooses $q$ if $\hyptestf{k} = 1$.
+
+:::

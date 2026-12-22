@@ -1,0 +1,55 @@
+:::{#lem-kl-divergence-two-groups}
+#### Merging outcomes into two groups does not increase the divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$,
+where every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_k$ under $p$ also has a positive probability $q_k$ under $q$.
+Let $A$ be an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event),
+and let $a = \sum_{k \in A} p_k$ and $b = \sum_{k \in A} q_k$ be its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Then the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between $p$ and $q$ is at least the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the probabilities of the two groups:
+
+$$
+\kldivf{p}{q} \ge \kldivf{(a, 1 - a)}{(b, 1 - b)}.
+$$ {#eq-kl-divergence-two-groups}
+
+:::
+
+::: proof
+
+Every sum of [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) below runs only over [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with $p_k > 0$,
+because the other terms of [the divergence of two mass functions](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-discrete) are $0$.
+It is enough to show that
+
+$$
+\sum_{k \in A} p_k \lnf{\frac{p_k}{q_k}} \ge a \lnf{\frac{a}{b}},
+$$ {#eq-kl-divergence-two-groups-part}
+
+because the same steps for the [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) of $A$ shows that the rest of the sum is at least $(1 - a) \lnf{\frac{1 - a}{1 - b}}$,
+and adding the two [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) gives @eq-kl-divergence-two-groups.
+The [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) loses no generality,
+since any other base divides both sides of @eq-kl-divergence-two-groups by the same positive number.
+
+If $a = 0$, both sides of @eq-kl-divergence-two-groups-part are $0$.
+If $a > 0$,
+some $k$ in $A$ has $p_k > 0$,
+so $q_k > 0$ and $b > 0$.
+Since [$\ln t \le t - 1$](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent) for every $t > 0$,
+
+$$
+\ba
+a \lnf{\frac{a}{b}} - \sum_{k \in A} p_k \lnf{\frac{p_k}{q_k}}
+&= \sum_{k \in A} p_k \lnf{\frac{a}{b}} - \sum_{k \in A} p_k \lnf{\frac{p_k}{q_k}} && \text{(definition of } a \text{)} \\
+&= \sum_{k \in A} p_k \paren{\lnf{\frac{a}{b}} - \lnf{\frac{p_k}{q_k}}} && \text{(combine the sums)} \\
+&= \sum_{k \in A} p_k \lnf{\frac{a \, q_k}{b \, p_k}} && \text{(difference of logarithms)} \\
+&\le \sum_{k \in A} p_k \paren{\frac{a \, q_k}{b \, p_k} - 1} && \text{(} \ln t \le t - 1 \text{)} \\
+&= \frac{a}{b} \sum_{k \in A} q_k - \sum_{k \in A} p_k && \text{(multiply out)} \\
+&\le \frac{a}{b} \, b - a && \text{(the first sum is at most } b \text{)} \\
+&= 0,
+\ea
+$$ {#eq-kl-divergence-two-groups-proof}
+
+which is @eq-kl-divergence-two-groups-part.
+
+:::

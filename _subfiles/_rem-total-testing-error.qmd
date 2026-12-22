@@ -1,0 +1,14 @@
+:::{#rem-total-testing-error}
+#### The two kinds of wrong choice
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+If $p$ is the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) and $q$ is the [alternative hypothesis](https://morrison-lab.github.io/sds/inference.html#def-alternative-hypothesis),
+then the first sum in @eq-total-testing-error is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [type I error](https://en.wikipedia.org/wiki/Type_I_and_type_II_errors),
+and the second sum is the probability of a [type II error](https://en.wikipedia.org/wiki/Type_I_and_type_II_errors).
+The [total error](#def-total-testing-error) counts the two kinds equally.
+Half of the total error is the probability of a wrong choice
+when a fair coin flip chooses between $p$ and $q$ before the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is drawn.
+
+:::

@@ -1,0 +1,38 @@
+:::{#cor-testing-sample-size}
+#### A test with a small total error needs at least a constant over the divergence in observations
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be different [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$,
+where every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_k$ under $p$ also has a positive probability $q_k$ under $q$.
+Let $\failprob$ be in $\paren{0, 1}$,
+and suppose that a [test between](#def-two-distribution-test) the [$\nobs$-fold products](#def-n-fold-mass-function) of $p$ and $q$ has [total error](#def-total-testing-error) at most $\failprob$.
+The number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $\nobs$ is at least $2 (1 - \failprob)^2$ divided by the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{p}{q}$ in [nats](entropy.qmd#def-nat):
+
+$$
+\nobs \ge \frac{2 (1 - \failprob)^2}{\kldivf{p}{q}}.
+$$ {#eq-testing-sample-size-n}
+
+:::
+
+::: proof
+
+The [total error](#def-total-testing-error) is at most $\failprob$,
+and by @thm-testing-sample-size it is at least $1 - \sqrt{\tfrac{\nobs}{2} \kldivf{p}{q}}$, so
+
+$$
+\sqrt{\tfrac{\nobs}{2} \kldivf{p}{q}} \ge 1 - \failprob.
+$$ {#eq-testing-sample-size-n-root}
+
+Both sides are nonnegative,
+so squaring keeps the order:
+
+$$
+\tfrac{\nobs}{2} \kldivf{p}{q} \ge (1 - \failprob)^2.
+$$ {#eq-testing-sample-size-n-square}
+
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is positive, [because $p$ and $q$ are different](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative),
+so solving for $\nobs$ gives @eq-testing-sample-size-n.
+
+:::

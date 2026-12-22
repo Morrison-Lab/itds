@@ -1,0 +1,14 @@
+:::{#exr-kl-divergence-small-bias}
+#### The divergence between two coins is at most proportional to the squared difference
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p = \paren{\tfrac{1}{2}, \tfrac{1}{2}}$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a fair coin,
+and let $q = \paren{\tfrac{1}{2} + \change, \tfrac{1}{2} - \change}$ be the mass function of a coin that is biased toward heads,
+which is [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $1$.
+The difference $\change$ is a positive number, at most $\tfrac{1}{4}$.
+
+Show that the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [nats](entropy.qmd#def-nat) satisfies $\kldivf{p}{q} \le \tfrac{8}{3} \change^2$.
+
+:::

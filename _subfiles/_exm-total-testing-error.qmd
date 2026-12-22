@@ -1,0 +1,66 @@
+:::{#exm-total-testing-error}
+#### Total errors of the four coin tests
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+@fig-total-testing-error shows the [total error](#def-total-testing-error) of each [test](#def-two-distribution-test) in @exm-two-distribution-test.
+The test "biased if heads" is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$
+when the coin is fair,
+and with probability $0.1$
+when the coin is biased,
+so its total error is $0.5 + 0.1 = 0.6$.
+The two tests that ignore the flip are always wrong for one of the coins,
+so each has total error $1$.
+
+::: {#fig-total-testing-error fig-alt="Stacked horizontal bars, one for each of four tests.
+Biased if heads has the shortest bar, at 0.6.
+Always fair and always biased each have a bar of length 1.
+Biased if tails has the longest bar, at 1.4."}
+
+```{r}
+#| label: total-testing-error
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3.2
+# each test is the vector of its choices for heads and for tails
+fair <- c(0.5, 0.5)
+biased <- c(0.9, 0.1)
+tests <- list(
+  "biased if tails" = c(0, 1),
+  "always biased" = c(1, 1),
+  "always fair" = c(0, 0),
+  "biased if heads" = c(1, 0)
+)
+errors <- sapply(
+  X = tests,
+  FUN = function(choice) {
+    c(fair = sum(fair[choice == 1]), biased = sum(biased[choice == 0]))
+  }
+)
+old_par <- par(mar = c(4, 8, 2.5, 1), las = 1)
+barplot(
+  errors,
+  horiz = TRUE,
+  col = c("#0072B2", "#E69F00"),
+  xlim = c(0, 1.5),
+  xlab = "Total error"
+)
+legend(
+  x = "top",
+  inset = c(0, -0.18),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  fill = c("#0072B2", "#E69F00"),
+  legend = c("wrong when the coin is fair", "wrong when the coin is biased")
+)
+par(old_par)
+```
+
+[Total error](#def-total-testing-error) of each [test between](#def-two-distribution-test) a fair coin and a coin that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$, after one flip.
+Each bar adds the probability of a wrong choice for the fair coin and for the biased coin.
+:::
+
+:::

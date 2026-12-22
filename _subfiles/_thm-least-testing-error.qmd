@@ -1,0 +1,52 @@
+:::{#thm-least-testing-error}
+#### The least total error is one minus the total variation distance
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+Over every [test between](#def-two-distribution-test) $p$ and $q$,
+the least [total error](#def-total-testing-error) $\hyptesterrf{p}{q}{\hyptest}$
+is one minus the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) $\tvdistf{p}{q}$:
+
+$$
+\min_{\hyptest} \hyptesterrf{p}{q}{\hyptest} = 1 - \tvdistf{p}{q}.
+$$ {#eq-least-testing-error}
+
+The [test](#def-two-distribution-test) that chooses $q$ exactly
+when $q_k > p_k$ attains the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum).
+
+:::
+
+::: proof
+
+Let $\hyptest$ be a [test](#def-two-distribution-test),
+and let $A = \setbuild{k}{\hyptestf{k} = 1}$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that it chooses $q$.
+Then
+
+$$
+\ba
+\hyptesterrf{p}{q}{\hyptest}
+&= \sum_{k \in A} p_k + \sum_{k \notin A} q_k && \text{(definition of the total error)} \\
+&= \sum_{k \in A} p_k + 1 - \sum_{k \in A} q_k && \text{(} q \text{ sums to one)} \\
+&= 1 - \paren{\sum_{k \in A} q_k - \sum_{k \in A} p_k}. && \text{(collect the sums over } A \text{)}
+\ea
+$$ {#eq-least-testing-error-proof}
+
+The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is the largest absolute difference between the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $p$ and $q$ give to one event,
+so the difference in parentheses is at most $\tvdistf{p}{q}$.
+Therefore the [total error](#def-total-testing-error) of every test satisfies
+
+$$
+\hyptesterrf{p}{q}{\hyptest} \ge 1 - \tvdistf{p}{q}.
+$$ {#eq-least-testing-error-bound}
+
+The event $\setbuild{k}{p_k > q_k}$ [attains the largest absolute difference](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum).
+Exchanging $p$ and $q$ does not change the [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance),
+so the event $B = \setbuild{k}{q_k > p_k}$ attains it too.
+Its difference $\sum_{k \in B} q_k - \sum_{k \in B} p_k$ is not negative,
+so that difference equals $\tvdistf{p}{q}$.
+By @eq-least-testing-error-proof with $A = B$,
+the test that chooses $q$ exactly on $B$ has total error $1 - \tvdistf{p}{q}$.
+
+:::

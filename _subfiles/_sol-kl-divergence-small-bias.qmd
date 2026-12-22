@@ -1,0 +1,28 @@
+:::{#sol-kl-divergence-small-bias}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+<!-- restated-ok: this inequality is one step toward cor-flips-small-bias, which states the result -->
+
+By [the divergence of two mass functions](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-discrete),
+
+$$
+\ba
+\kldivf{p}{q}
+&= \tfrac{1}{2} \lnf{\frac{1/2}{1/2 + \change}} + \tfrac{1}{2} \lnf{\frac{1/2}{1/2 - \change}} && \text{(sum over the two outcomes)} \\
+&= \tfrac{1}{2} \lnf{\frac{1}{1 + 2 \change}} + \tfrac{1}{2} \lnf{\frac{1}{1 - 2 \change}} && \text{(multiply top and bottom by } 2 \text{)} \\
+&= \tfrac{1}{2} \lnf{\frac{1}{(1 + 2 \change)(1 - 2 \change)}} && \text{(logarithm of a product)} \\
+&= \tfrac{1}{2} \lnf{\frac{1}{1 - 4 \change^2}} && \text{(difference of squares)} \\
+&\le \tfrac{1}{2} \paren{\frac{1}{1 - 4 \change^2} - 1} && \text{(} \ln t \le t - 1 \text{)} \\
+&= \frac{2 \change^2}{1 - 4 \change^2} && \text{(common denominator)} \\
+&\le \tfrac{4}{3} \cd 2 \change^2 && \text{(} 1 - 4 \change^2 \ge \tfrac{3}{4} \text{)} \\
+&= \tfrac{8}{3} \change^2. && \text{(multiply)}
+\ea
+$$ {#eq-sol-kl-divergence-small-bias}
+
+The first [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is [a property of the logarithm](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent).
+The second holds
+because the difference is at most one quarter.
+
+:::
