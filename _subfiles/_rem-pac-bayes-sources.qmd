@@ -1,0 +1,19 @@
+:::{#rem-pac-bayes-sources}
+#### Sources, and other ways to limit information
+
+@thm-change-of-distribution is the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in the Donsker--Varadhan [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) for [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) [@duchi2026information, theorem 6.1.1].
+[Bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) such as @thm-pac-bayes are called PAC-Bayes bounds,
+where PAC stands for "probably approximately correct" [@duchi2026information, section 6.2].
+An early source is @mcallester2003pac.
+Theorem 6.2.1 of @duchi2026information has smaller constants, from a longer proof.
+The [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $q$ and $p$ are often called the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) and the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior).
+These names do not have their Bayesian meaning here,
+because $p$ can be any mass function.
+
+@thm-selection-gap-information is a case of theorem 6.3.2 of @duchi2026information.
+@russo2020data prove a more general form.
+@dwork2015reusable study [adaptive data analysis](#def-adaptive-analysis) and the reuse of a holdout set.
+A reply also contains less [information](entropy.qmd#def-mutual-information) about the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample)
+if we add a [random](https://morrison-lab.github.io/pds/notation.html#def-random) number to it [@duchi2026information, section 6.3.3].
+
+:::

@@ -1,0 +1,23 @@
+:::{#exm-pac-bayes-one}
+#### The most frequent face of Wolf's die
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares three numbers -->
+
+Wolf's die showed the face $6$ in the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) $0.1966$ of the $20{,}000$ throws.
+Let $\siglevel = 0.05$.
+
+- If $q$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set),
+  then the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the error for the face $6$ is $\sqrt{(1.792 + 4.094) / 20000} \approx 0.0172$.
+  So the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the face $6$ is at least $0.179$.
+- If $q$ gives $0.5$ to the face $6$ and $0.1$ to each other face,
+  then the upper bound is $\sqrt{(0.693 + 4.094) / 20000} \approx 0.0155$.
+  This choice of $q$ is allowed only if we make it before we see the throws.
+- [Hoeffding's inequality](https://morrison-lab.github.io/pds/limit-theorems.html#cor-hoeffding-two-sided) with level $\siglevel / 6$ for each face,
+  as in the [Bonferroni correction](https://morrison-lab.github.io/sds/multiple-testing.html#def-bonferroni),
+  gives $\sqrt{\lnf{240} / 40000} \approx 0.0117$.
+
+So the correction for six faces is better for one chosen face.
+@thm-pac-bayes also covers every [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the faces.
+
+:::

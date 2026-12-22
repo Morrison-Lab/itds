@@ -66,6 +66,7 @@ website:
           - minimax-lower-bounds.qmd
           - van-trees-inequality.qmd
           - maximum-entropy.qmd
+          - pac-bayes-bounds.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/ids
@@ -101,6 +102,7 @@ website:
           - minimax-lower-bounds.qmd
           - van-trees-inequality.qmd
           - maximum-entropy.qmd
+          - pac-bayes-bounds.qmd
 
 callouty-theorem:
   thm:

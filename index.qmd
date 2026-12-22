@@ -56,6 +56,9 @@ The pages written so far are:
 - [Maximum entropy and exponential families](maximum-entropy.qmd): <!-- check-title-references: allow -->
   the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) for a given [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
   and its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
+- [PAC-Bayes bounds and adaptive data analysis](pac-bayes-bounds.qmd): <!-- check-title-references: allow -->
+  how far a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) can be from its target
+  when we choose it after seeing the data
 
 The planned topics still to come are:
 

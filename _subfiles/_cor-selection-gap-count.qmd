@@ -1,0 +1,35 @@
+:::{#cor-selection-gap-count}
+#### The selection gap has an upper bound that uses only the numbers of candidates and observations
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In the setting of @thm-selection-gap-information,
+the [selection gap](#def-selection-gap) has an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) that uses only the numbers of candidates and [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation):
+
+$$
+\abs{\E{A_J - m_J}} \le \sqrt{\frac{\lnf{K}}{2 \nobs}}.
+$$ {#eq-selection-gap-count}
+
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $J$ gives an upper bound that is at most as large:
+
+$$
+\abs{\E{A_J - m_J}} \le \sqrt{\frac{\entropyf{J}}{2 \nobs}}.
+$$ {#eq-selection-gap-entropy}
+
+:::
+
+::: proof
+
+The [mutual information](entropy.qmd#def-mutual-information) is the [reduction in entropy](entropy.qmd#thm-mutual-information-reduction),
+and the [conditional entropy](entropy.qmd#def-conditional-entropy) is not negative.
+So
+
+$$
+\mutinfof{J}{S} = \entropyf{J} - \entropyf{J \given S} \le \entropyf{J}.
+$$ {#eq-selection-gap-entropy-proof}
+
+This [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) and @thm-selection-gap-information give @eq-selection-gap-entropy.
+The entropy of $J$ is [at most](entropy.qmd#thm-entropy-at-most-log-values) $\lnf{K}$ [nats](entropy.qmd#def-nat),
+which proves @eq-selection-gap-count.
+
+:::
