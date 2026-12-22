@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 14:29:37 (PST)
+Last modified: 2026-12-22 15:13:57 (PST)
 
 Suppose that one of many possibilities is true, such as which one of $1024$ treatments works, and that we [guess](#def-guess) which one from some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If the observations carry little [information](entropy.llms.md#def-mutual-information) about it, the guess is often wrong, whatever method we use. Fano’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on how often. [Testing between two distributions](testing-two-distributions.llms.md) covers the case of two possibilities.
 

@@ -15,6 +15,7 @@
 - [Fano's inequality](https://morrison-lab.github.io/ids/fano-inequality.llms.md)
 - [Entropy and mutual information](https://morrison-lab.github.io/ids/entropy.llms.md)
 - [Channel capacity](https://morrison-lab.github.io/ids/channel-capacity.llms.md)
+- [Differential privacy](https://morrison-lab.github.io/ids/differential-privacy.llms.md)
 - [Error-correcting codes](https://morrison-lab.github.io/ids/error-correcting-codes.llms.md)
 - [Huffman codes](https://morrison-lab.github.io/ids/huffman-codes.llms.md)
 - [KL divergence and maximum likelihood](https://morrison-lab.github.io/ids/kl-divergence.llms.md)
