@@ -8,8 +8,8 @@ The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectati
 
 $$
 \begin{aligned}
-\E{\Surprisalunderf{c_Q}{Y}} &\le \E{\Surprisalunderf{Q}{Y}} \\
-\E{B(c_Q, Y)} &\le \E{B(Q, Y)}.
+\E{\Surprisalunderf{c_Q}{\Outvar}} &\le \E{\Surprisalunderf{Q}{\Outvar}} \\
+\E{B(c_Q, \Outvar)} &\le \E{B(Q, \Outvar)}.
 \end{aligned}
 $$ {#eq-recalibration}
 

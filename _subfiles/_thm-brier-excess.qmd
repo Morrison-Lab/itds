@@ -3,11 +3,11 @@
 
 <!-- check-literal-math-letters: ignore-file -->
 
-Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$.
+Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$.
 Then a [forecast](#def-probability-forecast) $q$ has a larger [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) than $p$ by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) differences:
 
 $$
-\E{B(q, Y)} - \E{B(p, Y)} = \sumto{k}{K} \powf{q(k) - p(k)}{2}.
+\E{B(q, \Outvar)} - \E{B(p, \Outvar)} = \sumto{k}{K} \powf{q(k) - p(k)}{2}.
 $$ {#eq-brier-excess}
 
 The Brier score is [strictly proper](#def-strictly-proper).
@@ -16,7 +16,7 @@ The Brier score is [strictly proper](#def-strictly-proper).
 
 ::: proof
 
-Fix $k$, and let $I = \indicp{Y = k}$.
+Fix $k$, and let $I = \indicp{\Outvar = k}$.
 Then $\E{I} = p(k)$.
 We factor the difference of two [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
 
@@ -30,6 +30,7 @@ $$
 $$ {#eq-brier-excess-proof}
 
 The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over $k$ gives the result.
-This sum is positive if $q \ne p$.
+This sum is positive
+if $q \ne p$.
 
 :::

@@ -4,7 +4,8 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- no-figure: the example is a table of six numbers -->
 
-The third [forecast](#def-probability-forecast) $Q$ of @exm-calibrated-forecast says $0.9$ for a woman or girl and $0.1$ for a man or boy.
+The third [forecast](#def-probability-forecast) $Q$ of @exm-calibrated-forecast says $0.9$ for a woman or girl
+and $0.1$ for a man or boy.
 Then $c_Q$ is the second forecast of @exm-titanic-forecasts,
 with $0.732$ and $0.212$.
 The chunk builds on @exm-titanic-information

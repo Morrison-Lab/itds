@@ -3,7 +3,7 @@
 
 <!-- check-literal-math-letters: ignore-file -->
 
-Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$,
+Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$,
 and let $q$ be a [forecast](#def-probability-forecast).
 The excess [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) of $q$ is at most its excess expected [logarithmic score](#def-logarithmic-score):
 

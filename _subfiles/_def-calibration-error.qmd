@@ -11,7 +11,7 @@ The [forecast](#def-probability-forecast) $c_Q$ replaces each value of $Q$ by th
 The **calibration error** of $Q$ is the difference of the two [expected losses](https://morrison-lab.github.io/pds/loss-risk.html#def-risk):
 
 $$
-\E{L(Q, Y)} - \E{L(c_Q, Y)}.
+\E{L(Q, \Outvar)} - \E{L(c_Q, \Outvar)}.
 $$ {#eq-calibration-error}
 
 :::

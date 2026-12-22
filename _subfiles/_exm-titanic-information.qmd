@@ -1,10 +1,10 @@
 :::{#exm-titanic-information}
-#### The value of knowing a passenger's sex
+#### Knowing a passenger's sex lowers both expected scores
 
 <!-- check-literal-math-letters: ignore-file -->
 <!-- no-figure: the example is a table of six numbers -->
 
-In @exm-titanic-forecasts, let $X$ be the person's sex.
+In @exm-titanic-forecasts, let $\Predvar$ be the person's sex.
 The chunk computes the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) and [Brier score](#def-brier-score) of the two [forecasts](#def-probability-forecast) for a person [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
 
 ```{r}
@@ -33,8 +33,10 @@ by_sex <- average_scores(survival_by_sex)
 round(rbind(same_for_all, by_sex, decrease = same_for_all - by_sex), 3)
 ```
 
-By @thm-forecast-information, the decrease `r round(same_for_all["logarithmic"] - by_sex["logarithmic"], 3)` in the logarithmic score
+By @thm-forecast-information,
+the decrease `r round(same_for_all["logarithmic"] - by_sex["logarithmic"], 3)` in the logarithmic score
 is the [mutual information](entropy.qmd#def-mutual-information) between sex and survival in [nats](entropy.qmd#def-nat).
-By @thm-forecast-variance, the decrease in the Brier score is twice the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the forecast [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of survival.
+By @thm-forecast-variance,
+the decrease in the Brier score is twice the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the forecast [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of survival.
 
 :::

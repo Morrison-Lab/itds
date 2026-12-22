@@ -4,15 +4,16 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- no-graph: the inputs are mass functions, so there is no axis for them -->
 
-Let $L$ be a [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) that takes a [probability forecast](#def-probability-forecast) $q$ and an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $y$.
+Let $L$ be a [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) that takes a [probability forecast](#def-probability-forecast) $q$ and an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $\outvar$.
 Its values may be infinite.
-It is a **proper scoring rule** if the true [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) has the smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk):
+It is a **proper scoring rule**
+if the true [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) has the smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk):
 for every two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ and $q$,
 
 $$
-\E{L(p, Y)} \le \E{L(q, Y)}
+\E{L(p, \Outvar)} \le \E{L(q, \Outvar)}
 $$ {#eq-proper-scoring-rule}
 
-when $Y$ has the mass function $p$ [@duchi2026information, definition 14.1].
+when $\Outvar$ has the mass function $p$ [@duchi2026information, definition 14.1].
 
 :::

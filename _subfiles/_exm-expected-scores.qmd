@@ -57,7 +57,7 @@ par(old_par)
 ```
 
 [Expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of each [forecast](#def-probability-forecast) for a person who survives with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.323$, which the dotted line marks.
-The linear [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is $1 - q(y)$ for the forecast $q$ and the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $y$.
+The linear [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is $1 - q(\outvar)$ for the forecast $q$ and the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $\outvar$.
 The solid curve continues above the plot.
 
 :::

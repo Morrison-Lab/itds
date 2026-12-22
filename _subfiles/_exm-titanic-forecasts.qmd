@@ -6,8 +6,8 @@
 
 Of the $2201$ people on the Titanic, $711$ survived [@dawson1995unusual].
 We choose one of them [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
-Let $Y = 1$ if the person survived,
-and let $Y = 2$ if not.
+Let $\Outvar = 1$ if the person survived,
+and let $\Outvar = 2$ if not.
 
 - A forecaster who knows only these two numbers can use the [forecast](#def-probability-forecast) with $q(1) = 711 / 2201 \approx 0.323$
   and $q(2) \approx 0.677$ for everyone.

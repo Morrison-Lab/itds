@@ -1,0 +1,13 @@
+:::{#exm-proper-not-strictly}
+#### A proper scoring rule that is not strictly proper
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the loss in the example is always zero -->
+
+Let $L(q, \outvar) = 0$ for every [forecast](#def-probability-forecast) $q$ and every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $\outvar$.
+Every forecast has the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) $0$,
+so $L$ is a [proper scoring rule](#def-proper-scoring-rule).
+A false forecast has the same expected loss as the true one,
+so $L$ is not [strictly proper](#def-strictly-proper).
+
+:::

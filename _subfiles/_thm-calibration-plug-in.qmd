@@ -8,12 +8,12 @@ People survive [independently](https://morrison-lab.github.io/pds/independence.h
 and each person in group $g$ survives with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $q_g$.
 No $q_g$ is $0$ or $1$.
 The [forecast](#def-probability-forecast) for each person in group $g$ gives survival the same probability $q_g$.
-Let $\bar{Y}_g$ be the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of group $g$ who survive.
-We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [calibration error](#def-calibration-error) for the [Brier score](#def-brier-score) by putting $\bar{Y}_g$ in place of the true probability in @thm-brier-decomposition.
+Let $\samplemean{\Outvar}{g}$ be the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of group $g$ who survive.
+We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [calibration error](#def-calibration-error) for the [Brier score](#def-brier-score) by putting $\samplemean{\Outvar}{g}$ in place of the true probability in @thm-brier-decomposition.
 The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of this estimate is positive:
 
 $$
-\E{2 \sumto{g}{G} \frac{n_g}{\nobs} \powf{\bar{Y}_g - q_g}{2}}
+\E{2 \sumto{g}{G} \frac{n_g}{\nobs} \powf{\samplemean{\Outvar}{g} - q_g}{2}}
 = \frac{2}{\nobs} \sumto{g}{G} q_g (1 - q_g).
 $$ {#eq-calibration-plug-in}
 
@@ -24,15 +24,15 @@ $$ {#eq-calibration-plug-in}
 The [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) "survived" and "did not survive" give equal terms in @eq-brier-decomposition,
 so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) has the factor $2$.
 
-The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\bar{Y}_g$ is $q_g$,
-so the mean of $\powf{\bar{Y}_g - q_g}{2}$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\bar{Y}_g$.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\samplemean{\Outvar}{g}$ is $q_g$,
+so the mean of $\powf{\samplemean{\Outvar}{g} - q_g}{2}$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\samplemean{\Outvar}{g}$.
 The number who survive in group $g$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $n_g$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator).
 Each indicator has variance $q_g (1 - q_g)$,
 and [the variance of the sum is the sum of the variances](https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-sum-indpt).
 So
 
 $$
-\Var{\bar{Y}_g} = \frac{n_g q_g (1 - q_g)}{n_g^2} = \frac{q_g (1 - q_g)}{n_g}.
+\Var{\samplemean{\Outvar}{g}} = \frac{n_g q_g (1 - q_g)}{n_g^2} = \frac{q_g (1 - q_g)}{n_g}.
 $$ {#eq-calibration-plug-in-variance}
 
 The factor $n_g$ in @eq-calibration-plug-in then cancels.

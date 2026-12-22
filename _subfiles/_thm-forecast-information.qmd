@@ -3,27 +3,27 @@
 
 <!-- check-literal-math-letters: ignore-file -->
 
-Let $X$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
-and let $Y$ have values in $\set{1, \ldots, K}$.
-Let $p$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $Y$,
-and let $p_x(k) = \condPr{Y = k}{X = x}$ for each value $x$ of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
-Compare the [forecast](#def-probability-forecast) $p$ with the forecast $p_X$, which uses $X$.
+Let $\Predvar$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+and let $\Outvar$ have values in $\set{1, \ldots, K}$.
+Let $p$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $\Outvar$,
+and let $p_\predvar(k) = \condPr{\Outvar = k}{\Predvar = \predvar}$ for each value $\predvar$ of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Compare the [forecast](#def-probability-forecast) $p$ with the forecast $p_\Predvar$, which uses $\Predvar$.
 Their [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic scores](#def-logarithmic-score) differ by the [mutual information](entropy.qmd#def-mutual-information):
 
 $$
-\E{\Surprisalunderf{p}{Y}} - \E{\Surprisalunderf{p_X}{Y}} = \mutinfof{X}{Y}.
+\E{\Surprisalunderf{p}{\Outvar}} - \E{\Surprisalunderf{p_\Predvar}{\Outvar}} = \mutinfof{\Predvar}{\Outvar}.
 $$ {#eq-forecast-information}
 
 :::
 
 ::: proof
 
-The first [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{Y}$.
-Given $X = x$, the expected score of $p_x$ is the entropy of $p_x$.
-The average over $X$ is the [conditional entropy](entropy.qmd#thm-conditional-entropy-average) $\entropyf{Y \given X}$.
+The first [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{\Outvar}$.
+Given $\Predvar = \predvar$, the expected score of $p_\predvar$ is the entropy of $p_\predvar$.
+The average over $\Predvar$ is the [conditional entropy](entropy.qmd#thm-conditional-entropy-average) $\entropyf{\Outvar \given \Predvar}$.
 [The mutual information is the difference of these two entropies](entropy.qmd#thm-mutual-information-reduction).
 
-By @thm-logarithmic-excess, no [forecast](#def-probability-forecast) that ignores $X$ has a smaller expected score than $p$.
-Given $X = x$, no forecast has a smaller expected score than $p_x$.
+By @thm-logarithmic-excess, no [forecast](#def-probability-forecast) that ignores $\Predvar$ has a smaller expected score than $p$.
+Given $\Predvar = \predvar$, no forecast has a smaller expected score than $p_\predvar$.
 
 :::
