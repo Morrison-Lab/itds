@@ -1,0 +1,60 @@
+:::{#exm-local-kl-divergence}
+#### The divergence from a coin with probability 0.3 of heads
+
+<!-- check-literal-math-letters: ignore-file -->
+
+A coin with $\param = 0.3$ has [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) $1 / 0.21 \approx 4.76$ per flip.
+@thm-local-kl-divergence says that the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from it to a coin with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.3 + \change$ of heads is about $\change^2 / 0.42$.
+For $\change = 0.1$, the divergence is about $0.0216$ [nats](entropy.qmd#def-nat),
+and the approximation is $0.01 / 0.42 \approx 0.0238$.
+@fig-local-kl-divergence compares them for other coins.
+
+::: {#fig-local-kl-divergence fig-alt="Divergence in nats against the probability of heads of the second coin, from 0.05 to 0.7.
+A solid curve and a dashed curve are both zero at 0.3 and nearly equal from 0.2 to 0.4.
+At 0.05 the solid curve is at about 0.32 and the dashed curve is at about 0.15.
+At 0.7 the solid curve is at about 0.34 and the dashed curve is at about 0.38."}
+
+```{r}
+#| label: local-kl-divergence
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# divergence between two coins, and its approximation by the information
+first_prob <- 0.3
+second_prob <- seq(0.05, 0.7, length.out = 501)
+divergence <- first_prob * log(first_prob / second_prob) +
+  (1 - first_prob) * log((1 - first_prob) / (1 - second_prob))
+information <- 1 / (first_prob * (1 - first_prob))
+approximation <- information * (second_prob - first_prob)^2 / 2
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = second_prob,
+  y = divergence,
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 0.4),
+  xlab = "Probability of heads of the second coin",
+  ylab = "Nats"
+)
+lines(x = second_prob, y = approximation, lwd = 2, lty = 2, col = "#D55E00")
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("divergence", "approximation")
+)
+par(old_par)
+```
+
+[Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from a coin with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.3$ of heads to a second coin,
+and its approximation from the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf).
+:::
+
+:::

@@ -64,6 +64,7 @@ website:
           - testing-two-distributions.qmd
           - fano-inequality.qmd
           - minimax-lower-bounds.qmd
+          - van-trees-inequality.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/ids
@@ -97,6 +98,7 @@ website:
           - testing-two-distributions.qmd
           - fano-inequality.qmd
           - minimax-lower-bounds.qmd
+          - van-trees-inequality.qmd
 
 callouty-theorem:
   thm:

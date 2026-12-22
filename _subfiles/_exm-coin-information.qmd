@@ -1,0 +1,52 @@
+:::{#exm-coin-information}
+#### One flip of a very biased coin has more information than one flip of a fair coin
+
+<!-- check-literal-math-letters: ignore-file -->
+
+For the coins in @exm-smooth-family,
+the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in one flip is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one flip:
+
+$$
+\ba
+\einff{\param}
+&= \frac{1^2}{\param} + \frac{(-1)^2}{1 - \param} && \text{(heads, then tails)} \\
+&= \frac{1}{\param (1 - \param)}. && \text{(common denominator)}
+\ea
+$$ {#eq-coin-information}
+
+@fig-coin-information shows it.
+It is least for a fair coin, where it is $4$.
+For a coin with $\param = 0.1$, it is $1 / 0.09 \approx 11.1$.
+
+::: {#fig-coin-information fig-alt="Expected information in one flip against the probability of heads, from 0.03 to 0.97.
+A single curve has the shape of a U.
+The lowest value is 4, at 0.5.
+It is about 11 at 0.1 and at 0.9, and it rises steeply toward both ends."}
+
+```{r}
+#| label: coin-information
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# expected information in one flip of a coin
+heads_prob <- seq(0.03, 0.97, length.out = 501)
+old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+plot(
+  x = heads_prob,
+  y = 1 / (heads_prob * (1 - heads_prob)),
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  xlim = c(0, 1),
+  ylim = c(0, 35),
+  xlab = "Probability of heads",
+  ylab = "Expected information in one flip"
+)
+par(old_par)
+```
+
+[Expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in one flip of a coin.
+:::
+
+:::

@@ -1,0 +1,41 @@
+:::{#thm-van-trees}
+#### Van Trees inequality: the average mean squared error is at least one over the total information
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $p_{\param}$ be a [smooth family](#def-smooth-family) on $\sb{a, b}$,
+and let $\pdf$ be a [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) whose [information](#def-prior-information) $\einff{\pdf}$ is finite.
+Let $T$ have density $\pdf$,
+and suppose that the average information $\E{\einff{T}}$ in one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is finite.
+Then every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ from $\nobs$ observations has [average mean squared error](#def-average-mse) at least one over a sum.
+The sum is the average information in the $\nobs$ observations plus the [information of the prior density](#def-prior-information):
+
+$$
+\E{\devof{\eparam}{T}^2} \ge \frac{1}{\nobs \E{\einff{T}} + \einff{\pdf}}.
+$$ {#eq-van-trees}
+
+:::
+
+::: proof
+
+Let $S$ be as in @lem-error-score,
+and let $v = \E{S^2}$,
+which is the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) in @eq-van-trees.
+It is positive,
+because otherwise $S$ would be zero with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one,
+and $\E{\devof{\eparam}{T} S}$ would be $0$ instead of $1$.
+A [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is never negative, so
+
+$$
+\ba
+0
+&\le \E{\paren{\devof{\eparam}{T} - \frac{S}{v}}^2} && \text{(mean of a square)} \\
+&= \E{\devof{\eparam}{T}^2} - \frac{2}{v} \E{\devof{\eparam}{T} S} + \frac{1}{v^2} \E{S^2} && \text{(expand)} \\
+&= \E{\devof{\eparam}{T}^2} - \frac{2}{v} + \frac{1}{v} && \text{(the error and the score)} \\
+&= \E{\devof{\eparam}{T}^2} - \frac{1}{v}. && \text{(add)}
+\ea
+$$ {#eq-van-trees-proof}
+
+The third step uses both parts of @eq-error-score.
+
+:::

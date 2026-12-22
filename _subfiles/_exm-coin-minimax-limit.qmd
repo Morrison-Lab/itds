@@ -1,0 +1,71 @@
+:::{#exm-coin-minimax-limit}
+#### For many flips, the Van Trees inequality gives a much better lower bound
+
+<!-- check-literal-math-letters: ignore-file -->
+
+[Le Cam's method](minimax-lower-bounds.qmd#cor-coin-minimax-risk) shows that $\nobs$ times the [minimax risk](minimax-lower-bounds.qmd#def-minimax-risk) of a coin is at least $\tfrac{3}{256} \approx 0.012$ for every $\nobs \ge 3$.
+With $\nobs = 10000$ flips,
+the right side of @eq-coin-minimax-limit-bound is about $0.234$,
+which is close to the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) $0.25$ from the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion).
+@fig-coin-minimax-limit shows both [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).
+With $17$ flips,
+the one from Le Cam's method is larger.
+
+::: {#fig-coin-minimax-limit fig-alt="Bounds on the minimax risk times the number of flips, against the number of flips from 17 to one million on a logarithmic scale.
+A solid horizontal line is at 0.25.
+A dotted horizontal line is near zero, at about 0.012.
+The dashed curve rises from about 0.007 at 17 flips to 0.13 at 100 flips and 0.248 at one million flips."}
+
+```{r}
+#| label: coin-minimax-limit
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# bounds on the minimax risk of a coin, times the number of flips
+n_flips <- 10^seq(log10(17), 6, length.out = 301)
+upper_bound <- rep(1 / 4, length(n_flips))
+largest_information <- 1 / (1 / 4 - 1 / sqrt(n_flips))
+van_trees_bound <- 1 / (largest_information + pi^2 / sqrt(n_flips))
+le_cam_bound <- rep(3 / 256, length(n_flips))
+curve_colors <- c("#0072B2", "#D55E00", "#009E73")
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = n_flips,
+  y = cbind(upper_bound, van_trees_bound, le_cam_bound),
+  type = "l",
+  log = "x",
+  xaxt = "n",
+  lwd = 2,
+  lty = 1:3,
+  col = curve_colors,
+  ylim = c(0, 0.28),
+  xlab = "Number of flips",
+  ylab = "Bound times number of flips"
+)
+ticks <- c(100, 10000, 1000000)
+axis(
+  side = 1,
+  at = ticks,
+  labels = c("100", "10,000", "1,000,000")
+)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = 1:3,
+  col = curve_colors,
+  legend = c("fraction of heads", "Van Trees", "Le Cam")
+)
+par(old_par)
+```
+
+An [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [minimax risk](minimax-lower-bounds.qmd#def-minimax-risk) of a coin from the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion),
+and two [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).
+All three are multiplied by the number of flips.
+:::
+
+:::

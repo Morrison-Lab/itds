@@ -1,0 +1,57 @@
+:::{#thm-local-kl-divergence}
+#### Between nearby values, the divergence is about half the information times the squared difference
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $p_{\param}$ be a [smooth family](#def-smooth-family) on $\sb{a, b}$,
+and let $\param$ be a number strictly between $a$ and $b$.
+As $\change$ tends to zero,
+the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [nats](entropy.qmd#def-nat) between $p_{\param}$ and $p_{\param + \change}$,
+divided by $\change^2$,
+tends to half of the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf):
+
+$$
+\lim_{\change \to 0} \frac{\kldivf{p_{\param}}{p_{\param + \change}}}{\change^2} = \frac{\einff{\param}}{2}.
+$$ {#eq-local-kl-divergence}
+
+:::
+
+::: proof
+
+We keep $\param$ fixed,
+and we let $g(\change)$ be the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) as a function of $\change$:
+
+$$
+g(\change) = \sumto{x}{K} p_{\param}(x) \lnf{p_{\param}(x)} - \sumto{x}{K} p_{\param}(x) \lnf{p_{\param + \change}(x)}.
+$$ {#eq-local-kl-function}
+
+Then $g(0) = 0$.
+The first sum does not depend on $\change$.
+We differentiate the second sum twice:
+
+$$
+\ba
+g'(\change) &= - \sumto{x}{K} p_{\param}(x) \frac{p'_{\param + \change}(x)}{p_{\param + \change}(x)}, \\
+g''(\change) &= - \sumto{x}{K} p_{\param}(x) \paren{\frac{p''_{\param + \change}(x)}{p_{\param + \change}(x)} - \frac{p'_{\param + \change}(x)^2}{p_{\param + \change}(x)^2}}.
+\ea
+$$ {#eq-local-kl-derivatives}
+
+At $\change = 0$,
+the first [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is minus the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score),
+which is zero.
+The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) at $\change = 0$ is the first line of @eq-information-sum-proof,
+which is the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) $\einff{\param}$.
+By [Taylor's theorem](https://morrison-lab.github.io/vcods/optimization-optimality.html#thm-taylor-1d),
+there is a number $c$ between $0$ and $\change$
+such that
+
+$$
+g(\change) = g(0) + g'(0) \change + \tfrac{1}{2} g''(c) \change^2 = \tfrac{1}{2} g''(c) \change^2.
+$$ {#eq-local-kl-taylor}
+
+As $\change$ tends to zero,
+so does $c$,
+and $g''(c)$ tends to $g''(0) = \einff{\param}$
+because $g''$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous).
+
+:::

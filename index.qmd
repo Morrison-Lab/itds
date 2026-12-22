@@ -50,6 +50,9 @@ The pages written so far are:
 - [Minimax lower bounds](minimax-lower-bounds.qmd): <!-- check-title-references: allow -->
   an error that every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) must have for some value of the parameter,
   by the methods of Le Cam, Fano, and Assouad
+- [Fisher information and the Van Trees inequality](van-trees-inequality.qmd): <!-- check-title-references: allow -->
+  a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the average error of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator),
+  from the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in the data
 
 The planned topics still to come are:
 

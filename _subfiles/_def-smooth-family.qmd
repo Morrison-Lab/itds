@@ -1,0 +1,20 @@
+:::{#def-smooth-family}
+#### Smooth family of mass functions
+
+<!-- check-literal-math-letters: ignore-file -->
+
+For each value $\param$ in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\sb{a, b}$,
+let $p_{\param}$ be a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+These [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) are a **smooth family** on $\sb{a, b}$
+if two conditions hold for every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $x$:
+
+- as a function of $\param$,
+  the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_{\param}(x)$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $p'_{\param}(x)$ and a [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $p''_{\param}(x)$,
+  and both are [continuous on](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) $\sb{a, b}$;
+- the probability $p_{\param}(x)$ is positive
+  whenever $\param$ is strictly between $a$ and $b$.
+
+At the two ends of the interval,
+the derivatives are [one-sided](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative).
+
+:::

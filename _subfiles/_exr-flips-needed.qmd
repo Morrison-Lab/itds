@@ -1,0 +1,10 @@
+:::{#exr-flips-needed}
+#### The number of flips that every estimator needs
+
+Let the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads have the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in @exm-van-trees.
+We want an [average mean squared error](#def-average-mse) of at most $0.0001$,
+which is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $0.01$.
+
+Show that every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) needs at least $1992$ flips.
+
+:::

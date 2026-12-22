@@ -1,0 +1,148 @@
+---
+title: "Fisher information and the Van Trees inequality"
+format:
+  html: default
+  revealjs:
+    output-file: van-trees-inequality-slides.html
+  pdf:
+    output-file: van-trees-inequality-handout.pdf
+    number-sections: true
+  docx:
+    output-file: van-trees-inequality.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), also called the [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf),
+shows how fast a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) changes with its parameter.
+It is a local form of the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence):
+for two nearby values of the parameter,
+the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is about half of the expected information times the squared difference.
+So it also shows how accurately the parameter can be [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+The [Cramér--Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao) uses it for [unbiased estimators](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) only.
+The [Van Trees inequality](#thm-van-trees) uses it for every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator),
+on average over a [prior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior).
+For many coin flips,
+the Van Trees inequality gives a better [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) than the methods in
+[Minimax lower bounds](minimax-lower-bounds.qmd). <!-- check-title-references: allow -->
+
+# Information in one observation {#sec-information-one-observation}
+
+<!-- No slidebreak here: the heading shares its slide with the def-smooth-family div. -->
+
+{{< include ids/_subfiles/_def-smooth-family.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-smooth-family.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-information-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-coin-information.qmd >}}
+
+# Nearby values are hard to tell apart {#sec-local-kl-divergence}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-local-kl-divergence div. -->
+
+{{< include ids/_subfiles/_thm-local-kl-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-local-kl-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-local-testing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-local-testing.qmd >}}
+
+# An average over values of the parameter {#sec-average-over-values}
+
+<!-- No slidebreak here: the heading shares its slide with the exm-below-cramer-rao div. -->
+
+{{< include ids/_subfiles/_exm-below-cramer-rao.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-average-mse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-average-mse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-prior-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-prior-information.qmd >}}
+
+# The Van Trees inequality {#sec-van-trees-inequality}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-error-score div. -->
+
+{{< include ids/_subfiles/_lem-error-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-van-trees.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-van-trees.qmd >}}
+
+# The worst case near one value {#sec-van-trees-minimax}
+
+<!-- No slidebreak here: the heading shares its slide with the cor-van-trees-minimax div. -->
+
+{{< include ids/_subfiles/_cor-van-trees-minimax.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-coin-minimax-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-coin-minimax-limit.qmd >}}
+
+# Sources and exercises {#sec-van-trees-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-van-trees-sources div. -->
+
+{{< include ids/_subfiles/_rem-van-trees-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-cosine-prior.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-cosine-prior.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-average-mse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-average-mse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-flips-needed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-flips-needed.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

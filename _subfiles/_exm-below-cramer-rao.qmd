@@ -1,0 +1,26 @@
+:::{#exm-below-cramer-rao}
+#### An estimator can beat the bound for unbiased estimators at one value
+
+<!-- no-figure: the example compares numbers for one coin -->
+
+The [Cramér--Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao) is about every [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) $\eparam$ of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $\param$ from $\nobs$ flips.
+The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of such an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is at least one over the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in the flips:
+
+$$
+\Varf{\eparam} \ge \frac{1}{\nobs \einff{\param}} = \frac{\param (1 - \param)}{\nobs}.
+$$ {#eq-coin-cramer-rao}
+
+The [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) is [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased), and its variance is equal to this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+
+An estimator that is not unbiased can do better at some values.
+For $16$ flips of a fair coin, the bound is $\tfrac{1}{64} \approx 0.0156$.
+[The estimator with four imaginary flips](minimax-lower-bounds.qmd#exm-worst-case-mse) has [mean squared error](minimax-lower-bounds.qmd#def-mse-parameter-value) $0.01$.
+The estimator that is always $\tfrac{1}{2}$ has mean squared error zero for a fair coin.
+Both are less accurate than the fraction of heads for a very biased coin.
+
+In the same way, for any value $\param_0$,
+the estimator that is always $\param_0$ has mean squared error zero at $\param_0$.
+So no positive [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) at a single value holds for every estimator.
+The [Van Trees inequality](#thm-van-trees) is instead about an average over values.
+
+:::

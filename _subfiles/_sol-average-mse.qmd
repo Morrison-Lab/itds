@@ -1,0 +1,41 @@
+:::{#sol-average-mse}
+
+<!-- check-literal-math-letters: ignore-file -->
+
+<!-- restated-ok: exm-average-mse states this result -->
+
+Given $T = \param$,
+the number of heads $H$ is [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial),
+with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\nobs \param$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\nobs \param (1 - \param)$.
+The error is
+
+$$
+\eparam - \param
+= \frac{H + 3 - (\nobs + 6) \param}{\nobs + 6}
+= \frac{\devof{H}{\nobs \param} + 3 (1 - 2 \param)}{\nobs + 6}.
+$$ {#eq-sol-average-mse-error}
+
+The first part of the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) has mean zero and the second part is a constant,
+so
+
+$$
+\ba
+\MSEat{\param}{\eparam}
+&= \frac{\nobs \param (1 - \param) + 9 (1 - 2 \param)^2}{(\nobs + 6)^2} && \text{(square, and take the mean)} \\
+&= \frac{\nobs \param (1 - \param) + 9 - 36 \param (1 - \param)}{(\nobs + 6)^2}. && \text{(} (1 - 2 \param)^2 = 1 - 4 \param (1 - \param) \text{)}
+\ea
+$$ {#eq-sol-average-mse-one}
+
+Now we average over the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior):
+
+$$
+\ba
+\E{\devof{\eparam}{T}^2}
+&= \frac{\tfrac{3}{14} \nobs + 9 - 36 \cd \tfrac{3}{14}}{(\nobs + 6)^2} && \text{(} \E{T (1 - T)} = \tfrac{3}{14} \text{)} \\
+&= \frac{\tfrac{3}{14} \nobs + \tfrac{18}{14}}{(\nobs + 6)^2} && \text{(} 9 = \tfrac{126}{14} \text{)} \\
+&= \frac{\tfrac{3}{14} (\nobs + 6)}{(\nobs + 6)^2} && \text{(factor)} \\
+&= \frac{3}{14 (\nobs + 6)}. && \text{(cancel)}
+\ea
+$$ {#eq-sol-average-mse}
+
+:::

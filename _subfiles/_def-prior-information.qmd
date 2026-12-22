@@ -1,0 +1,23 @@
+:::{#def-prior-information}
+#### Information of a prior density
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\pdf$ be a [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) that is [continuous on](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) $\sb{a, b}$ and zero at $a$ and at $b$.
+Suppose that $\pdf(\param)$ is positive and has a [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\pdf'(\param)$
+whenever $\param$ is strictly between $a$ and $b$.
+The **information of the prior density** is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) [@duchi2026information, section 11.2.1]
+
+$$
+\einff{\pdf} \eqdef \int_a^b \frac{\pdf'(\param)^2}{\pdf(\param)} \, d\param.
+$$ {#eq-prior-information}
+
+At $a$ and $b$ the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) is not defined,
+so this integral is the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the integrals over smaller [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval)
+as their ends tend to $a$ and $b$.
+The information can be infinite.
+If $T$ has density $\pdf$,
+the information is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\paren{\pdf'(T) / \pdf(T)}^2$,
+as @eq-information-sum is the mean of a squared [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score).
+
+:::

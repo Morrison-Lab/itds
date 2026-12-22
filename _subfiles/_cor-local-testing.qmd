@@ -1,0 +1,43 @@
+:::{#cor-local-testing}
+#### Two values are hard to tell apart when their distance is about one over the square root of the total information
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $p_{\param}$ be a [smooth family](#def-smooth-family) on $\sb{a, b}$,
+let $\param$ be a number strictly between $a$ and $b$,
+and suppose that the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) $\einff{\param}$ is positive.
+Let $c$ be a positive number,
+and for each number $\nobs$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) let
+
+$$
+\change = \frac{c}{\sqrt{\nobs \einff{\param}}}.
+$$ {#eq-local-separation}
+
+Suppose that $\nobs$ is large enough for $\param + \change$ to be less than $b$.
+As $\nobs$ grows,
+the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [the theorem on small divergences and total error](testing-two-distributions.qmd#thm-testing-sample-size) for a [test between](testing-two-distributions.qmd#def-two-distribution-test) $\param$ and $\param + \change$ tends to $1 - c / 2$:
+
+$$
+\lim_{\nobs \to \infty} \paren{1 - \sqrt{\tfrac{\nobs}{2} \kldivf{p_{\param}}{p_{\param + \change}}}} = 1 - \frac{c}{2}.
+$$ {#eq-local-testing}
+
+:::
+
+::: proof
+
+Solving @eq-local-separation for $\nobs$ gives
+
+$$
+\nobs = \frac{c^2}{\einff{\param} \change^2},
+\quad \text{so} \quad
+\nobs \kldivf{p_{\param}}{p_{\param + \change}}
+= \frac{c^2}{\einff{\param}} \cd \frac{\kldivf{p_{\param}}{p_{\param + \change}}}{\change^2}.
+$$ {#eq-local-testing-proof}
+
+As $\nobs$ grows, $\change$ tends to zero.
+By @thm-local-kl-divergence,
+the right side tends to $\tfrac{c^2}{\einff{\param}} \cd \tfrac{\einff{\param}}{2} = \tfrac{c^2}{2}$.
+Half of it tends to $c^2 / 4$,
+and the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) tends to $c / 2$.
+
+:::
