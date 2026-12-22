@@ -16,9 +16,12 @@ as @fig-typical-set shows.
 ```{r}
 #| label: typical-set
 #| fig-alt: >-
-#|   Average surprisal in bits against the number of tails in 100 flips, from 0 to 30.
-#|   The points lie on a rising straight line, from 0.15 at no tails to about 1.1 at 30 tails.
-#|   A gray horizontal band from 0.369 to 0.569 surrounds a dashed line at the entropy, 0.469.
+#|   Average surprisal in bits against the number of tails in 100 flips,
+#|   from 0 to 30.
+#|   The points lie on a rising straight line, from 0.15 at no tails to
+#|   about 1.1 at 30 tails.
+#|   A gray horizontal band from 0.369 to 0.569 surrounds a dashed line at
+#|   the entropy, 0.469.
 #|   The points for 7 to 13 tails are filled and lie in the band.
 #|   The other points are hollow and lie outside it.
 #| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
@@ -29,10 +32,12 @@ as @fig-typical-set shows.
 heads_prob <- 0.9
 n_flips <- 100
 tolerance <- 0.1
-entropy <- -heads_prob * log2(heads_prob) - (1 - heads_prob) * log2(1 - heads_prob)
+face_probs <- c(heads_prob, 1 - heads_prob)
+entropy <- -sum(face_probs * log2(face_probs))
 n_tails <- 0:30
-average_surprisal <- -((n_flips - n_tails) * log2(heads_prob) +
-  n_tails * log2(1 - heads_prob)) / n_flips
+total_surprisal <- (n_tails - n_flips) * log2(heads_prob) -
+  n_tails * log2(1 - heads_prob)
+average_surprisal <- total_surprisal / n_flips
 is_typical <- abs(average_surprisal - entropy) <= tolerance
 old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
 plot(

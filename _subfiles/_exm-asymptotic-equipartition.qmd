@@ -14,10 +14,13 @@ as @thm-asymptotic-equipartition says.
 ```{r}
 #| label: asymptotic-equipartition
 #| fig-alt: >-
-#|   Average surprisal in bits against the number of flips, from 1 to 5000, on a logarithmic horizontal axis.
-#|   Eight thin blue lines, one per person, all begin at 0.15, and some jump above 1 within the first ten flips.
+#|   Average surprisal in bits against the number of flips, from 1 to
+#|   5000, on a logarithmic horizontal axis.
+#|   Eight thin blue lines, one per person, all begin at 0.15, and some
+#|   jump above 1 within the first ten flips.
 #|   They draw together as the number of flips grows.
-#|   At 5000 flips all eight are within about 0.03 of a dashed horizontal line at 0.469, the entropy.
+#|   At 5000 flips all eight are within about 0.03 of a dashed horizontal
+#|   line at 0.469, the entropy.
 #| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
 #| echo: !expr (!knitr::is_latex_output())
 #| fig-width: 7
@@ -27,7 +30,8 @@ set.seed(1)
 heads_prob <- 0.9
 n_flips <- 5000
 n_people <- 8
-entropy <- -heads_prob * log2(heads_prob) - (1 - heads_prob) * log2(1 - heads_prob)
+face_probs <- c(heads_prob, 1 - heads_prob)
+entropy <- -sum(face_probs * log2(face_probs))
 is_heads <- matrix(runif(n_flips * n_people) < heads_prob, nrow = n_flips)
 surprisals <- ifelse(is_heads, -log2(heads_prob), -log2(1 - heads_prob))
 running_average <- apply(surprisals, 2, cumsum) / seq_len(n_flips)

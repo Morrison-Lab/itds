@@ -16,9 +16,12 @@ Both approach $1$.
 ```{r}
 #| label: typical-set-probability
 #| fig-alt: >-
-#|   Probability against the number of flips, from 20 to 5000, on a logarithmic horizontal axis.
-#|   Blue dots for the true probability rise unevenly from about 0.3 at 20 flips to 0.76 at 100 and almost 1 at 1000.
-#|   An orange dashed curve for the lower bound is 0 until about 90 flips, then rises to 0.91 at 1000 and 0.98 at 5000.
+#|   Probability against the number of flips, from 20 to 5000, on a
+#|   logarithmic horizontal axis.
+#|   Blue dots for the true probability rise unevenly from about 0.3 at 20
+#|   flips to 0.76 at 100 and almost 1 at 1000.
+#|   An orange dashed curve for the lower bound is 0 until about 90 flips,
+#|   then rises to 0.91 at 1000 and 0.98 at 5000.
 #|   The dots are above the curve everywhere.
 #| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
 #| echo: !expr (!knitr::is_latex_output())

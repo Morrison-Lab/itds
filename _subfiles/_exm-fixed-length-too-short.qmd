@@ -21,10 +21,14 @@ and @thm-fixed-length-enough covers the right side.
 ```{r}
 #| label: fixed-length-code
 #| fig-alt: >-
-#|   Probability that the best fixed-length code works, against the number of binary digits per flip, from 0 to 1.
-#|   The light blue line for 10 flips rises gradually from 0.35 at 0 to 1 at 1.
-#|   The medium blue line for 100 flips is near 0 up to 0.2, crosses 0.5 at about 0.43, and is near 1 from 0.65 on.
-#|   The dark blue line for 1000 flips is near 0 up to 0.39 and near 1 from 0.55 on, with a steep rise between them.
+#|   Probability that the best fixed-length code works, against the number
+#|   of binary digits per flip, from 0 to 1.
+#|   The light blue line for 10 flips rises gradually from 0.35 at 0 to 1
+#|   at 1.
+#|   The medium blue line for 100 flips is near 0 up to 0.2, crosses 0.5
+#|   at about 0.43, and is near 1 from 0.65 on.
+#|   The dark blue line for 1000 flips is near 0 up to 0.39 and near 1
+#|   from 0.55 on, with a steep rise between them.
 #|   A vertical dashed line marks the entropy, 0.469.
 #| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
 #| echo: !expr (!knitr::is_latex_output())
@@ -32,7 +36,8 @@ and @thm-fixed-length-enough covers the right side.
 #| fig-height: 4.4
 # probability that the best fixed-length code can store the flips
 heads_prob <- 0.9
-entropy <- -heads_prob * log2(heads_prob) - (1 - heads_prob) * log2(1 - heads_prob)
+face_probs <- c(heads_prob, 1 - heads_prob)
+entropy <- -sum(face_probs * log2(face_probs))
 success_probability <- function(code_length, n_flips) {
   n_tails <- 0:n_flips
   # work with the share of the 2^code_length strings that each group needs
