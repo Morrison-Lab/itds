@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 14:00:03 (PST)
+Last modified: 2026-12-22 14:12:05 (PST)
 
 ## Welcome
 
@@ -14,7 +14,7 @@ These notes gather the information theory that data science courses use. They ar
 
 - [Entropy and mutual information](entropy.llms.md): [surprisal](entropy.llms.md#def-surprisal), joint and [conditional entropy](entropy.llms.md#def-conditional-entropy), mutual information, and the [information gain](entropy.llms.md#def-information-gain) of decision trees
 - [Source coding](source-coding.llms.md): the source coding [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem), and [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) as the cost of coding with a code built for the wrong source
-- [Typical sets and the asymptotic equipartition property](typical-sets.llms.md): why a long [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is almost always in a small [typical set](typical-sets.llms.md#def-typical-set), and why the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the shortest length per value for a [fixed-length code](typical-sets.llms.md#def-fixed-length-code)
+- [Typical sets and the asymptotic equipartition property](typical-sets.llms.md): why a long [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is almost always in a small [typical set](typical-sets.llms.md#def-typical-set), and why the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the shortest length per value for a [fixed-length code](typical-sets.llms.md#def-fixed-length-code) that rarely fails
 - [Huffman codes](huffman-codes.llms.md): [prefix codes](huffman-codes.llms.md#def-prefix-code), the [Huffman code](huffman-codes.llms.md#def-huffman-code) and its optimality, and its length within one [bit](entropy.llms.md#def-bit) of the entropy
 - [Stream codes](stream-codes.llms.md): the [arithmetic code](stream-codes.llms.md#def-arithmetic-code) and the [Lempel–Ziv code](stream-codes.llms.md#def-lempel-ziv-code)
 - [Channel capacity](channel-capacity.llms.md): [discrete memoryless channels](channel-capacity.llms.md#def-channel), the [capacity](channel-capacity.llms.md#def-channel-capacity) of the [binary symmetric channel](channel-capacity.llms.md#def-binary-symmetric-channel) and the [binary erasure channel](channel-capacity.llms.md#def-binary-erasure-channel), and the noisy-channel coding theorem
