@@ -12,7 +12,7 @@ Suppose that every two [neighboring samples](#def-neighboring-samples) $s$ and $
 and every value $y$ satisfy the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound)
 
 $$
-p_s(y) \le e^{\privparam} \, p_{s'}(y).
+p_s(y) \le \e{\privparam} \, p_{s'}(y).
 $$ {#eq-private-values}
 
 Then the [mechanism](#def-mechanism) $M$ is [$\privparam$-differentially private](#def-differential-privacy).

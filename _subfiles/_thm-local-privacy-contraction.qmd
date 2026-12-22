@@ -14,7 +14,7 @@ Then the [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-di
 $$
 \ba
 &\kldivf{p_M}{q_M} + \kldivf{q_M}{p_M} \\
-&\quad \le \powf{e^{\privparam} - 1}{2} \, \tvdistf{p}{q}^2.
+&\quad \le \powf{\e{\privparam} - 1}{2} \, \tvdistf{p}{q}^2.
 \ea
 $$ {#eq-local-privacy-contraction}
 
@@ -29,7 +29,7 @@ Fix $y$, let $c$ be the smallest of the numbers $v_1(y), \ldots, v_K(y)$,
 and let $d(x) = p(x) - q(x)$.
 Then $c > 0$.
 Two [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of one observation are always [neighboring samples](#def-neighboring-samples),
-so @lem-private-values gives $v_x(y) - c \le \paren{e^{\privparam} - 1} c$ for every $x$.
+so @lem-private-values gives $v_x(y) - c \le \paren{\e{\privparam} - 1} c$ for every $x$.
 
 The numbers $d(x)$ add to zero,
 so we can subtract $c$ from each $v_x(y)$:
@@ -41,7 +41,7 @@ $$ {#eq-local-privacy-difference}
 [The absolute values of the numbers $d(x)$ add to](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum) $2 \tvdistf{p}{q}$.
 So the positive ones add to $\tvdistf{p}{q}$,
 and the negative ones add to $-\tvdistf{p}{q}$.
-So the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the difference is at most $\tvdistf{p}{q} \paren{e^{\privparam} - 1} c$.
+So the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the difference is at most $\tvdistf{p}{q} \paren{\e{\privparam} - 1} c$.
 Both $p_M(y)$ and $q_M(y)$ are [weighted averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the $v_x(y)$,
 so $c$ is at most each of them.
 
@@ -62,8 +62,8 @@ $$
 \ba
 \paren{p_M(y) - q_M(y)} \lnf{\frac{p_M(y)}{q_M(y)}}
 &\le \frac{\paren{p_M(y) - q_M(y)}^2}{c} \\
-&\le \powf{e^{\privparam} - 1}{2} \, \tvdistf{p}{q}^2 \, c \\
-&\le \powf{e^{\privparam} - 1}{2} \, \tvdistf{p}{q}^2 \, p_M(y).
+&\le \powf{\e{\privparam} - 1}{2} \, \tvdistf{p}{q}^2 \, c \\
+&\le \powf{\e{\privparam} - 1}{2} \, \tvdistf{p}{q}^2 \, p_M(y).
 \ea
 $$ {#eq-local-privacy-contraction-proof}
 

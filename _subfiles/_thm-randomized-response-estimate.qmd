@@ -8,7 +8,7 @@ Let $\bar{Z}$ be the proportion of the reports of [randomized response](#def-ran
 and let
 
 $$
-\est{m} = \frac{\paren{1 + e^{\privparam}} \bar{Z} - 1}{e^{\privparam} - 1}.
+\est{m} = \frac{\paren{1 + \e{\privparam}} \bar{Z} - 1}{\e{\privparam} - 1}.
 $$ {#eq-randomized-response-estimate}
 
 The true replies are fixed,
@@ -17,14 +17,14 @@ Then the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-esti
 and its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is
 
 $$
-\Var{\est{m}} = \frac{e^{\privparam}}{\nobs \powf{e^{\privparam} - 1}{2}}.
+\Var{\est{m}} = \frac{\e{\privparam}}{\nobs \powf{\e{\privparam} - 1}{2}}.
 $$ {#eq-randomized-response-variance}
 
 :::
 
 ::: proof
 
-Let $r = e^{\privparam} / (1 + e^{\privparam})$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a report is true.
+Let $r = \e{\privparam} / (1 + \e{\privparam})$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a report is true.
 The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $Z_i$ is $r$ if $x_i = 1$ and $1 - r$ if $x_i = 0$.
 One formula covers both values of $x_i$:
 
@@ -36,9 +36,9 @@ The average over the $\nobs$ people is $\E{\bar{Z}} = 1 - r + (2r - 1) m$.
 The definition of $r$ gives
 
 $$
-1 - r = \frac{1}{1 + e^{\privparam}}
+1 - r = \frac{1}{1 + \e{\privparam}}
 \quad \text{and} \quad
-2r - 1 = \frac{e^{\privparam} - 1}{1 + e^{\privparam}}.
+2r - 1 = \frac{\e{\privparam} - 1}{1 + \e{\privparam}}.
 $$ {#eq-randomized-response-r}
 
 With these two formulas, @eq-randomized-response-estimate becomes
@@ -56,7 +56,7 @@ so [their variances add](https://morrison-lab.github.io/pds/variance-covariance.
 $$
 \Var{\est{m}}
 = \frac{r (1 - r)}{\nobs (2r - 1)^2}
-= \frac{e^{\privparam}}{\nobs \powf{e^{\privparam} - 1}{2}}.
+= \frac{\e{\privparam}}{\nobs \powf{\e{\privparam} - 1}{2}}.
 $$ {#eq-randomized-response-variance-proof}
 
 :::

@@ -10,7 +10,7 @@ Then the mechanism $g(M(s))$ is also $\privparam$-differentially private:
 every two [neighboring samples](#def-neighboring-samples) $s$ and $s'$ and every [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ satisfy
 
 $$
-\Prf{g(M(s)) \in A} \le e^{\privparam} \, \Prf{g(M(s')) \in A}.
+\Prf{g(M(s)) \in A} \le \e{\privparam} \, \Prf{g(M(s')) \in A}.
 $$ {#eq-post-processing}
 
 :::

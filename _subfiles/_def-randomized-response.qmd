@@ -14,8 +14,8 @@ but gives a [random](https://morrison-lab.github.io/pds/notation.html#def-random
 
 $$
 Z_i \eqdef \begin{cases}
-x_i & \text{with probability } \dfrac{e^{\privparam}}{1 + e^{\privparam}} \\[2ex]
-1 - x_i & \text{with probability } \dfrac{1}{1 + e^{\privparam}}.
+x_i & \text{with probability } \dfrac{\e{\privparam}}{1 + \e{\privparam}} \\[2ex]
+1 - x_i & \text{with probability } \dfrac{1}{1 + \e{\privparam}}.
 \end{cases}
 $$ {#eq-randomized-response}
 

@@ -24,7 +24,7 @@ $$
 \frac{p_s(y)}{p_{s'}(y)}
 &= \expf{\frac{\abs{y - f(s')} - \abs{y - f(s)}}{\beta}} && \text{(density)} \\
 &\le \expf{\frac{\abs{f(s) - f(s')}}{\beta}} && \text{(triangle inequality)} \\
-&\le \expf{\frac{\globsensf{f}}{\beta}} = e^{\privparam}. && \text{(sensitivity)}
+&\le \expf{\frac{\globsensf{f}}{\beta}} = \e{\privparam}. && \text{(sensitivity)}
 \ea
 $$ {#eq-laplace-mechanism-proof}
 

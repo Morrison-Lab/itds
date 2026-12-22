@@ -13,7 +13,7 @@ and has [total error](testing-two-distributions.qmd#def-total-testing-error) at 
 Then the number of people has the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound)
 
 $$
-\nobs \ge \frac{1}{\powf{e^{\privparam} - 1}{2} \, \tvdistf{p}{q}^2}.
+\nobs \ge \frac{1}{\powf{\e{\privparam} - 1}{2} \, \tvdistf{p}{q}^2}.
 $$ {#eq-local-privacy-sample-size}
 
 :::
@@ -29,7 +29,7 @@ the total error is at least
 
 $$
 1 - \sqrt{\tfrac{\nobs}{2} \kldivf{p_M}{q_M}}
-\ge 1 - \tfrac{1}{2} \sqrt{\nobs} \paren{e^{\privparam} - 1} \tvdistf{p}{q}.
+\ge 1 - \tfrac{1}{2} \sqrt{\nobs} \paren{\e{\privparam} - 1} \tvdistf{p}{q}.
 $$ {#eq-local-privacy-sample-size-proof}
 
 If the total error is at most $1/2$,

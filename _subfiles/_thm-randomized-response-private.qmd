@@ -11,7 +11,7 @@ if $M(s) = (Z_1, \ldots, Z_{\nobs})$,
 then for every two [neighboring samples](#def-neighboring-samples) $s$ and $s'$ and every [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$,
 
 $$
-\Prf{M(s) \in A} \le e^{\privparam} \, \Prf{M(s') \in A}.
+\Prf{M(s) \in A} \le \e{\privparam} \, \Prf{M(s') \in A}.
 $$ {#eq-randomized-response-private}
 
 :::
@@ -25,8 +25,8 @@ Factor $i$ depends only on $x_i$ and $z_i$.
 
 Let $s$ and $s'$ be [neighboring samples](#def-neighboring-samples).
 At most one factor differs between $p_s$ and $p_{s'}$.
-This factor is either $e^{\privparam} / (1 + e^{\privparam})$ or $1 / (1 + e^{\privparam})$,
-so the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two products is at most $e^{\privparam}$.
+This factor is either $\e{\privparam} / (1 + \e{\privparam})$ or $1 / (1 + \e{\privparam})$,
+so the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two products is at most $\e{\privparam}$.
 @lem-private-values gives the result.
 
 :::

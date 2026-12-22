@@ -45,7 +45,7 @@ and let $v_x(y) = p_i(y \given x_1, \ldots, x_{i-1}, x)$.
 The observations are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
 so $v_x(y)$ is a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the numbers $p_{\nobs}(y \given x_1, \ldots, x_{i-1}, x, x_{i+1}, \ldots, x_{\nobs})$ over the values of the later observations.
 The [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) do not depend on $x$.
-By @lem-private-values, $v_x(y) \le e^{\privparam} v_{x'}(y)$ for every two values $x$ and $x'$ with positive probability.
+By @lem-private-values, $v_x(y) \le \e{\privparam} v_{x'}(y)$ for every two values $x$ and $x'$ with positive probability.
 
 The mass function $p_{i-1}$ is the weighted average $\bar{v}(y) = \sum_{x'} u(x') v_{x'}(y)$.
 The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $-\lnf{t}$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function),

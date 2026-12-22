@@ -10,15 +10,14 @@ Each output has the privacy parameter $\lnf{3}$.
 
 - We apply @thm-composition $99$ times and add one output each time.
   So all the outputs together are [differentially private](#def-differential-privacy) with parameter $100 \lnf{3} \approx 110$.
-  The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) $e^{110}$ on the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) gives almost no protection.
+  The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) $\e{110}$ on the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) gives almost no protection.
 - The average of the outputs has [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) $0.0055 / 10 = 0.00055$.
 - The true proportion is a whole number divided by $236$.
   A reader who rounds the average to the nearest such number gets the true count $47$,
   unless the average is wrong by more than $1 / 472 \approx 0.0021$.
   This number is about $3.9$ [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd).
 
-By @thm-post-processing,
-no calculation on *one* output weakens its privacy.
+By @thm-post-processing, no calculation on *one* output weakens its privacy.
 The privacy parameter grows only
 when the researcher uses the true replies again.
 

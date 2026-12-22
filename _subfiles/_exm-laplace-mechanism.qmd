@@ -14,7 +14,8 @@ $$ {#eq-laplace-mechanism-example}
 
 With [randomized response](#def-randomized-response) and the same $\privparam$, the standard deviation of the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is $0.056$,
 about ten times as large (@exm-randomized-response-estimate).
-But randomized response also hides the true replies from the researcher.
+But randomized response also hides the true replies from the researcher,
+who must know them for the Laplace mechanism.
 
 @fig-privacy-noise compares the two for other values of $\privparam$.
 The dotted line shows the error that is present without any privacy.

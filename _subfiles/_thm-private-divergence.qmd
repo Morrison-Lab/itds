@@ -5,7 +5,7 @@
 
 Let $\privparam$ be a positive number,
 and let $p$ and $q$ be positive [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
-Suppose that for every $k$ the [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p(k) / q(k)$ and $q(k) / p(k)$ are at most $e^{\privparam}$.
+Suppose that for every $k$ the [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p(k) / q(k)$ and $q(k) / p(k)$ are at most $\e{\privparam}$.
 Then the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between $p$ and $q$ is [bounded](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound):
 
 $$
@@ -34,28 +34,28 @@ The proof of @thm-private-testing uses only the [ratios](https://morrison-lab.gi
 So its [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) also holds here:
 
 $$
-\tvdistf{p}{q} \le 1 - \frac{2}{1 + e^{\privparam}} = \frac{e^{\privparam} - 1}{e^{\privparam} + 1}.
+\tvdistf{p}{q} \le 1 - \frac{2}{1 + \e{\privparam}} = \frac{\e{\privparam} - 1}{\e{\privparam} + 1}.
 $$ {#eq-private-tv}
 
 It remains to show that the right side is at most $\privparam / 2$.
 Let
 
 $$
-h(\privparam) = \privparam \paren{e^{\privparam} + 1} - 2 \paren{e^{\privparam} - 1}.
+h(\privparam) = \privparam \paren{\e{\privparam} + 1} - 2 \paren{\e{\privparam} - 1}.
 $$ {#eq-private-divergence-h}
 
 The [first](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) and [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of $h$ are
 
 $$
-h'(\privparam) = 1 + (\privparam - 1) e^{\privparam}
+h'(\privparam) = 1 + (\privparam - 1) \e{\privparam}
 \quad \text{and} \quad
-h''(\privparam) = \privparam e^{\privparam}.
+h''(\privparam) = \privparam \e{\privparam}.
 $$ {#eq-private-divergence-h-derivatives}
 
 The second derivative is not negative for $\privparam \ge 0$,
 and both $h$ and $h'$ are zero at $0$.
 So $h'$ and $h$ are not negative for $\privparam \ge 0$.
-We divide $h(\privparam)$ by $2 \paren{e^{\privparam} + 1}$,
+We divide $h(\privparam)$ by $2 \paren{\e{\privparam} + 1}$,
 which shows that the right side of @eq-private-tv is at most $\privparam / 2$.
 So the last line of @eq-private-divergence-tv is at most $\privparam^2$.
 
