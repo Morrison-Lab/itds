@@ -1,0 +1,32 @@
+:::{#thm-testing-sample-size}
+#### A small divergence keeps the total error large
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$,
+where every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_k$ under $p$ also has a positive probability $q_k$ under $q$.
+Let $\hyptest$ be a [test between](#def-two-distribution-test) the [$\nobs$-fold products](#def-n-fold-mass-function) $\iidpmf{p}{\nobs}$ and $\iidpmf{q}{\nobs}$.
+Its [total error](#def-total-testing-error) $\hyptesterrf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}{\hyptest}$
+is at least one minus the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $\nobs / 2$ times the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{p}{q}$ in [nats](entropy.qmd#def-nat):
+
+$$
+\hyptesterrf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}{\hyptest} \ge 1 - \sqrt{\tfrac{\nobs}{2} \kldivf{p}{q}}.
+$$ {#eq-testing-sample-size}
+
+:::
+
+::: proof
+
+$$
+\ba
+\hyptesterrf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}{\hyptest}
+&\ge 1 - \tvdistf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}} && \text{(least total error)} \\
+&\ge 1 - \sqrt{\tfrac{1}{2} \kldivf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}} && \text{(Pinsker's inequality)} \\
+&= 1 - \sqrt{\tfrac{\nobs}{2} \kldivf{p}{q}}. && \text{(divergence of the products)}
+\ea
+$$ {#eq-testing-sample-size-proof}
+
+The three steps are @thm-least-testing-error, @thm-pinsker, and @thm-kl-divergence-n-fold.
+
+:::

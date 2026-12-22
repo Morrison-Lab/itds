@@ -53,12 +53,15 @@ website:
           - stream-codes.qmd
           - minimum-description-length.qmd
           - channel-capacity.qmd
-          - kl-divergence.qmd
-          - variational-inference.qmd
           - error-correcting-codes.qmd
           - perfect-secrecy.qmd
           - reed-solomon-codes.qmd
           - ldpc-codes.qmd
+      - text: "Statistics"
+        menu:
+          - kl-divergence.qmd
+          - variational-inference.qmd
+          - testing-two-distributions.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/ids
@@ -81,12 +84,15 @@ website:
           - stream-codes.qmd
           - minimum-description-length.qmd
           - channel-capacity.qmd
-          - kl-divergence.qmd
-          - variational-inference.qmd
           - error-correcting-codes.qmd
           - perfect-secrecy.qmd
           - reed-solomon-codes.qmd
           - ldpc-codes.qmd
+      - section: "Statistics"
+        contents:
+          - kl-divergence.qmd
+          - variational-inference.qmd
+          - testing-two-distributions.qmd
 
 callouty-theorem:
   thm:

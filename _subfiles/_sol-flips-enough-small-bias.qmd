@@ -1,0 +1,29 @@
+:::{#sol-flips-enough-small-bias}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $X_i$ be $1$ if flip $i$ is heads and $0$ if it is tails,
+and let $\samplemean{X}{\nobs}$ be the fraction of heads.
+
+Under $p$ the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $X_i$ is $\tfrac{1}{2}$,
+and the [test](#def-two-distribution-test) is wrong when $\samplemean{X}{\nobs} - \tfrac{1}{2} > \tfrac{\change}{2}$.
+Hoeffding's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) says that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of this [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) is at most
+$\e{-2 \nobs (\change / 2)^2} = \e{-\nobs \change^2 / 2}$. <!-- inline-ok -->
+
+Under $q$ the mean of $X_i$ is $\tfrac{1}{2} + \change$,
+and the test is wrong when $\paren{\tfrac{1}{2} + \change} - \samplemean{X}{\nobs} \ge \tfrac{\change}{2}$.
+Hoeffding's inequality for the variables $1 - X_i$ says that the probability of this event is also at most $\e{-\nobs \change^2 / 2}$. <!-- inline-ok -->
+
+The [total error](#def-total-testing-error) is the sum of the two probabilities:
+
+$$
+\ba
+\hyptesterrf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}{\hyptest}
+&\le 2 \e{-\nobs \change^2 / 2} && \text{(add the two probabilities)} \\
+&\le 2 \e{-\lnf{2 / \failprob}} && \text{(} \nobs \change^2 / 2 \ge \lnf{2 / \failprob} \text{)} \\
+&= \failprob. && \text{(simplify)}
+\ea
+$$ {#eq-sol-flips-enough-small-bias}
+
+:::

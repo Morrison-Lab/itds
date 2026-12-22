@@ -1,0 +1,64 @@
+:::{#exm-pinsker}
+#### Pinsker's inequality for a fair coin and a second coin
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p = (0.5, 0.5)$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a fair coin,
+and let $q = (b, 1 - b)$ be the mass function of a second coin that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $b$.
+Their [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is $\abs{0.5 - b}$.
+@fig-pinsker compares it with the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @thm-pinsker.
+
+::: {#fig-pinsker fig-alt="Two curves against the probability of heads of the second coin, from 0 to 1.
+A solid V-shaped curve is zero at 0.5 and rises to 0.5 at each end.
+A dashed curve touches the solid one at 0.5, stays close to it from about 0.3 to 0.7,
+and rises steeply above it near 0 and 1."}
+
+```{r}
+#| label: pinsker
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# distance and bound between a fair coin and a coin with each heads probability
+heads_prob <- seq(0.001, 0.999, length.out = 999)
+tv_distance <- abs(0.5 - heads_prob)
+kl_nats <- 0.5 * log(0.5 / heads_prob) + 0.5 * log(0.5 / (1 - heads_prob))
+pinsker_bound <- sqrt(kl_nats / 2)
+old_par <- par(mar = c(4, 4, 2.5, 1), las = 1)
+plot(
+  x = heads_prob,
+  y = tv_distance,
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 1.2),
+  xlab = "Probability of heads of the second coin",
+  ylab = "Distance"
+)
+lines(x = heads_prob, y = pinsker_bound, lwd = 2, lty = 2, col = "#D55E00")
+legend(
+  x = "top",
+  inset = c(0, -0.14),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("total variation distance", "Pinsker's bound")
+)
+par(old_par)
+kl_at_0.6 <- 0.5 * log(0.5 / 0.6) + 0.5 * log(0.5 / 0.4)
+```
+
+[Total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between a fair coin and a second coin, and the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on it from Pinsker's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+:::
+
+The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is close to the [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) when the coins are similar.
+At $b = 0.6$ the distance is $0.1$,
+and the bound is $`r format(round(sqrt(kl_at_0.6 / 2), 4), nsmall = 4)`$.
+When $b$ is near $0$ or $1$ the bound is larger than $1$,
+and it says nothing, because a [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is never larger than $1$.
+
+:::

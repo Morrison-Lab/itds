@@ -1,0 +1,41 @@
+:::{#lem-pinsker-two-outcomes}
+#### With two outcomes, the divergence is at least twice the squared difference
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $a$ be in $\sb{0, 1}$ and let $b$ be in $\paren{0, 1}$.
+Measured in [nats](entropy.qmd#def-nat), the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $(a, 1 - a)$ and $(b, 1 - b)$ is at least twice the squared difference of $a$ and $b$:
+
+$$
+\kldivf{(a, 1 - a)}{(b, 1 - b)} \ge 2 \devof{a}{b}^2.
+$$ {#eq-pinsker-two-outcomes}
+
+:::
+
+::: proof
+
+Let $g(b) \eqdef \kldivf{(a, 1 - a)}{(b, 1 - b)} - 2 \devof{a}{b}^2$ for a fixed $a$.
+The part of the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) that depends on $b$ is $-a \ln b - (1 - a) \lnf{1 - b}$,
+so the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $g$ is
+
+$$
+\ba
+g'(b)
+&= -\frac{a}{b} + \frac{1 - a}{1 - b} + 4 \devof{a}{b} && \text{(differentiate each term)} \\
+&= \frac{b - a}{b (1 - b)} - 4 \devof{b}{a} && \text{(common denominator)} \\
+&= \devof{b}{a} \paren{\frac{1}{b (1 - b)} - 4}. && \text{(factor out } b - a \text{)}
+\ea
+$$ {#eq-pinsker-two-outcomes-derivative}
+
+The product $b (1 - b) = \tfrac{1}{4} - \devof{b}{\tfrac{1}{2}}^2$ is at most $\tfrac{1}{4}$,
+so the last factor is never negative.
+Hence $g$ does not increase where $b < a$, and does not decrease where $b > a$.
+
+- If $a$ is in $\paren{0, 1}$, then $g$ is smallest at $b = a$, where $g(a) = 0$.
+- If $a = 0$, then $g(b) = -\lnf{1 - b} - 2 b^2$ does not decrease on $\paren{0, 1}$, and its [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is $0$ as $b \to 0$.
+- If $a = 1$, then $g(b) = -\ln b - 2 (1 - b)^2$ does not increase on $\paren{0, 1}$, and its limit is $0$ as $b \to 1$.
+
+In each case $g(b) \ge 0$ for every $b$ in $\paren{0, 1}$, which is the claim.
+
+:::

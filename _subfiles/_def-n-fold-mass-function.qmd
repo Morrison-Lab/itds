@@ -1,0 +1,14 @@
+:::{#def-n-fold-mass-function}
+#### Mass function of independent observations
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ be a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+The **$\nobs$-fold product** of $p$ is the [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) of $\nobs$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from $p$ [@wikipedia_product_measure]:
+
+$$
+\iidpmf{p}{\nobs}(\dsn{x}) \eqdef \prodto{i}{\nobs} p_{x_i}.
+$$ {#eq-n-fold-mass-function}
+
+:::

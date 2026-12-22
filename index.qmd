@@ -41,6 +41,9 @@ The pages written so far are:
   [Hamming distance](error-correcting-codes.qmd#def-hamming-distance), the Hamming and [Reed--Solomon codes](error-correcting-codes.qmd#def-reed-solomon-code),
   and how [locally decodable codes](error-correcting-codes.qmd#def-locally-decodable) lead to hardness amplification
   and the PCP theorem
+- [Testing between two distributions](testing-two-distributions.qmd): <!-- check-title-references: allow -->
+  the least [total error of a test](testing-two-distributions.qmd#def-total-testing-error), Pinsker's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality),
+  and the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that a [test](testing-two-distributions.qmd#def-two-distribution-test) needs
 
 The planned topics still to come are:
 

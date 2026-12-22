@@ -1,0 +1,130 @@
+---
+title: "Testing between two distributions"
+format:
+  html: default
+  revealjs:
+    output-file: testing-two-distributions-slides.html
+  pdf:
+    output-file: testing-two-distributions-handout.pdf
+    number-sections: true
+  docx:
+    output-file: testing-two-distributions.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+One of two known [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) produced the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and we must decide which one.
+If the two distributions are similar, every method of deciding is often wrong unless there are many observations.
+This page describes how similar they are with the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence),
+and shows how many observations a [test](#def-two-distribution-test) needs to tell them apart.
+
+# Tests and their errors {#sec-two-distribution-tests}
+
+<!-- No slidebreak here: the heading shares its slide with the def-two-distribution-test div. -->
+
+{{< include ids/_subfiles/_def-two-distribution-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-two-distribution-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-total-testing-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-total-testing-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-total-testing-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-least-testing-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-least-testing-error.qmd >}}
+
+# Distance and divergence {#sec-pinsker}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-kl-divergence-two-groups div. -->
+
+{{< include ids/_subfiles/_lem-kl-divergence-two-groups.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-pinsker-two-outcomes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-pinsker.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-pinsker.qmd >}}
+
+# Many observations {#sec-testing-many-observations}
+
+<!-- No slidebreak here: the heading shares its slide with the def-n-fold-mass-function div. -->
+
+{{< include ids/_subfiles/_def-n-fold-mass-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-n-fold-mass-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-kl-divergence-n-fold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-testing-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-testing-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-testing-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-kl-divergence-small-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-kl-divergence-small-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-flips-needed-small-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-flips-needed-small-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-flips-enough-small-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-flips-enough-small-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-flips-small-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-testing-two-distributions-source.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

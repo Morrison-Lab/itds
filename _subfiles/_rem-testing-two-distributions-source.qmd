@@ -1,0 +1,19 @@
+:::{#rem-testing-two-distributions-source}
+#### Sources, and distributions with densities
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+@duchi2026information proves @thm-least-testing-error and @thm-pinsker for general [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+Proposition 2.3.1 there gives the least [total error](#def-total-testing-error), and credits it to Le Cam.
+Proposition 2.2.9 gives Pinsker's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+Example 2.3.2 applies both to get a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the total error for $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from two [Gaussian distributions](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+Exercise 2.22 outlines a proof of Pinsker's inequality that also merges the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) into two groups.
+
+For distributions with [probability density functions](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) replace the sums on this page.
+Take two Gaussian distributions with the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$ and with [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that differ by $\change$.
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between them is $\change^2 / (2 \varpar)$ [nats](entropy.qmd#def-nat).
+By the integral version of @thm-testing-sample-size,
+every [test between](#def-two-distribution-test) them has a total error of at least $\tfrac{1}{2}$ when $\nobs$ is at most $\varpar / \change^2$.
+
+:::

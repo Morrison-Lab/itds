@@ -1,0 +1,28 @@
+:::{#cor-flips-small-bias}
+#### The number of flips needed is between two constants over the squared difference
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p = \paren{\tfrac{1}{2}, \tfrac{1}{2}}$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a fair coin,
+and let $q = \paren{\tfrac{1}{2} + \change, \tfrac{1}{2} - \change}$ be the mass function of a coin that is biased toward heads, which is [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $1$.
+The difference $\change$ is a positive number, at most $\tfrac{1}{4}$.
+Let $\failprob$ be in $\paren{0, 1}$,
+and let $\nobs^*$ be the least number of flips for which some [test between](#def-two-distribution-test) $\iidpmf{p}{\nobs}$ and $\iidpmf{q}{\nobs}$ has [total error](#def-total-testing-error) at most $\failprob$.
+For a fixed $\failprob$, the number $\nobs^*$ is between two multiples of $1 / \change^2$, up to rounding:
+
+$$
+\frac{3 (1 - \failprob)^2}{4} \cd \frac{1}{\change^2}
+\le \nobs^* \le
+\ceil{2 \lnf{\frac{2}{\failprob}} \cd \frac{1}{\change^2}}.
+$$ {#eq-flips-small-bias}
+
+:::
+
+::: proof
+
+The left [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) follows from @cor-testing-sample-size, as @exr-flips-needed-small-bias shows.
+The right inequality follows from @exr-flips-enough-small-bias,
+because the [test](#def-two-distribution-test) there has [total error](#def-total-testing-error) at most $\failprob$ at that number of flips.
+
+:::
