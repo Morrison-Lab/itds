@@ -1,0 +1,16 @@
+:::{#def-typical-set}
+#### Typical set
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ and [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{X}$,
+and let $\tolout$ be a positive number.
+The **typical set** $T_{\nobs, \tolout}$
+is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of $\nobs$ [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)
+whose [average surprisal](#def-average-surprisal) is within $\tolout$ of the entropy [@wikipedia_typical_set]:
+
+$$
+T_{\nobs, \tolout} \eqdef \set{\paren{\dsn{x}} : \smean{\surprisal}\paren{\dsn{x}} \in \sb{\entropyf{X} - \tolout, \, \entropyf{X} + \tolout}}.
+$$ {#eq-typical-set}
+
+:::

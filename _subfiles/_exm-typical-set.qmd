@@ -1,0 +1,81 @@
+:::{#exm-typical-set}
+#### Typical sequences of 100 flips
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Flip the coin in @exm-average-surprisal $100$ times,
+and let $\tolout = 0.1$ [bits](entropy.qmd#def-bit).
+If $t$ of the flips are tails,
+the [average surprisal](#def-average-surprisal) is $0.152 + 0.0317 t$.
+It is within $0.1$ of the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), $0.469$, when $t$ is from $7$ to $13$.
+So the [typical set](#def-typical-set) holds the [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) with $7$ to $13$ tails,
+as @fig-typical-set shows.
+
+::: {#fig-typical-set}
+
+```{r}
+#| label: typical-set
+#| fig-alt: >-
+#|   Average surprisal in bits against the number of tails in 100 flips, from 0 to 30.
+#|   The points lie on a rising straight line, from 0.15 at no tails to about 1.1 at 30 tails.
+#|   A gray horizontal band from 0.369 to 0.569 surrounds a dashed line at the entropy, 0.469.
+#|   The points for 7 to 13 tails are filled and lie in the band.
+#|   The other points are hollow and lie outside it.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# average surprisal of 100 flips by the number of tails
+heads_prob <- 0.9
+n_flips <- 100
+tolerance <- 0.1
+entropy <- -heads_prob * log2(heads_prob) - (1 - heads_prob) * log2(1 - heads_prob)
+n_tails <- 0:30
+average_surprisal <- -((n_flips - n_tails) * log2(heads_prob) +
+  n_tails * log2(1 - heads_prob)) / n_flips
+is_typical <- abs(average_surprisal - entropy) <= tolerance
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = n_tails,
+  y = average_surprisal,
+  type = "n",
+  xlab = "Number of tails in 100 flips",
+  ylab = "Average surprisal (bits)"
+)
+rect(
+  xleft = -2,
+  ybottom = entropy - tolerance,
+  xright = 32,
+  ytop = entropy + tolerance,
+  col = "gray88",
+  border = NA
+)
+abline(h = entropy, lwd = 2, lty = 2, col = "#D55E00")
+points(
+  x = n_tails,
+  y = average_surprisal,
+  pch = ifelse(is_typical, 19, 1),
+  col = "#0072B2"
+)
+box()
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  pch = c(19, 1, NA),
+  lty = c(NA, NA, 2),
+  lwd = c(NA, NA, 2),
+  col = c("#0072B2", "#0072B2", "#D55E00"),
+  legend = c("in the typical set", "not in it", "entropy"),
+  text.width = 1.15 * strwidth("in the typical set")
+)
+par(old_par)
+```
+
+[Average surprisal](#def-average-surprisal) of $100$ flips.
+The gray band is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) plus or minus $0.1$.
+:::
+
+:::

@@ -49,6 +49,7 @@ website:
       - text: "Coding"
         menu:
           - source-coding.qmd
+          - typical-sets.qmd
           - huffman-codes.qmd
           - stream-codes.qmd
           - minimum-description-length.qmd
@@ -84,6 +85,7 @@ website:
       - section: "Coding"
         contents:
           - source-coding.qmd
+          - typical-sets.qmd
           - huffman-codes.qmd
           - stream-codes.qmd
           - minimum-description-length.qmd

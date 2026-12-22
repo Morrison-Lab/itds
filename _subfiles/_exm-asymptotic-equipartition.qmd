@@ -1,0 +1,66 @@
+:::{#exm-asymptotic-equipartition}
+#### Average surprisal of many flips
+
+The coin in @exm-average-surprisal has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $0.9 \times 0.152 + 0.1 \times 3.322 \approx 0.469$ [bits](entropy.qmd#def-bit).
+@fig-asymptotic-equipartition simulates eight people who each flip this coin $5000$ times.
+After a few flips,
+their [average surprisals](#def-average-surprisal) differ a lot.
+After thousands of flips,
+all eight are close to the entropy,
+as @thm-asymptotic-equipartition says.
+
+::: {#fig-asymptotic-equipartition}
+
+```{r}
+#| label: asymptotic-equipartition
+#| fig-alt: >-
+#|   Average surprisal in bits against the number of flips, from 1 to 5000, on a logarithmic horizontal axis.
+#|   Eight thin blue lines, one per person, all begin at 0.15, and some jump above 1 within the first ten flips.
+#|   They draw together as the number of flips grows.
+#|   At 5000 flips all eight are within about 0.03 of a dashed horizontal line at 0.469, the entropy.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# running average surprisal of simulated flips of a biased coin
+set.seed(1)
+heads_prob <- 0.9
+n_flips <- 5000
+n_people <- 8
+entropy <- -heads_prob * log2(heads_prob) - (1 - heads_prob) * log2(1 - heads_prob)
+is_heads <- matrix(runif(n_flips * n_people) < heads_prob, nrow = n_flips)
+surprisals <- ifelse(is_heads, -log2(heads_prob), -log2(1 - heads_prob))
+running_average <- apply(surprisals, 2, cumsum) / seq_len(n_flips)
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = seq_len(n_flips),
+  y = running_average,
+  type = "l",
+  lty = 1,
+  col = "#0072B2",
+  log = "x",
+  xaxt = "n",
+  xlab = "Number of flips",
+  ylab = "Average surprisal (bits)"
+)
+axis(side = 1, at = c(1, 10, 100, 1000, 5000))
+abline(h = entropy, lwd = 3, lty = 2, col = "#D55E00")
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = c(1, 3),
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("one person", "entropy")
+)
+par(old_par)
+```
+
+[Average surprisal](#def-average-surprisal) of the first flips of a coin that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$,
+for eight simulated people.
+:::
+
+:::

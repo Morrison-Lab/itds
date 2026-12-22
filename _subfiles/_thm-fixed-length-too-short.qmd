@@ -1,0 +1,51 @@
+:::{#thm-fixed-length-too-short}
+#### Fewer bits per observation than the entropy are not enough
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $X_1, X_2, \ldots$ be [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) possible [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) and [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{X}$ in [bits](entropy.qmd#def-bit),
+and let $r$ be a positive number smaller than the entropy.
+For every $\nobs$, take any [fixed-length code](#def-fixed-length-code) with length at most $\nobs r$,
+for any [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $B_{\nobs}$ of [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of $\nobs$ values.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [code](#def-fixed-length-code) fails tends to $1$:
+
+$$
+\lim_{\nobs \to \infty} \Prf{\paren{\dsn{X}} \notin B_{\nobs}} = 1.
+$$ {#eq-fixed-length-too-short}
+
+:::
+
+::: proof
+
+The [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $B_{\nobs}$ has at most $2^{\nobs r}$ [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence),
+by @eq-fixed-length-code.
+Let $\tolout = \paren{\entropyf{X} - r} / 2$,
+which is positive.
+Every sequence in $B_{\nobs}$ either is in the [typical set](#def-typical-set) $T_{\nobs, \tolout}$ or is not,
+so
+
+$$
+\Prf{\paren{\dsn{X}} \in B_{\nobs}}
+\le \Prf{\paren{\dsn{X}} \in B_{\nobs} \cap T_{\nobs, \tolout}} + \Prf{\paren{\dsn{X}} \notin T_{\nobs, \tolout}}.
+$$ {#eq-fixed-length-too-short-split}
+
+The second [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) on the right tends to $0$,
+by @thm-typical-set-probability.
+For the first one,
+
+$$
+\ba
+\Prf{\paren{\dsn{X}} \in B_{\nobs} \cap T_{\nobs, \tolout}}
+&\le \card{B_{\nobs}} \, 2^{-\nobs \paren{\entropyf{X} - \tolout}} && \text{(each typical sequence)} \\
+&\le 2^{\nobs r} \, 2^{-\nobs \paren{\entropyf{X} - \tolout}} && \text{(size of } B_{\nobs} \text{)} \\
+&= 2^{-\nobs \paren{\entropyf{X} - r - \tolout}} && \text{(product of powers)} \\
+&= 2^{-\nobs \tolout}, && \text{(} \entropyf{X} - r = 2 \tolout \text{)}
+\ea
+$$ {#eq-fixed-length-too-short-proof}
+
+which also tends to $0$.
+The first step uses the largest probability that @lem-typical-sequence-probability allows for a typical sequence.
+So the probability that $\paren{\dsn{X}}$ is in $B_{\nobs}$ tends to $0$,
+and the probability that it is not tends to $1$.
+
+:::

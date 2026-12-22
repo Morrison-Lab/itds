@@ -1,0 +1,14 @@
+:::{#rem-typical-set-perplexity}
+#### The perplexity is an effective number of values
+
+<!-- check-literal-math-letters: ignore-file -->
+
+A variable with $K$ equally likely [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) has $K^{\nobs}$ equally likely [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of length $\nobs$.
+For any variable with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+long sequences are probably in a [typical set](#def-typical-set) of about $2^{\nobs \entropyf{X}} = \paren{2^{\entropyf{X}}}^{\nobs}$ sequences,
+all with [average surprisal](#def-average-surprisal) near $\entropyf{X}$.
+So the variable behaves like one with $2^{\entropyf{X}}$ equally likely values.
+This number is its [perplexity](entropy.qmd#def-perplexity).
+The coin in @exm-average-surprisal has two values and perplexity $2^{0.469} \approx 1.38$.
+
+:::

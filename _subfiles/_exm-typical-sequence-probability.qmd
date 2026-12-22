@@ -1,0 +1,18 @@
+:::{#exm-typical-sequence-probability}
+#### "Near" is meant in the exponent
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares two probabilities -->
+
+For the $100$ flips in @exm-typical-set,
+@lem-typical-sequence-probability puts the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each typical [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) between $2^{-56.9}$ and $2^{-36.9}$.
+These numbers are not close to each other.
+A sequence with $7$ tails is $9^6 = 531{,}441$ times as probable as a sequence with $13$ tails,
+and both are typical.
+What is near its target is the [average surprisal](#def-average-surprisal):
+it is $0.374$ [bits](entropy.qmd#def-bit) for $7$ tails and $0.564$ bits for $13$ tails,
+and both are within $0.1$ bits of the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), $0.469$ bits.
+Equipartition is division into equal parts,
+and the name describes equality only in this sense [@mackay2003information, section 4.6].
+
+:::

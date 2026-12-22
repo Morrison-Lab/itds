@@ -1,0 +1,11 @@
+:::{#exr-typical-set-lower-size}
+#### The typical set is not much smaller than its upper bound
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\dsn{X}$ be [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{X}$ in [bits](entropy.qmd#def-bit).
+Suppose that $\paren{\dsn{X}}$ is in the [typical set](#def-typical-set) $T_{\nobs, \tolout}$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1 - \failprob$.
+
+Show from @lem-typical-sequence-probability that the typical set has at least $(1 - \failprob) \, 2^{\nobs \paren{\entropyf{X} - \tolout}}$ [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
+
+:::

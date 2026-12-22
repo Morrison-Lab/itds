@@ -1,0 +1,14 @@
+:::{#def-average-surprisal}
+#### Average surprisal of a sequence
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $p$ be a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf),
+and let $\dsn{x}$ be a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with $p(x_i) > 0$ for every $i$.
+The **average surprisal** of the sequence is the average of the [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of its values:
+
+$$
+\smean{\surprisal}\paren{\dsn{x}} \eqdef \avgto{i}{\nobs} \surprisalf{x_i}.
+$$ {#eq-average-surprisal}
+
+:::

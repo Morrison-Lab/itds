@@ -1,0 +1,19 @@
+:::{#exm-average-surprisal}
+#### Ten flips of a biased coin
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example is one average -->
+
+A coin shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$.
+The [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of heads is $-\log_2 0.9 \approx 0.152$ [bits](entropy.qmd#def-bit),
+and the surprisal of tails is $-\log_2 0.1 \approx 3.322$ bits.
+Suppose that ten flips show $8$ heads and $2$ tails.
+The [average surprisal](#def-average-surprisal) of the ten flips is
+
+$$
+\frac{8 \times 0.152 + 2 \times 3.322}{10} \approx 0.786 \text{ bits}.
+$$ {#eq-ten-flips-average}
+
+The order of the flips does not matter.
+
+:::

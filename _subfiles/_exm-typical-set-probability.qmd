@@ -1,0 +1,76 @@
+:::{#exm-typical-set-probability}
+#### True probability of typical flips
+
+For the coin in @exm-average-surprisal,
+the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of one flip is $0.9 \times 0.1 \times (3.322 - 0.152)^2 \approx 0.904$.
+@fig-typical-set-probability compares the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @thm-typical-set-probability with the true [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [typical set](#def-typical-set),
+for $\tolout = 0.1$ [bits](entropy.qmd#def-bit).
+With $100$ flips,
+the true probability is $0.76$ and the lower bound is only $0.10$.
+With $1000$ flips,
+the true probability is $0.999$ and the lower bound is $0.91$.
+Both approach $1$.
+
+::: {#fig-typical-set-probability}
+
+```{r}
+#| label: typical-set-probability
+#| fig-alt: >-
+#|   Probability against the number of flips, from 20 to 5000, on a logarithmic horizontal axis.
+#|   Blue dots for the true probability rise unevenly from about 0.3 at 20 flips to 0.76 at 100 and almost 1 at 1000.
+#|   An orange dashed curve for the lower bound is 0 until about 90 flips, then rises to 0.91 at 1000 and 0.98 at 5000.
+#|   The dots are above the curve everywhere.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# exact probability of the typical set and its Chebyshev bound
+heads_prob <- 0.9
+tolerance <- 0.1
+surprisal_gap <- log2(heads_prob / (1 - heads_prob))
+surprisal_variance <- heads_prob * (1 - heads_prob) * surprisal_gap^2
+typical_probability <- function(n_flips) {
+  n_tails <- 0:n_flips
+  distance <- abs(n_tails / n_flips - (1 - heads_prob)) * surprisal_gap
+  tail_probs <- dbinom(n_tails, size = n_flips, prob = 1 - heads_prob)
+  sum(tail_probs[distance <= tolerance])
+}
+flip_counts <- c(20, 30, 50, 70, 100, 150, 200, 300, 500, 700, 1000, 2000, 5000)
+exact <- vapply(flip_counts, typical_probability, numeric(1))
+curve_counts <- exp(seq(log(20), log(5000), length.out = 400))
+lower_bound <- pmax(0, 1 - surprisal_variance / (curve_counts * tolerance^2))
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = flip_counts,
+  y = exact,
+  pch = 19,
+  col = "#0072B2",
+  log = "x",
+  xaxt = "n",
+  ylim = c(0, 1),
+  xlab = "Number of flips",
+  ylab = "Probability"
+)
+axis(side = 1, at = c(20, 100, 500, 1000, 5000))
+lines(x = curve_counts, y = lower_bound, lwd = 2, lty = 2, col = "#D55E00")
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  pch = c(19, NA),
+  lty = c(NA, 2),
+  lwd = c(NA, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("true probability", "lower bound"),
+  text.width = 1.15 * strwidth("true probability")
+)
+par(old_par)
+```
+
+[Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [average surprisal](#def-average-surprisal) of the flips is within $0.1$ [bits](entropy.qmd#def-bit) of the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+and its [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).
+:::
+
+:::

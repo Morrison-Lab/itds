@@ -1,0 +1,17 @@
+:::{#sol-most-probable-sequence}
+
+<!-- check-literal-math-letters: ignore-file -->
+
+The [average surprisal](#def-average-surprisal) of all heads is $-\log_2 0.9 \approx 0.152$ [bits](entropy.qmd#def-bit),
+for every $\nobs$.
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is about $0.469$ bits.
+So all heads is in the [typical set](#def-typical-set) only when $\tolout$ is at least the difference,
+$\entropyf{X} + \log_2 0.9 \approx 0.317$.
+
+For a smaller $\tolout$,
+the typical set leaves out the single most probable [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
+Leaving it out costs little:
+for $100$ flips,
+all heads has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9^{100} \approx 0.00003$.
+
+:::
