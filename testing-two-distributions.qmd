@@ -13,11 +13,15 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
-One of two known [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) produced the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
-and we must decide which one.
+Suppose we have some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
+such as the results of ten flips of one coin.
+They all came from the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
+which is one of two that we know,
+such as that of a fair coin and that of a biased coin.
+We must decide which of the two it was.
 If the two distributions are similar,
 every method of deciding is often wrong
-unless there are many observations.
+unless we have many observations.
 The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) describes how different they are:
 the smaller it is,
 the more observations a [test](#def-two-distribution-test) needs to tell them apart.
