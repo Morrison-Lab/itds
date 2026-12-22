@@ -74,7 +74,9 @@ the figure shows $0$.
 :::
 
 The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is $\kldivf{p}{q} \approx `r round(kl_coins, 4)`$ [nats](entropy.qmd#def-nat) per flip.
-By @thm-kl-divergence-n-fold, it is $`r flips_bound`$ times as large, or about $`r round(flips_bound * kl_coins, 2)`$ nats, for $`r flips_bound`$ flips.
+By @thm-kl-divergence-n-fold,
+it is $`r flips_bound`$ times as large, or about $`r round(flips_bound * kl_coins, 2)`$ nats,
+for $`r flips_bound`$ flips.
 For a [total error](#def-total-testing-error) of at most $`r max_error`$,
 @cor-testing-sample-size says that at least $`r flips_bound`$ flips are needed.
 The best [test](#def-two-distribution-test) first reaches that total error at $`r flips_needed`$ flips,

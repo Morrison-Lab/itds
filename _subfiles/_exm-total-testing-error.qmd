@@ -5,8 +5,10 @@
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 
 @fig-total-testing-error shows the [total error](#def-total-testing-error) of each [test](#def-two-distribution-test) in @exm-two-distribution-test.
-The test "biased if heads" is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ when the coin is fair,
-and with probability $0.1$ when the coin is biased,
+The test "biased if heads" is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$
+when the coin is fair,
+and with probability $0.1$
+when the coin is biased,
 so its total error is $0.5 + 0.1 = 0.6$.
 The two tests that ignore the flip are always wrong for one of the coins,
 so each has total error $1$.

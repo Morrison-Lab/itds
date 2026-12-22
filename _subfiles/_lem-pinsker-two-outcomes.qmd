@@ -17,7 +17,7 @@ $$ {#eq-pinsker-two-outcomes}
 ::: proof
 
 Let $g(b) \eqdef \kldivf{(a, 1 - a)}{(b, 1 - b)} - 2 \devof{a}{b}^2$ for a fixed $a$.
-The part of the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) that depends on $b$ is $-a \ln b - (1 - a) \lnf{1 - b}$,
+The part of the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) that depends on $b$ is $-a \lnf{b} - (1 - a) \lnf{1 - b}$,
 so the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $g$ is
 
 $$
@@ -35,10 +35,13 @@ Hence $g$ does not increase where $b < a$,
 and does not decrease where $b > a$.
 
 - If $a$ is in $\paren{0, 1}$,
-  then $g$ is smallest at $b = a$, where $g(a) = 0$.
-- If $a = 0$, then $g(b) = -\lnf{1 - b} - 2 b^2$ does not decrease on $\paren{0, 1}$,
+  then $g$ is smallest at $b = a$,
+  where $g(a) = 0$.
+- If $a = 0$,
+  then $g(b) = -\lnf{1 - b} - 2 b^2$ does not decrease on $\paren{0, 1}$,
   and its [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is $0$ as $b \to 0$.
-- If $a = 1$, then $g(b) = -\ln b - 2 (1 - b)^2$ does not increase on $\paren{0, 1}$,
+- If $a = 1$,
+  then $g(b) = -\lnf{b} - 2 (1 - b)^2$ does not increase on $\paren{0, 1}$,
   and its limit is $0$ as $b \to 1$.
 
 In each case $g(b) \ge 0$ for every $b$ in $\paren{0, 1}$,

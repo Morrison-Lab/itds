@@ -13,7 +13,8 @@ $$
 \min_{\hyptest} \hyptesterrf{p}{q}{\hyptest} = 1 - \tvdistf{p}{q}.
 $$ {#eq-least-testing-error}
 
-The [test](#def-two-distribution-test) that chooses $q$ exactly when $q_k > p_k$ attains the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum).
+The [test](#def-two-distribution-test) that chooses $q$ exactly
+when $q_k > p_k$ attains the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum).
 
 :::
 

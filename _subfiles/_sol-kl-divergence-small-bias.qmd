@@ -22,6 +22,7 @@ $$
 $$ {#eq-sol-kl-divergence-small-bias}
 
 The first [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is [a property of the logarithm](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent).
-The second holds because the difference is at most one quarter.
+The second holds
+because the difference is at most one quarter.
 
 :::

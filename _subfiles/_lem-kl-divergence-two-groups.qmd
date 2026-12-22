@@ -32,7 +32,8 @@ The [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.
 since any other base divides both sides of @eq-kl-divergence-two-groups by the same positive number.
 
 If $a = 0$, both sides of @eq-kl-divergence-two-groups-part are $0$.
-If $a > 0$, some $k$ in $A$ has $p_k > 0$,
+If $a > 0$,
+some $k$ in $A$ has $p_k > 0$,
 so $q_k > 0$ and $b > 0$.
 Since [$\ln t \le t - 1$](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent) for every $t > 0$,
 

@@ -25,7 +25,8 @@ $$
 \sqrt{\tfrac{\nobs}{2} \kldivf{p}{q}} \ge 1 - \failprob.
 $$ {#eq-testing-sample-size-n-root}
 
-Both sides are nonnegative, so squaring keeps the order:
+Both sides are nonnegative,
+so squaring keeps the order:
 
 $$
 \tfrac{\nobs}{2} \kldivf{p}{q} \ge (1 - \failprob)^2.

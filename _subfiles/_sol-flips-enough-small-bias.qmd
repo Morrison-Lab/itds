@@ -3,7 +3,8 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 
-Let $X_i$ be $1$ if flip $i$ is heads and $0$ if it is tails,
+Let $X_i$ be $1$ if flip $i$ is heads
+and $0$ if it is tails,
 and let $\samplemean{X}{\nobs}$ be the fraction of heads.
 
 Under $p$ the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $X_i$ is $\tfrac{1}{2}$,
