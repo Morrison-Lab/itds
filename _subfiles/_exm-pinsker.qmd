@@ -49,7 +49,7 @@ legend(
   legend = c("total variation distance", "Pinsker's bound")
 )
 par(old_par)
-kl_at_0.6 <- 0.5 * log(0.5 / 0.6) + 0.5 * log(0.5 / 0.4)
+kl_example <- 0.5 * log(0.5 / 0.6) + 0.5 * log(0.5 / 0.4)
 ```
 
 [Total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between a fair coin and a second coin, and the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on it from Pinsker's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
@@ -57,7 +57,7 @@ kl_at_0.6 <- 0.5 * log(0.5 / 0.6) + 0.5 * log(0.5 / 0.4)
 
 The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is close to the [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) when the coins are similar.
 At $b = 0.6$ the distance is $0.1$,
-and the bound is $`r format(round(sqrt(kl_at_0.6 / 2), 4), nsmall = 4)`$.
+and the bound is $`r format(round(sqrt(kl_example / 2), 4), nsmall = 4)`$.
 When $b$ is near $0$ or $1$ the bound is larger than $1$,
 and it says nothing, because a [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is never larger than $1$.
 
