@@ -8,7 +8,8 @@ A die is either fair, with $p_k = 1/6$ for every face,
 or loaded, with $q_6 = 1/2$ and $q_k = 1/10$ for each other face.
 It is rolled once.
 Only the face $6$ has $q_k > p_k$,
-so the best [test](#def-two-distribution-test) in @thm-least-testing-error chooses "loaded" exactly when the roll is a six.
+so the best [test](#def-two-distribution-test) in @thm-least-testing-error chooses "loaded" exactly
+when the roll is a six.
 The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is the difference at that face, $1/2 - 1/6 = 1/3$,
 so the least [total error](#def-total-testing-error) is $1 - 1/3 = 2/3$.
 
@@ -59,7 +60,8 @@ par(old_par)
 ```
 
 [Probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the six faces for a fair die and a loaded die.
-At each face the shorter bar is filled, and the filled heights add up to the least [total error](#def-total-testing-error), $2/3$.
+At each face the shorter bar is filled,
+and the filled heights add up to the least [total error](#def-total-testing-error), $2/3$.
 :::
 
 :::

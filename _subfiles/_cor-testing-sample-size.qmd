@@ -18,7 +18,8 @@ $$ {#eq-testing-sample-size-n}
 
 ::: proof
 
-The [total error](#def-total-testing-error) is at most $\failprob$, and by @thm-testing-sample-size it is at least $1 - \sqrt{\tfrac{\nobs}{2} \kldivf{p}{q}}$, so
+The [total error](#def-total-testing-error) is at most $\failprob$,
+and by @thm-testing-sample-size it is at least $1 - \sqrt{\tfrac{\nobs}{2} \kldivf{p}{q}}$, so
 
 $$
 \sqrt{\tfrac{\nobs}{2} \kldivf{p}{q}} \ge 1 - \failprob.

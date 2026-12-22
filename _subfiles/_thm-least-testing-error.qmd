@@ -19,7 +19,8 @@ The [test](#def-two-distribution-test) that chooses $q$ exactly when $q_k > p_k$
 
 ::: proof
 
-Let $\hyptest$ be a [test](#def-two-distribution-test), and let $A = \setbuild{k}{\hyptestf{k} = 1}$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that it chooses $q$.
+Let $\hyptest$ be a [test](#def-two-distribution-test),
+and let $A = \setbuild{k}{\hyptestf{k} = 1}$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that it chooses $q$.
 Then
 
 $$
@@ -40,9 +41,11 @@ $$
 $$ {#eq-least-testing-error-bound}
 
 The event $\setbuild{k}{p_k > q_k}$ [attains the largest absolute difference](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum).
-Exchanging $p$ and $q$ does not change the [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance), so the event $B = \setbuild{k}{q_k > p_k}$ attains it too.
+Exchanging $p$ and $q$ does not change the [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance),
+so the event $B = \setbuild{k}{q_k > p_k}$ attains it too.
 Its difference $\sum_{k \in B} q_k - \sum_{k \in B} p_k$ is not negative,
 so that difference equals $\tvdistf{p}{q}$.
-By @eq-least-testing-error-proof with $A = B$, the test that chooses $q$ exactly on $B$ has total error $1 - \tvdistf{p}{q}$.
+By @eq-least-testing-error-proof with $A = B$,
+the test that chooses $q$ exactly on $B$ has total error $1 - \tvdistf{p}{q}$.
 
 :::

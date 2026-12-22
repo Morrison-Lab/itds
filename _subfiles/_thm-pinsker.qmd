@@ -26,12 +26,15 @@ $$
 a - b = \tvdistf{p}{q}.
 $$ {#eq-pinsker-proof-event}
 
-Since $p$ and $q$ are different, this [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is positive, and $a$ is larger than $b$.
+Since $p$ and $q$ are different,
+this [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is positive, and $a$ is larger than $b$.
 
 The number $b$ is in $\paren{0, 1}$.
-It is less than $1$ because it is less than $a$, which is at most $1$.
+It is less than $1$ because it is less than $a$,
+which is at most $1$.
 It is positive because $a$ is positive:
-some outcome in $A$ has a positive probability under $p$, and then also under $q$.
+some outcome in $A$ has a positive probability under $p$,
+and then also under $q$.
 Both [lemmas](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma) apply:
 
 $$
@@ -43,7 +46,8 @@ $$
 \ea
 $$ {#eq-pinsker-proof}
 
-The first step is @lem-kl-divergence-two-groups, and the second is @lem-pinsker-two-outcomes.
+The first step is @lem-kl-divergence-two-groups,
+and the second is @lem-pinsker-two-outcomes.
 Dividing by $2$ and taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) gives @eq-pinsker.
 
 :::

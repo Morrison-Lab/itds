@@ -11,7 +11,9 @@ $$
 \hyptest : \set{1, \ldots, K} \to \set{0, 1}.
 $$ {#eq-two-distribution-test}
 
-The test observes one outcome $k$, which came from $p$ or from $q$.
-It chooses $p$ if $\hyptestf{k} = 0$, and it chooses $q$ if $\hyptestf{k} = 1$.
+The test observes one outcome $k$,
+which came from $p$ or from $q$.
+It chooses $p$ if $\hyptestf{k} = 0$,
+and it chooses $q$ if $\hyptestf{k} = 1$.
 
 :::

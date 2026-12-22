@@ -4,18 +4,21 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 
-A coin shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.6$, and it is flipped $\nobs$ times.
+A coin shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.6$,
+and it is flipped $\nobs$ times.
 @fig-testing-sample-size shows the least [total error of a test](#def-total-testing-error), from @thm-least-testing-error,
 and the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [total error](#def-total-testing-error) from @thm-testing-sample-size.
 Two [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of flips with the same number of heads have the same probability under each coin,
-so the least total error is the sum, over the possible numbers of heads,
+so the least total error is the sum,
+over the possible numbers of heads,
 of the smaller of the two [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) probabilities.
 
 ::: {#fig-testing-sample-size fig-alt="Two falling curves against the number of flips, from 0 to 400.
 Both start at 1.
 A dashed curve falls faster and reaches 0 just before 100 flips.
 A solid curve falls more slowly and is about 0.04 at 400 flips.
-At every number of flips, the solid curve is at or above the dashed one."}
+At every number of flips,
+the solid curve is at or above the dashed one."}
 
 ```{r}
 #| label: testing-sample-size
@@ -66,13 +69,16 @@ flips_needed <- min(flips[exact_error <= max_error])
 
 Least [total error of a test](#def-total-testing-error) between a fair coin and a coin that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$,
 and the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on it from the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
-Where the formula for the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is negative, the figure shows $0$.
+Where the formula for the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is negative,
+the figure shows $0$.
 :::
 
 The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is $\kldivf{p}{q} \approx `r round(kl_coins, 4)`$ [nats](entropy.qmd#def-nat) per flip.
+By @thm-kl-divergence-n-fold, it is $`r flips_bound`$ times as large, or about $`r round(flips_bound * kl_coins, 2)`$ nats, for $`r flips_bound`$ flips.
 For a [total error](#def-total-testing-error) of at most $`r max_error`$,
 @cor-testing-sample-size says that at least $`r flips_bound`$ flips are needed.
 The best [test](#def-two-distribution-test) first reaches that total error at $`r flips_needed`$ flips,
-so the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is correct, but it is less than the number of flips needed.
+so the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is correct,
+but it is less than the number of flips needed.
 
 :::

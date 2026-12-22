@@ -18,7 +18,8 @@ $$ {#eq-kl-divergence-n-fold}
 
 Let $\dsn{X}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), each with [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$,
 so that their [joint mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) is $\iidpmf{p}{\nobs}$.
-Each $p_{X_i}$ is positive with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$, and so is each $q_{X_i}$,
+Each $p_{X_i}$ is positive with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$,
+and so is each $q_{X_i}$,
 so every [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) below is finite.
 Then
 

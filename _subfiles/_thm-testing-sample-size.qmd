@@ -27,6 +27,7 @@ $$
 \ea
 $$ {#eq-testing-sample-size-proof}
 
-The three steps are @thm-least-testing-error, @thm-pinsker, and @thm-kl-divergence-n-fold.
+The three steps are @thm-least-testing-error, @thm-pinsker,
+and @thm-kl-divergence-n-fold.
 
 :::

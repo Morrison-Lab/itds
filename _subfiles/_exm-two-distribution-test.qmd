@@ -53,7 +53,8 @@ text(
 par(old_par)
 ```
 
-Choice of each [test between](#def-two-distribution-test) a fair coin and a biased coin, for a flip that shows heads and for a flip that shows tails.
+Choice of each [test between](#def-two-distribution-test) a fair coin and a biased coin,
+for a flip that shows heads and for a flip that shows tails.
 :::
 
 :::

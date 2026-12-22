@@ -14,6 +14,7 @@ $$
 \ea
 $$ {#eq-sol-flips-needed-small-bias}
 
-The first step is @cor-testing-sample-size, and the second is @exr-kl-divergence-small-bias.
+The first step is @cor-testing-sample-size,
+and the second is @exr-kl-divergence-small-bias.
 
 :::
