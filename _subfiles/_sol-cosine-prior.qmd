@@ -1,0 +1,41 @@
+:::{#sol-cosine-prior}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- restated-ok: cor-van-trees-minimax uses this result -->
+
+Let $u = \circconst \devof{\param}{\param_0} / (2 w)$,
+so $\pdf(\param) = \tfrac{1}{w} \powf{\cosf{u}}{2}$.
+The [cosine](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-cosine-sine) is zero
+when $u = \pm \circconst / 2$,
+so $\pdf$ is zero at both ends of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
+and it is positive between them.
+By the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule),
+
+$$
+\ba
+\pdf'(\param)
+&= \frac{1}{w} \cd 2 \cosf{u} \cd \paren{- \sinf{u}} \cd \frac{\circconst}{2 w} && \text{(chain rule)} \\
+&= - \frac{\circconst}{w^2} \cosf{u} \sinf{u}. && \text{(multiply)}
+\ea
+$$ {#eq-sol-cosine-prior-derivative}
+
+So
+
+$$
+\ba
+\frac{\pdf'(\param)^2}{\pdf(\param)}
+&= \frac{\circconst^2}{w^4} \powf{\cosf{u}}{2} \powf{\sinf{u}}{2} \cd \frac{w}{\powf{\cosf{u}}{2}} && \text{(substitute)} \\
+&= \frac{\circconst^2}{w^3} \powf{\sinf{u}}{2} && \text{(cancel)} \\
+&= \frac{\circconst^2}{w^3} \paren{1 - \powf{\cosf{u}}{2}} && \text{(sine and cosine)} \\
+&= \frac{\circconst^2}{w^3} - \frac{\circconst^2}{w^2} \pdf(\param). && \text{(definition of } \pdf \text{)}
+\ea
+$$ {#eq-sol-cosine-prior-ratio}
+
+The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) has length $2 w$,
+and the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of $\pdf$ is $1$:
+
+$$
+\einff{\pdf} = \frac{\circconst^2}{w^3} \cd 2 w - \frac{\circconst^2}{w^2} = \frac{\circconst^2}{w^2}.
+$$ {#eq-sol-cosine-prior}
+
+:::

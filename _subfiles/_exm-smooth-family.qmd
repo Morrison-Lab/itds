@@ -1,0 +1,15 @@
+:::{#exm-smooth-family}
+#### Coins with every probability of heads are a smooth family
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example differentiates two linear functions -->
+
+A coin shows heads, which is [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $1$, with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\param$.
+It shows tails, which is outcome $2$, with probability $1 - \param$.
+The [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) are $p'_{\param}(1) = 1$ and $p'_{\param}(2) = -1$.
+The [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) are zero.
+Both probabilities are positive
+when $\param$ is strictly between $0$ and $1$.
+So the coins are a [smooth family](#def-smooth-family) on $\sb{0, 1}$.
+
+:::

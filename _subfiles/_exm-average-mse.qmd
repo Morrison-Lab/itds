@@ -1,0 +1,23 @@
+:::{#exm-average-mse}
+#### Coins that are more often fair than biased
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example only states two formulas -->
+
+Suppose that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads has this [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) on $\sb{0, 1}$:
+
+$$
+\pdf(\param) = 30 \param^2 (1 - \param)^2.
+$$ {#eq-coin-prior}
+
+It is largest for a fair coin, and it is zero at $0$ and at $1$.
+Let $H$ be the number of heads in $\nobs$ flips.
+The [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam = (H + 3) / (\nobs + 6)$ adds $6$ imaginary flips,
+of which half are heads.
+@exr-average-mse shows that its [average mean squared error](#def-average-mse) is
+
+$$
+\E{\devof{\eparam}{T}^2} = \frac{3}{14 (\nobs + 6)}.
+$$ {#eq-exm-average-mse}
+
+:::

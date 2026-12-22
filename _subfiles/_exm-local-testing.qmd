@@ -1,0 +1,14 @@
+:::{#exm-local-testing}
+#### A fair coin and a slightly biased coin
+
+<!-- no-figure: the example evaluates one formula -->
+
+A fair coin has [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) $4$ per flip.
+With $\nobs = 100$ flips and $c = 1$,
+@eq-local-separation gives $\change = 1 / \sqrt{400} = 0.05$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the fair coin and a coin with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.55$ of heads is about $0.00503$ [nats](entropy.qmd#def-nat),
+so every [test between](testing-two-distributions.qmd#def-two-distribution-test) them has [total error](testing-two-distributions.qmd#def-total-testing-error) at least $1 - \sqrt{50 \times 0.00503} \approx 0.50$.
+This number is close to the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) in @cor-local-testing,
+which is $1 - \tfrac{1}{2}$.
+
+:::

@@ -1,0 +1,18 @@
+:::{#exr-cosine-prior}
+#### The information of a prior density made from a cosine
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\param_0$ be a number, and let $w$ be a positive number.
+For $\param$ in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\sb{\param_0 - w, \param_0 + w}$, let
+
+$$
+\pdf(\param) = \frac{1}{w} \powf{\cosf{\frac{\circconst \devof{\param}{\param_0}}{2 w}}}{2}.
+$$ {#eq-cosine-prior}
+
+This function is a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf),
+because it is never negative and its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) is $1$.
+
+Show that its [information](#def-prior-information) is $\circconst^2 / w^2$.
+
+:::

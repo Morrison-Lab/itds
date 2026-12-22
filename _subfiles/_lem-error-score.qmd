@@ -1,0 +1,79 @@
+<!-- check-example-placement: allow: the theorem after this lemma applies it, and has an example -->
+
+:::{#lem-error-score}
+#### The error of every estimator is correlated with the score
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $p_{\param}$ be a [smooth family](#def-smooth-family) on $\sb{a, b}$,
+and let $\pdf$ be a [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) as in @def-prior-information,
+with finite [information](#def-prior-information) $\einff{\pdf}$.
+Let $T$ have density $\pdf$,
+and given $T = \param$ let $X_1, \ldots, X_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from $p_{\param}$.
+Suppose that the average information $\E{\einff{T}}$ in one observation is finite.
+Let
+
+$$
+S = \frac{\pdf'(T)}{\pdf(T)} + \sumto{i}{\nobs} \frac{p'_T(X_i)}{p_T(X_i)}.
+$$ {#eq-joint-score}
+
+Then every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ from the $\nobs$ observations satisfies
+
+$$
+\E{\devof{\eparam}{T} S} = 1,
+\quad \text{and} \quad
+\E{S^2} = \nobs \E{\einff{T}} + \einff{\pdf}.
+$$ {#eq-error-score}
+
+:::
+
+::: proof
+
+For a list $x = (x_1, \ldots, x_{\nobs})$ of [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome),
+let $g_x(\param) = \pdf(\param) \, p_{\param}(x_1) \cds p_{\param}(x_{\nobs})$.
+By the [product rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule),
+the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $g_x'(\param) / g_x(\param)$ is the value of $S$ for the parameter $\param$ and the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $x$.
+The function $g_x(\param)$ is the [joint density](https://morrison-lab.github.io/pds/random-variables.html#def-joint-density-mass) of $T$ and the observations at $\param$ and $x$,
+and its product with $S$ is $g_x'(\param)$.
+Let $t_x$ be the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from $x$.
+Then
+
+$$
+\E{\devof{\eparam}{T} S} = \sum_x \int_a^b \devof{t_x}{\param} g_x'(\param) \, d\param.
+$$ {#eq-error-score-integral}
+
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\devof{t_x}{\param} g_x(\param)$ is $\devof{t_x}{\param} g_x'(\param) - g_x(\param)$.
+By the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2),
+its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) from $a$ to $b$ is zero,
+because $g_x$ is zero at $a$ and at $b$.
+(The derivative of $\pdf$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) only between the ends,
+so we apply the theorem to slightly smaller [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
+and let their ends tend to $a$ and $b$.)
+So
+
+$$
+\ba
+\sum_x \int_a^b \devof{t_x}{\param} g_x'(\param) \, d\param
+&= \sum_x \int_a^b g_x(\param) \, d\param && \text{(the integral is zero)} \\
+&= \int_a^b \pdf(\param) \sum_x p_{\param}(x_1) \cds p_{\param}(x_{\nobs}) \, d\param && \text{(definition of } g_x \text{)} \\
+&= \int_a^b \pdf(\param) \, d\param = 1. && \text{(each total is 1)}
+\ea
+$$ {#eq-error-score-parts}
+
+For the second equation,
+let $V$ be the sum of the $\nobs$ [scores](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) in $S$.
+Given $T = \param$,
+they are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+and by @lem-information-sum each one has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) zero and its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has mean $\einff{\param}$.
+So $\condE{V}{T = \param} = 0$ and $\condE{V^2}{T = \param} = \nobs \einff{\param}$.
+Then
+
+$$
+\ba
+\E{S^2}
+&= \E{\paren{\frac{\pdf'(T)}{\pdf(T)}}^2} + 2 \E{\frac{\pdf'(T)}{\pdf(T)} V} + \E{V^2} && \text{(expand the square)} \\
+&= \einff{\pdf} + 0 + \nobs \E{\einff{T}}. && \text{(average over } T \text{)}
+\ea
+$$ {#eq-joint-score-square}
+
+:::

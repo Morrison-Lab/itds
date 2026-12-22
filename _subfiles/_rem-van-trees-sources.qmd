@@ -1,0 +1,12 @@
+:::{#rem-van-trees-sources}
+#### Sources, and more general forms
+
+[Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 11.2.1 of @duchi2026information is [the Van Trees inequality](#thm-van-trees) for one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that can have a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf).
+[Corollary](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-corollary) 11.2.2 of the same book is about a narrow [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) near one value,
+as in @cor-van-trees-minimax,
+and Theorem 11.2.3 is about a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of parameters.
+Section 11.1 has more examples of [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) that are better than [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) ones.
+For observations with a density,
+the `sds` notes prove that [the expected information is the curvature of the divergence](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-fisher-kl-curvature).
+
+:::

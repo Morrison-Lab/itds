@@ -1,0 +1,84 @@
+:::{#exm-van-trees}
+#### An estimator that is close to the lower bound
+
+<!-- check-literal-math-letters: ignore-file -->
+
+We use the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) $\pdf(\param) = 30 \param^2 (1 - \param)^2$ from @exm-average-mse.
+Its [information](#def-prior-information) is $40$.
+The average information in one flip is
+
+$$
+\ba
+\E{\einff{T}}
+&= \int_0^1 \frac{30 \param^2 (1 - \param)^2}{\param (1 - \param)} \, d\param && \text{(average over the prior)} \\
+&= 30 \int_0^1 \param (1 - \param) \, d\param && \text{(cancel)} \\
+&= 30 \cd \tfrac{1}{6} = 5. && \text{(integrate)}
+\ea
+$$ {#eq-exm-average-information}
+
+So by @thm-van-trees,
+every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has [average mean squared error](#def-average-mse) at least $1 / (5 \nobs + 40)$.
+For $\nobs = 100$ flips this [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is about $0.00185$.
+The estimator with $6$ imaginary flips has $3 / (14 \times 106) \approx 0.00202$,
+which is only $9$ [percent](https://morrison-lab.github.io/mds/algebra-basics.html#def-percent) larger.
+The [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) has average mean squared error $\E{T (1 - T)} / \nobs = 3 / (14 \nobs)$.
+@fig-van-trees compares both estimators with the lower bound.
+
+::: {#fig-van-trees fig-alt="Average mean squared error times the number of flips, against the number of flips from 1 to 10000 on a logarithmic scale.
+A dotted horizontal line is at about 0.214.
+The solid curve, for 6 imaginary flips, rises from about 0.03 toward the dotted line.
+The dashed curve is below the solid curve, and rises from about 0.02 toward 0.2."}
+
+```{r}
+#| label: van-trees
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# average mean squared errors times the number of flips, and the lower bound
+n_flips <- 10^seq(0, 4, length.out = 301)
+scaled_fraction <- rep(3 / 14, length(n_flips))
+scaled_shrunken <- n_flips * 3 / (14 * (n_flips + 6))
+scaled_bound <- n_flips / (5 * n_flips + 40)
+curve_colors <- c("#009E73", "#0072B2", "#D55E00")
+curve_types <- c(3, 1, 2)
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = n_flips,
+  y = cbind(scaled_fraction, scaled_shrunken, scaled_bound),
+  type = "l",
+  log = "x",
+  xaxt = "n",
+  lwd = 2,
+  lty = curve_types,
+  col = curve_colors,
+  ylim = c(0, 0.25),
+  xlab = "Number of flips",
+  ylab = "Error times number of flips"
+)
+ticks <- c(1, 10, 100, 1000, 10000)
+axis(
+  side = 1,
+  at = ticks,
+  labels = format(ticks, scientific = FALSE, trim = TRUE)
+)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = curve_types,
+  col = curve_colors,
+  legend = c("fraction of heads", "6 imaginary flips", "lower bound")
+)
+par(old_par)
+```
+
+[Average mean squared errors](#def-average-mse) of two [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads,
+and the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for every estimator.
+All three are multiplied by the number of flips.
+:::
+
+:::

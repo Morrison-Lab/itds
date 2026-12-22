@@ -1,0 +1,72 @@
+:::{#exm-prior-information}
+#### A narrow prior density has much information
+
+<!-- check-literal-math-letters: ignore-file -->
+
+The [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) in @exm-average-mse has the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\pdf'(\param) = 60 \param (1 - \param) (1 - 2 \param)$.
+Its [information](#def-prior-information) is
+
+$$
+\ba
+\einff{\pdf}
+&= \int_0^1 \frac{3600 \param^2 (1 - \param)^2 (1 - 2 \param)^2}{30 \param^2 (1 - \param)^2} \, d\param && \text{(definition)} \\
+&= 120 \int_0^1 (1 - 2 \param)^2 \, d\param && \text{(cancel)} \\
+&= 120 \cd \tfrac{1}{3} = 40. && \text{(integrate)}
+\ea
+$$ {#eq-exm-prior-information}
+
+@fig-prior-information shows this [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)
+and a density that is positive only between $0.3$ and $0.7$.
+@exr-cosine-prior gives a formula for the second density,
+and shows that its information is $\circconst^2 / 0.2^2 \approx 247$.
+
+::: {#fig-prior-information fig-alt="Two prior densities against the probability of heads, from 0 to 1.
+Both are highest at 0.5.
+The solid curve is positive from 0 to 1, and its greatest height is about 1.9.
+The dashed curve is positive only from 0.3 to 0.7, and its greatest height is 5."}
+
+```{r}
+#| label: prior-information
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# a wide and a narrow prior density for the probability of heads
+heads_prob <- seq(0, 1, length.out = 1001)
+half_width <- 0.2
+wide_prior <- 30 * heads_prob^2 * (1 - heads_prob)^2
+narrow_prior <- ifelse(
+  abs(heads_prob - 0.5) < half_width,
+  cos(pi * (heads_prob - 0.5) / (2 * half_width))^2 / half_width,
+  0
+)
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = heads_prob,
+  y = wide_prior,
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 5),
+  xlab = "Probability of heads",
+  ylab = "Prior density"
+)
+lines(x = heads_prob, y = narrow_prior, lwd = 2, lty = 2, col = "#D55E00")
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("information 40", "information 247")
+)
+par(old_par)
+```
+
+Two [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads, and their [information](#def-prior-information).
+:::
+
+:::

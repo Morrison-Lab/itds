@@ -1,0 +1,33 @@
+<!-- check-example-placement: allow: the next corollary applies this one to coins, and has an example -->
+
+:::{#cor-van-trees-minimax}
+#### No estimator is accurate at every value near a given one
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $p_{\param}$ be a [smooth family](#def-smooth-family) on $\sb{a, b}$.
+Let $w$ be a positive number,
+and let $\param_0$ be a number strictly between $a + w$ and $b - w$.
+Let $M$ be the largest [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) $\einff{\param}$ for $\param$ in $\sb{\param_0 - w, \param_0 + w}$.
+For every number $\nobs$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
+the [minimax risk](minimax-lower-bounds.qmd#def-minimax-risk) of this [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) satisfies
+
+$$
+\minimaxriskf{\nobs}{\sb{\param_0 - w, \param_0 + w}} \ge \frac{1}{\nobs M + \circconst^2 / w^2}.
+$$ {#eq-van-trees-minimax}
+
+:::
+
+::: proof
+
+The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) is a [continuous function](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) of $\param$ on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) by @lem-information-sum,
+so it has a largest value $M$ there.
+We apply @thm-van-trees on this interval with the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in @exr-cosine-prior,
+which has [information](#def-prior-information) $\circconst^2 / w^2$.
+The average information $\E{\einff{T}}$ is at most $M$,
+so every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has [average mean squared error](#def-average-mse) at least the right side of @eq-van-trees-minimax.
+The [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) over the interval is at least the average.
+The right side does not depend on the estimator,
+so it is also a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) over estimators.
+
+:::

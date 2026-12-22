@@ -1,0 +1,12 @@
+:::{#exr-average-mse}
+#### The average error with six imaginary flips
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $T$ have the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\pdf(\param) = 30 \param^2 (1 - \param)^2$ on $\sb{0, 1}$.
+Then $\E{T (1 - T)} = \tfrac{3}{14}$.
+Let $H$ be the number of heads in $\nobs$ flips.
+
+Show that the [average mean squared error](#def-average-mse) of $\eparam = (H + 3) / (\nobs + 6)$ is $\tfrac{3}{14 (\nobs + 6)}$.
+
+:::

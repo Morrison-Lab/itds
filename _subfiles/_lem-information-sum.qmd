@@ -1,0 +1,53 @@
+:::{#lem-information-sum}
+#### The expected information is the average squared score
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $p_{\param}$ be a [smooth family](#def-smooth-family) on $\sb{a, b}$,
+and let $\param$ be a number strictly between $a$ and $b$.
+The [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $x$ from $p_{\param}$ is $p'_{\param}(x) / p_{\param}(x)$.
+Its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is zero,
+and the mean of its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) $\einff{\param}$ in one observation:
+
+$$
+\einff{\param} = \sumto{x}{K} \frac{p'_{\param}(x)^2}{p_{\param}(x)}.
+$$ {#eq-information-sum}
+
+:::
+
+::: proof
+
+The [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\lnf{p_{\param}(x)}$,
+which is $p'_{\param}(x) / p_{\param}(x)$ by the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule).
+
+The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the $K$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) add up to $1$ for every $\param$,
+so the derivative and the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of their sum are zero:
+
+$$
+\sumto{x}{K} p'_{\param}(x) = 0
+\quad \text{and} \quad
+\sumto{x}{K} p''_{\param}(x) = 0.
+$$ {#eq-derivatives-sum-to-zero}
+
+The first sum is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the score,
+because $p_{\param}(x) \cd p'_{\param}(x) / p_{\param}(x) = p'_{\param}(x)$.
+
+The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) is the mean of minus the second derivative of $\lnf{p_{\param}(x)}$:
+
+$$
+\ba
+\einff{\param}
+&= - \sumto{x}{K} p_{\param}(x) \paren{\frac{p''_{\param}(x)}{p_{\param}(x)} - \frac{p'_{\param}(x)^2}{p_{\param}(x)^2}} && \text{(derivative of the score)} \\
+&= - \sumto{x}{K} p''_{\param}(x) + \sumto{x}{K} \frac{p'_{\param}(x)^2}{p_{\param}(x)} && \text{(multiply)} \\
+&= \sumto{x}{K} \frac{p'_{\param}(x)^2}{p_{\param}(x)}. && \text{(second derivatives add up to zero)}
+\ea
+$$ {#eq-information-sum-proof}
+
+The mean of the squared score is the same sum,
+because one factor $p_{\param}(x)$ cancels:
+
+$$
+\sumto{x}{K} p_{\param}(x) \paren{\frac{p'_{\param}(x)}{p_{\param}(x)}}^2 = \sumto{x}{K} \frac{p'_{\param}(x)^2}{p_{\param}(x)}.
+$$ {#eq-mean-squared-score}
+
+:::

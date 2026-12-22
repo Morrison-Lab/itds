@@ -1,0 +1,18 @@
+:::{#sol-flips-needed}
+
+<!-- restated-ok: the result is one number for one target -->
+
+By @exm-van-trees,
+the [average mean squared error](#def-average-mse) of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) from $\nobs$ flips is at least $1 / (5 \nobs + 40)$.
+If it is at most $0.0001$,
+then
+
+$$
+\ba
+\frac{1}{5 \nobs + 40} &\le \frac{1}{10000} && \text{(the lower bound is at most the target)} \\
+5 \nobs + 40 &\ge 10000 && \text{(take reciprocals)} \\
+\nobs &\ge \frac{9960}{5} = 1992. && \text{(solve for } \nobs \text{)}
+\ea
+$$ {#eq-sol-flips-needed}
+
+:::

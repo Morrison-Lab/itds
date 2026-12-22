@@ -1,0 +1,17 @@
+:::{#def-average-mse}
+#### Average mean squared error
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\pdf$ be the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of a [prior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\sb{a, b}$ of values of the parameter.
+The **average mean squared error** of an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ is the average of its [mean squared error at $\param$](minimax-lower-bounds.qmd#def-mse-parameter-value), weighted by $\pdf$ [@duchi2026information, section 11.2]:
+
+$$
+\E{\devof{\eparam}{T}^2} = \int_a^b \MSEat{\param}{\eparam} \, \pdf(\param) \, d\param.
+$$ {#eq-average-mse}
+
+On the left,
+the parameter is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ with density $\pdf$,
+and given $T = \param$ the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and come from $p_{\param}$.
+
+:::
