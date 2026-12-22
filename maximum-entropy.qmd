@@ -1,0 +1,156 @@
+---
+title: "Maximum entropy and exponential families"
+format:
+  html: default
+  revealjs:
+    output-file: maximum-entropy-slides.html
+  pdf:
+    output-file: maximum-entropy-handout.pdf
+    number-sections: true
+  docx:
+    output-file: maximum-entropy.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic),
+and we want a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that assumes nothing else.
+One choice is the distribution with the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) among all those with that mean.
+Unless the mean is the least or the greatest possible value,
+this distribution is a member of an [exponential family](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family).
+When the mean is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
+[maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in this [family](#def-statistic-family) picks the same distribution.
+Both facts follow from [one equation](#thm-divergence-decomposition) for the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.qmd#def-nat).
+
+# Many distributions with one mean {#sec-mean-constraint}
+
+<!-- No slidebreak here: the heading shares its slide with the def-mean-constraint div. -->
+
+{{< include ids/_subfiles/_def-mean-constraint.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mean-constraint.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-maximum-entropy-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-maximum-entropy-uniform.qmd >}}
+
+# The exponential family of a statistic {#sec-statistic-family}
+
+<!-- No slidebreak here: the heading shares its slide with the def-log-partition div. -->
+
+{{< include ids/_subfiles/_def-log-partition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-log-partition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-statistic-family.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-statistic-family.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-family-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-family-mean.qmd >}}
+
+# The largest entropy {#sec-largest-entropy}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-divergence-decomposition div. -->
+
+{{< include ids/_subfiles/_thm-divergence-decomposition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-divergence-decomposition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-maximum-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-maximum-entropy-die.qmd >}}
+
+# Maximum likelihood {#sec-maximum-likelihood-entropy}
+
+<!-- No slidebreak here: the heading shares its slide with the cor-maximum-likelihood-entropy div. -->
+
+{{< include ids/_subfiles/_cor-maximum-likelihood-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-wolf-die.qmd >}}
+
+# The worst case {#sec-worst-case-cross-entropy}
+
+<!-- No slidebreak here: the heading shares its slide with the cor-worst-case-cross-entropy div. -->
+
+{{< include ids/_subfiles/_cor-worst-case-cross-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-worst-case-cross-entropy.qmd >}}
+
+# Densities {#sec-density-maximum-entropy}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-density-cross-entropy div. -->
+
+{{< include ids/_subfiles/_lem-density-cross-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-normal-maximum-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-normal-maximum-entropy.qmd >}}
+
+# Sources and exercises {#sec-maximum-entropy-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-maximum-entropy-sources div. -->
+
+{{< include ids/_subfiles/_rem-maximum-entropy-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-entropy-log-partition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-entropy-log-partition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-two-valued-statistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-two-valued-statistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-exponential-maximum-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-exponential-maximum-entropy.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,11 @@
+:::{#exr-exponential-maximum-entropy}
+#### The largest entropy for a positive variable with a given mean
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $X$ be a positive [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $1 / \rate$ and finite [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+
+Show that the entropy of $X$ is at most $1 - \lnf{\rate}$,
+and that the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) $\rate$ is the only [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that attains this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+
+:::

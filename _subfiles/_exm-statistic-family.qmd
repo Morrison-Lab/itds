@@ -1,0 +1,15 @@
+:::{#exm-statistic-family}
+#### A die whose faces double in probability
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example evaluates one formula at two values of the parameter -->
+
+Let $\statf{x} = x$ for the faces of a die.
+At $\natparam = 0$ every face has the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+so $p_0$ is a fair die.
+At $\natparam = \lnf{2}$,
+each face is twice as probable as the face before it,
+so the probabilities are $\tfrac{1}{63}, \tfrac{2}{63}, \tfrac{4}{63}, \tfrac{8}{63}, \tfrac{16}{63}, \tfrac{32}{63}$.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of this die is $\tfrac{321}{63} \approx 5.10$.
+
+:::

@@ -1,0 +1,19 @@
+:::{#def-statistic-family}
+#### Exponential family of a statistic
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\stat$ be a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) on $\set{1, \ldots, K}$.
+The **exponential family of $\stat$** has one [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) for each number $\natparam$:
+
+$$
+p_{\natparam}(x) = \expf{\natparam \statf{x} - \logpartitionf{\natparam}}.
+$$ {#eq-statistic-family}
+
+<!-- no-graph: @fig-family-mean shows how the mean changes with the parameter -->
+
+The [log-partition function](#def-log-partition) $\logpartition$ makes the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) add up to $1$.
+These mass functions are an [exponential family](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family) with [natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter) $\natparam$.
+The factor that does not depend on $\natparam$ is $1$ for every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+
+:::

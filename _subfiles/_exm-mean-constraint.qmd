@@ -1,0 +1,20 @@
+:::{#exm-mean-constraint}
+#### Many dice have mean 4.5
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares two dice by one number each -->
+
+Jaynes asked for the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the six faces of a die
+when all we know is that its long-run average is $4.5$ [@vanenk2014brandeis, section 1].
+The [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) is the face value $\statf{x} = x$, on $K = 6$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+Many dice satisfy the [mean constraint](#def-mean-constraint) $4.5$.
+Two of them are:
+
+- a die that shows only $3$ and $6$,
+  each with probability $0.5$;
+- a die that shows $6$ with probability $0.5$ and each other face with probability $0.1$.
+
+The first die has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\lnf{2} \approx 0.693$ [nats](entropy.qmd#def-nat).
+The second die has entropy about $1.498$ nats.
+
+:::

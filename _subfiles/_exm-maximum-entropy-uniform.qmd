@@ -1,0 +1,15 @@
+:::{#exm-maximum-entropy-uniform}
+#### With no information, the maximum entropy distribution is uniform
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example cites one theorem -->
+
+Let $\statf{x} = 0$ for every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $x$, and let $m = 0$.
+Then every [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) satisfies the [mean constraint](#def-mean-constraint).
+[A mass function that is positive for $k$ outcomes has entropy at most $\lnf{k}$](entropy.qmd#thm-entropy-at-most-log-values),
+with equality only when those $k$ outcomes have equal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+The largest of these numbers is $\lnf{K}$,
+and only the [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on all $K$ outcomes attains it.
+So the [maximum entropy distribution](#def-maximum-entropy-distribution) is uniform.
+
+:::

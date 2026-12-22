@@ -1,0 +1,16 @@
+:::{#sol-two-valued-statistic}
+
+<!-- check-literal-math-letters: ignore-file -->
+
+By @cor-maximum-entropy,
+the [maximum entropy distribution](#def-maximum-entropy-distribution) is a member $p_{\natparam}$ of the [exponential family of $\stat$](#def-statistic-family).
+By @eq-statistic-family,
+$p_{\natparam}(x)$ depends on $x$ only through $\statf{x}$.
+So the $s$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with $\statf{x} = 1$ have equal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+and the other $K - s$ outcomes have equal probabilities.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\stat$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the probabilities of the $s$ outcomes,
+so this sum is $m$,
+and each of the $s$ outcomes has probability $m / s$.
+The other $K - s$ outcomes share the rest of the probability, which is $1 - m$.
+
+:::

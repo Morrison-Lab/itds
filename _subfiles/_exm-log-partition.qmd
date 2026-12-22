@@ -1,0 +1,17 @@
+:::{#exm-log-partition}
+#### Two values of the log-partition function of a die
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example evaluates one formula at two values of the parameter -->
+
+Let $\statf{x} = x$ for the faces of a die.
+Then
+
+$$
+\ba
+\logpartitionf{0} &= \lnf{1 + 1 + \cdots + 1} = \lnf{6}, \\
+\logpartitionf{\lnf{2}} &= \lnf{2 + 4 + \cdots + 64} = \lnf{126}.
+\ea
+$$ {#eq-exm-log-partition}
+
+:::

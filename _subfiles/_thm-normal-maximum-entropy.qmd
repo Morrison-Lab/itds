@@ -1,0 +1,41 @@
+:::{#thm-normal-maximum-entropy}
+#### The Gaussian distribution has the largest entropy for its mean and variance
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $X$ be a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$, positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$, and finite [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+Then
+
+$$
+\entropyf{X} \le \tfrac{1}{2} \lnf{2 \circconst \euler \varpar}.
+$$ {#eq-normal-maximum-entropy}
+
+The two sides are equal exactly when $X$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+
+:::
+
+::: proof
+
+Let $\pdf$ be the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $X$,
+and let $g$ be the density of the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$.
+Then
+
+$$
+\ba
+- \int \pdf(x) \lnf{g(x)} \, dx
+&= \int \pdf(x) \paren{\tfrac{1}{2} \lnf{2 \circconst \varpar} + \frac{\devof{x}{\mean}^2}{2 \varpar}} \, dx && \text{(Gaussian density)} \\
+&= \tfrac{1}{2} \lnf{2 \circconst \varpar} + \frac{\varpar}{2 \varpar} && \text{(definition of the variance)} \\
+&= \tfrac{1}{2} \lnf{2 \circconst \varpar} + \tfrac{1}{2} \lnf{\euler} && \text{(} \lnf{\euler} = 1 \text{)} \\
+&= \tfrac{1}{2} \lnf{2 \circconst \euler \varpar}. && \text{(logarithm of a product)}
+\ea
+$$ {#eq-normal-cross-entropy}
+
+For $\pdf = g$, the left side is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $g$.
+So $g$ makes the two sides of @eq-normal-maximum-entropy equal.
+
+For any $X$,
+@lem-density-cross-entropy gives @eq-normal-maximum-entropy,
+with equality only when $\pdf$ and $g$ are [equal almost everywhere](https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere).
+In that case $X$ has the same Gaussian distribution.
+
+:::

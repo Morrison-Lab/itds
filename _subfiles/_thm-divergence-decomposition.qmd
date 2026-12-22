@@ -1,0 +1,49 @@
+:::{#thm-divergence-decomposition}
+#### The divergence to a member of the family is a sum of two divergences
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\stat$ be a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) on $\set{1, \ldots, K}$,
+let $m$ be a number,
+and let $p_{\natparam}$ be a member of the [exponential family of $\stat$](#def-statistic-family) that satisfies the [mean constraint](#def-mean-constraint) $m$.
+Then for every [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ that satisfies the same constraint,
+and for every member $p_{\natparam'}$ of the [family](#def-statistic-family),
+
+$$
+\kldivf{p}{p_{\natparam'}} = \kldivf{p}{p_{\natparam}} + \kldivf{p_{\natparam}}{p_{\natparam'}}.
+$$ {#eq-divergence-decomposition}
+
+:::
+
+::: proof
+
+By @def-statistic-family,
+
+$$
+\lnf{\frac{p_{\natparam}(x)}{p_{\natparam'}(x)}}
+= (\natparam - \natparam') \statf{x} - \logpartitionf{\natparam} + \logpartitionf{\natparam'}.
+$$ {#eq-family-log-ratio}
+
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the right side is the same under $p$ and under $p_{\natparam}$,
+because $\stat$ has mean $m$ under both.
+So the left side also has the same mean under both:
+
+$$
+\sumto{x}{K} p(x) \lnf{\frac{p_{\natparam}(x)}{p_{\natparam'}(x)}}
+= \sumto{x}{K} p_{\natparam}(x) \lnf{\frac{p_{\natparam}(x)}{p_{\natparam'}(x)}}
+= \kldivf{p_{\natparam}}{p_{\natparam'}}.
+$$ {#eq-same-mean-log-ratio}
+
+The [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below are over the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with $p(x) > 0$.
+Then
+
+$$
+\ba
+\kldivf{p}{p_{\natparam'}}
+&= \sum_x p(x) \lnf{\frac{p(x)}{p_{\natparam'}(x)}} && \text{(definition)} \\
+&= \sum_x p(x) \lnf{\frac{p(x)}{p_{\natparam}(x)}} + \sum_x p(x) \lnf{\frac{p_{\natparam}(x)}{p_{\natparam'}(x)}} && \text{(logarithm of a product)} \\
+&= \kldivf{p}{p_{\natparam}} + \kldivf{p_{\natparam}}{p_{\natparam'}}. && \text{(equal means)}
+\ea
+$$ {#eq-divergence-decomposition-proof}
+
+:::

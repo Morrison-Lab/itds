@@ -1,0 +1,45 @@
+:::{#cor-worst-case-cross-entropy}
+#### The maximum entropy distribution has the smallest worst-case cross-entropy
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\stat$ be a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) on $\set{1, \ldots, K}$,
+let $m$ be a number,
+and let $p_{\natparam}$ be a member of the [exponential family of $\stat$](#def-statistic-family) that satisfies the [mean constraint](#def-mean-constraint) $m$.
+Then every [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ that satisfies the constraint has the same [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy):
+
+$$
+\crossentropyf{p}{p_{\natparam}} = \entropyf{p_{\natparam}}.
+$$ {#eq-constant-cross-entropy}
+
+For every other mass function $q$ on $\set{1, \ldots, K}$,
+the cross-entropy $\crossentropyf{p}{q}$ is greater than $\entropyf{p_{\natparam}}$ for at least one $p$ that satisfies the constraint.
+
+:::
+
+::: proof
+
+By @eq-statistic-family,
+
+$$
+\crossentropyf{p}{p_{\natparam}}
+= - \sumto{x}{K} p(x) \paren{\natparam \statf{x} - \logpartitionf{\natparam}}
+= \logpartitionf{\natparam} - \natparam m.
+$$ {#eq-constant-cross-entropy-proof}
+
+The right side does not depend on $p$.
+For $p = p_{\natparam}$ the left side is $\entropyf{p_{\natparam}}$,
+so it is $\entropyf{p_{\natparam}}$ for every $p$ that satisfies the constraint.
+
+For another [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $q$, take $p = p_{\natparam}$.
+[The cross-entropy is the entropy plus the divergence](source-coding.qmd#thm-cross-entropy-decomposition)
+when $q$ is positive for every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome):
+
+$$
+\crossentropyf{p_{\natparam}}{q} = \entropyf{p_{\natparam}} + \kldivf{p_{\natparam}}{q}.
+$$ {#eq-other-cross-entropy}
+
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) is positive because $q \ne p_{\natparam}$.
+If $q$ is zero for some outcome, the cross-entropy is infinite.
+
+:::

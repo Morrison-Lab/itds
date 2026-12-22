@@ -1,0 +1,15 @@
+:::{#def-mean-constraint}
+#### Mean constraint
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\stat$ be a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) that gives a number $\statf{x}$ to each [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $x$ in $\set{1, \ldots, K}$,
+and let $m$ be a number.
+A [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$ satisfies the **mean constraint** $m$ for $\stat$
+if the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\stat$ under $p$ is $m$:
+
+$$
+\sumto{x}{K} p(x) \statf{x} = m.
+$$ {#eq-mean-constraint}
+
+:::

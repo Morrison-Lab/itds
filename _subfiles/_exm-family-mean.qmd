@@ -1,0 +1,48 @@
+:::{#exm-family-mean}
+#### The member of the family with mean 4.5
+
+<!-- check-literal-math-letters: ignore-file -->
+
+For a die with $\statf{x} = x$,
+@fig-family-mean shows the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of each member of the [family](#def-statistic-family).
+The mean is $3.5$ at $\natparam = 0$, which is a fair die.
+It is $4.5$ at $\natparam \approx 0.371$.
+
+::: {#fig-family-mean fig-alt="Mean of the die against the natural parameter, from minus 3 to 3.
+A single curve rises from about 1.05 to about 5.95, and it is steepest near 0.
+A dashed horizontal line at 4.5 meets the curve at about 0.371."}
+
+```{r}
+#| label: family-mean
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# mean of each member of the exponential family of a die
+faces <- 1:6
+family_mean <- function(natural_parameter) {
+  weights <- exp(natural_parameter * faces)
+  sum(faces * weights) / sum(weights)
+}
+natural_parameters <- seq(-3, 3, length.out = 301)
+old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+plot(
+  x = natural_parameters,
+  y = vapply(natural_parameters, family_mean, numeric(1)),
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(1, 6),
+  xlab = "Natural parameter",
+  ylab = "Mean of the die"
+)
+abline(h = 4.5, lwd = 2, lty = 2, col = "#D55E00")
+par(old_par)
+```
+
+[Mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a die in the [exponential family of the face value](#def-statistic-family),
+for each [natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter).
+The dashed line is at $4.5$.
+:::
+
+:::

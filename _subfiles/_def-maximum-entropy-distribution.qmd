@@ -1,0 +1,8 @@
+:::{#def-maximum-entropy-distribution}
+#### Maximum entropy distribution
+
+<!-- check-literal-math-letters: ignore-file -->
+
+A **maximum entropy distribution** for a [mean constraint](#def-mean-constraint) is a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) that satisfies the constraint and has the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of all those that satisfy it [@duchi2026information, section 14.4].
+
+:::
