@@ -1,0 +1,10 @@
+:::{#sol-independent-choice}
+
+<!-- check-literal-math-letters: ignore-file -->
+
+[Independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) variables have [mutual information](entropy.qmd#thm-mutual-information-nonnegative) zero,
+so $\mutinfof{J}{S} = 0$.
+By @thm-selection-gap-information,
+the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the [selection gap](#def-selection-gap) is at most zero.
+
+:::

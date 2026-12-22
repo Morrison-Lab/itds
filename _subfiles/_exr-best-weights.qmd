@@ -1,0 +1,16 @@
+:::{#exr-best-weights}
+#### The weights with the smallest penalized loss
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $a_1, \ldots, a_K$ be the [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of $K$ candidates,
+let $q$ be a positive [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$,
+and let $\lambda > 0$.
+
+Find the mass function $p$ that minimizes
+
+$$
+\sumto{k}{K} p(k) a_k + \frac{\kldivf{p}{q}}{\lambda}.
+$$ {#eq-best-weights}
+
+:::

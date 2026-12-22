@@ -1,0 +1,70 @@
+<!-- check-example-placement: allow: the corollary after this theorem has the example -->
+
+:::{#thm-selection-gap-information}
+#### A choice with little information about the sample has a small selection gap
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In the setting of @def-selection-gap,
+let the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) take [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+and let $S = (X_1, \ldots, X_{\nobs})$.
+If $J$ contains little [information](entropy.qmd#def-mutual-information) about the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $S$,
+then the [selection gap](#def-selection-gap) is small:
+
+$$
+\abs{\E{A_J - m_J}} \le \sqrt{\frac{\mutinfof{J}{S}}{2 \nobs}}.
+$$ {#eq-selection-gap-information}
+
+:::
+
+::: proof
+
+We can leave out each $k$ that $J$ never takes.
+Let $q$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $J$.
+Let $s$ be a possible value of $S$.
+Let $p_s$ be the [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) of $J$ for the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $s$,
+and let $A_k(s)$ be the value of $A_k$ for this sample.
+
+Let $\lambda > 0$.
+We apply @thm-change-of-distribution to $p_s$ and $q$ with $g(k) = \lambda \paren{A_k(s) - m_k}$:
+
+$$
+\lambda \sumto{k}{K} p_s(k) \paren{A_k(s) - m_k}
+\le \kldivf{p_s}{q} + \lnf{\sumto{k}{K} q(k) \expf{\lambda \paren{A_k(s) - m_k}}}.
+$$ {#eq-selection-gap-change}
+
+We take the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of both sides over $S$.
+The mean of $\kldivf{p_S}{q}$ is $\mutinfof{J}{S}$,
+by the [formula for mutual information as a divergence](entropy.qmd#thm-mutual-information-kl).
+The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave),
+so by [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen)
+the mean of the last term is at most the logarithm of the mean:
+
+$$
+\lambda \E{A_J - m_J}
+\le \mutinfof{J}{S} + \lnf{\sumto{k}{K} q(k) \E{\expf{\lambda \paren{A_k - m_k}}}}.
+$$ {#eq-selection-gap-jensen}
+
+The number $\lambda \paren{A_k - m_k}$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $\nobs$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) terms,
+$\frac{\lambda}{\nobs} \paren{f_k(X_i) - m_k}$.
+By [Hoeffding's lemma](https://morrison-lab.github.io/pds/limit-theorems.html#lem-hoeffding),
+the mean of the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of each term is at most $\expf{\lambda^2 / (8 \nobs^2)}$.
+Independent terms multiply,
+so the mean of $\expf{\lambda \paren{A_k - m_k}}$ is at most $\expf{\lambda^2 / (8 \nobs)}$.
+Then
+
+$$
+\E{A_J - m_J} \le \frac{\mutinfof{J}{S}}{\lambda} + \frac{\lambda}{8 \nobs}.
+$$ {#eq-selection-gap-lambda}
+
+If $\mutinfof{J}{S} > 0$,
+we take $\lambda = \sqrt{8 \nobs \mutinfof{J}{S}}$.
+Then the two terms are equal,
+and their sum is the right side of @eq-selection-gap-information.
+If $\mutinfof{J}{S} = 0$,
+we let $\lambda$ tend to zero.
+
+The [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $1 - f_k$ also have values between $0$ and $1$.
+The same proof for them gives the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on $\E{m_J - A_J}$.
+
+:::

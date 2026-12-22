@@ -1,0 +1,28 @@
+:::{#exm-exact-answers}
+#### One reply without rounding can reveal every value in the sample
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares two numbers -->
+
+Ten numbers are drawn [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) from the [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $\set{1, \ldots, 1000}$.
+Let $f(x) = 11^{-x}$.
+An analyst asks for the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of this [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function),
+and receives it without rounding.
+Let $c_x$ be the number of draws equal to $x$.
+Then ten times the reply is
+
+$$
+\sumto{x}{1000} c_x \, 11^{-x}.
+$$ {#eq-exact-answers}
+
+Each $c_x$ is at most $10$,
+so $c_1, c_2, \ldots$ are the digits of this number in base $11$.
+The analyst now knows which values were drawn.
+
+After this round,
+the analyst chooses the function that is $1$ for the drawn values and $0$ for the other values.
+Its sample mean is $1$.
+Its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) is at most $10 / 1000 = 0.01$.
+So the [selection gap](#def-selection-gap) is at least $0.99$ [@duchi2026information, example 6.3.4].
+
+:::
