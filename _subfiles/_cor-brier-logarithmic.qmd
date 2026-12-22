@@ -1,0 +1,35 @@
+:::{#cor-brier-logarithmic}
+#### The excess Brier score is at most the excess logarithmic score
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$,
+and let $q$ be a [forecast](#def-probability-forecast).
+The excess [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) of $q$ is at most its excess expected [logarithmic score](#def-logarithmic-score):
+
+$$
+\sumto{k}{K} \powf{q(k) - p(k)}{2} \le \kldivf{p}{q}.
+$$ {#eq-brier-logarithmic}
+
+:::
+
+::: proof
+
+Let $t = \tvdistf{p}{q}$ be the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance).
+Each difference $\abs{q(k) - p(k)}$ is at most $t$,
+and [the differences add to](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum) $2t$.
+So
+
+$$
+\sumto{k}{K} \powf{q(k) - p(k)}{2}
+\le t \sumto{k}{K} \abs{q(k) - p(k)}
+= 2 t^2.
+$$ {#eq-brier-logarithmic-proof}
+
+[Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker) then gives
+
+$$
+2 t^2 \le \kldivf{p}{q}.
+$$ {#eq-brier-logarithmic-pinsker}
+
+:::

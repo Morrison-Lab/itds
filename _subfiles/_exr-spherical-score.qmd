@@ -1,0 +1,14 @@
+:::{#exr-spherical-score}
+#### The spherical score is proper
+
+<!-- check-literal-math-letters: ignore-file -->
+
+The spherical score of a [forecast](#def-probability-forecast) $q$ for the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $y$ is
+
+$$
+L(q, y) = -\frac{q(y)}{\sqrt{\sumto{k}{K} q(k)^2}}.
+$$ {#eq-spherical-score}
+
+Show that the spherical score is a [proper scoring rule](#def-proper-scoring-rule).
+
+:::

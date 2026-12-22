@@ -1,0 +1,17 @@
+:::{#def-strictly-proper}
+#### Strictly proper scoring rule
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-graph: the inputs are mass functions, so there is no axis for them -->
+<!-- check-example-placement: allow: the two theorems that follow show that both scores are examples -->
+
+A [proper scoring rule](#def-proper-scoring-rule) $L$ is **strictly proper** if only the true [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) has the smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk):
+for every two different [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ and $q$,
+
+$$
+\E{L(p, Y)} < \E{L(q, Y)}
+$$ {#eq-strictly-proper}
+
+when $Y$ has the mass function $p$ [@duchi2026information, definition 14.1].
+
+:::

@@ -1,0 +1,27 @@
+:::{#thm-logarithmic-excess}
+#### The logarithmic score is strictly proper
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$.
+Then a [forecast](#def-probability-forecast) $q$ has a larger [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) than $p$ by the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from $p$:
+
+$$
+\E{\Surprisalunderf{q}{Y}} - \E{\Surprisalunderf{p}{Y}} = \kldivf{p}{q}.
+$$ {#eq-logarithmic-excess}
+
+The logarithmic score is [strictly proper](#def-strictly-proper).
+
+:::
+
+::: proof
+
+The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score of $q$ is the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) $\crossentropyf{p}{q}$,
+and the expected score of $p$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{p}$.
+If $q(k) = 0$ for some $k$ with $p(k) > 0$, then both sides are infinite.
+Otherwise [their difference is the divergence](source-coding.qmd#thm-cross-entropy-decomposition).
+The proof of that result uses base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm),
+and it is the same with [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+[The divergence is positive](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) if $q \ne p$.
+
+:::

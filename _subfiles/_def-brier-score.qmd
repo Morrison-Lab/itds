@@ -1,0 +1,16 @@
+:::{#def-brier-score}
+#### Brier score
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-graph: the first input is a mass function, so there is no axis for it -->
+
+The **Brier score** of a [probability forecast](#def-probability-forecast) $q$ for the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $y$ is
+
+$$
+B(q, y) \eqdef \sumto{k}{K} \powf{q(k) - \indicp{k = y}}{2}
+$$ {#eq-brier-score}
+
+[@brier1950verification].
+A smaller score is better.
+
+:::

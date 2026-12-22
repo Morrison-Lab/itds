@@ -1,0 +1,33 @@
+:::{#thm-logarithmic-decomposition}
+#### The expected logarithmic score separates information from calibration
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $Q$ be a [forecast](#def-probability-forecast) of $Y$ as in @def-calibrated-forecast,
+and suppose that every value of $Q$ gives a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+Then
+
+$$
+\E{\Surprisalunderf{Q}{Y}} = \entropyf{Y} - \mutinfof{Q}{Y} + \E{\kldivf{c_Q}{Q}}.
+$$ {#eq-logarithmic-decomposition}
+
+The last term is the [calibration error](#def-calibration-error) of $Q$.
+That term is zero exactly when $Q$ is [calibrated](#def-calibrated-forecast).
+
+:::
+
+::: proof
+
+Given $Q = q$, the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $Y$ is $c_q$.
+By @thm-logarithmic-excess, the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score of $q$ is then larger than that of $c_q$ by $\kldivf{c_q}{q}$.
+We average over $Q$:
+
+$$
+\E{\Surprisalunderf{Q}{Y}} = \E{\Surprisalunderf{c_Q}{Y}} + \E{\kldivf{c_Q}{Q}}.
+$$ {#eq-logarithmic-decomposition-proof}
+
+By @thm-forecast-information with $X = Q$,
+the first term on the right is $\entropyf{Y} - \mutinfof{Q}{Y}$.
+[A divergence is zero only between equal distributions](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative).
+
+:::

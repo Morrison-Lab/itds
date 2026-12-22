@@ -1,0 +1,16 @@
+:::{#exm-linear-score}
+#### A loss that rewards an exaggerated forecast
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares two numbers -->
+
+Consider the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) $L(q, y) = 1 - q(y)$.
+Suppose that $Y$ has the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ with $p(1) = 0.7$ and $p(2) = 0.3$.
+
+- The true [forecast](#def-probability-forecast) $p$ has [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) $0.7 \times 0.3 + 0.3 \times 0.7 = 0.42$.
+- The forecast with $q(1) = 1$ has expected loss $0.7 \times 0 + 0.3 \times 1 = 0.3$.
+
+The exaggerated forecast has the smaller expected loss,
+so $L$ is not a [proper scoring rule](#def-proper-scoring-rule) [@lai2011evaluating, section 2].
+
+:::

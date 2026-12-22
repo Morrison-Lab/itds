@@ -1,0 +1,25 @@
+:::{#thm-forecast-variance}
+#### Extra information lowers the best expected Brier score by a sum of variances
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In the setting of @thm-forecast-information, the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier scores](#def-brier-score) differ by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [forecast](#def-probability-forecast) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+
+$$
+\E{B(p, Y)} - \E{B(p_X, Y)} = \sumto{k}{K} \Var{p_X(k)}.
+$$ {#eq-forecast-variance}
+
+:::
+
+::: proof
+
+Given $X = x$, the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $Y$ is $p_x$.
+By @thm-brier-excess, the [forecast](#def-probability-forecast) $p$ then has a larger [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score than $p_x$
+by $\sumto{k}{K} \powf{p(k) - p_x(k)}{2}$.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $p_X(k)$ is $p(k)$ by the [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob).
+So the average of $\powf{p(k) - p_X(k)}{2}$ over $X$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $p_X(k)$.
+
+By @thm-brier-excess, no forecast that ignores $X$ has a smaller expected score than $p$.
+Given $X = x$, no forecast has a smaller expected score than $p_x$.
+
+:::

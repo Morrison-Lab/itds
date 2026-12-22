@@ -1,0 +1,16 @@
+:::{#exm-calibrated-forecast}
+#### Two calibrated forecasts and one exaggerated forecast
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example checks three forecasts in words -->
+
+- Both [forecasts](#def-probability-forecast) in @exm-titanic-forecasts are [calibrated](#def-calibrated-forecast).
+  In each group of people with the same forecast, the forecast is the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) who survived.
+- Suppose that a third forecaster says $q(1) = 0.9$ for a woman or girl and $q(1) = 0.1$ for a man or boy.
+  Of the people with the forecast $0.9$, the proportion who survived is $0.732$.
+  So the third forecast is not calibrated.
+
+A [calibrated forecast](#def-calibrated-forecast) can still be of little use:
+the first forecast is the same for everyone.
+
+:::

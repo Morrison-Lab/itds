@@ -1,0 +1,35 @@
+:::{#thm-brier-excess}
+#### The Brier score is strictly proper
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$.
+Then a [forecast](#def-probability-forecast) $q$ has a larger [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) than $p$ by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) differences:
+
+$$
+\E{B(q, Y)} - \E{B(p, Y)} = \sumto{k}{K} \powf{q(k) - p(k)}{2}.
+$$ {#eq-brier-excess}
+
+The Brier score is [strictly proper](#def-strictly-proper).
+
+:::
+
+::: proof
+
+Fix $k$, and let $I = \indicp{Y = k}$.
+Then $\E{I} = p(k)$.
+We factor the difference of two [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
+
+$$
+\begin{aligned}
+\E{\powf{q(k) - I}{2} - \powf{p(k) - I}{2}}
+&= \E{\paren{q(k) - p(k)} \paren{q(k) + p(k) - 2I}} \\
+&= \paren{q(k) - p(k)} \paren{q(k) + p(k) - 2p(k)} \\
+&= \powf{q(k) - p(k)}{2}.
+\end{aligned}
+$$ {#eq-brier-excess-proof}
+
+The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over $k$ gives the result.
+This sum is positive if $q \ne p$.
+
+:::

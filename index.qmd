@@ -62,6 +62,9 @@ The pages written so far are:
 - [Differential privacy](differential-privacy.qmd): <!-- check-title-references: allow -->
   how to publish a result without revealing much about one person,
   and how many more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) this needs
+- [Proper scoring rules and calibration](proper-scoring-rules.qmd): <!-- check-title-references: allow -->
+  how to score a [forecast](proper-scoring-rules.qmd#def-probability-forecast) that is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+  and what the score shows about the forecaster's information
 
 The planned topics still to come are:
 

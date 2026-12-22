@@ -1,0 +1,65 @@
+:::{#exm-expected-scores}
+#### The best forecast for a person on the Titanic
+
+<!-- check-literal-math-letters: ignore-file -->
+
+A person [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) in @exm-titanic-forecasts survived with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.323$.
+@fig-expected-scores shows the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of every [forecast](#def-probability-forecast) for this person.
+The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) and the expected [logarithmic score](#def-logarithmic-score) are smallest at the forecast $0.323$.
+The expected loss of @exm-linear-score is smallest at the forecast $0$.
+
+::: {#fig-expected-scores fig-alt="Three curves of expected loss against the forecast probability of survival from 0 to 1.
+A solid curve for one score and a dashed curve for the other are both lowest where they meet a dotted vertical line at 0.323, at heights of about 0.63 and 0.44.
+A third, dot-dashed line is straight and rises from 0.32 at the left edge to 0.68 at the right edge."}
+
+```{r}
+#| label: expected-scores
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.4
+# expected loss of each forecast, for a person who survives with chance 711/2201
+survival <- 711 / 2201
+forecast <- seq(0.005, 0.995, by = 0.005)
+expected_loss <- cbind(
+  -survival * log(forecast) - (1 - survival) * log(1 - forecast),
+  2 * survival * (1 - forecast)^2 + 2 * (1 - survival) * forecast^2,
+  survival * (1 - forecast) + (1 - survival) * forecast
+)
+line_colors <- c("#D55E00", "#0072B2", "#009E73")
+line_types <- c(1, 2, 4)
+old_par <- par(mar = c(4, 4, 2.5, 1), las = 1)
+matplot(
+  x = forecast,
+  y = expected_loss,
+  type = "l",
+  lty = line_types,
+  lwd = 2,
+  col = line_colors,
+  xlim = c(0, 1),
+  ylim = c(0, 2),
+  xlab = "Forecast probability of survival",
+  ylab = "Expected loss"
+)
+abline(v = survival, lty = 3, lwd = 2)
+legend(
+  "top",
+  legend = c("logarithmic score", "Brier score", "linear loss"),
+  col = line_colors,
+  lty = line_types,
+  lwd = 2,
+  horiz = TRUE,
+  bty = "n",
+  inset = c(0, -0.13),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+[Expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of each [forecast](#def-probability-forecast) for a person who survives with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.323$, which the dotted line marks.
+The linear [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is $1 - q(y)$ for the forecast $q$ and the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $y$.
+The solid curve continues above the plot.
+
+:::
+
+:::

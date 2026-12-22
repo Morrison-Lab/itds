@@ -1,0 +1,31 @@
+:::{#sol-spherical-score}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- restated-ok: the exercise already states the result -->
+
+Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$.
+The [Cauchy--Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz) says that
+
+$$
+\sumto{k}{K} p(k) q(k) \le \sqrt{\sumto{k}{K} p(k)^2} \, \sqrt{\sumto{k}{K} q(k)^2}.
+$$ {#eq-spherical-score-cauchy-schwarz}
+
+We divide by the last [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) and change the sign:
+
+$$
+\E{L(q, Y)}
+= -\frac{\sumto{k}{K} p(k) q(k)}{\sqrt{\sumto{k}{K} q(k)^2}}
+\ge -\sqrt{\sumto{k}{K} p(k)^2}.
+$$ {#eq-spherical-score-solution}
+
+The choice $q = p$ gives
+
+$$
+\E{L(p, Y)}
+= -\frac{\sumto{k}{K} p(k)^2}{\sqrt{\sumto{k}{K} p(k)^2}}
+= -\sqrt{\sumto{k}{K} p(k)^2},
+$$ {#eq-spherical-score-truth}
+
+so no [forecast](#def-probability-forecast) has a smaller [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) than $p$ [@duchi2026information, example 14.2.4].
+
+:::

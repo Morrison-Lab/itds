@@ -1,0 +1,36 @@
+:::{#thm-brier-decomposition}
+#### The expected Brier score separates information from calibration
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $Q$ be a [forecast](#def-probability-forecast) of $Y$ as in @def-calibrated-forecast,
+and let $p$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $Y$.
+Then
+
+$$
+\begin{aligned}
+\E{B(Q, Y)}
+&= \E{B(p, Y)} - \sumto{k}{K} \Var{c_Q(k)} \\
+&\quad + \sumto{k}{K} \E{\powf{c_Q(k) - Q(k)}{2}}.
+\end{aligned}
+$$ {#eq-brier-decomposition}
+
+The last [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the [calibration error](#def-calibration-error) of $Q$.
+That sum is zero exactly when $Q$ is [calibrated](#def-calibrated-forecast).
+
+:::
+
+::: proof
+
+Given $Q = q$, the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $Y$ is $c_q$.
+By @thm-brier-excess, the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score of $q$ is then larger than that of $c_q$
+by $\sumto{k}{K} \powf{c_q(k) - q(k)}{2}$.
+We average over $Q$:
+
+$$
+\E{B(Q, Y)} = \E{B(c_Q, Y)} + \sumto{k}{K} \E{\powf{c_Q(k) - Q(k)}{2}}.
+$$ {#eq-brier-decomposition-proof}
+
+@thm-forecast-variance with $X = Q$ gives the first term on the right.
+
+:::

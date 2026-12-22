@@ -1,0 +1,15 @@
+:::{#exm-brier-score}
+#### Brier scores of one Titanic forecast
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example computes two numbers -->
+
+Let $q$ be the first [forecast](#def-probability-forecast) of @exm-titanic-forecasts, with $q(1) \approx 0.323$.
+Its [Brier score](#def-brier-score) is
+
+- $B(q, 1) \approx (0.323 - 1)^2 + 0.677^2 \approx 0.917$ for a person who survived
+- $B(q, 2) \approx 0.323^2 + (0.677 - 1)^2 \approx 0.209$ for a person who did not
+
+The score is smaller for the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with the larger forecast [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+
+:::

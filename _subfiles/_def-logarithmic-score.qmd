@@ -1,0 +1,17 @@
+:::{#def-logarithmic-score}
+#### Logarithmic score
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-graph: the first input is a mass function, so there is no axis for it -->
+
+The **logarithmic score** of a [probability forecast](#def-probability-forecast) $q$ for the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $y$
+is the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $y$ under $q$:
+
+$$
+\Surprisalunderf{q}{y} \eqdef -\lnf{q(y)}
+$$ {#eq-logarithmic-score}
+
+[@duchi2026information, section 14.1].
+It is infinite if $q(y) = 0$.
+
+:::

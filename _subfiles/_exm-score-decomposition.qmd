@@ -1,0 +1,46 @@
+:::{#exm-score-decomposition}
+#### The exaggerated forecast is informative but not calibrated
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example is a table of eight numbers -->
+
+The chunk computes each part of @eq-logarithmic-decomposition and @eq-brier-decomposition for the [forecast](#def-probability-forecast) $Q$ of @exm-calibration-error.
+It uses the formulas in the two [theorems](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem), not differences of [expected losses](https://morrison-lab.github.io/pds/loss-risk.html#def-risk).
+
+```{r}
+#| label: score-decomposition
+#| collapse: false
+overall <- sum(weight * survival_by_sex)
+divergence <- function(p, q) {
+  p * log(p / q) + (1 - p) * log((1 - p) / (1 - q))
+}
+no_information <- c(
+  logarithmic = log_score(overall, overall),
+  brier = brier_score(overall, overall)
+)
+information <- c(
+  sum(weight * divergence(survival_by_sex, overall)),
+  2 * sum(weight * (survival_by_sex - overall)^2)
+)
+calibration_error <- c(
+  sum(weight * divergence(survival_by_sex, exaggerated_forecast)),
+  2 * sum(weight * (survival_by_sex - exaggerated_forecast)^2)
+)
+round(
+  rbind(
+    no_information,
+    information,
+    calibration_error,
+    total = no_information - information + calibration_error
+  ),
+  4
+)
+```
+
+- In the output, `total` gives the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) and [Brier score](#def-brier-score) of $Q$ in @exm-calibration-error.
+- For the logarithmic score and for the Brier score, `information` is larger than `calibration_error`.
+  So $Q$ does better than the forecast $0.323$ for everyone.
+- The [calibration error](#def-calibration-error) for the Brier score is at most the one for the logarithmic score,
+  as @cor-brier-logarithmic implies for each group.
+
+:::
