@@ -1,0 +1,36 @@
+:::{#thm-fano-minimax}
+#### Fano's method: the minimax risk is large if many similar distributions have distant parameters
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\param_1, \ldots, \param_m$ be values in the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) $\Paramspace$,
+where $m$ is at least $2$.
+Suppose that the [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) $\norm{\param_x - \param_z}$ between every two of them is at least a positive number $\change$.
+Suppose that $p_{\param_1}, \ldots, p_{\param_m}$ give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome),
+and that every [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{p_{\param_x}}{p_{\param_z}}$ is at most $d$ [bits](entropy.qmd#def-bit).
+The [minimax risk](#def-minimax-risk) $\minimaxriskf{\nobs}{\Paramspace}$ is at least $\change^2 / 4$ times the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [error probability of a guess](fano-inequality.qmd#def-guess-error) in @eq-fano-minimax-guess:
+
+$$
+\minimaxriskf{\nobs}{\Paramspace} \ge \frac{\change^2}{4} \paren{1 - \frac{\nobs d + 1}{\log_2 m}}.
+$$ {#eq-fano-minimax}
+
+:::
+
+::: proof
+
+Let $\eparam$ be an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator),
+and let $\est{X}$ be the number of the nearest value,
+as in @lem-estimate-to-guess.
+It is a [guess](fano-inequality.qmd#def-guess) of $X$ from $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
+so [Fano's inequality for many observations](fano-inequality.qmd#thm-fano-observations) says that
+
+$$
+\Prf{\est{X} \ne X} \ge 1 - \frac{\nobs d + 1}{\log_2 m}.
+$$ {#eq-fano-minimax-guess}
+
+By @lem-estimate-to-guess,
+the [worst-case mean squared error](#def-worst-case-mse) of $\eparam$ is at least $\change^2 / 4$ times the left side.
+The right side of @eq-fano-minimax does not depend on the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator),
+so it is also a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) over estimators.
+
+:::

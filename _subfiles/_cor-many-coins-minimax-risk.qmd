@@ -1,0 +1,42 @@
+:::{#cor-many-coins-minimax-risk}
+#### The minimax risk for many coins is between two multiples of the number of coins over the number of flips
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Suppose that $k$ coins have any [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads.
+In each of $\nobs$ rounds,
+every coin is flipped once, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others.
+The number of rounds $\nobs$ is at least $3$.
+The [minimax risk](#def-minimax-risk) $\minimaxriskf{\nobs}{\sb{0, 1}^k}$ for the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the $k$ probabilities is between two multiples of $k / \nobs$:
+
+$$
+\frac{3}{256} \cd \frac{k}{\nobs}
+\le \minimaxriskf{\nobs}{\sb{0, 1}^k} \le
+\frac{1}{4} \cd \frac{k}{\nobs}.
+$$ {#eq-many-coins-minimax-risk}
+
+:::
+
+::: proof
+
+For the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound),
+we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) by the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of its coin.
+The [mean squared error](#def-mse-parameter-value) is the sum over the coins,
+and each term is at most $\tfrac{1}{4 \nobs}$ by @exm-worst-case-mse.
+
+For the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound),
+let component $j$ of $\param_v$ be $\tfrac{1}{2} + v_j \change$,
+with the same $\change = \sqrt{3 / (16 \nobs)} \le \tfrac{1}{4}$ as in @cor-coin-minimax-risk.
+These probabilities are between $\tfrac{1}{2}$ and $\tfrac{3}{4}$,
+so every result of a round has positive probability,
+as @thm-assouad requires.
+If $w$ is $v$ with one $0$ changed to $1$,
+then the two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a round differ only in one coin.
+The factors of the other coins cancel in $p_{\param_v} / p_{\param_w}$,
+so the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is the one between a fair coin and a coin with probability $\tfrac{1}{2} + \change$ of heads,
+which is at most $\tfrac{8}{3} \change^2$ [nats](entropy.qmd#def-nat).
+As in @eq-coin-minimax-risk-root,
+the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) in @thm-assouad is at most $\tfrac{1}{2}$,
+so the right side of @eq-assouad is at least $k \change^2 / 16 = \tfrac{3 k}{256 \nobs}$.
+
+:::

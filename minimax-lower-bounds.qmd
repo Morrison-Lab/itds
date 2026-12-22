@@ -1,0 +1,146 @@
+---
+title: "Minimax lower bounds"
+format:
+  html: default
+  revealjs:
+    output-file: minimax-lower-bounds-slides.html
+  pdf:
+    output-file: minimax-lower-bounds-handout.pdf
+    number-sections: true
+  docx:
+    output-file: minimax-lower-bounds.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a treatment works from $100$ patients.
+We might ask for a better [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) than the fraction of successes,
+and how much better any estimator could be.
+A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [minimax risk](#def-minimax-risk) shows how much improvement is still possible:
+it is a [mean squared error](#def-mse-parameter-value) that every estimator reaches or exceeds
+for some value of the true probability.
+The proofs turn an accurate estimator into an accurate [guess](fano-inequality.qmd#def-guess),
+and use the results on wrong guesses from
+[Testing between two distributions](testing-two-distributions.qmd) <!-- check-title-references: allow -->
+and [Fano's inequality](fano-inequality.qmd). <!-- check-title-references: allow -->
+
+# The worst case of an estimator {#sec-worst-case-error}
+
+<!-- No slidebreak here: the heading shares its slide with the def-mse-parameter-value div. -->
+
+{{< include ids/_subfiles/_def-mse-parameter-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mse-parameter-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-worst-case-mse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-worst-case-mse.qmd >}}
+
+# The minimax risk {#sec-minimax-risk}
+
+<!-- No slidebreak here: the heading shares its slide with the def-minimax-risk div. -->
+
+{{< include ids/_subfiles/_def-minimax-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-minimax-risk.qmd >}}
+
+# Two values of the parameter {#sec-le-cam}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-estimate-to-guess div. -->
+
+{{< include ids/_subfiles/_lem-estimate-to-guess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-estimate-to-guess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-le-cam.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-coin-minimax-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-coin-minimax-risk.qmd >}}
+
+# Many values of the parameter {#sec-fano-minimax}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-fano-minimax div. -->
+
+{{< include ids/_subfiles/_thm-fano-minimax.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-fano-minimax.qmd >}}
+
+# Many components of the parameter {#sec-assouad}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-assouad div. -->
+
+{{< include ids/_subfiles/_thm-assouad.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-many-coins-minimax-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-many-coins-minimax-risk.qmd >}}
+
+# The three methods together {#sec-three-methods}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-three-methods div. -->
+
+{{< include ids/_subfiles/_rem-three-methods.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-shrunken-fraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-shrunken-fraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-le-cam-separation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-le-cam-separation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-one-better-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-one-better-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-one-better-treatment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-one-better-treatment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-minimax-source.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

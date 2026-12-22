@@ -1,0 +1,77 @@
+:::{#exm-worst-case-mse}
+#### Two estimators of the probability of heads
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In @exm-mse-parameter-value,
+$\param (1 - \param)$ is largest at $\param = \tfrac{1}{2}$.
+So the [worst-case mean squared error](#def-worst-case-mse) of the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) is $\tfrac{1}{4 \nobs}$.
+
+Let $H$ be the number of heads.
+A second [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) adds $\sqrt{\nobs}$ imaginary flips,
+of which half are heads [@wikipedia_minimax_estimator]:
+
+$$
+\eparam = \frac{H + \sqrt{\nobs} / 2}{\nobs + \sqrt{\nobs}}.
+$$ {#eq-shrunken-fraction}
+
+Its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is closer to $\tfrac{1}{2}$ than the fraction of heads is,
+unless exactly half of the flips are heads.
+@exr-shrunken-fraction shows that its [mean squared error](#def-mse-parameter-value) is the same at every $\param$,
+so that number is also its worst-case mean squared error:
+
+$$
+\maxMSE{\eparam} = \frac{1}{4 \paren{\sqrt{\nobs} + 1}^2}.
+$$ {#eq-shrunken-fraction-mse}
+
+@fig-worst-case-mse compares the two estimators for $\nobs = 16$ flips,
+where their [worst-case mean squared errors](#def-worst-case-mse) are $\tfrac{1}{64} \approx 0.0156$ and $\tfrac{1}{100} = 0.01$.
+
+::: {#fig-worst-case-mse fig-alt="Mean squared error against the probability of heads, from 0 to 1.
+A solid arch is zero at both ends and has its greatest height, about 0.0156, at 0.5.
+A dashed horizontal line is at 0.01.
+The arch is above the line from 0.2 to 0.8 and below it elsewhere."}
+
+```{r}
+#| label: worst-case-mse
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# mean squared errors of two estimators from 16 flips
+n_flips <- 16
+heads_prob <- seq(0, 1, length.out = 501)
+mse_fraction <- heads_prob * (1 - heads_prob) / n_flips
+mse_shrunken <- 1 / (4 * (sqrt(n_flips) + 1)^2)
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = heads_prob,
+  y = mse_fraction,
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  xlab = "Probability of heads",
+  ylab = ""
+)
+title(ylab = "Mean squared error", line = 4)
+abline(h = mse_shrunken, lwd = 2, lty = 2, col = "#D55E00")
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("fraction of heads", "with 4 imaginary flips")
+)
+par(old_par)
+```
+
+[Mean squared errors](#def-mse-parameter-value) of two [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads from $16$ flips.
+The second one is less accurate for a very biased coin,
+and it has the smaller [worst case](#def-worst-case-mse).
+:::
+
+:::

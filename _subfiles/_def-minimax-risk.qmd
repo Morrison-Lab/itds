@@ -1,0 +1,10 @@
+:::{#def-minimax-risk}
+#### Minimax risk
+
+The **minimax risk** of a [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) $\Paramspace$ with $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the [worst-case mean squared error](#def-worst-case-mse) over all [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ from $\nobs$ observations [@duchi2026information, section 9.1]:
+
+$$
+\minimaxriskf{\nobs}{\Paramspace} \eqdef \inf_{\eparam} \maxMSE{\eparam}.
+$$ {#eq-minimax-risk}
+
+:::

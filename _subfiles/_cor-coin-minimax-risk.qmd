@@ -1,0 +1,49 @@
+:::{#cor-coin-minimax-risk}
+#### The minimax risk of a coin is between two multiples of one over the number of flips
+
+A coin with any [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads is flipped $\nobs$ times,
+where $\nobs$ is at least $3$.
+The [minimax risk](#def-minimax-risk) $\minimaxriskf{\nobs}{\sb{0, 1}}$ is between two multiples of $1 / \nobs$:
+
+$$
+\frac{3}{256} \cd \frac{1}{\nobs}
+\le \minimaxriskf{\nobs}{\sb{0, 1}} \le
+\frac{1}{4} \cd \frac{1}{\nobs}.
+$$ {#eq-coin-minimax-risk}
+
+:::
+
+::: proof
+
+The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) is the [worst-case mean squared error](#def-worst-case-mse) of the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) in @exm-worst-case-mse.
+
+For the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound),
+we apply @thm-le-cam to $\param_1 = \tfrac{1}{2}$ and $\param_2 = \tfrac{1}{2} + \change$ with
+
+$$
+\change = \sqrt{\frac{3}{16 \nobs}}.
+$$ {#eq-coin-separation}
+
+This $\change$ is at most $\tfrac{1}{4}$,
+because $\nobs$ is at least $3$.
+So both coins show heads and tails with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+as @thm-le-cam requires,
+and [the divergence between the two coins](testing-two-distributions.qmd#exr-kl-divergence-small-bias) is at most $\tfrac{8}{3} \change^2$ [nats](entropy.qmd#def-nat).
+Then
+
+$$
+\ba
+\sqrt{\tfrac{\nobs}{2} \kldivf{p_{\param_1}}{p_{\param_2}}}
+&\le \sqrt{\tfrac{\nobs}{2} \cd \tfrac{8}{3} \change^2} && \text{(divergence between the coins)} \\
+&= \sqrt{\tfrac{4 \nobs}{3} \change^2} && \text{(multiply)} \\
+&= \sqrt{\tfrac{1}{4}} = \tfrac{1}{2}, && \text{(} \change^2 = 3 / (16 \nobs) \text{)}
+\ea
+$$ {#eq-coin-minimax-risk-root}
+
+and the right side of @eq-le-cam is at least
+
+$$
+\frac{\change^2}{8} \paren{1 - \tfrac{1}{2}} = \frac{\change^2}{16} = \frac{3}{256 \nobs}.
+$$ {#eq-coin-minimax-risk-value}
+
+:::

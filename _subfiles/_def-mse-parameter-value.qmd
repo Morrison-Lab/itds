@@ -1,0 +1,18 @@
+:::{#def-mse-parameter-value}
+#### Mean squared error at one value of the parameter
+
+<!-- check-literal-math-letters: ignore-file -->
+
+For each value $\param$ in a [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) $\Paramspace$,
+let $p_{\param}$ be a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+The value $\param$ is a number or a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector).
+Let $\eparam$ be an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) that is computed from $\nobs$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from $p_{\param}$.
+The **mean squared error at $\param$** is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) squared [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) between the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\eparam$ and $\param$:
+
+$$
+\MSEat{\param}{\eparam} \eqdef \Expfc{\param}{\normsq{\eparam - \param}}.
+$$ {#eq-mse-parameter-value}
+
+The subscript of $\Expp_{\param}$ says that the observations come from $p_{\param}$.
+
+:::

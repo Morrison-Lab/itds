@@ -1,0 +1,17 @@
+:::{#exr-one-better-divergence}
+#### Changing which treatment is better changes the distribution a little
+
+<!-- check-literal-math-letters: ignore-file -->
+
+As in @exm-fano-minimax,
+one of $m$ treatments works with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2} + \smallconst$,
+and the others work with probability $\tfrac{1}{2}$.
+The number $\smallconst$ is positive and at most $\tfrac{1}{4}$.
+Each round tries every treatment on one new patient,
+and the results are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+Let $p_x$ be the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the results of a round
+if treatment $x$ is the better one.
+
+Show that $\kldivf{p_x}{p_z}$ is at most $12 \smallconst^2$ [bits](entropy.qmd#def-bit) for every two treatments $x$ and $z$.
+
+:::

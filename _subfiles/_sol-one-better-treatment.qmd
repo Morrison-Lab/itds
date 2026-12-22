@@ -1,0 +1,39 @@
+:::{#sol-one-better-treatment}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- restated-ok: exr-one-better-treatment states the inequality in full -->
+
+We use the $m$ [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) for one value of $\smallconst$.
+Two of them differ by $\smallconst$ in two of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+so their squared [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) is $\change^2 = 2 \smallconst^2$.
+We choose $\smallconst^2 = \tfrac{\log_2 m}{24 \nobs}$.
+Because $\nobs$ is at least $\log_2 m$,
+$\smallconst^2$ is at most $\tfrac{1}{24}$,
+which is less than $\tfrac{1}{16}$,
+so $\smallconst$ is less than $\tfrac{1}{4}$.
+By @exr-one-better-divergence,
+the [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) are at most $d = 12 \smallconst^2$ [bits](entropy.qmd#def-bit),
+and $\nobs d = \tfrac{1}{2} \log_2 m$.
+Every result of a round has positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) for each vector,
+so we can apply @thm-fano-minimax:
+
+$$
+\ba
+\minimaxriskf{\nobs}{\Paramspace}
+&\ge \frac{2 \smallconst^2}{4} \paren{1 - \frac{\nobs d + 1}{\log_2 m}} && \text{(Fano's method)} \\
+&= \frac{\smallconst^2}{2} \paren{\frac{1}{2} - \frac{1}{\log_2 m}} && \text{(value of } \nobs d \text{)} \\
+&\ge \frac{\smallconst^2}{8} && \text{(} \log_2 m \ge 4 \text{)} \\
+&= \frac{\log_2 m}{192 \nobs}. && \text{(value of } \smallconst^2 \text{)}
+\ea
+$$ {#eq-sol-one-better-treatment}
+
+Now suppose that we knew which treatment was the better one.
+The other success probabilities are known to be $\tfrac{1}{2}$,
+so we would [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) only one number.
+The fraction of successes of that treatment has a [mean squared error](#def-mse-parameter-value) of at most $\tfrac{1}{4 \nobs}$,
+however many treatments there are.
+The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) above is $\tfrac{\log_2 m}{48}$ times as large,
+and this factor is larger than any given number
+if there are enough treatments.
+
+:::

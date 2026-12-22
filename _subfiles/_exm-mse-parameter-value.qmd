@@ -1,0 +1,70 @@
+:::{#exm-mse-parameter-value}
+#### The fraction of heads is least accurate for a fair coin
+
+<!-- check-literal-math-letters: ignore-file -->
+
+A coin shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\param$,
+which can be any number in $\Paramspace = \sb{0, 1}$.
+We flip it $\nobs$ times,
+and we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\param$ by the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) $\eparam$.
+The number of heads is [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial),
+so $\eparam$ has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\param$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\param (1 - \param) / \nobs$.
+The [norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm) of a number is its [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value),
+so here @def-mse-parameter-value gives the usual [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse).
+The fraction of heads is [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased),
+so its mean squared error is equal to its variance:
+
+$$
+\MSEat{\param}{\eparam} = \frac{\param (1 - \param)}{\nobs}.
+$$ {#eq-exm-mse-parameter-value}
+
+With $\nobs = 16$ flips,
+it is $0.25 / 16 \approx 0.0156$ at $\param = 0.5$,
+and it is $0.09 / 16 \approx 0.0056$ at $\param = 0.9$.
+@fig-mse-parameter-value shows it at every $\param$.
+
+::: {#fig-mse-parameter-value fig-alt="Mean squared error against the probability of heads, from 0 to 1, for three numbers of flips.
+Each curve is an arch that is zero at both ends and highest at 0.5.
+The greatest heights are about 0.031 for 8 flips, 0.016 for 16 flips, and 0.008 for 32 flips."}
+
+```{r}
+#| label: mse-parameter-value
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# mean squared error of the fraction of heads, for three numbers of flips
+flip_counts <- c(8, 16, 32)
+heads_prob <- seq(0, 1, length.out = 501)
+mse_curves <- outer(heads_prob * (1 - heads_prob), flip_counts, "/")
+curve_colors <- c("#D55E00", "#0072B2", "#009E73")
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = heads_prob,
+  y = mse_curves,
+  type = "l",
+  lwd = 2,
+  lty = 1:3,
+  col = curve_colors,
+  xlab = "Probability of heads",
+  ylab = ""
+)
+title(ylab = "Mean squared error", line = 4)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = 1:3,
+  col = curve_colors,
+  legend = paste(flip_counts, "flips")
+)
+par(old_par)
+```
+
+[Mean squared error](#def-mse-parameter-value) of the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) as an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads.
+:::
+
+:::

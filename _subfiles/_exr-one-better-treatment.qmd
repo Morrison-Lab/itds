@@ -1,0 +1,15 @@
+:::{#exr-one-better-treatment}
+#### The minimax risk grows at least like the logarithm of the number of treatments
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In @exr-one-better-divergence,
+suppose that $\smallconst$ is also unknown:
+it can be any positive number that is at most $\tfrac{1}{4}$.
+Let $\Paramspace$ be the set of all such [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $m$ success [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+There are at least $16$ treatments,
+and the number of rounds $\nobs$ is at least $\log_2 m$.
+
+Show that the [minimax risk](#def-minimax-risk) $\minimaxriskf{\nobs}{\Paramspace}$ is at least $\tfrac{\log_2 m}{192 \nobs}$.
+
+:::

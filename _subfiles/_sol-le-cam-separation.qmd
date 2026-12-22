@@ -1,0 +1,32 @@
+:::{#sol-le-cam-separation}
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $c = \sqrt{4 \nobs / 3}$.
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\change^2 \paren{1 - c \change} = \change^2 - c \change^3$ is
+
+$$
+2 \change - 3 c \change^2 = \change \paren{2 - 3 c \change}.
+$$ {#eq-sol-le-cam-separation-derivative}
+
+It is positive for $\change < \tfrac{2}{3 c}$ and negative for $\change > \tfrac{2}{3 c}$,
+so the largest value is at
+
+$$
+\change = \frac{2}{3 c} = \frac{2}{3} \sqrt{\frac{3}{4 \nobs}} = \frac{1}{\sqrt{3 \nobs}}.
+$$ {#eq-sol-le-cam-separation}
+
+For at least $6$ flips,
+this $\change$ is at most $1 / \sqrt{18} \approx 0.236$,
+which is less than $\tfrac{1}{4}$.
+There $c \change = \tfrac{2}{3}$,
+so the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is
+
+$$
+\frac{1}{8} \cd \frac{1}{3 \nobs} \paren{1 - \tfrac{2}{3}} = \frac{1}{72 \nobs}.
+$$ {#eq-sol-le-cam-separation-bound}
+
+It is a little larger than $\tfrac{3}{256 \nobs}$,
+because $\tfrac{1}{72} \approx 0.0139$ and $\tfrac{3}{256} \approx 0.0117$.
+
+:::

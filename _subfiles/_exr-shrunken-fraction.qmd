@@ -1,0 +1,13 @@
+:::{#exr-shrunken-fraction}
+#### Imaginary flips can make the error the same for every coin
+
+The second [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) in @exm-worst-case-mse is computed from the number of heads $H$ in $\nobs$ flips:
+
+$$
+\eparam = \frac{H + \sqrt{\nobs} / 2}{\nobs + \sqrt{\nobs}}.
+$$ {#eq-exr-shrunken-fraction}
+
+Show that for every [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $\param$,
+its [mean squared error](#def-mse-parameter-value) $\MSEat{\param}{\eparam}$ is $\tfrac{1}{4 \paren{\sqrt{\nobs} + 1}^2}$.
+
+:::

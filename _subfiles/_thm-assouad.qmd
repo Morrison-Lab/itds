@@ -1,0 +1,61 @@
+:::{#thm-assouad}
+#### Assouad's method: with many components, the lower bounds for the components add up
+
+<!-- check-literal-math-letters: ignore-file -->
+
+For each list $v = (v_1, \ldots, v_k)$ of zeros and ones,
+let $\param_v$ be a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $k$ numbers in the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) $\Paramspace$.
+Suppose that component $j$ of $\param_v$ depends only on $v_j$,
+and that its two values differ by at least $\change > 0$.
+Suppose that all the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p_{\param_v}$ give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome),
+and that the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{p_{\param_v}}{p_{\param_w}}$ is at most $d$ [nats](entropy.qmd#def-nat)
+whenever $w$ is $v$ with one $0$ changed to $1$.
+The [minimax risk](#def-minimax-risk) $\minimaxriskf{\nobs}{\Paramspace}$ is at least $k$ times the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) that @thm-le-cam gives for one component:
+
+$$
+\minimaxriskf{\nobs}{\Paramspace} \ge \frac{k \change^2}{8} \paren{1 - \sqrt{\tfrac{\nobs d}{2}}}.
+$$ {#eq-assouad}
+
+:::
+
+::: proof
+
+Let $\eparam$ be an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator).
+Let $\eparam_j$ be component $j$ of $\eparam$,
+and let $\param_{v, j}$ be component $j$ of $\param_v$.
+There are $2^k$ lists $v$,
+and the [worst-case mean squared error](#def-worst-case-mse) is at least the average over them:
+
+$$
+\ba
+\maxMSE{\eparam}
+&\ge \frac{1}{2^k} \sum_v \MSEat{\param_v}{\eparam} && \text{(largest is at least the average)} \\
+&= \frac{1}{2^k} \sum_v \sumto{j}{k} \Expfc{\param_v}{\devof{\eparam_j}{\param_{v, j}}^2} && \text{(squared distance is a sum)} \\
+&= \sumto{j}{k} \frac{1}{2^k} \sum_v \Expfc{\param_v}{\devof{\eparam_j}{\param_{v, j}}^2}. && \text{(exchange the sums)}
+\ea
+$$ {#eq-assouad-proof}
+
+Now we fix a component $j$.
+We divide the $2^k$ lists into $2^{k - 1}$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(v, w)$.
+The list $v$ has a zero at position $j$,
+and $w$ is $v$ with that zero changed to a one.
+Within a pair,
+$p_{\param_v}$ and $p_{\param_w}$ are two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with different numbers $\param_{v, j}$ and $\param_{w, j}$ as their parameters,
+and $\eparam_j$ is an estimator of that number.
+So we apply @thm-le-cam with these two numbers as the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space).
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the two distributions is at most $d$,
+so
+
+$$
+\tfrac{1}{2} \Expfc{\param_v}{\devof{\eparam_j}{\param_{v, j}}^2}
++ \tfrac{1}{2} \Expfc{\param_w}{\devof{\eparam_j}{\param_{w, j}}^2}
+\ge \frac{\change^2}{8} \paren{1 - \sqrt{\tfrac{\nobs d}{2}}}.
+$$ {#eq-assouad-pair}
+
+The average over all $2^k$ lists is the average of the left side over the $2^{k - 1}$ pairs,
+so it has the same [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).
+Adding these $k$ lower bounds gives the right side of @eq-assouad.
+It does not depend on the estimator,
+so it is also a lower bound on the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum).
+
+:::

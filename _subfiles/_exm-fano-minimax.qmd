@@ -1,0 +1,37 @@
+:::{#exm-fano-minimax}
+#### Estimating the success probabilities of 1024 treatments
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example evaluates two bounds at one sample size -->
+
+One of $m = 1024$ treatments works with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$,
+and the others work with probability $0.5$.
+We do not know which treatment is the better one.
+In each round,
+every treatment is tried on one new patient,
+and all the results are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+The parameter is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the $1024$ success probabilities,
+so the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) has $1024$ values.
+Two of them differ by $0.1$ in two of the probabilities,
+so their squared [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) is $\change^2 = 2 \times 0.1^2 = 0.02$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between any two is $d \approx 0.0585$ [bits](entropy.qmd#def-bit),
+as for [one biased coin among many](fano-inequality.qmd#exm-fano-sample-size).
+Every result of a round has positive probability for each of the $1024$ values,
+as @thm-fano-minimax requires.
+
+After $\nobs = 50$ rounds, @thm-fano-minimax gives
+
+$$
+\minimaxriskf{50}{\Paramspace}
+\ge \frac{0.02}{4} \paren{1 - \frac{50 \times 0.0585 + 1}{10}}
+\approx 0.0030.
+$$ {#eq-exm-fano-minimax}
+
+For two of the $1024$ values,
+@thm-le-cam gives a negative [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).
+Their divergence is about $0.0405$ [nats](entropy.qmd#def-nat),
+and the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) in @eq-le-cam is $\sqrt{25 \times 0.0405} \approx 1.01$.
+The lower bound from @thm-fano-minimax is positive
+because it uses all $1024$ values.
+
+:::
