@@ -1,7 +1,7 @@
 ::: {#exm-hamming-code}
 #### The (7,4) Hamming code
 
-Let $H$ be the $3 \times 7$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) with entries 0 and 1, whose $j$th column
+Let $H$ be the $3 \times 7$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with entries 0 and 1, whose $j$th column
 is the number $j$ written in base 2, most significant digit on top:
 
 $$
@@ -12,9 +12,9 @@ H = \begin{pmatrix}
 \end{pmatrix}.
 $$ {#eq-hamming-code}
 
-Columns 1, 2 and 4 of $H$ are $(0, 0, 1)$, $(0, 1, 0)$ and $(1, 0, 0)$, so $H$ has [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) 3.
+Columns 1, 2 and 4 of $H$ are $(0, 0, 1)$, $(0, 1, 0)$ and $(1, 0, 0)$, so $H$ has [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) 3.
 Taking $H$ as the [parity-check matrix](#def-linear-code) therefore gives a [linear code](#def-linear-code)
-of [dimension](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-dimension) $k = 7 - 3 = 4$, with $2^4 = 16$ codewords.
+of [dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) $k = 7 - 3 = 4$, with $2^4 = 16$ codewords.
 By @rem-linear-code-weight, $d$ is the smallest [weight](#def-weight) of a nonzero codeword, and $d = 3$:
 
 - No codeword has weight 1, because no column of $H$ is zero.
@@ -27,9 +27,10 @@ It corrects one error, like the [repetition code](#exm-repetition-code-distance)
 at [rate](#def-code-rate) $4/7$ instead of $1/3$.
 
 Decoding is direct.
-If the codeword $c$ arrives with an error in position $j$,
-the received word is $y = c + e_j$,
-where $e_j$ has a 1 in position $j$ only, and
+Suppose that the codeword $c$ arrives with an error in position $j$.
+Let $e_j$ be the word with a 1 in position $j$ only.
+The received word is $y = c + e_j$,
+and its product with the parity-check matrix is
 
 $$H y = H c + H e_j = 0 + (\text{column } j \text{ of } H),$$ {#eq-hamming-code-2}
 
@@ -37,6 +38,87 @@ which is $j$ in base 2.
 For example, if $c = 0101010$ arrives as $y = 0101110$,
 then $H y = (1, 0, 1)$, which is 5 in base 2,
 so the decoder flips position 5.
+@fig-hamming-code shows the two parity checks that fail.
+
+::: {#fig-hamming-code}
+
+```{r}
+#| label: hamming-code
+#| fig-alt: >-
+#|   A grid with three rows and seven columns that shows the parity-check
+#|   matrix.
+#|   Blue cells are ones and white cells are zeros.
+#|   Under the columns is the received word, 0 1 0 1 1 1 0.
+#|   The first row has ones in columns 4 to 7 and is marked "fails".
+#|   The second row has ones in columns 2, 3, 6 and 7 and is marked "passes".
+#|   The third row has ones in columns 1, 3, 5 and 7 and is marked "fails".
+#|   An orange box surrounds column 5, which has ones in the first and third
+#|   rows only.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3
+# parity checks of the received word 0101110
+positions <- 1:7
+place_values <- c(4, 2, 1)
+received <- c(0, 1, 0, 1, 1, 1, 0)
+parity_check <- outer(
+  X = place_values,
+  Y = positions,
+  FUN = function(place, position) (position %/% place) %% 2
+)
+syndrome <- (parity_check %*% received) %% 2
+error_position <- sum(place_values * syndrome)
+cells <- expand.grid(row = 1:3, column = positions)
+cells$entry <- parity_check[cbind(cells$row, cells$column)]
+cells$height <- 4 - cells$row
+old_par <- par(mar = c(0.5, 0.5, 0.5, 0.5))
+plot(
+  x = c(-1.6, 9.2),
+  y = c(-0.6, 4),
+  type = "n",
+  axes = FALSE,
+  xlab = "",
+  ylab = ""
+)
+rect(
+  xleft = cells$column - 0.5,
+  ybottom = cells$height - 0.5,
+  xright = cells$column + 0.5,
+  ytop = cells$height + 0.5,
+  col = ifelse(cells$entry == 1, "#0072B2", "white"),
+  border = "gray60"
+)
+text(
+  x = cells$column,
+  y = cells$height,
+  labels = cells$entry,
+  col = ifelse(cells$entry == 1, "white", "black")
+)
+rect(
+  xleft = error_position - 0.5,
+  ybottom = 0.5,
+  xright = error_position + 0.5,
+  ytop = 3.5,
+  border = "#D55E00",
+  lwd = 4
+)
+text(x = positions, y = 3.8, labels = positions)
+text(x = positions, y = 0, labels = received, font = 2)
+text(x = 0.3, y = c(3.8, 0), labels = c("position", "received"), adj = 1)
+text(
+  x = 7.8,
+  y = 3:1,
+  labels = ifelse(syndrome == 1, "fails", "passes"),
+  adj = 0
+)
+par(old_par)
+```
+
+The received word $0101110$ against the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of $H$.
+A row's check fails when the received word has an odd number of 1s in its blue [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column).
+Column 5 is the only one with a 1 in the first and third rows and a 0 in the second.
+:::
 @mackay2003information [section 1.2] builds the same code from parity checks,
 with its positions in a different order.
 
