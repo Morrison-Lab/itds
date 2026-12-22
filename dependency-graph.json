@@ -84,6 +84,10 @@
     {
      "page": "van-trees-inequality",
      "title": "Fisher information and the Van Trees inequality"
+    },
+    {
+     "page": "maximum-entropy",
+     "title": "Maximum entropy and exponential families"
     }
    ]
   }
@@ -1070,6 +1074,116 @@
    "position": 1
   },
   {
+   "id": "ids/maximum-entropy#cor-maximum-entropy",
+   "site": "ids",
+   "page": "maximum-entropy",
+   "div": "cor-maximum-entropy",
+   "kind": "cor",
+   "title": "The maximum entropy distribution is in the exponential family",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "site": "ids",
+   "page": "maximum-entropy",
+   "div": "cor-maximum-likelihood-entropy",
+   "kind": "cor",
+   "title": "Maximum likelihood in the family gives the maximum entropy distribution",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/maximum-entropy#cor-worst-case-cross-entropy",
+   "site": "ids",
+   "page": "maximum-entropy",
+   "div": "cor-worst-case-cross-entropy",
+   "kind": "cor",
+   "title": "The maximum entropy distribution has the smallest worst-case cross-entropy",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/maximum-entropy#def-log-partition",
+   "site": "ids",
+   "page": "maximum-entropy",
+   "div": "def-log-partition",
+   "kind": "def",
+   "title": "Log-partition function of a statistic",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/maximum-entropy#def-maximum-entropy-distribution",
+   "site": "ids",
+   "page": "maximum-entropy",
+   "div": "def-maximum-entropy-distribution",
+   "kind": "def",
+   "title": "Maximum entropy distribution",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/maximum-entropy#def-mean-constraint",
+   "site": "ids",
+   "page": "maximum-entropy",
+   "div": "def-mean-constraint",
+   "kind": "def",
+   "title": "Mean constraint",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/maximum-entropy#def-statistic-family",
+   "site": "ids",
+   "page": "maximum-entropy",
+   "div": "def-statistic-family",
+   "kind": "def",
+   "title": "Exponential family of a statistic",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/maximum-entropy#lem-density-cross-entropy",
+   "site": "ids",
+   "page": "maximum-entropy",
+   "div": "lem-density-cross-entropy",
+   "kind": "lem",
+   "title": "The entropy of a density is at most its cross-entropy",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/maximum-entropy#lem-family-mean",
+   "site": "ids",
+   "page": "maximum-entropy",
+   "div": "lem-family-mean",
+   "kind": "lem",
+   "title": "Exactly one member of the family has a given mean",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/maximum-entropy#thm-divergence-decomposition",
+   "site": "ids",
+   "page": "maximum-entropy",
+   "div": "thm-divergence-decomposition",
+   "kind": "thm",
+   "title": "The divergence to a member of the family is a sum of two divergences",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/maximum-entropy#thm-normal-maximum-entropy",
+   "site": "ids",
+   "page": "maximum-entropy",
+   "div": "thm-normal-maximum-entropy",
+   "kind": "thm",
+   "title": "The Gaussian distribution has the largest entropy for its mean and variance",
+   "external": false,
+   "position": 10
+  },
+  {
    "id": "ids/min-entropy#def-min-entropy",
    "site": "ids",
    "page": "min-entropy",
@@ -2040,6 +2154,26 @@
    "url": "https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable"
   },
   {
+   "id": "mds/measures-lp-spaces#def-equal-almost-everywhere",
+   "site": "mds",
+   "page": "measures-lp-spaces",
+   "div": "def-equal-almost-everywhere",
+   "kind": "def",
+   "title": "equal almost everywhere",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere"
+  },
+  {
+   "id": "mds/measures-measure-spaces#def-almost-everywhere",
+   "site": "mds",
+   "page": "measures-measure-spaces",
+   "div": "def-almost-everywhere",
+   "kind": "def",
+   "title": "almost everywhere",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere"
+  },
+  {
    "id": "pds/entropy#def-cross-entropy",
    "site": "pds",
    "page": "entropy",
@@ -2340,6 +2474,16 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-marginal"
   },
   {
+   "id": "pds/random-variables#def-normal",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-normal",
+   "kind": "def",
+   "title": "normal",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-normal"
+  },
+  {
    "id": "pds/random-variables#def-pdf",
    "site": "pds",
    "page": "random-variables",
@@ -2398,6 +2542,16 @@
    "title": "uniform set",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set"
+  },
+  {
+   "id": "pds/variance-covariance#def-variance",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-variance",
+   "kind": "def",
+   "title": "variance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-variance"
   },
   {
    "id": "sds/bayesian-inference#def-marginal-likelihood",
@@ -2470,6 +2624,16 @@
    "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation"
   },
   {
+   "id": "sds/exploratory-descriptive#def-sample-mean",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "def-sample-mean",
+   "kind": "def",
+   "title": "sample mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean"
+  },
+  {
    "id": "sds/exploratory-descriptive#def-sample-proportion",
    "site": "sds",
    "page": "exploratory-descriptive",
@@ -2478,6 +2642,46 @@
    "title": "sample proportion",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion"
+  },
+  {
+   "id": "sds/exponential-families#def-exponential-family",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-exponential-family",
+   "kind": "def",
+   "title": "exponential family",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family"
+  },
+  {
+   "id": "sds/exponential-families#def-natural-parameter",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-natural-parameter",
+   "kind": "def",
+   "title": "natural parameter",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter"
+  },
+  {
+   "id": "sds/exponential-families#thm-log-partition-mean",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "thm-log-partition-mean",
+   "kind": "thm",
+   "title": "log partition mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#thm-log-partition-mean"
+  },
+  {
+   "id": "sds/exponential-families#thm-log-partition-variance",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "thm-log-partition-variance",
+   "kind": "thm",
+   "title": "log partition variance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exponential-families.html#thm-log-partition-variance"
   },
   {
    "id": "sds/intro-MLEs#def-einf",
@@ -2538,6 +2742,16 @@
    "title": "empirical distribution",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution"
+  },
+  {
+   "id": "sds/sufficiency#def-statistic",
+   "site": "sds",
+   "page": "sufficiency",
+   "div": "def-statistic",
+   "kind": "def",
+   "title": "statistic",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/sufficiency.html#def-statistic"
   },
   {
    "id": "vcods/optimization-convexity#cor-log-below-tangent",
@@ -4396,6 +4610,358 @@
   [
    "ids/ldpc-codes#thm-ldpc-rate",
    "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-entropy",
+   "ids/maximum-entropy#def-maximum-entropy-distribution"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-entropy",
+   "ids/maximum-entropy#def-mean-constraint"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-entropy",
+   "ids/maximum-entropy#def-statistic-family"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-entropy",
+   "ids/maximum-entropy#lem-family-mean"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-entropy",
+   "ids/maximum-entropy#thm-divergence-decomposition"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-entropy",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-entropy",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-entropy",
+   "pds/entropy#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-entropy",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-entropy",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-entropy",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-entropy",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "ids/kl-divergence#thm-maximum-likelihood-kl-divergence"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "ids/maximum-entropy#cor-maximum-entropy"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "ids/maximum-entropy#def-maximum-entropy-distribution"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "ids/maximum-entropy#def-mean-constraint"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "ids/maximum-entropy#def-statistic-family"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "ids/maximum-entropy#lem-family-mean"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "ids/maximum-entropy#thm-divergence-decomposition"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "pds/entropy#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "sds/exponential-families#def-natural-parameter"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "sds/intro-MLEs#def-lik"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "ids/maximum-entropy#cor-maximum-likelihood-entropy",
+   "sds/nonparametric-models#def-empirical-distribution"
+  ],
+  [
+   "ids/maximum-entropy#cor-worst-case-cross-entropy",
+   "ids/maximum-entropy#cor-maximum-entropy"
+  ],
+  [
+   "ids/maximum-entropy#cor-worst-case-cross-entropy",
+   "ids/maximum-entropy#def-mean-constraint"
+  ],
+  [
+   "ids/maximum-entropy#cor-worst-case-cross-entropy",
+   "ids/maximum-entropy#def-statistic-family"
+  ],
+  [
+   "ids/maximum-entropy#cor-worst-case-cross-entropy",
+   "ids/source-coding#thm-cross-entropy-decomposition"
+  ],
+  [
+   "ids/maximum-entropy#cor-worst-case-cross-entropy",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "ids/maximum-entropy#cor-worst-case-cross-entropy",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/maximum-entropy#cor-worst-case-cross-entropy",
+   "pds/entropy#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/maximum-entropy#cor-worst-case-cross-entropy",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/maximum-entropy#cor-worst-case-cross-entropy",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/maximum-entropy#cor-worst-case-cross-entropy",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "ids/maximum-entropy#def-log-partition",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "ids/maximum-entropy#def-maximum-entropy-distribution",
+   "ids/maximum-entropy#def-mean-constraint"
+  ],
+  [
+   "ids/maximum-entropy#def-maximum-entropy-distribution",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/maximum-entropy#def-maximum-entropy-distribution",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/maximum-entropy#def-mean-constraint",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/maximum-entropy#def-mean-constraint",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/maximum-entropy#def-mean-constraint",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/maximum-entropy#def-mean-constraint",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "ids/maximum-entropy#def-statistic-family",
+   "ids/maximum-entropy#def-log-partition"
+  ],
+  [
+   "ids/maximum-entropy#def-statistic-family",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/maximum-entropy#def-statistic-family",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/maximum-entropy#def-statistic-family",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/maximum-entropy#def-statistic-family",
+   "sds/exponential-families#def-exponential-family"
+  ],
+  [
+   "ids/maximum-entropy#def-statistic-family",
+   "sds/exponential-families#def-natural-parameter"
+  ],
+  [
+   "ids/maximum-entropy#def-statistic-family",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "ids/maximum-entropy#lem-density-cross-entropy",
+   "mds/measures-lp-spaces#def-equal-almost-everywhere"
+  ],
+  [
+   "ids/maximum-entropy#lem-density-cross-entropy",
+   "mds/measures-measure-spaces#def-almost-everywhere"
+  ],
+  [
+   "ids/maximum-entropy#lem-density-cross-entropy",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "ids/maximum-entropy#lem-density-cross-entropy",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/maximum-entropy#lem-density-cross-entropy",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "ids/maximum-entropy#lem-density-cross-entropy",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/maximum-entropy#lem-density-cross-entropy",
+   "vcods/optimization-convexity#cor-log-below-tangent"
+  ],
+  [
+   "ids/maximum-entropy#lem-family-mean",
+   "ids/maximum-entropy#def-statistic-family"
+  ],
+  [
+   "ids/maximum-entropy#lem-family-mean",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/maximum-entropy#lem-family-mean",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/maximum-entropy#lem-family-mean",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "ids/maximum-entropy#lem-family-mean",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "ids/maximum-entropy#lem-family-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/maximum-entropy#lem-family-mean",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/maximum-entropy#lem-family-mean",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/maximum-entropy#lem-family-mean",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/maximum-entropy#lem-family-mean",
+   "sds/exponential-families#thm-log-partition-mean"
+  ],
+  [
+   "ids/maximum-entropy#lem-family-mean",
+   "sds/exponential-families#thm-log-partition-variance"
+  ],
+  [
+   "ids/maximum-entropy#lem-family-mean",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "ids/maximum-entropy#thm-divergence-decomposition",
+   "ids/maximum-entropy#def-mean-constraint"
+  ],
+  [
+   "ids/maximum-entropy#thm-divergence-decomposition",
+   "ids/maximum-entropy#def-statistic-family"
+  ],
+  [
+   "ids/maximum-entropy#thm-divergence-decomposition",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/maximum-entropy#thm-divergence-decomposition",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/maximum-entropy#thm-divergence-decomposition",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/maximum-entropy#thm-divergence-decomposition",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/maximum-entropy#thm-divergence-decomposition",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "ids/maximum-entropy#thm-normal-maximum-entropy",
+   "ids/maximum-entropy#lem-density-cross-entropy"
+  ],
+  [
+   "ids/maximum-entropy#thm-normal-maximum-entropy",
+   "mds/measures-lp-spaces#def-equal-almost-everywhere"
+  ],
+  [
+   "ids/maximum-entropy#thm-normal-maximum-entropy",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/maximum-entropy#thm-normal-maximum-entropy",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/maximum-entropy#thm-normal-maximum-entropy",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "ids/maximum-entropy#thm-normal-maximum-entropy",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "ids/maximum-entropy#thm-normal-maximum-entropy",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/maximum-entropy#thm-normal-maximum-entropy",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "ids/min-entropy#def-min-entropy",
