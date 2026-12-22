@@ -1,0 +1,10 @@
+:::{#def-guess-error}
+#### Error probability of a guess
+
+The **error probability** of a [guess](#def-guess) $\est{X}$ of $X$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that it is wrong [@duchi2026information, section 2.3.2]:
+
+$$
+\failprob \eqdef \Pf{\est{X} \ne X}.
+$$ {#eq-guess-error}
+
+:::

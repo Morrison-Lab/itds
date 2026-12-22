@@ -1,0 +1,50 @@
+:::{#thm-fano}
+#### Fano's inequality: The uncertainty left by a guess is small if the guess is rarely wrong
+
+Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes one of $m \ge 2$ values,
+let $\est{X}$ be a [guess](#def-guess) of $X$,
+and let $\failprob$ be its [error probability](#def-guess-error).
+With $h$ the [binary entropy function](channel-capacity.qmd#def-binary-entropy),
+the [conditional entropy](entropy.qmd#def-conditional-entropy) of $X$ given the guess, in [bits](entropy.qmd#def-bit), satisfies
+
+$$
+\entropyf{X \given \est{X}} \le h(\failprob) + \failprob \log_2 (m - 1).
+$$ {#eq-fano}
+
+:::
+
+::: proof
+
+Let $Z = \indicp{\est{X} \ne X}$,
+which is $1$ exactly when the [guess](#def-guess) is wrong.
+For each value $a$ with $\Pf{\est{X} = a} > 0$,
+let $\failprob_a = \condPr{X \ne a}{\est{X} = a}$.
+The average of the $\failprob_a$ is the [error probability](#def-guess-error):
+
+$$
+\sum_a \Pf{\est{X} = a} \, \failprob_a = \failprob.
+$$ {#eq-fano-average}
+
+Given $\est{X} = a$,
+the variable $Z$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\failprob_a$,
+so its [entropy given that value](entropy.qmd#def-entropy-given-value) is $h(\failprob_a)$.
+Then
+
+$$
+\ba
+\entropyf{X \given \est{X}}
+&= \sum_a \Pf{\est{X} = a} \, \entropyf{X \given \est{X} = a} && \text{(average over the guesses)} \\
+&\le \sum_a \Pf{\est{X} = a} \sb{h(\failprob_a) + \failprob_a \log_2 (m - 1)} && \text{(one likely value)} \\
+&= \sum_a \Pf{\est{X} = a} \, h(\failprob_a) + \failprob \log_2 (m - 1) && \text{(average of the } \failprob_a \text{)} \\
+&= \entropyf{Z \given \est{X}} + \failprob \log_2 (m - 1) && \text{(average over the guesses)} \\
+&\le \entropyf{Z} + \failprob \log_2 (m - 1) && \text{(conditioning reduces entropy)} \\
+&= h(\failprob) + \failprob \log_2 (m - 1). && \text{(} Z \text{ is } 1 \text{ with probability } \failprob \text{)}
+\ea
+$$ {#eq-fano-proof}
+
+The first and fourth steps are the [formula for conditional entropy as an average](entropy.qmd#thm-conditional-entropy-average),
+the second is @lem-entropy-one-value for the [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) of $X$ given $\est{X} = a$,
+the third is @eq-fano-average,
+and the fifth holds because [conditioning reduces entropy](entropy.qmd#cor-conditioning-reduces-entropy).
+
+:::

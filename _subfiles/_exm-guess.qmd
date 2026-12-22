@@ -1,0 +1,15 @@
+:::{#exm-guess}
+#### Reading a noisy gauge
+<!-- no-figure: the example names two variables and has no numbers to plot -->
+
+A machine is in one of $8$ settings,
+and a gauge shows one of the numbers $1, \ldots, 8$.
+The setting is $X$,
+and the reading is $Y$.
+The gauge is sometimes wrong.
+Taking the reading at face value is the [guess](#def-guess) $\est{X} = Y$,
+where the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) is $g(y) = y$.
+Another guess is $\est{X} = 1$ for every reading.
+It ignores the gauge.
+
+:::

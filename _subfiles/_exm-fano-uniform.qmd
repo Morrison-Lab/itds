@@ -1,0 +1,12 @@
+:::{#exm-fano-uniform}
+#### One bit about 1024 possibilities
+<!-- no-figure: the example is one substitution -->
+
+Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $m = 1024$ values,
+so $\log_2 m = 10$.
+If $Y$ carries $\mutinfof{X}{Y} = 1$ [bit](entropy.qmd#def-bit) about $X$,
+then by @cor-fano-uniform every [guess](#def-guess) has [error probability](#def-guess-error) at least $1 - (1 + 1)/10 = 0.8$.
+For an error probability of at most $0.1$,
+$Y$ must carry at least $0.9 \cdot 10 - 1 = 8$ bits.
+
+:::

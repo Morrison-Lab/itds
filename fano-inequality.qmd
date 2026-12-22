@@ -1,0 +1,110 @@
+---
+title: "Fano's inequality"
+format:
+  html: default
+  revealjs:
+    output-file: fano-inequality-slides.html
+  pdf:
+    output-file: fano-inequality-handout.pdf
+    number-sections: true
+  docx:
+    output-file: fano-inequality.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Suppose that one of many possibilities is true,
+such as which one of $1024$ treatments works,
+and that we [guess](#def-guess) which one from some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+If the observations carry little [information](entropy.qmd#def-mutual-information) about it,
+the guess is often wrong,
+whatever method we use.
+Fano's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on how often.
+[Testing between two distributions](testing-two-distributions.qmd) covers the case of two possibilities. <!-- check-title-references: allow -->
+
+# Guesses and their errors {#sec-guesses}
+
+<!-- No slidebreak here: the heading shares its slide with the def-guess div. -->
+
+{{< include ids/_subfiles/_def-guess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-guess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-guess-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-guess-error.qmd >}}
+
+# Fano's inequality {#sec-fano}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-entropy-one-value div. -->
+
+{{< include ids/_subfiles/_lem-entropy-one-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-fano.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-fano.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-fano-uniform.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-fano-uniform.qmd >}}
+
+# Many distributions and many observations {#sec-fano-observations}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-mutual-information-pairwise div. -->
+
+{{< include ids/_subfiles/_lem-mutual-information-pairwise.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-fano-observations.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-fano-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-fano-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-fano-largest-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-fano-yes-no.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-fano-yes-no.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-count-yes-no.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-count-yes-no.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-fano-source.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,8 @@
+:::{#exr-count-yes-no}
+#### Counting the possible guesses gives a better bound
+
+In @exr-fano-yes-no, each list of replies leads to one [guess](#def-guess).
+
+Count the possible guesses to show that your [error probability](#def-guess-error) is at least $1 - 2^r / m$.
+
+:::

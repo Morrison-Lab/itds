@@ -1,0 +1,65 @@
+:::{#lem-entropy-one-value}
+#### The entropy is small if one value is nearly certain
+
+Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes one of $m \ge 2$ values,
+and let $a$ be one of those values.
+Let $\failprob$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\Pf{X \ne a}$ of the other values together.
+With $h$ the [binary entropy function](channel-capacity.qmd#def-binary-entropy),
+the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ in [bits](entropy.qmd#def-bit) satisfies
+
+$$
+\entropyf{X} \le h(\failprob) + \failprob \log_2 (m - 1).
+$$ {#eq-entropy-one-value}
+
+:::
+
+::: proof
+
+Let $Z = \indicp{X \ne a}$,
+which is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\failprob$ and $0$ otherwise.
+Its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is
+
+$$
+\entropyf{Z} = h(\failprob).
+$$ {#eq-entropy-one-value-indicator}
+
+The value of $X$ determines $Z$,
+so nothing about $Z$ is uncertain once $X$ is known:
+
+$$
+\entropyf{Z \given X} = 0.
+$$ {#eq-entropy-one-value-determined}
+
+The [chain rule for entropy](entropy.qmd#thm-entropy-chain-rule) and its [version in the other order](entropy.qmd#cor-entropy-chain-rule-reversed) give
+
+$$
+\ba
+\entropyf{X}
+&= \entropyf{X} + \entropyf{Z \given X} && \text{(} \entropyf{Z \given X} = 0 \text{)} \\
+&= \entropyf{X, Z} && \text{(chain rule)} \\
+&= \entropyf{Z} + \entropyf{X \given Z} && \text{(chain rule, other order)} \\
+&= h(\failprob) + \entropyf{X \given Z}. && \text{(entropy of } Z \text{)}
+\ea
+$$ {#eq-entropy-one-value-chain}
+
+If $\failprob$ is $0$ or $1$, then $Z$ is constant,
+and only one of the two terms below is present.
+By the [formula for conditional entropy as an average](entropy.qmd#thm-conditional-entropy-average),
+
+$$
+\entropyf{X \given Z} = (1 - \failprob) \, \entropyf{X \given Z = 0} + \failprob \, \entropyf{X \given Z = 1}.
+$$ {#eq-entropy-one-value-average}
+
+The first [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) on the right is $0$,
+because $X$ has only the value $a$ there.
+At most $m - 1$ values have positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in the second,
+so it is [at most the logarithm](entropy.qmd#thm-entropy-at-most-log-values) of $m - 1$.
+So
+
+$$
+\entropyf{X \given Z} \le \failprob \log_2 (m - 1).
+$$ {#eq-entropy-one-value-other}
+
+Substituting this result into @eq-entropy-one-value-chain gives the claim.
+
+:::

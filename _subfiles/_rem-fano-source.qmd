@@ -1,0 +1,15 @@
+:::{#rem-fano-source}
+#### Sources, and when the lower bound says nothing
+
+Section 2.3.2 of @duchi2026information states more general forms of @thm-fano and @cor-fano-uniform,
+as results 2.3.3 and 2.3.4.
+Example 2.3.5 there covers the yes-or-no questions of @exr-fano-yes-no.
+Section 9.4.1 there gives @lem-mutual-information-pairwise as [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) (9.4.5),
+and combines it with a [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) on every [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), as @thm-fano-observations does.
+
+The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @cor-fano-uniform is positive only if the [mutual information](entropy.qmd#def-mutual-information) is less than $\log_2 m - 1$ [bits](entropy.qmd#def-bit).
+For $m = 2$ that never happens,
+because $\log_2 2 - 1 = 0$.
+For two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), use the [bound for a test between two distributions](testing-two-distributions.qmd#thm-testing-sample-size) instead.
+
+:::

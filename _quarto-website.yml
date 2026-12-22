@@ -62,6 +62,7 @@ website:
           - kl-divergence.qmd
           - variational-inference.qmd
           - testing-two-distributions.qmd
+          - fano-inequality.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/ids
@@ -93,6 +94,7 @@ website:
           - kl-divergence.qmd
           - variational-inference.qmd
           - testing-two-distributions.qmd
+          - fano-inequality.qmd
 
 callouty-theorem:
   thm:

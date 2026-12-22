@@ -1,0 +1,49 @@
+:::{#cor-fano-uniform}
+#### With little information about many possibilities, every guess is often wrong
+
+Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $m \ge 2$ values,
+and let $Y$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with finite [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+Every [guess](#def-guess) $\est{X} = g(Y)$ has [error probability](#def-guess-error)
+
+$$
+\failprob \ge 1 - \frac{\mutinfof{X}{Y} + 1}{\log_2 m},
+$$ {#eq-fano-uniform}
+
+where the [mutual information](entropy.qmd#def-mutual-information) is in [bits](entropy.qmd#def-bit).
+
+:::
+
+::: proof
+
+Given $Y = y$, the [guess](#def-guess) is the constant $g(y)$,
+so $X$ and $\est{X}$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) $Y$,
+and $X \to Y \to \est{X}$ is a [Markov chain](entropy.qmd#def-markov-chain).
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ is $\log_2 m$,
+because [a uniform variable has the largest possible entropy](entropy.qmd#thm-entropy-at-most-log-values).
+Then
+
+$$
+\ba
+\log_2 m - \mutinfof{X}{Y}
+&\le \log_2 m - \mutinfof{X}{\est{X}} && \text{(data processing inequality)} \\
+&= \entropyf{X} - \mutinfof{X}{\est{X}} && \text{(} X \text{ is uniform)} \\
+&= \entropyf{X \given \est{X}} && \text{(information as a reduction in entropy)} \\
+&\le h(\failprob) + \failprob \log_2 (m - 1) && \text{(Fano's inequality)} \\
+&\le 1 + \failprob \log_2 m. && \text{(} h(\failprob) \le 1 \text{ and } m - 1 \le m \text{)}
+\ea
+$$ {#eq-fano-uniform-proof}
+
+The first step is the [data processing inequality](entropy.qmd#thm-data-processing-inequality),
+the third is the [reduction formula for mutual information](entropy.qmd#thm-mutual-information-reduction),
+and the fourth is @thm-fano.
+In the last step, $h(\failprob)$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a variable with at most two values,
+so it is at most $\log_2 2 = 1$.
+Subtract $1$ from both ends of the chain,
+and divide by $\log_2 m$,
+which is positive:
+
+$$
+1 - \frac{\mutinfof{X}{Y} + 1}{\log_2 m} \le \failprob.
+$$ {#eq-fano-uniform-solve}
+
+:::

@@ -1,0 +1,11 @@
+:::{#def-guess}
+#### Guess from data
+
+Let $X$ and $Y$ be [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv).
+A **guess** of $X$ from $Y$ is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $\est{X} = g(Y)$,
+where $g$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from the values of $Y$ to the values of $X$.
+If there is a list of variables to guess from,
+number the possible lists,
+and let $Y$ be the number of the list.
+
+:::
