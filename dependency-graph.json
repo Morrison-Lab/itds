@@ -76,6 +76,10 @@
     {
      "page": "fano-inequality",
      "title": "Fano's inequality"
+    },
+    {
+     "page": "minimax-lower-bounds",
+     "title": "Minimax lower bounds"
     }
    ]
   }
@@ -1082,6 +1086,96 @@
    "position": 1
   },
   {
+   "id": "ids/minimax-lower-bounds#cor-coin-minimax-risk",
+   "site": "ids",
+   "page": "minimax-lower-bounds",
+   "div": "cor-coin-minimax-risk",
+   "kind": "cor",
+   "title": "The minimax risk of a coin is between two multiples of one over the number of flips",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "site": "ids",
+   "page": "minimax-lower-bounds",
+   "div": "cor-many-coins-minimax-risk",
+   "kind": "cor",
+   "title": "The minimax risk for many coins is between two multiples of the number of coins over the number of flips",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/minimax-lower-bounds#def-minimax-risk",
+   "site": "ids",
+   "page": "minimax-lower-bounds",
+   "div": "def-minimax-risk",
+   "kind": "def",
+   "title": "Minimax risk",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/minimax-lower-bounds#def-mse-parameter-value",
+   "site": "ids",
+   "page": "minimax-lower-bounds",
+   "div": "def-mse-parameter-value",
+   "kind": "def",
+   "title": "Mean squared error at one value of the parameter",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/minimax-lower-bounds#def-worst-case-mse",
+   "site": "ids",
+   "page": "minimax-lower-bounds",
+   "div": "def-worst-case-mse",
+   "kind": "def",
+   "title": "Worst-case mean squared error",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "site": "ids",
+   "page": "minimax-lower-bounds",
+   "div": "lem-estimate-to-guess",
+   "kind": "lem",
+   "title": "An accurate estimator gives an accurate guess",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/minimax-lower-bounds#thm-assouad",
+   "site": "ids",
+   "page": "minimax-lower-bounds",
+   "div": "thm-assouad",
+   "kind": "thm",
+   "title": "Assouad's method: with many components, the lower bounds for the components add up",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/minimax-lower-bounds#thm-fano-minimax",
+   "site": "ids",
+   "page": "minimax-lower-bounds",
+   "div": "thm-fano-minimax",
+   "kind": "thm",
+   "title": "Fano's method: the minimax risk is large if many similar distributions have distant parameters",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/minimax-lower-bounds#thm-le-cam",
+   "site": "ids",
+   "page": "minimax-lower-bounds",
+   "div": "thm-le-cam",
+   "kind": "thm",
+   "title": "Le Cam's method: the minimax risk is large if two similar distributions have distant parameters",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "ids/minimum-description-length#def-minimum-description-length",
    "site": "ids",
    "page": "minimum-description-length",
@@ -1432,6 +1526,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension"
   },
   {
+   "id": "lads/linear-algebra-inner-products#thm-triangle-inequality",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-triangle-inequality",
+   "kind": "thm",
+   "title": "triangle inequality",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-triangle-inequality"
+  },
+  {
    "id": "lads/linear-algebra-linear-maps#def-linear-map",
    "site": "lads",
    "page": "linear-algebra-linear-maps",
@@ -1480,6 +1584,16 @@
    "title": "column vector",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-euclidean-distance",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-euclidean-distance",
+   "kind": "def",
+   "title": "euclidean distance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance"
   },
   {
    "id": "lads/linear-algebra-vectors#def-scalar",
@@ -1532,6 +1646,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function"
   },
   {
+   "id": "mds/algebra-convexity#def-infimum",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-infimum",
+   "kind": "def",
+   "title": "infimum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum"
+  },
+  {
    "id": "mds/algebra-convexity#def-lower-bound",
    "site": "mds",
    "page": "algebra-convexity",
@@ -1540,6 +1664,26 @@
    "title": "lower bound",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound"
+  },
+  {
+   "id": "mds/algebra-convexity#def-supremum",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-supremum",
+   "kind": "def",
+   "title": "supremum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum"
+  },
+  {
+   "id": "mds/algebra-convexity#def-upper-bound",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-upper-bound",
+   "kind": "def",
+   "title": "upper bound",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound"
   },
   {
    "id": "mds/algebra-convexity#thm-jensen",
@@ -2032,6 +2176,16 @@
    "url": "https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood"
   },
   {
+   "id": "sds/bayesian-inference#def-parameter-space",
+   "site": "sds",
+   "page": "bayesian-inference",
+   "div": "def-parameter-space",
+   "kind": "def",
+   "title": "parameter space",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space"
+  },
+  {
    "id": "sds/bayesian-inference#def-posterior",
    "site": "sds",
    "page": "bayesian-inference",
@@ -2042,6 +2196,26 @@
    "url": "https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior"
   },
   {
+   "id": "sds/estimation#def-estimate",
+   "site": "sds",
+   "page": "estimation",
+   "div": "def-estimate",
+   "kind": "def",
+   "title": "estimate",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/estimation.html#def-estimate"
+  },
+  {
+   "id": "sds/estimation#def-estimator",
+   "site": "sds",
+   "page": "estimation",
+   "div": "def-estimator",
+   "kind": "def",
+   "title": "estimator",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/estimation.html#def-estimator"
+  },
+  {
    "id": "sds/exploratory-descriptive#def-observation",
    "site": "sds",
    "page": "exploratory-descriptive",
@@ -2050,6 +2224,16 @@
    "title": "observation",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation"
+  },
+  {
+   "id": "sds/exploratory-descriptive#def-sample-proportion",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "def-sample-proportion",
+   "kind": "def",
+   "title": "sample proportion",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion"
   },
   {
    "id": "sds/intro-MLEs#def-lik",
@@ -3974,6 +4158,414 @@
   [
    "ids/min-entropy#thm-min-entropy-at-most-collision-entropy",
    "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-coin-minimax-risk",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-coin-minimax-risk",
+   "ids/minimax-lower-bounds#def-minimax-risk"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-coin-minimax-risk",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-coin-minimax-risk",
+   "ids/minimax-lower-bounds#thm-le-cam"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-coin-minimax-risk",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-coin-minimax-risk",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-coin-minimax-risk",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-coin-minimax-risk",
+   "sds/exploratory-descriptive#def-sample-proportion"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "ids/minimax-lower-bounds#cor-coin-minimax-risk"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "ids/minimax-lower-bounds#def-minimax-risk"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "ids/minimax-lower-bounds#def-mse-parameter-value"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "ids/minimax-lower-bounds#thm-assouad"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/minimax-lower-bounds#cor-many-coins-minimax-risk",
+   "sds/exploratory-descriptive#def-sample-proportion"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-minimax-risk",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-minimax-risk",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-minimax-risk",
+   "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-minimax-risk",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-minimax-risk",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-mse-parameter-value",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-mse-parameter-value",
+   "lads/linear-algebra-vectors#def-euclidean-distance"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-mse-parameter-value",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-mse-parameter-value",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-mse-parameter-value",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-mse-parameter-value",
+   "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-mse-parameter-value",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-mse-parameter-value",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-mse-parameter-value",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-worst-case-mse",
+   "ids/minimax-lower-bounds#def-mse-parameter-value"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-worst-case-mse",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-worst-case-mse",
+   "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
+   "ids/minimax-lower-bounds#def-worst-case-mse",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "ids/fano-inequality#def-guess"
+  ],
+  [
+   "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "ids/minimax-lower-bounds#def-mse-parameter-value"
+  ],
+  [
+   "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "lads/linear-algebra-inner-products#thm-triangle-inequality"
+  ],
+  [
+   "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "lads/linear-algebra-vectors#def-euclidean-distance"
+  ],
+  [
+   "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "pds/random-variables#def-uniform-set"
+  ],
+  [
+   "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
+   "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/minimax-lower-bounds#lem-estimate-to-guess",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "ids/minimax-lower-bounds#def-minimax-risk"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "ids/minimax-lower-bounds#thm-le-cam"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-assouad",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "ids/fano-inequality#def-guess"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "ids/fano-inequality#def-guess-error"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "ids/fano-inequality#thm-fano-observations"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "ids/minimax-lower-bounds#def-minimax-risk"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "ids/minimax-lower-bounds#lem-estimate-to-guess"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "lads/linear-algebra-vectors#def-euclidean-distance"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-fano-minimax",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "ids/fano-inequality#def-guess"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "ids/minimax-lower-bounds#def-minimax-risk"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "ids/minimax-lower-bounds#def-mse-parameter-value"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "ids/minimax-lower-bounds#lem-estimate-to-guess"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "ids/testing-two-distributions#def-n-fold-mass-function"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "ids/testing-two-distributions#def-total-testing-error"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "ids/testing-two-distributions#thm-testing-sample-size"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "lads/linear-algebra-vectors#def-euclidean-distance"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/minimax-lower-bounds#thm-le-cam",
+   "sds/exploratory-descriptive#def-observation"
   ],
   [
    "ids/minimum-description-length#def-minimum-description-length",

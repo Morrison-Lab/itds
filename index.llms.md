@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 07:45:11 (PST)
+Last modified: 2026-12-22 08:45:11 (PST)
 
 ## Welcome
 
@@ -20,6 +20,7 @@ These notes gather the information theory that data science courses use. They ar
 - [Error-correcting codes](error-correcting-codes.llms.md): [Hamming distance](error-correcting-codes.llms.md#def-hamming-distance), the Hamming and [Reed–Solomon codes](error-correcting-codes.llms.md#def-reed-solomon-code), and how [locally decodable codes](error-correcting-codes.llms.md#def-locally-decodable) lead to hardness amplification and the PCP theorem
 - [Testing between two distributions](testing-two-distributions.llms.md): the least [total error of a test](testing-two-distributions.llms.md#def-total-testing-error), Pinsker’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality), and the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that a [test](testing-two-distributions.llms.md#def-two-distribution-test) needs
 - [Fano’s inequality](fano-inequality.llms.md): how often a [guess](fano-inequality.llms.md#def-guess) among many possibilities must be wrong, and how the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) needed grow with their number
+- [Minimax lower bounds](minimax-lower-bounds.llms.md): an error that every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) must have for some value of the parameter, by the methods of Le Cam, Fano, and Assouad
 
 The planned topics still to come are:
 
