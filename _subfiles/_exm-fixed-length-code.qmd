@@ -1,7 +1,6 @@
 :::{#exm-fixed-length-code}
 #### Three flips in two binary digits
 
-<!-- check-literal-math-letters: ignore-file -->
 <!-- no-figure: the example is a table of four strings -->
 
 This [fixed-length code](#def-fixed-length-code) stores three flips of the coin in @exm-average-surprisal in $\codelen = 2$ binary digits:

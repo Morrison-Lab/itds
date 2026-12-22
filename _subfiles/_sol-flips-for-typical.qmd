@@ -1,7 +1,5 @@
 :::{#sol-flips-for-typical}
 
-<!-- check-literal-math-letters: ignore-file -->
-
 The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is at least $0.99$ when
 
 $$

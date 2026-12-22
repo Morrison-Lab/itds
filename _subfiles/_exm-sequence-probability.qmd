@@ -1,7 +1,6 @@
 :::{#exm-sequence-probability}
 #### Probability of one sequence of ten flips
 
-<!-- check-literal-math-letters: ignore-file -->
 <!-- no-figure: the example checks one number in two ways -->
 
 Take one [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of ten flips with $8$ heads and $2$ tails in a given order.

@@ -1,8 +1,6 @@
 :::{#exr-flips-for-typical}
 #### Flips that make a typical sequence almost certain
 
-<!-- check-literal-math-letters: ignore-file -->
-
 For the coin in @exm-average-surprisal,
 the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of one flip is about $0.904$.
 

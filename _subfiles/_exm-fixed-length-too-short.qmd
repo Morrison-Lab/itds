@@ -1,8 +1,6 @@
 :::{#exm-fixed-length-too-short}
 #### A step at the entropy
 
-<!-- check-literal-math-letters: ignore-file -->
-
 For the coin in @exm-average-surprisal,
 the best [fixed-length code](#def-fixed-length-code) of length $\codelen$ stores the $2^{\codelen}$ most probable [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence),
 which are those with the fewest tails.

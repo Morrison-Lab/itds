@@ -1,7 +1,6 @@
 :::{#exm-average-surprisal}
 #### Ten flips of a biased coin
 
-<!-- check-literal-math-letters: ignore-file -->
 <!-- no-figure: the example is one average -->
 
 A coin shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$.
