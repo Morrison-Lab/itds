@@ -4,9 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-21 22:57:07 (PST)
+Last modified: 2026-12-22 00:14:58 (PST)
 
-One of two known [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) produced the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and we must decide which one. If the two distributions are similar, every method of deciding is often wrong unless there are many observations. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) describes how different they are: the smaller it is, the more observations a [test](#def-two-distribution-test) needs to tell them apart.
+Suppose we have some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), such as the results of ten flips of one coin. One of two known [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) produced all of them, and we must decide which one. For the coin, we might know that it is either fair or lands heads 90% of the time. If the two distributions are similar, every method of deciding is often wrong unless we have many observations. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) describes how different they are: the smaller it is, the more observations a [test](#def-two-distribution-test) needs to tell them apart.
 
 # 1 Tests and their errors
 
