@@ -16,8 +16,10 @@ $$
 $$ {#eq-sol-fano-yes-no}
 
 The first step is the [reduction formula for mutual information](entropy.qmd#thm-mutual-information-reduction),
-and the third holds because [the entropy is at most the logarithm of the number of values](entropy.qmd#thm-entropy-at-most-log-values).
-The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @cor-fano-uniform gets smaller as the [mutual information](entropy.qmd#def-mutual-information) grows,
+and the third holds
+because [the entropy is at most the logarithm of the number of values](entropy.qmd#thm-entropy-at-most-log-values).
+The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @cor-fano-uniform gets smaller
+as the [mutual information](entropy.qmd#def-mutual-information) grows,
 so it still holds with $r$ in place of the mutual information.
 
 :::

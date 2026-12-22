@@ -12,11 +12,13 @@ For example,
 the coins could be treatments,
 of which only one works better than the rest.
 
-Let $p_x$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a round when coin $x$ is the biased one.
+Let $p_x$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a round
+when coin $x$ is the biased one.
 The coins are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
 so each mass function is a product with one factor for each coin,
 and the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of $p_x / p_z$ is a sum with one term for each coin.
-If $x \ne z$, then every coin other than $x$ and $z$ has the same factor in both products,
+If $x \ne z$,
+then every coin other than $x$ and $z$ has the same factor in both products,
 and its term is $\log_2 1 = 0$.
 The terms for coins $x$ and $z$ are left:
 

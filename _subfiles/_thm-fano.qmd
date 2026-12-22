@@ -16,7 +16,8 @@ $$ {#eq-fano}
 ::: proof
 
 Let $Z = \indicp{\est{X} \ne X}$,
-which is $1$ exactly when the [guess](#def-guess) is wrong.
+which is $1$
+exactly when the [guess](#def-guess) is wrong.
 For each value $a$ with $\Pf{\est{X} = a} > 0$,
 let $\failprob_a = \condPr{X \ne a}{\est{X} = a}$.
 The average of the $\failprob_a$ is the [error probability](#def-guess-error):
@@ -45,6 +46,7 @@ $$ {#eq-fano-proof}
 The first and fourth steps are the [formula for conditional entropy as an average](entropy.qmd#thm-conditional-entropy-average),
 the second is @lem-entropy-one-value for the [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) of $X$ given $\est{X} = a$,
 the third is @eq-fano-average,
-and the fifth holds because [conditioning reduces entropy](entropy.qmd#cor-conditioning-reduces-entropy).
+and the fifth holds
+because [conditioning reduces entropy](entropy.qmd#cor-conditioning-reduces-entropy).
 
 :::

@@ -42,7 +42,8 @@ $$
 \ea
 $$ {#eq-entropy-one-value-chain}
 
-If $\failprob$ is $0$ or $1$, then $Z$ is constant,
+If $\failprob$ is $0$ or $1$,
+then $Z$ is constant,
 and only one of the two terms below is present.
 By the [formula for conditional entropy as an average](entropy.qmd#thm-conditional-entropy-average),
 
