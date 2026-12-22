@@ -5,7 +5,7 @@
 A coin toss $X$ has $k = 2$ values,
 so @thm-entropy-at-most-log-values gives $\entropyf{X} \le \log_2 2 = 1$ [bit](#def-bit).
 
-- A fair coin is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on its two values,
+- A fair coin is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on its two values,
   so by the equality case of @thm-entropy-at-most-log-values
   its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) equals $\log_2 2 = 1$ bit.
 - A coin that lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/4$
