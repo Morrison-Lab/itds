@@ -7,7 +7,8 @@ Flip the coin in @exm-average-surprisal $100$ times,
 and let $\tolout = 0.1$ [bits](entropy.qmd#def-bit).
 If $t$ of the flips are tails,
 the [average surprisal](#def-average-surprisal) is $0.152 + 0.0317 t$.
-It is within $0.1$ of the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), $0.469$, when $t$ is from $7$ to $13$.
+It is within $0.1$ of the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), $0.469$,
+when $t$ is from $7$ to $13$.
 So the [typical set](#def-typical-set) holds the [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) with $7$ to $13$ tails,
 as @fig-typical-set shows.
 

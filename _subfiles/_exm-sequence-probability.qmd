@@ -11,7 +11,7 @@ its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def
 A direct calculation gives the same number:
 $0.9^8 \times 0.1^2 \approx 0.0043$.
 
-There are $\binom{10}{2} = 45$ such sequences,
+There are $\binomial{10}{2} = 45$ such sequences,
 so the probability of $8$ heads and $2$ tails in any order is about $45 \times 0.0043 \approx 0.19$.
 
 :::

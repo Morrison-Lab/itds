@@ -10,8 +10,8 @@ $\entropyf{X} + \log_2 0.9 \approx 0.317$.
 
 For a smaller $\tolout$,
 the typical set leaves out the single most probable [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
-Leaving it out costs little:
+This sequence holds almost none of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 for $100$ flips,
-all heads has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9^{100} \approx 0.00003$.
+all heads has probability $0.9^{100} \approx 0.00003$.
 
 :::

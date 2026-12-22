@@ -6,9 +6,11 @@ the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-v
 @fig-typical-set-probability compares the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @thm-typical-set-probability with the true [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [typical set](#def-typical-set),
 for $\tolout = 0.1$ [bits](entropy.qmd#def-bit).
 With $100$ flips,
-the true probability is $0.76$ and the lower bound is only $0.10$.
+the true probability is $0.76$
+and the lower bound is only $0.10$.
 With $1000$ flips,
-the true probability is $0.999$ and the lower bound is $0.91$.
+the true probability is $0.999$
+and the lower bound is $0.91$.
 Both approach $1$.
 
 ::: {#fig-typical-set-probability}

@@ -9,7 +9,7 @@ The [typical set](#def-typical-set) in @exm-typical-set holds those with $7$ to 
 and there are
 
 $$
-\sum_{t = 7}^{13} \binom{100}{t} \approx 2^{52.9}
+\sum_{t = 7}^{13} \binomial{100}{t} \approx 2^{52.9}
 $$ {#eq-count-typical-flips}
 
 of them.
