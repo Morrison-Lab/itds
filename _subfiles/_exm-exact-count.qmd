@@ -1,0 +1,23 @@
+:::{#exm-exact-count}
+#### The number of smokers is not private
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares two probabilities -->
+
+In a survey of students at the University of Adelaide,
+$236$ students said how often they smoke,
+and $47$ of them did not reply "never" [@venables2002modern, data set `survey`].
+Let $M(s)$ be the number of smokers in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $s$,
+without any [random](https://morrison-lab.github.io/pds/notation.html#def-random) change.
+
+Let $s$ be this sample,
+and let $s'$ be the same sample after one smoker's reply becomes "never".
+Then $\Prf{M(s) = 47} = 1$ and $\Prf{M(s') = 47} = 0$.
+No $\privparam$ satisfies @eq-differential-privacy,
+so $M$ is not [differentially private](#def-differential-privacy).
+
+A person who knows the other $235$ replies
+can subtract them from the count
+and learn the last reply.
+
+:::

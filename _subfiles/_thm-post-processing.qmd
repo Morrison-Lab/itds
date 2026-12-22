@@ -1,0 +1,25 @@
+:::{#thm-post-processing}
+#### A function of a private output is also private
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- check-example-placement: allow: the next example uses this theorem and the one after it -->
+
+Let the [mechanism](#def-mechanism) $M$ be [$\privparam$-differentially private](#def-differential-privacy),
+and let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of its output that does not depend on the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+Then the mechanism $g(M(s))$ is also $\privparam$-differentially private:
+every two [neighboring samples](#def-neighboring-samples) $s$ and $s'$ and every [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ satisfy
+
+$$
+\Prf{g(M(s)) \in A} \le \e{\privparam} \, \Prf{g(M(s')) \in A}.
+$$ {#eq-post-processing}
+
+:::
+
+::: proof
+
+Let $B$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of outputs $y$ with $g(y) \in A$.
+Then $g(M(s)) \in A$
+exactly when $M(s) \in B$.
+We apply @eq-differential-privacy to $B$.
+
+:::

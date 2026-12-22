@@ -1,0 +1,12 @@
+:::{#exr-private-odds}
+#### A private output changes the odds by a bounded factor
+
+<!-- check-literal-math-letters: ignore-file -->
+
+A person knows that the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) is one of two [neighboring samples](#def-neighboring-samples) $s$ and $s'$,
+and gives them positive [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $w$ and $1 - w$.
+The person then sees the output $y$ of an [$\privparam$-differentially private](#def-differential-privacy) [mechanism](#def-mechanism) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) possible outputs.
+
+Show that the [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of $s$ after seeing $y$ are at most $\e{\privparam}$ times the odds before.
+
+:::

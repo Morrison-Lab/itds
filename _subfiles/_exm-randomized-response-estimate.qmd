@@ -1,0 +1,18 @@
+:::{#exm-randomized-response-estimate}
+#### The proportion of smokers from private reports
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares three numbers -->
+
+In the survey of @exm-exact-count, $47$ of $236$ students smoke,
+so $m \approx 0.199$.
+Suppose that the students had used [randomized response](#def-randomized-response) with $\privparam = \lnf{3}$.
+
+- Suppose that $78$ of the reports are yes.
+  The [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) $78 / 236 \approx 0.331$ is too large as an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $m$,
+  because many of these reports are false.
+- @eq-randomized-response-estimate corrects for the false reports
+  and gives $\est{m} \approx 0.161$.
+- By @eq-randomized-response-variance, the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of $\est{m}$ is $\sqrt{3 / (236 \times 4)} \approx 0.056$.
+
+:::

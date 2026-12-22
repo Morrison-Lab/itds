@@ -1,0 +1,14 @@
+:::{#def-global-sensitivity}
+#### Global sensitivity
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-graph: the input is a function, so there is no axis for it -->
+
+Let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that gives a number to each [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+Its **global sensitivity** is the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) of its change between [neighboring samples](#def-neighboring-samples) [@duchi2026information, section 8.1.1]:
+
+$$
+\globsensf{f} \eqdef \sup_{s, s' \text{ neighboring}} \abs{f(s) - f(s')}.
+$$ {#eq-global-sensitivity}
+
+:::

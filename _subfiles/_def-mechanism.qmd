@@ -1,0 +1,10 @@
+:::{#def-mechanism}
+#### Mechanism
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- def-lhs-ok: a mechanism has a name and its symbol is defined in the sentence -->
+
+A **mechanism** takes a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $s$ and gives a [random](https://morrison-lab.github.io/pds/notation.html#def-random) output $M(s)$,
+whose [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) depends only on the sample [@duchi2026information, section 8.1].
+
+:::

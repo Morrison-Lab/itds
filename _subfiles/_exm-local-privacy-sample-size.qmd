@@ -1,0 +1,20 @@
+:::{#exm-local-privacy-sample-size}
+#### Telling a smoking rate of 20% from a rate of 25%
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares four numbers -->
+
+In one [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) $20\%$ of the people smoke,
+and in another $25\%$ do.
+The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of one reply is $0.05$.
+We want a [test](testing-two-distributions.qmd#def-two-distribution-test) with [total error](testing-two-distributions.qmd#def-total-testing-error) at most $0.5$.
+
+- With true replies, $200$ people are enough.
+  The test that compares the number of smokers with the best threshold has total error about $0.40$.
+- With [$\privparam$-differentially private](#def-differential-privacy) reports for $\privparam = 0.1$,
+  @eq-local-privacy-sample-size says that at least $36{,}164$ people are necessary.
+- For the same $\privparam$, [randomized response](#def-randomized-response) from $100{,}000$ people has total error about $0.43$.
+
+So strong privacy for each person can multiply the necessary number of people by more than one hundred.
+
+:::

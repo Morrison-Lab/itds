@@ -1,0 +1,19 @@
+:::{#exm-private-divergence}
+#### Divergence between the reports of a smoker and a nonsmoker
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares two numbers -->
+
+In @exm-randomized-response-coins,
+a smoker's report is yes with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $3/4$,
+and a nonsmoker's report is yes with probability $1/4$.
+Each of the two [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is
+
+$$
+\tfrac{3}{4} \lnf{3} + \tfrac{1}{4} \lnf{\tfrac{1}{3}} = \tfrac{1}{2} \lnf{3} \approx 0.549.
+$$ {#eq-private-divergence-example}
+
+Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is about $1.10$,
+and the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in @eq-private-divergence is $\lnf{3}^2 \approx 1.21$.
+
+:::

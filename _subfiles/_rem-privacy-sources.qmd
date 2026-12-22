@@ -1,0 +1,20 @@
+:::{#rem-privacy-sources}
+#### Sources, and other definitions of privacy
+
+@warner1965randomized introduced [randomized response](#def-randomized-response).
+@dwork2006calibrating introduced [differential privacy](#def-differential-privacy) and [global sensitivity](#def-global-sensitivity),
+under other names,
+and proved that the [Laplace mechanism](#def-laplace-mechanism) is private.
+Chapter 8 of @duchi2026information covers all of these ideas.
+
+[Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 10.2.1 of @duchi2026information has the same form as @thm-local-privacy-contraction.
+It holds for any set of values,
+and its right side is four times as large.
+@duchi2018minimax use a similar [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) for [minimax lower bounds](minimax-lower-bounds.qmd).
+@dwork2015reusable use [differential privacy](#def-differential-privacy) to keep a holdout set valid
+when an analyst uses it many times.
+
+In @eq-differential-privacy, some definitions add a small number to the right side [@duchi2026information, section 8.2].
+With these definitions, a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) variable with a suitable [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) can replace the [Laplace](https://morrison-lab.github.io/pds/distributions.html#def-laplace) variable in @eq-laplace-mechanism.
+
+:::

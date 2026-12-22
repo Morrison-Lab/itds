@@ -1,0 +1,12 @@
+:::{#def-neighboring-samples}
+#### Neighboring samples
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- def-lhs-ok: neighboring samples have a name and no symbol -->
+
+Let $s = (x_1, \ldots, x_{\nobs})$ and $s' = (x'_1, \ldots, x'_{\nobs})$ be two [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+They are **neighboring samples**
+if they differ in at most one observation [@dwork2006calibrating, section 2]:
+there is at most one $i$ with $x_i \ne x'_i$.
+
+:::
