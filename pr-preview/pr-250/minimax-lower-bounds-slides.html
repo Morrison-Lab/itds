@@ -339,7 +339,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 08:16:28 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 08:28:43 (PST)</p>
 </section><section class="slide level2"><p>Suppose that we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that a treatment works from <span class="math inline">\(100\)</span> patients. We might ask for a better <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> than the fraction of successes, and how much better any estimator could be. A <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="#/def-minimax-risk">minimax risk</a> shows how much improvement is still possible: it is a <a href="#/def-mse-parameter-value">mean squared error</a> that every estimator reaches or exceeds for some value of the true probability. The proofs turn an accurate estimator into an accurate <a href="./fano-inequality.html#def-guess">guess</a>, and use the results on wrong guesses from <a href="./testing-two-distributions.html">Testing between two distributions</a> <!-- check-title-references: allow --> and <a href="./fano-inequality.html">Fano’s inequality</a>. <!-- check-title-references: allow --></p>
 </section><section><section id="sec-worst-case-error" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The worst case of an estimator</h1>
@@ -729,7 +729,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 <li>
 <a href="#/thm-assouad">Assouad’s method</a> changes one component at a time. It is useful when every entry of a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector">vector</a> is unknown.</li>
 </ul>
-<p>In each method, we choose the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance">distance</a> <span class="math inline">\(\Delta\)</span>. A large <span class="math inline">\(\Delta\)</span> makes each mistake cost more, and it also makes the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> differ more, so mistakes are less frequent. <a href="#/exr-le-cam-separation" class="quarto-xref">Exercise&nbsp;2</a> finds the best choice for one coin.</p>
+<p>In each method, we choose the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance">distance</a> <span class="math inline">\(\Delta\)</span>. A large <span class="math inline">\(\Delta\)</span> makes the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss">squared error</a> of each wrong <a href="./fano-inequality.html#def-guess">guess</a> larger, and it also makes the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> differ more, so wrong guesses are less frequent. <a href="#/exr-le-cam-separation" class="quarto-xref">Exercise&nbsp;2</a> finds the best choice for one coin.</p>
 </div>
 </section><section class="slide level2"><div id="exr-shrunken-fraction" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Imaginary flips can make the error the same for every coin)</strong></span> The second <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> in <a href="#/exm-worst-case-mse" class="quarto-xref">Example&nbsp;2</a> is computed from the number of heads <span class="math inline">\(H\)</span> in <span class="math inline">\(n\)</span> flips:</p>
@@ -742,7 +742,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 <p><span class="proof-title"><em>Solution 1</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- restated-ok: exm-worst-case-mse states this result -->
-<p>We write the difference <span class="math inline">\(\hat{\theta}- \theta\)</span> as a sum of two terms over one <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a>:</p>
+<p>We rewrite the difference <span class="math inline">\(\hat{\theta}- \theta\)</span> as a sum of two terms over one <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a>:</p>
 <p><span id="eq-sol-shrunken-fraction-error"><span class="math display">\[
 \begin{aligned}
 \hat{\theta}- \theta

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 08:16:28 (PST)
+Last modified: 2026-12-22 08:28:43 (PST)
 
 Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a treatment works from $100$ patients. We might ask for a better [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) than the fraction of successes, and how much better any estimator could be. A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [minimax risk](#def-minimax-risk) shows how much improvement is still possible: it is a [mean squared error](#def-mse-parameter-value) that every estimator reaches or exceeds for some value of the true probability. The proofs turn an accurate estimator into an accurate [guess](fano-inequality.llms.md#def-guess), and use the results on wrong guesses from [Testing between two distributions](testing-two-distributions.llms.md) and [Fano’s inequality](fano-inequality.llms.md).
 
@@ -426,7 +426,7 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > - [Fano’s method](#thm-fano-minimax) compares many values. It is useful when the difficulty is to find which one of many possibilities is true.
 > - [Assouad’s method](#thm-assouad) changes one component at a time. It is useful when every entry of a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is unknown.
 >
-> In each method, we choose the [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) $\Delta$. A large $\Delta$ makes each mistake cost more, and it also makes the [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) differ more, so mistakes are less frequent. [Exercise 2](#exr-le-cam-separation) finds the best choice for one coin.
+> In each method, we choose the [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) $\Delta$. A large $\Delta$ makes the [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) of each wrong [guess](fano-inequality.llms.md#def-guess) larger, and it also makes the [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) differ more, so wrong guesses are less frequent. [Exercise 2](#exr-le-cam-separation) finds the best choice for one coin.
 
 > **NOTE:**
 >
@@ -441,7 +441,7 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 >
 > *Solution 1*.
 >
-> We write the difference $\hat{\theta}- \theta$ as a sum of two terms over one [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator):
+> We rewrite the difference $\hat{\theta}- \theta$ as a sum of two terms over one [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator):
 >
 > $$\begin{aligned}
 > \hat{\theta}- \theta
