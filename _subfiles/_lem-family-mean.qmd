@@ -1,0 +1,42 @@
+:::{#lem-family-mean}
+#### Exactly one member of the family has a given mean
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\stat$ be a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) on $\set{1, \ldots, K}$ that is not [constant](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant),
+and let $m$ be a number strictly between its least value and its greatest value.
+Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\stat$ under the member $p_{\natparam}$ of the [exponential family of $\stat$](#def-statistic-family) is $m$ for exactly one number $\natparam$:
+
+$$
+\sumto{x}{K} p_{\natparam}(x) \statf{x} = m.
+$$ {#eq-family-mean}
+
+:::
+
+::: proof
+
+Let $\truemeanf{\natparam}$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\stat$ under $p_{\natparam}$.
+The [derivative of the log-partition function is the mean](https://morrison-lab.github.io/sds/exponential-families.html#thm-log-partition-mean),
+and [its second derivative is the variance](https://morrison-lab.github.io/sds/exponential-families.html#thm-log-partition-variance).
+So the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\truemean$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\stat$ under $p_{\natparam}$.
+This variance is positive,
+because every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) has positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and $\stat$ is not constant.
+So $\truemean$ increases strictly,
+and it equals $m$ for at most one $\natparam$.
+
+Let $x^{*}$ be an outcome with the greatest value of $\stat$.
+For an outcome $x$ with a smaller value,
+
+$$
+\frac{p_{\natparam}(x)}{p_{\natparam}(x^{*})} = \expf{- \natparam \paren{\statf{x^{*}} - \statf{x}}}.
+$$ {#eq-family-tail}
+
+This [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) tends to zero as $\natparam$ grows.
+So $\truemeanf{\natparam}$ tends to the greatest value of $\stat$.
+In the same way,
+$\truemeanf{\natparam}$ tends to the least value of $\stat$ as $\natparam$ tends to $-\infty$.
+The function $\truemean$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous),
+so it takes every value strictly between these two [limits](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit),
+including $m$.
+
+:::

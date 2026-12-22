@@ -1,0 +1,29 @@
+:::{#sol-exponential-maximum-entropy}
+
+<!-- restated-ok: the exercise states the bound -->
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\pdf$ be the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $X$,
+and let $g(x) = \rate \expf{- \rate x}$ be the density of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) for $x > 0$.
+Then
+
+$$
+\ba
+- \int_0^{\infty} \pdf(x) \lnf{g(x)} \, dx
+&= \int_0^{\infty} \pdf(x) \paren{\rate x - \lnf{\rate}} \, dx && \text{(definition of } g \text{)} \\
+&= \rate \cd \frac{1}{\rate} - \lnf{\rate} && \text{(the mean of } X \text{)} \\
+&= 1 - \lnf{\rate}. && \text{(cancel)}
+\ea
+$$ {#eq-sol-exponential-maximum-entropy}
+
+For $\pdf = g$, the left side is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $g$.
+So $g$ attains the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+
+For any $X$,
+@lem-density-cross-entropy says that the entropy is at most $1 - \lnf{\rate}$,
+with equality
+only when $\pdf$ and $g$ are [equal almost everywhere](https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere).
+In that case $X$ has the exponential distribution.
+
+:::

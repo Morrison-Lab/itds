@@ -1,0 +1,18 @@
+:::{#exm-divergence-decomposition}
+#### The divergence from a die to a fair die is a sum
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example adds two numbers -->
+
+Let $p$ be the second die in @exm-mean-constraint,
+which shows $6$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ and has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $4.5$.
+Let $p_{\natparam}$ be the member of the [family](#def-statistic-family) with mean $4.5$,
+and let $p_0$ be a fair die.
+In [nats](entropy.qmd#def-nat),
+the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from $p$ to $p_{\natparam}$ is about $0.116$,
+and the divergence from $p_{\natparam}$ to $p_0$ is about $0.178$.
+By @thm-divergence-decomposition,
+the divergence from $p$ to the fair die is their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation),
+about $0.294$.
+
+:::

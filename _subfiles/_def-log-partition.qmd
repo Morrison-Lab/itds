@@ -1,0 +1,14 @@
+:::{#def-log-partition}
+#### Log-partition function of a statistic
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-graph: @fig-family-mean graphs its derivative, which is the quantity that the page uses -->
+
+Let $\stat$ be a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) on $\set{1, \ldots, K}$.
+The **log-partition function** of $\stat$ gives each number $\natparam$ the number
+
+$$
+\logpartitionf{\natparam} \eqdef \lnf{\sumto{x}{K} \expf{\natparam \statf{x}}}.
+$$ {#eq-log-partition}
+
+:::

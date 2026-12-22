@@ -1,0 +1,44 @@
+<!-- check-example-placement: allow: the theorem after this lemma applies it, and has an example -->
+
+:::{#lem-density-cross-entropy}
+#### The entropy of a density is at most its cross-entropy
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $X$ be a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\pdf$,
+and let $g$ be a density that is positive wherever $\pdf$ is positive.
+If the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ and the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) of $g$ relative to $\pdf$ are both finite,
+then
+
+$$
+\entropyf{X} \le - \int \pdf(x) \lnf{g(x)} \, dx.
+$$ {#eq-density-cross-entropy}
+
+The two sides are equal
+only when $\pdf$ and $g$ are [equal almost everywhere](https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere).
+
+:::
+
+::: proof
+
+By [a bound on the logarithm](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent),
+$\lnf{t} \le t - 1$ for every $t > 0$,
+with equality only at $t = 1$.
+We take $t = g(x) / \pdf(x)$ and multiply by $\pdf(x)$.
+Every number $x$ below satisfies $\pdf(x) > 0$:
+
+$$
+\ba
+\entropyf{X} + \int \pdf(x) \lnf{g(x)} \, dx
+&= \int \pdf(x) \lnf{\frac{g(x)}{\pdf(x)}} \, dx && \text{(logarithm of a ratio)} \\
+&\le \int g(x) \, dx - \int \pdf(x) \, dx && \text{(bound on the logarithm)} \\
+&\le 1 - 1 = 0. && \text{(} g \text{ has total at most 1 there)}
+\ea
+$$ {#eq-density-cross-entropy-proof}
+
+If the two sides of @eq-density-cross-entropy are equal,
+then both steps are equalities.
+The first step then gives $g(x) = \pdf(x)$ for [almost every](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere) $x$ with $\pdf(x) > 0$.
+The second step gives $g(x) = 0$ for almost every other $x$.
+
+:::

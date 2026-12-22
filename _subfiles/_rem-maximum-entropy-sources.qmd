@@ -1,0 +1,16 @@
+:::{#rem-maximum-entropy-sources}
+#### Sources, and what the method does not say
+
+Jaynes proposed [maximum entropy distributions](#def-maximum-entropy-distribution) as a general method of inference [@jaynes1957information].
+[Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 14.4.7 of @duchi2026information is @cor-maximum-entropy for a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) and for [densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf).
+In the same book,
+Proposition 14.4.11 is about [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle),
+and Proposition 19.1.2 covers @cor-worst-case-cross-entropy.
+
+The method does not say which statistic to use.
+The answer depends on this choice,
+as @exm-wolf-die shows.
+Van Enk cites criticisms of Jaynes's solution for the die with mean $4.5$,
+and gives two other solutions [@vanenk2014brandeis].
+
+:::

@@ -1,0 +1,19 @@
+:::{#exr-two-valued-statistic}
+#### A statistic with two values
+
+<!-- check-literal-math-letters: ignore-file -->
+
+A [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) $\stat$ is $1$ for $s$ of the $K$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) and $0$ for the others,
+where $s$ is at least $1$ and less than $K$.
+Let $m$ be a number strictly between $0$ and $1$.
+
+Show that the [maximum entropy distribution](#def-maximum-entropy-distribution) for the [mean constraint](#def-mean-constraint) $m$ is
+
+$$
+p(x) = \begin{cases}
+\dfrac{m}{s} & \text{if } \statf{x} = 1, \\
+\dfrac{1 - m}{K - s} & \text{if } \statf{x} = 0.
+\end{cases}
+$$ {#eq-two-valued-statistic}
+
+:::

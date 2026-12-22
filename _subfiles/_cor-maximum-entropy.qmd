@@ -1,0 +1,42 @@
+:::{#cor-maximum-entropy}
+#### The maximum entropy distribution is in the exponential family
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\stat$ be a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) on $\set{1, \ldots, K}$ that is not [constant](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant),
+let $m$ be a number strictly between its least value and its greatest value,
+and let $p_{\natparam}$ be the member of the [exponential family of $\stat$](#def-statistic-family) that satisfies the [mean constraint](#def-mean-constraint) $m$.
+Then every [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ that satisfies the constraint has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
+
+$$
+\entropyf{p} = \entropyf{p_{\natparam}} - \kldivf{p}{p_{\natparam}}.
+$$ {#eq-maximum-entropy}
+
+The member $p_{\natparam}$ is the only [maximum entropy distribution](#def-maximum-entropy-distribution) for the constraint.
+
+:::
+
+::: proof
+
+By @lem-family-mean,
+there is exactly one such $p_{\natparam}$.
+The member $p_0$ gives [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 / K$ to every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome),
+so the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from any [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $q$ to $p_0$ is
+
+$$
+\kldivf{q}{p_0} = \sumto{x}{K} q(x) \lnf{K q(x)} = \lnf{K} - \entropyf{q}.
+$$ {#eq-divergence-from-uniform}
+
+The case $\natparam' = 0$ of @thm-divergence-decomposition has two divergences to $p_0$.
+Replacing both of them gives
+
+$$
+\lnf{K} - \entropyf{p} = \kldivf{p}{p_{\natparam}} + \lnf{K} - \entropyf{p_{\natparam}}.
+$$ {#eq-maximum-entropy-proof}
+
+Solving for $\entropyf{p}$ gives @eq-maximum-entropy.
+The [divergence is never negative](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative),
+and it is zero
+only when $p = p_{\natparam}$.
+
+:::

@@ -1,0 +1,47 @@
+:::{#cor-worst-case-cross-entropy}
+#### The maximum entropy distribution has the smallest worst-case cross-entropy
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $\stat$ be a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) on $\set{1, \ldots, K}$ that is not [constant](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant),
+let $m$ be a number strictly between its least value and its greatest value,
+and let $p_{\natparam}$ be the member of the [exponential family of $\stat$](#def-statistic-family) that satisfies the [mean constraint](#def-mean-constraint) $m$.
+Then every [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ that satisfies the constraint has the same [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy):
+
+$$
+\crossentropyf{p}{p_{\natparam}} = \entropyf{p_{\natparam}}.
+$$ {#eq-constant-cross-entropy}
+
+For every other mass function $q$ on $\set{1, \ldots, K}$,
+the cross-entropy $\crossentropyf{p}{q}$ is greater than $\entropyf{p_{\natparam}}$ for at least one $p$ that satisfies the constraint.
+
+:::
+
+::: proof
+
+[The cross-entropy is the entropy plus the divergence](source-coding.qmd#thm-cross-entropy-decomposition).
+@cor-maximum-entropy gives the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $p$:
+
+$$
+\ba
+\crossentropyf{p}{p_{\natparam}}
+&= \entropyf{p} + \kldivf{p}{p_{\natparam}} && \text{(decomposition)} \\
+&= \entropyf{p_{\natparam}}. && \text{(entropy of } p \text{)}
+\ea
+$$ {#eq-constant-cross-entropy-proof}
+
+For another [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $q$,
+take $p = p_{\natparam}$.
+If $q$ is positive for every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome),
+then by the same decomposition
+
+$$
+\crossentropyf{p_{\natparam}}{q} = \entropyf{p_{\natparam}} + \kldivf{p_{\natparam}}{q}.
+$$ {#eq-other-cross-entropy}
+
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) is positive
+because $q \ne p_{\natparam}$.
+If $q$ is zero for some outcome,
+then the cross-entropy is infinite.
+
+:::

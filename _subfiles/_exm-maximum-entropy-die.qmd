@@ -1,0 +1,66 @@
+:::{#exm-maximum-entropy-die}
+#### The die with mean 4.5 and the largest entropy
+
+<!-- check-literal-math-letters: ignore-file -->
+
+By @exm-family-mean,
+the member of the [family](#def-statistic-family) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $4.5$ has $\natparam \approx 0.371$.
+Its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) are about $0.054$, $0.079$, $0.114$, $0.165$, $0.240$, and $0.347$.
+By @cor-maximum-entropy,
+it has the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of all dice with mean $4.5$,
+about $1.614$ [nats](entropy.qmd#def-nat).
+A fair die has entropy $\lnf{6} \approx 1.792$ nats.
+
+@fig-maximum-entropy-die compares it with the second die in @exm-mean-constraint,
+whose entropy is about $1.498$ nats.
+The difference, about $0.116$ nats,
+is the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in @exm-divergence-decomposition.
+
+::: {#fig-maximum-entropy-die fig-alt="Bar chart of the probabilities of the six faces for two dice with mean 4.5.
+For the first die, the bars rise steadily from about 0.05 for face 1 to about 0.35 for face 6.
+For the other die, the bars for faces 1 to 5 are all at 0.1 and the bar for face 6 is at 0.5."}
+
+```{r}
+#| label: maximum-entropy-die
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# two dice with mean 4.5
+faces <- 1:6
+mean_gap <- function(natural_parameter) {
+  weights <- exp(natural_parameter * faces)
+  sum(faces * weights) / sum(weights) - 4.5
+}
+fitted_parameter <- uniroot(mean_gap, c(0, 1), tol = 1e-10)$root
+weights <- exp(fitted_parameter * faces)
+face_probs <- rbind(weights / sum(weights), c(rep(0.1, 5), 0.5))
+bar_colors <- c("#0072B2", "#E69F00")
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+barplot(
+  height = face_probs,
+  beside = TRUE,
+  names.arg = faces,
+  col = bar_colors,
+  border = NA,
+  ylim = c(0, 0.5),
+  xlab = "Face",
+  ylab = "Probability"
+)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  border = NA,
+  fill = bar_colors,
+  legend = c("maximum entropy die", "other die")
+)
+par(old_par)
+```
+
+[Probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the six faces for two dice with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $4.5$.
+:::
+
+:::

@@ -1,0 +1,44 @@
+:::{#cor-maximum-likelihood-entropy}
+#### Maximum likelihood in the family gives the maximum entropy distribution
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $x_1, \ldots, x_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from an unknown member of the [exponential family of $\stat$](#def-statistic-family).
+Suppose that the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of $\statf{x_1}, \ldots, \statf{x_{\nobs}}$ is strictly between the least value and the greatest value of $\stat$.
+Then the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\est{\natparam}$ of the [natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter) is the only number for which the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\stat$ under the member $p_{\est{\natparam}}$ is the sample mean:
+
+$$
+\sumto{x}{K} p_{\est{\natparam}}(x) \statf{x} = \avgto{i}{\nobs} \statf{x_i}.
+$$ {#eq-moment-matching}
+
+The member $p_{\est{\natparam}}$ is the [maximum entropy distribution](#def-maximum-entropy-distribution) for the [mean constraint](#def-mean-constraint) given by the sample mean.
+
+:::
+
+::: proof
+
+By @lem-family-mean,
+exactly one number $\est{\natparam}$ satisfies @eq-moment-matching.
+We show that it has the greatest [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik).
+
+Let $\ep$ be the [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution) of the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+By [the relation between maximum likelihood and divergence](kl-divergence.qmd#thm-maximum-likelihood-kl-divergence),
+the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is largest at the number $\natparam'$ with the least [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{\ep}{p_{\natparam'}}$.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\stat$ under $\ep$ is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean),
+so $\ep$ and $p_{\est{\natparam}}$ satisfy the same [mean constraint](#def-mean-constraint).
+By @thm-divergence-decomposition,
+
+$$
+\kldivf{\ep}{p_{\natparam'}} = \kldivf{\ep}{p_{\est{\natparam}}} + \kldivf{p_{\est{\natparam}}}{p_{\natparam'}}.
+$$ {#eq-divergence-from-data}
+
+Only the last term depends on $\natparam'$.
+This [divergence](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) is zero
+when $\natparam' = \est{\natparam}$.
+It is positive for every other $\natparam'$,
+because by @lem-family-mean the member $p_{\natparam'}$ then has another [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and so differs from $p_{\est{\natparam}}$.
+So the divergence from $\ep$ is least only at $\est{\natparam}$.
+By @cor-maximum-entropy,
+$p_{\est{\natparam}}$ is the [maximum entropy distribution](#def-maximum-entropy-distribution).
+
+:::

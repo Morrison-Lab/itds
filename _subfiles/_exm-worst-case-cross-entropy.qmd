@@ -1,0 +1,22 @@
+:::{#exm-worst-case-cross-entropy}
+#### The mean loss of three forecasts for a die with mean 4.5
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares three numbers -->
+
+We forecast the next throw of a die.
+We know only that its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $4.5$.
+The [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of a forecast $q$ is $-\lnf{q(x)}$
+when the face $x$ comes up.
+Let $p$ be the true [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of the die.
+Then the mean loss of $q$ is the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) $\crossentropyf{p}{q}$.
+
+- The [maximum entropy distribution](#def-maximum-entropy-distribution) has mean loss about $1.614$ for every die with mean $4.5$.
+- The uniform forecast has mean loss $\lnf{6} \approx 1.792$ for every die.
+- The third forecast gives $0.5$ to the face $6$ and $0.1$ to each other face.
+  Its mean loss is about $1.498$
+  if it is the true mass function.
+  Its mean loss is $\lnf{10} \approx 2.303$
+  if the true die shows only $4$ and $5$, each with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$.
+
+:::

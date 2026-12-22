@@ -1,0 +1,66 @@
+:::{#exm-normal-maximum-entropy}
+#### Three densities with variance 1
+
+<!-- check-literal-math-letters: ignore-file -->
+
+@fig-normal-maximum-entropy shows three [densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$.
+Their [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are:
+
+- $\lnf{\sqrt{12}} \approx 1.242$ [nats](entropy.qmd#def-nat)
+  for the [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) between $-\sqrt{3}$ and $\sqrt{3}$;
+- $1 + \lnf{\sqrt{2}} \approx 1.347$ nats
+  for the [Laplace distribution](https://morrison-lab.github.io/pds/distributions.html#def-laplace);
+- $\tfrac{1}{2} \lnf{2 \circconst \euler} \approx 1.419$ nats
+  for the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal),
+  the largest possible by @thm-normal-maximum-entropy.
+
+::: {#fig-normal-maximum-entropy fig-alt="Three densities against the value, from minus 4 to 4, all symmetric about 0.
+A solid curve has the shape of a bell, with greatest height about 0.40.
+A dashed Laplace curve has a sharp peak at about 0.71 and is highest far from 0.
+A dotted uniform curve is at about 0.29 between minus 1.73 and 1.73 and at zero elsewhere."}
+
+```{r}
+#| label: normal-maximum-entropy
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# three densities with mean 0 and variance 1
+values <- seq(-4, 4, length.out = 2001)
+densities <- cbind(
+  dnorm(values),
+  exp(-sqrt(2) * abs(values)) / sqrt(2),
+  dunif(values, min = -sqrt(3), max = sqrt(3))
+)
+curve_colors <- c("#0072B2", "#D55E00", "#009E73")
+curve_types <- c(1, 2, 3)
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = values,
+  y = densities,
+  type = "l",
+  lwd = 2,
+  lty = curve_types,
+  col = curve_colors,
+  ylim = c(0, 0.75),
+  xlab = "Value",
+  ylab = "Density"
+)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = curve_types,
+  col = curve_colors,
+  legend = c("Gaussian", "Laplace", "uniform")
+)
+par(old_par)
+```
+
+[Densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of three [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$.
+:::
+
+:::

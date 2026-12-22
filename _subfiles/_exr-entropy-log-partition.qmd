@@ -1,0 +1,11 @@
+:::{#exr-entropy-log-partition}
+#### Entropy from the log-partition function
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $p_{\natparam}$ be a member of the [exponential family of $\stat$](#def-statistic-family),
+and let $m$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\stat$ under it.
+
+Show that its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $\logpartitionf{\natparam} - \natparam m$.
+
+:::

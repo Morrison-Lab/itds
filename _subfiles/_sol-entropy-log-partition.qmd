@@ -1,0 +1,20 @@
+:::{#sol-entropy-log-partition}
+
+<!-- restated-ok: the exercise states the formula -->
+
+<!-- check-literal-math-letters: ignore-file -->
+
+$$
+\ba
+\entropyf{p_{\natparam}}
+&= - \sumto{x}{K} p_{\natparam}(x) \lnf{p_{\natparam}(x)} && \text{(definition)} \\
+&= - \sumto{x}{K} p_{\natparam}(x) \paren{\natparam \statf{x} - \logpartitionf{\natparam}} && \text{(definition of the family)} \\
+&= \logpartitionf{\natparam} - \natparam m. && \text{(the probabilities add up to 1)}
+\ea
+$$ {#eq-sol-entropy-log-partition}
+
+For the die with $m = 4.5$,
+the [natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter) is about $0.3710$ and the [log-partition function](#def-log-partition) is about $3.2833$,
+so the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is about $3.2833 - 0.3710 \times 4.5 \approx 1.614$ [nats](entropy.qmd#def-nat).
+
+:::
