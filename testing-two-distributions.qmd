@@ -15,10 +15,10 @@ format:
 
 Suppose we have some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
 such as the results of ten flips of one coin.
-They all came from the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
-which is one of two that we know,
-such as that of a fair coin and that of a biased coin.
-We must decide which of the two it was.
+One of two known [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) produced all of them,
+and we must decide which one.
+For the coin,
+we might know that it is either fair or lands heads 90% of the time.
 If the two distributions are similar,
 every method of deciding is often wrong
 unless we have many observations.
