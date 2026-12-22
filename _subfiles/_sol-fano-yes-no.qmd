@@ -1,0 +1,25 @@
+:::{#sol-fano-yes-no}
+
+Let $X$ be the object,
+and let $Y$ be the list of $r$ replies.
+There are at most $2^r$ lists,
+so
+
+$$
+\ba
+\mutinfof{X}{Y}
+&= \entropyf{Y} - \entropyf{Y \given X} && \text{(information as a reduction in entropy)} \\
+&\le \entropyf{Y} && \text{(conditional entropy is nonnegative)} \\
+&\le \log_2 2^r && \text{(at most } 2^r \text{ values)} \\
+&= r. && \text{(simplify)}
+\ea
+$$ {#eq-sol-fano-yes-no}
+
+The first step is the [reduction formula for mutual information](entropy.qmd#thm-mutual-information-reduction),
+and the third holds
+because [the entropy is at most the logarithm of the number of values](entropy.qmd#thm-entropy-at-most-log-values).
+The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @cor-fano-uniform gets smaller
+as the [mutual information](entropy.qmd#def-mutual-information) grows,
+so it still holds with $r$ in place of the mutual information.
+
+:::

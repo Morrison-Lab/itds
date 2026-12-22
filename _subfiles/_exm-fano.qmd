@@ -1,0 +1,69 @@
+:::{#exm-fano}
+#### The uncertainty left by a noisy gauge
+
+In @exm-guess-error, there are $m = 8$ settings.
+@fig-fano shows the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @thm-fano, in [bits](entropy.qmd#def-bit), for every [error probability](#def-guess-error).
+
+::: {#fig-fano fig-alt="A curve that starts at 0,
+rises steeply,
+is highest near the right end,
+and then falls slightly.
+A dot labeled noisy gauge is on the curve, left of the middle."}
+
+```{r}
+#| label: fano
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# Fano's bound, in bits, for a guess among n_values values
+binary_entropy <- function(prob) {
+  ifelse(
+    prob %in% c(0, 1),
+    yes = 0,
+    no = -prob * log2(prob) - (1 - prob) * log2(1 - prob)
+  )
+}
+fano_bound <- function(error_prob, n_values) {
+  binary_entropy(error_prob) + error_prob * log2(n_values - 1)
+}
+error_probs <- seq(0, 1, length.out = 401)
+gauge_bound <- fano_bound(error_prob = 0.4, n_values = 8)
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = error_probs,
+  y = fano_bound(error_prob = error_probs, n_values = 8),
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 3.2),
+  xlab = "Error probability of the guess",
+  ylab = "Conditional entropy (bits)"
+)
+points(x = 0.4, y = gauge_bound, pch = 19, cex = 1.3, col = "#D55E00")
+text(x = 0.42, y = gauge_bound - 0.15, labels = "noisy gauge", pos = 4)
+par(old_par)
+```
+
+Fano's [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) on the [conditional entropy](entropy.qmd#def-conditional-entropy) of a variable with $8$ values,
+given a [guess](#def-guess) with each [error probability](#def-guess-error).
+:::
+
+The gauge reaches the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+The settings are equally likely,
+and so are the readings.
+So given a reading, the setting is the one shown with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$,
+and it is each of the other $7$ with probability $0.4 / 7$.
+The [conditional entropy](entropy.qmd#def-conditional-entropy) of the setting is
+
+$$
+\ba
+\entropyf{X \given \est{X}}
+&= -0.6 \log_2 0.6 - 7 \cdot \tfrac{0.4}{7} \log_2 \tfrac{0.4}{7} \\
+&= -0.6 \log_2 0.6 - 0.4 \log_2 0.4 + 0.4 \log_2 7 \\
+&= h(0.4) + 0.4 \log_2 7 \\
+&\approx `r round(gauge_bound, 2)` \text{ bits}.
+\ea
+$$ {#eq-exm-fano}
+
+:::

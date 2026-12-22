@@ -1,0 +1,46 @@
+:::{#lem-mutual-information-pairwise}
+#### Similar distributions give little information about which one is in use
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $p_1, \ldots, p_m$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$
+that give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $\set{1, \ldots, m}$,
+and let $Y$ have [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) $p_x$ given $X = x$.
+The [mutual information](entropy.qmd#def-mutual-information) of $X$ and $Y$ is at most the average [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) over all $m^2$ choices of $x$ and $z$:
+
+$$
+\mutinfof{X}{Y} \le \frac{1}{m^2} \sumto{x}{m} \sumto{z}{m} \kldivf{p_x}{p_z}.
+$$ {#eq-mutual-information-pairwise}
+
+:::
+
+::: proof
+
+The [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $Y$ is the average $\bar{p}(y) = \avgto{z}{m} p_z(y)$.
+The function $-\log_2$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on the positive numbers,
+so by [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) there,
+for each [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $y$ of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+
+$$
+-\log_2 \bar{p}(y) \le -\avgto{z}{m} \log_2 p_z(y).
+$$ {#eq-mutual-information-pairwise-jensen}
+
+The sums over $y$ below run over the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Then
+
+$$
+\ba
+\mutinfof{X}{Y}
+&= \sumto{x}{m} \sum_y \frac{p_x(y)}{m} \log_2 \frac{p_x(y) / m}{\bar{p}(y) / m} && \text{(information as a divergence)} \\
+&= \avgto{x}{m} \sum_y p_x(y) \sb{\log_2 p_x(y) - \log_2 \bar{p}(y)} && \text{(logarithm of a ratio)} \\
+&\le \avgto{x}{m} \sum_y p_x(y) \sb{\log_2 p_x(y) - \avgto{z}{m} \log_2 p_z(y)} && \text{(Jensen's inequality)} \\
+&= \frac{1}{m^2} \sumto{x}{m} \sumto{z}{m} \sum_y p_x(y) \log_2 \frac{p_x(y)}{p_z(y)} && \text{(average over } z \text{ outside)} \\
+&= \frac{1}{m^2} \sumto{x}{m} \sumto{z}{m} \kldivf{p_x}{p_z}. && \text{(definition of the divergence)}
+\ea
+$$ {#eq-mutual-information-pairwise-proof}
+
+The first step is the [formula for mutual information as a divergence](entropy.qmd#thm-mutual-information-kl),
+where the [joint mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) is $p_x(y) / m$.
+
+:::

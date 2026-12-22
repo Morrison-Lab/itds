@@ -1,0 +1,43 @@
+:::{#thm-fano-observations}
+#### Few observations cannot tell many similar distributions apart
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $p_1, \ldots, p_m$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$
+that give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome),
+where $m$ is at least $2$.
+The subscript of $p_x$ says which [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) it is.
+Suppose that every [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{p_x}{p_z}$ is at most $d$ [bits](entropy.qmd#def-bit).
+Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $\set{1, \ldots, m}$,
+and given $X = x$, let $Y$ be $\nobs$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from $p_x$.
+Every [guess](#def-guess) of $X$ from $Y$ has [error probability](#def-guess-error)
+
+$$
+\failprob \ge 1 - \frac{\nobs d + 1}{\log_2 m}.
+$$ {#eq-fano-observations}
+
+:::
+
+::: proof
+
+Given $X = x$, the [joint mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) of the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is the [$\nobs$-fold product](testing-two-distributions.qmd#def-n-fold-mass-function) $\iidpmf{p_x}{\nobs}$.
+These products give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same lists of [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome),
+so
+
+$$
+\ba
+\mutinfof{X}{Y}
+&\le \frac{1}{m^2} \sumto{x}{m} \sumto{z}{m} \kldivf{\iidpmf{p_x}{\nobs}}{\iidpmf{p_z}{\nobs}} && \text{(average over pairs)} \\
+&= \frac{1}{m^2} \sumto{x}{m} \sumto{z}{m} \nobs \, \kldivf{p_x}{p_z} && \text{(divergence of the products)} \\
+&\le \nobs d. && \text{(each divergence is at most } d \text{)}
+\ea
+$$ {#eq-fano-observations-proof}
+
+The first step is @lem-mutual-information-pairwise,
+applied to the [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) lists of $\nobs$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome),
+and the second is the [divergence of products](testing-two-distributions.qmd#thm-kl-divergence-n-fold).
+The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @cor-fano-uniform gets smaller
+as the [mutual information](entropy.qmd#def-mutual-information) grows,
+so it still holds with $\nobs d$ in place of the mutual information.
+
+:::

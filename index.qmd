@@ -44,6 +44,9 @@ The pages written so far are:
 - [Testing between two distributions](testing-two-distributions.qmd): <!-- check-title-references: allow -->
   the least [total error of a test](testing-two-distributions.qmd#def-total-testing-error), Pinsker's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality),
   and the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that a [test](testing-two-distributions.qmd#def-two-distribution-test) needs
+- [Fano's inequality](fano-inequality.qmd): <!-- check-title-references: allow -->
+  how often a [guess](fano-inequality.qmd#def-guess) among many possibilities must be wrong,
+  and how the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) needed grow with their number
 
 The planned topics still to come are:
 

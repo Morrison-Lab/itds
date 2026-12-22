@@ -1,0 +1,16 @@
+:::{#rem-fano-largest-error}
+#### The bound also holds for the worst case
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In @thm-fano-observations,
+$X$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set),
+so $\failprob$ is the average of the [error probabilities](#def-guess-error) under $p_1, \ldots, p_m$.
+In many problems nobody draws $X$:
+one of the [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is the true one,
+and we do not know which.
+The largest of $m$ numbers is at least their average,
+so for every [guess](#def-guess),
+at least one of the $m$ distributions gives an error probability at least as large as the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).
+
+:::

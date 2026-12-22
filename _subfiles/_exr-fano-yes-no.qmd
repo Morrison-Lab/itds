@@ -1,0 +1,12 @@
+:::{#exr-fano-yes-no}
+#### Guessing an object from yes-or-no answers
+
+One of $m \ge 2$ objects is chosen,
+each with the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+You ask $r$ yes-or-no questions about it.
+Each question may depend on the replies to the earlier ones.
+Then you [guess](#def-guess) the object.
+
+Show from @cor-fano-uniform that your [error probability](#def-guess-error) is at least $1 - (r + 1) / \log_2 m$.
+
+:::

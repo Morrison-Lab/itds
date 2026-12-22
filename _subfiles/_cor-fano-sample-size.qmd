@@ -1,0 +1,26 @@
+:::{#cor-fano-sample-size}
+#### The observations needed grow with the logarithm of the number of distributions
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In @thm-fano-observations, let the largest [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $d$ be positive.
+The number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that a [guess](#def-guess) with [error probability](#def-guess-error) $\failprob$ needs satisfies
+
+$$
+\nobs \ge \frac{(1 - \failprob) \log_2 m - 1}{d}.
+$$ {#eq-fano-sample-size}
+
+:::
+
+::: proof
+
+Rearranging @eq-fano-observations gives
+
+$$
+\nobs d + 1 \ge (1 - \failprob) \log_2 m.
+$$ {#eq-fano-sample-size-rearranged}
+
+Subtract $1$ from both sides,
+and divide by $d$.
+
+:::

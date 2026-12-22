@@ -1,0 +1,140 @@
+:::{#exm-fano-sample-size}
+#### Finding the one biased coin among many
+
+<!-- check-literal-math-letters: ignore-file -->
+
+One of $m$ coins shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$,
+and the others are fair.
+Each is equally likely to be the biased one.
+One [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is a round in which every coin is flipped once,
+so a round has $K = 2^m$ possible [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+For example,
+the coins could be treatments,
+of which only one works better than the rest.
+
+Let $p_x$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a round
+when coin $x$ is the biased one.
+The coins are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so each mass function is a product with one factor for each coin,
+and the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of $p_x / p_z$ is a sum with one term for each coin.
+If $x \ne z$,
+then every coin other than $x$ and $z$ has the same factor in both products,
+and its term is $\log_2 1 = 0$.
+The terms for coins $x$ and $z$ are left:
+
+$$
+\ba
+\kldivf{p_x}{p_z}
+&= \sb{0.6 \log_2 \tfrac{0.6}{0.5} + 0.4 \log_2 \tfrac{0.4}{0.5}} + \sb{0.5 \log_2 \tfrac{0.5}{0.6} + 0.5 \log_2 \tfrac{0.5}{0.4}} \\
+&= 0.1 \log_2 \tfrac{0.6}{0.5} - 0.1 \log_2 \tfrac{0.4}{0.5} \\
+&= 0.1 \log_2 1.5 \\
+&\approx 0.0585 \text{ bits}.
+\ea
+$$ {#eq-exm-fano-sample-size}
+
+This [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is the same for every $x \ne z$,
+so it is the largest one, $d$.
+
+The more heads a coin shows,
+the more likely it is to be the biased one.
+So the best [guess](#def-guess) is the coin with the most heads.
+Tied coins are equally likely to be the biased one,
+so it does not matter which of them the guess names.
+@fig-fano-sample-size compares its [error probability](#def-guess-error) with the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @thm-fano-observations.
+
+::: {#fig-fano-sample-size fig-alt="Two solid curves and two dashed lines against the number of rounds, from 0 to 600.
+One color is for 16 coins,
+and the other is for 1024 coins.
+Both solid curves fall slowly,
+and the one for 1024 coins is above the one for 16 coins.
+Each dashed line falls straight to 0 and stays there.
+The dashed line for 1024 coins reaches 0 later than the one for 16 coins.
+Each dashed line is below the solid curve of its color."}
+
+```{r}
+#| label: fano-sample-size
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# error probability of guessing the coin with the most heads
+best_guess_error <- function(n_rounds, n_coins) {
+  heads <- 0:n_rounds
+  fair_pmf <- dbinom(heads, size = n_rounds, prob = 0.5)
+  fair_cdf <- pbinom(heads, size = n_rounds, prob = 0.5)
+  fair_below <- pmax(0, fair_cdf - fair_pmf)
+  # chance that the guess is the biased coin when it has this many heads
+  win_prob <- ifelse(
+    fair_pmf > 1e-10,
+    yes = (fair_cdf^n_coins - fair_below^n_coins) / (n_coins * fair_pmf),
+    no = fair_cdf^(n_coins - 1)
+  )
+  1 - sum(dbinom(heads, size = n_rounds, prob = 0.6) * win_prob)
+}
+kl_round <- 0.1 * log2(1.5)
+fano_error <- function(n_rounds, n_coins) {
+  pmax(0, 1 - (n_rounds * kl_round + 1) / log2(n_coins))
+}
+rounds <- 0:600
+error_few <- vapply(
+  X = rounds, FUN = best_guess_error, FUN.VALUE = numeric(1), n_coins = 16
+)
+error_many <- vapply(
+  X = rounds, FUN = best_guess_error, FUN.VALUE = numeric(1), n_coins = 1024
+)
+old_par <- par(mar = c(4, 4, 3.5, 1), las = 1)
+plot(
+  x = rounds,
+  y = error_many,
+  type = "l",
+  lwd = 2,
+  col = "#D55E00",
+  ylim = c(0, 1),
+  xlab = "Number of rounds",
+  ylab = "Error probability"
+)
+lines(x = rounds, y = error_few, lwd = 2, col = "#0072B2")
+bound_many <- fano_error(n_rounds = rounds, n_coins = 1024)
+bound_few <- fano_error(n_rounds = rounds, n_coins = 16)
+lines(x = rounds, y = bound_many, lwd = 2, lty = 2, col = "#D55E00")
+lines(x = rounds, y = bound_few, lwd = 2, lty = 2, col = "#0072B2")
+legend(
+  x = "top",
+  inset = c(0, -0.2),
+  xpd = TRUE,
+  ncol = 2,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2, 1, 2),
+  col = c("#D55E00", "#D55E00", "#0072B2", "#0072B2"),
+  legend = c(
+    "best guess, 1024 coins", "lower bound, 1024 coins",
+    "best guess, 16 coins", "lower bound, 16 coins"
+  )
+)
+par(old_par)
+max_error <- 0.1
+needed_few <- min(rounds[error_few <= max_error])
+needed_many <- min(rounds[error_many <= max_error])
+bound_rounds <- function(n_coins) {
+  ceiling(((1 - max_error) * log2(n_coins) - 1) / kl_round)
+}
+```
+
+[Error probability](#def-guess-error) of the best [guess](#def-guess) of which coin is biased,
+and the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on it from Fano's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+Where the formula for the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is negative,
+the figure shows $0$.
+:::
+
+For an [error probability](#def-guess-error) of at most $`r max_error`$,
+@cor-fano-sample-size says that at least $`r bound_rounds(16)`$ rounds are needed with $16$ coins,
+and at least $`r bound_rounds(1024)`$ with $1024$ coins.
+The best [guess](#def-guess) needs $`r needed_few`$ and $`r needed_many`$ rounds.
+The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is correct but well below the number needed.
+Both grow slowly:
+with $64$ times as many coins,
+the bound is about $`r round(bound_rounds(1024) / bound_rounds(16))`$ times as large,
+and the best guess needs about twice as many rounds.
+
+:::

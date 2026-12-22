@@ -1,0 +1,15 @@
+:::{#exm-guess-error}
+#### Two guesses of a setting from a noisy gauge
+<!-- no-figure: the example compares two numbers -->
+
+In @exm-guess,
+let each of the $8$ settings have [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/8$.
+The gauge shows the right setting with probability $0.6$,
+and otherwise it shows one of the $7$ wrong ones,
+each with the same probability.
+The [guess](#def-guess) $\est{X} = Y$ has [error probability](#def-guess-error) $\failprob = 1 - 0.6 = 0.4$.
+The guess that is always $1$ is wrong
+whenever the setting is not $1$,
+so its error probability is $\failprob = 7/8 = 0.875$.
+
+:::
