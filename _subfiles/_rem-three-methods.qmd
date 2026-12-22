@@ -14,9 +14,9 @@
 
 In each method,
 we choose the [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) $\change$.
-A large $\change$ makes each mistake cost more,
+A large $\change$ makes the [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) of each wrong [guess](fano-inequality.qmd#def-guess) larger,
 and it also makes the [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) differ more,
-so mistakes are less frequent.
+so wrong guesses are less frequent.
 @exr-le-cam-separation finds the best choice for one coin.
 
 :::

@@ -4,7 +4,7 @@
 
 <!-- restated-ok: exm-worst-case-mse states this result -->
 
-We write the difference $\eparam - \param$ as a sum of two terms over one [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator):
+We rewrite the difference $\eparam - \param$ as a sum of two terms over one [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator):
 
 $$
 \ba
