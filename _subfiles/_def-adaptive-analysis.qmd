@@ -6,7 +6,8 @@
 Let $X_1, \ldots, X_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with one [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
 and let $f_1, \ldots, f_K$ be [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with values between $0$ and $1$.
 In an **adaptive data analysis** with $R$ rounds,
-an analyst chooses one of these functions in each round and receives a reply computed from the observations.
+an analyst chooses one of these functions in each round
+and receives a reply computed from the observations.
 The choice in each round can depend on the earlier replies,
 and on nothing else about the observations [@duchi2026information, section 6.3.1].
 

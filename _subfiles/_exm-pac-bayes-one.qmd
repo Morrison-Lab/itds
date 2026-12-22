@@ -17,7 +17,9 @@ Let $\siglevel = 0.05$.
   as in the [Bonferroni correction](https://morrison-lab.github.io/sds/multiple-testing.html#def-bonferroni),
   gives $\sqrt{\lnf{240} / 40000} \approx 0.0117$.
 
-So the correction for six faces is better for one chosen face.
-@thm-pac-bayes also covers every [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the faces.
+For one face chosen after seeing the throws,
+the Bonferroni correction gives the smallest of the three numbers.
+For every [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the faces at once,
+@cor-pac-bayes-mean also gives an upper bound.
 
 :::

@@ -6,8 +6,9 @@
 In an [adaptive data analysis](#def-adaptive-analysis) with $R$ rounds,
 let each reply be one of $b$ values,
 and let the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) take [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values.
-After the last round, the analyst chooses a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $f_J$.
-Let the $R$ replies determine this choice.
+After the last round, the analyst chooses one of the [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $f_1, \ldots, f_K$.
+Let $J$ be the index of this function,
+and let the $R$ replies determine $J$.
 Then the [selection gap](#def-selection-gap) of $J$ has an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) that depends on the number of rounds and of possible replies:
 
 $$

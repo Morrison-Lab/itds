@@ -3,7 +3,7 @@
 
 @thm-change-of-distribution is the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in the Donsker--Varadhan [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) for [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) [@duchi2026information, theorem 6.1.1].
 [Bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) such as @thm-pac-bayes are called PAC-Bayes bounds,
-where PAC stands for "probably approximately correct" [@duchi2026information, section 6.2].
+where PAC stands for "probably approximately correct" [@duchi2026information, chapter 6].
 An early source is @mcallester2003pac.
 Theorem 6.2.1 of @duchi2026information has smaller constants, from a longer proof.
 The [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $q$ and $p$ are often called the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) and the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior).
