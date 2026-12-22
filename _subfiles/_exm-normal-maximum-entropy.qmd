@@ -6,9 +6,12 @@
 @fig-normal-maximum-entropy shows three [densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$.
 Their [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are:
 
-- $\lnf{\sqrt{12}} \approx 1.242$ [nats](entropy.qmd#def-nat) for the [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) between $-\sqrt{3}$ and $\sqrt{3}$;
-- $1 + \lnf{\sqrt{2}} \approx 1.347$ nats for the [Laplace distribution](https://morrison-lab.github.io/pds/distributions.html#def-laplace);
-- $\tfrac{1}{2} \lnf{2 \circconst \euler} \approx 1.419$ nats for the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal),
+- $\lnf{\sqrt{12}} \approx 1.242$ [nats](entropy.qmd#def-nat)
+  for the [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) between $-\sqrt{3}$ and $\sqrt{3}$;
+- $1 + \lnf{\sqrt{2}} \approx 1.347$ nats
+  for the [Laplace distribution](https://morrison-lab.github.io/pds/distributions.html#def-laplace);
+- $\tfrac{1}{2} \lnf{2 \circconst \euler} \approx 1.419$ nats
+  for the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal),
   the largest possible by @thm-normal-maximum-entropy.
 
 ::: {#fig-normal-maximum-entropy fig-alt="Three densities against the value, from minus 4 to 4, all symmetric about 0.

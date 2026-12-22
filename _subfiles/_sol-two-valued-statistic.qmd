@@ -11,6 +11,6 @@ and the other $K - s$ outcomes have equal probabilities.
 The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\stat$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the probabilities of the $s$ outcomes,
 so this sum is $m$,
 and each of the $s$ outcomes has probability $m / s$.
-The other $K - s$ outcomes share the rest of the probability, which is $1 - m$.
+The other $K - s$ outcomes share the remaining probability, $1 - m$.
 
 :::

@@ -5,8 +5,9 @@
 
 For a die with $\statf{x} = x$,
 @fig-family-mean shows the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of each member of the [family](#def-statistic-family).
-The mean is $3.5$ at $\natparam = 0$, which is a fair die.
-It is $4.5$ at $\natparam \approx 0.371$.
+At $\natparam = 0$ the die is fair,
+and the mean is $3.5$.
+The mean is $4.5$ at $\natparam \approx 0.371$.
 
 ::: {#fig-family-mean fig-alt="Mean of the die against the natural parameter, from minus 3 to 3.
 A single curve rises from about 1.05 to about 5.95, and it is steepest near 0.

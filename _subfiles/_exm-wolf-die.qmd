@@ -7,27 +7,35 @@ In the 19th century, the astronomer Rudolf Wolf threw a die $20{,}000$ times.
 The faces $1$ to $6$ came up $3246$, $3449$, $2897$, $2841$, $3635$, and $3932$ times.
 We computed these counts from the fractions in table I of @rau2011inferring.
 Jaynes suggested two defects of the die [@rau2011inferring, section V].
-The faces $3$ and $4$, which are opposite each other, came up least,
+The faces $3$ and $4$ are opposite each other.
+They came up least,
 so the die may have been slightly too long in that direction.
 The spots were cut out of the faces,
 so the faces with more spots may have been lighter.
 We begin with the first defect.
 
-Let $\statf{x} = 1$ for the faces $3$ and $4$, and let $\statf{x} = 0$ for the other faces.
-The [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of $\stat$ is the fraction of throws that show $3$ or $4$,
-which is $5738 / 20000 = 0.2869$.
+Let $\statf{x} = 1$ for the faces $3$ and $4$,
+and let $\statf{x} = 0$ for the other faces.
+The [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of $\stat$ is the fraction of throws that show $3$ or $4$.
+This fraction is $5738 / 20000 = 0.2869$.
 By @cor-maximum-likelihood-entropy,
 the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in the [exponential family of $\stat$](#def-statistic-family) is the [maximum entropy distribution](#def-maximum-entropy-distribution) with the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
-By @exr-two-valued-statistic,
-it gives [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2869 / 2 \approx 0.143$ to each of the faces $3$ and $4$,
-and $0.7131 / 4 \approx 0.178$ to each other face.
+By @eq-statistic-family,
+faces with the same value of $\stat$ have the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+So the faces $3$ and $4$ share the probability $0.2869$ equally,
+and each has about $0.143$.
+The other four faces share the remaining $0.7131$ equally,
+and each has about $0.178$.
 
 Let $\ep$ be the [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution) of the throws.
 Among all [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf),
 $\ep$ has the greatest [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik),
 by [the relation between maximum likelihood and divergence](kl-divergence.qmd#thm-maximum-likelihood-kl-divergence).
-The proof of this relation shows that $\nobs$ times the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from $\ep$ to a model is the difference between the [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\ep$ and of the model.
-So $2 \nobs$ times the divergence is the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) that compares the model with all mass functions.
+The proof of this relation shows
+that $\nobs$ times the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from $\ep$ to a model
+is the difference between the [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\ep$ and of the model.
+So $2 \nobs$ times the divergence is the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat)
+that compares the model with all mass functions.
 For a fair die it is about $271$.
 @thm-divergence-decomposition splits it into two parts:
 

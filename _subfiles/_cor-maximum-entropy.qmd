@@ -36,6 +36,7 @@ $$ {#eq-maximum-entropy-proof}
 
 Solving for $\entropyf{p}$ gives @eq-maximum-entropy.
 The [divergence is never negative](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative),
-and it is zero only when $p = p_{\natparam}$.
+and it is zero
+only when $p = p_{\natparam}$.
 
 :::

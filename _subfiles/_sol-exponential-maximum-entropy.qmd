@@ -22,7 +22,8 @@ So $g$ attains the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.h
 
 For any $X$,
 @lem-density-cross-entropy says that the entropy is at most $1 - \lnf{\rate}$,
-with equality only when $\pdf$ and $g$ are [equal almost everywhere](https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere).
+with equality
+only when $\pdf$ and $g$ are [equal almost everywhere](https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere).
 In that case $X$ has the exponential distribution.
 
 :::

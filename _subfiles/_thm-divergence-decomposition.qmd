@@ -34,14 +34,15 @@ $$
 = \kldivf{p_{\natparam}}{p_{\natparam'}}.
 $$ {#eq-same-mean-log-ratio}
 
-The [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below are over the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with $p(x) > 0$.
+In the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below,
+the term of an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with $p(x) = 0$ is $0$.
 Then
 
 $$
 \ba
 \kldivf{p}{p_{\natparam'}}
-&= \sum_x p(x) \lnf{\frac{p(x)}{p_{\natparam'}(x)}} && \text{(definition)} \\
-&= \sum_x p(x) \lnf{\frac{p(x)}{p_{\natparam}(x)}} + \sum_x p(x) \lnf{\frac{p_{\natparam}(x)}{p_{\natparam'}(x)}} && \text{(logarithm of a product)} \\
+&= \sumto{x}{K} p(x) \lnf{\frac{p(x)}{p_{\natparam'}(x)}} && \text{(definition)} \\
+&= \sumto{x}{K} p(x) \lnf{\frac{p(x)}{p_{\natparam}(x)}} + \sumto{x}{K} p(x) \lnf{\frac{p_{\natparam}(x)}{p_{\natparam'}(x)}} && \text{(logarithm of a product)} \\
 &= \kldivf{p}{p_{\natparam}} + \kldivf{p_{\natparam}}{p_{\natparam'}}. && \text{(equal means)}
 \ea
 $$ {#eq-divergence-decomposition-proof}

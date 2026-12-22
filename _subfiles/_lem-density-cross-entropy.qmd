@@ -14,7 +14,8 @@ $$
 \entropyf{X} \le - \int \pdf(x) \lnf{g(x)} \, dx.
 $$ {#eq-density-cross-entropy}
 
-The two sides are equal only when $\pdf$ and $g$ are [equal almost everywhere](https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere).
+The two sides are equal
+only when $\pdf$ and $g$ are [equal almost everywhere](https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere).
 
 :::
 

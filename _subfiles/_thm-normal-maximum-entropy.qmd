@@ -10,7 +10,8 @@ $$
 \entropyf{X} \le \tfrac{1}{2} \lnf{2 \circconst \euler \varpar}.
 $$ {#eq-normal-maximum-entropy}
 
-The two sides are equal exactly when $X$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+The two sides are equal
+exactly when $X$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
 
 :::
 
@@ -35,7 +36,8 @@ So $g$ makes the two sides of @eq-normal-maximum-entropy equal.
 
 For any $X$,
 @lem-density-cross-entropy gives @eq-normal-maximum-entropy,
-with equality only when $\pdf$ and $g$ are [equal almost everywhere](https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere).
+with equality
+only when $\pdf$ and $g$ are [equal almost everywhere](https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere).
 In that case $X$ has the same Gaussian distribution.
 
 :::

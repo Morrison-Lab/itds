@@ -33,7 +33,8 @@ $$
 $$ {#eq-divergence-from-data}
 
 Only the last term depends on $\natparam'$.
-This [divergence](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) is zero when $\natparam' = \est{\natparam}$.
+This [divergence](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) is zero
+when $\natparam' = \est{\natparam}$.
 It is positive for every other $\natparam'$,
 because by @lem-family-mean the member $p_{\natparam'}$ then has another [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and so differs from $p_{\est{\natparam}}$.
 So the divergence from $\ep$ is least only at $\est{\natparam}$.
