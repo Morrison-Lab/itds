@@ -2,17 +2,17 @@
 #### The best stand-in favors one value
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- letters: q is the stand-in. No macro names them. -->
+<!-- letters: q is the stand-in. No macro names it. -->
 
 Take the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of @exm-mean-field-family.
 By @thm-mean-field-update, the best $q_1$ for a fixed $q_2$ has this [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of its two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 
 $$
-\begin{aligned}
+\ba
 \ln \frac{q_1(1)}{q_1(0)}
 &= \paren{1 - q_2(1)} \ln \frac{0.05}{0.45} + q_2(1) \ln \frac{0.45}{0.05} \\
 &= \paren{2 \, q_2(1) - 1} \ln 9.
-\end{aligned}
+\ea
 $$ {#eq-exm-mean-field-update}
 
 The rule for $q_2$ is the same with the parts exchanged.

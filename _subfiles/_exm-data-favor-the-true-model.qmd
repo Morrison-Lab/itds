@@ -5,7 +5,7 @@ A coin is fair,
 and a model says that it lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$.
 The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the model from the truth is
 
-$$\frac{1}{2} \log_2 \frac{0.5}{0.6} + \frac{1}{2} \log_2 \frac{0.5}{0.4} \approx -0.13152 + 0.16096 = 0.02944$$ {#eq-exm-data-favor-the-true-model}
+$$\frac{1}{2} \log_2 \frac{0.5}{0.6} + \frac{1}{2} \log_2 \frac{0.5}{0.4} \approx -0.131517 + 0.160964 = 0.029447$$ {#eq-exm-data-favor-the-true-model}
 
 [bits](entropy.qmd#def-bit) per flip.
 @fig-data-favor-the-true-model adds up the [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in @thm-data-favor-the-true-model flip by flip, for six simulated coins.

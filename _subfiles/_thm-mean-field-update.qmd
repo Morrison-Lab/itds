@@ -28,11 +28,11 @@ so minus the sum of the [averages](https://morrison-lab.github.io/pds/expectatio
 The parts of $z$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) under $q$,
 so the average of $\ln \pf{x, z}$ can be taken first over the other parts and then over $z_j$:
 
-$$\Expfc{q}{\ln \pf{x, z}} = \Expfc{q_j}{g(z_j)}.$$ {#eq-mean-field-update-5}
+$$\Expfc{q}{\ln \pf{x, z}} = \Expfc{q_j}{g(z_j)}.$$ {#eq-mean-field-update-2}
 
 Together,
 
-$$\mathrm{ELBO}(q) = \Expfc{q_j}{g(z_j)} - \Expfc{q_j}{\ln q_j(z_j)} + a.$$ {#eq-mean-field-update-2}
+$$\mathrm{ELBO}(q) = \Expfc{q_j}{g(z_j)} - \Expfc{q_j}{\ln q_j(z_j)} + a.$$ {#eq-mean-field-update-3}
 
 Add up $\expf{g(z_j)}$ for the [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $z_j$,
 call the result $c$,
@@ -47,13 +47,13 @@ $$g(z_j) = \ln r(z_j) + \ln c.$$ {#eq-mean-field-update-4}
 Substitute this value of $g(z_j)$ into the [ELBO](#def-evidence-lower-bound):
 
 $$
-\begin{aligned}
+\ba
 \mathrm{ELBO}(q)
 &= \Expfc{q_j}{\ln r(z_j)} + \ln c - \Expfc{q_j}{\ln q_j(z_j)} + a \\
 &= -\Expfc{q_j}{\ln \frac{q_j(z_j)}{r(z_j)}} + \ln c + a \\
 &= -\kldivf{q_j}{r} + \ln c + a.
-\end{aligned}
-$$ {#eq-mean-field-update-3}
+\ea
+$$ {#eq-mean-field-update-5}
 
 The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is never negative,
 and it is $0$ only when the two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) are equal.
