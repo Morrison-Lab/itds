@@ -22,9 +22,10 @@ as @thm-min-entropy-at-most-collision-entropy and the [collision entropy bound](
 @fig-three-entropies changes the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 One value has the probability on the horizontal axis,
 and the other two values share the rest equally.
-The three entropies keep their order everywhere,
-and they agree at the two ends:
-when all three values are equally probable, and when one value is certain.
+By the same two results, the three entropies keep their order everywhere.
+The figure also shows them equal at its two ends:
+when all three values are equally probable,
+and when one value is certain.
 
 ::: {#fig-three-entropies}
 
