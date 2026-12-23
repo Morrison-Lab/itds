@@ -1,0 +1,6 @@
+:::{#exr-kraft-four-lengths}
+#### Four codeword lengths
+
+Does any [prefix code](#def-prefix-code) on four values have [codeword lengths](source-coding.qmd#def-code) $1$, $2$, $2$, and $3$?
+
+:::

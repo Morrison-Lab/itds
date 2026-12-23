@@ -1,0 +1,18 @@
+:::{#sol-perplexity-three-values}
+
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) in [bits](#def-bit) is
+
+$$
+\begin{aligned}
+\entropyf{\Rvar}
+&= \tfrac{1}{2} \log_2 2 + \tfrac{1}{4} \log_2 4 + \tfrac{1}{4} \log_2 4 \\
+&= \tfrac{1}{2} + \tfrac{1}{2} + \tfrac{1}{2} \\
+&= 1.5,
+\end{aligned}
+$$ {#eq-sol-perplexity-three-values}
+
+so the [perplexity](#def-perplexity) is $2^{1.5} \approx 2.83$.
+It is a little under $3$,
+the perplexity of three equally likely [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) (@exm-perplexity-uniform).
+
+:::

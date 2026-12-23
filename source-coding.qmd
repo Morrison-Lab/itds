@@ -70,6 +70,22 @@ format:
 
 {{< include ids/_subfiles/_rem-cross-entropy-loss.qmd >}}
 
+## Exercises {#sec-source-coding-exercises}
+
+{{< include ids/_subfiles/_exr-ambiguous-code.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-ambiguous-code.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-wasted-bits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-wasted-bits.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

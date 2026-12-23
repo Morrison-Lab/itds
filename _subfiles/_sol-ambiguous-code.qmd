@@ -1,0 +1,8 @@
+:::{#sol-ambiguous-code}
+
+No, it is not [uniquely decodable](#def-uniquely-decodable).
+The [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) $010$ splits into codewords in two ways:
+as $0$ then $10$,
+and as $01$ then $0$.
+
+:::

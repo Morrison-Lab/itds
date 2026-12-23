@@ -1,0 +1,11 @@
+:::{#exr-pad-used-twice}
+#### One pad for two messages
+
+A sender enciphers two messages with the same key.
+The two messages and the key are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $100$ binary digits,
+each [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set).
+Each ciphertext is the bitwise exclusive or of its message and the key.
+
+How many [bits](entropy.qmd#def-bit) of [mutual information](mutual-information.qmd#def-mutual-information) do the two ciphertexts share with the two messages?
+
+:::

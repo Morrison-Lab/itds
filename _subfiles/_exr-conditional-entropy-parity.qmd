@@ -1,0 +1,10 @@
+:::{#exr-conditional-entropy-parity}
+#### A number and its parity
+
+Let $\Rvar$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $\set{1, 2, 3, 4}$,
+and let $\fnRvar$ be $1$ if $\Rvar$ is odd
+and $0$ if it is even.
+
+Find the [conditional entropy](#def-conditional-entropy) $\entropyf{\Rvar \given \fnRvar}$ in [bits](#def-bit).
+
+:::

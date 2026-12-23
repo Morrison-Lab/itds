@@ -116,6 +116,22 @@ library covers the complexity classes these results are about.
 
 {{< include ids/_subfiles/_rem-codes-pcp.qmd >}}
 
+## Exercises {#sec-error-correcting-codes-exercises}
+
+{{< include ids/_subfiles/_exr-distance-five.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-distance-five.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-single-parity-check.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-single-parity-check.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

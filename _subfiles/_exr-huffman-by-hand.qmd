@@ -1,0 +1,8 @@
+:::{#exr-huffman-by-hand}
+#### A four-valued source
+
+Four [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) have [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$, $0.25$, $0.15$, and $0.1$.
+
+What is the [expected length](source-coding.qmd#def-expected-length) of a [Huffman code](#def-huffman-code) for them?
+
+:::

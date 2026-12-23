@@ -1,0 +1,21 @@
+:::{#sol-pad-used-twice}
+
+The ciphertexts share $100$ [bits](entropy.qmd#def-bit) with the messages.
+
+For a known key, the $2^{200}$ possible [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of messages give $2^{200}$ different pairs of ciphertexts.
+So the pair of ciphertexts is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) whatever the key is,
+and its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $200$ bits.
+
+For known messages, each key gives a different pair of ciphertexts.
+So the [conditional entropy](entropy.qmd#def-conditional-entropy) of the ciphertexts given the messages is the entropy of the key,
+which is $100$ bits.
+
+By [the entropy form of mutual information](mutual-information.qmd#thm-mutual-information-reduction), the [mutual information](mutual-information.qmd#def-mutual-information) is the difference:
+
+$$200 - 100 = 100 \text{ bits}.$$ {#eq-sol-pad-used-twice}
+
+An eavesdropper can see where the bits come from:
+the key cancels in the exclusive or of the two ciphertexts,
+which leaves the exclusive or of the two messages.
+
+:::

@@ -38,6 +38,22 @@ and so how much key a cipher needs.
 
 {{< include ids/_subfiles/_rem-perfect-secrecy-source.qmd >}}
 
+## Exercises {#sec-perfect-secrecy-exercises}
+
+{{< include ids/_subfiles/_exr-short-key.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-short-key.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-pad-used-twice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-pad-used-twice.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}
