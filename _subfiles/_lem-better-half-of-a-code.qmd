@@ -25,7 +25,9 @@ because $\bar{\lambda}$ is the [average](https://morrison-lab.github.io/lads/lin
 So at least $M$ messages have $\lambda_w \le 2\bar{\lambda}$.
 
 Keep $M$ of those messages with their codewords,
-and keep the decoder, except that its [guess](fano-inequality.qmd#def-guess) is some kept message whenever it used to be a dropped one.
+and keep the decoder,
+except that its [guess](fano-inequality.qmd#def-guess) is some kept message
+whenever it used to be a dropped one.
 No kept message is decoded wrongly more often than before.
 
 :::

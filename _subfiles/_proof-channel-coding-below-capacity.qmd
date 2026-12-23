@@ -26,7 +26,8 @@ and their [mean](https://morrison-lab.github.io/pds/expectation.html#def-expecta
 By the [weak law of large numbers](https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln), <!-- check-title-references: allow -->
 their average [converges in probability](https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability) to $C$,
 which is above $\gamma$.
-(If their [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $0$, the average equals $C$.)
+(If their [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $0$,
+the average equals $C$.)
 
 **The second term tends to $0$.**
 Rounding up adds less than $1$,
