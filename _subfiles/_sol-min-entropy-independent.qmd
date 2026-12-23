@@ -1,0 +1,28 @@
+:::{#sol-min-entropy-independent}
+
+Let $\rvar^*$ be a most probable value of $\Rvar$,
+and let $\fnrvar^*$ be a most probable value of $\fnRvar$.
+[For all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) values $\rvar$ and $\fnrvar$,
+
+$$
+\ba
+\Pf{\Rvar = \rvar, \fnRvar = \fnrvar}
+&= \Pf{\Rvar = \rvar} \, \Pf{\fnRvar = \fnrvar} && \text{(independence)} \\
+&\le \Pf{\Rvar = \rvar^*} \, \Pf{\fnRvar = \fnrvar^*}. && \text{(largest of each factor)}
+\ea
+$$ {#eq-sol-min-entropy-independent}
+
+The values $\rvar = \rvar^*$ and $\fnrvar = \fnrvar^*$ give equality,
+so the right side is the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of any pair.
+Put it into the [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) [min-entropy](#def-min-entropy):
+
+$$
+\ba
+\renyientropyf{\infty}{\Rvar, \fnRvar}
+&= -\log \sb{\Pf{\Rvar = \rvar^*} \, \Pf{\fnRvar = \fnrvar^*}} && \text{(largest probability of a pair)} \\
+&= -\log \Pf{\Rvar = \rvar^*} - \log \Pf{\fnRvar = \fnrvar^*} && \text{(logarithm of a product)} \\
+&= \renyientropyf{\infty}{\Rvar} + \renyientropyf{\infty}{\fnRvar}. && \text{(definition of min-entropy)}
+\ea
+$$ {#eq-sol-min-entropy-independent-2}
+
+:::

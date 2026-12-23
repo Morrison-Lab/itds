@@ -39,6 +39,40 @@ to the [collision entropy](entropy.qmd#def-renyi-entropy).
 
 {{< include ids/_subfiles/_rem-min-entropy-guessing.qmd >}}
 
+## Exercises {#sec-min-entropy-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-min-entropy-common-password div. -->
+
+{{< include ids/_subfiles/_exr-min-entropy-common-password.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-min-entropy-common-password.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-min-entropy-password-guess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-min-entropy-password-guess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-min-entropy-independent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-min-entropy-independent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_prp-min-entropy-independent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-min-entropy-independent.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}
