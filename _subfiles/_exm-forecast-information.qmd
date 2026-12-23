@@ -1,0 +1,17 @@
+::: {#exm-forecast-information}
+#### A gauge that is right four times in five
+
+<!-- no-figure: the example compares two numbers -->
+
+Rain falls on half of all days.
+A gauge gives the right answer on $80\%$ of the rainy days and on $80\%$ of the dry ones.
+
+- A forecaster without the gauge says $0.5$ every day,
+  and has [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) $1$ [bit](entropy.qmd#def-bit).
+- A forecaster with the gauge says $0.8$ or $0.2$,
+  and has expected score $-0.8 \log_2 0.8 - 0.2 \log_2 0.2 \approx 0.722$ bits.
+
+By @thm-forecast-information, the difference, $0.278$ bits,
+is the [mutual information](mutual-information.qmd#def-mutual-information) of the gauge and the weather.
+
+:::

@@ -1,0 +1,16 @@
+::: {#exm-assouad}
+#### Ten coins, each flipped 25 times
+
+<!-- no-figure: the example is one product -->
+
+Take ten coins like the one in @exm-le-cam:
+each lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.6$.
+One [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is a flip of every coin,
+and the ten flips are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+Changing one coin from $0.5$ to $0.6$ gives a [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $0.0204$ [nats](entropy.qmd#def-nat),
+because the flips are independent and the other nine coins stay the same.
+For $25$ observations, the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @thm-assouad is ten times the one for a single coin:
+
+$$10 \cdot 0.00062 = 0.0062.$$ {#eq-exm-assouad}
+
+:::
