@@ -1,0 +1,12 @@
+:::{#def-signal-to-noise-ratio}
+#### Signal-to-noise ratio
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: P is the power limit. No macro names them. -->
+
+The **signal-to-noise ratio** of a [Gaussian channel](#def-gaussian-channel) is
+its [power limit](#def-power-limit) $P$ divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$ of its [noise](#def-gaussian-channel):
+
+$$\text{signal-to-noise ratio} \eqdef \frac{P}{\varpar}.$$ {#eq-signal-to-noise-ratio}
+
+:::

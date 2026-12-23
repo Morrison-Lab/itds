@@ -1,0 +1,29 @@
+:::{#exm-two-voltages-entropies}
+#### The two entropies for two voltages
+
+<!-- no-figure: the example subtracts two numbers -->
+
+```{r}
+#| label: two-voltages-entropies
+#| code-fold: true
+output_density <- function(output) {
+  (dnorm(output, mean = -1) + dnorm(output, mean = 1)) / 2
+}
+surprisal_density <- function(output) {
+  -output_density(output) * log2(output_density(output))
+}
+output_integral <- integrate(surprisal_density, lower = -9, upper = 9)
+entropies <- c(
+  output = output_integral$value,
+  noise = log2(2 * pi * exp(1)) / 2
+)
+round(entropies, 3)
+```
+
+In @exm-gaussian-channel, the [noise](#def-gaussian-channel) is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$,
+so its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $\frac{1}{2} \log_2 \paren{2 \circconst \euler} \approx 2.047$ [bits](entropy.qmd#def-bit).
+The entropy of the output is about `r round(entropies[["output"]], 3)` bits.
+The difference is about `r round(diff(rev(entropies)), 3)` bits,
+the [information](#def-gaussian-channel-information) found in @exm-two-voltages-information.
+
+:::

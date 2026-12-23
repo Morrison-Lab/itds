@@ -1,0 +1,62 @@
+:::{#exm-gaussian-channel-capacity}
+#### Two voltages against the best input
+
+With [signal-to-noise ratio](#def-signal-to-noise-ratio) $1$, the [capacity](#def-gaussian-channel-capacity) is $\frac{1}{2} \log_2 2 = 0.5$ [bits](entropy.qmd#def-bit) per use.
+The two voltages of @exm-two-voltages-information carry `r round(two_voltages, 3)` bits,
+which is nearly as much.
+@fig-gaussian-channel-capacity compares the two at other [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient).
+
+::: {#fig-gaussian-channel-capacity}
+
+```{r}
+#| label: gaussian-channel-capacity
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Two curves of bits per use against the signal-to-noise ratio, from 0.1
+#|   to 20. Both start near 0.07 bits and are close together up to a ratio of
+#|   about 1. The capacity keeps rising, to about 2.2 bits at a ratio of 20.
+#|   The curve for two voltages levels off just below 1 bit from a ratio of
+#|   about 8.
+ratios <- seq(0.1, 20, by = 0.1)
+capacities <- log2(1 + ratios) / 2
+voltage_bits <- vapply(
+  X = 1 / sqrt(ratios), FUN = voltage_information, FUN.VALUE = numeric(1)
+)
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = ratios,
+  y = capacities,
+  type = "l",
+  lwd = 2.5,
+  col = "#D55E00",
+  xlim = c(0, 20),
+  ylim = c(0, 2.3),
+  bty = "l",
+  xlab = "Signal-to-noise ratio",
+  ylab = "Bits per use"
+)
+lines(x = ratios, y = voltage_bits, lwd = 2.5, lty = 2, col = "#0072B2")
+legend(
+  x = "topleft",
+  bty = "n",
+  lwd = 2.5,
+  lty = 1:2,
+  col = c("#D55E00", "#0072B2"),
+  legend = c("capacity", "two voltages")
+)
+par(old_par)
+```
+
+The [capacity of a Gaussian channel](#def-gaussian-channel-capacity),
+and the [information](#def-gaussian-channel-information) that two voltages carry.
+:::
+
+Two voltages can never carry more than $1$ [bit](entropy.qmd#def-bit).
+The capacity is more than $1$ bit
+when the signal-to-noise ratio is above $3$,
+so an [input](#def-gaussian-channel) with only two values cannot reach it there.
+
+:::

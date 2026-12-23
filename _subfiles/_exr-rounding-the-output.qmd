@@ -1,0 +1,10 @@
+:::{#exr-rounding-the-output}
+#### Keeping only the sign of the output
+
+In @exm-gaussian-channel, a receiver records only the sign of each output,
+and reads it as the voltage $1$ or $-1$.
+
+Find the [capacity](channel-capacity.qmd#def-channel-capacity) of the [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel) from the voltage to the recorded sign,
+to two decimal places.
+
+:::

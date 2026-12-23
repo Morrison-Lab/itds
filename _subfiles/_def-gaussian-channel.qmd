@@ -1,0 +1,16 @@
+:::{#def-gaussian-channel}
+#### Gaussian channel
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: X is the input; Y the output; Z the noise (the macro \noise is the error of a regression model). No macro names them. -->
+
+A **Gaussian channel** adds [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) to a number.
+At each use, its output $Y$ is the sum of its [input](channel-capacity.qmd#def-channel) $X$ and the noise $Z$:
+
+$$Y \eqdef X + Z.$$ {#eq-gaussian-channel}
+
+The noise has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$,
+and it is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the input and of the noise at other uses
+[@cover2006elements, chapter 9].
+
+:::

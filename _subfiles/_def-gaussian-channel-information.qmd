@@ -1,0 +1,20 @@
+:::{#def-gaussian-channel-information}
+#### Information through a Gaussian channel
+
+<!-- local-definition-ok: the mutual information of @def-mutual-information needs two discrete variables, and the output here has a density -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: X is the input; Y the output; f the density of an input or output; g the density of the noise. No macro names them. -->
+
+Let $X$ be an [input](#def-gaussian-channel) of a [Gaussian channel](#def-gaussian-channel) and $Y$ its output.
+Let $g$ be the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [noise](#def-gaussian-channel).
+The output has a density too, $f_Y(y) = \E{g(y - X)}$.
+The **information** that the channel carries is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient) of
+the density of the output given the input to its overall density:
+
+$$\mutinfof{X}{Y} \eqdef \E{\log_2 \frac{g(Y - X)}{f_Y(Y)}}.$$ {#eq-gaussian-channel-information}
+
+It is the [mutual information](mutual-information.qmd#def-mutual-information) of a [discrete memoryless channel](channel-capacity.qmd#def-channel)
+in the form of a [mean information density](random-codes.qmd#prp-mean-information-density),
+with densities in place of [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+
+:::
