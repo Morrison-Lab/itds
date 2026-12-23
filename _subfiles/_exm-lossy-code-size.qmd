@@ -1,0 +1,16 @@
+:::{#exm-lossy-code-size}
+#### A million digits with 11 in 100 wrong
+
+<!-- no-figure: the example is one product -->
+
+A file holds a million [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digits,
+and a copy may get $11\%$ of them wrong on average.
+By @thm-lossy-code-size and @thm-binary-rate-distortion, every [lossy code](#def-lossy-code) for the job needs at least
+
+$$10^6 \, \paren{1 - h(0.11)} \approx 500{,}084$$ {#eq-exm-lossy-code-size}
+
+[bits](entropy.qmd#def-bit),
+where $h$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
+So a copy that gets $11\%$ of the digits wrong can save at most half of the file.
+
+:::

@@ -1,0 +1,15 @@
+:::{#def-lossy-code}
+#### Lossy code
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: X is the source value; x-hat its copy; d the distortion measure; D an allowed distortion; n the length of a code; M the number of its lists. No macro names them. -->
+
+An $(M, n)$ **lossy code** replaces each list of $n$ values by one of $M$ lists of $n$ copies.
+Its *distortion* on [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) values $X_1, \ldots, X_n$ with copies $\hat{X}_1, \ldots, \hat{X}_n$
+is the average over the positions of the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [distortion measure](#def-distortion-measure):
+
+$$D \eqdef \frac{1}{n} \sumjn \E{d(X_j, \hat{X}_j)}.$$ {#eq-lossy-code}
+
+Storing which of the $M$ lists was used takes $\log_2 M$ [bits](entropy.qmd#def-bit) with a fixed length, rounded up.
+
+:::

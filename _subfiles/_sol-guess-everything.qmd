@@ -1,0 +1,25 @@
+::: {#sol-guess-everything}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: X is the source value; x-hat its copy; D an allowed distortion; R the rate-distortion function. No macro names them. -->
+
+By @def-rate-distortion-function, $R(D) = 0$
+exactly when some allowed copy $\hat{X}$ has no [mutual information](mutual-information.qmd#def-mutual-information) with the roll $X$.
+That copy is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $X$.
+Such a copy matches the roll with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $1/6$,
+whatever its [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution):
+
+$$
+\ba
+\P(\hat{X} = X)
+&= \sum_{x=1}^{6} \P(\hat{X} = x) \, \P(X = x) \\
+&= \frac{1}{6} \sum_{x=1}^{6} \P(\hat{X} = x) \\
+&\le \frac{1}{6}.
+\ea
+$$ {#eq-sol-guess-everything}
+
+The last line is an equality
+when every copy is one of the six faces.
+So the smallest $D$ is $5/6$.
+
+:::

@@ -1,0 +1,79 @@
+:::{#exm-binary-rate-distortion}
+#### Copying a quarter of the digits wrong
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: R is the rate-distortion function. No macro names them. -->
+
+The rule of @exm-hamming-distortion stores $1/3$ of a [bit](entropy.qmd#def-bit) per digit,
+and gets a quarter of the digits wrong.
+For [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) digits, @thm-binary-rate-distortion gives
+
+$$R(0.25) = 1 - h(0.25) \approx 0.189$$ {#eq-exm-binary-rate-distortion}
+
+bits per digit.
+@fig-binary-rate-distortion shows the whole curve.
+
+::: {#fig-binary-rate-distortion}
+
+```{r}
+#| label: binary-rate-distortion
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Two falling curves of bits per digit against the allowed share of wrong
+#|   digits, from 0 to 0.5. The curve for uniform digits starts at 1, falls
+#|   steeply at first, and reaches 0 at 0.5. The curve for digits that are 1
+#|   with probability 0.2 starts at about 0.72 and reaches 0 at 0.2. A point
+#|   labeled majority of three is at 0.25 and one third, above the curve for
+#|   uniform digits.
+binary_entropy <- function(prob) {
+  ifelse(
+    prob %in% c(0, 1),
+    yes = 0,
+    no = -prob * log2(prob) - (1 - prob) * log2(1 - prob)
+  )
+}
+binary_rate <- function(distortion, prob) {
+  ifelse(
+    distortion < prob,
+    yes = binary_entropy(prob) - binary_entropy(distortion),
+    no = 0
+  )
+}
+distortions <- seq(0, 0.5, by = 0.002)
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = distortions,
+  y = binary_rate(distortions, prob = 0.5),
+  type = "l",
+  lwd = 2.5,
+  col = "#0072B2",
+  ylim = c(0, 1),
+  bty = "l",
+  xlab = "Allowed share of wrong digits",
+  ylab = "Bits per digit"
+)
+skewed_rate <- binary_rate(distortions, prob = 0.2)
+lines(x = distortions, y = skewed_rate, lwd = 2.5, lty = 2, col = "#D55E00")
+points(x = 0.25, y = 1 / 3, pch = 19, cex = 1.2)
+text(x = 0.25, y = 1 / 3, labels = "majority of three", pos = 4)
+legend(
+  x = "topright",
+  bty = "n",
+  lwd = 2.5,
+  lty = 1:2,
+  col = c("#0072B2", "#D55E00"),
+  legend = c("uniform digits", "1 with probability 0.2")
+)
+par(old_par)
+```
+
+The [rate-distortion function](#def-rate-distortion-function) of a binary digit with the [Hamming distortion](#def-hamming-distortion).
+:::
+
+Allowing a few mistakes saves a lot:
+the curves fall fastest near $0$.
+
+:::

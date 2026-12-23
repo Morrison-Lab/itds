@@ -1,0 +1,23 @@
+::: {#sol-skewed-digit-distortion}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: D is an allowed distortion; R the rate-distortion function. No macro names them. -->
+
+Here $p = 0.2$ and $D = 0.05 \le p$,
+so @thm-binary-rate-distortion gives
+
+$$
+\ba
+R(0.05)
+&= h(0.2) - h(0.05) \\
+&\approx 0.7219 - 0.2864 \\
+&= 0.4355
+\ea
+$$ {#eq-sol-skewed-digit-distortion}
+
+[bits](entropy.qmd#def-bit) per digit.
+@thm-lossy-code-size says that no [lossy code](#def-lossy-code) needs less,
+and @thm-rate-distortion that long ones come as close as we like.
+A copy without mistakes would need $h(0.2) \approx 0.722$ bits per digit.
+
+:::

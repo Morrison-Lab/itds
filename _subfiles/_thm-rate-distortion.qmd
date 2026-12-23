@@ -1,0 +1,61 @@
+:::{#thm-rate-distortion}
+#### Some long lossy code is as close as we like to the rate-distortion function
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: X is the source value; x-hat its copy; d the distortion measure; D an allowed distortion; R the rate-distortion function; n the length of a code; M the number of its lists; t a threshold. No macro names them. -->
+
+Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization),
+with a [distortion measure](#def-distortion-measure) and a [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) of possible copies,
+and let $R$ be its [rate-distortion function](#def-rate-distortion-function), defined at $D$.
+Let $\eps$ be a positive number.
+<!-- hybrid-ok: the sentence introduces the symbols in words -->
+When $n$ is large enough,
+some $(M, n)$ [lossy code](#def-lossy-code) for [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) copies of $X$ has distortion at most $D + \eps$
+and uses at most $\eps$ [bits](entropy.qmd#def-bit) per copy more than the rate-distortion function:
+
+$$\log_2 M \le n \paren{R(D) + \eps}.$$ {#eq-rate-distortion}
+
+:::
+
+::: proof
+
+Choose a way to copy $X$ that attains the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) $R(D)$,
+and let $\hat{X}$ be the copy.
+Use it in @thm-random-lossy-code with allowed distortion $D + \eps/2$ and with
+
+$$
+\ba
+t &= n \paren{R(D) + \eps/3}, \\
+M &= \floor{2^{n (R(D) + \eps)}}.
+\ea
+$$ {#eq-rate-distortion-choices}
+
+Two terms have to shrink to $0$ as $n$ grows.
+
+**The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\delta$.**
+The $d(X_j, \hat{X}_j)$ are [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) at most $D$,
+and the [information densities](random-codes.qmd#def-information-density) are IID with [mean](random-codes.qmd#prp-mean-information-density) $\mutinfof{X}{\hat{X}} = R(D)$.
+By the [weak law of large numbers](https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln), <!-- check-title-references: allow -->
+the average distortion exceeds $D + \eps/2$,
+or the average information density exceeds $R(D) + \eps/3$,
+with a probability that tends to $0$.
+
+**The [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) term.**
+Rounding down takes off less than $1$,
+and $2^{-t}$ is at most $1$:
+
+$$
+\ba
+M \, 2^{-t}
+&\ge \paren{2^{n (R(D) + \eps)} - 1} \, 2^{-n (R(D) + \eps/3)} \\
+&\ge 2^{2 n \eps / 3} - 1.
+\ea
+$$ {#eq-rate-distortion-2}
+
+The last line grows past every number,
+so $\expf{-M \, 2^{-t}}$ tends to $0$.
+
+The distortion in @eq-random-lossy-code is then below $D + \eps$
+when $n$ is large enough.
+
+:::

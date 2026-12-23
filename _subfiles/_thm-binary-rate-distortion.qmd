@@ -1,0 +1,68 @@
+:::{#thm-binary-rate-distortion}
+#### A binary copy with mistakes needs fewer bits by the entropy of the mistakes
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: X is the source value; x-hat its copy; D an allowed distortion; R the rate-distortion function. No macro names them. -->
+
+<!-- hybrid-ok: the sentence introduces the symbols in words -->
+Let $X$ be a [Bernoulli](https://morrison-lab.github.io/pds/distributions.html#def-bernoulli) variable that is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p \le 1/2$,
+and let the copy also be $0$ or $1$, with the [Hamming distortion](#def-hamming-distortion).
+For an allowed distortion $D$ from $0$ to $p$,
+the [rate-distortion function](#def-rate-distortion-function) is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ minus the entropy of a digit that is $1$ with probability $D$, in [bits](entropy.qmd#def-bit):
+
+$$R(D) = h(p) - h(D).$$ {#eq-binary-rate-distortion}
+
+For $D \ge p$ it is $0$.
+Here $h$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
+
+:::
+
+::: proof
+
+**When $D$ is at least $p$.**
+The copy that is always $0$ is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$,
+and it carries no [information](mutual-information.qmd#def-mutual-information) about $X$.
+So let $D < p$.
+
+**No copy needs less.**
+Let $\hat{X}$ be wrong with probability $q$ at most $D$,
+and let $E$ be $1$
+when $\hat{X}$ is wrong
+and $0$ otherwise.
+Given $\hat{X}$, either of $X$ and $E$ determines the other,
+so they have the same [conditional entropy](entropy.qmd#def-conditional-entropy):
+
+$$
+\ba
+\mutinfof{X}{\hat{X}}
+&= \entropyf{X} - \entropyf{X \given \hat{X}} && \text{(information as a reduction in entropy)} \\
+&= h(p) - \entropyf{E \given \hat{X}} && \text{(the same uncertainty)} \\
+&\ge h(p) - \entropyf{E} && \text{(conditioning reduces entropy)} \\
+&= h(p) - h(q) && \text{(probability of a mistake)} \\
+&\ge h(p) - h(D). && \text{(} h \text{ grows up to } 1/2 \text{)}
+\ea
+$$ {#eq-binary-rate-distortion-lower}
+
+The first step is the [reduction formula for mutual information](mutual-information.qmd#thm-mutual-information-reduction),
+and the third is because [conditioning reduces entropy](mutual-information.qmd#cor-conditioning-reduces-entropy). <!-- check-title-references: allow -->
+
+**Some copy needs no more.**
+Run a [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel) backward:
+draw $\hat{X}$ first, with probability $r$ of being $1$,
+and let $X$ be $\hat{X}$ with its digit flipped with probability $D$,
+whatever $\hat{X}$ is.
+Then $X$ is $1$ with probability $r (1 - D) + (1 - r) D$,
+which is $p$ when
+
+$$r = \frac{p - D}{1 - 2D}.$$ {#eq-binary-rate-distortion-input}
+
+This $r$ is a probability,
+because $D < p$ and $p \le 1/2$.
+The mistakes are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the copy,
+so knowing the copy leaves their entropy unchanged:
+
+$$\entropyf{E \given \hat{X}} = \entropyf{E} = h(D).$$ {#eq-binary-rate-distortion-mistakes}
+
+So every step of @eq-binary-rate-distortion-lower is an equality.
+
+:::

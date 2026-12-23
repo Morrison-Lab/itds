@@ -62,6 +62,7 @@ website:
           - channel-capacity.qmd
           - random-codes.qmd
           - gaussian-channel.qmd
+          - lossy-compression.qmd
           - error-correcting-codes.qmd
           - perfect-secrecy.qmd
           - reed-solomon-codes.qmd

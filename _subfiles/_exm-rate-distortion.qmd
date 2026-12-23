@@ -1,0 +1,15 @@
+:::{#exm-rate-distortion}
+#### Half the bits for 11 wrong digits in 100
+
+<!-- no-figure: the example computes one number -->
+
+For [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digits with the [Hamming distortion](#def-hamming-distortion), @exm-lossy-code-size found
+
+$$R(0.11) \approx 0.5.$$ {#eq-exm-rate-distortion}
+
+By @thm-rate-distortion, long [lossy codes](#def-lossy-code) with a little more than $R(0.11)$ [bits](entropy.qmd#def-bit) per digit
+get a share of the digits wrong that is as close to $0.11$ as we like.
+Storing every second digit and guessing the rest uses half a bit per digit,
+and gets a share $0.25$ wrong.
+
+:::

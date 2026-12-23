@@ -1,0 +1,40 @@
+:::{#exm-random-lossy-code}
+#### Copying 2000 digits with 1200 bits
+
+<!-- no-figure: the example evaluates one bound -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: d is the distortion measure; D an allowed distortion; R the rate-distortion function; n the length of a code; M the number of its lists; t a threshold. No macro names them. -->
+
+Take $n = 2000$ [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digits, with the [Hamming distortion](#def-hamming-distortion),
+so $d_{\max} = 1$.
+Copy each digit wrongly with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.11$.
+Use @thm-random-lossy-code with these choices:
+
+$$
+\ba
+D &= 0.13, \\
+t &= 1120, \\
+M &= 2^{1200}.
+\ea
+$$ {#eq-exm-random-lossy-code-choices}
+
+When $k$ digits are wrong,
+the average distortion is $k / 2000$,
+and the [information densities](random-codes.qmd#def-information-density) add up to $(2000 - k) \log_2 1.78 + k \log_2 0.22$.
+The average distortion is more than $0.13$
+when $k$ is more than $260$,
+and the sum is more than $1120$
+when $k$ is less than $181$.
+The number $k$ is [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial),
+and it is that large or that small with probability $\delta \approx 0.0042$.
+The other term is $\expf{-2^{80}}$,
+which is negligible.
+So some [lossy code](#def-lossy-code) stores the digits in $1200$ [bits](entropy.qmd#def-bit) with at most this share wrong on average:
+
+$$0.13 + \delta \approx 0.1342.$$ {#eq-exm-random-lossy-code}
+
+By @thm-lossy-code-size, every [code](#def-lossy-code) with that share of mistakes needs at least $2000 \, R(0.1342) \approx 862$ bits,
+where $R$ is the [rate-distortion function](#def-rate-distortion-function).
+
+:::

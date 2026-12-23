@@ -1,0 +1,19 @@
+:::{#def-rate-distortion-function}
+#### Rate-distortion function
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: X is the source value; x-hat its copy; d the distortion measure; D an allowed distortion; R the rate-distortion function. No macro names them. -->
+
+Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+and let $d$ be a [distortion measure](#def-distortion-measure).
+The **rate-distortion function** at $D$ is the least [mutual information](mutual-information.qmd#def-mutual-information)
+between $X$ and a copy $\hat{X}$ whose [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) distortion is at most $D$:
+
+$$R(D) \eqdef \min_{\E{d(X, \hat{X})} \le D} \mutinfof{X}{\hat{X}}.$$ {#eq-rate-distortion-function}
+
+The [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) runs over the [conditional probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) of $\hat{X}$ given $X$,
+on a [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) of possible copies
+[@cover2006elements, chapter 10].
+$R(D)$ is defined when some copy meets the condition.
+
+:::

@@ -1,0 +1,16 @@
+:::{#def-distortion-measure}
+#### Distortion measure
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: x-hat is the copy; d the distortion measure. No macro names them. -->
+
+A **distortion measure** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $d$ that gives a [nonnegative](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative) number
+to each [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ and each copy $\hat{x}$ of it:
+
+$$d(x, \hat{x}) \ge 0.$$ {#eq-distortion-measure}
+
+It says how bad the copy $\hat{x}$ is
+when the true value is $x$
+[@cover2006elements, chapter 10].
+
+:::

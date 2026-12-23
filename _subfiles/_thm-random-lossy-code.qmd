@@ -1,0 +1,77 @@
+:::{#thm-random-lossy-code}
+#### Some lossy code does at least as well as a random one
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: X is the source value; x-hat its copy; d the distortion measure; D an allowed distortion; n the length of a code; M the number of its lists; t a threshold. No macro names them. -->
+
+Let $X_1, \ldots, X_n$ be [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) copies of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization).
+Choose a way to copy $X$,
+and let $\hat{X}_j$ copy $X_j$ in that way, separately for each $j$.
+Let the [distortion measure](#def-distortion-measure) $d$ be at most $d_{\max}$,
+and let $i$ be the [information density](random-codes.qmd#def-information-density) of the copy as an output of the [channel](channel-capacity.qmd#def-channel) that takes $X$ to $\hat{X}$.
+[For all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $D \ge 0$ and $t$,
+let $\delta$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a large distortion or a large information density:
+
+$$\delta \eqdef \Pf{\frac{1}{n} \sumjn d(X_j, \hat{X}_j) > D \text{ or } \sumjn i(X_j; \hat{X}_j) > t}.$$ {#eq-random-lossy-code-miss}
+
+Then for every [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $M$ some $(M, n)$ [lossy code](#def-lossy-code) has distortion at most
+
+$$D + d_{\max} \paren{\delta + \expf{-M \, 2^{-t}}}.$$ {#eq-random-lossy-code}
+
+:::
+
+::: proof
+
+**The [code](#def-lossy-code).**
+Draw $M$ lists of $n$ copies.
+They are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other and of the $X_j$,
+each with the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) as $(\hat{X}_1, \ldots, \hat{X}_n)$.
+Replace a list of [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x = (x_1, \ldots, x_n)$ by the first drawn list
+whose average distortion from $x$ is at most $D$,
+or by the first list of all
+if there is none.
+
+**One drawn list.**
+Fix a list $x$ of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Let $G$ hold the lists of copies $\hat{x}$ that $(\hat{X}_1, \ldots, \hat{X}_n)$ can equal,
+whose average distortion from $x$ is at most $D$, and whose sum $\sumjn i(x_j; \hat{x}_j)$ is at most $t$.
+Each [information density](random-codes.qmd#def-information-density) is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio),
+and the positions are independent,
+so for each $\hat{x}$ in $G$
+
+$$\frac{\P(\hat{X} = \hat{x} \given X = x)}{\P(\hat{X} = \hat{x})} \le 2^t,$$ {#eq-random-lossy-code-ratio}
+
+where $X$ and $\hat{X}$ stand for the whole lists.
+Let $p_x$ be the probability that $\hat{X}$ is in $G$ given $X = x$.
+Summing over $G$, a drawn list is in $G$ with probability at least $2^{-t} p_x$.
+So $2^{-t} p_x$ is at most $1$ as well.
+
+**All the drawn lists.**
+The $M$ lists are independent,
+so the probability that none is in $G$ is at most
+
+$$
+\ba
+\paren{1 - 2^{-t} p_x}^M
+&\le \expf{-M \, 2^{-t} p_x} && \text{(} 1 - u \le \euler^{-u} \text{)} \\
+&\le 1 - p_x + p_x \expf{-M \, 2^{-t}} && \text{(convexity)} \\
+&\le 1 - p_x + \expf{-M \, 2^{-t}}.
+\ea
+$$ {#eq-random-lossy-code-none}
+
+The second line holds because a [convex](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function) curve lies under its [chords](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord):
+it compares $u \mapsto \expf{-M \, 2^{-t} u}$ with its chord from $u = 0$ to $u = 1$.
+
+**One code.**
+Average over $x$.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $1 - p_x$ is $\delta$,
+so the probability that no drawn list is good enough is at most $\delta + \expf{-M \, 2^{-t}}$.
+The average distortion is at most $D$
+when some list is good enough,
+and at most $d_{\max}$ always.
+Because $D$ is not negative,
+its mean is at most @eq-random-lossy-code.
+The mean distortion is an average over the [random](https://morrison-lab.github.io/pds/notation.html#def-random) codes,
+so at least one code is no worse.
+
+:::

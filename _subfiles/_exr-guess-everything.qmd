@@ -1,0 +1,8 @@
+::: {#exr-guess-everything}
+#### Free copies
+
+A fair die is copied with the [Hamming distortion](#def-hamming-distortion).
+
+Find the smallest $D$ at which the [rate-distortion function](#def-rate-distortion-function) $R(D)$ is $0$.
+
+:::

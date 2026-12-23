@@ -1,0 +1,13 @@
+::: {#rem-rate-distortion-source}
+#### Copies without mistakes, and where the proofs come from
+
+With the [Hamming distortion](#def-hamming-distortion), an allowed distortion of $0$ asks for a copy that is always right,
+and then $\mutinfof{X}{\hat{X}} = \entropyf{X}$.
+So $R(0)$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+which is also the fewest [bits](entropy.qmd#def-bit) per value in the [source coding theorem](source-coding.qmd#thm-source-coding). <!-- check-title-references: allow -->
+
+@cover2006elements [chapter 10] prove that no [code](#def-lossy-code) beats the [rate-distortion function](#def-rate-distortion-function),
+and that long codes approach it.
+They choose the copies with typical lists instead of [information densities](random-codes.qmd#def-information-density).
+
+:::
