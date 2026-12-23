@@ -1,0 +1,28 @@
+:::{#thm-forecast-information}
+#### Extra information lowers the best expected logarithmic score by the mutual information
+
+
+Let $\Predvar$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+and let $\Outvar$ have values in $\set{1, \ldots, \nclasses}$.
+Let $\truepmf$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $\Outvar$,
+and let $\truepmf_{\predvar}(\classlabel) = \condPr{\Outvar = \classlabel}{\Predvar = \predvar}$ for each value $\predvar$ of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Compare the [forecast](#def-probability-forecast) $\truepmf$ with the forecast $\truepmf_{\Predvar}$, which uses $\Predvar$.
+Their [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic scores](#def-logarithmic-score) differ by the [mutual information](entropy.qmd#def-mutual-information):
+
+$$
+\E{\Surprisalunderf{\truepmf}{\Outvar}} - \E{\Surprisalunderf{\truepmf_{\Predvar}}{\Outvar}} = \mutinfof{\Predvar}{\Outvar}.
+$$ {#eq-forecast-information}
+
+:::
+
+::: proof
+
+The first [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{\Outvar}$.
+Given $\Predvar = \predvar$, the expected score of $\truepmf_{\predvar}$ is the entropy of $\truepmf_{\predvar}$.
+The average over $\Predvar$ is the [conditional entropy](entropy.qmd#thm-conditional-entropy-average) $\entropyf{\Outvar \given \Predvar}$.
+[The mutual information is the difference of these two entropies](entropy.qmd#thm-mutual-information-reduction).
+
+By @thm-logarithmic-excess, no [forecast](#def-probability-forecast) that ignores $\Predvar$ has a smaller expected score than $\truepmf$.
+Given $\Predvar = \predvar$, no forecast has a smaller expected score than $\truepmf_{\predvar}$.
+
+:::

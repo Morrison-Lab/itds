@@ -1,0 +1,17 @@
+:::{#def-calibrated-forecast}
+#### Calibrated forecast
+
+<!-- no-graph: the forecast is a mass function, so there is no axis for it -->
+
+Let $\Forecast$ be a [probability forecast](#def-probability-forecast) of $\Outvar$ that depends on a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values.
+So $\Forecast$ is a [random](https://morrison-lab.github.io/pds/notation.html#def-random) [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf).
+For each value $\forecast$ that $\Forecast$ takes with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), let
+
+$$
+\calforecastf{\forecast}{\classlabel} \eqdef \condPr{\Outvar = \classlabel}{\Forecast = \forecast}.
+$$ {#eq-calibrated-forecast}
+
+The [forecast](#def-probability-forecast) is **calibrated**
+if $\calforecast{\forecast} = \forecast$ for every such value $\forecast$ [@duchi2026information, chapter 15].
+
+:::

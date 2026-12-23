@@ -1,0 +1,41 @@
+:::{#exm-titanic-information}
+#### Knowing a passenger's sex lowers both expected scores
+
+<!-- no-figure: the example is a table of six numbers -->
+
+In @exm-titanic-forecasts, let $\Predvar$ be the person's sex.
+The chunk computes the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) and [Brier score](#def-brier-score) of the two [forecasts](#def-probability-forecast) for a person [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
+
+```{r}
+#| label: titanic-information
+#| collapse: false
+counts <- apply(Titanic, c("Sex", "Survived"), sum)
+weight <- rowSums(counts) / sum(counts)
+survival_by_sex <- counts[, "Yes"] / rowSums(counts)
+
+# expected scores in each group, for a forecast probability of survival
+log_score <- function(forecast, truth) {
+  -truth * log(forecast) - (1 - truth) * log(1 - forecast)
+}
+brier_score <- function(forecast, truth) {
+  2 * truth * (1 - forecast)^2 + 2 * (1 - truth) * forecast^2
+}
+average_scores <- function(forecast) {
+  c(
+    logarithmic = sum(weight * log_score(forecast, survival_by_sex)),
+    brier = sum(weight * brier_score(forecast, survival_by_sex))
+  )
+}
+
+same_for_all <- average_scores(sum(counts[, "Yes"]) / sum(counts))
+by_sex <- average_scores(survival_by_sex)
+round(rbind(same_for_all, by_sex, decrease = same_for_all - by_sex), 3)
+```
+
+By @thm-forecast-information,
+the decrease `r round(same_for_all["logarithmic"] - by_sex["logarithmic"], 3)` in the logarithmic score
+is the [mutual information](entropy.qmd#def-mutual-information) between sex and survival in [nats](entropy.qmd#def-nat).
+By @thm-forecast-variance,
+the decrease in the Brier score is twice the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the forecast [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of survival.
+
+:::

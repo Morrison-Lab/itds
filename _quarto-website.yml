@@ -72,6 +72,7 @@ website:
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
           - differential-privacy.qmd
+          - proper-scoring-rules.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/ids
@@ -109,6 +110,7 @@ website:
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
           - differential-privacy.qmd
+          - proper-scoring-rules.qmd
 
 callouty-theorem:
   thm:

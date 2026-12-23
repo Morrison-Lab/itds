@@ -1,0 +1,23 @@
+:::{#rem-scoring-rule-sources}
+#### Sources, and other forms of these results
+
+
+@gneiting2007strictly change the sign of the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function),
+so a larger score is better.
+@duchi2026information [section 14.1] also changes the sign for a scoring rule,
+and calls a loss as in @def-proper-scoring-rule a proper loss.
+For two [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome), @lai2011evaluating [section 1] define the [Brier score](#def-brier-score) with the term for the outcome $1$ only,
+which halves it.
+
+@murphy1973new divided the Brier score into the three parts of @thm-brier-decomposition.
+[Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 15.1.1 of @duchi2026information gives the calibration part for every proper loss.
+Theorem 14.2.1 of that book expresses every proper loss in terms of a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function).
+
+@thm-calibration-plug-in is one form of a wider problem.
+Consider [forecasts](#def-probability-forecast) for two outcomes,
+and suppose that the forecast [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) can take [infinitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-infinite-set) values in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval)
+that stays away from $0$ and $1$.
+Then no method can reliably tell every [calibrated forecast](#def-calibrated-forecast) from every badly [calibrated](#def-calibrated-forecast) one,
+even with a very large [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) [@duchi2026information, corollary 15.2.4].
+
+:::

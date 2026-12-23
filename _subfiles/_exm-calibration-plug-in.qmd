@@ -1,0 +1,18 @@
+:::{#exm-calibration-plug-in}
+#### The mean estimated calibration error depends on the number of groups
+
+<!-- no-figure: the example compares two numbers -->
+
+Suppose that $\nobs = 1000$ people satisfy the assumptions of @thm-calibration-plug-in.
+
+- Suppose that there are ten groups of $100$, with the [forecasts](#def-probability-forecast) $0.05, 0.15, \ldots, 0.95$.
+  Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [calibration error](#def-calibration-error) is $0.00335$.
+- Suppose that each person is a group of one,
+  and that the forecasts are evenly spaced from $0.0005$ to $0.9995$.
+  Then the mean of the estimated calibration error is $0.333$.
+
+The true calibration error is zero for both sets of forecasts.
+So an estimated calibration error is hard to interpret
+unless each forecast is shared by many people.
+
+:::

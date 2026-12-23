@@ -1,0 +1,14 @@
+:::{#exm-logarithmic-score}
+#### Logarithmic scores of one Titanic forecast
+
+<!-- no-figure: the example computes two numbers -->
+
+The [forecast](#def-probability-forecast) $\forecast$ of @exm-brier-score has [logarithmic score](#def-logarithmic-score)
+
+- $-\lnf{0.323} \approx 1.130$ for a person who survived
+- $-\lnf{0.677} \approx 0.390$ for a person who did not
+
+A forecaster who says that survival is impossible has an infinite score
+if the person survives.
+
+:::

@@ -1,0 +1,167 @@
+---
+title: "Proper scoring rules and calibration"
+format:
+  html: default
+  revealjs:
+    output-file: proper-scoring-rules-slides.html
+  pdf:
+    output-file: proper-scoring-rules-handout.pdf
+    number-sections: true
+  docx:
+    output-file: proper-scoring-rules.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+A weather forecaster says that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of rain is $0.7$,
+and it rains.
+A score says how good such a [forecast](#def-probability-forecast) was.
+A [proper scoring rule](#def-proper-scoring-rule) gives the best average score to a forecaster who reports the true probabilities.
+For the [logarithmic score](#def-logarithmic-score),
+the average score of a wrong forecast is larger than the best average score by a [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+With extra knowledge, the best average score is smaller by a [mutual information](entropy.qmd#def-mutual-information).
+The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score is a sum of parts,
+and one part is zero exactly when the forecast is [calibrated](#def-calibrated-forecast).
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.qmd#def-nat).
+
+# Scoring a forecast {#sec-scoring-a-forecast}
+
+<!-- No slidebreak here: the heading shares its slide with the def-probability-forecast div. -->
+
+{{< include ids/_subfiles/_def-probability-forecast.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-titanic-forecasts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-brier-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-brier-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-logarithmic-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-logarithmic-score.qmd >}}
+
+# Scores that reward the true probabilities {#sec-proper-scoring-rules}
+
+<!-- No slidebreak here: the heading shares its slide with the def-proper-scoring-rule div. -->
+
+{{< include ids/_subfiles/_def-proper-scoring-rule.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-linear-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-strictly-proper.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-proper-not-strictly.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-brier-excess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-logarithmic-excess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-expected-scores.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-brier-logarithmic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-brier-logarithmic.qmd >}}
+
+# The effect of extra information {#sec-forecast-information}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-forecast-information div. -->
+
+{{< include ids/_subfiles/_thm-forecast-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-forecast-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-titanic-information.qmd >}}
+
+# Calibration {#sec-calibration}
+
+<!-- No slidebreak here: the heading shares its slide with the def-calibrated-forecast div. -->
+
+{{< include ids/_subfiles/_def-calibrated-forecast.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-calibrated-forecast.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-calibration-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-calibration-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-logarithmic-decomposition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-brier-decomposition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-recalibration.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-score-decomposition.qmd >}}
+
+# Estimating the calibration error {#sec-calibration-estimate}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-calibration-plug-in div. -->
+
+{{< include ids/_subfiles/_thm-calibration-plug-in.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-calibration-plug-in.qmd >}}
+
+# Sources and exercises {#sec-scoring-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-scoring-rule-sources div. -->
+
+{{< include ids/_subfiles/_rem-scoring-rule-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-spherical-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-spherical-score.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

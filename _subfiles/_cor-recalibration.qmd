@@ -1,0 +1,21 @@
+:::{#cor-recalibration}
+#### Recalibration never raises the expected score
+
+
+Let $\Forecast$ be a [forecast](#def-probability-forecast) as in @thm-logarithmic-decomposition.
+The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) and [Brier score](#def-brier-score) of the recalibrated forecast $\calforecast{\Forecast}$ are at most those of $\Forecast$:
+
+$$
+\begin{aligned}
+\E{\Surprisalunderf{\calforecast{\Forecast}}{\Outvar}} &\le \E{\Surprisalunderf{\Forecast}{\Outvar}} \\
+\E{\brierscoref{\calforecast{\Forecast}}{\Outvar}} &\le \E{\brierscoref{\Forecast}{\Outvar}}.
+\end{aligned}
+$$ {#eq-recalibration}
+
+:::
+
+::: proof
+
+In @eq-logarithmic-decomposition-proof and @eq-brier-decomposition-proof, the last term is not negative.
+
+:::

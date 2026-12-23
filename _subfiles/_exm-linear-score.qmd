@@ -1,0 +1,16 @@
+:::{#exm-linear-score}
+#### A loss that rewards an exaggerated forecast
+
+<!-- no-figure: the example compares two numbers -->
+
+Consider the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) $\lossf{\forecast, \outvar} = 1 - \forecastf{\outvar}$.
+Suppose that $\Outvar$ has the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$,
+with $\truepmff{1} = 0.7$ and $\truepmff{2} = 0.3$.
+
+- The true [forecast](#def-probability-forecast) $\truepmf$ has [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) $0.7 \times 0.3 + 0.3 \times 0.7 = 0.42$.
+- The forecast with $\forecastf{1} = 1$ has expected loss $0.7 \times 0 + 0.3 \times 1 = 0.3$.
+
+The exaggerated forecast has the smaller expected loss,
+so $\loss$ is not a [proper scoring rule](#def-proper-scoring-rule) [@lai2011evaluating, section 2].
+
+:::

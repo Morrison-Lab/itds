@@ -1,0 +1,30 @@
+:::{#sol-spherical-score}
+
+<!-- restated-ok: the exercise already states the result -->
+
+Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$.
+The [Cauchy--Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz) says that
+
+$$
+\sumto{\classlabel}{\nclasses} \truepmff{\classlabel} \forecastf{\classlabel} \le \sqrt{\sumto{\classlabel}{\nclasses} \truepmff{\classlabel}^2} \, \sqrt{\sumto{\classlabel}{\nclasses} \forecastf{\classlabel}^2}.
+$$ {#eq-spherical-score-cauchy-schwarz}
+
+We divide by the last [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) and change the sign:
+
+$$
+\E{\lossf{\forecast, \Outvar}}
+= -\frac{\sumto{\classlabel}{\nclasses} \truepmff{\classlabel} \forecastf{\classlabel}}{\sqrt{\sumto{\classlabel}{\nclasses} \forecastf{\classlabel}^2}}
+\ge -\sqrt{\sumto{\classlabel}{\nclasses} \truepmff{\classlabel}^2}.
+$$ {#eq-spherical-score-solution}
+
+The choice $\forecast = \truepmf$ gives
+
+$$
+\E{\lossf{\truepmf, \Outvar}}
+= -\frac{\sumto{\classlabel}{\nclasses} \truepmff{\classlabel}^2}{\sqrt{\sumto{\classlabel}{\nclasses} \truepmff{\classlabel}^2}}
+= -\sqrt{\sumto{\classlabel}{\nclasses} \truepmff{\classlabel}^2},
+$$ {#eq-spherical-score-truth}
+
+so no [forecast](#def-probability-forecast) has a smaller [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) than $\truepmf$ [@duchi2026information, example 14.2.4].
+
+:::

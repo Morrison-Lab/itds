@@ -1,0 +1,16 @@
+:::{#def-strictly-proper}
+#### Strictly proper scoring rule
+
+<!-- no-graph: the inputs are mass functions, so there is no axis for them -->
+
+A [proper scoring rule](#def-proper-scoring-rule) $\loss$ is **strictly proper**
+if only the true [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) has the smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk):
+for every two different [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$ and $\forecast$,
+
+$$
+\E{\lossf{\truepmf, \Outvar}} < \E{\lossf{\forecast, \Outvar}}
+$$ {#eq-strictly-proper}
+
+when $\Outvar$ has the mass function $\truepmf$ [@duchi2026information, definition 14.1].
+
+:::

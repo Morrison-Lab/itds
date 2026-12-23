@@ -1,0 +1,35 @@
+:::{#thm-brier-decomposition}
+#### The expected Brier score separates information from calibration
+
+
+Let $\Forecast$ be a [forecast](#def-probability-forecast) of $\Outvar$ as in @def-calibrated-forecast,
+and let $\truepmf$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $\Outvar$.
+Then
+
+$$
+\begin{aligned}
+\E{\brierscoref{\Forecast}{\Outvar}}
+&= \E{\brierscoref{\truepmf}{\Outvar}} - \sumto{\classlabel}{\nclasses} \Var{\calforecastf{\Forecast}{\classlabel}} \\
+&\quad + \sumto{\classlabel}{\nclasses} \E{\powf{\calforecastf{\Forecast}{\classlabel} - \Forecastf{\classlabel}}{2}}.
+\end{aligned}
+$$ {#eq-brier-decomposition}
+
+The last [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the [calibration error](#def-calibration-error) of $\Forecast$.
+That sum is zero exactly when $\Forecast$ is [calibrated](#def-calibrated-forecast).
+
+:::
+
+::: proof
+
+Given $\Forecast = \forecast$, the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $\Outvar$ is $\calforecast{\forecast}$.
+By @thm-brier-excess, the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score of $\forecast$ is then larger than that of $\calforecast{\forecast}$
+by $\sumto{\classlabel}{\nclasses} \powf{\calforecastf{\forecast}{\classlabel} - \forecastf{\classlabel}}{2}$.
+We average over $\Forecast$:
+
+$$
+\E{\brierscoref{\Forecast}{\Outvar}} = \E{\brierscoref{\calforecast{\Forecast}}{\Outvar}} + \sumto{\classlabel}{\nclasses} \E{\powf{\calforecastf{\Forecast}{\classlabel} - \Forecastf{\classlabel}}{2}}.
+$$ {#eq-brier-decomposition-proof}
+
+@thm-forecast-variance with $\Predvar = \Forecast$ gives the first term on the right.
+
+:::

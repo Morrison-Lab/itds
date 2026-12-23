@@ -1,0 +1,24 @@
+:::{#thm-forecast-variance}
+#### Extra information lowers the best expected Brier score by a sum of variances
+
+
+In the setting of @thm-forecast-information, the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier scores](#def-brier-score) differ by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [forecast](#def-probability-forecast) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+
+$$
+\E{\brierscoref{\truepmf}{\Outvar}} - \E{\brierscoref{\truepmf_{\Predvar}}{\Outvar}} = \sumto{\classlabel}{\nclasses} \Var{\truepmf_{\Predvar}(\classlabel)}.
+$$ {#eq-forecast-variance}
+
+:::
+
+::: proof
+
+Given $\Predvar = \predvar$, the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $\Outvar$ is $\truepmf_{\predvar}$.
+By @thm-brier-excess, the [forecast](#def-probability-forecast) $\truepmf$ then has a larger [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score than $\truepmf_{\predvar}$
+by $\sumto{\classlabel}{\nclasses} \powf{\truepmff{\classlabel} - \truepmf_{\predvar}(\classlabel)}{2}$.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\truepmf_{\Predvar}(\classlabel)$ is $\truepmff{\classlabel}$ by the [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob).
+So the average of $\powf{\truepmff{\classlabel} - \truepmf_{\Predvar}(\classlabel)}{2}$ over $\Predvar$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\truepmf_{\Predvar}(\classlabel)$.
+
+By @thm-brier-excess, no forecast that ignores $\Predvar$ has a smaller expected score than $\truepmf$.
+Given $\Predvar = \predvar$, no forecast has a smaller expected score than $\truepmf_{\predvar}$.
+
+:::
