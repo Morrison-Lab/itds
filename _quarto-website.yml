@@ -40,20 +40,20 @@ website:
   repo-url: https://github.com/Morrison-Lab/ids
   repo-actions: [edit, issue, source]
   navbar:
-    # The left-hand menus below mirror the sidebar's `contents` one-for-one
-    # (same groups, same names, same order, same pages): edit the two
-    # together. The site title (which links home), search, and the GitHub
-    # link round out the navbar.
+    # Each menu's page list is written here once, under a YAML anchor
+    # (`&coding-pages`), and the sidebar below reuses it (`*coding-pages`).
+    # Add, rename or move a page here only. The site title (which links home),
+    # search, and the GitHub link round out the navbar.
     search: true
     left:
       - text: "Measuring information"
-        menu:
+        menu: &measuring-pages
           - entropy.qmd
           - mutual-information.qmd
           - chain-rules.qmd
           - min-entropy.qmd
       - text: "Coding"
-        menu:
+        menu: &coding-pages
           - source-coding.qmd
           - typical-sets.qmd
           - huffman-codes.qmd
@@ -66,7 +66,7 @@ website:
           - reed-solomon-codes.qmd
           - ldpc-codes.qmd
       - text: "Statistics"
-        menu:
+        menu: &statistics-pages
           - kl-divergence.qmd
           - variational-inference.qmd
           - testing-two-distributions.qmd
@@ -83,42 +83,17 @@ website:
         aria-label: GitHub
   sidebar:
     # Topic pages in reading order, grouped into sections, each group
-    # depending only on earlier ones; the navbar's `left` menus mirror it.
+    # depending only on earlier ones. The page lists are the navbar menus above.
     # There is no Home entry: the navbar title already links to the home page.
     style: docked
     search: false
     contents:
       - section: "Measuring information"
-        contents:
-          - entropy.qmd
-          - mutual-information.qmd
-          - chain-rules.qmd
-          - min-entropy.qmd
+        contents: *measuring-pages
       - section: "Coding"
-        contents:
-          - source-coding.qmd
-          - typical-sets.qmd
-          - huffman-codes.qmd
-          - stream-codes.qmd
-          - minimum-description-length.qmd
-          - channel-capacity.qmd
-          - random-codes.qmd
-          - error-correcting-codes.qmd
-          - perfect-secrecy.qmd
-          - reed-solomon-codes.qmd
-          - ldpc-codes.qmd
+        contents: *coding-pages
       - section: "Statistics"
-        contents:
-          - kl-divergence.qmd
-          - variational-inference.qmd
-          - testing-two-distributions.qmd
-          - fano-inequality.qmd
-          - minimax-lower-bounds.qmd
-          - van-trees-inequality.qmd
-          - maximum-entropy.qmd
-          - pac-bayes-bounds.qmd
-          - differential-privacy.qmd
-          - proper-scoring-rules.qmd
+        contents: *statistics-pages
 
 callouty-theorem:
   thm:
