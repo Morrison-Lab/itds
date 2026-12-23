@@ -1,14 +1,16 @@
 :::{#sol-conditional-entropy-parity}
 
-Given $\fnRvar$, two values of $\Rvar$ are left, and they are equally likely.
+Given $\fnRvar$, two values of $\Rvar$ are left,
+and they are equally likely.
 So $\entropyf{\Rvar \given \fnRvar = \fnrvar} = \log_2 2 = 1$ for both values $\fnrvar$,
 and by @thm-conditional-entropy-average the [conditional entropy](#def-conditional-entropy) is their average:
 
 $$\entropyf{\Rvar \given \fnRvar} = 1 \text{ bit}.$$ {#eq-sol-conditional-entropy-parity}
 
-Given $\Rvar$, the parity $\fnRvar$ is certain, so $\entropyf{\fnRvar \given \Rvar} = 0$.
-
-The two differ, and the two orders of the chain rule (@thm-entropy-chain-rule and @cor-entropy-chain-rule-reversed) still agree on the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair):
+The other order gives a different number:
+given $\Rvar$, the parity $\fnRvar$ is certain,
+so $\entropyf{\fnRvar \given \Rvar} = 0$.
+The two orders of the chain rule (@thm-entropy-chain-rule and @cor-entropy-chain-rule-reversed) agree on the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair):
 
 $$
 \begin{aligned}

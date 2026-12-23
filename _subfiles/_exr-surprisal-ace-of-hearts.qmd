@@ -2,8 +2,9 @@
 #### Two reports about one card
 
 A card is drawn [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from a full deck of $52$.
-You learn first that it is a heart, and then that it is the ace of hearts.
+You learn first that it is a heart,
+and then that it is the ace of hearts.
 
-How many [bits](#def-bit) of [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) does each report carry?
+How many [bits](#def-bit) of [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) does the second report carry, given the first?
 
 :::

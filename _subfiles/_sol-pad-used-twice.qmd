@@ -4,7 +4,6 @@
 <!-- M, K and C are the message, key and ciphertext of @def-perfect-secrecy. -->
 
 The ciphertexts share $n$ [bits](entropy.qmd#def-bit) with the messages.
-Write $M_1$ and $M_2$ for the messages, $K$ for the key, and $C_1$ and $C_2$ for the ciphertexts.
 
 Given $K$, the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(C_1, C_2)$ takes each of its $2^{2n}$ values for exactly one pair of messages,
 so it is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on them whatever the key is.

@@ -10,8 +10,8 @@ and a code with those lengths has expected length
 $$\tfrac{1}{2} \cdot 1 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 2 = 1.5.$$ {#eq-sol-wasted-bits-2}
 
 So the code wastes $0.25$ bits per value.
-That number is the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in @thm-cross-entropy-decomposition,
-of the probabilities the code was built for from the true ones:
+@thm-cross-entropy-decomposition says that the waste is a [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence),
+from the true probabilities to the ones that fit the code:
 
 $$
 \tfrac{1}{2} \log_2 \frac{1/2}{1/4} + \tfrac{1}{4} \log_2 \frac{1/4}{1/4} + \tfrac{1}{4} \log_2 \frac{1/4}{1/2}

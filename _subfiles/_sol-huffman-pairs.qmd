@@ -7,16 +7,19 @@ The four [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.
 - $ba$: $0.1 \cdot 0.9 = 0.09$
 - $bb$: $0.1 \cdot 0.1 = 0.01$
 
-The [Huffman code](#def-huffman-code) merges $bb$ with one of the $0.09$ pairs, then the result with the other, and then with $aa$.
-The codewords have lengths $1$, $2$, $3$, and $3$, so the [expected length](source-coding.qmd#def-expected-length) is
+The [Huffman code](#def-huffman-code) merges $bb$ with one of the $0.09$ pairs, then the result with the other,
+and then with $aa$.
+The codewords have lengths $1$, $2$, $3$, and $3$,
+so the [expected length](source-coding.qmd#def-expected-length) is
 
 $$0.81 \cdot 1 + 0.09 \cdot 2 + 0.09 \cdot 3 + 0.01 \cdot 3 = 1.29$$ {#eq-sol-huffman-pairs}
 
-[bits](entropy.qmd#def-bit) per pair, which is $0.645$ bits per value.
+[bits](entropy.qmd#def-bit) per pair,
+which is $0.645$ bits per value.
 
 A Huffman code for one value at a time needs a whole bit for each,
 because no codeword is shorter than one digit.
 The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is about $0.469$ bits per value,
-so coding in pairs closes more than half of the gap.
+so coding in pairs cuts the waste from $0.531$ to $0.176$ bits per value.
 
 :::

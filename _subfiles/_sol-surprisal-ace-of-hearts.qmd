@@ -1,13 +1,14 @@
 :::{#sol-surprisal-ace-of-hearts}
 
-One card in four is a heart, and one heart in thirteen is the ace.
-So in [bits](#def-bit) the first report carries the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal)
-
-$$\surprisalf{\text{heart}} = \log_2 4 = 2,$$ {#eq-sol-surprisal-ace-of-hearts}
-
-and the second carries the [conditional surprisal](#def-conditional-surprisal)
+One heart in thirteen is the ace.
+So in [bits](#def-bit) the second report carries the [conditional surprisal](#def-conditional-surprisal)
 
 $$\surprisalf{\text{ace} \given \text{heart}} = \log_2 13 \approx 3.70.$$ {#eq-sol-surprisal-ace-of-hearts-2}
+
+One card in four is a heart,
+so the first report carries the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal)
+
+$$\surprisalf{\text{heart}} = \log_2 4 = 2.$$ {#eq-sol-surprisal-ace-of-hearts}
 
 By @thm-surprisal-chain-rule the two add up to the surprisal of the whole card:
 
