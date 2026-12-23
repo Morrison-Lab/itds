@@ -1,0 +1,13 @@
+::: {#exm-min-entropy-independent}
+#### Guessing two passwords
+
+<!-- no-figure: the example adds two numbers, with nothing to plot -->
+
+Two users of the system in @exr-min-entropy-common-password choose their passwords [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+Each password has a [min-entropy](#def-min-entropy) of $1$ [bit](entropy.qmd#def-bit),
+so by @prp-min-entropy-independent the pair has a min-entropy of $1 + 1 = 2$ bits.
+An attacker who [guesses](fano-inequality.qmd#def-guess) both passwords at once
+is right with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $2^{-2} = 1/4$.
+Guessing the default password for both users reaches that limit. <!-- check-term-links: allow: an everyday use, the largest possible value, not the limit of a sequence or function -->
+
+:::

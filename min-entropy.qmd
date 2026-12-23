@@ -51,11 +51,27 @@ to the [collision entropy](entropy.qmd#def-renyi-entropy).
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exr-min-entropy-password-guess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-min-entropy-password-guess.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_exr-min-entropy-independent.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_sol-min-entropy-independent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_prp-min-entropy-independent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-min-entropy-independent.qmd >}}
 
 ## References {.unnumbered}
 

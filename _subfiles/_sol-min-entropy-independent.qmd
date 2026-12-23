@@ -14,7 +14,7 @@ $$ {#eq-sol-min-entropy-independent}
 
 The values $x = x^*$ and $y = y^*$ give equality,
 so the right side is the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of any pair.
-Put it into the definition of [min-entropy](#def-min-entropy):
+Put it into the [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) [min-entropy](#def-min-entropy):
 
 $$
 \ba
