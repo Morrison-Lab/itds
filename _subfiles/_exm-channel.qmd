@@ -1,0 +1,27 @@
+::: {#exm-channel}
+#### A keyboard with sticky keys
+
+<!-- no-figure: the example is a table -->
+
+A keyboard has three keys, A, B, and C.
+Half of the time a key prints its own letter,
+and half of the time it prints the next one, with A after C.
+The keyboard is a [discrete channel](#def-channel),
+and @tbl-channel gives its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+
+::: {#tbl-channel}
+
+| Key pressed | A printed | B printed | C printed |
+|:--|--:|--:|--:|
+| A | 0.5 | 0.5 | 0 |
+| B | 0 | 0.5 | 0.5 |
+| C | 0.5 | 0 | 0.5 |
+
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each printed letter, given the key.
+:::
+
+Whether one press sticks is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of every other press,
+so the [channel](#def-channel) is memoryless.
+Pressing A and then B prints BB with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5 \cdot 0.5 = 0.25$.
+
+:::

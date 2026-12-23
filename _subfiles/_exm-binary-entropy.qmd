@@ -1,0 +1,20 @@
+::: {#exm-binary-entropy}
+#### The entropy of a loaded coin
+
+<!-- no-figure: the later example draws the function -->
+
+A coin that lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.25$ has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
+
+$$
+\ba
+-0.25 \log_2 0.25 - 0.75 \log_2 0.75
+&\approx 0.5 + 0.311 \\
+&= 0.811 \text{ bits}.
+\ea
+$$ {#eq-exm-binary-entropy}
+
+This number is the value of the [binary entropy function](#def-binary-entropy) at $0.25$.
+Its value at $0.75$ is the same,
+because exchanging heads and tails only swaps the two terms of the sum.
+
+:::

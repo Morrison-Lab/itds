@@ -1,0 +1,18 @@
+::: {#exm-channel-capacity}
+#### The capacity of the sticky keyboard
+
+<!-- no-figure: the example is one difference -->
+
+Press a key on the keyboard of @exm-channel.
+Given the key, the printed letter is one of two equally likely letters,
+so its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $1$ [bit](entropy.qmd#def-bit).
+Before the key is known,
+the entropy of the letter is [at most the logarithm of the number of values](mutual-information.qmd#thm-entropy-at-most-log-values), $\log_2 3$.
+By the [reduction formula for mutual information](mutual-information.qmd#thm-mutual-information-reduction), the mutual information is at most
+
+$$\log_2 3 - 1 \approx 0.585 \text{ bits}.$$ {#eq-exm-channel-capacity}
+
+A [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) choice of key makes the three letters equally likely, and reaches this number.
+So $\log_2 3 - 1$ bits is the [capacity](#def-channel-capacity) of the keyboard.
+
+:::
