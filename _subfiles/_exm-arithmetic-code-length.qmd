@@ -1,0 +1,23 @@
+::: {#exm-arithmetic-code-length}
+#### Bits per letter for two letters and for a hundred
+
+<!-- no-figure: the example compares a few numbers -->
+
+The [codewords](source-coding.qmd#def-code) in @exm-arithmetic-prefix-code have [expected length](source-coding.qmd#def-expected-length)
+
+$$
+\ba
+\expcodelen
+&= 0.5625 \cdot 2 + 0.1875 \cdot 4 + 0.1875 \cdot 4 + 0.0625 \cdot 5 \\
+&= 2.9375 \text{ bits}.
+\ea
+$$ {#eq-exm-arithmetic-code-length}
+
+One letter has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $0.811$ [bits](entropy.qmd#def-bit),
+so @thm-arithmetic-code-length promises fewer than about $3.623$ bits.
+For two letters the [code](#def-arithmetic-code) is wasteful,
+because sending one digit per letter takes only $2$ bits.
+For a message of $100$ letters,
+@thm-arithmetic-code-length promises fewer than about $0.832$ bits per letter.
+
+:::

@@ -1,0 +1,25 @@
+::: {#exm-arithmetic-prefix-code}
+#### Four codewords for two letters
+
+<!-- no-figure: the example is a table -->
+
+Continue @exm-arithmetic-interval.
+@tbl-arithmetic-prefix-code gives the [codeword](source-coding.qmd#def-code) of each message:
+the first digits of the midpoint of its final slice, written in base $2$.
+
+::: {#tbl-arithmetic-prefix-code}
+
+| Message | Midpoint | In base 2 | Length | [Codeword](source-coding.qmd#def-code) |
+|:--|--:|:--|--:|:--|
+| $aa$ | $0.28125$ | $0.01001$ | $2$ | $01$ |
+| $ab$ | $0.65625$ | $0.10101$ | $4$ | $1010$ |
+| $ba$ | $0.84375$ | $0.11011$ | $4$ | $1101$ |
+| $bb$ | $0.96875$ | $0.11111$ | $5$ | $11111$ |
+
+The codewords of the [arithmetic code](#def-arithmetic-code) for two letters.
+:::
+
+No [codeword](source-coding.qmd#def-code) is the start of another,
+so the four form a [prefix code](huffman-codes.qmd#def-prefix-code).
+
+:::

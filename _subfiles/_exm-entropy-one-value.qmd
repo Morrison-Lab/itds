@@ -1,0 +1,27 @@
+::: {#exm-entropy-one-value}
+#### A plan that works nine times in ten
+
+<!-- no-figure: the example compares two numbers -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: h is the binary entropy function. No macro names it. -->
+
+Someone takes the bus to work with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$.
+Otherwise they walk, cycle, drive, or take the train.
+With the bus, there are five ways to travel,
+and the four rarer ones have probability $\failprob = 0.1$ together.
+
+- If the other four ways each have probability $0.025$,
+  the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $0.669$ [bits](entropy.qmd#def-bit).
+- If the only other way ever used is the train,
+  the entropy is $h(0.1) \approx 0.469$ bits.
+
+The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @lem-entropy-one-value is
+
+$$h(0.1) + 0.1 \log_2 4 \approx 0.669 \text{ bits},$$ {#eq-exm-entropy-one-value}
+
+where $h$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
+The first case reaches the bound,
+because its rare ways are equally likely.
+
+:::

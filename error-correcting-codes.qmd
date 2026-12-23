@@ -118,7 +118,15 @@ library covers the complexity classes these results are about.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-hadamard-local-decoding.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_def-locally-decodable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-locally-decodable.qmd >}}
 
 {{< slidebreak >}}
 
