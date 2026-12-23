@@ -18,7 +18,7 @@ n_flips
 
 The principle chooses the model with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $`r success_prob[chosen]`$,
 with a two-part length of $`r round(total_bits[chosen], 1)`$ [bits](entropy.qmd#def-bit).
-That is shorter than the $`r n_flips`$ bits of the flips themselves,
+The two-part length is shorter than the $`r n_flips`$ bits of the flips themselves,
 because the flips are far from fair.
 
 :::

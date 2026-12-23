@@ -25,7 +25,7 @@ c(phrases = n_phrases, code_bits = code_bits)
 Each position takes $`r position_bits`$ bits,
 and the code adds one more bit for each new symbol,
 so the code has $`r code_bits`$ bits.
-That is more than the $`r nchar(message_text)`$ bits of the message itself,
+The coded length is more than the $`r nchar(message_text)`$ bits of the message itself,
 so a message this short is too short for the code to save anything.
 
 :::

@@ -5,6 +5,6 @@ The **maximal probability of error** $\lambda^{(n)}$
 of an $(M, n)$ [channel code](#def-channel-code)
 is the largest, over messages $w$,
 of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder's guess is wrong when $w$ is sent.
-This is the definition of @cover2006elements [section 7.5].
+This definition of the maximal probability of error follows @cover2006elements [section 7.5].
 
 :::

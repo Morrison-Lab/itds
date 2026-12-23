@@ -2,7 +2,7 @@
 
 ## Document Generation Metadata {.unnumbered}
 
-This document was generated from the following git commit:
+Quarto generated this document from the following git commit:
 
 ```{r}
 #| echo: false

@@ -14,7 +14,7 @@ $$\lim_{n \to \infty} \frac{\codelenf{x}}{n} = \entropyf{X}.$$ {#eq-lempel-ziv-o
 
 ::: {.proof}
 
-@cover2006elements [section 13.5] prove this for more general sources than this one.
+@cover2006elements [section 13.5] prove the theorem for more general sources.
 The proof is not reproduced here.
 
 :::

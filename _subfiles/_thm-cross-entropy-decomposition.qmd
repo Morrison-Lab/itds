@@ -30,6 +30,6 @@ $$
 = -\sum_x p(x) \log_2 p(x) + \sum_x p(x) \log_2 \frac{p(x)}{q(x)}.
 $$ {#eq-thm-cross-entropy-decomposition-3}
 
-Reading left to right, these are $\crossentropyf{p}{q}$, $\entropyf{p}$ and $\kldivf{p}{q}$.
+Reading left to right, the three sums are $\crossentropyf{p}{q}$, $\entropyf{p}$ and $\kldivf{p}{q}$.
 
 :::

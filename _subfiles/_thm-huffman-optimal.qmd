@@ -26,7 +26,7 @@ the pair that the first step of the construction merges.
 First, some prefix code with the least [expected length](source-coding.qmd#def-expected-length) has $x$ and $y$ as siblings,
 meaning that their codewords have the same length $m$
 and differ only in the last bit.
-To see this, take a prefix code with the least expected length.
+To find such a code, take a prefix code with the least expected length.
 
 - If $\pf{u} > \pf{v}$,
   then $\codelenf{u} \le \codelenf{v}$.
@@ -53,7 +53,7 @@ If $x = v$ and $y \ne u$, for example,
 exchange $y$ with $u$.
 Ties among the smallest probabilities do not matter,
 because every value other than $x$ and $y$ has probability at least $\pf{y}$,
-and the exchanges use only that.
+and the exchanges use only that bound.
 These exchanges give a prefix code with the least expected length
 in which $x$ and $y$ are siblings.
 
@@ -76,7 +76,7 @@ a Huffman code for $X'$ has the least expected length $\expcodelen'$ among prefi
 So no prefix code for $X$ in which $x$ and $y$ are siblings
 has an expected length below that of the Huffman code for $X$.
 By the first part,
-a prefix code with the least expected length is among these,
+a prefix code with the least expected length is among these sibling codes,
 so the Huffman code has the least expected length among all prefix codes.
 
 :::

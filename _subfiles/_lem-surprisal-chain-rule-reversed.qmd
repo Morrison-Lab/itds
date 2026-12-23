@@ -16,7 +16,7 @@ $$\surprisalf{y, x} = \surprisalf{y} + \surprisalf{x \mid y}.$$ {#eq-surprisal-c
 
 Both $\P(Y=y, X=x)$ and $\P(X=x, Y=y)$ are the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the same pair of values,
 so $\surprisalf{y, x} = \surprisalf{x, y}$.
-Substituting this into the display above,
+Substituting $\surprisalf{x, y}$ for $\surprisalf{y, x}$ in the display above,
 and swapping the two summands, gives the claim.
 
 :::

@@ -14,6 +14,6 @@ $$
 = \prod_{i=1}^{n} p(y_i \mid x_i).
 $$ {#eq-channel}
 
-This is the setup of @cover2006elements [chapter 7].
+This channel model follows the setup of @cover2006elements [chapter 7].
 
 :::
