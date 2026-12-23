@@ -1,0 +1,12 @@
+:::{#exr-code-at-twice-capacity}
+#### A code at twice the capacity
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+A [channel code](channel-capacity.qmd#def-channel-code) has a [rate](channel-capacity.qmd#def-code-rate) of twice the [capacity](channel-capacity.qmd#def-channel-capacity) $C$ of its channel,
+where $C > 0$.
+
+Find the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) of the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @thm-codes-above-capacity as the number $n$ of channel uses grows.
+
+:::

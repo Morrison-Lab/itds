@@ -1,0 +1,14 @@
+::: {#rem-random-codes-source}
+#### Source and other proofs
+
+The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of @thm-random-coding-bound is close to one that @shannon1957certain proved.
+@cover2006elements [section 7.7] use a different decoder,
+which looks for a codeword that is typical together with the outputs.
+
+A [random](https://morrison-lab.github.io/pds/notation.html#def-random) [code](channel-capacity.qmd#def-channel-code) shows that good codes exist,
+and it does not give a practical one:
+its decoder compares the outputs with every codeword,
+and the number of codewords grows exponentially with $n$.
+[LDPC codes](ldpc-codes.qmd#def-ldpc-code) have decoders that take far fewer steps.
+
+:::

@@ -1,0 +1,78 @@
+:::{#exm-random-coding-bound}
+#### The bound for a noisy channel at two rates
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Take the [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$,
+with [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) [inputs](channel-capacity.qmd#def-channel).
+Its [capacity](channel-capacity.qmd#def-channel-capacity) is about $0.531$ [bits](entropy.qmd#def-bit) per use.
+When $k$ of the $n$ digits are flipped,
+the [information densities](#def-information-density) of @exm-information-density add up to
+$(n - k) \log_2 1.8 + k \log_2 0.2$,
+and $k$ is [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial).
+@fig-random-coding-bound draws the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of @thm-random-coding-bound for [codes](channel-capacity.qmd#def-channel-code) with $M = 2^{nR}$ messages,
+at the [rates](channel-capacity.qmd#def-code-rate) $R = 0.25$ and $R = 0.4$.
+The threshold $t$ is $n$ times the number halfway between $R$ and the capacity.
+
+::: {#fig-random-coding-bound}
+
+```{r}
+#| label: random-coding-bound
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Line chart of an upper bound on the error against the number of channel
+#|   uses, from 20 to 1000, for two rates. Both curves fall toward 0, with
+#|   small rises on the way. The curve for rate 0.25 is below 0.05 by about
+#|   150 uses. The curve for rate 0.4 starts near 0.73, falls more slowly, and
+#|   is still near 0.02 at 1000 uses.
+flip_prob <- 0.1
+match_density <- log2(2 * (1 - flip_prob))
+flip_density <- log2(2 * flip_prob)
+capacity <- (1 - flip_prob) * match_density + flip_prob * flip_density
+n_uses <- seq(20, 1000, by = 20)
+error_bound <- function(rate) {
+  threshold <- n_uses * (rate + capacity) / 2
+  excess <- n_uses * match_density - threshold
+  most_flips <- ceiling(excess / (match_density - flip_density)) - 1
+  too_low <- pbinom(most_flips, n_uses, flip_prob, lower.tail = FALSE)
+  pmin(1, too_low + (2^(n_uses * rate) - 1) * 2^(-threshold))
+}
+low_rate <- error_bound(0.25)
+high_rate <- error_bound(0.4)
+old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+plot(
+  x = n_uses,
+  y = high_rate,
+  type = "l",
+  lwd = 2.5,
+  col = "#D55E00",
+  ylim = c(0, 0.8),
+  bty = "l",
+  xlab = "Number of channel uses",
+  ylab = "Bound on the average error"
+)
+lines(x = n_uses, y = low_rate, lwd = 2.5, lty = 2, col = "#0072B2")
+legend(
+  x = "topright",
+  bty = "n",
+  lwd = 2.5,
+  lty = 1:2,
+  col = c("#D55E00", "#0072B2"),
+  legend = c("rate 0.4", "rate 0.25")
+)
+par(old_par)
+```
+
+The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of @thm-random-coding-bound at two [rates](channel-capacity.qmd#def-code-rate) below the [capacity](channel-capacity.qmd#def-channel-capacity) of the channel.
+:::
+
+Both [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) fall toward $0$ as $n$ grows.
+The [rate](channel-capacity.qmd#def-code-rate) closer to the [capacity](channel-capacity.qmd#def-channel-capacity) needs more uses for the same error.
+Each curve also rises a little between its falls,
+because $k$ is a whole number.
+
+:::

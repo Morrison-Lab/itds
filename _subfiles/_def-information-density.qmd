@@ -1,0 +1,19 @@
+:::{#def-information-density}
+#### Information density
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Let $X$ be an [input](channel-capacity.qmd#def-channel) of a [discrete memoryless channel](channel-capacity.qmd#def-channel) and $Y$ its output.
+For an input $x$ with $p(y \given x) > 0$ and an output $y$ with $\P(Y = y) > 0$,
+the **information density** of the two is
+
+$$i(x; y) \eqdef \log_2 \frac{p(y \given x)}{\P(Y = y)}.$$ {#eq-information-density}
+
+When $p(y \given x) = 0$,
+set $i(x; y) \eqdef -\infty$.
+
+The information density compares how likely the output $y$ is after the input $x$ with how likely it is overall.
+Its value depends on the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $X$ through $\P(Y = y)$.
+
+:::

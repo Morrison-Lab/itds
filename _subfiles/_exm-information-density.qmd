@@ -1,0 +1,24 @@
+:::{#exm-information-density}
+#### Information density of one digit through a noisy channel
+
+<!-- no-figure: the density takes two values here -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Send a [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digit $X$ through the [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$.
+The output is uniform too.
+So the [information density](#def-information-density) takes two values:
+
+$$
+i(x; y) =
+\begin{cases}
+\log_2 \dfrac{0.9}{0.5} \approx 0.848 & \text{if } y = x, \\[1.5ex]
+\log_2 \dfrac{0.1}{0.5} \approx -2.322 & \text{if } y \ne x.
+\end{cases}
+$$ {#eq-exm-information-density}
+
+The [information density](#def-information-density) is positive for an output that matches the [input](channel-capacity.qmd#def-channel).
+It is negative, and larger in size, for an output that differs.
+
+:::

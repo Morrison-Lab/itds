@@ -1,0 +1,30 @@
+:::{#lem-unrelated-input-density}
+#### An unrelated input rarely has a high information density
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Let $X$ be an [input](channel-capacity.qmd#def-channel) of a [discrete memoryless channel](channel-capacity.qmd#def-channel) and $Y$ its output,
+and let $X'$ have the same [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) as $X$ and be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $Y$.
+Then for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$, the [information density](#def-information-density) has
+
+$$\Pf{i(X'; Y) > t} \le 2^{-t}.$$ {#eq-unrelated-input-density}
+
+:::
+
+::: proof
+
+Let $A$ hold the [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(x, y)$ with $\P(Y = y) > 0$ and $i(x; y) > t$.
+By @def-information-density, each of them has $p(y \given x) > 2^t \, \P(Y = y)$,
+so $\P(Y = y) < 2^{-t} \, p(y \given x)$, and
+
+$$
+\begin{aligned}
+\Pf{i(X'; Y) > t}
+&= \sum_{(x, y) \in A} \P(X = x) \, \P(Y = y) && \text{(independence)} \\
+&\le 2^{-t} \sum_{(x, y) \in A} \P(X = x) \, p(y \given x) && \text{(the pair is in } A \text{)} \\
+&\le 2^{-t}. && \text{(probabilities add up to at most 1)}
+\end{aligned}
+$$ {#eq-unrelated-input-density-2}
+
+:::

@@ -26,8 +26,7 @@ and [mutual information](mutual-information.qmd#def-mutual-information) drives t
 These notes gather the information theory that data science courses use.
 They are new.
 
-The planned topics still to come are proofs of the [noisy-channel coding theorem](channel-capacity.qmd#thm-channel-coding),
-and [codes](source-coding.qmd#def-code) that approach [capacity](channel-capacity.qmd#def-channel-capacity).
+A planned topic still to come is [channel codes](channel-capacity.qmd#def-channel-code) that approach [capacity](channel-capacity.qmd#def-channel-capacity).
 
 [Entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) and [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) are defined in
 [*Probability for Data Science*](https://morrison-lab.github.io/pds/entropy.html#sec-entropy);

@@ -1,0 +1,52 @@
+::: proof
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Let $R < C$,
+where $C$ is the [capacity](channel-capacity.qmd#def-channel-capacity),
+and let $M_n = \ceil{2^{nR}}$.
+When $R$ is not positive,
+$M_n$ is $1$,
+and a [code](channel-capacity.qmd#def-channel-code) with one message is never wrong.
+So let $R$ be positive.
+
+Choose an [input](channel-capacity.qmd#def-channel) $X$ whose [mutual information](mutual-information.qmd#def-mutual-information) with the output $Y$ is $C$,
+and choose $\gamma \in (R, C)$.
+Let $X_1, \ldots, X_n$ be [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) copies of $X$, with outputs $Y_1, \ldots, Y_n$.
+Take $2 M_n$ messages and $t = n\gamma$ in @thm-random-coding-bound.
+<!-- hybrid-ok: the sentence names the two values to put in the theorem -->
+The [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) gives a code whose [average probability of error](#def-average-probability-of-error) is at most
+
+$$\delta_n \eqdef \Pf{\frac{1}{n} \sumjn i(X_j; Y_j) \le \gamma} + 2 M_n \, 2^{-n\gamma}.$$ {#eq-codes-below-capacity}
+
+**The first term tends to $0$.**
+The [information densities](#def-information-density) $i(X_j; Y_j)$ are IID with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+and their [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $C$ by @prp-mean-information-density.
+By the [weak law of large numbers](https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln), <!-- check-title-references: allow -->
+their average [converges in probability](https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability) to $C$,
+which is above $\gamma$.
+(If their [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $0$,
+the average equals $C$.)
+
+**The second term tends to $0$.**
+Rounding up adds less than $1$,
+and $2^{nR}$ is at least $1$:
+
+$$
+\begin{aligned}
+2 M_n \, 2^{-n\gamma}
+&\le 2 \cdot 2^{-n\gamma} \paren{1 + 2^{nR}} \\
+&\le 4 \cdot 2^{nR} \, 2^{-n\gamma} \\
+&= 4 \cdot 2^{-n(\gamma - R)}.
+\end{aligned}
+$$ {#eq-codes-below-capacity-2}
+
+The [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) is negative,
+so this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) tends to $0$.
+
+So $\delta_n$ tends to $0$.
+@lem-better-half-of-a-code turns each code into an $(M_n, n)$ code with [maximal probability of error](channel-capacity.qmd#def-maximal-probability-of-error) at most $2 \delta_n$,
+which tends to $0$ too.
+
+:::

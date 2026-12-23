@@ -22,7 +22,7 @@ By @rem-linear-code-weight, $d$ is the smallest [weight](#def-weight) of a nonze
   so no two add to zero.
 - $1110000$ is a codeword of weight 3, because columns 1, 2 and 3 add to zero.
 
-So this is a $\codeparams{7}{4}{3}{2}$ code.
+So the [code](channel-capacity.qmd#def-channel-code) is a $\codeparams{7}{4}{3}{2}$ code.
 It corrects one error, like the [repetition code](#exm-repetition-code-distance),
 at [rate](channel-capacity.qmd#def-code-rate) $4/7$ instead of $1/3$.
 

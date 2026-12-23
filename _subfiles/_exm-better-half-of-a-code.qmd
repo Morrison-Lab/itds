@@ -1,0 +1,11 @@
+:::{#exm-better-half-of-a-code}
+#### Two of four messages
+
+<!-- no-figure: the example compares two numbers -->
+
+The [channel code](channel-capacity.qmd#def-channel-code) of @exm-average-probability-of-error has [average probability of error](#def-average-probability-of-error) $0.12$.
+On its two best messages the decoder is wrong with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.01$ and $0.02$.
+So the [code](channel-capacity.qmd#def-channel-code) with those two messages has [maximal probability of error](channel-capacity.qmd#def-maximal-probability-of-error) at most $0.02$,
+well under the $0.24$ that @lem-better-half-of-a-code allows.
+
+:::

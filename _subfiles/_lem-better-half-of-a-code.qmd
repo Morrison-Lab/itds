@@ -1,0 +1,33 @@
+:::{#lem-better-half-of-a-code}
+#### The better half of a code has a small maximal error
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Let a $(2M, n)$ [channel code](channel-capacity.qmd#def-channel-code) have [average probability of error](#def-average-probability-of-error) $\bar{\lambda}$.
+Then the better half of its messages gives an $(M, n)$ channel code
+whose [maximal probability of error](channel-capacity.qmd#def-maximal-probability-of-error) is at most twice as large as $\bar{\lambda}$:
+
+$$\lambda^{(n)} \le 2\bar{\lambda}.$$ {#eq-better-half-of-a-code}
+
+:::
+
+::: proof
+
+Let $\lambda_w$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder is wrong when message $w$ is sent.
+Suppose that more than $M$ of the $2M$ messages had $\lambda_w > 2\bar{\lambda}$.
+Then
+
+$$\sumto{w}{2M} \lambda_w > M \cdot 2\bar{\lambda} = 2M\bar{\lambda},$$ {#eq-better-half-of-a-code-2}
+
+but the sum is exactly $2M\bar{\lambda}$,
+because $\bar{\lambda}$ is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of its $2M$ terms.
+So at least $M$ messages have $\lambda_w \le 2\bar{\lambda}$.
+
+Keep $M$ of those messages with their codewords,
+and keep the decoder,
+except that its [guess](fano-inequality.qmd#def-guess) is some kept message
+whenever it used to be a dropped one.
+No kept message is decoded wrongly more often than before.
+
+:::

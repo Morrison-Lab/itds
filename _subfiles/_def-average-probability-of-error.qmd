@@ -1,0 +1,13 @@
+:::{#def-average-probability-of-error}
+#### Average probability of error
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+For an $(M, n)$ [channel code](channel-capacity.qmd#def-channel-code),
+let $\lambda_w$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder is wrong when message $w$ is sent.
+The **average probability of error** $\bar{\lambda}$ of the [code](channel-capacity.qmd#def-channel-code) is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of these $M$ probabilities:
+
+$$\bar{\lambda} \eqdef \avgto{w}{M} \lambda_w.$$ {#eq-average-probability-of-error}
+
+:::

@@ -1,0 +1,11 @@
+:::{#exm-unrelated-input-density}
+#### A digit that was not sent
+
+<!-- no-figure: the example is one probability -->
+
+In @exm-information-density, let $X'$ be a second [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) digit, [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the output.
+Its [information density](#def-information-density) with the output exceeds $t = 0.8$ exactly when the two match,
+which has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$.
+@lem-unrelated-input-density allows up to $2^{-0.8} \approx 0.574$.
+
+:::

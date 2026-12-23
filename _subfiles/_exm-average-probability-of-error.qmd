@@ -1,0 +1,13 @@
+:::{#exm-average-probability-of-error}
+#### Four messages, one of them hard to decode
+
+<!-- no-figure: the example is one average -->
+
+A [channel code](channel-capacity.qmd#def-channel-code) has four messages,
+and its decoder is wrong with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.01$, $0.02$, $0.05$, and $0.40$.
+Its [maximal probability of error](channel-capacity.qmd#def-maximal-probability-of-error) is the largest of the four, $0.40$,
+and its [average probability of error](#def-average-probability-of-error) is
+
+$$\frac{0.01 + 0.02 + 0.05 + 0.40}{4} = 0.12.$$ {#eq-exm-average-probability-of-error}
+
+:::

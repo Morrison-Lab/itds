@@ -1,0 +1,69 @@
+:::{#exm-codes-above-capacity}
+#### The least error at each rate
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Take the [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$,
+whose [capacity](channel-capacity.qmd#def-channel-capacity) is about $0.531$ [bits](entropy.qmd#def-bit) per use.
+@fig-codes-above-capacity draws the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) of @thm-codes-above-capacity against the [rate](channel-capacity.qmd#def-code-rate),
+for [codes](channel-capacity.qmd#def-channel-code) that use the channel $20$ and $1000$ times.
+
+::: {#fig-codes-above-capacity}
+
+```{r}
+#| label: codes-above-capacity
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Line chart of a lower bound on the average error against the rate, from 0
+#|   to 1. A vertical dotted line marks the capacity, about 0.53. The curve for
+#|   1000 uses is 0 up to the capacity and then rises to about 0.47 at rate 1.
+#|   The curve for 20 uses starts to rise a little later, at rate 0.58, and
+#|   reaches about 0.42.
+capacity <- 1 + 0.1 * log2(0.1) + 0.9 * log2(0.9)
+rates <- seq(0.01, 1, by = 0.005)
+least_error <- function(n_uses) {
+  pmax(0, 1 - capacity / rates - 1 / (n_uses * rates))
+}
+old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+plot(
+  x = rates,
+  y = least_error(1000),
+  type = "l",
+  lwd = 2.5,
+  col = "#D55E00",
+  xlim = c(0, 1),
+  ylim = c(0, 0.6),
+  bty = "l",
+  xlab = "Rate (bits per channel use)",
+  ylab = "Lower bound on the average error"
+)
+lines(x = rates, y = least_error(20), lwd = 2.5, lty = 2, col = "#0072B2")
+abline(v = capacity, lty = 3, col = "gray40")
+text(x = capacity, y = 0.55, labels = "capacity", pos = 2, col = "gray25")
+legend(
+  x = "topleft",
+  bty = "n",
+  lwd = 2.5,
+  lty = 1:2,
+  col = c("#D55E00", "#0072B2"),
+  legend = c("1000 uses", "20 uses")
+)
+par(old_par)
+```
+
+The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) of @thm-codes-above-capacity on the [average probability of error](random-codes.qmd#def-average-probability-of-error).
+Where the formula is negative,
+the figure shows $0$.
+:::
+
+At [rate](channel-capacity.qmd#def-code-rate) $1$ every list of $n$ digits is a codeword,
+so nothing is left over to correct mistakes,
+and long [codes](channel-capacity.qmd#def-channel-code) are wrong at least about $47\%$ of the time.
+Below the [capacity](channel-capacity.qmd#def-channel-capacity) the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) says nothing,
+and [codes with few errors exist](random-codes.qmd#thm-random-coding-bound).
+
+:::
