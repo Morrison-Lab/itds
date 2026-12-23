@@ -61,6 +61,10 @@
      "title": "Gaussian channels"
     },
     {
+     "page": "lossy-compression",
+     "title": "Lossy compression"
+    },
+    {
      "page": "error-correcting-codes",
      "title": "Error-correcting codes"
     },
@@ -1194,6 +1198,106 @@
    "title": "The rate of a regular LDPC code",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "ids/lossy-compression#def-distortion-measure",
+   "site": "ids",
+   "page": "lossy-compression",
+   "div": "def-distortion-measure",
+   "kind": "def",
+   "title": "Distortion measure",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/lossy-compression#def-hamming-distortion",
+   "site": "ids",
+   "page": "lossy-compression",
+   "div": "def-hamming-distortion",
+   "kind": "def",
+   "title": "Hamming distortion",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/lossy-compression#def-lossy-code",
+   "site": "ids",
+   "page": "lossy-compression",
+   "div": "def-lossy-code",
+   "kind": "def",
+   "title": "Lossy code",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/lossy-compression#def-lossy-code-distortion",
+   "site": "ids",
+   "page": "lossy-compression",
+   "div": "def-lossy-code-distortion",
+   "kind": "def",
+   "title": "Expected distortion of a lossy code",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/lossy-compression#def-rate-distortion-function",
+   "site": "ids",
+   "page": "lossy-compression",
+   "div": "def-rate-distortion-function",
+   "kind": "def",
+   "title": "Rate-distortion function",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/lossy-compression#lem-random-lossy-code",
+   "site": "ids",
+   "page": "lossy-compression",
+   "div": "lem-random-lossy-code",
+   "kind": "lem",
+   "title": "Some lossy code does at least as well as a random one",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/lossy-compression#lem-rate-distortion-convex",
+   "site": "ids",
+   "page": "lossy-compression",
+   "div": "lem-rate-distortion-convex",
+   "kind": "lem",
+   "title": "The rate-distortion function is convex",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/lossy-compression#thm-binary-rate-distortion",
+   "site": "ids",
+   "page": "lossy-compression",
+   "div": "thm-binary-rate-distortion",
+   "kind": "thm",
+   "title": "A binary copy with mistakes needs fewer bits by the entropy of the mistakes",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/lossy-compression#thm-lossy-code-size",
+   "site": "ids",
+   "page": "lossy-compression",
+   "div": "thm-lossy-code-size",
+   "kind": "thm",
+   "title": "No lossy code beats the rate-distortion function",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/lossy-compression#thm-rate-distortion",
+   "site": "ids",
+   "page": "lossy-compression",
+   "div": "thm-rate-distortion",
+   "kind": "thm",
+   "title": "Some long lossy code is as close as we like to the rate-distortion function",
+   "external": false,
+   "position": 9
   },
   {
    "id": "ids/maximum-entropy#cor-maximum-entropy",
@@ -2666,6 +2770,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root"
   },
   {
+   "id": "mds/algebra-convexity#def-chord",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-chord",
+   "kind": "def",
+   "title": "chord",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord"
+  },
+  {
    "id": "mds/algebra-convexity#def-concave",
    "site": "mds",
    "page": "algebra-convexity",
@@ -3004,6 +3118,16 @@
    "title": "almost everywhere",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere"
+  },
+  {
+   "id": "pds/distributions#def-bernoulli",
+   "site": "pds",
+   "page": "distributions",
+   "div": "def-bernoulli",
+   "kind": "def",
+   "title": "bernoulli",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/distributions.html#def-bernoulli"
   },
   {
    "id": "pds/distributions#def-laplace",
@@ -3744,6 +3868,16 @@
    "title": "log below tangent",
    "external": true,
    "url": "https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent"
+  },
+  {
+   "id": "vcods/optimization-convexity#def-convex-function",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "def-convex-function",
+   "kind": "def",
+   "title": "convex function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function"
   },
   {
    "id": "vcods/optimization-optimality#thm-taylor-1d",
@@ -6118,6 +6252,366 @@
   [
    "ids/ldpc-codes#thm-ldpc-rate",
    "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "ids/lossy-compression#def-distortion-measure",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/lossy-compression#def-hamming-distortion",
+   "ids/error-correcting-codes#def-hamming-distance"
+  ],
+  [
+   "ids/lossy-compression#def-hamming-distortion",
+   "ids/lossy-compression#def-distortion-measure"
+  ],
+  [
+   "ids/lossy-compression#def-hamming-distortion",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/lossy-compression#def-hamming-distortion",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/lossy-compression#def-lossy-code",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/lossy-compression#def-lossy-code-distortion",
+   "ids/lossy-compression#def-distortion-measure"
+  ],
+  [
+   "ids/lossy-compression#def-lossy-code-distortion",
+   "ids/lossy-compression#def-lossy-code"
+  ],
+  [
+   "ids/lossy-compression#def-lossy-code-distortion",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/lossy-compression#def-lossy-code-distortion",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/lossy-compression#def-rate-distortion-function",
+   "ids/lossy-compression#def-distortion-measure"
+  ],
+  [
+   "ids/lossy-compression#def-rate-distortion-function",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/lossy-compression#def-rate-distortion-function",
+   "mds/algebra-basics#def-minimum"
+  ],
+  [
+   "ids/lossy-compression#def-rate-distortion-function",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/lossy-compression#def-rate-distortion-function",
+   "pds/random-variables#def-cond-pmf"
+  ],
+  [
+   "ids/lossy-compression#def-rate-distortion-function",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "ids/lossy-compression#def-distortion-measure"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "ids/lossy-compression#def-lossy-code"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "ids/lossy-compression#def-lossy-code-distortion"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "ids/random-codes#def-information-density"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "mds/algebra-convexity#def-chord"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "pds/notation#def-random"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/lossy-compression#lem-random-lossy-code",
+   "vcods/optimization-convexity#def-convex-function"
+  ],
+  [
+   "ids/lossy-compression#lem-rate-distortion-convex",
+   "ids/chain-rules#def-conditional-mutual-information"
+  ],
+  [
+   "ids/lossy-compression#lem-rate-distortion-convex",
+   "ids/chain-rules#thm-conditional-mutual-information-nonnegative"
+  ],
+  [
+   "ids/lossy-compression#lem-rate-distortion-convex",
+   "ids/chain-rules#thm-mutual-information-chain-rule"
+  ],
+  [
+   "ids/lossy-compression#lem-rate-distortion-convex",
+   "ids/lossy-compression#def-distortion-measure"
+  ],
+  [
+   "ids/lossy-compression#lem-rate-distortion-convex",
+   "ids/lossy-compression#def-rate-distortion-function"
+  ],
+  [
+   "ids/lossy-compression#lem-rate-distortion-convex",
+   "mds/algebra-basics#def-minimum"
+  ],
+  [
+   "ids/lossy-compression#lem-rate-distortion-convex",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/lossy-compression#lem-rate-distortion-convex",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/lossy-compression#lem-rate-distortion-convex",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/lossy-compression#lem-rate-distortion-convex",
+   "vcods/optimization-convexity#def-convex-function"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "ids/channel-capacity#def-binary-entropy"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "ids/channel-capacity#def-binary-symmetric-channel"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "ids/entropy#def-conditional-entropy"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "ids/lossy-compression#def-hamming-distortion"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "ids/lossy-compression#def-rate-distortion-function"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "ids/mutual-information#cor-conditioning-reduces-entropy"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "ids/mutual-information#thm-mutual-information-reduction"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "pds/distributions#def-bernoulli"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/lossy-compression#thm-binary-rate-distortion",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "ids/chain-rules#thm-entropy-chain-rule-n"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "ids/entropy#def-conditional-entropy"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "ids/lossy-compression#def-distortion-measure"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "ids/lossy-compression#def-lossy-code"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "ids/lossy-compression#def-lossy-code-distortion"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "ids/lossy-compression#def-rate-distortion-function"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "ids/lossy-compression#lem-rate-distortion-convex"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "ids/mutual-information#cor-conditioning-reduces-entropy"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "ids/mutual-information#thm-entropy-at-most-log-values"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "mds/algebra-basics#def-minimum"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/lossy-compression#thm-lossy-code-size",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "ids/lossy-compression#def-distortion-measure"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "ids/lossy-compression#def-lossy-code"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "ids/lossy-compression#def-lossy-code-distortion"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "ids/lossy-compression#def-rate-distortion-function"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "ids/lossy-compression#lem-random-lossy-code"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "ids/random-codes#def-information-density"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "ids/random-codes#prp-mean-information-density"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "mds/algebra-basics#def-minimum"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "pds/limit-theorems#thm-wlln"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/lossy-compression#thm-rate-distortion",
+   "pds/random-variables#def-realization"
   ],
   [
    "ids/maximum-entropy#cor-maximum-entropy",

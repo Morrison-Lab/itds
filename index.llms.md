@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 11:20:17 (PST)
+Last modified: 2026-12-23 13:48:55 (PST)
 
 ## Welcome
 
@@ -35,6 +35,7 @@ A planned topic still to come is [channel codes](channel-capacity.llms.md#def-ch
 - [Channel capacity](channel-capacity.llms.md): [discrete memoryless channels](channel-capacity.llms.md#def-channel), the [capacity](channel-capacity.llms.md#def-channel-capacity) of the [binary symmetric channel](channel-capacity.llms.md#def-binary-symmetric-channel) and the [binary erasure channel](channel-capacity.llms.md#def-binary-erasure-channel), and the noisy-channel coding theorem
 - [Random codes](random-codes.llms.md): a proof that some code sends at any [rate](channel-capacity.llms.md#def-code-rate) below [capacity](channel-capacity.llms.md#def-channel-capacity) with as few errors as we like
 - [Gaussian channels](gaussian-channel.llms.md): how many [bits](entropy.llms.md#def-bit) get through [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) noise, and how much more power each extra bit needs
+- [Lossy compression](lossy-compression.llms.md): how few [bits](entropy.llms.md#def-bit) a copy needs when some mistakes are allowed
 - [Error-correcting codes](error-correcting-codes.llms.md): [Hamming distance](error-correcting-codes.llms.md#def-hamming-distance), the Hamming and [Reed–Solomon codes](error-correcting-codes.llms.md#def-reed-solomon-code), and how [locally decodable codes](error-correcting-codes.llms.md#def-locally-decodable) lead to hardness amplification and the PCP theorem
 - [Perfect secrecy](perfect-secrecy.llms.md): how much a ciphertext can reveal about a message, and how much key a cipher needs to reveal nothing
 - [Reed–Solomon codes and list decoding](reed-solomon-codes.llms.md): how a decoder can return a short list of messages when too many symbols are corrupted to single one out
