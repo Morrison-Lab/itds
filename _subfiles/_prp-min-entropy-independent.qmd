@@ -1,15 +1,31 @@
 :::{#prp-min-entropy-independent}
 #### The min-entropies of independent variables add
 
-If $X$ and $Y$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv),
+If $\Rvar$ and $\fnRvar$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv),
 then the [min-entropy](#def-min-entropy) of the pair is the sum of their min-entropies:
 
-$$\renyientropyf{\infty}{X, Y} = \renyientropyf{\infty}{X} + \renyientropyf{\infty}{Y}.$$ {#eq-prp-min-entropy-independent}
+$$\renyientropyf{\infty}{\Rvar, \fnRvar} = \renyientropyf{\infty}{\Rvar} + \renyientropyf{\infty}{\fnRvar}.$$ {#eq-prp-min-entropy-independent}
 
 :::
 
 ::: proof
 
-See @sol-min-entropy-independent. <!-- check-solution-citations: allow -->
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a pair is a product of two factors that are at least zero,
+one that depends only on $\rvar$ and one that depends only on $\fnrvar$,
+so each factor can be made as large as possible separately:
+
+$$
+\ba
+\max_{\rvar, \fnrvar} \Pf{\Rvar = \rvar, \fnRvar = \fnrvar}
+&= \max_{\rvar, \fnrvar} \sb{\Pf{\Rvar = \rvar} \, \Pf{\fnRvar = \fnrvar}} && \text{(independence)} \\
+&= \sb{\max_\rvar \Pf{\Rvar = \rvar}} \sb{\max_\fnrvar \Pf{\fnRvar = \fnrvar}}. && \text{(separate factors)}
+\ea
+$$ {#eq-prp-min-entropy-independent-proof}
+
+Take $-\log$ of both sides.
+The left side becomes $\renyientropyf{\infty}{\Rvar, \fnRvar}$,
+and the logarithm of the product on the right is a sum of two logarithms,
+which gives $\renyientropyf{\infty}{\Rvar} + \renyientropyf{\infty}{\fnRvar}$.
+@sol-min-entropy-independent reaches the same result from a most probable value of each variable. <!-- check-solution-citations: allow -->
 
 :::
