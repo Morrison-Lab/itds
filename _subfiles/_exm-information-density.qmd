@@ -18,7 +18,7 @@ i(x; y) =
 \end{cases}
 $$ {#eq-exm-information-density}
 
-The density is positive for an output that matches the [input](channel-capacity.qmd#def-channel).
-The density is negative, and larger in size, for an output that differs.
+The [information density](#def-information-density) is positive for an output that matches the [input](channel-capacity.qmd#def-channel).
+It is negative, and larger in size, for an output that differs.
 
 :::

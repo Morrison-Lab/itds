@@ -1,7 +1,7 @@
 ::: {#rem-channel-coding-meaning}
 #### Reliable communication at a positive rate
 
-@exm-repetition-code makes fewer decoding mistakes at the cost of a lower [rate](#def-code-rate),
+@exm-repetition-code makes fewer decoding mistakes, at a smaller [rate](#def-code-rate),
 and repetition alone drives the chance of a mistake to $0$ only as the rate falls to $0$.
 @thm-channel-coding says that this trade-off is not forced:
 over the channel of @exm-bsc-capacity,
