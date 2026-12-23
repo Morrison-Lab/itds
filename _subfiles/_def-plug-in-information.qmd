@@ -1,14 +1,11 @@
 :::{#def-plug-in-information}
 #### Plug-in estimate of mutual information
 
-<!-- check-literal-math-letters: ignore-file -->
-<!-- letters: I-hat is the plug-in estimate. No macro names it. -->
-
-Let $\hp(\predvar, \outvar)$ be the [share](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of the $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with $\Predvar = \predvar$ and $\Outvar = \outvar$,
-and let $\hp(\predvar)$ and $\hp(\outvar)$ be the shares with $\Predvar = \predvar$ and with $\Outvar = \outvar$.
+Let $\ep(\predvar, \outvar)$ be the [share](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of the $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with $\Predvar = \predvar$ and $\Outvar = \outvar$,
+and let $\ep(\predvar)$ and $\ep(\outvar)$ be the shares with $\Predvar = \predvar$ and with $\Outvar = \outvar$.
 The **plug-in [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate)** of the [mutual information](mutual-information.qmd#def-mutual-information) between $\Predvar$ and $\Outvar$ uses these shares as if they were the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 
-$$\hat{I} \eqdef \sum_{\predvar, \outvar} \hp(\predvar, \outvar) \log_2 \frac{\hp(\predvar, \outvar)}{\hp(\predvar) \, \hp(\outvar)}.$$ {#eq-plug-in-information}
+$$\est{\mutinfo} \eqdef \sum_{\predvar, \outvar} \ep(\predvar, \outvar) \log_2 \frac{\ep(\predvar, \outvar)}{\ep(\predvar) \, \ep(\outvar)}.$$ {#eq-plug-in-information}
 
 The sum runs over the [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) that the data set contains.
 

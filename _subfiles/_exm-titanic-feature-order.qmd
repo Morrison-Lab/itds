@@ -92,8 +92,8 @@ legend(
 par(old_par)
 ```
 
-What each fact adds to the ones before it about survival on the Titanic,
-so cabin type has a different length in each bar.
+What each fact adds to the ones before it about survival on the Titanic.
+Cabin type adds $0.056$ [bits](entropy.qmd#def-bit) after sex and $0.071$ after age.
 :::
 
 :::
