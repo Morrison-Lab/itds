@@ -1,5 +1,5 @@
 :::{#exm-rate-distortion-function}
-#### No mistakes, or as many as you like
+#### No digits wrong, or half of them
 
 <!-- no-figure: the example finds the function at two points -->
 
