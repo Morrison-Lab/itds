@@ -1,7 +1,5 @@
 :::{#exm-data-processing-inequality-noisy-copies}
 #### Each extra noisy copy loses information
-<!-- no-figure: the example reports a handful of numbers, with nothing to plot -->
-
 For the chain $X_1 \to X_2 \to X_3$ in @exm-markov-chain-noisy-copies,
 the chunk computes the [mutual information](mutual-information.qmd#def-mutual-information) of $X_1$ with $X_2$ and with $X_3$, in [bits](entropy.qmd#def-bit).
 Each variable is a fair coin.
@@ -19,5 +17,41 @@ c(i_x1_x2 = i_x1_x2, i_x1_x3 = i_x1_x3)
 
 Here $\mutinfof{X_1}{X_3} = `r round(i_x1_x3, 3)`$ bits is below $\mutinfof{X_1}{X_2} = `r round(i_x1_x2, 3)`$ bits
 (@thm-data-processing-inequality).
+
+@fig-data-processing-inequality-noisy-copies continues the chain to ten copies.
+
+::: {#fig-data-processing-inequality-noisy-copies}
+
+```{r}
+#| label: data-processing-inequality-noisy-copies-figure
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Bar chart of bits about the first variable against the number of noisy
+#|   copies, from 0 to 10. The bars fall quickly: 1 bit with no copy, 0.278
+#|   after one, 0.096 after two, 0.034 after three, and almost nothing after
+#|   five.
+n_copies <- 0:10
+differs_prob <- (1 - (1 - 2 * 0.2)^n_copies) / 2
+bits_left <- c(1, 1 - h_coin(flip = differs_prob[-1]))
+old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+barplot(
+  height = bits_left,
+  names.arg = n_copies,
+  col = "#0072B2",
+  ylim = c(0, 1),
+  xlab = "Number of noisy copies in a row",
+  ylab = "Bits about the first variable"
+)
+par(old_par)
+```
+
+The [mutual information](mutual-information.qmd#def-mutual-information) of the first variable with the last one in a chain of noisy copies.
+:::
+
+Each copy keeps less than $0.36$ of the [bits](entropy.qmd#def-bit) before it.
+By @thm-data-processing-inequality, no later copy can have more.
 
 :::
