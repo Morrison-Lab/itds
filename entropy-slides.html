@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 08:39:52 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:02:18 (PST)</p>
 </section><section class="slide level2"><p>This page builds on the definitions of <a href="https://morrison-lab.github.io/pds/entropy.html#sec-entropy">entropy, cross-entropy and Kullback–Leibler divergence</a> in <em><a href="https://morrison-lab.github.io/pds/">Probability for Data Science</a></em>.</p>
 </section><section id="sec-surprisal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Surprisal</h2>
@@ -1055,8 +1055,53 @@ k
 </div>
 <p>The chunk computes <span class="math inline">\({\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}\)</span> as the average of the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> given each value of <span class="math inline">\(Y\)</span>, as in <a href="#/thm-conditional-entropy-average" class="quarto-xref">Theorem&nbsp;9</a> with <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> exchanged. Here <span class="math inline">\({\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = 1.722\)</span> bits, <span class="math inline">\({\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = 0.722\)</span> bits and <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = 1\)</span> bits. So <span class="math inline">\({\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = 1.722\)</span> bits agrees with <span class="math inline">\({\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}}\)</span> (<a href="#/cor-entropy-chain-rule-reversed" class="quarto-xref">Corollary&nbsp;3</a>), and <span class="math inline">\({\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = 0.722\)</span> bits agrees with <span class="math inline">\({\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}\)</span> (<a href="#/cor-conditional-entropy-difference" class="quarto-xref">Corollary&nbsp;4</a>).</p>
 </div>
-</section><section id="sec-entropy-further-pages" class="slide level2" data-number="3"><h2>
-<span class="header-section-number">3</span> Further pages</h2>
+</section><section id="sec-entropy-exercises" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Exercises</h2>
+<div id="exr-surprisal-ace-of-hearts" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Two reports about one card)</strong></span> A card is drawn <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice">at random</a> from a full deck of <span class="math inline">\(52\)</span>. You learn first that it is a heart, and then that it is the ace of hearts.</p>
+<p>How many <a href="#/def-bit">bits</a> of <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> does the second report carry, given the first?</p>
+</div>
+</section><section class="slide level2"><div id="sol-surprisal-ace-of-hearts" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>One heart in thirteen is the ace. So in <a href="#/def-bit">bits</a> the second report carries the <a href="#/def-conditional-surprisal">conditional surprisal</a></p>
+<p><span id="eq-sol-surprisal-ace-of-hearts-2"><span class="math display">\[{\mathbb{s}\mathopen{}\left(\text{ace} \mid\text{heart}\right)\mathclose{}} = \log_2 13 \approx 3.70. \tag{61}\]</span></span></p>
+<p>One card in four is a heart, so the first report carries the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a></p>
+<p><span id="eq-sol-surprisal-ace-of-hearts"><span class="math display">\[{\mathbb{s}\mathopen{}\left(\text{heart}\right)\mathclose{}} = \log_2 4 = 2. \tag{62}\]</span></span></p>
+<p>By <a href="#/thm-surprisal-chain-rule" class="quarto-xref">Theorem&nbsp;7</a> the two add up to the surprisal of the whole card:</p>
+<p><span id="eq-sol-surprisal-ace-of-hearts-3"><span class="math display">\[{\mathbb{s}\mathopen{}\left(\text{heart}, \text{ace}\right)\mathclose{}} = \log_2 4 + \log_2 13 = \log_2 52 \approx 5.70. \tag{63}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-perplexity-three-values" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Perplexity of a three-valued variable)</strong></span> A <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> takes three <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">values</a>, with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(1/2\)</span>, <span class="math inline">\(1/4\)</span>, and <span class="math inline">\(1/4\)</span>.</p>
+<p>What is the <a href="#/def-perplexity">perplexity</a> of <span class="math inline">\(X\)</span>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-perplexity-three-values" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> in <a href="#/def-bit">bits</a> is</p>
+<p><span id="eq-sol-perplexity-three-values"><span class="math display">\[
+\begin{aligned}
+{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
+&amp;= \tfrac{1}{2} \log_2 2 + \tfrac{1}{4} \log_2 4 + \tfrac{1}{4} \log_2 4 \\
+&amp;= \tfrac{1}{2} + \tfrac{1}{2} + \tfrac{1}{2} \\
+&amp;= 1.5,
+\end{aligned}
+\tag{64}\]</span></span></p>
+<p>so the <a href="#/def-perplexity">perplexity</a> is <span class="math inline">\(2^{1.5} \approx 2.83\)</span>. It is a little under <span class="math inline">\(3\)</span>, the perplexity of three equally likely <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">values</a> (<a href="#/exm-perplexity-uniform" class="quarto-xref">Example&nbsp;8</a>).</p>
+</div>
+</section><section class="slide level2"><div id="exr-conditional-entropy-parity" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (A number and its parity)</strong></span> Let <span class="math inline">\(X\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a> on <span class="math inline">\({\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}\)</span>, and let <span class="math inline">\(Y\)</span> be <span class="math inline">\(1\)</span> if <span class="math inline">\(X\)</span> is odd and <span class="math inline">\(0\)</span> if it is even.</p>
+<p>Find the <a href="#/def-conditional-entropy">conditional entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}}\)</span> in <a href="#/def-bit">bits</a>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-conditional-entropy-parity" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>Given <span class="math inline">\(Y\)</span>, two values of <span class="math inline">\(X\)</span> are left, and they are equally likely. So <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\mid Y= y\right)\mathclose{}} = \log_2 2 = 1\)</span> for both values <span class="math inline">\(y\)</span>, and by <a href="#/thm-conditional-entropy-average" class="quarto-xref">Theorem&nbsp;9</a> the <a href="#/def-conditional-entropy">conditional entropy</a> is their average:</p>
+<p><span id="eq-sol-conditional-entropy-parity"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}} = 1 \text{ bit}. \tag{65}\]</span></span></p>
+<p>The chain rule checks this number. Given <span class="math inline">\(X\)</span>, the parity <span class="math inline">\(Y\)</span> is certain, so <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\mid X\right)\mathclose{}} = 0\)</span>. Then the two orders of the chain rule (<a href="#/thm-entropy-chain-rule" class="quarto-xref">Theorem&nbsp;10</a> and <a href="#/cor-entropy-chain-rule-reversed" class="quarto-xref">Corollary&nbsp;3</a>) agree on the <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pair</a>:</p>
+<p><span id="eq-sol-conditional-entropy-parity-2"><span class="math display">\[
+\begin{aligned}
+{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\mid X\right)\mathclose{}} &amp;= 2 + 0 = 2, \\
+{\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}} &amp;= 1 + 1 = 2.
+\end{aligned}
+\tag{66}\]</span></span></p>
+</div>
+</section><section id="sec-entropy-further-pages" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Further pages</h2>
 <!-- no-figure: a pointer to other pages -->
 <p>The next page covers <a href="./mutual-information.html#def-mutual-information">mutual information</a>. The page after it covers <a href="./chain-rules.html#sec-chain-rules">chain rules</a>.</p>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>

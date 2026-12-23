@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 08:39:52 (PST)
+Last modified: 2026-12-23 09:02:18 (PST)
 
 ## 1 Codes
 
@@ -179,6 +179,41 @@ Last modified: 2026-12-23 08:39:52 (PST)
 > *Remark 4* (Why models are fit by minimizing cross-entropy). Fitting a classifier by minimizing [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) chooses the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $q$ the model assigns so that a code built for $q$ would spend as few [bits](entropy.llms.md#def-bit) as possible on the observed labels. By [Remark 3](#rem-cross-entropy-wrong-code), that pushes $q$ toward the probabilities the labels came from.
 >
 > For a single labeled example, let $e$ put all its mass on the observed label. Then ${\mathbb{H}\mathopen{}\left(e\right)\mathclose{}} = 0$ ([as for a coin that always lands heads](https://morrison-lab.github.io/pds/entropy.html#exm-entropy-coin)), so the example’s cross-entropy ${\mathbb{H}\mathopen{}\left(e, q\right)\mathclose{}}$ equals ${{D_{\mathrm{KL}}}\mathopen{}\left(e \,\Vert\, q\right)\mathclose{}}$: every [bit](entropy.llms.md#def-bit) it reports is a wasted one.
+
+## 4 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (Three codewords)** A [binary code](#def-code) gives three values the codewords $0$, $01$, and $10$.
+>
+> Is it [uniquely decodable](#def-uniquely-decodable)?
+
+> **NOTE:**
+>
+> *Solution 1*. No, it is not [uniquely decodable](#def-uniquely-decodable). The [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) $010$ splits into codewords in two ways: as $0$ then $10$, and as $01$ then $0$.
+
+> **NOTE:**
+>
+> **Exercise 2 (Bits wasted by a code for another source)** Three [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) have [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(1/2, 1/4, 1/4)$. A [binary code](#def-code) built for the probabilities $(1/4, 1/4, 1/2)$ gives them codewords of lengths $(2, 2, 1)$.
+>
+> How many [bits](entropy.llms.md#def-bit) per value does this [code](#def-code) waste, compared with a code whose lengths are the [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of the true probabilities?
+
+> **NOTE:**
+>
+> *Solution 2*. Under the true [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) this [code](#def-code) has [expected length](#def-expected-length)
+>
+> $$\tfrac{1}{2} \cdot 2 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 1 = 1.75. \tag{12}$$
+>
+> The [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of the true probabilities are $1$, $2$, and $2$ [bits](entropy.llms.md#def-bit), and a code with those lengths has expected length
+>
+> $$\tfrac{1}{2} \cdot 1 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 2 = 1.5. \tag{13}$$
+>
+> So the code wastes $0.25$ bits per value. [Theorem 4](#thm-cross-entropy-decomposition) says that the waste is a [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), from the true probabilities to the ones that fit the code:
+>
+> $$\tfrac{1}{2} \log_2 \frac{1/2}{1/4} + \tfrac{1}{4} \log_2 \frac{1/4}{1/4} + \tfrac{1}{4} \log_2 \frac{1/4}{1/2}
+> = \tfrac{1}{2} + 0 - \tfrac{1}{4}
+> = 0.25.
+> \tag{14}$$
 
 ## References
 

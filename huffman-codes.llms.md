@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 08:39:52 (PST)
+Last modified: 2026-12-23 09:02:18 (PST)
 
 [Source coding](source-coding.llms.md) shows that the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a source is the least average length of a [code](source-coding.llms.md#def-code) for it, up to one [bit](entropy.llms.md#def-bit). This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.
 
@@ -320,6 +320,61 @@ Last modified: 2026-12-23 08:39:52 (PST)
 > ```
 >
 > The expected length is $2.2$ [bit](entropy.llms.md#def-bit)s. It lies between the entropy, $2.122$ bits, and the entropy plus one bit, $3.122$ bits, as [Theorem 5](#thm-huffman-entropy-bound) says.
+
+## 4 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (Four codeword lengths)** Does any [prefix code](#def-prefix-code) on four values have [codeword lengths](source-coding.llms.md#def-code) $1$, $2$, $2$, and $3$?
+
+> **NOTE:**
+>
+> *Solution 1*. No [prefix code](#def-prefix-code) has these lengths. By [Theorem 1](#thm-kraft-inequality) the sum below would have to be at most $1$, and it is not:
+>
+> $$\tfrac{1}{2} + \tfrac{1}{4} + \tfrac{1}{4} + \tfrac{1}{8} = \tfrac{9}{8} > 1. \tag{7}$$
+
+> **NOTE:**
+>
+> **Exercise 2 (A four-valued source)** Four [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) have [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$, $0.25$, $0.15$, and $0.1$.
+>
+> What is the [expected length](source-coding.llms.md#def-expected-length) of a [Huffman code](#def-huffman-code) for them?
+
+> **NOTE:**
+>
+> *Solution 2*. As [Definition 2](#def-huffman-code) says, merge the two smallest numbers at each step:
+>
+> 1.  $0.15$ and $0.1$ merge into $0.25$.
+> 2.  $0.25$ and the new $0.25$ merge into $0.5$.
+> 3.  $0.5$ and the new $0.5$ merge into $1$.
+>
+> The value with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ joins in the last step only, so its codeword has one digit. The value with probability $0.25$ joins in the last two steps, so its codeword has two digits, and the other two values join in all three. One [Huffman code](#def-huffman-code) is $0$, $10$, $110$, $111$. Its [expected length](source-coding.llms.md#def-expected-length) in [bits](entropy.llms.md#def-bit) is
+>
+> $$0.5 \cdot 1 + 0.25 \cdot 2 + 0.15 \cdot 3 + 0.1 \cdot 3 = 1.75. \tag{8}$$
+>
+> The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is about $1.743$ bits, so the [code](source-coding.llms.md#def-code) is within one bit of it, as [Theorem 5](#thm-huffman-entropy-bound) promises.
+
+> **NOTE:**
+>
+> **Exercise 3 (Coding two values at a time)** A coin lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$, and its flips are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+>
+> How many [bits](entropy.llms.md#def-bit) per flip does a [Huffman code](#def-huffman-code) for [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of flips use?
+
+> **NOTE:**
+>
+> *Solution 3*. The four [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) have [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)
+>
+> - heads, heads: $0.9 \cdot 0.9 = 0.81$
+> - heads, tails: $0.9 \cdot 0.1 = 0.09$
+> - tails, heads: $0.1 \cdot 0.9 = 0.09$
+> - tails, tails: $0.1 \cdot 0.1 = 0.01$
+>
+> The [Huffman code](#def-huffman-code) merges the pair of tails with one of the $0.09$ pairs, then the result with the other, and then with the pair of heads. The codewords have lengths $1$, $2$, $3$, and $3$, so the [expected length](source-coding.llms.md#def-expected-length) is
+>
+> $$0.81 \cdot 1 + 0.09 \cdot 2 + 0.09 \cdot 3 + 0.01 \cdot 3 = 1.29 \tag{9}$$
+>
+> [bits](entropy.llms.md#def-bit) per pair, which is $0.645$ bits per flip.
+>
+> A Huffman code for one flip at a time needs a whole bit for each, because no codeword is shorter than one digit. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is about $0.469$ bits per flip, so coding in pairs cuts the waste from $0.531$ to $0.176$ bits per flip.
 
 ## References
 

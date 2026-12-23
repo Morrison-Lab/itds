@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 08:39:52 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:02:18 (PST)</p>
 </section><section class="slide level2"><p><a href="./source-coding.html">Source coding</a> shows that the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of a source is the least average length of a <a href="./source-coding.html#def-code">code</a> for it, up to one <a href="./entropy.html#def-bit">bit</a>. This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.</p>
 </section><section id="sec-prefix-codes" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Prefix codes</h2>
@@ -606,6 +606,54 @@ Figure&nbsp;1: The <a href="#/def-huffman-code">Huffman code</a> of this example
 </div>
 </div>
 <p>The expected length is <span class="math inline">\(2.2\)</span> <a href="./entropy.html#def-bit">bit</a>s. It lies between the entropy, <span class="math inline">\(2.122\)</span> bits, and the entropy plus one bit, <span class="math inline">\(3.122\)</span> bits, as <a href="#/thm-huffman-entropy-bound" class="quarto-xref">Theorem&nbsp;5</a> says.</p>
+</div>
+</section><section id="sec-huffman-codes-exercises" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Exercises</h2>
+<div id="exr-kraft-four-lengths" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Four codeword lengths)</strong></span> Does any <a href="#/def-prefix-code">prefix code</a> on four values have <a href="./source-coding.html#def-code">codeword lengths</a> <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(3\)</span>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-kraft-four-lengths" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>No <a href="#/def-prefix-code">prefix code</a> has these lengths. By <a href="#/thm-kraft-inequality" class="quarto-xref">Theorem&nbsp;1</a> the sum below would have to be at most <span class="math inline">\(1\)</span>, and it is not:</p>
+<p><span id="eq-sol-kraft-four-lengths"><span class="math display">\[\tfrac{1}{2} + \tfrac{1}{4} + \tfrac{1}{4} + \tfrac{1}{8} = \tfrac{9}{8} &gt; 1. \tag{7}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-huffman-by-hand" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (A four-valued source)</strong></span> Four <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">values</a> have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(0.5\)</span>, <span class="math inline">\(0.25\)</span>, <span class="math inline">\(0.15\)</span>, and <span class="math inline">\(0.1\)</span>.</p>
+<p>What is the <a href="./source-coding.html#def-expected-length">expected length</a> of a <a href="#/def-huffman-code">Huffman code</a> for them?</p>
+</div>
+</section><section class="slide level2 scrollable"><div id="sol-huffman-by-hand" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>As <a href="#/def-huffman-code" class="quarto-xref">Definition&nbsp;2</a> says, merge the two smallest numbers at each step:</p>
+<ol type="1">
+<li>
+<span class="math inline">\(0.15\)</span> and <span class="math inline">\(0.1\)</span> merge into <span class="math inline">\(0.25\)</span>.</li>
+<li>
+<span class="math inline">\(0.25\)</span> and the new <span class="math inline">\(0.25\)</span> merge into <span class="math inline">\(0.5\)</span>.</li>
+<li>
+<span class="math inline">\(0.5\)</span> and the new <span class="math inline">\(0.5\)</span> merge into <span class="math inline">\(1\)</span>.</li>
+</ol>
+<p>The value with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> joins in the last step only, so its codeword has one digit. The value with probability <span class="math inline">\(0.25\)</span> joins in the last two steps, so its codeword has two digits, and the other two values join in all three. One <a href="#/def-huffman-code">Huffman code</a> is <span class="math inline">\(0\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(110\)</span>, <span class="math inline">\(111\)</span>. Its <a href="./source-coding.html#def-expected-length">expected length</a> in <a href="./entropy.html#def-bit">bits</a> is</p>
+<p><span id="eq-sol-huffman-by-hand"><span class="math display">\[0.5 \cdot 1 + 0.25 \cdot 2 + 0.15 \cdot 3 + 0.1 \cdot 3 = 1.75. \tag{8}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> is about <span class="math inline">\(1.743\)</span> bits, so the <a href="./source-coding.html#def-code">code</a> is within one bit of it, as <a href="#/thm-huffman-entropy-bound" class="quarto-xref">Theorem&nbsp;5</a> promises.</p>
+</div>
+</section><section class="slide level2"><div id="exr-huffman-pairs" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Coding two values at a time)</strong></span> A coin lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span>, and its flips are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>.</p>
+<p>How many <a href="./entropy.html#def-bit">bits</a> per flip does a <a href="#/def-huffman-code">Huffman code</a> for <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pairs</a> of flips use?</p>
+</div>
+</section><section class="slide level2"><div id="sol-huffman-pairs" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>The four <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pairs</a> have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a></p>
+<ul>
+<li>heads, heads: <span class="math inline">\(0.9 \cdot 0.9 = 0.81\)</span>
+</li>
+<li>heads, tails: <span class="math inline">\(0.9 \cdot 0.1 = 0.09\)</span>
+</li>
+<li>tails, heads: <span class="math inline">\(0.1 \cdot 0.9 = 0.09\)</span>
+</li>
+<li>tails, tails: <span class="math inline">\(0.1 \cdot 0.1 = 0.01\)</span>
+</li>
+</ul>
+<p>The <a href="#/def-huffman-code">Huffman code</a> merges the pair of tails with one of the <span class="math inline">\(0.09\)</span> pairs, then the result with the other, and then with the pair of heads. The codewords have lengths <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, and <span class="math inline">\(3\)</span>, so the <a href="./source-coding.html#def-expected-length">expected length</a> is</p>
+<p><span id="eq-sol-huffman-pairs"><span class="math display">\[0.81 \cdot 1 + 0.09 \cdot 2 + 0.09 \cdot 3 + 0.01 \cdot 3 = 1.29 \tag{9}\]</span></span></p>
+<p><a href="./entropy.html#def-bit">bits</a> per pair, which is <span class="math inline">\(0.645\)</span> bits per flip.</p>
+<p>A Huffman code for one flip at a time needs a whole bit for each, because no codeword is shorter than one digit. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> is about <span class="math inline">\(0.469\)</span> bits per flip, so coding in pairs cuts the waste from <span class="math inline">\(0.531\)</span> to <span class="math inline">\(0.176\)</span> bits per flip.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">

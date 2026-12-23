@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 08:39:52 (PST)
+Last modified: 2026-12-23 09:02:18 (PST)
 
 A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mutual information](mutual-information.llms.md#def-mutual-information) says exactly how much the ciphertext can reveal, and so how much key a cipher needs.
 
@@ -107,6 +107,38 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 > **NOTE:**
 >
 > *Remark 1* (Source of the definition and the theorem). [Perfect secrecy](#def-perfect-secrecy) and the [theorem on the key](#thm-perfect-secrecy-key-entropy) are from ([Shannon 1949](#ref-shannon1949communication)). The proof above uses only the [chain rule](entropy.llms.md#thm-entropy-chain-rule) and [conditioning reduces entropy](mutual-information.llms.md#cor-conditioning-reduces-entropy), both of which are results about [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+
+## 2 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (A key shorter than the message)** A message is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on the $2^8$ [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of eight binary digits. The key is a string of four binary digits.
+>
+> Can the cipher have [perfect secrecy](#def-perfect-secrecy)?
+
+> **NOTE:**
+>
+> *Solution 1*. No, the key is too short for [perfect secrecy](#def-perfect-secrecy). The message has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\log_2 2^8 = 8$ [bits](entropy.llms.md#def-bit). A key with at most $2^4$ values has entropy at most $\log_2 2^4 = 4$ bits. [Theorem 1](#thm-perfect-secrecy-key-entropy) says that perfect secrecy needs a key with at least the entropy of the message.
+
+> **NOTE:**
+>
+> **Exercise 2 (One pad for two messages)** A sender enciphers two messages with the same key. The two messages and the key are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $100$ binary digits, each [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set). Each ciphertext is the bitwise exclusive or of its message and the key.
+>
+> How many [bits](entropy.llms.md#def-bit) of [mutual information](mutual-information.llms.md#def-mutual-information) do the two ciphertexts share with the two messages?
+
+> **NOTE:**
+>
+> *Solution 2*. The ciphertexts share $100$ [bits](entropy.llms.md#def-bit) with the messages.
+>
+> For a known key, the $2^{200}$ possible [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of messages give $2^{200}$ different pairs of ciphertexts. So the pair of ciphertexts is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) whatever the key is, and its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $200$ bits.
+>
+> For known messages, each key gives a different pair of ciphertexts. So the [conditional entropy](entropy.llms.md#def-conditional-entropy) of the ciphertexts given the messages is the entropy of the key, which is $100$ bits.
+>
+> By [the entropy form of mutual information](mutual-information.llms.md#thm-mutual-information-reduction), the [mutual information](mutual-information.llms.md#def-mutual-information) is the difference:
+>
+> $$200 - 100 = 100 \text{ bits}. \tag{8}$$
+>
+> An eavesdropper can see where the bits come from: the key cancels in the exclusive or of the two ciphertexts, which leaves the exclusive or of the two messages.
 
 ## References
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 08:39:52 (PST)
+Last modified: 2026-12-23 09:02:18 (PST)
 
 An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and [Reed–Solomon codes](#def-reed-solomon-code), and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.
 
@@ -316,6 +316,32 @@ Complexity theory uses codes that can be decoded by reading only a few symbols o
 > **NOTE:**
 >
 > *Remark 5* (Codes in the PCP theorem). The PCP [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) says that every statement in NP has a proof that a randomized verifier can check by reading a constant number of its [bits](entropy.llms.md#def-bit) and flipping only ${O\mathopen{}\left(\log n\right)\mathclose{}}$ coins, where $n$ counts the symbols in the statement. If the statement is true, some proof makes the verifier accept with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 1; if it is false, every proof makes the verifier reject with probability at least $1/2$. Arora and Barak ([2009, chap. 11](#ref-arora2009computational)) prove a weaker version, in which the verifier flips polynomially many coins, by writing the proof in the [Hadamard code](#def-hadamard-code). The verifier then tests a few positions, picked by coin flips, of the encoded proof, in the spirit of [Theorem 5](#thm-hadamard-local-decoding), instead of reading all of it. They prove the full result in chapter 22.
+
+## 5 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (A code with minimum distance five)** A [block code](#def-block-code) has [minimum distance](#def-hamming-distance) $5$.
+>
+> How many changed symbols can a decoder always correct?
+
+> **NOTE:**
+>
+> *Solution 1*. Two. By [Theorem 1](#thm-distance-corrects-errors), decoding to the nearest codeword corrects every pattern of up to $\mathopen{}\left\lfloor(5 - 1)/2\right\rfloor\mathclose{} = 2$ changed symbols.
+>
+> It cannot always correct three. Two codewords at the [minimum distance](#def-hamming-distance) differ in five positions, so changing three of those five in one codeword gives a [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) that is three positions from the word sent and only two from the other, and the decoder picks the wrong one.
+
+> **NOTE:**
+>
+> **Exercise 2 (One parity digit)** A [code](#def-block-code) sends three binary digits followed by their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) modulo $2$.
+>
+> What is its [minimum distance](#def-hamming-distance)?
+
+> **NOTE:**
+>
+> *Solution 2*. The [minimum distance](#def-hamming-distance) is $2$. The codewords are the [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of four binary digits whose [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) modulo $2$ is $0$, which is a [linear code](#def-linear-code) with [parity-check matrix](#def-linear-code) $(1 \; 1 \; 1 \; 1)$. By [Remark 2](#rem-linear-code-weight) its minimum distance is the smallest [weight](#def-weight) of a nonzero codeword. A string with one $1$ has sum $1$, so it is not a codeword, and $1100$ is a codeword with weight $2$.
+>
+> By [Theorem 1](#thm-distance-corrects-errors) the receiver detects any single changed digit. The receiver cannot correct the change: the string $1000$ is one digit away from the codewords $0000$, $1100$, $1010$, and $1001$.
 
 ## References
 

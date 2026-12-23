@@ -328,7 +328,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 08:39:52 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:02:18 (PST)</p>
 </section><section class="slide level2"><p>A cipher hides a message from an eavesdropper who sees only the ciphertext. <a href="./mutual-information.html#def-mutual-information">Mutual information</a> says exactly how much the ciphertext can reveal, and so how much key a cipher needs.</p>
 </section><section id="sec-perfect-secrecy" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Perfect secrecy</h2>
@@ -396,6 +396,27 @@
 </div>
 </section><section class="slide level2"><div id="rem-perfect-secrecy-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Source of the definition and the theorem). </span><a href="#/def-perfect-secrecy">Perfect secrecy</a> and the <a href="#/thm-perfect-secrecy-key-entropy">theorem on the key</a> are from <span class="citation" data-cites="shannon1949communication">(<a href="#/references" role="doc-biblioref" onclick="">Shannon 1949</a>)</span>. The proof above uses only the <a href="./entropy.html#thm-entropy-chain-rule">chain rule</a> and <a href="./mutual-information.html#cor-conditioning-reduces-entropy">conditioning reduces entropy</a>, both of which are results about <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>.</p>
+</div>
+</section><section id="sec-perfect-secrecy-exercises" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Exercises</h2>
+<div id="exr-short-key" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (A key shorter than the message)</strong></span> A message is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a> on the <span class="math inline">\(2^8\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string">strings</a> of eight binary digits. The key is a string of four binary digits.</p>
+<p>Can the cipher have <a href="#/def-perfect-secrecy">perfect secrecy</a>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-short-key" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>No, the key is too short for <a href="#/def-perfect-secrecy">perfect secrecy</a>. The message has <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> <span class="math inline">\(\log_2 2^8 = 8\)</span> <a href="./entropy.html#def-bit">bits</a>. A key with at most <span class="math inline">\(2^4\)</span> values has entropy at most <span class="math inline">\(\log_2 2^4 = 4\)</span> bits. <a href="#/thm-perfect-secrecy-key-entropy" class="quarto-xref">Theorem&nbsp;1</a> says that perfect secrecy needs a key with at least the entropy of the message.</p>
+</div>
+</section><section class="slide level2"><div id="exr-pad-used-twice" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (One pad for two messages)</strong></span> A sender enciphers two messages with the same key. The two messages and the key are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string">strings</a> of <span class="math inline">\(100\)</span> binary digits, each <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a>. Each ciphertext is the bitwise exclusive or of its message and the key.</p>
+<p>How many <a href="./entropy.html#def-bit">bits</a> of <a href="./mutual-information.html#def-mutual-information">mutual information</a> do the two ciphertexts share with the two messages?</p>
+</div>
+</section><section class="slide level2"><div id="sol-pad-used-twice" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>The ciphertexts share <span class="math inline">\(100\)</span> <a href="./entropy.html#def-bit">bits</a> with the messages.</p>
+<p>For a known key, the <span class="math inline">\(2^{200}\)</span> possible <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pairs</a> of messages give <span class="math inline">\(2^{200}\)</span> different pairs of ciphertexts. So the pair of ciphertexts is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a> whatever the key is, and its <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> is <span class="math inline">\(200\)</span> bits.</p>
+<p>For known messages, each key gives a different pair of ciphertexts. So the <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> of the ciphertexts given the messages is the entropy of the key, which is <span class="math inline">\(100\)</span> bits.</p>
+<p>By <a href="./mutual-information.html#thm-mutual-information-reduction">the entropy form of mutual information</a>, the <a href="./mutual-information.html#def-mutual-information">mutual information</a> is the difference:</p>
+<p><span id="eq-sol-pad-used-twice"><span class="math display">\[200 - 100 = 100 \text{ bits}. \tag{8}\]</span></span></p>
+<p>An eavesdropper can see where the bits come from: the key cancels in the exclusive or of the two ciphertexts, which leaves the exclusive or of the two messages.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">

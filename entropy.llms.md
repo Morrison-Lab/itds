@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 08:39:52 (PST)
+Last modified: 2026-12-23 09:02:18 (PST)
 
 This page builds on the definitions of [entropy, cross-entropy and Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#sec-entropy) in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
@@ -877,7 +877,69 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > The chunk computes ${\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}$ as the average of the [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) given each value of $Y$, as in [Theorem 9](#thm-conditional-entropy-average) with $X$ and $Y$ exchanged. Here ${\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = 1.722$ bits, ${\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = 0.722$ bits and ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = 1$ bits. So ${\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = 1.722$ bits agrees with ${\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}}$ ([Corollary 3](#cor-entropy-chain-rule-reversed)), and ${\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = 0.722$ bits agrees with ${\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}$ ([Corollary 4](#cor-conditional-entropy-difference)).
 
-## 3 Further pages
+## 3 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (Two reports about one card)** A card is drawn [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from a full deck of $52$. You learn first that it is a heart, and then that it is the ace of hearts.
+>
+> How many [bits](#def-bit) of [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) does the second report carry, given the first?
+
+> **NOTE:**
+>
+> *Solution 1*. One heart in thirteen is the ace. So in [bits](#def-bit) the second report carries the [conditional surprisal](#def-conditional-surprisal)
+>
+> $${\mathbb{s}\mathopen{}\left(\text{ace} \mid\text{heart}\right)\mathclose{}} = \log_2 13 \approx 3.70. \tag{61}$$
+>
+> One card in four is a heart, so the first report carries the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal)
+>
+> $${\mathbb{s}\mathopen{}\left(\text{heart}\right)\mathclose{}} = \log_2 4 = 2. \tag{62}$$
+>
+> By [Theorem 7](#thm-surprisal-chain-rule) the two add up to the surprisal of the whole card:
+>
+> $${\mathbb{s}\mathopen{}\left(\text{heart}, \text{ace}\right)\mathclose{}} = \log_2 4 + \log_2 13 = \log_2 52 \approx 5.70. \tag{63}$$
+
+> **NOTE:**
+>
+> **Exercise 2 (Perplexity of a three-valued variable)** A [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ takes three [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization), with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$, $1/4$, and $1/4$.
+>
+> What is the [perplexity](#def-perplexity) of $X$?
+
+> **NOTE:**
+>
+> *Solution 2*. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) in [bits](#def-bit) is
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
+> &= \tfrac{1}{2} \log_2 2 + \tfrac{1}{4} \log_2 4 + \tfrac{1}{4} \log_2 4 \\
+> &= \tfrac{1}{2} + \tfrac{1}{2} + \tfrac{1}{2} \\
+> &= 1.5,
+> \end{aligned}
+> \tag{64}$$
+>
+> so the [perplexity](#def-perplexity) is $2^{1.5} \approx 2.83$. It is a little under $3$, the perplexity of three equally likely [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) ([Example 8](#exm-perplexity-uniform)).
+
+> **NOTE:**
+>
+> **Exercise 3 (A number and its parity)** Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on ${\mathopen{}\left\{1, 2, 3, 4\right\}\mathclose{}}$, and let $Y$ be $1$ if $X$ is odd and $0$ if it is even.
+>
+> Find the [conditional entropy](#def-conditional-entropy) ${\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}}$ in [bits](#def-bit).
+
+> **NOTE:**
+>
+> *Solution 3*. Given $Y$, two values of $X$ are left, and they are equally likely. So ${\mathbb{H}\mathopen{}\left(X\mid Y= y\right)\mathclose{}} = \log_2 2 = 1$ for both values $y$, and by [Theorem 9](#thm-conditional-entropy-average) the [conditional entropy](#def-conditional-entropy) is their average:
+>
+> $${\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}} = 1 \text{ bit}. \tag{65}$$
+>
+> The chain rule checks this number. Given $X$, the parity $Y$ is certain, so ${\mathbb{H}\mathopen{}\left(Y\mid X\right)\mathclose{}} = 0$. Then the two orders of the chain rule ([Theorem 10](#thm-entropy-chain-rule) and [Corollary 3](#cor-entropy-chain-rule-reversed)) agree on the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair):
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\mid X\right)\mathclose{}} &= 2 + 0 = 2, \\
+> {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}} &= 1 + 1 = 2.
+> \end{aligned}
+> \tag{66}$$
+
+## 4 Further pages
 
 The next page covers [mutual information](mutual-information.llms.md#def-mutual-information). The page after it covers [chain rules](chain-rules.llms.md#sec-chain-rules).
 
