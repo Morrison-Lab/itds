@@ -6,7 +6,7 @@ Let $X_1$ be a fair coin toss, coded $0$ or $1$.
 Let $X_2$ be a noisy copy of $X_1$ that flips it with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$,
 and let $X_3$ be a noisy copy of $X_2$ that flips it with probability $0.2$,
 independently of $X_1$ given $X_2$.
-The chunk computes the [surprisals](#def-surprisal) of the values $(x_1, x_2, x_3) = (0, 0, 1)$, in [bits](#def-bit),
+The chunk computes the [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of the values $(x_1, x_2, x_3) = (0, 0, 1)$, in [bits](#def-bit),
 and compares the [joint surprisal](#def-joint-surprisal) with the sum in @thm-surprisal-chain-rule-n.
 
 ```{r}

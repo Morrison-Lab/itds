@@ -3,7 +3,7 @@
 <!-- no-figure: the example reports a handful of numbers, with nothing to plot -->
 
 For the pair of values in @exm-joint-conditional-surprisal,
-the chunk recomputes the three [surprisals](#def-surprisal) in [bits](#def-bit).
+the chunk recomputes the three [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) in [bits](#def-bit).
 
 ```{r}
 #| code-fold: show
@@ -13,7 +13,7 @@ s_y_given_x <- -log2(0.2)
 c(sum = s_x + s_y_given_x, joint = s_xy)
 ```
 
-The [surprisal](#def-surprisal) of $x = 0$ plus the [conditional surprisal](#def-conditional-surprisal) of $y = 1$ given $x = 0$
+The [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $x = 0$ plus the [conditional surprisal](#def-conditional-surprisal) of $y = 1$ given $x = 0$
 is $`r round(s_x + s_y_given_x, 3)`$ [bits](#def-bit).
 This sum is the [joint surprisal](#def-joint-surprisal) $\surprisalf{0, 1} = `r round(s_xy, 3)`$ bits
 (@thm-surprisal-chain-rule).

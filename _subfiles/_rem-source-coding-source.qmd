@@ -6,7 +6,7 @@ can beat its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entro
 @cover2006elements [sections 5.3 to 5.5] prove each part of @thm-source-coding.
 For part 2, they give each value $x$ with $p(x) > 0$ the length
 $\ell(x) = \lceil -\log_2 p(x) \rceil$,
-its [surprisal](entropy.qmd#def-surprisal) in [bits](entropy.qmd#def-bit) rounded up;
+its [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) in [bits](entropy.qmd#def-bit) rounded up;
 Kraft's condition [@cover2006elements, section 5.2]
 guarantees that there is a code with these lengths.
 

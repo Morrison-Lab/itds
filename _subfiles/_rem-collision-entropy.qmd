@@ -1,7 +1,7 @@
 ::: {#rem-collision-entropy}
 #### Two ways to summarize a random variable by its probabilities
 
-[Entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the [expectation of](https://morrison-lab.github.io/pds/expectation.html#def-expectation) the [surprisal](#def-surprisal) $-\log \Pf{X}$.
+[Entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the [expectation of](https://morrison-lab.github.io/pds/expectation.html#def-expectation) the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) $-\log \Pf{X}$.
 Taking the expectation of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\Pf{X}$ itself summarizes $X$ differently.
 For a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv),
 @thm-expected-probability-collision identifies that expectation with the [collision probability](#def-collision-probability),

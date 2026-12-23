@@ -3,7 +3,7 @@
 
 For a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$
 with $\P(X=x) > 0$,
-the [surprisal](#def-surprisal) in [bits](#def-bit) is
+the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) in [bits](#def-bit) is
 
 $$\surprisalf{x} = \log_{1/2} \P(X=x).$$ {#eq-thm-surprisal-log-half}
 

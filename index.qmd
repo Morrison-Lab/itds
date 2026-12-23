@@ -25,7 +25,7 @@ They are new.
 The pages written so far are:
 
 - [Entropy and mutual information](entropy.qmd):
-  [surprisal](entropy.qmd#def-surprisal), joint and [conditional entropy](entropy.qmd#def-conditional-entropy), mutual information,
+  [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), joint and [conditional entropy](entropy.qmd#def-conditional-entropy), mutual information,
   and the [information gain](entropy.qmd#def-information-gain) of decision trees
 - [Source coding](source-coding.qmd):
   the source coding [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem), and [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) as the cost of coding
