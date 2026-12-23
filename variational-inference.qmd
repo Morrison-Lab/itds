@@ -1,5 +1,7 @@
 ---
 title: "Variational inference"
+home-summary: |
+  how to replace a [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) that is too hard to compute with a simpler stand-in
 format:
   html: default
   revealjs:

@@ -1,5 +1,8 @@
 ---
 title: "Minimum description length"
+home-summary: |
+  how to choose a model by counting the [bits](entropy.qmd#def-bit) that describe the model
+  and the bits that describe the data under it
 format:
   html: default
   revealjs:

@@ -1,5 +1,9 @@
 ---
 title: "Error-correcting codes"
+home-summary: |
+  [Hamming distance](error-correcting-codes.qmd#def-hamming-distance), the Hamming and [Reed--Solomon codes](error-correcting-codes.qmd#def-reed-solomon-code),
+  and how [locally decodable codes](error-correcting-codes.qmd#def-locally-decodable) lead to hardness amplification
+  and the PCP theorem
 format:
   html: default
   revealjs:

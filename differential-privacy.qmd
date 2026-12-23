@@ -1,5 +1,8 @@
 ---
 title: "Differential privacy"
+home-summary: |
+  how to publish a result without revealing much about one person,
+  and how many more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) this needs
 format:
   html: default
   revealjs:

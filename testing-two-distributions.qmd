@@ -1,5 +1,8 @@
 ---
 title: "Testing between two distributions"
+home-summary: |
+  the least [total error of a test](testing-two-distributions.qmd#def-total-testing-error), Pinsker's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality),
+  and the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that a [test](testing-two-distributions.qmd#def-two-distribution-test) needs
 format:
   html: default
   revealjs:

@@ -1,5 +1,8 @@
 ---
 title: "Proper scoring rules and calibration"
+home-summary: |
+  how to score a [forecast](proper-scoring-rules.qmd#def-probability-forecast) that is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+  and what the score shows about the forecaster's information
 format:
   html: default
   revealjs:

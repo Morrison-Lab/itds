@@ -1,5 +1,8 @@
 ---
 title: "Fano's inequality"
+home-summary: |
+  how often a [guess](fano-inequality.qmd#def-guess) among many possibilities must be wrong,
+  and how the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) needed grow with their number
 format:
   html: default
   revealjs:

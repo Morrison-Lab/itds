@@ -1,5 +1,8 @@
 ---
 title: "Channel capacity"
+home-summary: |
+  [discrete memoryless channels](channel-capacity.qmd#def-channel), the [capacity](channel-capacity.qmd#def-channel-capacity) of the [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel)
+  and the [binary erasure channel](channel-capacity.qmd#def-binary-erasure-channel), and the noisy-channel coding theorem
 format:
   html: default
   revealjs:

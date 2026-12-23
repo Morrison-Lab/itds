@@ -1,5 +1,8 @@
 ---
 title: "KL divergence and maximum likelihood"
+home-summary: |
+  why the model that a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) picks
+  is the one that wastes the fewest [bits](entropy.qmd#def-bit)
 format:
   html: default
   revealjs:

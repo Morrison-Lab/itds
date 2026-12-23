@@ -1,5 +1,8 @@
 ---
 title: "Minimax lower bounds"
+home-summary: |
+  an error that every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) must have for some value of the parameter,
+  by the methods of Le Cam, Fano, and Assouad
 format:
   html: default
   revealjs:

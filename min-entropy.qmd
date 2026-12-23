@@ -1,5 +1,7 @@
 ---
 title: "Min-entropy"
+home-summary: |
+  the [min-entropy](min-entropy.qmd#def-min-entropy), which measures how hard a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) is to guess in one try
 format:
   html: default
   revealjs:

@@ -1,5 +1,8 @@
 ---
 title: "Perfect secrecy"
+home-summary: |
+  how much a ciphertext can reveal about a message,
+  and how much key a cipher needs to reveal nothing
 format:
   html: default
   revealjs:
