@@ -1,4 +1,4 @@
-:::{#thm-random-lossy-code}
+:::{#lem-random-lossy-code}
 #### Some lossy code does at least as well as a random one
 
 <!-- check-literal-math-letters: ignore-file -->
@@ -14,7 +14,7 @@ let $\delta$ be the [probability](https://morrison-lab.github.io/pds/probability
 
 $$\delta \eqdef \Pf{\frac{1}{n} \sumjn d(X_j, \hat{X}_j) > D \text{ or } \sumjn i(X_j; \hat{X}_j) > t}.$$ {#eq-random-lossy-code-miss}
 
-Then for every [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $M$ some $(M, n)$ [lossy code](#def-lossy-code) has distortion at most
+Then for every [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $M$ some $(M, n)$ [lossy code](#def-lossy-code) has [expected distortion](#def-lossy-code-distortion) at most
 
 $$D + d_{\max} \paren{\delta + \expf{-M \, 2^{-t}}}.$$ {#eq-random-lossy-code}
 

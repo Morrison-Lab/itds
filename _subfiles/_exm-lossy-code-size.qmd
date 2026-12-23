@@ -3,6 +3,9 @@
 
 <!-- no-figure: the example is one product -->
 
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: h is the binary entropy function. No macro names it. -->
+
 A file holds a million [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digits,
 and a copy may get $11\%$ of them wrong on average.
 By @thm-lossy-code-size and @thm-binary-rate-distortion, every [lossy code](#def-lossy-code) for the job needs at least

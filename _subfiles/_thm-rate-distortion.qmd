@@ -10,7 +10,7 @@ and let $R$ be its [rate-distortion function](#def-rate-distortion-function), de
 Let $\eps$ be a positive number.
 <!-- hybrid-ok: the sentence introduces the symbols in words -->
 When $n$ is large enough,
-some $(M, n)$ [lossy code](#def-lossy-code) for [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) copies of $X$ has distortion at most $D + \eps$
+some $(M, n)$ [lossy code](#def-lossy-code) for [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) copies of $X$ has [expected distortion](#def-lossy-code-distortion) at most $D + \eps$
 and uses at most $\eps$ [bits](entropy.qmd#def-bit) per copy more than the rate-distortion function:
 
 $$\log_2 M \le n \paren{R(D) + \eps}.$$ {#eq-rate-distortion}
@@ -21,7 +21,7 @@ $$\log_2 M \le n \paren{R(D) + \eps}.$$ {#eq-rate-distortion}
 
 Choose a way to copy $X$ that attains the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) $R(D)$,
 and let $\hat{X}$ be the copy.
-Use it in @thm-random-lossy-code with allowed distortion $D + \eps/2$ and with
+Use it in @lem-random-lossy-code with allowed distortion $D + \eps/2$ and with
 
 $$
 \ba

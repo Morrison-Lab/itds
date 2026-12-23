@@ -2,13 +2,13 @@
 #### The rate-distortion function is convex
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- letters: X is the source value; x-hat its copy; d the distortion measure; D an allowed distortion; R the rate-distortion function; n the length of a code. No macro names them. -->
+<!-- letters: X is the source value; x-hat its copy; d the distortion measure; D an allowed distortion; R the rate-distortion function; m the number of terms. No macro names them. -->
 
 The [rate-distortion function](#def-rate-distortion-function) $R$ of $X$ with a [distortion measure](#def-distortion-measure) $d$ is [convex](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function).
-For allowed distortions $D_1, \ldots, D_n$ at which $R$ is defined,
-and for numbers $w_1, \ldots, w_n$ in $[0, 1]$ that add up to $1$:
+For allowed distortions $D_1, \ldots, D_m$ at which $R$ is defined,
+and for numbers $w_1, \ldots, w_m$ in $[0, 1]$ that add up to $1$:
 
-$$R\paren{\sumjn w_j D_j} \le \sumjn w_j R(D_j).$$ {#eq-rate-distortion-convex}
+$$R\paren{\sumto{j}{m} w_j D_j} \le \sumto{j}{m} w_j R(D_j).$$ {#eq-rate-distortion-convex}
 
 :::
 
@@ -19,21 +19,21 @@ Draw $J$ [independently](https://morrison-lab.github.io/pds/independence.html#de
 with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $w_j$ for each value $j$.
 When $J = j$,
 make the copy $\hat{X}$ in the $j$th way.
-Its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) distortion is at most $\sumjn w_j D_j$,
+Its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) distortion is at most $\sumto{j}{m} w_j D_j$,
 so
 
 $$
 \ba
-R\paren{\sumjn w_j D_j}
+R\paren{\sumto{j}{m} w_j D_j}
 &\le \mutinfof{X}{\hat{X}} && \text{(the copy is allowed)} \\
 &\le \mutinfof{X}{\hat{X}, J} && \text{(}J\text{ cannot remove information)} \\
 &= \mutinfof{X}{J} + \cmutinfof{X}{\hat{X}}{J} && \text{(chain rule)} \\
-&= 0 + \sumjn w_j R(D_j). && \text{(choice of } J \text{ and of the copies)}
+&= 0 + \sumto{j}{m} w_j R(D_j). && \text{(choice of } J \text{ and of the copies)}
 \ea
 $$ {#eq-rate-distortion-convex-2}
 
 The second and third lines use the [chain rule for mutual information](chain-rules.qmd#thm-mutual-information-chain-rule) and the fact that <!-- check-title-references: allow -->
 [conditional mutual information](chain-rules.qmd#def-conditional-mutual-information) is [never negative](chain-rules.qmd#thm-conditional-mutual-information-nonnegative).
-With $n = 2$, @eq-rate-distortion-convex says that $R$ is [convex](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function).
+With $m = 2$, @eq-rate-distortion-convex says that $R$ is [convex](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function).
 
 :::

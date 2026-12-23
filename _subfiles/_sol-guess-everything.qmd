@@ -11,9 +11,9 @@ whatever its [distribution](https://morrison-lab.github.io/pds/random-variables.
 
 $$
 \ba
-\P(\hat{X} = X)
-&= \sum_{x=1}^{6} \P(\hat{X} = x) \, \P(X = x) \\
-&= \frac{1}{6} \sum_{x=1}^{6} \P(\hat{X} = x) \\
+\Pf{\hat{X} = X}
+&= \sumto{x}{6} \Pf{\hat{X} = x} \, \Pf{X = x} \\
+&= \avgto{x}{6} \Pf{\hat{X} = x} \\
 &\le \frac{1}{6}.
 \ea
 $$ {#eq-sol-guess-everything}

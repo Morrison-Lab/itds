@@ -1,7 +1,7 @@
 ::: {#sol-skewed-digit-distortion}
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- letters: D is an allowed distortion; R the rate-distortion function. No macro names them. -->
+<!-- letters: D is an allowed distortion; R the rate-distortion function; h the binary entropy function. No macro names them. -->
 
 Here $p = 0.2$ and $D = 0.05 \le p$,
 so @thm-binary-rate-distortion gives

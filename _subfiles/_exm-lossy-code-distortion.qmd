@@ -1,0 +1,16 @@
+::: {#exm-lossy-code-distortion}
+#### Each position is wrong a quarter of the time
+
+<!-- no-figure: the example computes one average -->
+
+Use the [code](#def-lossy-code) of @exm-lossy-code on [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digits,
+with the [Hamming distortion](#def-hamming-distortion).
+A position is wrong
+when its digit differs from the other two digits of its group.
+Two of the eight possible groups differ there,
+so each position is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2/8$.
+The [expected distortion](#def-lossy-code-distortion) of the code is the average over its three positions:
+
+$$\frac{1}{3} \paren{\frac{2}{8} + \frac{2}{8} + \frac{2}{8}} = 0.25.$$ {#eq-exm-lossy-code-distortion}
+
+:::

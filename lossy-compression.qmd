@@ -18,7 +18,7 @@ Photos, songs, and videos are stored as copies that are close to the original, n
 A copy without mistakes needs at least the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
 as the [source coding theorem](source-coding.qmd#thm-source-coding) shows. <!-- check-title-references: allow -->
 Rough copies need fewer [bits](entropy.qmd#def-bit),
-and [mutual information](https://morrison-lab.github.io/pds/entropy.html#def-mutual-information) says how many.
+and [mutual information](mutual-information.qmd#def-mutual-information) says how many.
 
 # Scoring a copy {#sec-scoring-a-copy}
 
@@ -54,6 +54,18 @@ and [mutual information](https://morrison-lab.github.io/pds/entropy.html#def-mut
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-lossy-code.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-lossy-code-distortion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-lossy-code-distortion.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_lem-rate-distortion-convex.qmd >}}
 
 {{< slidebreak >}}
@@ -70,7 +82,7 @@ and [mutual information](https://morrison-lab.github.io/pds/entropy.html#def-mut
 
 # Codes that reach the limit {#sec-lossy-codes-near-limit}
 
-{{< include ids/_subfiles/_thm-random-lossy-code.qmd >}}
+{{< include ids/_subfiles/_lem-random-lossy-code.qmd >}}
 
 {{< slidebreak >}}
 

@@ -9,7 +9,7 @@
 Take $n = 2000$ [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digits, with the [Hamming distortion](#def-hamming-distortion),
 so $d_{\max} = 1$.
 Copy each digit wrongly with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.11$.
-Use @thm-random-lossy-code with these choices:
+Use @lem-random-lossy-code with these choices:
 
 $$
 \ba
