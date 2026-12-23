@@ -22,7 +22,7 @@ Let the codeword $c_i$ be the $\ell_i$ [bits](entropy.qmd#def-bit)
 that spell $N_i = 2^{\ell_i} a_i$ as a base-2 number,
 with zeros added at the front to reach $\ell_i$ digits.
 
-We can choose such a $c_i$ if $N_i$ is an [integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers)
+The codeword $c_i$ is well defined if $N_i$ is an [integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers)
 with $0 \le N_i < 2^{\ell_i}$.
 Each term of $N_i = \sumof{j < i} 2^{\ell_i - \ell_j}$ is an integer,
 because $\ell_j \le \ell_i$.

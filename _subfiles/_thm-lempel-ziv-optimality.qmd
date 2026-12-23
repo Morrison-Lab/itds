@@ -14,7 +14,7 @@ $$\lim_{n \to \infty} \frac{\codelenf{x}}{n} = \entropyf{X}.$$ {#eq-lempel-ziv-o
 
 ::: {.proof}
 
-@cover2006elements [section 13.5] prove optimality for more general sources.
+@cover2006elements [section 13.5] prove optimality for more general sources than [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of $X$.
 The proof is not reproduced here.
 
 :::

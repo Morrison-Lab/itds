@@ -1,7 +1,7 @@
 ::: {#rem-mutual-information-venn}
 #### Entropies as areas
 
-The [identities above](#thm-mutual-information-reduction) match a picture of two overlapping regions,
+The identities above match a picture of two overlapping regions,
 with the area of one region standing for $\entropyf{X}$ and the area of the other for $\entropyf{Y}$.
 The overlap has area $\mutinfof{X}{Y}$ (@def-mutual-information).
 The part of the first region outside the overlap has area $\entropyf{X \mid Y}$,
