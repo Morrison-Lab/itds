@@ -26,7 +26,7 @@ the pair that the first step of the construction merges.
 First, some prefix code with the least [expected length](source-coding.qmd#def-expected-length) has $x$ and $y$ as siblings,
 meaning that their codewords have the same length $m$
 and differ only in the last bit.
-To show that one exists, take a prefix code with the least expected length.
+To build one, take a prefix code with the least expected length.
 
 - If $\pf{u} > \pf{v}$,
   then $\codelenf{u} \le \codelenf{v}$.
