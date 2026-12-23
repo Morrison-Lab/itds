@@ -1,0 +1,28 @@
+:::{#exm-mean-field-family}
+#### Two parts that usually agree
+
+<!-- no-figure: the example is a table of four probabilities -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: z is the hidden part; q is the stand-in. No macro names them. -->
+
+Let $z_1$ and $z_2$ be binary, with the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) in @tbl-two-binary-parts.
+
+::: {#tbl-two-binary-parts}
+
+|           | $z_2 = 0$ | $z_2 = 1$ |
+|-----------|-----------|-----------|
+| $z_1 = 0$ | $0.45$    | $0.05$    |
+| $z_1 = 1$ | $0.05$    | $0.45$    |
+
+The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the four [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair).
+:::
+
+A member of the [mean-field family](#def-mean-field-family) is set by the two numbers $q_1(1)$ and $q_2(1)$. <!-- check-serial-comma: allow -->
+No choice gives the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) itself.
+Under the posterior, each part is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$,
+so a stand-in equal to the posterior would need $q_1(1) = q_2(1) = 1/2$.
+The parts of that stand-in agree with probability $1/2$,
+but the parts under the posterior agree with probability $0.9$.
+
+:::

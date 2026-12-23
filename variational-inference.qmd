@@ -36,6 +36,30 @@ where closeness is measured by the [KL divergence](kl-divergence.qmd).
 
 {{< include ids/_subfiles/_rem-variational-inference-source.qmd >}}
 
+## The direction of the divergence {#sec-direction-of-divergence}
+
+{{< include ids/_subfiles/_exm-two-peaked-posterior.qmd >}}
+
+## A stand-in with independent parts {#sec-mean-field}
+
+{{< include ids/_subfiles/_def-mean-field-family.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mean-field-family.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-mean-field-update.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-coordinate-ascent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mean-field-update.qmd >}}
+
 ## Exercises {#sec-variational-inference-exercises}
 
 {{< include ids/_subfiles/_exr-elbo-gap.qmd >}}
@@ -43,6 +67,14 @@ where closeness is measured by the [KL divergence](kl-divergence.qmd).
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_sol-elbo-gap.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-first-mean-field-update.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-first-mean-field-update.qmd >}}
 
 ## References {.unnumbered}
 

@@ -1,0 +1,96 @@
+:::{#exm-two-peaked-posterior}
+#### One bell curve for two peaks
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: x is the data; z is the hidden part; q is the stand-in. No macro names them. -->
+
+Let $z$ take the values $-6, -5.9, \ldots, 6$.
+Suppose that the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) given the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $x$ has two equal peaks,
+at $-2$ and $2$,
+and that every stand-in $q$ is a single bell curve on these values.
+Each curve has a center and a width that we may choose.
+@fig-two-peaked-posterior shows the best stand-in in each direction of the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+
+::: {#fig-two-peaked-posterior}
+
+```{r}
+#| label: two-peaked-posterior
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Three curves over values from -6 to 6. The gray posterior has two equal
+#|   peaks, at -2 and 2, and is nearly 0 between them. A solid blue curve lies
+#|   almost exactly over the left peak and is twice as tall. A dashed orange
+#|   curve is low and wide, has its center at 0, and is highest where the
+#|   posterior is nearly 0.
+z <- seq(from = -6, to = 6, by = 0.1)
+bell <- function(center, width) {
+  heights <- dnorm(z, mean = center, sd = width)
+  heights / sum(heights)
+}
+two_peaks <- (bell(-2, width = 0.7) + bell(2, width = 0.7)) / 2
+divergence <- function(from, to) {
+  log_ratio <- log(from) - log(to)
+  sum(from * log_ratio)
+}
+stand_in <- function(settings) {
+  bell(settings[1], width = exp(settings[2]))
+}
+variational_gap <- function(settings) {
+  divergence(stand_in(settings), two_peaks)
+}
+opposite_gap <- function(settings) {
+  divergence(two_peaks, stand_in(settings))
+}
+start <- c(-1.5, 0)
+variational_fit <- optim(start, fn = variational_gap)
+opposite_fit <- optim(start, fn = opposite_gap)
+narrow <- stand_in(variational_fit$par)
+wide <- stand_in(opposite_fit$par)
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = z,
+  y = two_peaks,
+  type = "l",
+  lwd = 6,
+  col = "gray75",
+  ylim = c(0, 0.075),
+  bty = "l",
+  xlab = "Value of z",
+  ylab = "Probability"
+)
+lines(x = z, y = narrow, lwd = 2, col = "#0072B2")
+lines(x = z, y = wide, lwd = 2, lty = 2, col = "#D55E00")
+legend(
+  "topright",
+  legend = c("posterior", "variational inference", "opposite direction"),
+  col = c("gray75", "#0072B2", "#D55E00"),
+  lwd = c(6, 2, 2),
+  lty = c(1, 1, 2),
+  bty = "n"
+)
+par(old_par)
+```
+
+A two-peaked [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) and the bell curve that is closest to it in each direction.
+:::
+
+Variational inference minimizes $\kldivf{q}{\pf{\cdot \given x}}$,
+which is the [average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\ln \frac{q(z)}{\pf{z \given x}}$ over values $z$ drawn from $q$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is large for a stand-in that puts [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) where the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) has almost none.
+So the best $q$ in this direction sits on one peak and ignores the other.
+It is the solid curve in @fig-two-peaked-posterior.
+Its divergence is about $`r round(variational_fit$value, 2)`$ [nats](entropy.qmd#def-nat).
+
+The opposite direction, $\kldivf{\pf{\cdot \given x}}{q}$, is the average of $\ln \frac{\pf{z \given x}}{q(z)}$ over values $z$ drawn from the posterior.
+This divergence is large for a stand-in that misses a peak.
+So the best $q$ in the opposite direction, the dashed curve, is wide enough to cover both peaks.
+
+The peak that variational inference finds depends on where the search starts.
+The search in the chunk starts with a center of $-1.5$ and finds the left-hand peak.
+The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) is the same on both sides of $0$,
+so a start at $1.5$ finds the right-hand peak.
+
+:::

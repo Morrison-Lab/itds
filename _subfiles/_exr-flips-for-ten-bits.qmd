@@ -1,0 +1,8 @@
+::: {#exr-flips-for-ten-bits}
+#### Flips for ten bits
+
+Take the fair coin and the model of @exm-data-favor-the-true-model.
+
+After how many flips does the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of [bits](entropy.qmd#def-bit) in favor of the fair coin first reach $10$?
+
+:::

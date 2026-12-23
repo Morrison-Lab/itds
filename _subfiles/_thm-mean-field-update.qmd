@@ -1,0 +1,64 @@
+:::{#thm-mean-field-update}
+#### The best factor is proportional to an exponential of an average
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: x is the data; z is the hidden part; q is the stand-in; j counts the parts of z. No macro names them. -->
+
+Let each part of $z$ take [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization),
+and let $\pf{x, z}$ be positive for every $z$.
+Fix every factor of a member of the [mean-field family](#def-mean-field-family) except $q_j$.
+Then the [ELBO](#def-evidence-lower-bound) is largest for exactly one $q_j$,
+which is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of an average:
+
+$$q_j(z_j) \propto \expf{\Expfc{-j}{\ln \pf{x, z}}}.$$ {#eq-mean-field-update}
+
+The average $\Expfc{-j}{\cdot}$ is over the other parts of $z$, drawn from their fixed factors.
+
+:::
+
+::: proof
+
+Let $g(z_j) = \Expfc{-j}{\ln \pf{x, z}}$.
+Every $\pf{x, z}$ is positive,
+so $g(z_j)$ is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
+
+The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of $q(z)$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the logarithms of its factors.
+Only the factor $q_j$ is free,
+so minus the sum of the [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the other logarithms is a [constant](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) $a$.
+The parts of $z$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) under $q$,
+so the average of $\ln \pf{x, z}$ can be taken first over the other parts and then over $z_j$:
+
+$$\Expfc{q}{\ln \pf{x, z}} = \Expfc{q_j}{g(z_j)}.$$ {#eq-mean-field-update-2}
+
+Together,
+
+$$\mathrm{ELBO}(q) = \Expfc{q_j}{g(z_j)} - \Expfc{q_j}{\ln q_j(z_j)} + a.$$ {#eq-mean-field-update-3}
+
+Add up $\expf{g(z_j)}$ for the [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $z_j$,
+call the result $c$,
+and let $r(z_j) = \expf{g(z_j)} / c$.
+These numbers are positive and sum to $1$,
+so $r$ is a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf).
+Take logarithms of $r(z_j) = \expf{g(z_j)} / c$,
+and solve for $g(z_j)$:
+
+$$g(z_j) = \ln r(z_j) + \ln c.$$ {#eq-mean-field-update-4}
+
+Substitute this value of $g(z_j)$ into the [ELBO](#def-evidence-lower-bound):
+
+$$
+\ba
+\mathrm{ELBO}(q)
+&= \Expfc{q_j}{\ln r(z_j)} + \ln c - \Expfc{q_j}{\ln q_j(z_j)} + a \\
+&= -\Expfc{q_j}{\ln \frac{q_j(z_j)}{r(z_j)}} + \ln c + a \\
+&= -\kldivf{q_j}{r} + \ln c + a.
+\ea
+$$ {#eq-mean-field-update-5}
+
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is never negative,
+and it is $0$ only when the two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) are equal.
+So the ELBO is largest
+when $q_j$ is $r$,
+and for no other $q_j$.
+
+:::

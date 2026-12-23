@@ -1,0 +1,75 @@
+:::{#exm-mean-field-update}
+#### The best stand-in favors one value
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: q is the stand-in. No macro names it. -->
+
+Take the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of @exm-mean-field-family.
+By @thm-mean-field-update, the best $q_1$ for a fixed $q_2$ has this [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of its two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+
+$$
+\ba
+\ln \frac{q_1(1)}{q_1(0)}
+&= \devof{1}{q_2(1)} \ln \frac{0.05}{0.45} + q_2(1) \ln \frac{0.45}{0.05} \\
+&= \paren{2 \, q_2(1) - 1} \ln 9.
+\ea
+$$ {#eq-exm-mean-field-update}
+
+The rule for $q_2$ is the same with the parts exchanged.
+@fig-mean-field-update follows $q_1(1)$ from five starting values.
+
+::: {#fig-mean-field-update}
+
+```{r}
+#| label: mean-field-update
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Five lines showing the stand-in's probability that part 1 is 1, against
+#|   the number of rounds from 0 to 20. The lines that start at 0.55 and 0.95
+#|   both approach 0.75. The lines that start at 0.45 and 0.05 both approach
+#|   0.25. The line that starts at 0.5 stays at 0.5.
+best_factor <- function(other) {
+  log_ratio <- (2 * other - 1) * log(9)
+  plogis(log_ratio)
+}
+one_round <- function(first, round_number) {
+  second <- best_factor(first)
+  best_factor(second)
+}
+follow <- function(start) {
+  Reduce(one_round, x = 1:20, init = start, accumulate = TRUE)
+}
+starts <- c(0.05, 0.45, 0.5, 0.55, 0.95)
+paths <- vapply(starts, follow, numeric(21))
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+matplot(
+  x = 0:20,
+  y = paths,
+  type = "o",
+  pch = 19,
+  lty = 1,
+  lwd = 2,
+  col = c("#0072B2", "#0072B2", "gray50", "#D55E00", "#D55E00"),
+  ylim = c(0, 1),
+  bty = "l",
+  xlab = "Rounds of updates",
+  ylab = "Stand-in's probability that part 1 is 1"
+)
+abline(h = c(0.25, 0.75), lty = 3)
+par(old_par)
+```
+
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $q_1(1)$ after each round of updates, from five starting values.
+:::
+
+A start above $1/2$ leads to $3/4$,
+and a start below $1/2$ leads to $1/4$.
+At $q_2(1) = 3/4$ the rule gives $q_1(1) / q_1(0) = \expf{\tfrac{1}{2} \ln 9} = 3$,
+so $q_1(1) = 3/4$ again.
+The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) gives each part [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$ of being $1$.
+The stand-in favors one value because its [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) parts agree more often that way.
+
+:::

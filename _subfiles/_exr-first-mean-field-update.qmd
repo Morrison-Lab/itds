@@ -1,0 +1,16 @@
+::: {#exr-first-mean-field-update}
+#### One update
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: z is the hidden part; q is the stand-in. No macro names them. -->
+
+Binary parts $z_1$ and $z_2$ have a [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of $0.4$
+when both are $0$,
+$0.4$
+when both are $1$,
+and $0.1$ for each of the other two [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair).
+The fixed factor $q_2$ puts all its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) on $z_2 = 1$.
+
+Find $q_1(1)$ after one update.
+
+:::

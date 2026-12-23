@@ -1,0 +1,65 @@
+:::{#exm-data-favor-the-true-model}
+#### A fair coin against a model that expects heads
+
+A coin is fair,
+and a model says that it lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the model from the truth is
+
+$$\frac{1}{2} \log_2 \frac{0.5}{0.6} + \frac{1}{2} \log_2 \frac{0.5}{0.4} \approx -0.131517 + 0.160964 = 0.029447$$ {#eq-exm-data-favor-the-true-model}
+
+[bits](entropy.qmd#def-bit) per flip.
+@fig-data-favor-the-true-model adds up the [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in @thm-data-favor-the-true-model flip by flip, for six simulated coins.
+
+::: {#fig-data-favor-the-true-model}
+
+```{r}
+#| label: data-favor-the-true-model
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Six jagged lines over 2000 flips. The height is the number of bits of
+#|   evidence for the fair coin. All six start near 0 and some dip below it
+#|   in the first few hundred flips. Later they rise around a dashed straight
+#|   line, which reaches about 59 bits at 2000 flips.
+n_flips <- 2000
+n_coins <- 6
+fair <- c(tails = 0.5, heads = 0.5)
+model <- c(tails = 0.4, heads = 0.6)
+bits_per_side <- log2(fair / model)
+divergence <- sum(fair * bits_per_side)
+simulate_evidence <- function(coin) {
+  flips <- sample(names(fair), size = n_flips, replace = TRUE)
+  cumsum(bits_per_side[flips])
+}
+set.seed(1)
+evidence <- vapply(seq_len(n_coins), simulate_evidence, numeric(n_flips))
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+matplot(
+  x = seq_len(n_flips),
+  y = evidence,
+  type = "l",
+  lty = 1,
+  col = "#0072B2",
+  bty = "l",
+  xlab = "Flips",
+  ylab = "Bits in favor of the fair coin"
+)
+abline(h = 0, col = "gray60")
+abline(a = 0, b = divergence, lty = 2, lwd = 3, col = "#D55E00")
+par(old_par)
+```
+
+[Bits](entropy.qmd#def-bit) in favor of the true model for six simulated coins,
+and a dashed line that rises by the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) at each flip.
+:::
+
+At a height of $10$, the fair coin gives the flips so far $2^{10}$ times the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the model gives them.
+After a few flips,
+the wrong model can be ahead.
+After many flips,
+the average number of [bits](entropy.qmd#def-bit) per flip is close to the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of the dashed line,
+as @thm-data-favor-the-true-model says.
+
+:::
