@@ -24,7 +24,7 @@ with $\kldivf{p}{q} = 0$ exactly when $q = p$.
 Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) here runs over the values $x$ with $p(x) > 0$.
 For every $t > 0$, [the logarithm lies below its tangent line](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent):
 $\ln t \le t - 1$, with equality exactly when $t = 1$.
-Apply the tangent-line bound with $t = q(x) / p(x)$, and multiply by $p(x) > 0$,
+Apply $\ln t \le t - 1$ with $t = q(x) / p(x)$, and multiply by $p(x) > 0$,
 as in the proof of [Gibbs' inequality](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) for [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) values:
 
 $$
