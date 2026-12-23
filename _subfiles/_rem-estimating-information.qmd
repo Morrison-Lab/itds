@@ -1,6 +1,8 @@
 ::: {#rem-estimating-information}
 #### Checks against finding information by chance
 
+<!-- one-point-remark-ok: the last paragraph says when the two checks matter most -->
+
 Two checks compare a [feature](https://morrison-lab.github.io/sds/model-validation.html#def-feature) with chance:
 
 - **Shuffle the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).**

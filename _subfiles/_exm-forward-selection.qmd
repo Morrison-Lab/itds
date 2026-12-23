@@ -7,8 +7,7 @@ In @exm-titanic-feature-order, [forward selection](#def-forward-selection) start
 which has $0.142$ [bits](entropy.qmd#def-bit) about survival.
 Cabin type has $0.059$,
 and age has $0.006$.
-After sex,
-cabin type adds more than age does:
+After sex, the two other facts add these amounts:
 
 $$
 \ba

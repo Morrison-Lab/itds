@@ -1,6 +1,9 @@
 ::: {#rem-forward-selection-limits}
 #### Forward selection can miss the best set
 
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: m is the number of features. No macro names it. -->
+
 In @exm-two-switches each switch alone adds $0$ [bits](entropy.qmd#def-bit),
 so [forward selection](#def-forward-selection) that stops when nothing helps would choose neither.
 Trying every set of [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) would find the two switches,

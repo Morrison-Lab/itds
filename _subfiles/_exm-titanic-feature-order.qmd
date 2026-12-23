@@ -92,7 +92,8 @@ legend(
 par(old_par)
 ```
 
-What each fact adds to the ones before it about survival on the Titanic.
+What each fact adds to the ones before it about survival on the Titanic,
+so cabin type has a different length in each bar.
 :::
 
 :::

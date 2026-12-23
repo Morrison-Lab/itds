@@ -3,6 +3,9 @@
 
 <!-- no-figure: the example has two people -->
 
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: I-hat is the plug-in estimate. No macro names it. -->
+
 A [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) describes two people.
 One prefers tea and has a cold,
 and the other prefers coffee and has none.

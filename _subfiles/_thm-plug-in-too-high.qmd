@@ -2,10 +2,10 @@
 #### The plug-in estimate is too high on average for independent variables
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- letters: p-hat is a share of the data set; I-hat is the plug-in estimate. No macro names them. -->
+<!-- letters: I-hat is the plug-in estimate. No macro names it. -->
 
 Let $\Predvar$ and $\Outvar$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization), neither of them constant.
-From two or more [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [plug-in estimate](#def-plug-in-information) of their [mutual information](mutual-information.qmd#def-mutual-information) is positive:
+From two or more [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [plug-in estimate](#def-plug-in-information) $\hat{I}$ of their [mutual information](mutual-information.qmd#def-mutual-information) is positive:
 
 $$\E{\hat{I}} > 0 = \mutinfof{\Predvar}{\Outvar}.$$ {#eq-plug-in-too-high}
 
@@ -15,7 +15,7 @@ $$\E{\hat{I}} > 0 = \mutinfof{\Predvar}{\Outvar}.$$ {#eq-plug-in-too-high}
 
 The [plug-in estimate](#def-plug-in-information) is the [mutual information](mutual-information.qmd#def-mutual-information) of the two values in an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) drawn [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from the [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 So [it is never negative](mutual-information.qmd#thm-mutual-information-nonnegative),
-and it is $0$ only when $\hat{p}(\predvar, \outvar) = \hat{p}(\predvar) \, \hat{p}(\outvar)$ for every $\predvar$ and $\outvar$.
+and it is $0$ only when $\hp(\predvar, \outvar) = \hp(\predvar) \, \hp(\outvar)$ for every $\predvar$ and $\outvar$.
 
 Choose [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $\predvar \ne \predvar'$ of $\Predvar$ and $\outvar \ne \outvar'$ of $\Outvar$, all with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 With positive probability, the first observation is $(\predvar, \outvar)$
@@ -23,7 +23,7 @@ and all the others are $(\predvar', \outvar')$.
 Then no observation is $(\predvar, \outvar')$,
 but $\predvar$ and $\outvar'$ are both in the data set:
 
-$$\hat{p}(\predvar, \outvar') = 0 < \hat{p}(\predvar) \, \hat{p}(\outvar').$$ {#eq-plug-in-too-high-2}
+$$\hp(\predvar, \outvar') = 0 < \hp(\predvar) \, \hp(\outvar').$$ {#eq-plug-in-too-high-2}
 
 So $\hat{I}$ is never negative and is positive with positive probability,
 and its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is positive.
