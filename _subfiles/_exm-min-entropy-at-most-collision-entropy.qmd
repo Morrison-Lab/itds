@@ -1,8 +1,6 @@
 :::{#exm-min-entropy-at-most-collision-entropy}
 #### Three entropies of one random variable
 
-<!-- no-figure: the example is three numbers -->
-
 The R chunk below computes the [min-entropy](#def-min-entropy), the [collision entropy](entropy.qmd#def-renyi-entropy) and the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of @exm-min-entropy.
 
 ```{r}
@@ -20,5 +18,74 @@ c(
 
 The values rise from $`r min_entropy`$ to $`r round(collision_entropy, 3)`$ to $`r shannon_entropy`$ [bits](entropy.qmd#def-bit),
 as @thm-min-entropy-at-most-collision-entropy and the [collision entropy bound](entropy.qmd#thm-collision-entropy-at-most-entropy) say.
+
+@fig-three-entropies changes the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+One value has the probability on the horizontal axis,
+and the other two values share the rest equally.
+The three entropies keep their order everywhere,
+and they agree at the two ends:
+when all three values are equally probable, and when one value is certain.
+
+::: {#fig-three-entropies}
+
+```{r}
+#| label: three-entropies
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Line chart of three entropies in bits against the largest probability of
+#|   a three-valued random variable, from one third to 1. All three curves
+#|   start at about 1.58 bits and end at 0. In between, the entropy is the
+#|   highest curve, the collision entropy is in the middle, and the
+#|   min-entropy is the lowest. Points at a largest probability of 0.5 mark 1.5,
+#|   about 1.42, and 1 bit.
+largest_prob <- seq(1 / 3, 0.999, length.out = 300)
+other_prob <- (1 - largest_prob) / 2
+largest_part <- largest_prob * log2(largest_prob)
+other_part <- 2 * other_prob * log2(other_prob)
+square_sum <- largest_prob^2 + 2 * other_prob^2
+entropy_curves <- cbind(
+  -(largest_part + other_part),
+  -log2(square_sum),
+  -log2(largest_prob)
+)
+curve_colors <- c("#0072B2", "#E69F00", "#009E73")
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = largest_prob,
+  y = entropy_curves,
+  type = "l",
+  lty = 1:3,
+  lwd = 2.5,
+  col = curve_colors,
+  ylim = c(0, 1.6),
+  bty = "l",
+  xlab = "Largest probability",
+  ylab = "Entropy (bits)"
+)
+points(
+  x = rep(max(p), 3),
+  y = c(shannon_entropy, collision_entropy, min_entropy),
+  pch = 19,
+  col = curve_colors
+)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lty = 1:3,
+  lwd = 2.5,
+  col = curve_colors,
+  legend = c("entropy", "collision entropy", "min-entropy")
+)
+par(old_par)
+```
+
+Three [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a three-valued [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), with a dot on each curve for the one in @exm-min-entropy.
+:::
 
 :::

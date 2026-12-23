@@ -24,7 +24,7 @@ By @rem-linear-code-weight, $d$ is the smallest [weight](#def-weight) of a nonze
 
 So this is a $\codeparams{7}{4}{3}{2}$ code.
 It corrects one error, like the [repetition code](#exm-repetition-code-distance),
-at [rate](#def-code-rate) $4/7$ instead of $1/3$.
+at [rate](channel-capacity.qmd#def-code-rate) $4/7$ instead of $1/3$.
 
 Decoding is direct.
 Suppose that the codeword $c$ arrives with an error in position $j$.

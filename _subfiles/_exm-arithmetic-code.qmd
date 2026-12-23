@@ -1,8 +1,6 @@
 :::{#exm-arithmetic-code}
 #### An arithmetic code for a short message
 
-<!-- no-figure: the example is a table of intervals and one codeword -->
-
 Take a source with the values $a$, $b$ and $c$, in that order,
 and the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(0.5, 0.3, 0.2)$.
 The code below follows @def-arithmetic-code for the message $a, c, b, a$.
@@ -49,5 +47,61 @@ The codeword is $`r codeword`$,
 with $`r n_digits`$ digits,
 which is the message's [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $`r round(surprisal, 3)`$ [bits](entropy.qmd#def-bit) rounded up to a whole number,
 plus one.
+
+@fig-arithmetic-code shows the four rounds.
+Each bar after the first is the slice kept by the bar above it, stretched to the full width,
+so every bar is cut in the same places.
+The numbers beside a bar are the two ends of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) it stands for.
+
+::: {#fig-arithmetic-code}
+
+```{r}
+#| label: arithmetic-code-figure
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.6
+#| fig-alt: >-
+#|   Four rows, one for each value of the message a, c, b, a. Each row is a
+#|   bar split into slices for a, b and c, with widths 0.5, 0.3 and 0.2 of
+#|   the bar, and the slice of the value sent is filled. Numbers at the two
+#|   ends of each row give the interval that the row covers, which starts as
+#|   0 to 1 and shrinks in each round.
+row_lower <- c(0, lowers[-n])
+row_upper <- c(1, uppers[-n])
+slice_left <- cdf_before
+slice_right <- cdf_before + p
+old_par <- par(mar = c(1, 1, 1, 1))
+plot(
+  x = NULL,
+  xlim = c(-0.18, 1.18),
+  ylim = c(-n + 0.2, 0.6),
+  axes = FALSE,
+  ann = FALSE
+)
+for (i in seq_len(n)) {
+  is_sent <- names(p) == message_values[i]
+  rect(
+    xleft = slice_left,
+    ybottom = -i + 0.65,
+    xright = slice_right,
+    ytop = -i + 1.25,
+    col = ifelse(is_sent, yes = "#A6CEE3", no = "white"),
+    border = "gray30"
+  )
+  text(
+    x = (slice_left + slice_right) / 2,
+    y = -i + 0.95,
+    labels = names(p),
+    font = ifelse(is_sent, yes = 2, no = 1)
+  )
+  text(x = -0.02, y = -i + 0.95, labels = signif(row_lower[i], 4), adj = 1)
+  text(x = 1.02, y = -i + 0.95, labels = signif(row_upper[i], 4), adj = 0)
+}
+par(old_par)
+```
+
+The rounds of the [arithmetic code](#def-arithmetic-code) for the message $a, c, b, a$, with the slice of the value sent filled in.
+:::
 
 :::

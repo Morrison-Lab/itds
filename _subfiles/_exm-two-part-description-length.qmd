@@ -1,8 +1,6 @@
 :::{#exm-two-part-description-length}
 #### The two-part description lengths of coin flips
 
-<!-- no-figure: the example is a table of description lengths -->
-
 A coin is flipped $100$ times,
 and it lands heads $70$ times.
 The chunk below follows @def-two-part-description-length
@@ -28,5 +26,49 @@ Each model takes $`r round(model_bits, 2)`$ [bits](entropy.qmd#def-bit) to name,
 because nine equally long codewords need $\log_2 9$ bits.
 The data part is smallest, at $`r round(min(data_bits), 1)`$ bits,
 for the model with probability of heads $`r success_prob[which.min(data_bits)]`$.
+
+@fig-two-part-description-length stacks the two parts for each model.
+
+::: {#fig-two-part-description-length}
+
+```{r}
+#| label: two-part-description-length-bars
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Stacked bar chart of description length in bits for nine models of a
+#|   coin, with probability of heads from 0.1 to 0.9. The part that names the
+#|   model is the same thin slice, about 3 bits, at the bottom of every bar.
+#|   The part for the data falls from about 237 bits at 0.1 to about 88 bits
+#|   at 0.7, then rises to about 110 bits at 0.9.
+part_bits <- rbind(rep(model_bits, length(success_prob)), data_bits)
+part_colors <- c("#E69F00", "#0072B2")
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+barplot(
+  height = part_bits,
+  names.arg = success_prob,
+  col = part_colors,
+  border = NA,
+  ylim = c(0, 250),
+  xlab = "Model's probability of heads",
+  ylab = "Description length (bits)"
+)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  border = NA,
+  fill = part_colors,
+  legend = c("naming the model", "data under the model")
+)
+par(old_par)
+```
+
+[Two-part description lengths](#def-two-part-description-length) of $70$ heads in $100$ flips, for nine models.
+:::
 
 :::

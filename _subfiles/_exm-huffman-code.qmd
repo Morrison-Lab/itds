@@ -1,8 +1,6 @@
 :::{#exm-huffman-code}
 #### A Huffman code for a five-valued variable
 
-<!-- no-figure: the example is one table of codewords and three numbers -->
-
 Let $X$ have five values with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (0.4, 0.2, 0.2, 0.1, 0.1)$.
 The code below carries out the construction of @def-huffman-code,
 breaking ties in favor of the node listed first.
@@ -49,5 +47,75 @@ and the source has entropy $\entropyf{X} = `r round(entropy, 3)`$ bits,
 so $L - \entropyf{X} = `r round(expected_length - entropy, 3)`$ bits.
 The sum $\sumof{x} 2^{-\ell(x)} = `r kraft_sum`$ is the largest value @thm-kraft-inequality allows,
 and no codeword is the beginning of another, as @thm-huffman-prefix-code says.
+
+@fig-huffman-code draws the code as a tree.
+The digits on the way down from the top to a value spell its codeword.
+
+::: {#fig-huffman-code}
+
+```{r}
+#| label: huffman-code-figure
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Binary tree with five leaves, one for each value of X. Each branch to
+#|   the left is labeled 0 and each branch to the right is labeled 1. Each
+#|   leaf shows the probability of its value, and the path of digits from the
+#|   top to the leaf is its codeword.
+ends <- unlist(lapply(codewords, function(w) substring(w, 1, 0:nchar(w))))
+nodes <- unique(ends)
+sorted_leaves <- sort(codewords)
+node_x <- vapply(
+  X = nodes,
+  FUN = function(node) mean(which(startsWith(sorted_leaves, node))),
+  FUN.VALUE = numeric(1),
+  USE.NAMES = FALSE
+)
+node_y <- -nchar(nodes)
+children <- nodes[nchar(nodes) > 0]
+parents <- substring(children, 1, nchar(children) - 1)
+child_x <- node_x[match(children, nodes)]
+parent_x <- node_x[match(parents, nodes)]
+last_digit <- substring(children, nchar(children))
+child_y <- -nchar(children)
+middle_x <- (child_x + parent_x) / 2
+leaf_x <- node_x[match(codewords, nodes)]
+leaf_y <- -nchar(codewords)
+old_par <- par(mar = c(1, 1, 1, 1))
+plot(
+  x = node_x,
+  y = node_y,
+  type = "n",
+  axes = FALSE,
+  ann = FALSE,
+  xlim = c(0.6, length(codewords) + 0.4),
+  ylim = c(min(node_y) - 0.6, 0.2)
+)
+segments(
+  x0 = parent_x,
+  y0 = child_y + 1,
+  x1 = child_x,
+  y1 = child_y,
+  col = "gray50",
+  lwd = 2
+)
+points(x = node_x, y = node_y, pch = 19, cex = 1.4, col = "#0072B2")
+label_side <- ifelse(last_digit == "0", yes = -0.12, no = 0.12)
+text(
+  x = middle_x + label_side,
+  y = child_y + 0.62,
+  labels = last_digit,
+  col = "#B34700",
+  font = 2
+)
+text(x = leaf_x, y = leaf_y - 0.22, labels = codewords, font = 2)
+text(x = leaf_x, y = leaf_y - 0.45, labels = paste("p =", p))
+par(old_par)
+```
+
+The [Huffman code](#def-huffman-code) of this example as a tree, with each codeword above the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$ of its value.
+:::
 
 :::
