@@ -4,23 +4,44 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:29:31 (PST)
+Last modified: 2026-12-23 09:48:26 (PST)
 
 ## Welcome
 
 Information theory quantifies uncertainty and information: how many [bits](entropy.llms.md#def-bit) a message needs, how much one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) tells us about another, and how fast data can cross a noisy channel. Data science uses its quantities directly: [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) is the quantity that [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) and neural networks minimize, [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) links the fit of a model to the data it describes, and [mutual information](mutual-information.llms.md#def-mutual-information) drives the [information gain](mutual-information.llms.md#def-information-gain) of decision trees.
 
-These notes gather the information theory that data science courses use. They are new. The pages written so far are:
+These notes gather the information theory that data science courses use. They are new.
+
+The planned topics still to come are proofs of the [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding), and [codes](source-coding.llms.md#def-code) that approach [capacity](channel-capacity.llms.md#def-channel-capacity).
+
+[Entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) and [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) are defined in [*Probability for Data Science*](https://morrison-lab.github.io/pds/entropy.html#sec-entropy); pages here link to those definitions rather than repeating them. Computational complexity has its own library, [*Algorithmic Computability and Complexity*](https://morrison-lab.github.io/acc/). [Kolmogorov complexity](https://morrison-lab.github.io/acc/kolmogorov-complexity.html), which relates the shortest description of a single string to [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), is covered there.
+
+## Pages
+
+### Measuring information
 
 - [Surprisal and conditional entropy](entropy.llms.md): [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) and its units, and [joint](entropy.llms.md#def-joint-entropy) and [conditional entropy](entropy.llms.md#def-conditional-entropy)
 - [Mutual information and questions](mutual-information.llms.md): [mutual information](mutual-information.llms.md#def-mutual-information), the [information gain](mutual-information.llms.md#def-information-gain) of decision trees, and how much a question can tell us
 - [Chain rules and stationary sequences](chain-rules.llms.md): the [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality), and text read forward and backward
+- [Min-entropy](min-entropy.llms.md): the [min-entropy](min-entropy.llms.md#def-min-entropy), which measures how hard a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) is to guess in one try
+
+### Coding
+
 - [Source coding](source-coding.llms.md): the source coding [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem), and [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) as the cost of coding with a code built for the wrong source
 - [Typical sets and the asymptotic equipartition property](typical-sets.llms.md): why a long [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is almost always in a small [typical set](typical-sets.llms.md#def-typical-set), and why the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the shortest length per value for a [fixed-length code](typical-sets.llms.md#def-fixed-length-code) that rarely fails
 - [Huffman codes](huffman-codes.llms.md): [prefix codes](huffman-codes.llms.md#def-prefix-code), the [Huffman code](huffman-codes.llms.md#def-huffman-code) and its optimality, and its length within one [bit](entropy.llms.md#def-bit) of the entropy
 - [Stream codes](stream-codes.llms.md): the [arithmetic code](stream-codes.llms.md#def-arithmetic-code) and the [Lempel–Ziv code](stream-codes.llms.md#def-lempel-ziv-code)
+- [Minimum description length](minimum-description-length.llms.md): how to choose a model by counting the [bits](entropy.llms.md#def-bit) that describe the model and the bits that describe the data under it
 - [Channel capacity](channel-capacity.llms.md): [discrete memoryless channels](channel-capacity.llms.md#def-channel), the [capacity](channel-capacity.llms.md#def-channel-capacity) of the [binary symmetric channel](channel-capacity.llms.md#def-binary-symmetric-channel) and the [binary erasure channel](channel-capacity.llms.md#def-binary-erasure-channel), and the noisy-channel coding theorem
 - [Error-correcting codes](error-correcting-codes.llms.md): [Hamming distance](error-correcting-codes.llms.md#def-hamming-distance), the Hamming and [Reed–Solomon codes](error-correcting-codes.llms.md#def-reed-solomon-code), and how [locally decodable codes](error-correcting-codes.llms.md#def-locally-decodable) lead to hardness amplification and the PCP theorem
+- [Perfect secrecy](perfect-secrecy.llms.md): how much a ciphertext can reveal about a message, and how much key a cipher needs to reveal nothing
+- [Reed–Solomon codes and list decoding](reed-solomon-codes.llms.md): how a decoder can return a short list of messages when too many symbols are corrupted to single one out
+- [Low-density parity-check codes](ldpc-codes.llms.md): codes whose checks each involve only a few positions, and a decoder that flips one position at a time
+
+### Statistics
+
+- [KL divergence and maximum likelihood](kl-divergence.llms.md): why the model that a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) picks is the one that wastes the fewest [bits](entropy.llms.md#def-bit)
+- [Variational inference](variational-inference.llms.md): how to replace a [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) that is too hard to compute with a simpler stand-in
 - [Testing between two distributions](testing-two-distributions.llms.md): the least [total error of a test](testing-two-distributions.llms.md#def-total-testing-error), Pinsker’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality), and the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that a [test](testing-two-distributions.llms.md#def-two-distribution-test) needs
 - [Fano’s inequality](fano-inequality.llms.md): how often a [guess](fano-inequality.llms.md#def-guess) among many possibilities must be wrong, and how the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) needed grow with their number
 - [Minimax lower bounds](minimax-lower-bounds.llms.md): an error that every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) must have for some value of the parameter, by the methods of Le Cam, Fano, and Assouad
@@ -30,16 +51,9 @@ These notes gather the information theory that data science courses use. They ar
 - [Differential privacy](differential-privacy.llms.md): how to publish a result without revealing much about one person, and how many more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) this needs
 - [Proper scoring rules and calibration](proper-scoring-rules.llms.md): how to score a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) that is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and what the score shows about the forecaster’s information
 
-The planned topics still to come are:
+## University courses on these topics
 
-- [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and its link to fitting models to data
-- proofs of the [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding), and codes that approach [capacity](channel-capacity.llms.md#def-channel-capacity)
-
-[Entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) and [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) are defined in [*Probability for Data Science*](https://morrison-lab.github.io/pds/entropy.html#sec-entropy); pages here link to those definitions rather than repeating them. Computational complexity has its own library, [*Algorithmic Computability and Complexity*](https://morrison-lab.github.io/acc/). [Kolmogorov complexity](https://morrison-lab.github.io/acc/kolmogorov-complexity.html), which relates the shortest description of a single string to [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), is covered there.
-
-## Where to read about the planned topics
-
-Stanford’s information theory courses cover many of the planned topics above, and they publish their course pages:
+Stanford’s information theory courses cover many of the topics above, and they publish their course pages:
 
 - [EE 276, *Information Theory*](https://web.stanford.edu/class/ee276/) (Tsachy Weissman) covers [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [mutual information](mutual-information.llms.md#def-mutual-information), the asymptotic equipartition property, [prefix codes](huffman-codes.llms.md#def-prefix-code) and [Huffman codes](huffman-codes.llms.md#def-huffman-code), [channel capacity](channel-capacity.llms.md#def-channel-capacity) and the [channel coding theorem](channel-capacity.llms.md#thm-channel-coding), and lossy compression. Its [reading page](https://web.stanford.edu/class/ee276/reading.html) lists books and the founding papers of the field.
 

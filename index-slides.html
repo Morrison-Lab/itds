@@ -7,16 +7,15 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Information Theory for Data Science</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Information Theory for Data Science</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -54,12 +53,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
-  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -147,7 +146,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -159,8 +158,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -189,7 +187,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -254,86 +252,121 @@
       init();
     }
   })();
-  </script>
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Information Theory for Data Science</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Information Theory for Data Science</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:29:31 (PST)</p>
-</section>
-<section id="welcome" class="slide level2 unnumbered">
-<h2>Welcome</h2>
+  <p class="date">Last modified: 2026-12-23 09:48:26 (PST)</p>
+</section><section id="welcome" class="slide level2 unnumbered"><h2>Welcome</h2>
 <p>Information theory quantifies uncertainty and information: how many <a href="./entropy.html#def-bit">bits</a> a message needs, how much one <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> tells us about another, and how fast data can cross a noisy channel. Data science uses its quantities directly: <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a> is the quantity that <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression">logistic regression</a> and neural networks minimize, <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> links the fit of a model to the data it describes, and <a href="./mutual-information.html#def-mutual-information">mutual information</a> drives the <a href="./mutual-information.html#def-information-gain">information gain</a> of decision trees.</p>
-<p>These notes gather the information theory that data science courses use. They are new. The pages written so far are:</p>
-<ul>
-<li><a href="./entropy.html">Surprisal and conditional entropy</a>: <!-- check-title-references: allow --> <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> and its units, and <a href="./entropy.html#def-joint-entropy">joint</a> and <a href="./entropy.html#def-conditional-entropy">conditional entropy</a></li>
-<li><a href="./mutual-information.html">Mutual information and questions</a>: <!-- check-title-references: allow --> <a href="./mutual-information.html#def-mutual-information">mutual information</a>, the <a href="./mutual-information.html#def-information-gain">information gain</a> of decision trees, and how much a question can tell us</li>
-<li><a href="./chain-rules.html">Chain rules and stationary sequences</a>: <!-- check-title-references: allow --> the <a href="./chain-rules.html#thm-data-processing-inequality">data processing inequality</a>, and text read forward and backward</li>
-<li><a href="./source-coding.html">Source coding</a>: the source coding <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem">theorem</a>, and <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a> as the cost of coding with a code built for the wrong source</li>
-<li><a href="./typical-sets.html">Typical sets and the asymptotic equipartition property</a>: <!-- check-title-references: allow --> why a long <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence">sequence</a> is almost always in a small <a href="./typical-sets.html#def-typical-set">typical set</a>, and why the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> is the shortest length per value for a <a href="./typical-sets.html#def-fixed-length-code">fixed-length code</a> that rarely fails</li>
-<li><a href="./huffman-codes.html">Huffman codes</a>: <a href="./huffman-codes.html#def-prefix-code">prefix codes</a>, the <a href="./huffman-codes.html#def-huffman-code">Huffman code</a> and its optimality, and its length within one <a href="./entropy.html#def-bit">bit</a> of the entropy</li>
-<li><a href="./stream-codes.html">Stream codes</a>: the <a href="./stream-codes.html#def-arithmetic-code">arithmetic code</a> and the <a href="./stream-codes.html#def-lempel-ziv-code">Lempel–Ziv code</a></li>
-<li><a href="./channel-capacity.html">Channel capacity</a>: <a href="./channel-capacity.html#def-channel">discrete memoryless channels</a>, the <a href="./channel-capacity.html#def-channel-capacity">capacity</a> of the <a href="./channel-capacity.html#def-binary-symmetric-channel">binary symmetric channel</a> and the <a href="./channel-capacity.html#def-binary-erasure-channel">binary erasure channel</a>, and the noisy-channel coding theorem</li>
-<li><a href="./error-correcting-codes.html">Error-correcting codes</a>: <a href="./error-correcting-codes.html#def-hamming-distance">Hamming distance</a>, the Hamming and <a href="./error-correcting-codes.html#def-reed-solomon-code">Reed–Solomon codes</a>, and how <a href="./error-correcting-codes.html#def-locally-decodable">locally decodable codes</a> lead to hardness amplification and the PCP theorem</li>
-<li><a href="./testing-two-distributions.html">Testing between two distributions</a>: <!-- check-title-references: allow --> the least <a href="./testing-two-distributions.html#def-total-testing-error">total error of a test</a>, Pinsker’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a>, and the number of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> that a <a href="./testing-two-distributions.html#def-two-distribution-test">test</a> needs</li>
-<li><a href="./fano-inequality.html">Fano’s inequality</a>: <!-- check-title-references: allow --> how often a <a href="./fano-inequality.html#def-guess">guess</a> among many possibilities must be wrong, and how the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> needed grow with their number</li>
-<li><a href="./minimax-lower-bounds.html">Minimax lower bounds</a>: <!-- check-title-references: allow --> an error that every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> must have for some value of the parameter, by the methods of Le Cam, Fano, and Assouad</li>
-<li><a href="./van-trees-inequality.html">Fisher information and the Van Trees inequality</a>: <!-- check-title-references: allow --> a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the average error of every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a>, from the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">expected information</a> in the data</li>
-<li><a href="./maximum-entropy.html">Maximum entropy and exponential families</a>: <!-- check-title-references: allow --> the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> with the largest <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> for a given <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a>, and its link to <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a></li>
-<li><a href="./pac-bayes-bounds.html">PAC-Bayes bounds and adaptive data analysis</a>: <!-- check-title-references: allow --> how far a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> can be from its target when we choose it after seeing the data</li>
-<li><a href="./differential-privacy.html">Differential privacy</a>: <!-- check-title-references: allow --> how to publish a result without revealing much about one person, and how many more <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> this needs</li>
-<li><a href="./proper-scoring-rules.html">Proper scoring rules and calibration</a>: <!-- check-title-references: allow --> how to score a <a href="./proper-scoring-rules.html#def-probability-forecast">forecast</a> that is a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, and what the score shows about the forecaster’s information</li>
-</ul>
-<p>The planned topics still to come are:</p>
-<ul>
-<li><a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">KL divergence</a> and its link to fitting models to data</li>
-<li>proofs of the <a href="./channel-capacity.html#thm-channel-coding">noisy-channel coding theorem</a>, and codes that approach <a href="./channel-capacity.html#def-channel-capacity">capacity</a></li>
-</ul>
+<p>These notes gather the information theory that data science courses use. They are new.</p>
+<p>The planned topics still to come are proofs of the <a href="./channel-capacity.html#thm-channel-coding">noisy-channel coding theorem</a>, and <a href="./source-coding.html#def-code">codes</a> that approach <a href="./channel-capacity.html#def-channel-capacity">capacity</a>.</p>
 <p><a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">Entropy</a>, <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a> and <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">KL divergence</a> are defined in <a href="https://morrison-lab.github.io/pds/entropy.html#sec-entropy"><em>Probability for Data Science</em></a>; pages here link to those definitions rather than repeating them. Computational complexity has its own library, <a href="https://morrison-lab.github.io/acc/"><em>Algorithmic Computability and Complexity</em></a>. <a href="https://morrison-lab.github.io/acc/kolmogorov-complexity.html">Kolmogorov complexity</a>, which relates the shortest description of a single string to <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">Shannon entropy</a>, is covered there.</p>
-</section>
-<section id="where-to-read-about-the-planned-topics" class="slide level2 unnumbered">
-<h2>Where to read about the planned topics</h2>
-<p>Stanford’s information theory courses cover many of the planned topics above, and they publish their course pages:</p>
+</section><section id="pages" class="slide level2 unnumbered"><h2>Pages</h2>
+<h3 class="unnumbered" id="measuring-information">Measuring information</h3>
+<ul>
+<li>
+<a href="./entropy.html">Surprisal and conditional entropy</a>: <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> and its units, and <a href="./entropy.html#def-joint-entropy">joint</a> and <a href="./entropy.html#def-conditional-entropy">conditional entropy</a>
+</li>
+<li>
+<a href="./mutual-information.html">Mutual information and questions</a>: <a href="./mutual-information.html#def-mutual-information">mutual information</a>, the <a href="./mutual-information.html#def-information-gain">information gain</a> of decision trees, and how much a question can tell us</li>
+<li>
+<a href="./chain-rules.html">Chain rules and stationary sequences</a>: the <a href="./chain-rules.html#thm-data-processing-inequality">data processing inequality</a>, and text read forward and backward</li>
+<li>
+<a href="./min-entropy.html">Min-entropy</a>: the <a href="./min-entropy.html#def-min-entropy">min-entropy</a>, which measures how hard a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">value</a> is to guess in one try</li>
+</ul>
+<h3 class="unnumbered" id="coding">Coding</h3>
+<ul>
+<li>
+<a href="./source-coding.html">Source coding</a>: the source coding <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem">theorem</a>, and <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a> as the cost of coding with a code built for the wrong source</li>
+<li>
+<a href="./typical-sets.html">Typical sets and the asymptotic equipartition property</a>: why a long <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence">sequence</a> is almost always in a small <a href="./typical-sets.html#def-typical-set">typical set</a>, and why the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> is the shortest length per value for a <a href="./typical-sets.html#def-fixed-length-code">fixed-length code</a> that rarely fails</li>
+<li>
+<a href="./huffman-codes.html">Huffman codes</a>: <a href="./huffman-codes.html#def-prefix-code">prefix codes</a>, the <a href="./huffman-codes.html#def-huffman-code">Huffman code</a> and its optimality, and its length within one <a href="./entropy.html#def-bit">bit</a> of the entropy</li>
+<li>
+<a href="./stream-codes.html">Stream codes</a>: the <a href="./stream-codes.html#def-arithmetic-code">arithmetic code</a> and the <a href="./stream-codes.html#def-lempel-ziv-code">Lempel–Ziv code</a>
+</li>
+<li>
+<a href="./minimum-description-length.html">Minimum description length</a>: how to choose a model by counting the <a href="./entropy.html#def-bit">bits</a> that describe the model and the bits that describe the data under it</li>
+<li>
+<a href="./channel-capacity.html">Channel capacity</a>: <a href="./channel-capacity.html#def-channel">discrete memoryless channels</a>, the <a href="./channel-capacity.html#def-channel-capacity">capacity</a> of the <a href="./channel-capacity.html#def-binary-symmetric-channel">binary symmetric channel</a> and the <a href="./channel-capacity.html#def-binary-erasure-channel">binary erasure channel</a>, and the noisy-channel coding theorem</li>
+<li>
+<a href="./error-correcting-codes.html">Error-correcting codes</a>: <a href="./error-correcting-codes.html#def-hamming-distance">Hamming distance</a>, the Hamming and <a href="./error-correcting-codes.html#def-reed-solomon-code">Reed–Solomon codes</a>, and how <a href="./error-correcting-codes.html#def-locally-decodable">locally decodable codes</a> lead to hardness amplification and the PCP theorem</li>
+<li>
+<a href="./perfect-secrecy.html">Perfect secrecy</a>: how much a ciphertext can reveal about a message, and how much key a cipher needs to reveal nothing</li>
+<li>
+<a href="./reed-solomon-codes.html">Reed–Solomon codes and list decoding</a>: how a decoder can return a short list of messages when too many symbols are corrupted to single one out</li>
+<li>
+<a href="./ldpc-codes.html">Low-density parity-check codes</a>: codes whose checks each involve only a few positions, and a decoder that flips one position at a time</li>
+</ul>
+<h3 class="unnumbered" id="statistics">Statistics</h3>
+<ul>
+<li>
+<a href="./kl-divergence.html">KL divergence and maximum likelihood</a>: why the model that a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> picks is the one that wastes the fewest <a href="./entropy.html#def-bit">bits</a>
+</li>
+<li>
+<a href="./variational-inference.html">Variational inference</a>: how to replace a <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a> that is too hard to compute with a simpler stand-in</li>
+<li>
+<a href="./testing-two-distributions.html">Testing between two distributions</a>: the least <a href="./testing-two-distributions.html#def-total-testing-error">total error of a test</a>, Pinsker’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a>, and the number of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> that a <a href="./testing-two-distributions.html#def-two-distribution-test">test</a> needs</li>
+<li>
+<a href="./fano-inequality.html">Fano’s inequality</a>: how often a <a href="./fano-inequality.html#def-guess">guess</a> among many possibilities must be wrong, and how the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> needed grow with their number</li>
+<li>
+<a href="./minimax-lower-bounds.html">Minimax lower bounds</a>: an error that every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> must have for some value of the parameter, by the methods of Le Cam, Fano, and Assouad</li>
+<li>
+<a href="./van-trees-inequality.html">Fisher information and the Van Trees inequality</a>: a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the average error of every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a>, from the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">expected information</a> in the data</li>
+<li>
+<a href="./maximum-entropy.html">Maximum entropy and exponential families</a>: the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> with the largest <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> for a given <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a>, and its link to <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a>
+</li>
+<li>
+<a href="./pac-bayes-bounds.html">PAC-Bayes bounds and adaptive data analysis</a>: how far a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> can be from its target when we choose it after seeing the data</li>
+<li>
+<a href="./differential-privacy.html">Differential privacy</a>: how to publish a result without revealing much about one person, and how many more <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> this needs</li>
+<li>
+<a href="./proper-scoring-rules.html">Proper scoring rules and calibration</a>: how to score a <a href="./proper-scoring-rules.html#def-probability-forecast">forecast</a> that is a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, and what the score shows about the forecaster’s information</li>
+</ul></section><section id="where-to-read-about-the-planned-topics" class="slide level2 unnumbered"><h2>University courses on these topics</h2>
+<p>Stanford’s information theory courses cover many of the topics above, <!-- check-term-links: allow: information theory is the name of the field --> and they publish their course pages:</p>
 <ul>
 <li><p><a href="https://web.stanford.edu/class/ee276/">EE 276, <em>Information Theory</em></a> (Tsachy Weissman) covers <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> and <a href="./mutual-information.html#def-mutual-information">mutual information</a>, the asymptotic equipartition property, <a href="./huffman-codes.html#def-prefix-code">prefix codes</a> and <a href="./huffman-codes.html#def-huffman-code">Huffman codes</a>, <a href="./channel-capacity.html#def-channel-capacity">channel capacity</a> and the <a href="./channel-capacity.html#thm-channel-coding">channel coding theorem</a>, and lossy compression. Its <a href="https://web.stanford.edu/class/ee276/reading.html">reading page</a> lists books and the founding papers of the field.</p></li>
 <li><p><a href="https://stanforddatacompressionclass.github.io/Fall22/">EE 274, <em>Data Compression, Theory and Applications</em></a> covers entropy coding and how tools such as gzip and bzip2 work, then lossy coding of pictures and video.</p></li>
-<li><p><a href="https://web.stanford.edu/class/ee377/">Stats 311/EE 377, <em>Information Theory and Statistics</em></a> (John Duchi) applies these tools to statistics and machine learning. It covers:</p>
+<li>
+<p><a href="https://web.stanford.edu/class/ee377/">Stats 311/EE 377, <em>Information Theory and Statistics</em></a> (John Duchi) applies these tools to statistics and machine learning. It covers:</p>
 <ul>
-<li><a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">KL divergence</a> and other <a href="https://morrison-lab.github.io/pds/entropy.html#def-divergence">divergences</a></li>
-<li>the <a href="./chain-rules.html#thm-data-processing-inequality">data processing inequality</a></li>
-<li>concentration inequalities and PAC-Bayes <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">bounds</a></li>
+<li>
+<a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">KL divergence</a> and other <a href="https://morrison-lab.github.io/pds/entropy.html#def-divergence">divergences</a>
+</li>
+<li>the <a href="./chain-rules.html#thm-data-processing-inequality">data processing inequality</a>
+</li>
+<li>concentration inequalities and PAC-Bayes <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">bounds</a>
+</li>
 <li>differential privacy</li>
-<li><a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bounds</a> on <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimation-error">estimation error</a>, by the methods of Le Cam, Fano and Assouad</li>
+<li>
+<a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bounds</a> on <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimation-error">estimation error</a>, by the methods of Le Cam, Fano and Assouad</li>
 <li>proper <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">loss functions</a> and calibration</li>
 </ul>
-<p>Its textbook, Duchi’s <em>Information Theory, Learning, and Statistics</em>, is a draft that Cambridge University Press lets him keep <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">free online</a> before publication, as the course’s <a href="https://web.stanford.edu/class/ee377/book.html">book page</a> explains. An earlier version, Duchi’s <em>Lecture Notes on Statistics and Information Theory</em> (2023), is still <a href="https://web.stanford.edu/class/stats311/lecture-notes.pdf">online at the course’s site</a>.</p></li>
+<p>Its textbook, Duchi’s <em>Information Theory, Learning, and Statistics</em>, is a draft that Cambridge University Press lets him keep <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">free online</a> before publication, as the course’s <a href="https://web.stanford.edu/class/ee377/book.html">book page</a> explains. An earlier version, Duchi’s <em>Lecture Notes on Statistics and Information Theory</em> (2023), is still <a href="https://web.stanford.edu/class/stats311/lecture-notes.pdf">online at the course’s site</a>.</p>
+</li>
 </ul>
 <p>The courses’ own notes, slides and textbook draft carry no license, so these notes link to them and do not reuse their text.</p>
-</section>
-<section id="related-courses-at-western-washington-university" class="slide level2 unnumbered">
-<h2>Related courses at Western Washington University</h2>
+</section><section id="related-courses-at-western-washington-university" class="slide level2 unnumbered"><h2>Related courses at Western Washington University</h2>
 <p>Two courses in the catalog of Western Washington University cover neighboring topics:</p>
 <ul>
-<li><a href="https://faculty.sarkara.wwu.edu/478%28Fall2024%29syll.pdf">M/CS 478, <em>Fundamentals of Cryptography</em> (Fall 2024 syllabus)</a> (4 credits) is an introduction to mathematical cryptography. It covers classical cryptosystems, the RSA and ElGamal cryptosystems, Diffie-Hellman key exchange, digital signature schemes, and an introduction to complexity theory.</li>
-<li><a href="https://morrison-lab.github.io/swc/course/EECE-565.html">EECE 565, <em>Signal Estimation and Detection</em></a> (4 credits) covers <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum">minimum</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-unbiased">unbiased estimators</a> and the Cramér-Rao <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a>, <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a> and Bayesian estimation, Kalman filtering, and hypothesis testing with generalized <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat">likelihood ratio tests</a>.</li>
-</ul>
-</section>
-<section id="further-reading" class="slide level2 unnumbered">
-<h2>Further reading</h2>
+<li>
+<a href="https://faculty.sarkara.wwu.edu/478%28Fall2024%29syll.pdf">M/CS 478, <em>Fundamentals of Cryptography</em> (Fall 2024 syllabus)</a> (4 credits) is an introduction to mathematical cryptography. It covers classical cryptosystems, the RSA and ElGamal cryptosystems, Diffie-Hellman key exchange, digital signature schemes, and an introduction to complexity theory.</li>
+<li>
+<a href="https://morrison-lab.github.io/swc/course/EECE-565.html">EECE 565, <em>Signal Estimation and Detection</em></a> (4 credits) covers <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum">minimum</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-unbiased">unbiased estimators</a> and the Cramér-Rao <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a>, <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a> and Bayesian estimation, Kalman filtering, and hypothesis testing with generalized <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat">likelihood ratio tests</a>.</li>
+</ul></section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
 <ul>
 <li>Dave’s <a href="https://dfd.github.io/mackay-itila/">review of MacKay’s <em>Information Theory, Inference, and Learning Algorithms</em></a> (2024) describes how the book connects compression, noisy-channel coding and neural networks.</li>
 <li>David MacKay’s <a href="https://www.youtube.com/playlist?list=PLruBu5BI5n4aFpG32iMbdWoRVAA-Vcso6"><em>Information Theory, Pattern Recognition, and Neural Networks</em> lecture playlist</a> (University of Cambridge, YouTube) has sixteen lectures covering the core of his book <span class="citation" data-cites="mackay2003information">(<a href="#/using-these-notes-in-another-site" role="doc-biblioref" onclick="">MacKay 2003</a>)</span>.</li>
-</ul>
-</section>
-<section id="using-these-notes-in-another-site" class="slide level2 unnumbered smaller scrollable">
-<h2>Using these notes in another site</h2>
+</ul></section><section id="using-these-notes-in-another-site" class="slide level2 unnumbered smaller scrollable"><h2>Using these notes in another site</h2>
 <p>Course sites link to these pages by URL; they do not include this repository as a git submodule. A host site that keeps a copy of this repository at its root, named <code>ids</code>, can still include fragments with paths that start with <code>ids/</code>. This site includes its own fragments the same way, through a <code>ids</code> symlink that points at the repository root.</p>
 <p>Quarto resolves <code>@id</code> cross-references only within one rendered page, so a host site that links to a result here uses an explicit link to the page and anchor.</p>
 
@@ -611,9 +644,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -727,38 +758,20 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+</script><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-mackay2003information" class="csl-entry" role="listitem">
 MacKay, David J. C. 2003. <em>Information Theory, Inference, and Learning Algorithms</em>. Cambridge University Press.
 </div>
 </div>
 </section>
-    </div>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -949,8 +962,7 @@ MacKay, David J. C. 2003. <em>Information Theory, Inference, and Learning Algori
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -994,8 +1006,42 @@ MacKay, David J. C. 2003. <em>Information Theory, Inference, and Learning Algori
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1226,6 +1272,6 @@ MacKay, David J. C. 2003. <em>Information Theory, Inference, and Learning Algori
         }
       });
       </script>
-    
+
 
 </body></html>
