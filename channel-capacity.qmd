@@ -14,7 +14,7 @@ format:
 
 A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way.
 This page asks how much information a channel can carry,
-using the [mutual information](entropy.qmd#sec-mutual-information)
+using the [mutual information](mutual-information.qmd#sec-mutual-information)
 between what goes in and what comes out.
 
 ## Channels {#sec-channels}

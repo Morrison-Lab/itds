@@ -49,6 +49,8 @@ website:
       - text: "Measuring information"
         menu:
           - entropy.qmd
+          - mutual-information.qmd
+          - chain-rules.qmd
           - min-entropy.qmd
       - text: "Coding"
         menu:
@@ -88,6 +90,8 @@ website:
       - section: "Measuring information"
         contents:
           - entropy.qmd
+          - mutual-information.qmd
+          - chain-rules.qmd
           - min-entropy.qmd
       - section: "Coding"
         contents:

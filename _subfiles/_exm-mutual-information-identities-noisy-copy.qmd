@@ -3,8 +3,8 @@
 <!-- no-figure: the example reports a handful of numbers, with nothing to plot -->
 
 Take the fair coin $X$ and its noisy copy $Y$
-from @exm-entropy-chain-rule-noisy-copy.
-The chunk computes the [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) from the joint [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in [bits](#def-bit),
+from the [noisy-copy example](entropy.qmd#exm-entropy-chain-rule-noisy-copy).
+The chunk computes the [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) from the joint [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in [bits](entropy.qmd#def-bit),
 then the [mutual information](#def-mutual-information) in four ways.
 
 ```{r}

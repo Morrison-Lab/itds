@@ -10,10 +10,10 @@ $$\mutinfof{X}{Y} = \entropyf{X, Y} - \sb{\entropyf{X \mid Y} + \entropyf{Y \mid
 
 ::: {.proof}
 
-By @cor-conditional-entropy-difference and the [chain rule](#thm-entropy-chain-rule),
+By the formula for [conditional entropy as a difference of entropies](entropy.qmd#cor-conditional-entropy-difference) and the [chain rule](entropy.qmd#thm-entropy-chain-rule),
 the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of each variable
-is the [joint entropy](#def-joint-entropy)
-minus a [conditional entropy](#def-conditional-entropy):
+is the [joint entropy](entropy.qmd#def-joint-entropy)
+minus a [conditional entropy](entropy.qmd#def-conditional-entropy):
 
 $$
 \begin{aligned}

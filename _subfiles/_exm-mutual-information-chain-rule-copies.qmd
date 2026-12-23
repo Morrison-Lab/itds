@@ -4,8 +4,8 @@
 
 For the chain in @exm-entropy-chain-rule-n-copies,
 the [marginal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) of $X_3$ is a fair coin,
-so $\entropyf{X_3} = 1$ [bit](#def-bit).
-The chunk computes the [mutual information](#def-mutual-information) of $X_3$ with $X_2$,
+so $\entropyf{X_3} = 1$ [bit](entropy.qmd#def-bit).
+The chunk computes the [mutual information](mutual-information.qmd#def-mutual-information) of $X_3$ with $X_2$,
 and with the pair $(X_1, X_2)$.
 
 ```{r}
@@ -18,7 +18,7 @@ i_pair_x3 <- 1 - h_x3_given_x1_x2
 c(i_x2_x3 = i_x2_x3, i_pair_x3 = i_pair_x3)
 ```
 
-Here $\mutinfof{X_2}{X_3} = `r round(i_x2_x3, 3)`$ [bits](#def-bit)
+Here $\mutinfof{X_2}{X_3} = `r round(i_x2_x3, 3)`$ [bits](entropy.qmd#def-bit)
 and $\mutinfof{X_1, X_2}{X_3} = `r round(i_pair_x3, 3)`$ bits.
 The difference is $\cmutinfof{X_1}{X_3}{X_2} = 0$ (@thm-mutual-information-chain-rule),
 as in @exm-conditional-mutual-information.

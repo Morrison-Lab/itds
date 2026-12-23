@@ -5,7 +5,7 @@ Let $A$ be the [answer](#def-answer) to a [question](#def-question) with [finite
 about a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$
 with finite [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
 With base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm),
-the [mutual information](#def-mutual-information) between $X$ and the answer is at most $\log_2 k$ [bits](#def-bit):
+the [mutual information](#def-mutual-information) between $X$ and the answer is at most $\log_2 k$ [bits](entropy.qmd#def-bit):
 
 $$\mutinfof{X}{A} \le \log_2 k,$$ {#eq-question-information-bound}
 

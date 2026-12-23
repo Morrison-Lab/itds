@@ -9,7 +9,7 @@ $$
 \failprob \ge 1 - \frac{\mutinfof{X}{Y} + 1}{\log_2 m},
 $$ {#eq-fano-uniform}
 
-where the [mutual information](entropy.qmd#def-mutual-information) is in [bits](entropy.qmd#def-bit).
+where the [mutual information](mutual-information.qmd#def-mutual-information) is in [bits](entropy.qmd#def-bit).
 
 :::
 
@@ -17,9 +17,9 @@ where the [mutual information](entropy.qmd#def-mutual-information) is in [bits](
 
 Given $Y = y$, the [guess](#def-guess) is the constant $g(y)$,
 so $X$ and $\est{X}$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) $Y$,
-and $X \to Y \to \est{X}$ is a [Markov chain](entropy.qmd#def-markov-chain).
+and $X \to Y \to \est{X}$ is a [Markov chain](chain-rules.qmd#def-markov-chain).
 The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ is $\log_2 m$,
-because [a uniform variable has the largest possible entropy](entropy.qmd#thm-entropy-at-most-log-values).
+because [a uniform variable has the largest possible entropy](mutual-information.qmd#thm-entropy-at-most-log-values).
 Then
 
 $$
@@ -33,8 +33,8 @@ $$
 \ea
 $$ {#eq-fano-uniform-proof}
 
-The first step is the [data processing inequality](entropy.qmd#thm-data-processing-inequality),
-the third is the [reduction formula for mutual information](entropy.qmd#thm-mutual-information-reduction),
+The first step is the [data processing inequality](chain-rules.qmd#thm-data-processing-inequality),
+the third is the [reduction formula for mutual information](mutual-information.qmd#thm-mutual-information-reduction),
 and the fourth is @thm-fano.
 In the last step, $h(\failprob)$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a variable with at most two values,
 so it is at most $\log_2 2 = 1$.

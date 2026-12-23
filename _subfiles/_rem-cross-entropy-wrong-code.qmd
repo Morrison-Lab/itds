@@ -5,7 +5,7 @@
 By @thm-source-coding, no [uniquely decodable code](#def-uniquely-decodable) averages fewer than $\entropyf{p}$ [bits](entropy.qmd#def-bit).
 By @thm-wrong-code, a code built for $q$
 costs about $\kldivf{p}{q}$ bits per value more than that.
-By the [divergence theorem](entropy.qmd#thm-kl-divergence-nonnegative), the excess vanishes
+By the [divergence theorem](mutual-information.qmd#thm-kl-divergence-nonnegative), the excess vanishes
 only when the code was built for $p$
 [@cover2006elements, section 2.6; @yeung2008information, section 2.5].
 @cover2006elements [section 5.4] state @thm-wrong-code

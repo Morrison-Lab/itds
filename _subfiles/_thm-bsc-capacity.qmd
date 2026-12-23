@@ -15,7 +15,7 @@ A uniform [input](#def-channel) achieves it.
 ::: {.proof}
 
 Fix any [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) for $X$.
-By [mutual information as a reduction in entropy](entropy.qmd#thm-mutual-information-reduction),
+By [mutual information as a reduction in entropy](mutual-information.qmd#thm-mutual-information-reduction),
 
 $$\mutinfof{X}{Y} = \entropyf{Y} - \entropyf{Y \mid X}.$$ {#eq-thm-bsc-capacity-2}
 

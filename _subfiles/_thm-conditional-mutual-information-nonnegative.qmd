@@ -11,10 +11,10 @@ $$\cmutinfof{X}{Y}{Z} \ge 0.$$ {#eq-thm-conditional-mutual-information-nonnegati
 ::: {.proof}
 
 For each value $z$ with $\P(Z=z) > 0$,
-let $\mutinfoatf{z}{X}{Y}$ be the [mutual information](#def-mutual-information) of $X$ and $Y$
+let $\mutinfoatf{z}{X}{Y}$ be the [mutual information](mutual-information.qmd#def-mutual-information) of $X$ and $Y$
 computed from their joint [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) given $Z=z$,
 so that $\mutinfoatf{z}{X}{Y} = \entropyf{Y \mid Z=z} - \entropyf{Y \mid X, Z=z}$.
-Applying @def-conditional-entropy to $\entropyf{Y \mid Z}$ and to $\entropyf{Y \mid X, Z}$
+Applying the [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) [conditional entropy](entropy.qmd#def-conditional-entropy) to $\entropyf{Y \given Z}$ and to $\entropyf{Y \given X, Z}$
 expands each over the values $z$ of $Z$:
 
 $$
@@ -26,7 +26,7 @@ $$
 \end{aligned}
 $$ {#eq-thm-conditional-mutual-information-nonnegative-2}
 
-Each $\mutinfoatf{z}{X}{Y}$ is nonnegative by @thm-mutual-information-nonnegative.
+Each $\mutinfoatf{z}{X}{Y}$ is nonnegative, since [mutual information is nonnegative](mutual-information.qmd#thm-mutual-information-nonnegative).
 Since $\P(Z=z) \ge 0$ as well,
 every summand $\P(Z=z) \, \mutinfoatf{z}{X}{Y}$ is nonnegative,
 so $\cmutinfof{X}{Y}{Z} \ge 0$.

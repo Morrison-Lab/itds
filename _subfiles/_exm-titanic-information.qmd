@@ -34,7 +34,7 @@ round(rbind(same_for_all, by_sex, decrease = same_for_all - by_sex), 3)
 
 By @thm-forecast-information,
 the decrease `r round(same_for_all["logarithmic"] - by_sex["logarithmic"], 3)` in the logarithmic score
-is the [mutual information](entropy.qmd#def-mutual-information) between sex and survival in [nats](entropy.qmd#def-nat).
+is the [mutual information](mutual-information.qmd#def-mutual-information) between sex and survival in [nats](entropy.qmd#def-nat).
 By @thm-forecast-variance,
 the decrease in the Brier score is twice the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the forecast [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of survival.
 

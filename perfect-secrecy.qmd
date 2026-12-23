@@ -13,7 +13,7 @@ format:
 {{< include latex-macros/macros.qmd >}}
 
 A cipher hides a message from an eavesdropper who sees only the ciphertext.
-[Mutual information](entropy.qmd#def-mutual-information) says exactly how much the ciphertext can reveal,
+[Mutual information](mutual-information.qmd#def-mutual-information) says exactly how much the ciphertext can reveal,
 and so how much key a cipher needs.
 
 ## Perfect secrecy {#sec-perfect-secrecy}

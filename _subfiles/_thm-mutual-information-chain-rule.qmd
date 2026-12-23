@@ -10,7 +10,7 @@ $$\mutinfof{X, Z}{Y} = \mutinfof{Z}{Y} + \cmutinfof{X}{Y}{Z}.$$ {#eq-mutual-info
 
 ::: {.proof}
 
-By @thm-mutual-information-reduction, applied to the pair $(X, Z)$ and to $Z$,
+By the formula for [mutual information as a drop in entropy](mutual-information.qmd#thm-mutual-information-reduction), applied to the pair $(X, Z)$ and to $Z$,
 
 $$
 \begin{aligned}

@@ -17,7 +17,7 @@ and the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-ex
 
 $$\entropyf{X \mid X=x} = 0.$$ {#eq-thm-mutual-information-self-2}
 
-By @thm-conditional-entropy-average,
+The [average of the entropies given each value](entropy.qmd#thm-conditional-entropy-average) gives
 
 $$
 \begin{aligned}

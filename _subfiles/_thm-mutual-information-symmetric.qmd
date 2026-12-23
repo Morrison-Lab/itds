@@ -9,7 +9,7 @@ $$\mutinfof{X}{Y} = \mutinfof{Y}{X}.$$ {#eq-mutual-information-symmetric}
 
 ::: {.proof}
 
-The [joint entropy](#def-joint-entropy) of the pair $(X, Y)$ equals
+The [joint entropy](entropy.qmd#def-joint-entropy) of the pair $(X, Y)$ equals
 that of $(Y, X)$,
 because both are the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the same two values,
 listed in either order.

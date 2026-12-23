@@ -2,7 +2,7 @@
 #### What capacity measures
 
 $\mutinfof{X}{Y} = \entropyf{X} - \entropyf{X \mid Y}$
-([mutual information as a reduction in entropy](entropy.qmd#thm-mutual-information-reduction))
+([mutual information as a reduction in entropy](mutual-information.qmd#thm-mutual-information-reduction))
 is the uncertainty about the [input](#def-channel),
 minus the uncertainty about the input left after seeing the output.
 So $\mutinfof{X}{Y}$ is how much one output tells the receiver about the input,

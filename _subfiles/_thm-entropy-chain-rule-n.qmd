@@ -17,7 +17,7 @@ so @thm-surprisal-chain-rule-n applies at $(x_1, \ldots, x_n) = (X_1, \ldots, X_
 
 $$\surprisalf{X_1, \ldots, X_n} = \sum_{i=1}^{n} \surprisalf{X_i \mid X_1, \ldots, X_{i-1}}.$$ {#eq-entropy-chain-rule-n-2}
 
-Every term on the right is nonnegative (@cor-surprisal-discrete-nonnegative),
+Every term on the right is nonnegative, since [no surprisal of a discrete value is negative](entropy.qmd#cor-surprisal-discrete-nonnegative),
 so the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the sum is the sum of the expectation of each term:
 
 $$
@@ -29,8 +29,8 @@ $$
 \end{aligned}
 $$ {#eq-entropy-chain-rule-n-3}
 
-The first line is @def-joint-entropy, with $(X_1, \ldots, X_{n-1})$ as its first variable and $X_n$ as its second.
-The last line is @def-conditional-entropy, with $(X_1, \ldots, X_{i-1})$ as its first variable and $X_i$ as its second,
-and @rem-entropy-expected-surprisal for the term $i = 1$.
+The first line is the [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) [joint entropy](entropy.qmd#def-joint-entropy), with $(X_1, \ldots, X_{n-1})$ as its first variable and $X_n$ as its second.
+The last line is the definition of [conditional entropy](entropy.qmd#def-conditional-entropy), with $(X_1, \ldots, X_{i-1})$ as its first variable and $X_i$ as its second,
+and the remark that [the entropy is an expected surprisal](entropy.qmd#rem-entropy-expected-surprisal) for the term $i = 1$.
 
 :::

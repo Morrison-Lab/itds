@@ -34,7 +34,7 @@ $$
 \end{aligned}
 $$ {#eq-data-processing-inequality-3}
 
-By @thm-mutual-information-symmetric,
+Since [mutual information is symmetric](mutual-information.qmd#thm-mutual-information-symmetric),
 $\mutinfof{Y}{X} = \mutinfof{X}{Y}$ and $\mutinfof{Z}{X} = \mutinfof{X}{Z}$,
 so $\mutinfof{X}{Z} \le \mutinfof{X}{Y}$.
 

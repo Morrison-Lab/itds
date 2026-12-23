@@ -7,7 +7,7 @@ Let $p_1, \ldots, p_m$ be [probability mass functions](https://morrison-lab.gith
 that give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
 Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $\set{1, \ldots, m}$,
 and let $Y$ have [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) $p_x$ given $X = x$.
-The [mutual information](entropy.qmd#def-mutual-information) of $X$ and $Y$ is at most the average [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) over all $m^2$ choices of $x$ and $z$:
+The [mutual information](mutual-information.qmd#def-mutual-information) of $X$ and $Y$ is at most the average [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) over all $m^2$ choices of $x$ and $z$:
 
 $$
 \mutinfof{X}{Y} \le \frac{1}{m^2} \sumto{x}{m} \sumto{z}{m} \kldivf{p_x}{p_z}.
@@ -40,7 +40,7 @@ $$
 \ea
 $$ {#eq-mutual-information-pairwise-proof}
 
-The first step is the [formula for mutual information as a divergence](entropy.qmd#thm-mutual-information-kl),
+The first step is the [formula for mutual information as a divergence](mutual-information.qmd#thm-mutual-information-kl),
 where the [joint mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) is $p_x(y) / m$.
 
 :::

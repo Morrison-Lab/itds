@@ -47,6 +47,6 @@ The first and fourth steps are the [formula for conditional entropy as an averag
 the second is @lem-entropy-one-value for the [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) of $X$ given $\est{X} = a$,
 the third is @eq-fano-average,
 and the fifth holds
-because [conditioning reduces entropy](entropy.qmd#cor-conditioning-reduces-entropy).
+because [conditioning reduces entropy](mutual-information.qmd#cor-conditioning-reduces-entropy).
 
 :::

@@ -1,0 +1,155 @@
+---
+title: "Chain rules and stationary sequences"
+format:
+  html: default
+  revealjs:
+    output-file: chain-rules-slides.html
+  pdf:
+    output-file: chain-rules-handout.pdf
+  docx:
+    output-file: chain-rules.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [chain rule for entropy](entropy.qmd#thm-entropy-chain-rule) splits the entropy of a pair
+of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable).
+The same [argument](https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument) extends to longer lists of variables
+and to [mutual information](mutual-information.qmd#def-mutual-information).
+
+# Chain rules {#sec-chain-rules}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-surprisal-chain-rule-n div. -->
+
+{{< include ids/_subfiles/_thm-surprisal-chain-rule-n.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-surprisal-chain-rule-n-copies.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-entropy-chain-rule-n.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-entropy-chain-rule-n-copies.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-conditional-mutual-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-conditional-mutual-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-mutual-information-chain-rule.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mutual-information-chain-rule-copies.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-conditional-mutual-information-nonnegative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-conditional-mutual-information-nonnegative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-markov-chain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-markov-chain-noisy-copies.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-markov-chain-conditional-mutual-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-data-processing-inequality.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-data-processing-inequality-noisy-copies.qmd >}}
+
+# Stationary sequences {#sec-stationary-sequences}
+
+<!-- No slidebreak here: the heading shares its slide with the def-stationary-sequence div. -->
+
+{{< include ids/_subfiles/_def-stationary-sequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-stationary-sequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-not-stationary-sequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-n-gram-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-n-gram-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-not-n-gram-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-reversed-text-guessing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-reversed-text-total-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-reversed-text-total-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-forward-n-gram-conditional-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-forward-n-gram-conditional-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-reversed-n-gram-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-reversed-n-gram-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-backward-n-gram-conditional-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-backward-n-gram-conditional-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-reversed-text-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-reversed-text-information.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

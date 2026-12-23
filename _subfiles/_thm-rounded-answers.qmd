@@ -22,7 +22,7 @@ $$ {#eq-rounded-answers}
 There are at most $b^R$ [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of replies,
 and each sequence leads to one final function.
 So $J$ has at most $b^R$ possible values,
-and its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) [is at most](entropy.qmd#thm-entropy-at-most-log-values) $\lnf{b^R} = R \lnf{b}$.
+and its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) [is at most](mutual-information.qmd#thm-entropy-at-most-log-values) $\lnf{b^R} = R \lnf{b}$.
 Then @eq-selection-gap-entropy gives the result.
 
 :::

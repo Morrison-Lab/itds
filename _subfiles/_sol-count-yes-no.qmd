@@ -18,7 +18,7 @@ and that each reply is true with [probability](https://morrison-lab.github.io/pd
 [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others.
 Now $2^{200} / 1024$ is far above $1$,
 and the counting bound says nothing.
-False replies carry less [information](entropy.qmd#def-mutual-information),
+False replies carry less [information](mutual-information.qmd#def-mutual-information),
 at most $1 - h(0.6) \approx 0.029$ [bits](entropy.qmd#def-bit) each,
 where $h$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
 So @cor-fano-uniform still gives an error probability of at least $1 - (200 \cdot 0.029 + 1) / 10 \approx 0.32$.
