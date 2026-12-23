@@ -1,0 +1,20 @@
+::: {#rem-estimating-information}
+#### Checks against finding information by chance
+
+<!-- one-point-remark-ok: the last paragraph says when the two checks matter most -->
+
+Two checks compare a [feature](https://morrison-lab.github.io/sds/model-validation.html#def-feature) with chance:
+
+- **Shuffle the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).**
+  Put the outcomes in a [random](https://morrison-lab.github.io/pds/notation.html#def-random) order many times, and compute the [plug-in estimate](#def-plug-in-information) each time.
+  A feature has shown nothing if its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is no larger than most of the shuffled estimates.
+- **Use a new [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).**
+  Fit [forecasts](proper-scoring-rules.qmd#def-probability-forecast) with and without the feature, and compare their [logarithmic scores](proper-scoring-rules.qmd#def-logarithmic-score) on [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that the fit did not use.
+  With the true [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), [the expected drop is the mutual information](proper-scoring-rules.qmd#thm-forecast-information). <!-- check-title-references: allow -->
+
+The more values the features have together,
+the fewer observations each combination gets,
+and the worse the plug-in estimate is.
+@paninski2003estimation studies how large its error can be, and other estimates.
+
+:::

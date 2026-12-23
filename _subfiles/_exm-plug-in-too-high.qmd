@@ -1,0 +1,87 @@
+:::{#exm-plug-in-too-high}
+#### A useless feature with many values
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: k is the number of labels. No macro names them. -->
+
+Give each person on the Titanic a label drawn [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from $k$ labels.
+The label says nothing about survival,
+so the true [mutual information](mutual-information.qmd#def-mutual-information) is $0$.
+@fig-plug-in-too-high shows the average [plug-in estimate](#def-plug-in-information) over $20$ draws for each $k$.
+
+::: {#fig-plug-in-too-high}
+
+```{r}
+#| label: plug-in-too-high
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   A rising curve of estimated bits about survival against the number of
+#|   possible labels, from 2 to 2201 on a logarithmic scale. The estimate is
+#|   near 0 for 2 labels, passes the 0.142 bits of sex at about 350 labels,
+#|   and reaches about 0.58 at 2201. A dotted line marks the 0.908 bits of the
+#|   entropy of survival, which numbering the passengers would reach.
+survival_counts <- apply(Titanic, "Survived", sum)
+survived <- rep(names(survival_counts), times = survival_counts)
+n_people <- length(survived)
+plug_in_information <- function(feature) {
+  joint_shares <- table(feature, survived) / n_people
+  label_shares <- rowSums(joint_shares)
+  outcome_shares <- colSums(joint_shares)
+  ratios <- joint_shares / outer(label_shares, outcome_shares)
+  occurs <- joint_shares > 0
+  sum(joint_shares[occurs] * log2(ratios[occurs]))
+}
+average_estimate <- function(n_labels) {
+  estimates <- replicate(
+    n = 20,
+    expr = {
+      labels <- sample(n_labels, size = n_people, replace = TRUE)
+      plug_in_information(labels)
+    }
+  )
+  mean(estimates)
+}
+label_counts <- c(2, 5, 10, 20, 50, 100, 200, 500, 1000, 2201)
+# feature_information() and entropy_bits() come from the Titanic example
+set.seed(187)
+estimates <- vapply(label_counts, average_estimate, numeric(1))
+sex_information <- feature_information("Sex")
+outcome_entropy <- entropy_bits(survival_counts / n_people)
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = label_counts,
+  y = estimates,
+  type = "o",
+  pch = 19,
+  lwd = 2,
+  log = "x",
+  col = "#D55E00",
+  ylim = c(0, 1),
+  bty = "l",
+  xlab = "Number of possible labels",
+  ylab = "Bits about survival"
+)
+abline(h = outcome_entropy, lty = 3, lwd = 2)
+abline(h = sex_information, lty = 2, lwd = 2, col = "#0072B2")
+text(
+  x = 2,
+  y = c(outcome_entropy, sex_information),
+  labels = c("entropy of survival", "sex"),
+  adj = c(0, -0.5)
+)
+par(old_par)
+```
+
+The average [plug-in estimate](#def-plug-in-information) for labels that say nothing about survival.
+:::
+
+With enough labels, the useless [feature](https://morrison-lab.github.io/sds/model-validation.html#def-feature) looks better than sex.
+A passenger number, different for each person, is the extreme case.
+Only one person has each number,
+so knowing the number settles who survived,
+and the [estimate](#def-plug-in-information) is the whole [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of survival, $0.908$ [bits](entropy.qmd#def-bit).
+
+:::

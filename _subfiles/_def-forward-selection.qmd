@@ -1,0 +1,18 @@
+:::{#def-forward-selection}
+#### Forward selection by mutual information
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: S is a set of features; j counts features; k is a number of features. No macro names them. -->
+
+**Forward selection** by [mutual information](mutual-information.qmd#def-mutual-information) chooses [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) for [predicting](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) $\Outvar$ one at a time.
+Let $S_k$ hold the indices of the first $k$ chosen features,
+and let $S_0$ be empty.
+The next feature is the one that adds the most [conditional mutual information](chain-rules.qmd#def-conditional-mutual-information):
+
+$$j_{k+1} \eqdef \argmax_{j \notin S_k} \cmutinfof{\Predvar_j}{\Outvar}{\Predvar_{S_k}}.$$ {#eq-forward-selection}
+
+Here $\Predvar_{S_k}$ is the list of the features with those indices.
+The selection stops after a number of features fixed in advance,
+or when the best feature adds too little.
+
+:::

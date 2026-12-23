@@ -1,0 +1,99 @@
+:::{#exm-titanic-feature-order}
+#### Three facts about a passenger, in two orders
+
+A [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in R, `Titanic`, describes the $2201$ people on the ship [@dawson1995unusual].
+It gives each person's sex, cabin type (first, second, third, or crew), and age group (child or adult).
+Choose one of them [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice),
+and let $\Outvar$ say whether the person survived.
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $\Outvar$ is about $0.908$ [bits](entropy.qmd#def-bit).
+The chunk computes the [mutual information](mutual-information.qmd#def-mutual-information) between $\Outvar$ and any set of the three facts.
+
+```{r}
+#| label: titanic-feature-information
+#| code-fold: show
+titanic <- Titanic
+names(dimnames(titanic)) <- c("Cabin", "Sex", "Age", "Survived")
+entropy_bits <- function(shares) {
+  positive <- shares[shares > 0]
+  -sum(positive * log2(positive))
+}
+feature_information <- function(features) {
+  counts <- apply(titanic, c(features, "Survived"), sum)
+  shares <- counts / sum(counts)
+  outcome_margin <- length(features) + 1
+  outcome_shares <- apply(shares, outcome_margin, sum)
+  feature_shares <- apply(shares, seq_along(features), sum)
+  entropy_bits(outcome_shares) + entropy_bits(feature_shares) -
+    entropy_bits(shares)
+}
+feature_sets <- list("Sex", "Cabin", "Age", c("Sex", "Cabin"))
+feature_sets <- c(feature_sets, list(c("Sex", "Age"), c("Cabin", "Age")))
+feature_sets <- c(feature_sets, list(c("Sex", "Cabin", "Age")))
+information <- vapply(feature_sets, feature_information, numeric(1))
+facts <- vapply(feature_sets, toString, character(1))
+data.frame(facts = facts, bits = information)
+```
+
+@fig-titanic-feature-order adds the facts in two orders.
+Cabin type adds nearly as much after sex as it tells alone.
+Both bars have the same length,
+as @thm-information-feature-by-feature says.
+
+::: {#fig-titanic-feature-order}
+
+```{r}
+#| label: titanic-feature-order
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3
+#| fig-alt: >-
+#|   Two stacked horizontal bars of equal length, about 0.22 bits. In the top
+#|   bar sex comes first with 0.142 bits, then cabin adds 0.056 and age 0.022.
+#|   In the bottom bar age comes first with 0.006 bits, then cabin adds 0.071
+#|   and sex 0.143.
+added <- function(order) {
+  prefixes <- lapply(seq_along(order), function(k) order[seq_len(k)])
+  totals <- vapply(prefixes, feature_information, numeric(1))
+  diff(c(0, totals))
+}
+fact_colors <- c(Sex = "#0072B2", Cabin = "#E69F00", Age = "#009E73")
+orders <- list(c("Age", "Cabin", "Sex"), c("Sex", "Cabin", "Age"))
+heights <- vapply(orders, added, numeric(3))
+old_par <- par(mar = c(4, 7, 1, 1), las = 1)
+plot(
+  x = NULL,
+  xlim = c(0, 0.24),
+  ylim = c(0.4, 2.9),
+  axes = FALSE,
+  xlab = "Bits about survival",
+  ylab = ""
+)
+axis(side = 1)
+axis(side = 2, at = 1:2, labels = c("age first", "sex first"), tick = FALSE)
+for (bar in 1:2) {
+  ends <- cumsum(heights[, bar])
+  starts <- ends - heights[, bar]
+  rect(
+    xleft = starts,
+    ybottom = bar - 0.3,
+    xright = ends,
+    ytop = bar + 0.3,
+    col = fact_colors[orders[[bar]]]
+  )
+}
+legend(
+  x = "top",
+  horiz = TRUE,
+  bty = "n",
+  fill = fact_colors,
+  legend = names(fact_colors)
+)
+par(old_par)
+```
+
+What each fact adds to the ones before it about survival on the Titanic.
+Cabin type adds $0.056$ [bits](entropy.qmd#def-bit) after sex and $0.071$ after age.
+:::
+
+:::

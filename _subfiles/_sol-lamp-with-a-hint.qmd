@@ -1,0 +1,16 @@
+::: {#sol-lamp-with-a-hint}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: h is the binary entropy function. No macro names them. -->
+
+Each switch alone has $0$ [bits](entropy.qmd#def-bit) about the lamp.
+The photograph is the lamp's state sent through a [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel):
+
+$$\mutinfof{\Predvar_3}{\Outvar} = 1 - h(0.1) \approx 0.531.$$ {#eq-sol-lamp-with-a-hint}
+
+Here $h$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
+So [forward selection](#def-forward-selection) chooses the photograph first.
+The best [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) is the two switches, with $1$ bit,
+and the photograph is not in it.
+
+:::

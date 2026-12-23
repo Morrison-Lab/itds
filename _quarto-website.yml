@@ -79,6 +79,7 @@ website:
           - pac-bayes-bounds.qmd
           - differential-privacy.qmd
           - proper-scoring-rules.qmd
+          - feature-selection.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/ids

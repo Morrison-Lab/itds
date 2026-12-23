@@ -1,0 +1,84 @@
+---
+title: "Feature selection"
+home-summary: |
+  choosing [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) by their [mutual information](mutual-information.qmd#def-mutual-information) with an outcome, and why its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is too high
+format:
+  html: default
+  revealjs:
+    output-file: feature-selection-slides.html
+  pdf:
+    output-file: feature-selection-handout.pdf
+  docx:
+    output-file: feature-selection.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+A [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) often has more [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) than a [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) needs.
+The [mutual information](mutual-information.qmd#def-mutual-information) between some features and the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is the drop that they allow in the [best expected logarithmic score](proper-scoring-rules.qmd#thm-forecast-information).
+So it compares sets of features before anyone chooses a model.
+
+# Adding features one by one {#sec-what-each-feature-adds}
+
+{{< include ids/_subfiles/_thm-information-feature-by-feature.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-titanic-feature-order.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-two-switches.qmd >}}
+
+# Choosing one feature at a time {#sec-forward-selection}
+
+{{< include ids/_subfiles/_def-forward-selection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-forward-selection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-forward-selection-limits.qmd >}}
+
+# Estimates from data {#sec-estimating-information}
+
+{{< include ids/_subfiles/_def-plug-in-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-plug-in-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-plug-in-too-high.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-plug-in-too-high.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-estimating-information.qmd >}}
+
+# Exercises {#sec-feature-selection-exercises}
+
+{{< include ids/_subfiles/_exr-repeated-feature.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-repeated-feature.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-lamp-with-a-hint.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-lamp-with-a-hint.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

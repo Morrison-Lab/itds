@@ -1,0 +1,9 @@
+::: {#exr-repeated-feature}
+#### The same feature twice
+
+A [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) records each person's height in whole centimeters, $\Predvar_1$,
+and that number converted to inches without rounding, $\Predvar_2$.
+
+How much does $\Predvar_2$ add to $\Predvar_1$ about an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $\Outvar$?
+
+:::

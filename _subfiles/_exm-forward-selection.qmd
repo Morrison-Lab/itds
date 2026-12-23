@@ -1,0 +1,21 @@
+:::{#exm-forward-selection}
+#### The first two facts about a passenger
+
+<!-- no-figure: the example compares five numbers from a table -->
+
+In @exm-titanic-feature-order, [forward selection](#def-forward-selection) starts with sex,
+which has $0.142$ [bits](entropy.qmd#def-bit) about survival.
+Cabin type has $0.059$,
+and age has $0.006$.
+After sex, the two other facts add these amounts:
+
+$$
+\ba
+\cmutinfof{\text{cabin}}{\Outvar}{\text{sex}} &\approx 0.1985 - 0.1424 = 0.0561, \\
+\cmutinfof{\text{age}}{\Outvar}{\text{sex}} &\approx 0.1497 - 0.1424 = 0.0073.
+\ea
+$$ {#eq-exm-forward-selection}
+
+So the second choice is cabin type.
+
+:::
