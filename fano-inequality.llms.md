@@ -4,9 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:26:51 (PST)
+Last modified: 2026-12-23 06:49:55 (PST)
 
-Suppose that one of many possibilities is true, such as which one of $1024$ treatments works, and that we [guess](#def-guess) which one from some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If the observations carry little [information](entropy.llms.md#def-mutual-information) about it, the guess is often wrong, whatever method we use. Fano’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on how often. [Testing between two distributions](testing-two-distributions.llms.md) covers the case of two possibilities.
+Suppose that one of many possibilities is true, such as which one of $1024$ treatments works, and that we [guess](#def-guess) which one from some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If the observations carry little [information](mutual-information.llms.md#def-mutual-information) about it, the guess is often wrong, whatever method we use. Fano’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on how often. [Testing between two distributions](testing-two-distributions.llms.md) covers the case of two possibilities.
 
 # 1 Guesses and their errors
 
@@ -70,7 +70,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > $${\mathbb{H}\mathopen{}\left(X \mid Z\right)\mathclose{}} = (1 - \delta) \, {\mathbb{H}\mathopen{}\left(X \mid Z = 0\right)\mathclose{}} + \delta\, {\mathbb{H}\mathopen{}\left(X \mid Z = 1\right)\mathclose{}}.
 > \tag{6}$$
 >
-> The first [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) on the right is $0$, because $X$ has only the value $a$ there. At most $m - 1$ values have positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in the second, so it is [at most the logarithm](entropy.llms.md#thm-entropy-at-most-log-values) of $m - 1$. So
+> The first [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) on the right is $0$, because $X$ has only the value $a$ there. At most $m - 1$ values have positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in the second, so it is [at most the logarithm](mutual-information.llms.md#thm-entropy-at-most-log-values) of $m - 1$. So
 >
 > $${\mathbb{H}\mathopen{}\left(X \mid Z\right)\mathclose{}} \le \delta\log_2 (m - 1).
 > \tag{7}$$
@@ -104,7 +104,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > \end{aligned}
 > \tag{10}$$
 >
-> The first and fourth steps are the [formula for conditional entropy as an average](entropy.llms.md#thm-conditional-entropy-average), the second is [Lemma 1](#lem-entropy-one-value) for the [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) of $X$ given $\hat{X} = a$, the third is [Equation 9](#eq-fano-average), and the fifth holds because [conditioning reduces entropy](entropy.llms.md#cor-conditioning-reduces-entropy).
+> The first and fourth steps are the [formula for conditional entropy as an average](entropy.llms.md#thm-conditional-entropy-average), the second is [Lemma 1](#lem-entropy-one-value) for the [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) of $X$ given $\hat{X} = a$, the third is [Equation 9](#eq-fano-average), and the fifth holds because [conditioning reduces entropy](mutual-information.llms.md#cor-conditioning-reduces-entropy).
 
 > **NOTE:**
 >
@@ -169,11 +169,11 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > $$\delta\ge 1 - \frac{{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + 1}{\log_2 m},
 > \tag{12}$$
 >
-> where the [mutual information](entropy.llms.md#def-mutual-information) is in [bits](entropy.llms.md#def-bit).
+> where the [mutual information](mutual-information.llms.md#def-mutual-information) is in [bits](entropy.llms.md#def-bit).
 
 > **NOTE:**
 >
-> *Proof*. Given $Y = y$, the [guess](#def-guess) is the constant $g(y)$, so $X$ and $\hat{X}$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) $Y$, and $X \to Y \to \hat{X}$ is a [Markov chain](entropy.llms.md#def-markov-chain). The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ is $\log_2 m$, because [a uniform variable has the largest possible entropy](entropy.llms.md#thm-entropy-at-most-log-values). Then
+> *Proof*. Given $Y = y$, the [guess](#def-guess) is the constant $g(y)$, so $X$ and $\hat{X}$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) $Y$, and $X \to Y \to \hat{X}$ is a [Markov chain](chain-rules.llms.md#def-markov-chain). The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ is $\log_2 m$, because [a uniform variable has the largest possible entropy](mutual-information.llms.md#thm-entropy-at-most-log-values). Then
 >
 > $$\begin{aligned}
 > \log_2 m - {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}
@@ -185,7 +185,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > \end{aligned}
 > \tag{13}$$
 >
-> The first step is the [data processing inequality](entropy.llms.md#thm-data-processing-inequality), the third is the [reduction formula for mutual information](entropy.llms.md#thm-mutual-information-reduction), and the fourth is [Theorem 1](#thm-fano). In the last step, $h(\delta)$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a variable with at most two values, so it is at most $\log_2 2 = 1$. Subtract $1$ from both ends of the chain, and divide by $\log_2 m$, which is positive:
+> The first step is the [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality), the third is the [reduction formula for mutual information](mutual-information.llms.md#thm-mutual-information-reduction), and the fourth is [Theorem 1](#thm-fano). In the last step, $h(\delta)$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a variable with at most two values, so it is at most $\log_2 2 = 1$. Subtract $1$ from both ends of the chain, and divide by $\log_2 m$, which is positive:
 >
 > $$1 - \frac{{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + 1}{\log_2 m} \le \delta.
 > \tag{14}$$
@@ -202,7 +202,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > **Lemma 2 (Similar distributions give little information about which one is in use)**  
 >
-> Let $p_1, \ldots, p_m$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on ${\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}$, and let $Y$ have [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) $p_x$ given $X = x$. The [mutual information](entropy.llms.md#def-mutual-information) of $X$ and $Y$ is at most the average [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) over all $m^2$ choices of $x$ and $z$:
+> Let $p_1, \ldots, p_m$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on ${\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}$, and let $Y$ have [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) $p_x$ given $X = x$. The [mutual information](mutual-information.llms.md#def-mutual-information) of $X$ and $Y$ is at most the average [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) over all $m^2$ choices of $x$ and $z$:
 >
 > $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \le \frac{1}{m^2} \sum_{x=1}^{m} \sum_{z=1}^{m} {{D_{\mathrm{KL}}}\mathopen{}\left(p_x \,\Vert\, p_z\right)\mathclose{}}.
 > \tag{15}$$
@@ -226,7 +226,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > \end{aligned}
 > \tag{17}$$
 >
-> The first step is the [formula for mutual information as a divergence](entropy.llms.md#thm-mutual-information-kl), where the [joint mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) is $p_x(y) / m$.
+> The first step is the [formula for mutual information as a divergence](mutual-information.llms.md#thm-mutual-information-kl), where the [joint mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) is $p_x(y) / m$.
 
 > **NOTE:**
 >
@@ -249,7 +249,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > \end{aligned}
 > \tag{19}$$
 >
-> The first step is [Lemma 2](#lem-mutual-information-pairwise), applied to the [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) lists of $n$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome), and the second is the [divergence of products](testing-two-distributions.llms.md#thm-kl-divergence-n-fold). The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Corollary 1](#cor-fano-uniform) gets smaller as the [mutual information](entropy.llms.md#def-mutual-information) grows, so it still holds with $nd$ in place of the mutual information.
+> The first step is [Lemma 2](#lem-mutual-information-pairwise), applied to the [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) lists of $n$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome), and the second is the [divergence of products](testing-two-distributions.llms.md#thm-kl-divergence-n-fold). The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Corollary 1](#cor-fano-uniform) gets smaller as the [mutual information](mutual-information.llms.md#def-mutual-information) grows, so it still holds with $nd$ in place of the mutual information.
 
 > **NOTE:**
 >
@@ -393,7 +393,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > \end{aligned}
 > \tag{23}$$
 >
-> The first step is the [reduction formula for mutual information](entropy.llms.md#thm-mutual-information-reduction), and the third holds because [the entropy is at most the logarithm of the number of values](entropy.llms.md#thm-entropy-at-most-log-values). The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Corollary 1](#cor-fano-uniform) gets smaller as the [mutual information](entropy.llms.md#def-mutual-information) grows, so it still holds with $r$ in place of the mutual information.
+> The first step is the [reduction formula for mutual information](mutual-information.llms.md#thm-mutual-information-reduction), and the third holds because [the entropy is at most the logarithm of the number of values](mutual-information.llms.md#thm-entropy-at-most-log-values). The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Corollary 1](#cor-fano-uniform) gets smaller as the [mutual information](mutual-information.llms.md#def-mutual-information) grows, so it still holds with $r$ in place of the mutual information.
 
 > **NOTE:**
 >
@@ -405,13 +405,13 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > *Solution 2*. The [guess](#def-guess) is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the list of replies, so it takes at most $2^r$ values. A guess can be right only if the object is one of those values. Each object has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/m$, so the guess is right with probability at most $2^r / m$, and the [error probability](#def-guess-error) is at least $1 - 2^r / m$.
 >
-> For $m = 1024$ objects and $r = 5$ questions, the counting [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is $1 - 32/1024 \approx 0.97$, and the bound from [Exercise 1](#exr-fano-yes-no) is $1 - 6/10 = 0.4$. Counting does better here, but it uses only the number of lists. Suppose that there are $200$ questions, and that each reply is true with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others. Now $2^{200} / 1024$ is far above $1$, and the counting bound says nothing. False replies carry less [information](entropy.llms.md#def-mutual-information), at most $1 - h(0.6) \approx 0.029$ [bits](entropy.llms.md#def-bit) each, where $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). So [Corollary 1](#cor-fano-uniform) still gives an error probability of at least $1 - (200 \cdot 0.029 + 1) / 10 \approx 0.32$.
+> For $m = 1024$ objects and $r = 5$ questions, the counting [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is $1 - 32/1024 \approx 0.97$, and the bound from [Exercise 1](#exr-fano-yes-no) is $1 - 6/10 = 0.4$. Counting does better here, but it uses only the number of lists. Suppose that there are $200$ questions, and that each reply is true with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others. Now $2^{200} / 1024$ is far above $1$, and the counting bound says nothing. False replies carry less [information](mutual-information.llms.md#def-mutual-information), at most $1 - h(0.6) \approx 0.029$ [bits](entropy.llms.md#def-bit) each, where $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). So [Corollary 1](#cor-fano-uniform) still gives an error probability of at least $1 - (200 \cdot 0.029 + 1) / 10 \approx 0.32$.
 
 > **NOTE:**
 >
 > *Remark 2* (Sources, and when the lower bound says nothing). Section 2.3.2 of Duchi ([2026](#ref-duchi2026information)) states more general forms of [Theorem 1](#thm-fano) and [Corollary 1](#cor-fano-uniform), as results 2.3.3 and 2.3.4. Example 2.3.5 there covers the yes-or-no questions of [Exercise 1](#exr-fano-yes-no). Section 9.4.1 there gives [Lemma 2](#lem-mutual-information-pairwise) as [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) (9.4.5), and combines it with a [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) on every [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), as [Theorem 2](#thm-fano-observations) does.
 >
-> The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Corollary 1](#cor-fano-uniform) is positive only if the [mutual information](entropy.llms.md#def-mutual-information) is less than $\log_2 m - 1$ [bits](entropy.llms.md#def-bit). For $m = 2$ that never happens, because $\log_2 2 - 1 = 0$. For two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), use the [bound for a test between two distributions](testing-two-distributions.llms.md#thm-testing-sample-size) instead.
+> The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Corollary 1](#cor-fano-uniform) is positive only if the [mutual information](mutual-information.llms.md#def-mutual-information) is less than $\log_2 m - 1$ [bits](entropy.llms.md#def-bit). For $m = 2$ that never happens, because $\log_2 2 - 1 = 0$. For two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), use the [bound for a test between two distributions](testing-two-distributions.llms.md#thm-testing-sample-size) instead.
 
 # References
 

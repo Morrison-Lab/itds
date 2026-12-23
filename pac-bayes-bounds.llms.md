@@ -4,9 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:26:51 (PST)
+Last modified: 2026-12-23 06:49:55 (PST)
 
-An analyst often looks at a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) first, and then decides which [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate). The largest of several [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) tends to be larger than the mean that it estimates. Two results give [upper bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the error of a sample mean chosen after seeing the sample. The first uses the [information](entropy.llms.md#def-mutual-information) that the choice contains about the sample. The second is a PAC-Bayes [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound), which uses the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) chosen before and after seeing the sample. Both follow from [one inequality](#thm-change-of-distribution). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
+An analyst often looks at a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) first, and then decides which [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate). The largest of several [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) tends to be larger than the mean that it estimates. Two results give [upper bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the error of a sample mean chosen after seeing the sample. The first uses the [information](mutual-information.llms.md#def-mutual-information) that the choice contains about the sample. The second is a PAC-Bayes [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound), which uses the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) chosen before and after seeing the sample. Both follow from [one inequality](#thm-change-of-distribution). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 
 # 1 Changing the distribution of a mean
 
@@ -126,7 +126,7 @@ An analyst often looks at a [sample](https://morrison-lab.github.io/sds/explorat
 >
 > **Theorem 2 (A choice with little information about the sample has a small selection gap)**  
 >
-> In the setting of [Definition 1](#def-selection-gap), let the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) take [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values, and let $S = (X_1, \ldots, X_{n})$. If $J$ contains little [information](entropy.llms.md#def-mutual-information) about the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $S$, then the [selection gap](#def-selection-gap) is small:
+> In the setting of [Definition 1](#def-selection-gap), let the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) take [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values, and let $S = (X_1, \ldots, X_{n})$. If $J$ contains little [information](mutual-information.llms.md#def-mutual-information) about the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $S$, then the [selection gap](#def-selection-gap) is small:
 >
 > $$\mathopen{}\left|{\mathbb{E}\mathopen{}\left[A_J - m_J\right]\mathclose{}}\right|\mathclose{} \le \sqrt{\frac{{\mathbb{I}\mathopen{}\left(J ; S\right)\mathclose{}}}{2 n}}.
 > \tag{4}$$
@@ -141,7 +141,7 @@ An analyst often looks at a [sample](https://morrison-lab.github.io/sds/explorat
 > \le {{D_{\mathrm{KL}}}\mathopen{}\left(p_s \,\Vert\, q\right)\mathclose{}} + {\ln\mathopen{}\left(\sum_{k=1}^{K} q(k) {\operatorname{exp}\mathopen{}\left\{\lambda \mathopen{}\left(A_k(s) - m_k\right)\mathclose{}\right\}\mathclose{}}\right)\mathclose{}}.
 > \tag{5}$$
 >
-> We take the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of both sides over $S$. The mean of ${{D_{\mathrm{KL}}}\mathopen{}\left(p_S \,\Vert\, q\right)\mathclose{}}$ is ${\mathbb{I}\mathopen{}\left(J ; S\right)\mathclose{}}$, by the [formula for mutual information as a divergence](entropy.llms.md#thm-mutual-information-kl). The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave), so by [Jensen’s inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) the mean of the last term is at most the logarithm of the mean:
+> We take the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of both sides over $S$. The mean of ${{D_{\mathrm{KL}}}\mathopen{}\left(p_S \,\Vert\, q\right)\mathclose{}}$ is ${\mathbb{I}\mathopen{}\left(J ; S\right)\mathclose{}}$, by the [formula for mutual information as a divergence](mutual-information.llms.md#thm-mutual-information-kl). The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave), so by [Jensen’s inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) the mean of the last term is at most the logarithm of the mean:
 >
 > $$\lambda {\mathbb{E}\mathopen{}\left[A_J - m_J\right]\mathclose{}}
 > \le {\mathbb{I}\mathopen{}\left(J ; S\right)\mathclose{}} + {\ln\mathopen{}\left(\sum_{k=1}^{K} q(k) {\mathbb{E}\mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{\lambda \mathopen{}\left(A_k - m_k\right)\mathclose{}\right\}\mathclose{}}\right]\mathclose{}}\right)\mathclose{}}.
@@ -172,12 +172,12 @@ An analyst often looks at a [sample](https://morrison-lab.github.io/sds/explorat
 
 > **NOTE:**
 >
-> *Proof*. The [mutual information](entropy.llms.md#def-mutual-information) is the [reduction in entropy](entropy.llms.md#thm-mutual-information-reduction), and the [conditional entropy](entropy.llms.md#def-conditional-entropy) is not negative. So
+> *Proof*. The [mutual information](mutual-information.llms.md#def-mutual-information) is the [reduction in entropy](mutual-information.llms.md#thm-mutual-information-reduction), and the [conditional entropy](entropy.llms.md#def-conditional-entropy) is not negative. So
 >
 > $${\mathbb{I}\mathopen{}\left(J ; S\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(J\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(J \mid S\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(J\right)\mathclose{}}.
 > \tag{10}$$
 >
-> This [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) and [Theorem 2](#thm-selection-gap-information) give [Equation 9](#eq-selection-gap-entropy). The entropy of $J$ is [at most](entropy.llms.md#thm-entropy-at-most-log-values) ${\ln\mathopen{}\left(K\right)\mathclose{}}$ [nats](entropy.llms.md#def-nat), which proves [Equation 8](#eq-selection-gap-count).
+> This [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) and [Theorem 2](#thm-selection-gap-information) give [Equation 9](#eq-selection-gap-entropy). The entropy of $J$ is [at most](mutual-information.llms.md#thm-entropy-at-most-log-values) ${\ln\mathopen{}\left(K\right)\mathclose{}}$ [nats](entropy.llms.md#def-nat), which proves [Equation 8](#eq-selection-gap-count).
 
 > **NOTE:**
 >
@@ -385,7 +385,7 @@ An analyst often looks at a [sample](https://morrison-lab.github.io/sds/explorat
 
 > **NOTE:**
 >
-> *Proof*. There are at most $b^R$ [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of replies, and each sequence leads to one final function. So $J$ has at most $b^R$ possible values, and its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) [is at most](entropy.llms.md#thm-entropy-at-most-log-values) ${\ln\mathopen{}\left(b^R\right)\mathclose{}} = R {\ln\mathopen{}\left(b\right)\mathclose{}}$. Then [Equation 9](#eq-selection-gap-entropy) gives the result.
+> *Proof*. There are at most $b^R$ [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of replies, and each sequence leads to one final function. So $J$ has at most $b^R$ possible values, and its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) [is at most](mutual-information.llms.md#thm-entropy-at-most-log-values) ${\ln\mathopen{}\left(b^R\right)\mathclose{}} = R {\ln\mathopen{}\left(b\right)\mathclose{}}$. Then [Equation 9](#eq-selection-gap-entropy) gives the result.
 
 > **NOTE:**
 >
@@ -404,7 +404,7 @@ An analyst often looks at a [sample](https://morrison-lab.github.io/sds/explorat
 >
 > *Remark 1* (Sources, and other ways to limit information). [Theorem 1](#thm-change-of-distribution) is the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in the Donsker–Varadhan [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) for [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) ([Duchi 2026](#ref-duchi2026information), theorem 6.1.1). [Bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) such as [Theorem 3](#thm-pac-bayes) are called PAC-Bayes bounds, where PAC stands for “probably approximately correct” ([Duchi 2026, chap. 6](#ref-duchi2026information)). An early source is McAllester ([2003](#ref-mcallester2003pac)). Theorem 6.2.1 of Duchi ([2026](#ref-duchi2026information)) has smaller constants, from a longer proof. The [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $q$ and $p$ are often called the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) and the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior). These names do not have their Bayesian meaning here, because $p$ can be any mass function.
 >
-> [Theorem 2](#thm-selection-gap-information) is a case of theorem 6.3.2 of Duchi ([2026](#ref-duchi2026information)). Russo and Zou ([2020](#ref-russo2020data)) prove a more general form. Dwork et al. ([2015](#ref-dwork2015reusable)) study [adaptive data analysis](#def-adaptive-analysis) and the reuse of a holdout set. A reply also contains less [information](entropy.llms.md#def-mutual-information) about the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) if we add a [random](https://morrison-lab.github.io/pds/notation.html#def-random) number to it ([Duchi 2026, sec. 6.3.3](#ref-duchi2026information)).
+> [Theorem 2](#thm-selection-gap-information) is a case of theorem 6.3.2 of Duchi ([2026](#ref-duchi2026information)). Russo and Zou ([2020](#ref-russo2020data)) prove a more general form. Dwork et al. ([2015](#ref-dwork2015reusable)) study [adaptive data analysis](#def-adaptive-analysis) and the reuse of a holdout set. A reply also contains less [information](mutual-information.llms.md#def-mutual-information) about the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) if we add a [random](https://morrison-lab.github.io/pds/notation.html#def-random) number to it ([Duchi 2026, sec. 6.3.3](#ref-duchi2026information)).
 
 > **NOTE:**
 >
@@ -418,7 +418,7 @@ An analyst often looks at a [sample](https://morrison-lab.github.io/sds/explorat
 >
 > *Solution 1*.
 >
-> [Independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) variables have [mutual information](entropy.llms.md#thm-mutual-information-nonnegative) zero, so ${\mathbb{I}\mathopen{}\left(J ; S\right)\mathclose{}} = 0$. By [Theorem 2](#thm-selection-gap-information), the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the [selection gap](#def-selection-gap) is at most zero.
+> [Independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) variables have [mutual information](mutual-information.llms.md#thm-mutual-information-nonnegative) zero, so ${\mathbb{I}\mathopen{}\left(J ; S\right)\mathclose{}} = 0$. By [Theorem 2](#thm-selection-gap-information), the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of the [selection gap](#def-selection-gap) is at most zero.
 
 > **NOTE:**
 >

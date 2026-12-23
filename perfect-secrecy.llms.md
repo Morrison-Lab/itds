@@ -14,15 +14,15 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:26:51 (PST)
+Last modified: 2026-12-23 06:49:55 (PST)
 
-A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mutual information](entropy.llms.md#def-mutual-information) says exactly how much the ciphertext can reveal, and so how much key a cipher needs.
+A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mutual information](mutual-information.llms.md#def-mutual-information) says exactly how much the ciphertext can reveal, and so how much key a cipher needs.
 
 ## 1 Perfect secrecy
 
 > **NOTE:**
 >
-> **Definition 1 (Perfect secrecy)** Let $M$ be a message, let $K$ be a key [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $M$, and let $C$ be the ciphertext made from $M$ and $K$, all [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy). The key and the ciphertext together determine the message. The cipher has **perfect secrecy** when the ciphertext tells an eavesdropper nothing about the message, that is, when $M$ and $C$ have zero [mutual information](entropy.llms.md#def-mutual-information):
+> **Definition 1 (Perfect secrecy)** Let $M$ be a message, let $K$ be a key [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $M$, and let $C$ be the ciphertext made from $M$ and $K$, all [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy). The key and the ciphertext together determine the message. The cipher has **perfect secrecy** when the ciphertext tells an eavesdropper nothing about the message, that is, when $M$ and $C$ have zero [mutual information](mutual-information.llms.md#def-mutual-information):
 >
 > $${\mathbb{I}\mathopen{}\left(M ; C\right)\mathclose{}} = 0. \tag{1}$$
 >
@@ -32,7 +32,7 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 >
 > **Example 1 (The one-time pad with a two-bit message)**  
 >
-> Let the message take the four values $0, 1, 2, 3$ (two [bits](entropy.llms.md#def-bit)) with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.4, 0.3, 0.2, 0.1$. The key is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on the same four values, and the ciphertext is the bitwise exclusive or of message and key. The R chunk below builds the [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) of message and ciphertext, and computes the [mutual information](entropy.llms.md#def-mutual-information) between them.
+> Let the message take the four values $0, 1, 2, 3$ (two [bits](entropy.llms.md#def-bit)) with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.4, 0.3, 0.2, 0.1$. The key is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on the same four values, and the ciphertext is the bitwise exclusive or of message and key. The R chunk below builds the [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) of message and ciphertext, and computes the [mutual information](mutual-information.llms.md#def-mutual-information) between them.
 >
 > Show code
 >
@@ -64,7 +64,7 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 
 > **NOTE:**
 >
-> *Proof*. By [Definition 1](#def-perfect-secrecy), ${\mathbb{I}\mathopen{}\left(M ; C\right)\mathclose{}} = 0$, so $M$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and the equality case of [conditioning reduces entropy](entropy.llms.md#cor-conditioning-reduces-entropy) gives the first step:
+> *Proof*. By [Definition 1](#def-perfect-secrecy), ${\mathbb{I}\mathopen{}\left(M ; C\right)\mathclose{}} = 0$, so $M$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and the equality case of [conditioning reduces entropy](mutual-information.llms.md#cor-conditioning-reduces-entropy) gives the first step:
 >
 > $${\mathbb{H}\mathopen{}\left(M\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}}. \tag{3}$$
 >
@@ -80,7 +80,7 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 >
 > $${\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}}. \tag{6}$$
 >
-> By [conditioning reduces entropy](entropy.llms.md#cor-conditioning-reduces-entropy) again, ${\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K\right)\mathclose{}}$. Chain the three comparisons:
+> By [conditioning reduces entropy](mutual-information.llms.md#cor-conditioning-reduces-entropy) again, ${\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K\right)\mathclose{}}$. Chain the three comparisons:
 >
 > $${\mathbb{H}\mathopen{}\left(M\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K\right)\mathclose{}}. \tag{7}$$
 
@@ -106,7 +106,7 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 
 > **NOTE:**
 >
-> *Remark 1* (Source of the definition and the theorem). [Perfect secrecy](#def-perfect-secrecy) and the [theorem on the key](#thm-perfect-secrecy-key-entropy) are from ([Shannon 1949](#ref-shannon1949communication)). The proof above uses only the [chain rule](entropy.llms.md#thm-entropy-chain-rule) and [conditioning reduces entropy](entropy.llms.md#cor-conditioning-reduces-entropy), both of which are results about [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+> *Remark 1* (Source of the definition and the theorem). [Perfect secrecy](#def-perfect-secrecy) and the [theorem on the key](#thm-perfect-secrecy-key-entropy) are from ([Shannon 1949](#ref-shannon1949communication)). The proof above uses only the [chain rule](entropy.llms.md#thm-entropy-chain-rule) and [conditioning reduces entropy](mutual-information.llms.md#cor-conditioning-reduces-entropy), both of which are results about [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
 
 ## References
 

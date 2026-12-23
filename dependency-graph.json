@@ -9,7 +9,15 @@
    "pages": [
     {
      "page": "entropy",
-     "title": "Entropy and mutual information"
+     "title": "Surprisal and conditional entropy"
+    },
+    {
+     "page": "mutual-information",
+     "title": "Mutual information and questions"
+    },
+    {
+     "page": "chain-rules",
+     "title": "Chain rules and stationary sequences"
     },
     {
      "page": "min-entropy",
@@ -109,6 +117,106 @@
   }
  ],
  "nodes": [
+  {
+   "id": "ids/chain-rules#def-conditional-mutual-information",
+   "site": "ids",
+   "page": "chain-rules",
+   "div": "def-conditional-mutual-information",
+   "kind": "def",
+   "title": "Conditional mutual information",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/chain-rules#def-markov-chain",
+   "site": "ids",
+   "page": "chain-rules",
+   "div": "def-markov-chain",
+   "kind": "def",
+   "title": "Markov chain of three random variables",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/chain-rules#def-n-gram-model",
+   "site": "ids",
+   "page": "chain-rules",
+   "div": "def-n-gram-model",
+   "kind": "def",
+   "title": "$N$-gram model",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/chain-rules#def-stationary-sequence",
+   "site": "ids",
+   "page": "chain-rules",
+   "div": "def-stationary-sequence",
+   "kind": "def",
+   "title": "Stationary sequence",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/chain-rules#lem-markov-chain-conditional-mutual-information",
+   "site": "ids",
+   "page": "chain-rules",
+   "div": "lem-markov-chain-conditional-mutual-information",
+   "kind": "lem",
+   "title": "Conditional mutual information along a Markov chain",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/chain-rules#thm-conditional-mutual-information-nonnegative",
+   "site": "ids",
+   "page": "chain-rules",
+   "div": "thm-conditional-mutual-information-nonnegative",
+   "kind": "thm",
+   "title": "Conditional mutual information is nonnegative",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/chain-rules#thm-data-processing-inequality",
+   "site": "ids",
+   "page": "chain-rules",
+   "div": "thm-data-processing-inequality",
+   "kind": "thm",
+   "title": "Data processing inequality",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/chain-rules#thm-entropy-chain-rule-n",
+   "site": "ids",
+   "page": "chain-rules",
+   "div": "thm-entropy-chain-rule-n",
+   "kind": "thm",
+   "title": "Chain rule for entropy, many variables",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/chain-rules#thm-mutual-information-chain-rule",
+   "site": "ids",
+   "page": "chain-rules",
+   "div": "thm-mutual-information-chain-rule",
+   "kind": "thm",
+   "title": "Chain rule for mutual information",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/chain-rules#thm-surprisal-chain-rule-n",
+   "site": "ids",
+   "page": "chain-rules",
+   "div": "thm-surprisal-chain-rule-n",
+   "kind": "thm",
+   "title": "Chain rule for surprisal, many variables",
+   "external": false,
+   "position": 0
+  },
   {
    "id": "ids/channel-capacity#def-binary-entropy",
    "site": "ids",
@@ -410,16 +518,6 @@
    "position": 17
   },
   {
-   "id": "ids/entropy#cor-conditioning-reduces-entropy",
-   "site": "ids",
-   "page": "entropy",
-   "div": "cor-conditioning-reduces-entropy",
-   "kind": "cor",
-   "title": "Conditioning reduces entropy",
-   "external": false,
-   "position": 37
-  },
-  {
    "id": "ids/entropy#cor-entropy-chain-rule-reversed",
    "site": "ids",
    "page": "entropy",
@@ -430,16 +528,6 @@
    "position": 25
   },
   {
-   "id": "ids/entropy#cor-question-information-bound",
-   "site": "ids",
-   "page": "entropy",
-   "div": "cor-question-information-bound",
-   "kind": "cor",
-   "title": "An answer carries at most the logarithm of the number of possible answers",
-   "external": false,
-   "position": 45
-  },
-  {
    "id": "ids/entropy#cor-surprisal-discrete-nonnegative",
    "site": "ids",
    "page": "entropy",
@@ -448,16 +536,6 @@
    "title": "Surprisal of a discrete value is nonnegative",
    "external": false,
    "position": 3
-  },
-  {
-   "id": "ids/entropy#def-answer",
-   "site": "ids",
-   "page": "entropy",
-   "div": "def-answer",
-   "kind": "def",
-   "title": "Answer",
-   "external": false,
-   "position": 42
   },
   {
    "id": "ids/entropy#def-bit",
@@ -490,16 +568,6 @@
    "position": 21
   },
   {
-   "id": "ids/entropy#def-conditional-mutual-information",
-   "site": "ids",
-   "page": "entropy",
-   "div": "def-conditional-mutual-information",
-   "kind": "def",
-   "title": "Conditional mutual information",
-   "external": false,
-   "position": 48
-  },
-  {
    "id": "ids/entropy#def-conditional-surprisal",
    "site": "ids",
    "page": "entropy",
@@ -530,16 +598,6 @@
    "position": 6
   },
   {
-   "id": "ids/entropy#def-information-gain",
-   "site": "ids",
-   "page": "entropy",
-   "div": "def-information-gain",
-   "kind": "def",
-   "title": "Information gain",
-   "external": false,
-   "position": 39
-  },
-  {
    "id": "ids/entropy#def-joint-entropy",
    "site": "ids",
    "page": "entropy",
@@ -558,36 +616,6 @@
    "title": "Joint surprisal",
    "external": false,
    "position": 14
-  },
-  {
-   "id": "ids/entropy#def-markov-chain",
-   "site": "ids",
-   "page": "entropy",
-   "div": "def-markov-chain",
-   "kind": "def",
-   "title": "Markov chain of three random variables",
-   "external": false,
-   "position": 51
-  },
-  {
-   "id": "ids/entropy#def-mutual-information",
-   "site": "ids",
-   "page": "entropy",
-   "div": "def-mutual-information",
-   "kind": "def",
-   "title": "Mutual information",
-   "external": false,
-   "position": 27
-  },
-  {
-   "id": "ids/entropy#def-n-gram-model",
-   "site": "ids",
-   "page": "entropy",
-   "div": "def-n-gram-model",
-   "kind": "def",
-   "title": "$N$-gram model",
-   "external": false,
-   "position": 55
   },
   {
    "id": "ids/entropy#def-nat",
@@ -610,36 +638,6 @@
    "position": 8
   },
   {
-   "id": "ids/entropy#def-polar-question",
-   "site": "ids",
-   "page": "entropy",
-   "div": "def-polar-question",
-   "kind": "def",
-   "title": "Polar question, yes-no question",
-   "external": false,
-   "position": 43
-  },
-  {
-   "id": "ids/entropy#def-possible-answer",
-   "site": "ids",
-   "page": "entropy",
-   "div": "def-possible-answer",
-   "kind": "def",
-   "title": "Possible answer",
-   "external": false,
-   "position": 41
-  },
-  {
-   "id": "ids/entropy#def-question",
-   "site": "ids",
-   "page": "entropy",
-   "div": "def-question",
-   "kind": "def",
-   "title": "Question",
-   "external": false,
-   "position": 40
-  },
-  {
    "id": "ids/entropy#def-rarity",
    "site": "ids",
    "page": "entropy",
@@ -660,26 +658,6 @@
    "position": 11
   },
   {
-   "id": "ids/entropy#def-stationary-sequence",
-   "site": "ids",
-   "page": "entropy",
-   "div": "def-stationary-sequence",
-   "kind": "def",
-   "title": "Stationary sequence",
-   "external": false,
-   "position": 54
-  },
-  {
-   "id": "ids/entropy#lem-markov-chain-conditional-mutual-information",
-   "site": "ids",
-   "page": "entropy",
-   "div": "lem-markov-chain-conditional-mutual-information",
-   "kind": "lem",
-   "title": "Conditional mutual information along a Markov chain",
-   "external": false,
-   "position": 52
-  },
-  {
    "id": "ids/entropy#lem-surprisal-chain-rule-reversed",
    "site": "ids",
    "page": "entropy",
@@ -688,16 +666,6 @@
    "title": "Chain rule for surprisal with the conditioning reversed",
    "external": false,
    "position": 18
-  },
-  {
-   "id": "ids/entropy#thm-answer-information",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-answer-information",
-   "kind": "thm",
-   "title": "The information in an answer is its entropy",
-   "external": false,
-   "position": 44
   },
   {
    "id": "ids/entropy#thm-collision-entropy-at-most-entropy",
@@ -730,36 +698,6 @@
    "position": 22
   },
   {
-   "id": "ids/entropy#thm-conditional-mutual-information-nonnegative",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-conditional-mutual-information-nonnegative",
-   "kind": "thm",
-   "title": "Conditional mutual information is nonnegative",
-   "external": false,
-   "position": 50
-  },
-  {
-   "id": "ids/entropy#thm-data-processing-inequality",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-data-processing-inequality",
-   "kind": "thm",
-   "title": "Data processing inequality",
-   "external": false,
-   "position": 53
-  },
-  {
-   "id": "ids/entropy#thm-entropy-at-most-log-values",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-entropy-at-most-log-values",
-   "kind": "thm",
-   "title": "Entropy is at most the logarithm of the number of values",
-   "external": false,
-   "position": 35
-  },
-  {
    "id": "ids/entropy#thm-entropy-chain-rule",
    "site": "ids",
    "page": "entropy",
@@ -770,26 +708,6 @@
    "position": 24
   },
   {
-   "id": "ids/entropy#thm-entropy-chain-rule-n",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-entropy-chain-rule-n",
-   "kind": "thm",
-   "title": "Chain rule for entropy, many variables",
-   "external": false,
-   "position": 47
-  },
-  {
-   "id": "ids/entropy#thm-entropy-sum-decomposition",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-entropy-sum-decomposition",
-   "kind": "thm",
-   "title": "Decomposition of the sum of entropies",
-   "external": false,
-   "position": 31
-  },
-  {
    "id": "ids/entropy#thm-expected-probability-collision",
    "site": "ids",
    "page": "entropy",
@@ -798,86 +716,6 @@
    "title": "The expected probability is the collision probability",
    "external": false,
    "position": 12
-  },
-  {
-   "id": "ids/entropy#thm-kl-divergence-nonnegative",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-kl-divergence-nonnegative",
-   "kind": "thm",
-   "title": "The divergence is nonnegative",
-   "external": false,
-   "position": 34
-  },
-  {
-   "id": "ids/entropy#thm-mutual-information-chain-rule",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-mutual-information-chain-rule",
-   "kind": "thm",
-   "title": "Chain rule for mutual information",
-   "external": false,
-   "position": 49
-  },
-  {
-   "id": "ids/entropy#thm-mutual-information-joint-minus-conditionals",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-mutual-information-joint-minus-conditionals",
-   "kind": "thm",
-   "title": "Mutual information from the conditional entropies",
-   "external": false,
-   "position": 30
-  },
-  {
-   "id": "ids/entropy#thm-mutual-information-kl",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-mutual-information-kl",
-   "kind": "thm",
-   "title": "Mutual information as a divergence",
-   "external": false,
-   "position": 33
-  },
-  {
-   "id": "ids/entropy#thm-mutual-information-nonnegative",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-mutual-information-nonnegative",
-   "kind": "thm",
-   "title": "Mutual information is nonnegative",
-   "external": false,
-   "position": 36
-  },
-  {
-   "id": "ids/entropy#thm-mutual-information-reduction",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-mutual-information-reduction",
-   "kind": "thm",
-   "title": "Mutual information as a reduction in entropy",
-   "external": false,
-   "position": 29
-  },
-  {
-   "id": "ids/entropy#thm-mutual-information-self",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-mutual-information-self",
-   "kind": "thm",
-   "title": "Mutual information of a variable with itself",
-   "external": false,
-   "position": 38
-  },
-  {
-   "id": "ids/entropy#thm-mutual-information-symmetric",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-mutual-information-symmetric",
-   "kind": "thm",
-   "title": "Mutual information is symmetric",
-   "external": false,
-   "position": 28
   },
   {
    "id": "ids/entropy#thm-perplexity-geometric-mean",
@@ -898,16 +736,6 @@
    "title": "Chain rule for surprisal",
    "external": false,
    "position": 16
-  },
-  {
-   "id": "ids/entropy#thm-surprisal-chain-rule-n",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-surprisal-chain-rule-n",
-   "kind": "thm",
-   "title": "Chain rule for surprisal, many variables",
-   "external": false,
-   "position": 46
   },
   {
    "id": "ids/entropy#thm-surprisal-log-half",
@@ -938,16 +766,6 @@
    "title": "Surprisal of a continuous value is the logarithm of the rarity",
    "external": false,
    "position": 7
-  },
-  {
-   "id": "ids/entropy#thm-twice-mutual-information",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-twice-mutual-information",
-   "kind": "thm",
-   "title": "Twice the mutual information",
-   "external": false,
-   "position": 32
   },
   {
    "id": "ids/error-correcting-codes#def-block-code",
@@ -1528,6 +1346,196 @@
    "title": "Minimum description length and maximum likelihood",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "ids/mutual-information#cor-conditioning-reduces-entropy",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "cor-conditioning-reduces-entropy",
+   "kind": "cor",
+   "title": "Conditioning reduces entropy",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "ids/mutual-information#cor-question-information-bound",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "cor-question-information-bound",
+   "kind": "cor",
+   "title": "An answer carries at most the logarithm of the number of possible answers",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "ids/mutual-information#def-answer",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "def-answer",
+   "kind": "def",
+   "title": "Answer",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "ids/mutual-information#def-information-gain",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "def-information-gain",
+   "kind": "def",
+   "title": "Information gain",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "ids/mutual-information#def-mutual-information",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "def-mutual-information",
+   "kind": "def",
+   "title": "Mutual information",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/mutual-information#def-polar-question",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "def-polar-question",
+   "kind": "def",
+   "title": "Polar question, yes-no question",
+   "external": false,
+   "position": 16
+  },
+  {
+   "id": "ids/mutual-information#def-possible-answer",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "def-possible-answer",
+   "kind": "def",
+   "title": "Possible answer",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "ids/mutual-information#def-question",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "def-question",
+   "kind": "def",
+   "title": "Question",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "ids/mutual-information#thm-answer-information",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "thm-answer-information",
+   "kind": "thm",
+   "title": "The information in an answer is its entropy",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "ids/mutual-information#thm-entropy-at-most-log-values",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "thm-entropy-at-most-log-values",
+   "kind": "thm",
+   "title": "Entropy is at most the logarithm of the number of values",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/mutual-information#thm-entropy-sum-decomposition",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "thm-entropy-sum-decomposition",
+   "kind": "thm",
+   "title": "Decomposition of the sum of entropies",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/mutual-information#thm-kl-divergence-nonnegative",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "thm-kl-divergence-nonnegative",
+   "kind": "thm",
+   "title": "The divergence is nonnegative",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/mutual-information#thm-mutual-information-joint-minus-conditionals",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "thm-mutual-information-joint-minus-conditionals",
+   "kind": "thm",
+   "title": "Mutual information from the conditional entropies",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/mutual-information#thm-mutual-information-kl",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "thm-mutual-information-kl",
+   "kind": "thm",
+   "title": "Mutual information as a divergence",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/mutual-information#thm-mutual-information-nonnegative",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "thm-mutual-information-nonnegative",
+   "kind": "thm",
+   "title": "Mutual information is nonnegative",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/mutual-information#thm-mutual-information-reduction",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "thm-mutual-information-reduction",
+   "kind": "thm",
+   "title": "Mutual information as a reduction in entropy",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/mutual-information#thm-mutual-information-self",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "thm-mutual-information-self",
+   "kind": "thm",
+   "title": "Mutual information of a variable with itself",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "ids/mutual-information#thm-mutual-information-symmetric",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "thm-mutual-information-symmetric",
+   "kind": "thm",
+   "title": "Mutual information is symmetric",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/mutual-information#thm-twice-mutual-information",
+   "site": "ids",
+   "page": "mutual-information",
+   "div": "thm-twice-mutual-information",
+   "kind": "thm",
+   "title": "Twice the mutual information",
+   "external": false,
+   "position": 5
   },
   {
    "id": "ids/pac-bayes-bounds#cor-pac-bayes-mean",
@@ -3572,6 +3580,166 @@
  ],
  "edges": [
   [
+   "ids/chain-rules#def-conditional-mutual-information",
+   "ids/entropy#def-conditional-entropy"
+  ],
+  [
+   "ids/chain-rules#def-conditional-mutual-information",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/chain-rules#def-conditional-mutual-information",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/chain-rules#def-markov-chain",
+   "pds/independence#def-cind"
+  ],
+  [
+   "ids/chain-rules#def-markov-chain",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/chain-rules#def-n-gram-model",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/chain-rules#def-stationary-sequence",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/chain-rules#def-stationary-sequence",
+   "pds/random-variables#def-joint-pmf"
+  ],
+  [
+   "ids/chain-rules#lem-markov-chain-conditional-mutual-information",
+   "ids/chain-rules#def-conditional-mutual-information"
+  ],
+  [
+   "ids/chain-rules#lem-markov-chain-conditional-mutual-information",
+   "ids/chain-rules#def-markov-chain"
+  ],
+  [
+   "ids/chain-rules#lem-markov-chain-conditional-mutual-information",
+   "ids/entropy#def-entropy-given-value"
+  ],
+  [
+   "ids/chain-rules#lem-markov-chain-conditional-mutual-information",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/chain-rules#thm-conditional-mutual-information-nonnegative",
+   "ids/entropy#def-conditional-entropy"
+  ],
+  [
+   "ids/chain-rules#thm-conditional-mutual-information-nonnegative",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/chain-rules#thm-conditional-mutual-information-nonnegative",
+   "ids/mutual-information#thm-mutual-information-nonnegative"
+  ],
+  [
+   "ids/chain-rules#thm-conditional-mutual-information-nonnegative",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/chain-rules#thm-conditional-mutual-information-nonnegative",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/chain-rules#thm-conditional-mutual-information-nonnegative",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/chain-rules#thm-data-processing-inequality",
+   "ids/chain-rules#def-markov-chain"
+  ],
+  [
+   "ids/chain-rules#thm-data-processing-inequality",
+   "ids/chain-rules#lem-markov-chain-conditional-mutual-information"
+  ],
+  [
+   "ids/chain-rules#thm-data-processing-inequality",
+   "ids/chain-rules#thm-conditional-mutual-information-nonnegative"
+  ],
+  [
+   "ids/chain-rules#thm-data-processing-inequality",
+   "ids/chain-rules#thm-mutual-information-chain-rule"
+  ],
+  [
+   "ids/chain-rules#thm-data-processing-inequality",
+   "ids/mutual-information#thm-mutual-information-symmetric"
+  ],
+  [
+   "ids/chain-rules#thm-data-processing-inequality",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/chain-rules#thm-entropy-chain-rule-n",
+   "ids/chain-rules#thm-surprisal-chain-rule-n"
+  ],
+  [
+   "ids/chain-rules#thm-entropy-chain-rule-n",
+   "ids/entropy#cor-surprisal-discrete-nonnegative"
+  ],
+  [
+   "ids/chain-rules#thm-entropy-chain-rule-n",
+   "ids/entropy#def-conditional-entropy"
+  ],
+  [
+   "ids/chain-rules#thm-entropy-chain-rule-n",
+   "ids/entropy#def-joint-entropy"
+  ],
+  [
+   "ids/chain-rules#thm-entropy-chain-rule-n",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/chain-rules#thm-entropy-chain-rule-n",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/chain-rules#thm-entropy-chain-rule-n",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/chain-rules#thm-entropy-chain-rule-n",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/chain-rules#thm-mutual-information-chain-rule",
+   "ids/chain-rules#def-conditional-mutual-information"
+  ],
+  [
+   "ids/chain-rules#thm-mutual-information-chain-rule",
+   "ids/mutual-information#thm-mutual-information-reduction"
+  ],
+  [
+   "ids/chain-rules#thm-mutual-information-chain-rule",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/chain-rules#thm-mutual-information-chain-rule",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/chain-rules#thm-surprisal-chain-rule-n",
+   "ids/entropy#thm-surprisal-chain-rule"
+  ],
+  [
+   "ids/chain-rules#thm-surprisal-chain-rule-n",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/chain-rules#thm-surprisal-chain-rule-n",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/chain-rules#thm-surprisal-chain-rule-n",
+   "pds/random-variables#def-realization"
+  ],
+  [
    "ids/channel-capacity#def-binary-erasure-channel",
    "ids/channel-capacity#def-channel"
   ],
@@ -3605,7 +3773,7 @@
   ],
   [
    "ids/channel-capacity#def-channel-capacity",
-   "ids/entropy#def-mutual-information"
+   "ids/mutual-information#def-mutual-information"
   ],
   [
    "ids/channel-capacity#def-channel-capacity",
@@ -3677,7 +3845,7 @@
   ],
   [
    "ids/channel-capacity#thm-bsc-capacity",
-   "ids/entropy#thm-mutual-information-reduction"
+   "ids/mutual-information#thm-mutual-information-reduction"
   ],
   [
    "ids/channel-capacity#thm-bsc-capacity",
@@ -4109,15 +4277,15 @@
   ],
   [
    "ids/differential-privacy#thm-private-information",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/differential-privacy#thm-private-information",
    "ids/entropy#def-nat"
   ],
   [
    "ids/differential-privacy#thm-private-information",
-   "ids/entropy#thm-mutual-information-kl"
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "ids/mutual-information#thm-mutual-information-kl"
   ],
   [
    "ids/differential-privacy#thm-private-information",
@@ -4304,26 +4472,6 @@
    "ids/entropy#thm-surprisal-chain-rule"
   ],
   [
-   "ids/entropy#cor-conditioning-reduces-entropy",
-   "ids/entropy#thm-mutual-information-nonnegative"
-  ],
-  [
-   "ids/entropy#cor-conditioning-reduces-entropy",
-   "ids/entropy#thm-mutual-information-reduction"
-  ],
-  [
-   "ids/entropy#cor-conditioning-reduces-entropy",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#cor-conditioning-reduces-entropy",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "ids/entropy#cor-conditioning-reduces-entropy",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
    "ids/entropy#cor-entropy-chain-rule-reversed",
    "ids/entropy#thm-entropy-chain-rule"
   ],
@@ -4334,58 +4482,6 @@
   [
    "ids/entropy#cor-entropy-chain-rule-reversed",
    "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "ids/entropy#def-answer"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "ids/entropy#def-bit"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "ids/entropy#def-polar-question"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "ids/entropy#def-possible-answer"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "ids/entropy#def-question"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "ids/entropy#thm-answer-information"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "ids/entropy#thm-entropy-at-most-log-values"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "mds/algebra-exponentials#def-logarithm"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#cor-question-information-bound",
-   "pds/random-variables#def-uniform-set"
   ],
   [
    "ids/entropy#cor-surprisal-discrete-nonnegative",
@@ -4406,18 +4502,6 @@
   [
    "ids/entropy#cor-surprisal-discrete-nonnegative",
    "pds/random-variables#def-realization"
-  ],
-  [
-   "ids/entropy#def-answer",
-   "ids/entropy#def-possible-answer"
-  ],
-  [
-   "ids/entropy#def-answer",
-   "ids/entropy#def-question"
-  ],
-  [
-   "ids/entropy#def-answer",
-   "pds/random-variables#def-random-variable"
   ],
   [
    "ids/entropy#def-bit",
@@ -4464,18 +4548,6 @@
    "pds/random-variables#def-joint-distribution"
   ],
   [
-   "ids/entropy#def-conditional-mutual-information",
-   "ids/entropy#def-conditional-entropy"
-  ],
-  [
-   "ids/entropy#def-conditional-mutual-information",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#def-conditional-mutual-information",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
    "ids/entropy#def-conditional-surprisal",
    "ids/entropy#def-joint-surprisal"
   ],
@@ -4520,10 +4592,6 @@
    "pds/random-variables#def-uniform"
   ],
   [
-   "ids/entropy#def-information-gain",
-   "pds/entropy#def-entropy"
-  ],
-  [
    "ids/entropy#def-joint-entropy",
    "ids/entropy#def-joint-surprisal"
   ],
@@ -4546,34 +4614,6 @@
   [
    "ids/entropy#def-joint-surprisal",
    "pds/random-variables#def-realization"
-  ],
-  [
-   "ids/entropy#def-markov-chain",
-   "pds/independence#def-cind"
-  ],
-  [
-   "ids/entropy#def-markov-chain",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#def-mutual-information",
-   "ids/entropy#def-joint-entropy"
-  ],
-  [
-   "ids/entropy#def-mutual-information",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#def-mutual-information",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#def-mutual-information",
-   "pds/random-variables#def-marginal"
-  ],
-  [
-   "ids/entropy#def-n-gram-model",
-   "pds/random-variables#def-discrete-rv"
   ],
   [
    "ids/entropy#def-nat",
@@ -4624,34 +4664,6 @@
    "pds/random-variables#def-discrete-rv"
   ],
   [
-   "ids/entropy#def-polar-question",
-   "ids/entropy#def-possible-answer"
-  ],
-  [
-   "ids/entropy#def-polar-question",
-   "ids/entropy#def-question"
-  ],
-  [
-   "ids/entropy#def-possible-answer",
-   "ids/entropy#def-question"
-  ],
-  [
-   "ids/entropy#def-question",
-   "pds/probability-basics#def-mutually-exclusive"
-  ],
-  [
-   "ids/entropy#def-question",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "ids/entropy#def-question",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#def-question",
-   "pds/random-variables#def-realization"
-  ],
-  [
    "ids/entropy#def-rarity",
    "pds/random-variables#def-continuous-rv"
   ],
@@ -4700,30 +4712,6 @@
    "pds/random-variables#def-random-variable"
   ],
   [
-   "ids/entropy#def-stationary-sequence",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#def-stationary-sequence",
-   "pds/random-variables#def-joint-pmf"
-  ],
-  [
-   "ids/entropy#lem-markov-chain-conditional-mutual-information",
-   "ids/entropy#def-conditional-mutual-information"
-  ],
-  [
-   "ids/entropy#lem-markov-chain-conditional-mutual-information",
-   "ids/entropy#def-entropy-given-value"
-  ],
-  [
-   "ids/entropy#lem-markov-chain-conditional-mutual-information",
-   "ids/entropy#def-markov-chain"
-  ],
-  [
-   "ids/entropy#lem-markov-chain-conditional-mutual-information",
-   "pds/entropy#def-entropy"
-  ],
-  [
    "ids/entropy#lem-surprisal-chain-rule-reversed",
    "ids/entropy#thm-surprisal-chain-rule"
   ],
@@ -4737,46 +4725,6 @@
   ],
   [
    "ids/entropy#lem-surprisal-chain-rule-reversed",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-answer-information",
-   "ids/entropy#def-answer"
-  ],
-  [
-   "ids/entropy#thm-answer-information",
-   "ids/entropy#def-conditional-surprisal"
-  ],
-  [
-   "ids/entropy#thm-answer-information",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/entropy#thm-answer-information",
-   "ids/entropy#def-question"
-  ],
-  [
-   "ids/entropy#thm-answer-information",
-   "ids/entropy#thm-conditional-entropy-average"
-  ],
-  [
-   "ids/entropy#thm-answer-information",
-   "ids/entropy#thm-mutual-information-reduction"
-  ],
-  [
-   "ids/entropy#thm-answer-information",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-answer-information",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "ids/entropy#thm-answer-information",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "ids/entropy#thm-answer-information",
    "pds/random-variables#def-discrete-rv"
   ],
   [
@@ -4864,98 +4812,6 @@
    "pds/random-variables#def-discrete-rv"
   ],
   [
-   "ids/entropy#thm-conditional-mutual-information-nonnegative",
-   "ids/entropy#def-conditional-entropy"
-  ],
-  [
-   "ids/entropy#thm-conditional-mutual-information-nonnegative",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/entropy#thm-conditional-mutual-information-nonnegative",
-   "ids/entropy#thm-mutual-information-nonnegative"
-  ],
-  [
-   "ids/entropy#thm-conditional-mutual-information-nonnegative",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-conditional-mutual-information-nonnegative",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "ids/entropy#thm-conditional-mutual-information-nonnegative",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-data-processing-inequality",
-   "ids/entropy#def-markov-chain"
-  ],
-  [
-   "ids/entropy#thm-data-processing-inequality",
-   "ids/entropy#lem-markov-chain-conditional-mutual-information"
-  ],
-  [
-   "ids/entropy#thm-data-processing-inequality",
-   "ids/entropy#thm-conditional-mutual-information-nonnegative"
-  ],
-  [
-   "ids/entropy#thm-data-processing-inequality",
-   "ids/entropy#thm-mutual-information-chain-rule"
-  ],
-  [
-   "ids/entropy#thm-data-processing-inequality",
-   "ids/entropy#thm-mutual-information-symmetric"
-  ],
-  [
-   "ids/entropy#thm-data-processing-inequality",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "ids/entropy#thm-kl-divergence-nonnegative"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "mds/algebra-exponentials#def-logarithm"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "pds/entropy#def-kl-divergence"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "pds/entropy#def-surprisal"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "pds/random-variables#def-realization"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "pds/random-variables#def-uniform-set"
-  ],
-  [
    "ids/entropy#thm-entropy-chain-rule",
    "ids/entropy#cor-surprisal-discrete-nonnegative"
   ],
@@ -4984,54 +4840,6 @@
    "pds/random-variables#def-discrete-rv"
   ],
   [
-   "ids/entropy#thm-entropy-chain-rule-n",
-   "ids/entropy#cor-surprisal-discrete-nonnegative"
-  ],
-  [
-   "ids/entropy#thm-entropy-chain-rule-n",
-   "ids/entropy#def-conditional-entropy"
-  ],
-  [
-   "ids/entropy#thm-entropy-chain-rule-n",
-   "ids/entropy#def-joint-entropy"
-  ],
-  [
-   "ids/entropy#thm-entropy-chain-rule-n",
-   "ids/entropy#thm-surprisal-chain-rule-n"
-  ],
-  [
-   "ids/entropy#thm-entropy-chain-rule-n",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-entropy-chain-rule-n",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "ids/entropy#thm-entropy-chain-rule-n",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "ids/entropy#thm-entropy-chain-rule-n",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-entropy-sum-decomposition",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/entropy#thm-entropy-sum-decomposition",
-   "ids/entropy#thm-mutual-information-joint-minus-conditionals"
-  ],
-  [
-   "ids/entropy#thm-entropy-sum-decomposition",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-entropy-sum-decomposition",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
    "ids/entropy#thm-expected-probability-collision",
    "ids/entropy#def-collision-probability"
   ],
@@ -5049,214 +4857,6 @@
   ],
   [
    "ids/entropy#thm-expected-probability-collision",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-kl-divergence-nonnegative",
-   "mds/algebra-exponentials#def-logarithm"
-  ],
-  [
-   "ids/entropy#thm-kl-divergence-nonnegative",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "ids/entropy#thm-kl-divergence-nonnegative",
-   "pds/entropy#def-kl-divergence"
-  ],
-  [
-   "ids/entropy#thm-kl-divergence-nonnegative",
-   "pds/entropy#thm-kl-divergence-nonnegative"
-  ],
-  [
-   "ids/entropy#thm-kl-divergence-nonnegative",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "ids/entropy#thm-kl-divergence-nonnegative",
-   "vcods/optimization-convexity#cor-log-below-tangent"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-chain-rule",
-   "ids/entropy#def-conditional-mutual-information"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-chain-rule",
-   "ids/entropy#thm-mutual-information-reduction"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-chain-rule",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-chain-rule",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-joint-minus-conditionals",
-   "ids/entropy#cor-conditional-entropy-difference"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-joint-minus-conditionals",
-   "ids/entropy#def-conditional-entropy"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-joint-minus-conditionals",
-   "ids/entropy#def-joint-entropy"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-joint-minus-conditionals",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-joint-minus-conditionals",
-   "ids/entropy#thm-entropy-chain-rule"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-joint-minus-conditionals",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-joint-minus-conditionals",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "ids/entropy#def-joint-entropy"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "pds/entropy#def-kl-divergence"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "pds/entropy#thm-kl-divergence-discrete"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "pds/random-variables#def-joint-distribution"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "pds/random-variables#def-joint-pmf"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "pds/random-variables#def-marginal"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-kl",
-   "pds/random-variables#def-pmf"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-nonnegative",
-   "ids/entropy#thm-kl-divergence-nonnegative"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-nonnegative",
-   "ids/entropy#thm-mutual-information-kl"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-nonnegative",
-   "mds/algebra-exponentials#def-logarithm"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-nonnegative",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-nonnegative",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-nonnegative",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-nonnegative",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-nonnegative",
-   "pds/random-variables#def-joint-pmf"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-nonnegative",
-   "pds/random-variables#def-marginal"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-reduction",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-reduction",
-   "ids/entropy#thm-entropy-chain-rule"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-reduction",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-reduction",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-self",
-   "ids/entropy#thm-conditional-entropy-average"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-self",
-   "ids/entropy#thm-mutual-information-reduction"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-self",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-self",
-   "pds/expectation#def-expectation"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-self",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-self",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-symmetric",
-   "ids/entropy#def-joint-entropy"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-symmetric",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-symmetric",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-mutual-information-symmetric",
    "pds/random-variables#def-discrete-rv"
   ],
   [
@@ -5281,22 +4881,6 @@
   ],
   [
    "ids/entropy#thm-surprisal-chain-rule",
-   "pds/random-variables#def-realization"
-  ],
-  [
-   "ids/entropy#thm-surprisal-chain-rule-n",
-   "ids/entropy#thm-surprisal-chain-rule"
-  ],
-  [
-   "ids/entropy#thm-surprisal-chain-rule-n",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "ids/entropy#thm-surprisal-chain-rule-n",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-surprisal-chain-rule-n",
    "pds/random-variables#def-realization"
   ],
   [
@@ -5354,18 +4938,6 @@
   [
    "ids/entropy#thm-surprisal-log-rarity-continuous",
    "pds/random-variables#def-pdf"
-  ],
-  [
-   "ids/entropy#thm-twice-mutual-information",
-   "ids/entropy#thm-mutual-information-reduction"
-  ],
-  [
-   "ids/entropy#thm-twice-mutual-information",
-   "pds/entropy#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-twice-mutual-information",
-   "pds/random-variables#def-discrete-rv"
   ],
   [
    "ids/error-correcting-codes#def-block-code",
@@ -5537,27 +5109,15 @@
   ],
   [
    "ids/fano-inequality#cor-fano-uniform",
+   "ids/chain-rules#def-markov-chain"
+  ],
+  [
+   "ids/fano-inequality#cor-fano-uniform",
+   "ids/chain-rules#thm-data-processing-inequality"
+  ],
+  [
+   "ids/fano-inequality#cor-fano-uniform",
    "ids/entropy#def-bit"
-  ],
-  [
-   "ids/fano-inequality#cor-fano-uniform",
-   "ids/entropy#def-markov-chain"
-  ],
-  [
-   "ids/fano-inequality#cor-fano-uniform",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/fano-inequality#cor-fano-uniform",
-   "ids/entropy#thm-data-processing-inequality"
-  ],
-  [
-   "ids/fano-inequality#cor-fano-uniform",
-   "ids/entropy#thm-entropy-at-most-log-values"
-  ],
-  [
-   "ids/fano-inequality#cor-fano-uniform",
-   "ids/entropy#thm-mutual-information-reduction"
   ],
   [
    "ids/fano-inequality#cor-fano-uniform",
@@ -5570,6 +5130,18 @@
   [
    "ids/fano-inequality#cor-fano-uniform",
    "ids/fano-inequality#thm-fano"
+  ],
+  [
+   "ids/fano-inequality#cor-fano-uniform",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/fano-inequality#cor-fano-uniform",
+   "ids/mutual-information#thm-entropy-at-most-log-values"
+  ],
+  [
+   "ids/fano-inequality#cor-fano-uniform",
+   "ids/mutual-information#thm-mutual-information-reduction"
   ],
   [
    "ids/fano-inequality#cor-fano-uniform",
@@ -5621,11 +5193,11 @@
   ],
   [
    "ids/fano-inequality#lem-entropy-one-value",
-   "ids/entropy#thm-entropy-at-most-log-values"
+   "ids/entropy#thm-entropy-chain-rule"
   ],
   [
    "ids/fano-inequality#lem-entropy-one-value",
-   "ids/entropy#thm-entropy-chain-rule"
+   "ids/mutual-information#thm-entropy-at-most-log-values"
   ],
   [
    "ids/fano-inequality#lem-entropy-one-value",
@@ -5641,11 +5213,11 @@
   ],
   [
    "ids/fano-inequality#lem-mutual-information-pairwise",
-   "ids/entropy#def-mutual-information"
+   "ids/mutual-information#def-mutual-information"
   ],
   [
    "ids/fano-inequality#lem-mutual-information-pairwise",
-   "ids/entropy#thm-mutual-information-kl"
+   "ids/mutual-information#thm-mutual-information-kl"
   ],
   [
    "ids/fano-inequality#lem-mutual-information-pairwise",
@@ -5689,10 +5261,6 @@
   ],
   [
    "ids/fano-inequality#thm-fano",
-   "ids/entropy#cor-conditioning-reduces-entropy"
-  ],
-  [
-   "ids/fano-inequality#thm-fano",
    "ids/entropy#def-bit"
   ],
   [
@@ -5721,6 +5289,10 @@
   ],
   [
    "ids/fano-inequality#thm-fano",
+   "ids/mutual-information#cor-conditioning-reduces-entropy"
+  ],
+  [
+   "ids/fano-inequality#thm-fano",
    "pds/probability-basics#def-probability"
   ],
   [
@@ -5737,10 +5309,6 @@
   ],
   [
    "ids/fano-inequality#thm-fano-observations",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/fano-inequality#thm-fano-observations",
    "ids/fano-inequality#cor-fano-uniform"
   ],
   [
@@ -5754,6 +5322,10 @@
   [
    "ids/fano-inequality#thm-fano-observations",
    "ids/fano-inequality#lem-mutual-information-pairwise"
+  ],
+  [
+   "ids/fano-inequality#thm-fano-observations",
+   "ids/mutual-information#def-mutual-information"
   ],
   [
    "ids/fano-inequality#thm-fano-observations",
@@ -6860,6 +6432,442 @@
    "sds/intro-MLEs#def-mle"
   ],
   [
+   "ids/mutual-information#cor-conditioning-reduces-entropy",
+   "ids/mutual-information#thm-mutual-information-nonnegative"
+  ],
+  [
+   "ids/mutual-information#cor-conditioning-reduces-entropy",
+   "ids/mutual-information#thm-mutual-information-reduction"
+  ],
+  [
+   "ids/mutual-information#cor-conditioning-reduces-entropy",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#cor-conditioning-reduces-entropy",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/mutual-information#cor-conditioning-reduces-entropy",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "ids/mutual-information#def-answer"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "ids/mutual-information#def-polar-question"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "ids/mutual-information#def-possible-answer"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "ids/mutual-information#def-question"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "ids/mutual-information#thm-answer-information"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "ids/mutual-information#thm-entropy-at-most-log-values"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#cor-question-information-bound",
+   "pds/random-variables#def-uniform-set"
+  ],
+  [
+   "ids/mutual-information#def-answer",
+   "ids/mutual-information#def-possible-answer"
+  ],
+  [
+   "ids/mutual-information#def-answer",
+   "ids/mutual-information#def-question"
+  ],
+  [
+   "ids/mutual-information#def-answer",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/mutual-information#def-information-gain",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#def-mutual-information",
+   "ids/entropy#def-joint-entropy"
+  ],
+  [
+   "ids/mutual-information#def-mutual-information",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#def-mutual-information",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#def-mutual-information",
+   "pds/random-variables#def-marginal"
+  ],
+  [
+   "ids/mutual-information#def-polar-question",
+   "ids/mutual-information#def-possible-answer"
+  ],
+  [
+   "ids/mutual-information#def-polar-question",
+   "ids/mutual-information#def-question"
+  ],
+  [
+   "ids/mutual-information#def-possible-answer",
+   "ids/mutual-information#def-question"
+  ],
+  [
+   "ids/mutual-information#def-question",
+   "pds/probability-basics#def-mutually-exclusive"
+  ],
+  [
+   "ids/mutual-information#def-question",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/mutual-information#def-question",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#def-question",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/mutual-information#thm-answer-information",
+   "ids/entropy#def-conditional-surprisal"
+  ],
+  [
+   "ids/mutual-information#thm-answer-information",
+   "ids/entropy#thm-conditional-entropy-average"
+  ],
+  [
+   "ids/mutual-information#thm-answer-information",
+   "ids/mutual-information#def-answer"
+  ],
+  [
+   "ids/mutual-information#thm-answer-information",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/mutual-information#thm-answer-information",
+   "ids/mutual-information#def-question"
+  ],
+  [
+   "ids/mutual-information#thm-answer-information",
+   "ids/mutual-information#thm-mutual-information-reduction"
+  ],
+  [
+   "ids/mutual-information#thm-answer-information",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-answer-information",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/mutual-information#thm-answer-information",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/mutual-information#thm-answer-information",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-at-most-log-values",
+   "ids/mutual-information#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-at-most-log-values",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-at-most-log-values",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-at-most-log-values",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-at-most-log-values",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-at-most-log-values",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-at-most-log-values",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-at-most-log-values",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-at-most-log-values",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-at-most-log-values",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-at-most-log-values",
+   "pds/random-variables#def-uniform-set"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-sum-decomposition",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-sum-decomposition",
+   "ids/mutual-information#thm-mutual-information-joint-minus-conditionals"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-sum-decomposition",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-entropy-sum-decomposition",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#thm-kl-divergence-nonnegative",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/mutual-information#thm-kl-divergence-nonnegative",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/mutual-information#thm-kl-divergence-nonnegative",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/mutual-information#thm-kl-divergence-nonnegative",
+   "pds/entropy#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/mutual-information#thm-kl-divergence-nonnegative",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/mutual-information#thm-kl-divergence-nonnegative",
+   "vcods/optimization-convexity#cor-log-below-tangent"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-joint-minus-conditionals",
+   "ids/entropy#cor-conditional-entropy-difference"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-joint-minus-conditionals",
+   "ids/entropy#def-conditional-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-joint-minus-conditionals",
+   "ids/entropy#def-joint-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-joint-minus-conditionals",
+   "ids/entropy#thm-entropy-chain-rule"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-joint-minus-conditionals",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-joint-minus-conditionals",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-joint-minus-conditionals",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-kl",
+   "ids/entropy#def-joint-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-kl",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-kl",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-kl",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-kl",
+   "pds/entropy#thm-kl-divergence-discrete"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-kl",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-kl",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-kl",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-kl",
+   "pds/random-variables#def-joint-distribution"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-kl",
+   "pds/random-variables#def-joint-pmf"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-kl",
+   "pds/random-variables#def-marginal"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-kl",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-nonnegative",
+   "ids/mutual-information#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-nonnegative",
+   "ids/mutual-information#thm-mutual-information-kl"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-nonnegative",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-nonnegative",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-nonnegative",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-nonnegative",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-nonnegative",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-nonnegative",
+   "pds/random-variables#def-joint-pmf"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-nonnegative",
+   "pds/random-variables#def-marginal"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-reduction",
+   "ids/entropy#thm-entropy-chain-rule"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-reduction",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-reduction",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-reduction",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-self",
+   "ids/entropy#thm-conditional-entropy-average"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-self",
+   "ids/mutual-information#thm-mutual-information-reduction"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-self",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-self",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-self",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-self",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-symmetric",
+   "ids/entropy#def-joint-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-symmetric",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-symmetric",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-mutual-information-symmetric",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/mutual-information#thm-twice-mutual-information",
+   "ids/mutual-information#thm-mutual-information-reduction"
+  ],
+  [
+   "ids/mutual-information#thm-twice-mutual-information",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/mutual-information#thm-twice-mutual-information",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
    "ids/pac-bayes-bounds#cor-pac-bayes-mean",
    "ids/pac-bayes-bounds#thm-pac-bayes"
   ],
@@ -6921,19 +6929,19 @@
   ],
   [
    "ids/pac-bayes-bounds#cor-selection-gap-count",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/pac-bayes-bounds#cor-selection-gap-count",
    "ids/entropy#def-nat"
   ],
   [
    "ids/pac-bayes-bounds#cor-selection-gap-count",
-   "ids/entropy#thm-entropy-at-most-log-values"
+   "ids/mutual-information#def-mutual-information"
   ],
   [
    "ids/pac-bayes-bounds#cor-selection-gap-count",
-   "ids/entropy#thm-mutual-information-reduction"
+   "ids/mutual-information#thm-entropy-at-most-log-values"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-selection-gap-count",
+   "ids/mutual-information#thm-mutual-information-reduction"
   ],
   [
    "ids/pac-bayes-bounds#cor-selection-gap-count",
@@ -7113,7 +7121,7 @@
   ],
   [
    "ids/pac-bayes-bounds#thm-rounded-answers",
-   "ids/entropy#thm-entropy-at-most-log-values"
+   "ids/mutual-information#thm-entropy-at-most-log-values"
   ],
   [
    "ids/pac-bayes-bounds#thm-rounded-answers",
@@ -7137,11 +7145,11 @@
   ],
   [
    "ids/pac-bayes-bounds#thm-selection-gap-information",
-   "ids/entropy#def-mutual-information"
+   "ids/mutual-information#def-mutual-information"
   ],
   [
    "ids/pac-bayes-bounds#thm-selection-gap-information",
-   "ids/entropy#thm-mutual-information-kl"
+   "ids/mutual-information#thm-mutual-information-kl"
   ],
   [
    "ids/pac-bayes-bounds#thm-selection-gap-information",
@@ -7205,7 +7213,7 @@
   ],
   [
    "ids/perfect-secrecy#def-perfect-secrecy",
-   "ids/entropy#def-mutual-information"
+   "ids/mutual-information#def-mutual-information"
   ],
   [
    "ids/perfect-secrecy#def-perfect-secrecy",
@@ -7221,15 +7229,15 @@
   ],
   [
    "ids/perfect-secrecy#thm-perfect-secrecy-key-entropy",
-   "ids/entropy#cor-conditioning-reduces-entropy"
-  ],
-  [
-   "ids/perfect-secrecy#thm-perfect-secrecy-key-entropy",
    "ids/entropy#def-conditional-entropy"
   ],
   [
    "ids/perfect-secrecy#thm-perfect-secrecy-key-entropy",
    "ids/entropy#thm-entropy-chain-rule"
+  ],
+  [
+   "ids/perfect-secrecy#thm-perfect-secrecy-key-entropy",
+   "ids/mutual-information#cor-conditioning-reduces-entropy"
   ],
   [
    "ids/perfect-secrecy#thm-perfect-secrecy-key-entropy",
@@ -7521,15 +7529,15 @@
   ],
   [
    "ids/proper-scoring-rules#thm-forecast-information",
-   "ids/entropy#def-mutual-information"
-  ],
-  [
-   "ids/proper-scoring-rules#thm-forecast-information",
    "ids/entropy#thm-conditional-entropy-average"
   ],
   [
    "ids/proper-scoring-rules#thm-forecast-information",
-   "ids/entropy#thm-mutual-information-reduction"
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-information",
+   "ids/mutual-information#thm-mutual-information-reduction"
   ],
   [
    "ids/proper-scoring-rules#thm-forecast-information",
