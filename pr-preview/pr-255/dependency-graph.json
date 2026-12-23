@@ -92,6 +92,14 @@
     {
      "page": "maximum-entropy",
      "title": "Maximum entropy and exponential families"
+    },
+    {
+     "page": "pac-bayes-bounds",
+     "title": "PAC-Bayes bounds and adaptive data analysis"
+    },
+    {
+     "page": "differential-privacy",
+     "title": "Differential privacy"
     }
    ]
   }
@@ -196,6 +204,186 @@
    "title": "Noisy-channel coding theorem",
    "external": false,
    "position": 9
+  },
+  {
+   "id": "ids/differential-privacy#cor-local-privacy-sample-size",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "cor-local-privacy-sample-size",
+   "kind": "cor",
+   "title": "A test from private reports requires a minimum number of people",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "ids/differential-privacy#cor-private-selection-gap",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "cor-private-selection-gap",
+   "kind": "cor",
+   "title": "The selection gap of a private choice is at most half of the privacy parameter",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "ids/differential-privacy#def-differential-privacy",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "def-differential-privacy",
+   "kind": "def",
+   "title": "Differential privacy",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/differential-privacy#def-global-sensitivity",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "def-global-sensitivity",
+   "kind": "def",
+   "title": "Global sensitivity",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/differential-privacy#def-laplace-mechanism",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "def-laplace-mechanism",
+   "kind": "def",
+   "title": "Laplace mechanism",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/differential-privacy#def-mechanism",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "def-mechanism",
+   "kind": "def",
+   "title": "Mechanism",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/differential-privacy#def-neighboring-samples",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "def-neighboring-samples",
+   "kind": "def",
+   "title": "Neighboring samples",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/differential-privacy#def-randomized-response",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "def-randomized-response",
+   "kind": "def",
+   "title": "Randomized response",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/differential-privacy#lem-private-values",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "lem-private-values",
+   "kind": "lem",
+   "title": "A mechanism is private if its output probabilities have bounded ratios at every value",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/differential-privacy#thm-composition",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "thm-composition",
+   "kind": "thm",
+   "title": "The privacy parameters of two mechanisms add",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "ids/differential-privacy#thm-laplace-mechanism-private",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "thm-laplace-mechanism-private",
+   "kind": "thm",
+   "title": "The Laplace mechanism is differentially private",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/differential-privacy#thm-local-privacy-contraction",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "thm-local-privacy-contraction",
+   "kind": "thm",
+   "title": "The divergence between private reports has an upper bound that uses the total variation distance",
+   "external": false,
+   "position": 16
+  },
+  {
+   "id": "ids/differential-privacy#thm-post-processing",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "thm-post-processing",
+   "kind": "thm",
+   "title": "A function of a private output is also private",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "ids/differential-privacy#thm-private-divergence",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "thm-private-divergence",
+   "kind": "thm",
+   "title": "Bounded ratios give a bounded divergence",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "ids/differential-privacy#thm-private-information",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "thm-private-information",
+   "kind": "thm",
+   "title": "A private output contains a bounded amount of information about the sample",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "ids/differential-privacy#thm-private-testing",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "thm-private-testing",
+   "kind": "thm",
+   "title": "The total error of a test of a private output has a positive lower bound",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "ids/differential-privacy#thm-randomized-response-estimate",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "thm-randomized-response-estimate",
+   "kind": "thm",
+   "title": "The true proportion has an unbiased estimator that uses only the reports",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/differential-privacy#thm-randomized-response-private",
+   "site": "ids",
+   "page": "differential-privacy",
+   "div": "thm-randomized-response-private",
+   "kind": "thm",
+   "title": "Randomized response is differentially private",
+   "external": false,
+   "position": 5
   },
   {
    "id": "ids/entropy#cor-conditional-entropy-difference",
@@ -1328,6 +1516,106 @@
    "position": 2
   },
   {
+   "id": "ids/pac-bayes-bounds#cor-pac-bayes-mean",
+   "site": "ids",
+   "page": "pac-bayes-bounds",
+   "div": "cor-pac-bayes-mean",
+   "kind": "cor",
+   "title": "The error of a weighted average of sample means is bounded for every weighting",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/pac-bayes-bounds#cor-pac-bayes-one",
+   "site": "ids",
+   "page": "pac-bayes-bounds",
+   "div": "cor-pac-bayes-one",
+   "kind": "cor",
+   "title": "The error bound is smaller for a candidate with more weight in $q$",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/pac-bayes-bounds#cor-selection-gap-count",
+   "site": "ids",
+   "page": "pac-bayes-bounds",
+   "div": "cor-selection-gap-count",
+   "kind": "cor",
+   "title": "The selection gap has an upper bound that uses only the numbers of candidates and observations",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/pac-bayes-bounds#def-adaptive-analysis",
+   "site": "ids",
+   "page": "pac-bayes-bounds",
+   "div": "def-adaptive-analysis",
+   "kind": "def",
+   "title": "Adaptive data analysis",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/pac-bayes-bounds#def-selection-gap",
+   "site": "ids",
+   "page": "pac-bayes-bounds",
+   "div": "def-selection-gap",
+   "kind": "def",
+   "title": "Selection gap",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/pac-bayes-bounds#lem-squared-deviation",
+   "site": "ids",
+   "page": "pac-bayes-bounds",
+   "div": "lem-squared-deviation",
+   "kind": "lem",
+   "title": "The squared error of one sample mean has a bounded exponential mean",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/pac-bayes-bounds#thm-change-of-distribution",
+   "site": "ids",
+   "page": "pac-bayes-bounds",
+   "div": "thm-change-of-distribution",
+   "kind": "thm",
+   "title": "A mean under one distribution has an upper bound that uses the divergence from another",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/pac-bayes-bounds#thm-pac-bayes",
+   "site": "ids",
+   "page": "pac-bayes-bounds",
+   "div": "thm-pac-bayes",
+   "kind": "thm",
+   "title": "One bound holds for every weighting of the candidates at once",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/pac-bayes-bounds#thm-rounded-answers",
+   "site": "ids",
+   "page": "pac-bayes-bounds",
+   "div": "thm-rounded-answers",
+   "kind": "thm",
+   "title": "The selection gap has an upper bound that depends on the number of rounds and of possible replies",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "site": "ids",
+   "page": "pac-bayes-bounds",
+   "div": "thm-selection-gap-information",
+   "kind": "thm",
+   "title": "A choice with little information about the sample has a small selection gap",
+   "external": false,
+   "position": 2
+  },
+  {
    "id": "ids/perfect-secrecy#def-perfect-secrecy",
    "site": "ids",
    "page": "perfect-secrecy",
@@ -1928,6 +2216,36 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar"
   },
   {
+   "id": "lads/linear-algebra-vectors#def-weight",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-weight",
+   "kind": "def",
+   "title": "weight",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-weighted-average",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-weighted-average",
+   "kind": "def",
+   "title": "weighted average",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average"
+  },
+  {
+   "id": "mds/algebra-basics#def-absolute-value",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-absolute-value",
+   "kind": "def",
+   "title": "absolute value",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value"
+  },
+  {
    "id": "mds/algebra-basics#def-maximum",
    "site": "mds",
    "page": "algebra-basics",
@@ -1976,6 +2294,16 @@
    "title": "square root",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root"
+  },
+  {
+   "id": "mds/algebra-convexity#def-concave",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-concave",
+   "kind": "def",
+   "title": "concave",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave"
   },
   {
    "id": "mds/algebra-convexity#def-convex-function",
@@ -2118,6 +2446,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction"
   },
   {
+   "id": "mds/algebra-sums#def-proportional",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-proportional",
+   "kind": "def",
+   "title": "proportional",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional"
+  },
+  {
    "id": "mds/algebra-sums#def-quotient",
    "site": "mds",
    "page": "algebra-sums",
@@ -2248,6 +2586,16 @@
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval"
   },
   {
+   "id": "mds/calculus-integration#def-integrand",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "def-integrand",
+   "kind": "def",
+   "title": "integrand",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand"
+  },
+  {
    "id": "mds/calculus-integration#def-riemann-integral",
    "site": "mds",
    "page": "calculus-integration",
@@ -2256,6 +2604,16 @@
    "title": "riemann integral",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral"
+  },
+  {
+   "id": "mds/indicator-functions#def-predicate-indicator",
+   "site": "mds",
+   "page": "indicator-functions",
+   "div": "def-predicate-indicator",
+   "kind": "def",
+   "title": "predicate indicator",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator"
   },
   {
    "id": "mds/measures-integrals#def-absolutely-integrable",
@@ -2286,6 +2644,26 @@
    "title": "almost everywhere",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere"
+  },
+  {
+   "id": "pds/distributions#def-laplace",
+   "site": "pds",
+   "page": "distributions",
+   "div": "def-laplace",
+   "kind": "def",
+   "title": "laplace",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/distributions.html#def-laplace"
+  },
+  {
+   "id": "pds/distributions#thm-laplace-moments",
+   "site": "pds",
+   "page": "distributions",
+   "div": "thm-laplace-moments",
+   "kind": "thm",
+   "title": "laplace moments",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/distributions.html#thm-laplace-moments"
   },
   {
    "id": "pds/entropy#def-cross-entropy",
@@ -2448,6 +2826,16 @@
    "url": "https://morrison-lab.github.io/pds/independence.html#def-indpt"
   },
   {
+   "id": "pds/limit-theorems#cor-hoeffding-two-sided",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "cor-hoeffding-two-sided",
+   "kind": "cor",
+   "title": "hoeffding two sided",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/limit-theorems.html#cor-hoeffding-two-sided"
+  },
+  {
    "id": "pds/limit-theorems#def-convergence-in-probability",
    "site": "pds",
    "page": "limit-theorems",
@@ -2456,6 +2844,16 @@
    "title": "convergence in probability",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability"
+  },
+  {
+   "id": "pds/limit-theorems#lem-hoeffding",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "lem-hoeffding",
+   "kind": "lem",
+   "title": "hoeffding",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/limit-theorems.html#lem-hoeffding"
   },
   {
    "id": "pds/limit-theorems#thm-chebyshev-sample-mean",
@@ -2468,6 +2866,16 @@
    "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-chebyshev-sample-mean"
   },
   {
+   "id": "pds/limit-theorems#thm-markov",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "thm-markov",
+   "kind": "thm",
+   "title": "markov",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-markov"
+  },
+  {
    "id": "pds/limit-theorems#thm-wlln",
    "site": "pds",
    "page": "limit-theorems",
@@ -2476,6 +2884,16 @@
    "title": "wlln",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln"
+  },
+  {
+   "id": "pds/notation#def-random",
+   "site": "pds",
+   "page": "notation",
+   "div": "def-random",
+   "kind": "def",
+   "title": "random",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/notation.html#def-random"
   },
   {
    "id": "pds/probability-basics#def-complement",
@@ -2688,6 +3106,16 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set"
   },
   {
+   "id": "pds/variance-covariance#cor-var-sum-indpt",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "cor-var-sum-indpt",
+   "kind": "cor",
+   "title": "var sum indpt",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-sum-indpt"
+  },
+  {
    "id": "pds/variance-covariance#def-variance",
    "site": "pds",
    "page": "variance-covariance",
@@ -2758,6 +3186,16 @@
    "url": "https://morrison-lab.github.io/sds/estimation.html#def-estimator"
   },
   {
+   "id": "sds/estimation#def-unbiased",
+   "site": "sds",
+   "page": "estimation",
+   "div": "def-unbiased",
+   "kind": "def",
+   "title": "unbiased",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/estimation.html#def-unbiased"
+  },
+  {
    "id": "sds/exploratory-descriptive#def-observation",
    "site": "sds",
    "page": "exploratory-descriptive",
@@ -2766,6 +3204,16 @@
    "title": "observation",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation"
+  },
+  {
+   "id": "sds/exploratory-descriptive#def-sample",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "def-sample",
+   "kind": "def",
+   "title": "sample",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample"
   },
   {
    "id": "sds/exploratory-descriptive#def-sample-mean",
@@ -2916,6 +3364,16 @@
    "title": "taylor 1d",
    "external": true,
    "url": "https://morrison-lab.github.io/vcods/optimization-optimality.html#thm-taylor-1d"
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#def-squared-error",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-squared-error",
+   "kind": "def",
+   "title": "squared error",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-squared-error"
   }
  ],
  "edges": [
@@ -3058,6 +3516,582 @@
   [
    "ids/channel-capacity#thm-channel-coding",
    "ids/channel-capacity#def-maximal-probability-of-error"
+  ],
+  [
+   "ids/differential-privacy#cor-local-privacy-sample-size",
+   "ids/differential-privacy#thm-local-privacy-contraction"
+  ],
+  [
+   "ids/differential-privacy#cor-local-privacy-sample-size",
+   "ids/testing-two-distributions#def-total-testing-error"
+  ],
+  [
+   "ids/differential-privacy#cor-local-privacy-sample-size",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/differential-privacy#cor-local-privacy-sample-size",
+   "ids/testing-two-distributions#thm-testing-sample-size"
+  ],
+  [
+   "ids/differential-privacy#cor-local-privacy-sample-size",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/differential-privacy#cor-local-privacy-sample-size",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/differential-privacy#cor-local-privacy-sample-size",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/differential-privacy#cor-local-privacy-sample-size",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/differential-privacy#cor-local-privacy-sample-size",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/differential-privacy#cor-private-selection-gap",
+   "ids/differential-privacy#def-differential-privacy"
+  ],
+  [
+   "ids/differential-privacy#cor-private-selection-gap",
+   "ids/differential-privacy#def-mechanism"
+  ],
+  [
+   "ids/differential-privacy#cor-private-selection-gap",
+   "ids/differential-privacy#thm-private-information"
+  ],
+  [
+   "ids/differential-privacy#cor-private-selection-gap",
+   "ids/pac-bayes-bounds#def-selection-gap"
+  ],
+  [
+   "ids/differential-privacy#cor-private-selection-gap",
+   "ids/pac-bayes-bounds#thm-selection-gap-information"
+  ],
+  [
+   "ids/differential-privacy#cor-private-selection-gap",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/differential-privacy#cor-private-selection-gap",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/differential-privacy#def-differential-privacy",
+   "ids/differential-privacy#def-mechanism"
+  ],
+  [
+   "ids/differential-privacy#def-differential-privacy",
+   "ids/differential-privacy#def-neighboring-samples"
+  ],
+  [
+   "ids/differential-privacy#def-differential-privacy",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "ids/differential-privacy#def-global-sensitivity",
+   "ids/differential-privacy#def-neighboring-samples"
+  ],
+  [
+   "ids/differential-privacy#def-global-sensitivity",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/differential-privacy#def-global-sensitivity",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/differential-privacy#def-global-sensitivity",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/differential-privacy#def-laplace-mechanism",
+   "ids/differential-privacy#def-global-sensitivity"
+  ],
+  [
+   "ids/differential-privacy#def-laplace-mechanism",
+   "ids/differential-privacy#def-mechanism"
+  ],
+  [
+   "ids/differential-privacy#def-laplace-mechanism",
+   "pds/distributions#def-laplace"
+  ],
+  [
+   "ids/differential-privacy#def-laplace-mechanism",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/differential-privacy#def-laplace-mechanism",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/differential-privacy#def-mechanism",
+   "pds/notation#def-random"
+  ],
+  [
+   "ids/differential-privacy#def-mechanism",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/differential-privacy#def-mechanism",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/differential-privacy#def-neighboring-samples",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/differential-privacy#def-neighboring-samples",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/differential-privacy#def-randomized-response",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/differential-privacy#def-randomized-response",
+   "pds/notation#def-random"
+  ],
+  [
+   "ids/differential-privacy#lem-private-values",
+   "ids/differential-privacy#def-differential-privacy"
+  ],
+  [
+   "ids/differential-privacy#lem-private-values",
+   "ids/differential-privacy#def-mechanism"
+  ],
+  [
+   "ids/differential-privacy#lem-private-values",
+   "ids/differential-privacy#def-neighboring-samples"
+  ],
+  [
+   "ids/differential-privacy#lem-private-values",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "ids/differential-privacy#lem-private-values",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "ids/differential-privacy#lem-private-values",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/differential-privacy#lem-private-values",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/differential-privacy#lem-private-values",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/differential-privacy#thm-composition",
+   "ids/differential-privacy#def-differential-privacy"
+  ],
+  [
+   "ids/differential-privacy#thm-composition",
+   "ids/differential-privacy#def-mechanism"
+  ],
+  [
+   "ids/differential-privacy#thm-composition",
+   "ids/differential-privacy#def-neighboring-samples"
+  ],
+  [
+   "ids/differential-privacy#thm-composition",
+   "ids/differential-privacy#lem-private-values"
+  ],
+  [
+   "ids/differential-privacy#thm-composition",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/differential-privacy#thm-composition",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/differential-privacy#thm-composition",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "ids/differential-privacy#thm-composition",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/differential-privacy#thm-composition",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/differential-privacy#thm-composition",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/differential-privacy#thm-laplace-mechanism-private",
+   "ids/differential-privacy#def-differential-privacy"
+  ],
+  [
+   "ids/differential-privacy#thm-laplace-mechanism-private",
+   "ids/differential-privacy#def-laplace-mechanism"
+  ],
+  [
+   "ids/differential-privacy#thm-laplace-mechanism-private",
+   "ids/differential-privacy#def-neighboring-samples"
+  ],
+  [
+   "ids/differential-privacy#thm-laplace-mechanism-private",
+   "ids/differential-privacy#lem-private-values"
+  ],
+  [
+   "ids/differential-privacy#thm-laplace-mechanism-private",
+   "lads/linear-algebra-inner-products#thm-triangle-inequality"
+  ],
+  [
+   "ids/differential-privacy#thm-laplace-mechanism-private",
+   "pds/distributions#thm-laplace-moments"
+  ],
+  [
+   "ids/differential-privacy#thm-laplace-mechanism-private",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/differential-privacy#thm-laplace-mechanism-private",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/differential-privacy#thm-laplace-mechanism-private",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "ids/differential-privacy#def-differential-privacy"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "ids/differential-privacy#def-mechanism"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "ids/differential-privacy#def-neighboring-samples"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "ids/differential-privacy#lem-private-values"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "pds/entropy#thm-tv-distance-half-sum"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/differential-privacy#thm-local-privacy-contraction",
+   "vcods/optimization-convexity#cor-log-below-tangent"
+  ],
+  [
+   "ids/differential-privacy#thm-post-processing",
+   "ids/differential-privacy#def-differential-privacy"
+  ],
+  [
+   "ids/differential-privacy#thm-post-processing",
+   "ids/differential-privacy#def-mechanism"
+  ],
+  [
+   "ids/differential-privacy#thm-post-processing",
+   "ids/differential-privacy#def-neighboring-samples"
+  ],
+  [
+   "ids/differential-privacy#thm-post-processing",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "ids/differential-privacy#thm-post-processing",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/differential-privacy#thm-private-divergence",
+   "ids/differential-privacy#thm-private-testing"
+  ],
+  [
+   "ids/differential-privacy#thm-private-divergence",
+   "ids/testing-two-distributions#thm-least-testing-error"
+  ],
+  [
+   "ids/differential-privacy#thm-private-divergence",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/differential-privacy#thm-private-divergence",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/differential-privacy#thm-private-divergence",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/differential-privacy#thm-private-divergence",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/differential-privacy#thm-private-divergence",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/differential-privacy#thm-private-divergence",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "ids/differential-privacy#thm-private-divergence",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/differential-privacy#thm-private-divergence",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/differential-privacy#thm-private-divergence",
+   "pds/entropy#thm-tv-distance-half-sum"
+  ],
+  [
+   "ids/differential-privacy#thm-private-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "ids/differential-privacy#def-differential-privacy"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "ids/differential-privacy#def-mechanism"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "ids/differential-privacy#lem-private-values"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "ids/differential-privacy#thm-private-divergence"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "ids/entropy#def-mutual-information"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "ids/entropy#thm-mutual-information-kl"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "mds/algebra-convexity#thm-jensen"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "pds/random-variables#def-cond-pmf"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/differential-privacy#thm-private-information",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/differential-privacy#thm-private-testing",
+   "ids/differential-privacy#def-differential-privacy"
+  ],
+  [
+   "ids/differential-privacy#thm-private-testing",
+   "ids/differential-privacy#def-mechanism"
+  ],
+  [
+   "ids/differential-privacy#thm-private-testing",
+   "ids/differential-privacy#def-neighboring-samples"
+  ],
+  [
+   "ids/differential-privacy#thm-private-testing",
+   "ids/testing-two-distributions#def-total-testing-error"
+  ],
+  [
+   "ids/differential-privacy#thm-private-testing",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/differential-privacy#thm-private-testing",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/differential-privacy#thm-private-testing",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/differential-privacy#thm-private-testing",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-estimate",
+   "ids/differential-privacy#def-randomized-response"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-estimate",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-estimate",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-estimate",
+   "pds/notation#def-random"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-estimate",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-estimate",
+   "pds/variance-covariance#cor-var-sum-indpt"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-estimate",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-estimate",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-estimate",
+   "sds/estimation#def-unbiased"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-estimate",
+   "sds/exploratory-descriptive#def-sample-proportion"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-private",
+   "ids/differential-privacy#def-differential-privacy"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-private",
+   "ids/differential-privacy#def-mechanism"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-private",
+   "ids/differential-privacy#def-neighboring-samples"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-private",
+   "ids/differential-privacy#def-randomized-response"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-private",
+   "ids/differential-privacy#lem-private-values"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-private",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-private",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-private",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "ids/differential-privacy#thm-randomized-response-private",
+   "pds/random-variables#def-pmf"
   ],
   [
    "ids/entropy#cor-conditional-entropy-difference",
@@ -5586,6 +6620,350 @@
   [
    "ids/minimum-description-length#thm-minimum-description-length-maximum-likelihood",
    "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-mean",
+   "ids/pac-bayes-bounds#thm-pac-bayes"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-mean",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-mean",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-mean",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-mean",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-mean",
+   "mds/algebra-convexity#thm-jensen"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-mean",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-mean",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-mean",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-one",
+   "ids/pac-bayes-bounds#cor-pac-bayes-mean"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-one",
+   "ids/pac-bayes-bounds#thm-pac-bayes"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-one",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-one",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-pac-bayes-one",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-selection-gap-count",
+   "ids/entropy#def-conditional-entropy"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-selection-gap-count",
+   "ids/entropy#def-mutual-information"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-selection-gap-count",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-selection-gap-count",
+   "ids/entropy#thm-entropy-at-most-log-values"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-selection-gap-count",
+   "ids/entropy#thm-mutual-information-reduction"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-selection-gap-count",
+   "ids/pac-bayes-bounds#def-selection-gap"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-selection-gap-count",
+   "ids/pac-bayes-bounds#thm-selection-gap-information"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-selection-gap-count",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-selection-gap-count",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/pac-bayes-bounds#cor-selection-gap-count",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/pac-bayes-bounds#def-adaptive-analysis",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/pac-bayes-bounds#def-adaptive-analysis",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/pac-bayes-bounds#def-adaptive-analysis",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/pac-bayes-bounds#def-selection-gap",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/pac-bayes-bounds#def-selection-gap",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/pac-bayes-bounds#def-selection-gap",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/pac-bayes-bounds#def-selection-gap",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/pac-bayes-bounds#def-selection-gap",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/pac-bayes-bounds#def-selection-gap",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/pac-bayes-bounds#lem-squared-deviation",
+   "ids/pac-bayes-bounds#def-selection-gap"
+  ],
+  [
+   "ids/pac-bayes-bounds#lem-squared-deviation",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/pac-bayes-bounds#lem-squared-deviation",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/pac-bayes-bounds#lem-squared-deviation",
+   "mds/calculus-integration#def-integrand"
+  ],
+  [
+   "ids/pac-bayes-bounds#lem-squared-deviation",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "ids/pac-bayes-bounds#lem-squared-deviation",
+   "mds/indicator-functions#def-predicate-indicator"
+  ],
+  [
+   "ids/pac-bayes-bounds#lem-squared-deviation",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/pac-bayes-bounds#lem-squared-deviation",
+   "pds/expectation#thm-fubini-tonelli-measure"
+  ],
+  [
+   "ids/pac-bayes-bounds#lem-squared-deviation",
+   "pds/limit-theorems#cor-hoeffding-two-sided"
+  ],
+  [
+   "ids/pac-bayes-bounds#lem-squared-deviation",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/pac-bayes-bounds#lem-squared-deviation",
+   "vcods/vector-calculus-derivative-rules#def-squared-error"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-change-of-distribution",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-change-of-distribution",
+   "mds/algebra-sums#def-proportional"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-change-of-distribution",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-change-of-distribution",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-change-of-distribution",
+   "pds/entropy#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-change-of-distribution",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-change-of-distribution",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-change-of-distribution",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-pac-bayes",
+   "ids/pac-bayes-bounds#def-selection-gap"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-pac-bayes",
+   "ids/pac-bayes-bounds#lem-squared-deviation"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-pac-bayes",
+   "ids/pac-bayes-bounds#thm-change-of-distribution"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-pac-bayes",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-pac-bayes",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-pac-bayes",
+   "pds/limit-theorems#thm-markov"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-pac-bayes",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-pac-bayes",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-pac-bayes",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-pac-bayes",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-pac-bayes",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-rounded-answers",
+   "ids/entropy#thm-entropy-at-most-log-values"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-rounded-answers",
+   "ids/pac-bayes-bounds#def-adaptive-analysis"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-rounded-answers",
+   "ids/pac-bayes-bounds#def-selection-gap"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-rounded-answers",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-rounded-answers",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-rounded-answers",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "ids/entropy#def-mutual-information"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "ids/entropy#thm-mutual-information-kl"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "ids/pac-bayes-bounds#def-selection-gap"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "ids/pac-bayes-bounds#thm-change-of-distribution"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "mds/algebra-convexity#def-concave"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "mds/algebra-convexity#thm-jensen"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "pds/limit-theorems#lem-hoeffding"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "pds/random-variables#def-cond-pmf"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/pac-bayes-bounds#thm-selection-gap-information",
+   "sds/exploratory-descriptive#def-sample"
   ],
   [
    "ids/perfect-secrecy#def-perfect-secrecy",
