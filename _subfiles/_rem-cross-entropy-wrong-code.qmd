@@ -4,7 +4,7 @@
 @thm-cross-entropy-decomposition splits the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) into the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
 By @thm-source-coding, no [uniquely decodable code](#def-uniquely-decodable) averages fewer than $\entropyf{p}$ [bits](entropy.qmd#def-bit).
 By @thm-wrong-code, a code built for $q$
-costs about $\kldivf{p}{q}$ bits per value more than that.
+costs about $\kldivf{p}{q}$ bits per value more than the entropy.
 By the [divergence theorem](mutual-information.qmd#thm-kl-divergence-nonnegative), the excess vanishes
 only when the code was built for $p$
 [@cover2006elements, section 2.6; @yeung2008information, section 2.5].

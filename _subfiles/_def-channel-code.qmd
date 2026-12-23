@@ -9,6 +9,6 @@ It has
   $(x_1(w), \dots, x_n(w))$ of $n$ symbols sent through the channel, and
 - a *decoder*, which sends each list of $n$ outputs to a guess at $w$.
 
-This is the definition of @cover2006elements [section 7.5].
+@cover2006elements [section 7.5] define a channel code the same way.
 
 :::
