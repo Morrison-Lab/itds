@@ -11,7 +11,7 @@ which is less than $6$.
 $$\frac{\binom{7}{2}}{\binom{5}{2}} = \frac{21}{10} = 2.1,$$ {#eq-sol-list-within-two}
 
 so at most two codewords.
-That theorem earns its place at larger distances:
+The theorem gives the better answer at larger distances:
 within distance $4$, the [minimum distance](error-correcting-codes.qmd#def-hamming-distance) gives no such answer,
 and the theorem still allows at most $\binom{7}{2} / \binom{3}{2} = 7$ codewords.
 
