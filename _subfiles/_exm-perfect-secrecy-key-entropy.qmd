@@ -17,8 +17,9 @@ and the key has $`r key_entropy`$ bits,
 so the key's entropy is at least the message's, as @thm-perfect-secrecy-key-entropy requires.
 A key with fewer than $`r round(message_entropy, 3)`$ bits of entropy could not give this message [perfect secrecy](#def-perfect-secrecy).
 
-@fig-perfect-secrecy-key-entropy shows what an eavesdropper learns from the ciphertext $0$ with two keys.
-The short key is one fair binary digit,
+@fig-perfect-secrecy-key-entropy shows what an eavesdropper learns from the ciphertext $0$ with two different keys.
+The first is the two-digit key of @exm-perfect-secrecy.
+The second is one fair binary digit,
 used for both digits of the message.
 
 ::: {#fig-perfect-secrecy-key-entropy}
@@ -67,6 +68,6 @@ par(old_par)
 The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each message before and after the ciphertext $0$ is seen.
 :::
 
-With the short key, two of the messages can no longer be the one that was sent.
+With the one-digit key, the messages 1 and 2 are ruled out.
 
 :::
