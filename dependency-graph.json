@@ -96,6 +96,10 @@
     {
      "page": "differential-privacy",
      "title": "Differential privacy"
+    },
+    {
+     "page": "proper-scoring-rules",
+     "title": "Proper scoring rules and calibration"
     }
    ]
   }
@@ -1632,6 +1636,166 @@
    "position": 1
   },
   {
+   "id": "ids/proper-scoring-rules#cor-brier-logarithmic",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "cor-brier-logarithmic",
+   "kind": "cor",
+   "title": "The excess Brier score is at most the excess logarithmic score",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/proper-scoring-rules#cor-recalibration",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "cor-recalibration",
+   "kind": "cor",
+   "title": "Recalibration never raises the expected score",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "ids/proper-scoring-rules#def-brier-score",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "def-brier-score",
+   "kind": "def",
+   "title": "Brier score",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/proper-scoring-rules#def-calibrated-forecast",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "def-calibrated-forecast",
+   "kind": "def",
+   "title": "Calibrated forecast",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "ids/proper-scoring-rules#def-calibration-error",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "def-calibration-error",
+   "kind": "def",
+   "title": "Calibration error",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "ids/proper-scoring-rules#def-logarithmic-score",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "def-logarithmic-score",
+   "kind": "def",
+   "title": "Logarithmic score",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/proper-scoring-rules#def-probability-forecast",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "def-probability-forecast",
+   "kind": "def",
+   "title": "Probability forecast",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/proper-scoring-rules#def-proper-scoring-rule",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "def-proper-scoring-rule",
+   "kind": "def",
+   "title": "Proper scoring rule",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/proper-scoring-rules#def-strictly-proper",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "def-strictly-proper",
+   "kind": "def",
+   "title": "Strictly proper scoring rule",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/proper-scoring-rules#thm-brier-decomposition",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "thm-brier-decomposition",
+   "kind": "thm",
+   "title": "The expected Brier score separates information from calibration",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "ids/proper-scoring-rules#thm-brier-excess",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "thm-brier-excess",
+   "kind": "thm",
+   "title": "The Brier score is strictly proper",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "thm-calibration-plug-in",
+   "kind": "thm",
+   "title": "The estimated calibration error of a calibrated forecast is positive on average",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "ids/proper-scoring-rules#thm-forecast-information",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "thm-forecast-information",
+   "kind": "thm",
+   "title": "Extra information lowers the best expected logarithmic score by the mutual information",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/proper-scoring-rules#thm-forecast-variance",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "thm-forecast-variance",
+   "kind": "thm",
+   "title": "Extra information lowers the best expected Brier score by a sum of variances",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/proper-scoring-rules#thm-logarithmic-decomposition",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "thm-logarithmic-decomposition",
+   "kind": "thm",
+   "title": "The expected logarithmic score separates information from calibration",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "site": "ids",
+   "page": "proper-scoring-rules",
+   "div": "thm-logarithmic-excess",
+   "kind": "thm",
+   "title": "The logarithmic score is strictly proper",
+   "external": false,
+   "position": 6
+  },
+  {
    "id": "ids/reed-solomon-codes#def-list-decodable-code",
    "site": "ids",
    "page": "reed-solomon-codes",
@@ -2742,6 +2906,26 @@
    "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-markov"
   },
   {
+   "id": "pds/loss-risk#def-loss-function",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-loss-function",
+   "kind": "def",
+   "title": "loss function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function"
+  },
+  {
+   "id": "pds/loss-risk#def-risk",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-risk",
+   "kind": "def",
+   "title": "risk",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-risk"
+  },
+  {
    "id": "pds/notation#def-random",
    "site": "pds",
    "page": "notation",
@@ -2810,6 +2994,16 @@
    "title": "probability",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
+  },
+  {
+   "id": "pds/probability-basics#thm-total-prob",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "thm-total-prob",
+   "kind": "thm",
+   "title": "total prob",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob"
   },
   {
    "id": "pds/random-variables#def-cond-pmf",
@@ -6860,6 +7054,454 @@
   [
    "ids/perfect-secrecy#thm-perfect-secrecy-key-entropy",
    "pds/independence#def-indpt"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-brier-logarithmic",
+   "ids/proper-scoring-rules#def-brier-score"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-brier-logarithmic",
+   "ids/proper-scoring-rules#def-logarithmic-score"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-brier-logarithmic",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-brier-logarithmic",
+   "ids/testing-two-distributions#thm-pinsker"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-brier-logarithmic",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-brier-logarithmic",
+   "pds/entropy#thm-tv-distance-half-sum"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-brier-logarithmic",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-brier-logarithmic",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-recalibration",
+   "ids/proper-scoring-rules#def-brier-score"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-recalibration",
+   "ids/proper-scoring-rules#def-logarithmic-score"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-recalibration",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-recalibration",
+   "ids/proper-scoring-rules#thm-logarithmic-decomposition"
+  ],
+  [
+   "ids/proper-scoring-rules#cor-recalibration",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/proper-scoring-rules#def-brier-score",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#def-brier-score",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/proper-scoring-rules#def-calibrated-forecast",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#def-calibrated-forecast",
+   "pds/notation#def-random"
+  ],
+  [
+   "ids/proper-scoring-rules#def-calibrated-forecast",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/proper-scoring-rules#def-calibrated-forecast",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/proper-scoring-rules#def-calibrated-forecast",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/proper-scoring-rules#def-calibration-error",
+   "ids/proper-scoring-rules#def-calibrated-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#def-calibration-error",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#def-calibration-error",
+   "ids/proper-scoring-rules#def-proper-scoring-rule"
+  ],
+  [
+   "ids/proper-scoring-rules#def-calibration-error",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "ids/proper-scoring-rules#def-calibration-error",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/proper-scoring-rules#def-logarithmic-score",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#def-logarithmic-score",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "ids/proper-scoring-rules#def-logarithmic-score",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/proper-scoring-rules#def-probability-forecast",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/proper-scoring-rules#def-probability-forecast",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/proper-scoring-rules#def-proper-scoring-rule",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#def-proper-scoring-rule",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "ids/proper-scoring-rules#def-proper-scoring-rule",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "ids/proper-scoring-rules#def-proper-scoring-rule",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/proper-scoring-rules#def-proper-scoring-rule",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/proper-scoring-rules#def-proper-scoring-rule",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/proper-scoring-rules#def-strictly-proper",
+   "ids/proper-scoring-rules#def-proper-scoring-rule"
+  ],
+  [
+   "ids/proper-scoring-rules#def-strictly-proper",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "ids/proper-scoring-rules#def-strictly-proper",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/proper-scoring-rules#def-strictly-proper",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-decomposition",
+   "ids/proper-scoring-rules#def-calibrated-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-decomposition",
+   "ids/proper-scoring-rules#def-calibration-error"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-decomposition",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-decomposition",
+   "ids/proper-scoring-rules#thm-brier-excess"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-decomposition",
+   "ids/proper-scoring-rules#thm-forecast-variance"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-decomposition",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-decomposition",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-decomposition",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-excess",
+   "ids/proper-scoring-rules#def-brier-score"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-excess",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-excess",
+   "ids/proper-scoring-rules#def-strictly-proper"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-excess",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-excess",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-excess",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-brier-excess",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "ids/proper-scoring-rules#def-brier-score"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "ids/proper-scoring-rules#def-calibration-error"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "ids/proper-scoring-rules#thm-brier-decomposition"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "mds/indicator-functions#def-predicate-indicator"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "pds/variance-covariance#cor-var-sum-indpt"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-calibration-plug-in",
+   "sds/exploratory-descriptive#def-sample-proportion"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-information",
+   "ids/entropy#def-mutual-information"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-information",
+   "ids/entropy#thm-conditional-entropy-average"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-information",
+   "ids/entropy#thm-mutual-information-reduction"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-information",
+   "ids/proper-scoring-rules#def-logarithmic-score"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-information",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-information",
+   "ids/proper-scoring-rules#thm-logarithmic-excess"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-information",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-information",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-information",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-information",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-information",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-variance",
+   "ids/proper-scoring-rules#def-brier-score"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-variance",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-variance",
+   "ids/proper-scoring-rules#thm-brier-excess"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-variance",
+   "ids/proper-scoring-rules#thm-forecast-information"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-variance",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-variance",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-variance",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-variance",
+   "pds/probability-basics#thm-total-prob"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-variance",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-forecast-variance",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-decomposition",
+   "ids/proper-scoring-rules#def-calibrated-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-decomposition",
+   "ids/proper-scoring-rules#def-calibration-error"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-decomposition",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-decomposition",
+   "ids/proper-scoring-rules#thm-forecast-information"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-decomposition",
+   "ids/proper-scoring-rules#thm-logarithmic-excess"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-decomposition",
+   "pds/entropy#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-decomposition",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-decomposition",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-decomposition",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-decomposition",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "ids/proper-scoring-rules#def-logarithmic-score"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "ids/proper-scoring-rules#def-strictly-proper"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "ids/source-coding#thm-cross-entropy-decomposition"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "pds/entropy#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/proper-scoring-rules#thm-logarithmic-excess",
+   "pds/random-variables#def-pmf"
   ],
   [
    "ids/reed-solomon-codes#def-list-decodable-code",

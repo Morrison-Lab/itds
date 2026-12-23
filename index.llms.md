@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 18:10:22 (PST)
+Last modified: 2026-12-22 19:46:54 (PST)
 
 ## Welcome
 
@@ -25,6 +25,7 @@ These notes gather the information theory that data science courses use. They ar
 - [Maximum entropy and exponential families](maximum-entropy.llms.md): the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) for a given [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), and its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
 - [PAC-Bayes bounds and adaptive data analysis](pac-bayes-bounds.llms.md): how far a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) can be from its target when we choose it after seeing the data
 - [Differential privacy](differential-privacy.llms.md): how to publish a result without revealing much about one person, and how many more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) this needs
+- [Proper scoring rules and calibration](proper-scoring-rules.llms.md): how to score a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) that is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and what the score shows about the forecaster’s information
 
 The planned topics still to come are:
 
