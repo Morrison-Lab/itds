@@ -2,7 +2,7 @@
 #### Hartley (ban, dit)
 
 A **hartley** (symbol Hart) [@iec80000132008], also called a **ban** or a **dit** (decimal digit), is the unit of information
-when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [surprisal](#def-surprisal),
+when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal),
 and in every quantity built from it, has base $10$.
 
 One hartley is the surprisal of a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/10$:
