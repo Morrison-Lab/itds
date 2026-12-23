@@ -7,7 +7,8 @@
 Take the [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$,
 with [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) [inputs](channel-capacity.qmd#def-channel).
 Its [capacity](channel-capacity.qmd#def-channel-capacity) is about $0.531$ [bits](entropy.qmd#def-bit) per use.
-When $k$ of the $n$ digits are flipped, the [information densities](#def-information-density) of @exm-information-density add up to
+When $k$ of the $n$ digits are flipped,
+the [information densities](#def-information-density) of @exm-information-density add up to
 $(n - k) \log_2 1.8 + k \log_2 0.2$,
 and $k$ is [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial).
 @fig-random-coding-bound draws the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of @thm-random-coding-bound for [codes](channel-capacity.qmd#def-channel-code) with $M = 2^{nR}$ messages,
@@ -24,9 +25,10 @@ The threshold $t$ is $n$ times the number halfway between $R$ and the capacity.
 #| fig-height: 4.2
 #| fig-alt: >-
 #|   Line chart of an upper bound on the error against the number of channel
-#|   uses, from 20 to 1000, for two rates. Both curves fall toward 0. The
-#|   curve for rate 0.25 is below 0.05 by about 150 uses. The curve for rate
-#|   0.4 falls more slowly and is still near 0.02 at 1000 uses.
+#|   uses, from 20 to 1000, for two rates. Both curves fall toward 0, with
+#|   small rises on the way. The curve for rate 0.25 is below 0.05 by about
+#|   150 uses. The curve for rate 0.4 starts near 0.73, falls more slowly, and
+#|   is still near 0.02 at 1000 uses.
 flip_prob <- 0.1
 match_density <- log2(2 * (1 - flip_prob))
 flip_density <- log2(2 * flip_prob)
@@ -48,7 +50,7 @@ plot(
   type = "l",
   lwd = 2.5,
   col = "#D55E00",
-  ylim = c(0, 0.6),
+  ylim = c(0, 0.8),
   bty = "l",
   xlab = "Number of channel uses",
   ylab = "Bound on the average error"

@@ -13,7 +13,8 @@ $$
 \ea
 $$ {#eq-sol-code-at-twice-capacity}
 
-As $n$ grows, the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) tends to $1/2$.
+As $n$ grows,
+the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) tends to $1/2$.
 A long [code](channel-capacity.qmd#def-channel-code) at twice the [capacity](channel-capacity.qmd#def-channel-capacity) is wrong at least about half of the time.
 
 :::

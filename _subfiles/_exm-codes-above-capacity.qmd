@@ -56,7 +56,8 @@ par(old_par)
 ```
 
 The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) of @thm-codes-above-capacity on the [average probability of error](random-codes.qmd#def-average-probability-of-error).
-Where the formula is negative, the figure shows $0$.
+Where the formula is negative,
+the figure shows $0$.
 :::
 
 At [rate](channel-capacity.qmd#def-code-rate) $1$ every list of $n$ digits is a codeword,

@@ -4,8 +4,11 @@
 <!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
 
 Let $R < C$,
-where $C$ is the [capacity](channel-capacity.qmd#def-channel-capacity), and let $M_n = \ceil{2^{nR}}$.
-When $R$ is not positive, $M_n$ is $1$, and a [code](channel-capacity.qmd#def-channel-code) with one message is never wrong.
+where $C$ is the [capacity](channel-capacity.qmd#def-channel-capacity),
+and let $M_n = \ceil{2^{nR}}$.
+When $R$ is not positive,
+$M_n$ is $1$,
+and a [code](channel-capacity.qmd#def-channel-code) with one message is never wrong.
 So let $R$ be positive.
 
 Choose an [input](channel-capacity.qmd#def-channel) $X$ whose [mutual information](mutual-information.qmd#def-mutual-information) with the output $Y$ is $C$,
@@ -26,7 +29,8 @@ which is above $\gamma$.
 (If their [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $0$, the average equals $C$.)
 
 **The second term tends to $0$.**
-Rounding up adds less than $1$, and $2^{nR}$ is at least $1$:
+Rounding up adds less than $1$,
+and $2^{nR}$ is at least $1$:
 
 $$
 \begin{aligned}
