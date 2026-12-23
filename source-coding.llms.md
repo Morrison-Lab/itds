@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:02:18 (PST)
+Last modified: 2026-12-23 09:15:58 (PST)
 
 ## 1 Codes
 
@@ -143,7 +143,7 @@ Last modified: 2026-12-23 09:02:18 (PST)
 > = -\sum_x p(x) \log_2 p(x) + \sum_x p(x) \log_2 \frac{p(x)}{q(x)}.
 > \tag{11}$$
 >
-> Reading left to right, these are ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$, ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}$ and ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$.
+> From left to right, the three [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Equation 11](#eq-thm-cross-entropy-decomposition-3) are ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$, ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}$, and ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -172,7 +172,7 @@ Last modified: 2026-12-23 09:02:18 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Cross-entropy is the cost of the wrong code). [Theorem 4](#thm-cross-entropy-decomposition) splits the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) into the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). By [Theorem 2](#thm-source-coding), no [uniquely decodable code](#def-uniquely-decodable) averages fewer than ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}$ [bits](entropy.llms.md#def-bit). By [Theorem 3](#thm-wrong-code), a code built for $q$ costs about ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ bits per value more than that. By the [divergence theorem](mutual-information.llms.md#thm-kl-divergence-nonnegative), the excess vanishes only when the code was built for $p$ ([Cover and Thomas 2006, sec. 2.6](#ref-cover2006elements); [Yeung 2008, sec. 2.5](#ref-yeung2008information)). Cover and Thomas ([2006, sec. 5.4](#ref-cover2006elements)) state [Theorem 3](#thm-wrong-code) in this form, with ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ in place of ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$.
+> *Remark 3* (Cross-entropy is the cost of the wrong code). [Theorem 4](#thm-cross-entropy-decomposition) splits the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) into the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). By [Theorem 2](#thm-source-coding), no [uniquely decodable code](#def-uniquely-decodable) averages fewer than ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}$ [bits](entropy.llms.md#def-bit). By [Theorem 3](#thm-wrong-code), a code built for $q$ costs about ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ bits per value more than the entropy. By the [divergence theorem](mutual-information.llms.md#thm-kl-divergence-nonnegative), the excess vanishes only when the code was built for $p$ ([Cover and Thomas 2006, sec. 2.6](#ref-cover2006elements); [Yeung 2008, sec. 2.5](#ref-yeung2008information)). Cover and Thomas ([2006, sec. 5.4](#ref-cover2006elements)) state [Theorem 3](#thm-wrong-code) in this form, with ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ in place of ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$.
 
 > **NOTE:**
 >

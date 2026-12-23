@@ -223,9 +223,10 @@
     reads those vars so it stays legible in every palette. Light is the
     default variable set, Off-white and Parchment are a data-palette attribute
     on <html>, and Dark is the body.qwt-dark class. The choice is saved under
-    "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
-    so it carries across the site and the decks. First-time visitors get
-    Dark if their system prefers it, and Off-white otherwise.
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
   --><style>
     #qwt-theme-select {
       position: fixed;
@@ -258,7 +259,8 @@
 <script>
   (function () {
     "use strict";
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var DARK_CLASS = "qwt-dark";
     var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
     var root = document.documentElement;
@@ -268,7 +270,7 @@
     }
 
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
 
     function initialTheme() {
@@ -331,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:02:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:15:58 (PST)</p>
 </section><section class="slide level2"><p>A model that fits the data well gives the data a short <a href="./source-coding.html#def-code">code</a>, but a model that is itself long to describe costs <a href="./entropy.html#def-bit">bits</a> of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.</p>
 </section><section id="sec-description-length" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Description length</h2>
@@ -422,7 +424,7 @@ Figure&nbsp;1: <a href="#/def-two-part-description-length">Two-part description 
 <span id="cb4-7"><a aria-label="7"></a><span class="co">#&gt; [1] 100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The principle chooses the model with the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads <span class="math inline">\(0.7\)</span>, with a two-part length of <span class="math inline">\(91.3\)</span> <a href="./entropy.html#def-bit">bits</a>. That is shorter than the <span class="math inline">\(100\)</span> bits of the flips themselves, because the flips are far from fair.</p>
+<p>The principle chooses the model with the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads <span class="math inline">\(0.7\)</span>, with a two-part length of <span class="math inline">\(91.3\)</span> <a href="./entropy.html#def-bit">bits</a>. The two-part length is shorter than the <span class="math inline">\(100\)</span> bits of the flips themselves, because the flips are far from fair.</p>
 </div>
 </section><section class="slide level2"><div id="thm-minimum-description-length-maximum-likelihood" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Minimum description length and maximum likelihood)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be data, and let <span class="math inline">\(p_1, \ldots, p_m\)</span> be models that give <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &gt; 0\)</span>, with the same <a href="./source-coding.html#def-code">codeword length</a> <span class="math inline">\({\ell\mathopen{}\left(p_j\right)\mathclose{}} = \ell_0\)</span> for every model. Then a model has the smallest <a href="#/def-two-part-description-length">two-part description length</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> exactly when it is a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> of the model given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>

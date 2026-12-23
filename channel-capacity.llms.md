@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:02:18 (PST)
+Last modified: 2026-12-23 09:15:58 (PST)
 
 A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the [mutual information](mutual-information.llms.md#sec-mutual-information) between what goes in and what comes out.
 
@@ -18,7 +18,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > = \prod_{i=1}^{n} p(y_i \mid x_i).
 > \tag{1}$$
 >
-> This is the setup of Cover and Thomas ([2006, chap. 7](#ref-cover2006elements)).
+> Cover and Thomas ([2006, chap. 7](#ref-cover2006elements)) model a channel the same way.
 
 > **NOTE:**
 >
@@ -221,7 +221,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > - an *encoder*, which assigns each message $w$ to a *codeword* $(x_1(w), \dots, x_n(w))$ of $n$ symbols sent through the channel, and
 > - a *decoder*, which sends each list of $n$ outputs to a guess at $w$.
 >
-> This is the definition of Cover and Thomas ([2006, sec. 7.5](#ref-cover2006elements)).
+> Cover and Thomas ([2006, sec. 7.5](#ref-cover2006elements)) define a channel code the same way.
 
 > **NOTE:**
 >
@@ -229,11 +229,11 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > $$R \stackrel{\text{def}}{=}\frac{\log_2 M}{n} \text{ bits per channel use}. \tag{15}$$
 >
-> It is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) in the general sense of a [quotient](https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient) of two quantities. This is the definition of Cover and Thomas ([2006, sec. 7.5](#ref-cover2006elements)).
+> It is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) in the general sense of a [quotient](https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient) of two quantities. Cover and Thomas ([2006, sec. 7.5](#ref-cover2006elements)) use the same formula for the rate.
 
 > **NOTE:**
 >
-> **Definition 8 (Maximal probability of error)** The **maximal probability of error** $\lambda^{(n)}$ of an $(M, n)$ [channel code](#def-channel-code) is the largest, over messages $w$, of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder’s guess is wrong when $w$ is sent. This is the definition of Cover and Thomas ([2006, sec. 7.5](#ref-cover2006elements)).
+> **Definition 8 (Maximal probability of error)** The **maximal probability of error** $\lambda^{(n)}$ of an $(M, n)$ [channel code](#def-channel-code) is the largest, over messages $w$, of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder’s guess is wrong when $w$ is sent. Cover and Thomas ([2006, sec. 7.5](#ref-cover2006elements)) define the maximal probability of error the same way.
 
 > **NOTE:**
 >

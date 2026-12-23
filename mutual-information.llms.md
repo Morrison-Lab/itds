@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:02:18 (PST)
+Last modified: 2026-12-23 09:15:58 (PST)
 
 The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncertainty that is left in one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) once we know another. The uncertainty that is removed is the [mutual information](#def-mutual-information) of the two variables. It also tells us which questions are worth asking.
 
@@ -276,7 +276,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > #> [1] 0.2780719
 > ```
 >
-> So ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = 0.278$ bits. This matches ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}$, which is $1$ [bit](entropy.llms.md#def-bit) minus the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a coin with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$ and $0.2$. That is $1 - 0.722$ bits.
+> So ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = 0.278$ bits. This matches ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}$, which is $1$ [bit](entropy.llms.md#def-bit) minus the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a coin with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$ and $0.2$. The difference is $1 - 0.722$ bits.
 
 > **NOTE:**
 >
@@ -292,7 +292,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 
 > **NOTE:**
 >
-> *Proof*. Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) here runs over the values $x$ with $p(x) > 0$. For every $t > 0$, [the logarithm lies below its tangent line](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent): $\ln t \le t - 1$, with equality exactly when $t = 1$. Apply this with $t = q(x) / p(x)$, and multiply by $p(x) > 0$, as in the proof of [Gibbs’ inequality](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) for [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) values:
+> *Proof*. Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) here runs over the values $x$ with $p(x) > 0$. For every $t > 0$, [the logarithm lies below its tangent line](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent): $\ln t \le t - 1$, with equality exactly when $t = 1$. Apply $\ln t \le t - 1$ with $t = q(x) / p(x)$, and multiply by $p(x) > 0$, as in the proof of [Gibbs’ inequality](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) for [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) values:
 >
 > $$p(x) \ln \frac{q(x)}{p(x)} \le q(x) - p(x),
 > \tag{21}$$

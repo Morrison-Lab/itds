@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:02:18 (PST)
+Last modified: 2026-12-23 09:15:58 (PST)
 
 A model that fits the data well gives the data a short [code](source-coding.llms.md#def-code), but a model that is itself long to describe costs [bits](entropy.llms.md#def-bit) of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.
 
@@ -113,7 +113,7 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 > #> [1] 100
 > ```
 >
-> The principle chooses the model with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $0.7$, with a two-part length of $91.3$ [bits](entropy.llms.md#def-bit). That is shorter than the $100$ bits of the flips themselves, because the flips are far from fair.
+> The principle chooses the model with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $0.7$, with a two-part length of $91.3$ [bits](entropy.llms.md#def-bit). The two-part length is shorter than the $100$ bits of the flips themselves, because the flips are far from fair.
 
 > **NOTE:**
 >

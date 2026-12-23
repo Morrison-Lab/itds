@@ -223,9 +223,10 @@
     reads those vars so it stays legible in every palette. Light is the
     default variable set, Off-white and Parchment are a data-palette attribute
     on <html>, and Dark is the body.qwt-dark class. The choice is saved under
-    "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
-    so it carries across the site and the decks. First-time visitors get
-    Dark if their system prefers it, and Off-white otherwise.
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
   --><style>
     #qwt-theme-select {
       position: fixed;
@@ -258,7 +259,8 @@
 <script>
   (function () {
     "use strict";
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var DARK_CLASS = "qwt-dark";
     var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
     var root = document.documentElement;
@@ -268,7 +270,7 @@
     }
 
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
 
     function initialTheme() {
@@ -331,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:02:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:15:58 (PST)</p>
 </section><section class="slide level2"><p>Suppose that one of many possibilities is true, such as which one of <span class="math inline">\(1024\)</span> treatments works, and that we <a href="#/def-guess">guess</a> which one from some <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>. If the observations carry little <a href="./mutual-information.html#def-mutual-information">information</a> about it, the guess is often wrong, whatever method we use. Fano’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> gives a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on how often. <a href="./testing-two-distributions.html">Testing between two distributions</a> covers the case of two possibilities. <!-- check-title-references: allow --></p>
 </section><section><section id="sec-guesses" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Guesses and their errors</h1>

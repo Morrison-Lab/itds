@@ -223,9 +223,10 @@
     reads those vars so it stays legible in every palette. Light is the
     default variable set, Off-white and Parchment are a data-palette attribute
     on <html>, and Dark is the body.qwt-dark class. The choice is saved under
-    "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
-    so it carries across the site and the decks. First-time visitors get
-    Dark if their system prefers it, and Off-white otherwise.
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
   --><style>
     #qwt-theme-select {
       position: fixed;
@@ -258,7 +259,8 @@
 <script>
   (function () {
     "use strict";
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var DARK_CLASS = "qwt-dark";
     var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
     var root = document.documentElement;
@@ -268,7 +270,7 @@
     }
 
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
 
     function initialTheme() {
@@ -331,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:02:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:15:58 (PST)</p>
 </section><section class="slide level2"><p>A published number can reveal something about one person in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a>. <a href="#/def-differential-privacy">Differential privacy</a> requires that the published output has nearly the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> when one person’s reply changes. So an output that depends on the sample must be partly <a href="https://morrison-lab.github.io/pds/notation.html#def-random">random</a>. For the two <a href="#/def-mechanism">mechanisms</a> on this page, more privacy gives a less accurate result. Privacy also gives an <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> on the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between the outputs for two similar samples, and on the <a href="./mutual-information.html#def-mutual-information">information</a> that the output contains about the sample. So a <a href="./testing-two-distributions.html#def-two-distribution-test">test</a> that uses private replies needs more <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so divergences are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-privacy-definition" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Defining privacy</h1>

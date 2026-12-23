@@ -220,9 +220,10 @@
     reads those vars so it stays legible in every palette. Light is the
     default variable set, Off-white and Parchment are a data-palette attribute
     on <html>, and Dark is the body.qwt-dark class. The choice is saved under
-    "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
-    so it carries across the site and the decks. First-time visitors get
-    Dark if their system prefers it, and Off-white otherwise.
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
   --><style>
     #qwt-theme-select {
       position: fixed;
@@ -255,7 +256,8 @@
 <script>
   (function () {
     "use strict";
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var DARK_CLASS = "qwt-dark";
     var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
     var root = document.documentElement;
@@ -265,7 +267,7 @@
     }
 
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
 
     function initialTheme() {
@@ -328,7 +330,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:02:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:15:58 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of one model from another is the number of <a href="./entropy.html#def-bit">bits</a> per value that a code built for the model wastes, by the <a href="./source-coding.html#thm-cross-entropy-decomposition">cross-entropy decomposition</a>. This page applies that to data, and shows that the model a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> picks is the model with the least waste.</p>
 </section><section id="sec-maximum-likelihood-kl" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maximum likelihood</h2>
@@ -381,7 +383,7 @@
 <p>The last two columns agree, as the proof says. The divergence is smallest, at <span class="math inline">\(0\)</span> <a href="./entropy.html#def-bit">bits</a>, and the average log-likelihood is largest for the model with probability of heads <span class="math inline">\(0.7\)</span>, which is the fraction of heads in the data, so that model is the empirical distribution.</p>
 </div>
 </section><section class="slide level2"><div id="rem-maximum-likelihood-kl-divergence-loss" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (One labeled example). </span>For a single labeled example, <span class="math inline">\(n = 1\)</span>, and the <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution">empirical distribution</a> puts all its mass on the observed label. Then <a href="#/thm-maximum-likelihood-kl-divergence" class="quarto-xref">Theorem&nbsp;1</a> says that the model with the largest <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> for that label is the model with the smallest divergence from it. That is the case that <a href="./source-coding.html#rem-cross-entropy-loss">the cross-entropy loss remark</a> describes.</p>
+<p><span class="proof-title"><em>Remark 1</em> (One labeled example). </span>Take a single labeled example, so that <span class="math inline">\(n = 1\)</span>. The <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution">empirical distribution</a> then puts all its mass on the observed label. So <a href="#/thm-maximum-likelihood-kl-divergence" class="quarto-xref">Theorem&nbsp;1</a> says that the model with the largest <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> for that label is the model with the smallest divergence from it. This single-example case is the one that <a href="./source-coding.html#rem-cross-entropy-loss">the cross-entropy loss remark</a> describes.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" role="list">

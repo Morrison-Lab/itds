@@ -223,9 +223,10 @@
     reads those vars so it stays legible in every palette. Light is the
     default variable set, Off-white and Parchment are a data-palette attribute
     on <html>, and Dark is the body.qwt-dark class. The choice is saved under
-    "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
-    so it carries across the site and the decks. First-time visitors get
-    Dark if their system prefers it, and Off-white otherwise.
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
   --><style>
     #qwt-theme-select {
       position: fixed;
@@ -258,7 +259,8 @@
 <script>
   (function () {
     "use strict";
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var DARK_CLASS = "qwt-dark";
     var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
     var root = document.documentElement;
@@ -268,7 +270,7 @@
     }
 
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
 
     function initialTheme() {
@@ -331,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:02:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:15:58 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">averages</a> its <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a>. Other summaries of its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> answer other questions. This page adds the smallest of them, the <a href="#/def-min-entropy">min-entropy</a>, to the <a href="./entropy.html#def-renyi-entropy">collision entropy</a>.</p>
 </section><section id="sec-min-entropy" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Min-entropy</h2>
@@ -446,7 +448,7 @@ Figure&nbsp;1: Three <a href="https://morrison-lab.github.io/pds/entropy.html#de
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-min-entropy-guessing" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Min-entropy measures the chance of a single guess). </span>The best single guess at the value of <span class="math inline">\(X\)</span> is its most probable value, and that guess is right with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(2^{-{\mathbb{H}_{\infty}\mathopen{}\left(X\right)\mathclose{}}}\)</span>. So a <a href="#/def-min-entropy">min-entropy</a> of <span class="math inline">\(k\)</span> <a href="./entropy.html#def-bit">bits</a> says that no guess succeeds with probability above <span class="math inline">\(2^{-k}\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> gives no such guarantee, because it can be large while one value is very likely. That is why min-entropy is the measure of a secret’s unpredictability.</p>
+<p><span class="proof-title"><em>Remark 1</em> (Min-entropy measures the chance of a single guess). </span>Anyone with one try at the value of <span class="math inline">\(X\)</span> should pick its most probable value, and that pick is right with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(2^{-{\mathbb{H}_{\infty}\mathopen{}\left(X\right)\mathclose{}}}\)</span>. So a <a href="#/def-min-entropy">min-entropy</a> of <span class="math inline">\(k\)</span> <a href="./entropy.html#def-bit">bits</a> says that no guess succeeds with probability above <span class="math inline">\(2^{-k}\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> gives no such guarantee, because it can be large while one value is very likely. This one-guess guarantee is why min-entropy is the measure of a secret’s unpredictability.</p>
 </div>
 </section><section id="sec-min-entropy-exercises" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Exercises</h2>

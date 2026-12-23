@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:02:18 (PST)
+Last modified: 2026-12-23 09:15:58 (PST)
 
 The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of one model from another is the number of [bits](entropy.llms.md#def-bit) per value that a code built for the model wastes, by the [cross-entropy decomposition](source-coding.llms.md#thm-cross-entropy-decomposition). This page applies that to data, and shows that the model a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) picks is the model with the least waste.
 
@@ -76,7 +76,7 @@ The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.h
 
 > **NOTE:**
 >
-> *Remark 1* (One labeled example). For a single labeled example, $n = 1$, and the [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution) puts all its mass on the observed label. Then [Theorem 1](#thm-maximum-likelihood-kl-divergence) says that the model with the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) for that label is the model with the smallest divergence from it. That is the case that [the cross-entropy loss remark](source-coding.llms.md#rem-cross-entropy-loss) describes.
+> *Remark 1* (One labeled example). Take a single labeled example, so that $n = 1$. The [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution) then puts all its mass on the observed label. So [Theorem 1](#thm-maximum-likelihood-kl-divergence) says that the model with the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) for that label is the model with the smallest divergence from it. This single-example case is the one that [the cross-entropy loss remark](source-coding.llms.md#rem-cross-entropy-loss) describes.
 
 ## References
 

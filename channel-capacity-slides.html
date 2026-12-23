@@ -223,9 +223,10 @@
     reads those vars so it stays legible in every palette. Light is the
     default variable set, Off-white and Parchment are a data-palette attribute
     on <html>, and Dark is the body.qwt-dark class. The choice is saved under
-    "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
-    so it carries across the site and the decks. First-time visitors get
-    Dark if their system prefers it, and Off-white otherwise.
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
   --><style>
     #qwt-theme-select {
       position: fixed;
@@ -258,7 +259,8 @@
 <script>
   (function () {
     "use strict";
-    var KEY = "mln-theme";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
     var DARK_CLASS = "qwt-dark";
     var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
     var root = document.documentElement;
@@ -268,7 +270,7 @@
     }
 
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
 
     function initialTheme() {
@@ -331,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:02:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:15:58 (PST)</p>
 </section><section class="slide level2"><p>A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the <a href="./mutual-information.html#sec-mutual-information">mutual information</a> between what goes in and what comes out.</p>
 </section><section id="sec-channels" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Channels</h2>
@@ -342,7 +344,7 @@
 \mathbb{P}(Y_1 = y_1, \dots, Y_n = y_n \mid X_1 = x_1, \dots, X_n = x_n)
 = \prod_{i=1}^{n} p(y_i \mid x_i).
 \tag{1}\]</span></span></p>
-<p>This is the setup of <span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, chap. 7</a>)</span>.</p>
+<p><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, chap. 7</a>)</span> model a channel the same way.</p>
 </div>
 </section><section class="slide level2"><div id="def-binary-symmetric-channel" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Binary symmetric channel)</strong></span> The <strong>binary symmetric channel</strong> with <em>crossover <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a></em> <span class="math inline">\(\epsilon \in [0, 1]\)</span> is the <a href="#/def-channel">discrete memoryless channel</a> with <span class="math inline">\(\mathcal{X} = \mathcal{Y} = \{0, 1\}\)</span> that flips its <a href="#/def-channel">input</a> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\epsilon\)</span>:</p>
@@ -519,16 +521,16 @@ Figure&nbsp;1: <a href="#/def-channel-capacity">Capacity</a> of the <a href="#/d
 <li>an <em>encoder</em>, which assigns each message <span class="math inline">\(w\)</span> to a <em>codeword</em> <span class="math inline">\((x_1(w), \dots, x_n(w))\)</span> of <span class="math inline">\(n\)</span> symbols sent through the channel, and</li>
 <li>a <em>decoder</em>, which sends each list of <span class="math inline">\(n\)</span> outputs to a guess at <span class="math inline">\(w\)</span>.</li>
 </ul>
-<p>This is the definition of <span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 7.5</a>)</span>.</p>
+<p><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 7.5</a>)</span> define a channel code the same way.</p>
 </div>
 </section><section class="slide level2"><div id="def-code-rate" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Rate of a channel code)</strong></span> The <strong>rate</strong> of an <span class="math inline">\((M, n)\)</span> <a href="#/def-channel-code">channel code</a> is</p>
 <p><span id="eq-code-rate"><span class="math display">\[R \stackrel{\text{def}}{=}\frac{\log_2 M}{n} \text{ bits per channel use}. \tag{15}\]</span></span></p>
-<p>It is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate">rate</a> in the general sense of a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient">quotient</a> of two quantities. This is the definition of <span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 7.5</a>)</span>.</p>
+<p>It is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate">rate</a> in the general sense of a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient">quotient</a> of two quantities. <span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 7.5</a>)</span> use the same formula for the rate.</p>
 <!-- local-definition-ok: a code's rate is bits of message per channel use, a special case of mds's quotient -->
 </div>
 </section><section class="slide level2"><div id="def-maximal-probability-of-error" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Maximal probability of error)</strong></span> The <strong>maximal probability of error</strong> <span class="math inline">\(\lambda^{(n)}\)</span> of an <span class="math inline">\((M, n)\)</span> <a href="#/def-channel-code">channel code</a> is the largest, over messages <span class="math inline">\(w\)</span>, of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that the decoder’s guess is wrong when <span class="math inline">\(w\)</span> is sent. This is the definition of <span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 7.5</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Maximal probability of error)</strong></span> The <strong>maximal probability of error</strong> <span class="math inline">\(\lambda^{(n)}\)</span> of an <span class="math inline">\((M, n)\)</span> <a href="#/def-channel-code">channel code</a> is the largest, over messages <span class="math inline">\(w\)</span>, of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that the decoder’s guess is wrong when <span class="math inline">\(w\)</span> is sent. <span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 7.5</a>)</span> define the maximal probability of error the same way.</p>
 </div>
 </section><section class="slide level2"><div id="exm-repetition-code" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Sending each bit three times)</strong></span> To send one <a href="./entropy.html#def-bit">bit</a> over the <a href="#/def-binary-symmetric-channel">binary symmetric channel</a> with <span class="math inline">\(\epsilon = 0.1\)</span>, send it three times and decode by majority vote. This is a <span class="math inline">\((2, 3)\)</span> <a href="#/def-channel-code">channel code</a>, with <a href="#/def-code-rate">rate</a> <span class="math inline">\(R = 1/3\)</span>. The decoder is wrong when two or three of the copies are flipped, so the <a href="#/def-maximal-probability-of-error">maximal probability of error</a> is</p>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:02:18 (PST)
+Last modified: 2026-12-23 09:15:58 (PST)
 
 [Source coding](source-coding.llms.md) shows that the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a source is the least average length of a [code](source-coding.llms.md#def-code) for it, up to one [bit](entropy.llms.md#def-bit). This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.
 
@@ -60,7 +60,7 @@ Last modified: 2026-12-23 09:02:18 (PST)
 >
 > so that $a_1 = 0$. Let the codeword $c_i$ be the $\ell_i$ [bits](entropy.llms.md#def-bit) that spell $N_i = 2^{\ell_i} a_i$ as a base-2 number, with zeros added at the front to reach $\ell_i$ digits.
 >
-> This is possible if $N_i$ is an [integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers) with $0 \le N_i < 2^{\ell_i}$. Each term of $N_i = {s_{j < i}} 2^{\ell_i - \ell_j}$ is an integer, because $\ell_j \le \ell_i$. By the assumption, $a_i + 2^{-\ell_i} \le {s_{j \le i}} 2^{-\ell_j} \le 1$, so $N_i \le 2^{\ell_i} - 1 < 2^{\ell_i}$.
+> The codeword $c_i$ is well defined if $N_i$ is an [integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers) with $0 \le N_i < 2^{\ell_i}$. Each term of $N_i = {s_{j < i}} 2^{\ell_i - \ell_j}$ is an integer, because $\ell_j \le \ell_i$. By the assumption, $a_i + 2^{-\ell_i} \le {s_{j \le i}} 2^{-\ell_j} \le 1$, so $N_i \le 2^{\ell_i} - 1 < 2^{\ell_i}$.
 >
 > Suppose that $c_i$ were the beginning of $c_k$ for some $i < k$. The first $\ell_i$ digits of $c_k$ are the base-2 digits of the integer part of $N_k / 2^{\ell_k - \ell_i} = 2^{\ell_i} a_k$. Because $c_i$ is these digits, this integer part is $N_i$.
 >
@@ -251,18 +251,18 @@ Last modified: 2026-12-23 09:02:18 (PST)
 >
 > Let $n > 2$, and suppose the claim holds for $n - 1$ values. Let $x$ and $y$ be two values with the smallest [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), the pair that the first step of the construction merges.
 >
-> First, some prefix code with the least [expected length](source-coding.llms.md#def-expected-length) has $x$ and $y$ as siblings, meaning that their codewords have the same length $m$ and differ only in the last bit. To see this, take a prefix code with the least expected length.
+> First, some prefix code with the least [expected length](source-coding.llms.md#def-expected-length) has $x$ and $y$ as siblings, meaning that their codewords have the same length $m$ and differ only in the last bit. Start from any prefix code with the least expected length, and change it as follows.
 >
 > - If ${\mathbb{p}\mathopen{}\left(u\right)\mathclose{}} > {\mathbb{p}\mathopen{}\left(v\right)\mathclose{}}$, then ${\ell\mathopen{}\left(u\right)\mathclose{}} \le {\ell\mathopen{}\left(v\right)\mathclose{}}$. Otherwise, exchanging the codewords of $u$ and $v$ changes $L$ by $({\mathbb{p}\mathopen{}\left(u\right)\mathclose{}} - {\mathbb{p}\mathopen{}\left(v\right)\mathclose{}})({\ell\mathopen{}\left(v\right)\mathclose{}} - {\ell\mathopen{}\left(u\right)\mathclose{}}) < 0$.
 > - A longest codeword $c$ has a sibling. Otherwise, deleting the last bit of $c$ leaves a string that neither begins another codeword nor is begun by one, which gives a prefix code with a smaller $L$.
 >
-> Let $u$ be a value with a longest codeword, and let $v$ be the value of its sibling. Both codewords have length $m$, the largest [codeword length](source-coding.llms.md#def-code). By the first bullet, exchanging the codeword of $x$ with that of $u$ does not increase $L$, because ${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} \le {\mathbb{p}\mathopen{}\left(u\right)\mathclose{}}$ and ${\ell\mathopen{}\left(u\right)\mathclose{}} = m$ is the largest length. The same holds for exchanging $y$ with $v$. If $x$ or $y$ is already one of $u$ and $v$, leave it where it is, and exchange the other with the remaining one of the pair. If $x = v$ and $y \ne u$, for example, exchange $y$ with $u$. Ties among the smallest probabilities do not matter, because every value other than $x$ and $y$ has probability at least ${\mathbb{p}\mathopen{}\left(y\right)\mathclose{}}$, and the exchanges use only that. These exchanges give a prefix code with the least expected length in which $x$ and $y$ are siblings.
+> Let $u$ be a value with a longest codeword, and let $v$ be the value of its sibling. Both codewords have length $m$, the largest [codeword length](source-coding.llms.md#def-code). By the first bullet, exchanging the codeword of $x$ with that of $u$ does not increase $L$, because ${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} \le {\mathbb{p}\mathopen{}\left(u\right)\mathclose{}}$ and ${\ell\mathopen{}\left(u\right)\mathclose{}} = m$ is the largest length. The same holds for exchanging $y$ with $v$. If $x$ or $y$ is already one of $u$ and $v$, leave it where it is, and exchange the other with the remaining one of the pair. If $x = v$ and $y \ne u$, for example, exchange $y$ with $u$. Ties among the smallest probabilities do not matter, because every value other than $x$ and $y$ has probability at least ${\mathbb{p}\mathopen{}\left(y\right)\mathclose{}}$, and the exchanges need no other property of $x$ and $y$. These exchanges give a prefix code with the least expected length in which $x$ and $y$ are siblings.
 >
 > Next, let $X'$ be the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that merges $x$ and $y$ into one value $z$ with $\mathbb{p}'\mathopen{}\left(z\right)\mathclose{} = {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{p}\mathopen{}\left(y\right)\mathclose{}}$ and keeps every other value and probability. Any prefix code for $X$ in which $x$ and $y$ are siblings turns into a prefix code for $X'$ by deleting the last bit of their common codeword to make the codeword of $z$. The two codes differ only in the lengths of $x$, $y$ and $z$, so their expected lengths satisfy
 >
 > $$L= L' + {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{p}\mathopen{}\left(y\right)\mathclose{}}. \tag{5}$$
 >
-> The Huffman code for $X$ is built from a Huffman code for $X'$ by replacing the codeword of $z$ with two codewords, one that ends in $0$ and one that ends in $1$. By the induction hypothesis, a Huffman code for $X'$ has the least expected length $L'$ among prefix codes for $X'$. So no prefix code for $X$ in which $x$ and $y$ are siblings has an expected length below that of the Huffman code for $X$. By the first part, a prefix code with the least expected length is among these, so the Huffman code has the least expected length among all prefix codes.
+> The Huffman code for $X$ is built from a Huffman code for $X'$ by replacing the codeword of $z$ with two codewords, one that ends in $0$ and one that ends in $1$. By the induction hypothesis, a Huffman code for $X'$ has the least expected length $L'$ among prefix codes for $X'$. So no prefix code for $X$ in which $x$ and $y$ are siblings has an expected length below that of the Huffman code for $X$. By the first part, some prefix code with the least expected length has $x$ and $y$ as siblings, so the Huffman code has the least expected length among all prefix codes.
 
 > **NOTE:**
 >

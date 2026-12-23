@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:02:18 (PST)
+Last modified: 2026-12-23 09:15:58 (PST)
 
 A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whole number of [bits](entropy.llms.md#def-bit), so its [expected length](source-coding.llms.md#def-expected-length) can exceed the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.
 
@@ -147,7 +147,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 >
 > $$t \le m < t + 2^{-k}. \tag{1}$$
 >
-> Because $k \ge -\log_2 w + 1$, we have $2^{-k} \le w/2$. So $t > m - 2^{-k} \ge m - w/2 = a$, and $t + 2^{-k} \le m + w/2 = a + w$. This shows that the slice $[t, t + 2^{-k})$, which holds the numbers whose [bits](entropy.llms.md#def-bit) begin with $c(x)$, lies inside the final slice of $x$.
+> Because $k \ge -\log_2 w + 1$, we have $2^{-k} \le w/2$. So $t > m - 2^{-k} \ge m - w/2 = a$, and $t + 2^{-k} \le m + w/2 = a + w$. Therefore the slice $[t, t + 2^{-k})$, which holds the numbers whose [bits](entropy.llms.md#def-bit) begin with $c(x)$, lies inside the final slice of $x$.
 >
 > Suppose that $c(x)$ were the beginning of $c(x')$ for two different messages $x$ and $x'$. Every number whose digits begin with $c(x')$ also begins with $c(x)$, so the slice of $c(x')$ lies inside the slice of $c(x)$. The first lies inside the final slice of $x'$, and the second inside the final slice of $x$, so these two final slices would share a point. [Lemma 1](#lem-arithmetic-interval) rules that out, so no codeword is the beginning of another.
 
@@ -242,7 +242,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 > #>         7        28
 > ```
 >
-> Each position takes $3$ bits, and the code adds one more bit for each new symbol, so the code has $28$ bits. That is more than the $14$ bits of the message itself, so a message this short is too short for the code to save anything.
+> Each position takes $3$ bits, and the code adds one more bit for each new symbol, so the code has $28$ bits. The coded length is more than the $14$ bits of the message itself, so a message this short is too short for the code to save anything.
 
 > **NOTE:**
 >
@@ -252,7 +252,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 
 > **NOTE:**
 >
-> *Proof*. Cover and Thomas ([2006, sec. 13.5](#ref-cover2006elements)) prove this for more general sources than this one. The proof is not reproduced here.
+> *Proof*. Cover and Thomas ([2006, sec. 13.5](#ref-cover2006elements)) prove optimality for more general sources than [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of $X$. The proof is not reproduced here.
 
 > **NOTE:**
 >

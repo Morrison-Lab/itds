@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:02:18 (PST)
+Last modified: 2026-12-23 09:15:58 (PST)
 
 The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) its [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal). Other summaries of its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) answer other questions. This page adds the smallest of them, the [min-entropy](#def-min-entropy), to the [collision entropy](entropy.llms.md#def-renyi-entropy).
 
@@ -151,7 +151,7 @@ The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a 
 
 > **NOTE:**
 >
-> *Remark 1* (Min-entropy measures the chance of a single guess). The best single guess at the value of $X$ is its most probable value, and that guess is right with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2^{-{\mathbb{H}_{\infty}\mathopen{}\left(X\right)\mathclose{}}}$. So a [min-entropy](#def-min-entropy) of $k$ [bits](entropy.llms.md#def-bit) says that no guess succeeds with probability above $2^{-k}$. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) gives no such guarantee, because it can be large while one value is very likely. That is why min-entropy is the measure of a secret’s unpredictability.
+> *Remark 1* (Min-entropy measures the chance of a single guess). Anyone with one try at the value of $X$ should pick its most probable value, and that pick is right with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2^{-{\mathbb{H}_{\infty}\mathopen{}\left(X\right)\mathclose{}}}$. So a [min-entropy](#def-min-entropy) of $k$ [bits](entropy.llms.md#def-bit) says that no guess succeeds with probability above $2^{-k}$. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) gives no such guarantee, because it can be large while one value is very likely. This one-guess guarantee is why min-entropy is the measure of a secret’s unpredictability.
 
 ## 2 Exercises
 
