@@ -1,0 +1,45 @@
+<!-- check-example-placement: allow: the corollary after this theorem has the example -->
+
+:::{#thm-pac-bayes}
+#### One bound holds for every weighting of the candidates at once
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In the setting of @def-selection-gap,
+let $q$ be a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that is positive for every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome),
+and that is fixed before the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are made.
+Let $\siglevel$ be strictly between $0$ and $1$.
+Then with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1 - \siglevel$,
+every mass function $p$ on $\set{1, \ldots, K}$ satisfies
+
+$$
+\sumto{k}{K} p(k) \paren{A_k - m_k}^2 \le \frac{\kldivf{p}{q} + \lnf{3 / \siglevel}}{\nobs}.
+$$ {#eq-pac-bayes}
+
+:::
+
+::: proof
+
+Let $W = \sumto{k}{K} q(k) \expf{\nobs \paren{A_k - m_k}^2}$.
+By @lem-squared-deviation, the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $W$ is at most $3$.
+So by [Markov's inequality](https://morrison-lab.github.io/pds/limit-theorems.html#thm-markov),
+
+$$
+\Prf{W \ge \frac{3}{\siglevel}} \le \siglevel.
+$$ {#eq-pac-bayes-markov}
+
+Suppose that $W < 3 / \siglevel$.
+By @thm-change-of-distribution with $g(k) = \nobs \paren{A_k - m_k}^2$,
+every [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ satisfies
+
+$$
+\nobs \sumto{k}{K} p(k) \paren{A_k - m_k}^2 \le \kldivf{p}{q} + \lnf{W}.
+$$ {#eq-pac-bayes-proof}
+
+We replace $W$ by the larger number $3 / \siglevel$
+and divide by $\nobs$.
+The [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $W < 3 / \siglevel$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1 - \siglevel$.
+This event does not depend on $p$,
+so on this event the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) holds for every $p$ at once.
+
+:::

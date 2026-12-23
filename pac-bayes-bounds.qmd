@@ -1,0 +1,128 @@
+---
+title: "PAC-Bayes bounds and adaptive data analysis"
+format:
+  html: default
+  revealjs:
+    output-file: pac-bayes-bounds-slides.html
+  pdf:
+    output-file: pac-bayes-bounds-handout.pdf
+    number-sections: true
+  docx:
+    output-file: pac-bayes-bounds.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+An analyst often looks at a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) first,
+and then decides which [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+The largest of several [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) tends to be larger than the mean that it estimates.
+Two results give [upper bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the error of a sample mean chosen after seeing the sample.
+The first uses the [information](entropy.qmd#def-mutual-information) that the choice contains about the sample.
+The second is a PAC-Bayes [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound),
+which uses the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) chosen before and after seeing the sample.
+Both follow from [one inequality](#thm-change-of-distribution).
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.qmd#def-nat).
+
+# Changing the distribution of a mean {#sec-change-of-distribution}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-change-of-distribution div. -->
+
+{{< include ids/_subfiles/_thm-change-of-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-change-of-distribution.qmd >}}
+
+# A mean chosen after seeing the data {#sec-selection-gap}
+
+<!-- No slidebreak here: the heading shares its slide with the def-selection-gap div. -->
+
+{{< include ids/_subfiles/_def-selection-gap.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-selection-gap.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-selection-gap-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-selection-gap-count.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-selection-gap-count.qmd >}}
+
+# Weights chosen after seeing the data {#sec-pac-bayes}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-squared-deviation div. -->
+
+{{< include ids/_subfiles/_lem-squared-deviation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-pac-bayes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-pac-bayes-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-pac-bayes-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-pac-bayes-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-pac-bayes-one.qmd >}}
+
+# Choices that depend on earlier replies {#sec-adaptive-analysis}
+
+<!-- No slidebreak here: the heading shares its slide with the def-adaptive-analysis div. -->
+
+{{< include ids/_subfiles/_def-adaptive-analysis.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-exact-answers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-rounded-answers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-rounded-answers.qmd >}}
+
+# Sources and exercises {#sec-pac-bayes-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-pac-bayes-sources div. -->
+
+{{< include ids/_subfiles/_rem-pac-bayes-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-independent-choice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-independent-choice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-best-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-best-weights.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

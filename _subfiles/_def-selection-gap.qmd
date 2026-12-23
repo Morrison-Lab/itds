@@ -1,0 +1,21 @@
+:::{#def-selection-gap}
+#### Selection gap
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- def-lhs-ok: the gap has a name and no symbol -->
+<!-- no-graph: @fig-selection-gap graphs the two averages whose difference is the gap -->
+
+Let $X_1, \ldots, X_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with one [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+Let $f_1, \ldots, f_K$ be [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with values between $0$ and $1$,
+which are fixed before the observations are made.
+For each $k$, let $A_k$ be the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of $f_k(X_1), \ldots, f_k(X_{\nobs})$,
+and let $m_k$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $f_k(X_1)$.
+Let $J$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with values in $\set{1, \ldots, K}$,
+which can depend on the observations.
+The **selection gap** of $J$ is
+
+$$
+\E{A_J - m_J}.
+$$ {#eq-selection-gap}
+
+:::

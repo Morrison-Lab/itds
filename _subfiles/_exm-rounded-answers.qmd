@@ -1,0 +1,18 @@
+:::{#exm-rounded-answers}
+#### Replies with two decimals
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example evaluates one formula twice -->
+
+Each reply is rounded to two decimals,
+so it is one of the $101$ values $0, 0.01, \ldots, 1$.
+
+- With the ten numbers of @exm-exact-answers and one rounded reply,
+  the [selection gap](#def-selection-gap) is at most $\sqrt{\lnf{101} / 20} \approx 0.48$.
+  Without rounding it can be $0.99$.
+- With $10{,}000$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and five rounds,
+  the selection gap is at most $\sqrt{5 \lnf{101} / 20000} \approx 0.034$.
+
+The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) does not depend on the number of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from which the analyst can choose.
+
+:::

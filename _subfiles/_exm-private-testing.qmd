@@ -1,0 +1,19 @@
+:::{#exm-private-testing}
+#### Learning about one student from a private output
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares two numbers -->
+
+A person knows the replies of $235$ of the students in @exm-exact-count,
+and wants to know whether the last student smokes.
+The person sees only the output of an [$\privparam$-differentially private](#def-differential-privacy) [mechanism](#def-mechanism).
+
+- For $\privparam = \lnf{3}$, @eq-private-testing gives a [total error](testing-two-distributions.qmd#def-total-testing-error) of at least $2 / 4 = 0.5$.
+- [Randomized response](#def-randomized-response) attains this [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).
+  The [test](testing-two-distributions.qmd#def-two-distribution-test) says that the student smokes when the report is yes.
+  It is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/4$ for a smoker and for a nonsmoker,
+  so the total error is $1/4 + 1/4 = 0.5$.
+
+A person who ignores the output and always says yes has total error $1$.
+
+:::

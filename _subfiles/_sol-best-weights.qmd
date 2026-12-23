@@ -1,0 +1,22 @@
+:::{#sol-best-weights}
+
+<!-- check-literal-math-letters: ignore-file -->
+
+We apply @thm-change-of-distribution with $g(k) = -\lambda a_k$
+and divide by $\lambda$:
+
+$$
+\sumto{k}{K} p(k) a_k + \frac{\kldivf{p}{q}}{\lambda}
+\ge -\frac{1}{\lambda} \lnf{\sumto{k}{K} q(k) \expf{-\lambda a_k}}.
+$$ {#eq-sol-best-weights}
+
+The right side does not depend on $p$.
+The two sides are equal
+exactly when $p(k)$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to $q(k) \expf{-\lambda a_k}$.
+So the best $p$ is
+
+$$
+p(k) = \frac{q(k) \expf{-\lambda a_k}}{\sumto{j}{K} q(j) \expf{-\lambda a_j}}.
+$$ {#eq-sol-best-weights-formula}
+
+:::

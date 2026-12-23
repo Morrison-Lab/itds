@@ -1,0 +1,42 @@
+:::{#thm-change-of-distribution}
+#### A mean under one distribution has an upper bound that uses the divergence from another
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$,
+where $q$ is positive for every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+Let $g$ be a function that gives a number to each outcome.
+Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $g$ under $p$ has an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) that uses the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $p$ from $q$:
+
+$$
+\sumto{k}{K} p(k) g(k) \le \kldivf{p}{q} + \lnf{\sumto{k}{K} q(k) \expf{g(k)}}.
+$$ {#eq-change-of-distribution}
+
+The two sides are equal
+exactly when $p(k)$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to $q(k) \expf{g(k)}$.
+
+:::
+
+::: proof
+
+Let $Z = \sumto{k}{K} q(k) \expf{g(k)}$,
+and let $r(k) = q(k) \expf{g(k)} / Z$.
+Then $r$ is a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf).
+In the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) below,
+the term of an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with $p(k) = 0$ is $0$.
+Then
+
+$$
+\ba
+\kldivf{p}{r}
+&= \sumto{k}{K} p(k) \lnf{\frac{p(k)}{r(k)}} && \text{(definition)} \\
+&= \sumto{k}{K} p(k) \paren{\lnf{\frac{p(k)}{q(k)}} - g(k) + \lnf{Z}} && \text{(formula for } r \text{)} \\
+&= \kldivf{p}{q} - \sumto{k}{K} p(k) g(k) + \lnf{Z}. && \text{(definition)}
+\ea
+$$ {#eq-change-of-distribution-proof}
+
+[The divergence is never negative](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative),
+and it is zero
+only when $p = r$.
+
+:::

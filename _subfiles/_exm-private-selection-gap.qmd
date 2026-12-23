@@ -1,0 +1,18 @@
+:::{#exm-private-selection-gap}
+#### A private choice between any number of candidates
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares two numbers -->
+
+In the setting of @cor-private-selection-gap,
+an analyst has $\nobs = 1000$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+and chooses one of $K$ [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) after seeing them.
+
+- If the choice is [differentially private](#def-differential-privacy) with $\privparam = 0.05$,
+  then the [selection gap](pac-bayes-bounds.qmd#def-selection-gap) is at most $0.025$ for every $K$.
+- Without privacy, [the upper bound that uses the number of candidates](pac-bayes-bounds.qmd#cor-selection-gap-count) is $\sqrt{\lnf{K} / 2000}$.
+  It is $0.048$ for $K = 100$ and $0.083$ for $K = 10^6$.
+
+So privacy for the people in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) also protects the analyst from a choice that fits only this sample.
+
+:::

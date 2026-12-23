@@ -1,0 +1,82 @@
+:::{#exm-selection-gap}
+#### The most frequent face in a sample from Wolf's die
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Rudolf Wolf threw a die $20{,}000$ times [@rau2011inferring, table I].
+We treat these throws as a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population),
+in which the face $6$ is the most frequent,
+with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1966$.
+We draw $\nobs$ throws from it [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt), with replacement.
+Let $f_k(x) = 1$ if $x = k$ and $0$ otherwise.
+Then $A_k$ is the fraction of the drawn throws that show $k$.
+Let $J$ be the most frequent face in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+If several faces tie,
+let $J$ be the smallest of them.
+
+For $\nobs = 100$,
+$20{,}000$ simulated samples give an average of about $0.227$ for $A_J$ and about $0.178$ for $m_J$.
+So the [selection gap](#def-selection-gap) is about $0.049$.
+@fig-selection-gap shows that the gap shrinks as the sample grows.
+
+::: {#fig-selection-gap fig-alt="Two averages for the most frequent face, against the number of throws, from 25 to 1600 on a log scale.
+A solid line for the observed fraction falls from about 0.28 to 0.20.
+A dashed line for the true chance of the chosen face rises from about 0.17 to 0.19.
+The gap between them shrinks from about 0.11 to 0.005."}
+
+```{r}
+#| label: selection-gap
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.4
+# the most frequent face in samples from Wolf's 20,000 throws
+set.seed(1)
+wolf <- c(3246, 3449, 2897, 2841, 3635, 3932) / 20000
+sizes <- c(25, 50, 100, 200, 400, 800, 1600)
+simulate_choice <- function(size, draws = 20000) {
+  fractions <- t(rmultinom(draws, size, wolf)) / size
+  chosen <- max.col(fractions, ties.method = "first")
+  c(
+    sample = mean(fractions[cbind(seq_len(draws), chosen)]),
+    population = mean(wolf[chosen])
+  )
+}
+averages <- t(vapply(sizes, simulate_choice, numeric(2)))
+line_colors <- c("#0072B2", "#D55E00")
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = sizes,
+  y = averages,
+  type = "b",
+  log = "x",
+  pch = c(19, 17),
+  lty = c(1, 2),
+  lwd = 2,
+  col = line_colors,
+  ylim = c(0, 0.3),
+  xaxt = "n",
+  xlab = "Sample size",
+  ylab = "Average for the chosen face"
+)
+axis(1, at = sizes)
+legend(
+  "top",
+  legend = c("fraction in the sample", "probability in the population"),
+  col = line_colors,
+  pch = c(19, 17),
+  lty = c(1, 2),
+  lwd = 2,
+  horiz = TRUE,
+  bty = "n",
+  inset = c(0, -0.13),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+Average fraction of throws that show the most frequent face of the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample),
+and the average [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of that face in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population).
+:::
+
+:::

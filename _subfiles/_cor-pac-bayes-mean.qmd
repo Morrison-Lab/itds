@@ -1,0 +1,26 @@
+:::{#cor-pac-bayes-mean}
+#### The error of a weighted average of sample means is bounded for every weighting
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In the setting of @thm-pac-bayes,
+with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1 - \siglevel$,
+the error of the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is [bounded](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) for every [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$:
+
+<!-- check-ball-neighborhoods: allow: an error bound, not a neighborhood -->
+$$\abs{\sumto{k}{K} p(k) A_k - \sumto{k}{K} p(k) m_k} \le \sqrt{\frac{\kldivf{p}{q} + \lnf{3 / \siglevel}}{\nobs}}.$$ {#eq-pac-bayes-mean}
+
+:::
+
+::: proof
+
+The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function),
+so by [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen),
+
+$$
+\paren{\sumto{k}{K} p(k) \paren{A_k - m_k}}^2 \le \sumto{k}{K} p(k) \paren{A_k - m_k}^2.
+$$ {#eq-pac-bayes-mean-proof}
+
+@thm-pac-bayes gives an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) for the right side.
+
+:::

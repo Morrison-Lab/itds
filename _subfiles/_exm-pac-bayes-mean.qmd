@@ -1,0 +1,26 @@
+:::{#exm-pac-bayes-mean}
+#### Two faces of Wolf's die, chosen after seeing the data
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example computes one interval -->
+
+In @exm-selection-gap, Wolf's throws were the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population).
+Here they are a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of $20{,}000$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) throws of one die,
+whose face [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) are unknown.
+We see that the faces $5$ and $6$ came up most often,
+$3635$ and $3932$ times [@rau2011inferring, table I].
+Let $q$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on the six faces,
+which does not depend on the throws.
+Let $p$ give [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ to each of the faces $5$ and $6$.
+
+- The average of the two observed fractions is $7567 / 40000 \approx 0.189$.
+- The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is $\kldivf{p}{q} = \lnf{3} \approx 1.099$.
+- For $\siglevel = 0.05$, the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the error is $\sqrt{(1.099 + 4.094) / 20000} \approx 0.016$.
+
+So with [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-coefficient) $0.95$,
+the average probability of the two faces is at least $0.173$.
+A fair die would have $1 / 6 \approx 0.167$.
+The conclusion is valid
+although we chose the two faces after seeing the throws.
+
+:::

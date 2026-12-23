@@ -1,0 +1,19 @@
+:::{#exm-change-of-distribution}
+#### A bound on the mean of a die
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares two numbers -->
+
+Let $q$ be a fair die.
+Let $p$ be a die that shows $6$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ and each other face with probability $0.1$.
+Its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $4.5$.
+Let $g(k) = 0.4 k$.
+
+- The left side of @eq-change-of-distribution is $0.4 \times 4.5 = 1.8$.
+- The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is about $0.294$ [nats](entropy.qmd#def-nat),
+  and the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on the right side is about $1.623$.
+
+The right side is about $1.917$,
+so the [bound](#thm-change-of-distribution) holds.
+
+:::

@@ -1,0 +1,20 @@
+:::{#def-laplace-mechanism}
+#### Laplace mechanism
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-graph: the output is random, and its density is graphed where the Laplace distribution is defined -->
+<!-- check-example-placement: allow: the example follows the theorem that this mechanism is private -->
+
+Let $\privparam$ be a positive number.
+Let $f$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample),
+whose [global sensitivity](#def-global-sensitivity) $\globsensf{f}$ is positive and finite.
+The **Laplace mechanism** is the [mechanism](#def-mechanism)
+
+$$
+M(s) \eqdef f(s) + W, \quad W \sim \dLaplacef{0, \globsensf{f} / \privparam}.
+$$ {#eq-laplace-mechanism}
+
+The [Laplace](https://morrison-lab.github.io/pds/distributions.html#def-laplace) variable $W$ has the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) for every sample [@wikipedia_differential_privacy;
+@duchi2026information, example 8.1.2].
+
+:::

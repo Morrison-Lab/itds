@@ -1,0 +1,37 @@
+:::{#thm-private-testing}
+#### The total error of a test of a private output has a positive lower bound
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Let the [mechanism](#def-mechanism) $M$ be [$\privparam$-differentially private](#def-differential-privacy),
+with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) possible outputs.
+Let $p$ and $q$ be the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $M(s)$ and $M(s')$ for two [neighboring samples](#def-neighboring-samples) $s$ and $s'$.
+Then every [test between](testing-two-distributions.qmd#def-two-distribution-test) $p$ and $q$ has a [total error](testing-two-distributions.qmd#def-total-testing-error) with a positive [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound):
+
+$$
+\hyptesterrf{p}{q}{\hyptest} \ge \frac{2}{1 + \e{\privparam}}.
+$$ {#eq-private-testing}
+
+:::
+
+::: proof
+
+Let $a$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [test](testing-two-distributions.qmd#def-two-distribution-test) chooses $q$ when the output comes from $p$.
+Let $b$ be the probability that it chooses $p$ when the output comes from $q$.
+The [total error](testing-two-distributions.qmd#def-total-testing-error) is $a + b$.
+
+The [test](testing-two-distributions.qmd#def-two-distribution-test) chooses $p$ with probability $1 - a$ under $p$ and $b$ under $q$.
+It chooses $q$ with probability $1 - b$ under $q$ and $a$ under $p$.
+So @eq-differential-privacy gives
+
+$$
+1 - a \le \e{\privparam} b
+\quad \text{and} \quad
+1 - b \le \e{\privparam} a.
+$$ {#eq-private-testing-proof}
+
+We add these two [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality):
+$2 - (a + b) \le \e{\privparam} (a + b)$.
+Then we solve for $a + b$.
+
+:::

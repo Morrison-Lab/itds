@@ -1,0 +1,30 @@
+:::{#cor-private-selection-gap}
+#### The selection gap of a private choice is at most half of the privacy parameter
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In the setting of the [selection gap](pac-bayes-bounds.qmd#def-selection-gap),
+let the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) take [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+and let an [$\privparam$-differentially private](#def-differential-privacy) [mechanism](#def-mechanism) choose $J$ from the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+Then the selection gap of $J$ is at most half of the privacy parameter:
+
+$$
+\abs{\E{A_J - m_J}} \le \frac{\privparam}{2}.
+$$ {#eq-private-selection-gap}
+
+:::
+
+::: proof
+
+The [theorem on choices with little information](pac-bayes-bounds.qmd#thm-selection-gap-information) gives the first line of this display,
+and @thm-private-information gives the second:
+
+$$
+\ba
+\abs{\E{A_J - m_J}}
+&\le \sqrt{\frac{\mutinfof{J}{S}}{2 \nobs}} \\
+&\le \sqrt{\frac{\privparam^2}{4}} = \frac{\privparam}{2}.
+\ea
+$$ {#eq-private-selection-gap-proof}
+
+:::

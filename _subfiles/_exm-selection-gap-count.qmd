@@ -1,0 +1,81 @@
+:::{#exm-selection-gap-count}
+#### Bounds for the most frequent face
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In @exm-selection-gap, the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) determines $J$.
+So $\mutinfof{J}{S} = \entropyf{J}$.
+For $\nobs = 100$ the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $J$ is about $1.59$ [nats](entropy.qmd#def-nat).
+
+- The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) with the entropy is $\sqrt{1.59 / 200} \approx 0.089$.
+- The upper bound with the number of faces is $\sqrt{\lnf{6} / 200} \approx 0.095$.
+
+The [selection gap](#def-selection-gap) is about $0.049$.
+For larger samples,
+$J$ is the face $6$ more often,
+and its entropy falls.
+@fig-selection-gap-count shows both upper bounds.
+
+::: {#fig-selection-gap-count fig-alt="Three falling curves against the number of throws, from 25 to 1600 on a log scale.
+A solid line for the gap falls from about 0.11 to 0.005.
+A dashed line for the curve that uses the uncertainty of the choice falls from about 0.19 to 0.014.
+A dotted line for the curve that uses only the six faces falls from about 0.19 to 0.024."}
+
+```{r}
+#| label: selection-gap-count
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.4
+# selection gap of the most frequent face, and its two bounds
+set.seed(1)
+wolf <- c(3246, 3449, 2897, 2841, 3635, 3932) / 20000
+sizes <- c(25, 50, 100, 200, 400, 800, 1600)
+gap_and_bounds <- function(size, draws = 20000) {
+  fractions <- t(rmultinom(draws, size, wolf)) / size
+  chosen <- max.col(fractions, ties.method = "first")
+  share <- as.vector(table(chosen)) / draws
+  c(
+    gap = mean(fractions[cbind(seq_len(draws), chosen)] - wolf[chosen]),
+    entropy = sqrt(-sum(share * log(share)) / (2 * size)),
+    count = sqrt(log(6) / (2 * size))
+  )
+}
+curves <- t(vapply(sizes, gap_and_bounds, numeric(3)))
+line_colors <- c("black", "#0072B2", "#D55E00")
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = sizes,
+  y = curves,
+  type = "b",
+  log = "x",
+  pch = c(19, 0, 2),
+  lty = 1:3,
+  lwd = 2,
+  col = line_colors,
+  ylim = c(0, 0.2),
+  xaxt = "n",
+  xlab = "Sample size",
+  ylab = "Selection gap"
+)
+axis(1, at = sizes)
+legend(
+  "top",
+  legend = c("simulated gap", "entropy bound", "six-face bound"),
+  col = line_colors,
+  pch = c(19, 0, 2),
+  lty = 1:3,
+  lwd = 2,
+  horiz = TRUE,
+  bty = "n",
+  inset = c(0, -0.13),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+[Selection gap](#def-selection-gap) of the most frequent face,
+and the two [upper bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) of @cor-selection-gap-count.
+:::
+
+:::

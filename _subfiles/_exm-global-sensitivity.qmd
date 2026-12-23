@@ -1,0 +1,18 @@
+:::{#exm-global-sensitivity}
+#### A sample mean has a finite global sensitivity if the observations are bounded
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- no-figure: the example compares three formulas -->
+
+- Let $f$ be the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of smokers in a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+  One changed reply changes it by at most $1 / \nobs$,
+  so $\globsensf{f} = 1 / \nobs$.
+  In the survey of @exm-exact-count it is $1 / 236 \approx 0.0042$.
+- Let $f$ be the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\sb{a, b}$.
+  One changed observation changes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) by at most $b - a$,
+  so $\globsensf{f} = (b - a) / \nobs$.
+- Let $f$ be the sample mean of observations that can be any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
+  One changed observation can change it by any amount,
+  so $\globsensf{f} = \infty$.
+
+:::

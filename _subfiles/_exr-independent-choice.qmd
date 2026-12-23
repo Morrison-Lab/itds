@@ -1,0 +1,11 @@
+:::{#exr-independent-choice}
+#### A choice made without the data
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In the setting of @thm-selection-gap-information,
+let $J$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $S$.
+
+Show that the [selection gap](#def-selection-gap) of $J$ is zero.
+
+:::

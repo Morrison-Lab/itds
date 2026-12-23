@@ -1,0 +1,45 @@
+<!-- check-example-placement: allow: the theorem after this lemma applies it, and has examples -->
+
+:::{#lem-squared-deviation}
+#### The squared error of one sample mean has a bounded exponential mean
+
+<!-- check-literal-math-letters: ignore-file -->
+
+In the setting of @def-selection-gap,
+the [squared error](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-squared-error) of each [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) has a [bounded](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) mean.
+For each $k$,
+
+$$
+\E{\expf{\nobs \paren{A_k - m_k}^2}} \le 3.
+$$ {#eq-squared-deviation}
+
+:::
+
+::: proof
+
+Let $D = \abs{A_k - m_k}$.
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\expf{\nobs t^2}$ is $2 \nobs t \expf{\nobs t^2}$,
+so
+
+$$
+\expf{\nobs D^2} = 1 + \int_0^{\infty} 2 \nobs t \expf{\nobs t^2} \indicp{D \ge t} \, dt.
+$$ {#eq-squared-deviation-integral}
+
+We take the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of both sides.
+The [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is not negative,
+so by [Tonelli's theorem](https://morrison-lab.github.io/pds/expectation.html#thm-fubini-tonelli-measure),
+the mean of the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) is the integral of the mean.
+The mean of the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator) is $\Prf{D \ge t}$,
+which is at most $2 \expf{-2 \nobs t^2}$ by [Hoeffding's inequality](https://morrison-lab.github.io/pds/limit-theorems.html#cor-hoeffding-two-sided).
+So
+
+$$
+\ba
+\E{\expf{\nobs D^2}}
+&= 1 + \int_0^{\infty} 2 \nobs t \expf{\nobs t^2} \Prf{D \ge t} \, dt && \text{(Tonelli)} \\
+&\le 1 + \int_0^{\infty} 4 \nobs t \expf{- \nobs t^2} \, dt && \text{(Hoeffding)} \\
+&= 1 + 2 = 3. && \text{(integral)}
+\ea
+$$ {#eq-squared-deviation-proof}
+
+:::

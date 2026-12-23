@@ -1,0 +1,69 @@
+:::{#thm-private-information}
+#### A private output contains a bounded amount of information about the sample
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- check-example-placement: allow: the corollary after this theorem has the example -->
+
+Let $X_1, \ldots, X_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that take [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+and let $S = (X_1, \ldots, X_{\nobs})$.
+Let the [mechanism](#def-mechanism) $M$ be [$\privparam$-differentially private](#def-differential-privacy), with finitely many possible outputs.
+When $S = s$, the output has the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $M(s)$.
+Then the [mutual information](entropy.qmd#def-mutual-information) between the output and the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), in [nats](entropy.qmd#def-nat), has an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound):
+
+$$
+\mutinfof{S}{M(S)} \le \frac{\nobs \privparam^2}{2}.
+$$ {#eq-private-information}
+
+:::
+
+::: proof
+
+We can leave out each output that has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) zero for every [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+By @lem-private-values, an output that is possible for one [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) is possible for its neighbors,
+and so for every sample.
+
+Let $p_i(y \given x_1, \ldots, x_i)$ be the [conditional probability](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) of the output $y$
+when the first $i$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are $x_1, \ldots, x_i$.
+Then $p_0(y)$ is the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $M(S)$,
+and $p_{\nobs}$ is its [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) for the whole sample.
+The [formula for mutual information as a divergence](entropy.qmd#thm-mutual-information-kl) gives
+
+$$
+\ba
+\mutinfof{S}{M(S)}
+&= \E{\lnf{\frac{p_{\nobs}(M(S) \given S)}{p_0(M(S))}}} \\
+&= \sumto{i}{\nobs} \E{\lnf{\frac{p_i(M(S) \given X_1, \ldots, X_i)}{p_{i-1}(M(S) \given X_1, \ldots, X_{i-1})}}}.
+\ea
+$$ {#eq-private-information-telescope}
+
+The second line holds because the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) telescopes.
+We show that each term of the sum is at most $\privparam^2 / 2$.
+
+Fix $i$ and $x_1, \ldots, x_{i-1}$.
+Let $u(x)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $X_i = x$,
+and let $v_x(y) = p_i(y \given x_1, \ldots, x_{i-1}, x)$.
+The observations are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so $v_x(y)$ is a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the numbers $p_{\nobs}(y \given x_1, \ldots, x_{i-1}, x, x_{i+1}, \ldots, x_{\nobs})$ over the values of the later observations.
+The [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) do not depend on $x$.
+By @lem-private-values, $v_x(y) \le \e{\privparam} v_{x'}(y)$ for every two values $x$ and $x'$ with positive probability.
+
+The mass function $p_{i-1}$ is the weighted average $\bar{v}(y) = \sum_{x'} u(x') v_{x'}(y)$.
+The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $-\lnf{t}$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function),
+so by [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen),
+
+$$
+\ba
+\sum_x u(x) \kldivf{v_x}{\bar{v}}
+&\le \sum_{x, x'} u(x) u(x') \kldivf{v_x}{v_{x'}} \\
+&= \frac{1}{2} \sum_{x, x'} u(x) u(x') \paren{\kldivf{v_x}{v_{x'}} + \kldivf{v_{x'}}{v_x}} \\
+&\le \frac{\privparam^2}{2}.
+\ea
+$$ {#eq-private-information-step}
+
+The second line exchanges the names $x$ and $x'$,
+and the third line is @thm-private-divergence.
+The left side is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of term $i$ when $X_1, \ldots, X_{i-1}$ are $x_1, \ldots, x_{i-1}$.
+Its [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) does not depend on these values,
+so each of the $\nobs$ terms is at most $\privparam^2 / 2$.
+
+:::
