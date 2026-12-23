@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# check-one-function-per-file: allow-multiple
 """Write anchor-index.json: which page of the rendered site holds each id.
 
 anchor-landing.html reads it when a reader arrives at a page whose `#id` the page
