@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:15:58 (PST)
+Last modified: 2026-12-23 09:29:31 (PST)
 
 A model that fits the data well gives the data a short [code](source-coding.llms.md#def-code), but a model that is itself long to describe costs [bits](entropy.llms.md#def-bit) of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.
 
@@ -144,6 +144,26 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 > **NOTE:**
 >
 > *Remark 1* (Where the minimum description length principle comes from). Cover and Thomas ([2006, sec. 14.13](#ref-cover2006elements)) state the principle as the choice of the model such that the model’s length plus the length of the data given the model is as short as possible. They give the model’s length as its Kolmogorov complexity, not as the length of a codeword from a [prefix code](huffman-codes.llms.md#def-prefix-code).
+
+## 2 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (A run of heads)** A coin has two models. The fair coin has a codeword of $1$ [bit](entropy.llms.md#def-bit), and a coin that lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$ has a codeword of $3$ bits. Every flip so far has landed heads.
+>
+> After how many flips does the [minimum description length principle](#def-minimum-description-length) first choose the second model?
+
+> **NOTE:**
+>
+> *Solution 1*. The [minimum description length principle](#def-minimum-description-length) first chooses the second model after three flips. After $n$ heads, the [two-part description lengths](#def-two-part-description-length) in [bits](entropy.llms.md#def-bit) are
+>
+> $$\begin{aligned}
+> \text{fair coin}: \quad & 1 + n \log_2 2 = 1 + n, \\
+> \text{second model}: \quad & 3 + n \log_2 \frac{1}{0.9} \approx 3 + 0.152 \, n.
+> \end{aligned}
+> \tag{2}$$
+>
+> The second is smaller when $1 + n > 3 + 0.152 \, n$, that is, when $n > 2 / 0.848 \approx 2.36$. After two heads the lengths are $3$ and about $3.30$ bits, so the principle keeps the fair coin. After three they are $4$ and about $3.46$ bits, so it chooses the second model.
 
 ## References
 

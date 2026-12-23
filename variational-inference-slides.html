@@ -330,7 +330,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:15:58 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:29:31 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a> of an unobserved quantity is often too hard to compute. Variational inference replaces it with a simpler stand-in that is close to it, where closeness is measured by the <a href="./kl-divergence.html">KL divergence</a>.</p>
 </section><section id="sec-evidence-lower-bound" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The evidence lower bound</h2>
@@ -392,6 +392,24 @@
 </div>
 </section><section class="slide level2"><div id="rem-variational-inference-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Variational inference maximizes the ELBO). </span>The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood">evidence</a> <span class="math inline">\({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}\)</span> does not depend on <span class="math inline">\(q\)</span>. By <a href="#/thm-evidence-lower-bound-decomposition" class="quarto-xref">Theorem&nbsp;1</a>, choosing <span class="math inline">\(q\)</span> to maximize the <a href="#/def-evidence-lower-bound">ELBO</a> is therefore the same as choosing <span class="math inline">\(q\)</span> to minimize its <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> from the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a>. The ELBO never exceeds the logarithm of the evidence, because the divergence is at least <span class="math inline">\(0\)</span>. Variational inference searches a restricted family of choices for <span class="math inline">\(q\)</span> this way <span class="citation" data-cites="blei2017variational">(<a href="#/references" role="doc-biblioref" onclick="">Blei et al. 2017</a>)</span>.</p>
+</div>
+</section><section id="sec-variational-inference-exercises" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Exercises</h2>
+<div id="exr-elbo-gap" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (The gap below the log evidence)</strong></span> An unobserved variable <span class="math inline">\(z\)</span> takes two values, and the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf">joint probabilities</a> <span class="math inline">\({\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\)</span> at the observed <span class="math inline">\(x\)</span> are <span class="math inline">\(0.3\)</span> and <span class="math inline">\(0.1\)</span>. Let <span class="math inline">\(q\)</span> give each value of <span class="math inline">\(z\)</span> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1/2\)</span>.</p>
+<p>How far below the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood">evidence</a> is the <a href="#/def-evidence-lower-bound">ELBO</a> of <span class="math inline">\(q\)</span>, in <a href="./entropy.html#def-nat">nats</a>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-elbo-gap" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>The gap is about <span class="math inline">\(0.144\)</span> <a href="./entropy.html#def-nat">nats</a>. By <a href="#/thm-evidence-lower-bound-decomposition" class="quarto-xref">Theorem&nbsp;1</a> the gap is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of <span class="math inline">\(q\)</span> from the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a>. The <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood">evidence</a> is <span class="math inline">\(0.3 + 0.1 = 0.4\)</span>, so the posterior <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> are <span class="math inline">\(0.3 / 0.4 = 0.75\)</span> and <span class="math inline">\(0.1 / 0.4 = 0.25\)</span>, and</p>
+<p><span id="eq-sol-elbo-gap"><span class="math display">\[
+\begin{aligned}
+{{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, {\mathbb{p}\mathopen{}\left(\cdot \mid x\right)\mathclose{}}\right)\mathclose{}}
+&amp;= \tfrac{1}{2} \ln \frac{0.5}{0.75} + \tfrac{1}{2} \ln \frac{0.5}{0.25} \\
+&amp;\approx -0.203 + 0.347 \\
+&amp;= 0.144.
+\end{aligned}
+\tag{7}\]</span></span></p>
+<p>The two sides computed on their own agree: the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the evidence is <span class="math inline">\(\ln 0.4 \approx -0.916\)</span>, and the <a href="#/def-evidence-lower-bound">ELBO</a> is <span class="math inline">\(\tfrac{1}{2} \ln \frac{0.3}{0.5} + \tfrac{1}{2} \ln \frac{0.1}{0.5} \approx -1.060\)</span>.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">

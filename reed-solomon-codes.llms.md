@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:15:58 (PST)
+Last modified: 2026-12-23 09:29:31 (PST)
 
 A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) recovers the message when fewer than $d / 2$ symbols are corrupted, where $d$ is its [minimum distance](error-correcting-codes.llms.md#def-hamming-distance). Past that point a received word can be near several codewords, and a decoder can return all of them as a list.
 
@@ -84,6 +84,24 @@ A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) re
 > **NOTE:**
 >
 > *Remark 1* (Efficient list decoding of Reed–Solomon codes). [Theorem 1](#thm-reed-solomon-list-size) says how long the list can be, but it does not say how to find the list quickly. Guruswami and Sudan ([1999](#ref-guruswami1999improved)) gave a polynomial-time algorithm that finds the list for a [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code).
+
+## 2 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (Codewords within distance two)** Take a [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) with length $n = 7$ and $k = 2$ message symbols.
+>
+> At most how many codewords lie within [Hamming distance](error-correcting-codes.llms.md#def-hamming-distance) $2$ of a received word?
+
+> **NOTE:**
+>
+> *Solution 1*. At most one codeword does. The [code](error-correcting-codes.llms.md#def-reed-solomon-code) has [minimum distance](error-correcting-codes.llms.md#def-hamming-distance) $n - k + 1 = 6$, by [the distance theorem](error-correcting-codes.llms.md#thm-reed-solomon-distance). If two codewords were both within distance $2$ of the received word, they would be within distance $4$ of each other, which is less than $6$.
+>
+> [Theorem 1](#thm-reed-solomon-list-size) gives a weaker answer here:
+>
+> $$\frac{\binom{7}{2}}{\binom{5}{2}} = \frac{21}{10} = 2.1, \tag{3}$$
+>
+> so at most two codewords. The theorem gives the better answer at larger distances: within distance $4$, the [minimum distance](error-correcting-codes.llms.md#def-hamming-distance) gives no such answer, and the theorem still allows at most $\binom{7}{2} / \binom{3}{2} = 7$ codewords.
 
 ## References
 

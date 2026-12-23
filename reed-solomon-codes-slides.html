@@ -330,7 +330,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:15:58 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:29:31 (PST)</p>
 </section><section class="slide level2"><p>A <a href="./error-correcting-codes.html#def-reed-solomon-code">Reed–Solomon code</a> recovers the message when fewer than <span class="math inline">\(d / 2\)</span> symbols are corrupted, where <span class="math inline">\(d\)</span> is its <a href="./error-correcting-codes.html#def-hamming-distance">minimum distance</a>. Past that point a received word can be near several codewords, and a decoder can return all of them as a list.</p>
 </section><section id="sec-list-decoding" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> List decoding</h2>
@@ -386,6 +386,18 @@
 </div>
 </section><section class="slide level2"><div id="rem-reed-solomon-list-decoding-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Efficient list decoding of Reed–Solomon codes). </span><a href="#/thm-reed-solomon-list-size" class="quarto-xref">Theorem&nbsp;1</a> says how long the list can be, but it does not say how to find the list quickly. <span class="citation" data-cites="guruswami1999improved">Guruswami and Sudan (<a href="#/references" role="doc-biblioref" onclick="">1999</a>)</span> gave a polynomial-time algorithm that finds the list for a <a href="./error-correcting-codes.html#def-reed-solomon-code">Reed–Solomon code</a>.</p>
+</div>
+</section><section id="sec-reed-solomon-codes-exercises" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Exercises</h2>
+<div id="exr-list-within-two" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Codewords within distance two)</strong></span> Take a <a href="./error-correcting-codes.html#def-reed-solomon-code">Reed–Solomon code</a> with length <span class="math inline">\(n = 7\)</span> and <span class="math inline">\(k = 2\)</span> message symbols.</p>
+<p>At most how many codewords lie within <a href="./error-correcting-codes.html#def-hamming-distance">Hamming distance</a> <span class="math inline">\(2\)</span> of a received word?</p>
+</div>
+</section><section class="slide level2"><div id="sol-list-within-two" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>At most one codeword does. The <a href="./error-correcting-codes.html#def-reed-solomon-code">code</a> has <a href="./error-correcting-codes.html#def-hamming-distance">minimum distance</a> <span class="math inline">\(n - k + 1 = 6\)</span>, by <a href="./error-correcting-codes.html#thm-reed-solomon-distance">the distance theorem</a>. If two codewords were both within distance <span class="math inline">\(2\)</span> of the received word, they would be within distance <span class="math inline">\(4\)</span> of each other, which is less than <span class="math inline">\(6\)</span>.</p>
+<p><a href="#/thm-reed-solomon-list-size" class="quarto-xref">Theorem&nbsp;1</a> gives a weaker answer here:</p>
+<p><span id="eq-sol-list-within-two"><span class="math display">\[\frac{\binom{7}{2}}{\binom{5}{2}} = \frac{21}{10} = 2.1, \tag{3}\]</span></span></p>
+<p>so at most two codewords. The theorem gives the better answer at larger distances: within distance <span class="math inline">\(4\)</span>, the <a href="./error-correcting-codes.html#def-hamming-distance">minimum distance</a> gives no such answer, and the theorem still allows at most <span class="math inline">\(\binom{7}{2} / \binom{3}{2} = 7\)</span> codewords.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">

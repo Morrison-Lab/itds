@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:15:58 (PST)
+Last modified: 2026-12-23 09:29:31 (PST)
 
 The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of an unobserved quantity is often too hard to compute. Variational inference replaces it with a simpler stand-in that is close to it, where closeness is measured by the [KL divergence](kl-divergence.llms.md).
 
@@ -95,6 +95,28 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 > **NOTE:**
 >
 > *Remark 1* (Variational inference maximizes the ELBO). The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [evidence](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood) ${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}$ does not depend on $q$. By [Theorem 1](#thm-evidence-lower-bound-decomposition), choosing $q$ to maximize the [ELBO](#def-evidence-lower-bound) is therefore the same as choosing $q$ to minimize its [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior). The ELBO never exceeds the logarithm of the evidence, because the divergence is at least $0$. Variational inference searches a restricted family of choices for $q$ this way ([Blei et al. 2017](#ref-blei2017variational)).
+
+## 2 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (The gap below the log evidence)** An unobserved variable $z$ takes two values, and the [joint probabilities](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) ${\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}$ at the observed $x$ are $0.3$ and $0.1$. Let $q$ give each value of $z$ [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$.
+>
+> How far below the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [evidence](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood) is the [ELBO](#def-evidence-lower-bound) of $q$, in [nats](entropy.llms.md#def-nat)?
+
+> **NOTE:**
+>
+> *Solution 1*. The gap is about $0.144$ [nats](entropy.llms.md#def-nat). By [Theorem 1](#thm-evidence-lower-bound-decomposition) the gap is the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior). The [evidence](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood) is $0.3 + 0.1 = 0.4$, so the posterior [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) are $0.3 / 0.4 = 0.75$ and $0.1 / 0.4 = 0.25$, and
+>
+> $$\begin{aligned}
+> {{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, {\mathbb{p}\mathopen{}\left(\cdot \mid x\right)\mathclose{}}\right)\mathclose{}}
+> &= \tfrac{1}{2} \ln \frac{0.5}{0.75} + \tfrac{1}{2} \ln \frac{0.5}{0.25} \\
+> &\approx -0.203 + 0.347 \\
+> &= 0.144.
+> \end{aligned}
+> \tag{7}$$
+>
+> The two sides computed on their own agree: the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the evidence is $\ln 0.4 \approx -0.916$, and the [ELBO](#def-evidence-lower-bound) is $\tfrac{1}{2} \ln \frac{0.3}{0.5} + \tfrac{1}{2} \ln \frac{0.1}{0.5} \approx -1.060$.
 
 ## References
 

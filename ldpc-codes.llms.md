@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:15:58 (PST)
+Last modified: 2026-12-23 09:29:31 (PST)
 
 A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by a [parity-check matrix](error-correcting-codes.llms.md#def-linear-code). When it has few ones, each check involves only a few positions of the word.
 
@@ -180,6 +180,30 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 > ```
 >
 > The flipped entry lies in two checks, and both are unsatisfied, so its count is 2, while every other entry has a count of at most 1. The decoder flips the first entry, which restores the sent word.
+
+## 3 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (Counting codewords)** A $(3, 6)$-regular LDPC code has length $1000$.
+>
+> At least how many codewords does it have?
+
+> **NOTE:**
+>
+> *Solution 1*. This [code](#def-ldpc-code) has at least $2^{500}$ codewords. By [Theorem 1](#thm-ldpc-rate) its [rate](channel-capacity.llms.md#def-code-rate) is at least $1 - 3/6 = 1/2$. A code with $2^k$ codewords of length $n$ has rate $k / n$, so here $k$ is at least $1000 / 2 = 500$.
+
+> **NOTE:**
+>
+> **Exercise 2 (The first flip)** The sender sends a codeword of the [code](#def-ldpc-code) in [Example 1](#exm-ldpc-code), and the channel changes only the digit for the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) ${\mathopen{}\left\{1, 3\right\}\mathclose{}}$.
+>
+> Which digit does the [bit-flipping decoder](#def-bit-flipping-decoder) change first?
+
+> **NOTE:**
+>
+> *Solution 2*. The decoder changes the digit for the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) ${\mathopen{}\left\{1, 3\right\}\mathclose{}}$, which corrects the error. The [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of $H$ are the items, and the changed digit takes part in the checks for items $1$ and $3$ only, so those two checks are unsatisfied and the other two are not.
+>
+> The digit for ${\mathopen{}\left\{1, 3\right\}\mathclose{}}$ is joined to both unsatisfied checks. Every other pair holds at most one of the items $1$ and $3$, so its digit is joined to at most one of them. The [bit-flipping decoder](#def-bit-flipping-decoder) changes the digit with the largest count.
 
 ## References
 

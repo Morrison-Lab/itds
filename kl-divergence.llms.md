@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:15:58 (PST)
+Last modified: 2026-12-23 09:29:31 (PST)
 
 The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of one model from another is the number of [bits](entropy.llms.md#def-bit) per value that a code built for the model wastes, by the [cross-entropy decomposition](source-coding.llms.md#thm-cross-entropy-decomposition). This page applies that to data, and shows that the model a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) picks is the model with the least waste.
 
@@ -77,6 +77,26 @@ The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.h
 > **NOTE:**
 >
 > *Remark 1* (One labeled example). Take a single labeled example, so that $n = 1$. The [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution) then puts all its mass on the observed label. So [Theorem 1](#thm-maximum-likelihood-kl-divergence) says that the model with the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) for that label is the model with the smallest divergence from it. This single-example case is the one that [the cross-entropy loss remark](source-coding.llms.md#rem-cross-entropy-loss) describes.
+
+## 2 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (Two models for four flips)** A coin lands heads three times in four flips. One model gives heads [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$, and another gives it probability $0.9$.
+>
+> Which model has the smaller [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)?
+
+> **NOTE:**
+>
+> *Solution 1*. The model with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$ has the smaller [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). The [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution) gives heads $3/4$ and tails $1/4$. The divergences of the two models from it, in [bits](entropy.llms.md#def-bit), are
+>
+> $$\begin{aligned}
+> \text{model } 0.5: \quad & \tfrac{3}{4} \log_2 \frac{0.75}{0.5} + \tfrac{1}{4} \log_2 \frac{0.25}{0.5} \approx 0.439 - 0.250 = 0.189, \\
+> \text{model } 0.9: \quad & \tfrac{3}{4} \log_2 \frac{0.75}{0.9} + \tfrac{1}{4} \log_2 \frac{0.25}{0.1} \approx -0.197 + 0.330 = 0.133.
+> \end{aligned}
+> \tag{4}$$
+>
+> [Theorem 1](#thm-maximum-likelihood-kl-divergence) says that this model also gives the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) the larger [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik), and it does: $0.9^3 \cdot 0.1 \approx 0.073$ against $0.5^4 \approx 0.063$.
 
 ## References
 

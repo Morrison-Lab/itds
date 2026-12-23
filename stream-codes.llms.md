@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:15:58 (PST)
+Last modified: 2026-12-23 09:29:31 (PST)
 
 A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whole number of [bits](entropy.llms.md#def-bit), so its [expected length](source-coding.llms.md#def-expected-length) can exceed the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.
 
@@ -153,7 +153,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 
 > **NOTE:**
 >
-> **Theorem 2 (The expected length of an arithmetic code)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes a finite number of values, each with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm). Then the [arithmetic code](#def-arithmetic-code) for $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of $X$ has [expected length](source-coding.llms.md#def-expected-length)
+> **Theorem 2 (The expected length of an arithmetic code)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes a finite number of values, each with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm). Then the [arithmetic code](#def-arithmetic-code) for $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of $X$ has [expected length](source-coding.llms.md#def-expected-length)
 >
 > $$L< n {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 2, \tag{2}$$
 >
@@ -257,6 +257,32 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 > **NOTE:**
 >
 > *Remark 2* (Where the Lempel–Ziv code comes from). Cover and Thomas ([2006, sec. 13.4](#ref-cover2006elements)) describe the [incremental parsing](#def-lempel-ziv-parsing) of this code, and a second form of the code that points back into the message instead. The code needs no knowledge of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), yet [Theorem 3](#thm-lempel-ziv-optimality) shows that it still reaches the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+
+## 3 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (A message of two values)** Take the source of [Example 1](#exm-arithmetic-code), with values $a$, $b$, and $c$ in that order and [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(0.5, 0.3, 0.2)$.
+>
+> What codeword does the [arithmetic code](#def-arithmetic-code) give the message $b, a$?
+
+> **NOTE:**
+>
+> *Solution 1*. The [arithmetic code](#def-arithmetic-code) gives the codeword $1001$. In the first round $b$ owns the slice $[0.5, 0.8)$. In the second, $a$ owns the first half of that slice, $[0.5, 0.65)$. Its width is $0.3 \cdot 0.5 = 0.15$, so the codeword has
+>
+> $${\mathopen{}\left\lceil-\log_2 0.15\right\rceil\mathclose{}} + 1 = {\mathopen{}\left\lceil 2.74\right\rceil\mathclose{}} + 1 = 4 \tag{5}$$
+>
+> digits. The midpoint of the slice is $0.575 = \tfrac{1}{2} + \tfrac{1}{16} + 0.0125$. The last term is below $\tfrac{1}{16}$, so it does not reach the first four binary digits, which are $1001$.
+
+> **NOTE:**
+>
+> **Exercise 2 (Ten copies of one letter)** A message is the letter $a$ ten times.
+>
+> Into how many phrases does the [incremental parsing](#def-lempel-ziv-parsing) cut it?
+
+> **NOTE:**
+>
+> *Solution 2*. The [incremental parsing](#def-lempel-ziv-parsing) cuts the message into four phrases: $a$, $aa$, $aaa$, and $aaaa$. Each phrase is the shortest [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) that is not an earlier phrase, so each is one letter longer than the last. Together they use up the message, since $1 + 2 + 3 + 4 = 10$.
 
 ## References
 

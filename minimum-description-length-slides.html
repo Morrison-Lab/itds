@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:15:58 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:29:31 (PST)</p>
 </section><section class="slide level2"><p>A model that fits the data well gives the data a short <a href="./source-coding.html#def-code">code</a>, but a model that is itself long to describe costs <a href="./entropy.html#def-bit">bits</a> of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.</p>
 </section><section id="sec-description-length" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Description length</h2>
@@ -448,6 +448,22 @@ Figure&nbsp;1: <a href="#/def-two-part-description-length">Two-part description 
 </div>
 </section><section class="slide level2"><div id="rem-minimum-description-length-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Where the minimum description length principle comes from). </span><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 14.13</a>)</span> state the principle as the choice of the model such that the model’s length plus the length of the data given the model is as short as possible. They give the model’s length as its Kolmogorov complexity, not as the length of a codeword from a <a href="./huffman-codes.html#def-prefix-code">prefix code</a>.</p>
+</div>
+</section><section id="sec-minimum-description-length-exercises" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Exercises</h2>
+<div id="exr-heads-in-a-row" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (A run of heads)</strong></span> A coin has two models. The fair coin has a codeword of <span class="math inline">\(1\)</span> <a href="./entropy.html#def-bit">bit</a>, and a coin that lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span> has a codeword of <span class="math inline">\(3\)</span> bits. Every flip so far has landed heads.</p>
+<p>After how many flips does the <a href="#/def-minimum-description-length">minimum description length principle</a> first choose the second model?</p>
+</div>
+</section><section class="slide level2"><div id="sol-heads-in-a-row" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>The <a href="#/def-minimum-description-length">minimum description length principle</a> first chooses the second model after three flips. After <span class="math inline">\(n\)</span> heads, the <a href="#/def-two-part-description-length">two-part description lengths</a> in <a href="./entropy.html#def-bit">bits</a> are</p>
+<p><span id="eq-sol-heads-in-a-row"><span class="math display">\[
+\begin{aligned}
+\text{fair coin}: \quad &amp; 1 + n \log_2 2 = 1 + n, \\
+\text{second model}: \quad &amp; 3 + n \log_2 \frac{1}{0.9} \approx 3 + 0.152 \, n.
+\end{aligned}
+\tag{2}\]</span></span></p>
+<p>The second is smaller when <span class="math inline">\(1 + n &gt; 3 + 0.152 \, n\)</span>, that is, when <span class="math inline">\(n &gt; 2 / 0.848 \approx 2.36\)</span>. After two heads the lengths are <span class="math inline">\(3\)</span> and about <span class="math inline">\(3.30\)</span> bits, so the principle keeps the fair coin. After three they are <span class="math inline">\(4\)</span> and about <span class="math inline">\(3.46\)</span> bits, so it chooses the second model.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">

@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:15:58 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 09:29:31 (PST)</p>
 </section><section class="slide level2"><p>A <a href="./error-correcting-codes.html#def-linear-code">linear code</a> is described by a <a href="./error-correcting-codes.html#def-linear-code">parity-check matrix</a>. When it has few ones, each check involves only a few positions of the word.</p>
 </section><section id="sec-sparse-parity-checks" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Sparse parity checks</h2>
@@ -476,6 +476,23 @@ Figure&nbsp;1: The <a href="#/def-tanner-graph">Tanner graph</a> of this example
 </details>
 </div>
 <p>The flipped entry lies in two checks, and both are unsatisfied, so its count is 2, while every other entry has a count of at most 1. The decoder flips the first entry, which restores the sent word.</p>
+</div>
+</section><section id="sec-ldpc-codes-exercises" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Exercises</h2>
+<div id="exr-ldpc-codeword-count" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Counting codewords)</strong></span> A <a href="#/def-ldpc-code"><span class="math inline">\((3, 6)\)</span>-regular LDPC code</a> has length <span class="math inline">\(1000\)</span>.</p>
+<p>At least how many codewords does it have?</p>
+</div>
+</section><section class="slide level2"><div id="sol-ldpc-codeword-count" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>This <a href="#/def-ldpc-code">code</a> has at least <span class="math inline">\(2^{500}\)</span> codewords. By <a href="#/thm-ldpc-rate" class="quarto-xref">Theorem&nbsp;1</a> its <a href="./channel-capacity.html#def-code-rate">rate</a> is at least <span class="math inline">\(1 - 3/6 = 1/2\)</span>. A code with <span class="math inline">\(2^k\)</span> codewords of length <span class="math inline">\(n\)</span> has rate <span class="math inline">\(k / n\)</span>, so here <span class="math inline">\(k\)</span> is at least <span class="math inline">\(1000 / 2 = 500\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-first-flip" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (The first flip)</strong></span> The sender sends a codeword of the <a href="#/def-ldpc-code">code</a> in <a href="#/exm-ldpc-code" class="quarto-xref">Example&nbsp;1</a>, and the channel changes only the digit for the <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pair</a> <span class="math inline">\({\mathopen{}\left\{1, 3\right\}\mathclose{}}\)</span>.</p>
+<p>Which digit does the <a href="#/def-bit-flipping-decoder">bit-flipping decoder</a> change first?</p>
+</div>
+</section><section class="slide level2"><div id="sol-first-flip" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>The decoder changes the digit for the <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pair</a> <span class="math inline">\({\mathopen{}\left\{1, 3\right\}\mathclose{}}\)</span>, which corrects the error. The <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">rows</a> of <span class="math inline">\(H\)</span> are the items, and the changed digit takes part in the checks for items <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span> only, so those two checks are unsatisfied and the other two are not.</p>
+<p>The digit for <span class="math inline">\({\mathopen{}\left\{1, 3\right\}\mathclose{}}\)</span> is joined to both unsatisfied checks. Every other pair holds at most one of the items <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span>, so its digit is joined to at most one of them. The <a href="#/def-bit-flipping-decoder">bit-flipping decoder</a> changes the digit with the largest count.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
