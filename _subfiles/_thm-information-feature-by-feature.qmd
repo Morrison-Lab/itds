@@ -1,0 +1,26 @@
+:::{#thm-information-feature-by-feature}
+#### Each feature adds its conditional mutual information
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: m is the number of features; j counts features. No macro names them. -->
+
+Let $\Predvar_1, \ldots, \Predvar_m$ and $\Outvar$ be [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization).
+The [mutual information](mutual-information.qmd#def-mutual-information) between all the $\Predvar_j$ and $\Outvar$ is the sum of what each $\Predvar_j$ adds to the ones before it:
+
+$$\mutinfof{\Predvar_1, \ldots, \Predvar_m}{\Outvar} = \sumto{j}{m} \cmutinfof{\Predvar_j}{\Outvar}{\Predvar_1, \ldots, \Predvar_{j-1}}.$$ {#eq-information-feature-by-feature}
+
+Each term is a [conditional mutual information](chain-rules.qmd#def-conditional-mutual-information),
+and the first one is $\mutinfof{\Predvar_1}{\Outvar}$.
+
+:::
+
+::: proof
+
+Apply the [chain rule for mutual information](chain-rules.qmd#thm-mutual-information-chain-rule) with $\Predvar_m$ and the list $(\Predvar_1, \ldots, \Predvar_{m-1})$: <!-- check-title-references: allow -->
+
+$$\mutinfof{\Predvar_1, \ldots, \Predvar_m}{\Outvar} = \mutinfof{\Predvar_1, \ldots, \Predvar_{m-1}}{\Outvar} + \cmutinfof{\Predvar_m}{\Outvar}{\Predvar_1, \ldots, \Predvar_{m-1}}.$$ {#eq-information-feature-by-feature-2}
+
+Then do the same to the first term on the right,
+until only $\mutinfof{\Predvar_1}{\Outvar}$ is left.
+
+:::

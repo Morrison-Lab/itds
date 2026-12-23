@@ -1,0 +1,13 @@
+::: {#rem-forward-selection-limits}
+#### Forward selection can miss the best set
+
+In @exm-two-switches each switch alone adds $0$ [bits](entropy.qmd#def-bit),
+so [forward selection](#def-forward-selection) that stops when nothing helps would choose neither.
+Trying every set of [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) would find the two switches,
+but $m$ features have $2^m$ sets.
+@cover1974best judges features by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong [guess](fano-inequality.qmd#def-guess).
+In one example the best [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) leaves out the best single feature,
+although the features are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+@battiti1994using proposed a rule that needs only the [mutual information](mutual-information.qmd#def-mutual-information) between two variables at a time.
+
+:::

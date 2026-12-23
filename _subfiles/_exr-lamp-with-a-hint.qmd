@@ -1,0 +1,9 @@
+::: {#exr-lamp-with-a-hint}
+#### A lamp with a third feature
+
+In @exm-two-switches, a third [feature](https://morrison-lab.github.io/sds/model-validation.html#def-feature) $\Predvar_3$ is a photograph of the lamp that shows its true state with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$,
+whatever the switches are.
+
+Which feature does [forward selection](#def-forward-selection) choose first?
+
+:::

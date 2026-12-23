@@ -1,0 +1,19 @@
+:::{#exm-two-switches}
+#### Two features that say nothing alone and everything together
+
+<!-- no-figure: the example has four equally likely cases -->
+
+Two switches work one lamp,
+and each flip of either switch turns the lamp on or off.
+Let $\Predvar_1$ and $\Predvar_2$ be the positions of the switches.
+They are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), each [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $\cb{0, 1}$.
+Let the lamp $\Outvar$ be on
+when exactly one of them is $1$.
+Given $\Predvar_1$, the lamp is still on with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$,
+so $\mutinfof{\Predvar_1}{\Outvar} = 0$.
+In the same way, $\mutinfof{\Predvar_2}{\Outvar} = 0$.
+Together the switches fix the lamp:
+
+$$\mutinfof{\Predvar_1, \Predvar_2}{\Outvar} = \entropyf{\Outvar} = 1 \text{ bit}.$$ {#eq-exm-two-switches}
+
+:::

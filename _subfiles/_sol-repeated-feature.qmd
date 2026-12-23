@@ -1,0 +1,19 @@
+::: {#sol-repeated-feature}
+
+Given $\Predvar_1$, the [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $\Predvar_2$ is known.
+So knowing $\Predvar_2$ as well leaves the [conditional entropy](entropy.qmd#def-conditional-entropy) of $\Outvar$ unchanged,
+and the [conditional mutual information](chain-rules.qmd#def-conditional-mutual-information) is
+
+$$
+\ba
+\cmutinfof{\Predvar_2}{\Outvar}{\Predvar_1}
+&= \entropyf{\Outvar \given \Predvar_1} - \entropyf{\Outvar \given \Predvar_1, \Predvar_2} \\
+&= \entropyf{\Outvar \given \Predvar_1} - \entropyf{\Outvar \given \Predvar_1} \\
+&= 0.
+\ea
+$$ {#eq-sol-repeated-feature}
+
+The second height adds nothing,
+however much each height says alone.
+
+:::

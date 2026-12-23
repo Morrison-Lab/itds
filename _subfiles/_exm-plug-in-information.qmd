@@ -1,0 +1,17 @@
+:::{#exm-plug-in-information}
+#### Two people and two drinks
+
+<!-- no-figure: the example has two people -->
+
+A [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) describes two people.
+One prefers tea and has a cold,
+and the other prefers coffee and has none.
+Each person is a [share](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) $1/2$ of the data set,
+and so is each drink and each state of health.
+The [plug-in estimate](#def-plug-in-information) is
+
+$$\hat{I} = 2 \cdot \frac{1}{2} \log_2 \frac{1/2}{1/4} = 1 \text{ bit}.$$ {#eq-exm-plug-in-information}
+
+Two people are too few to conclude that tea and colds go together.
+
+:::
