@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 09:48:26 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 10:16:12 (PST)</p>
 </section><section class="slide level2"><p>Suppose that one of many possibilities is true, such as which one of <span class="math inline">\(1024\)</span> treatments works, and that we <a href="#/def-guess">guess</a> which one from some <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>. If the observations carry little <a href="./mutual-information.html#def-mutual-information">information</a> about it, the guess is often wrong, whatever method we use. Fano’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> gives a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on how often. <a href="./testing-two-distributions.html">Testing between two distributions</a> covers the case of two possibilities. <!-- check-title-references: allow --></p>
 </section><section><section id="sec-guesses" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Guesses and their errors</h1>
@@ -696,6 +696,163 @@ Figure&nbsp;2: <a href="#/def-guess-error">Error probability</a> of the best <a 
 </section><section class="slide level2"><div id="rem-fano-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Sources, and when the lower bound says nothing). </span>Section 2.3.2 of <span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span> states more general forms of <a href="#/thm-fano" class="quarto-xref">Theorem&nbsp;1</a> and <a href="#/cor-fano-uniform" class="quarto-xref">Corollary&nbsp;1</a>, as results 2.3.3 and 2.3.4. Example 2.3.5 there covers the yes-or-no questions of <a href="#/exr-fano-yes-no" class="quarto-xref">Exercise&nbsp;1</a>. Section 9.4.1 there gives <a href="#/lem-mutual-information-pairwise" class="quarto-xref">Lemma&nbsp;2</a> as <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> (9.4.5), and combines it with a <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> on every <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a>, as <a href="#/thm-fano-observations" class="quarto-xref">Theorem&nbsp;2</a> does.</p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> in <a href="#/cor-fano-uniform" class="quarto-xref">Corollary&nbsp;1</a> is positive only if the <a href="./mutual-information.html#def-mutual-information">mutual information</a> is less than <span class="math inline">\(\log_2 m - 1\)</span> <a href="./entropy.html#def-bit">bits</a>. For <span class="math inline">\(m = 2\)</span> that never happens, because <span class="math inline">\(\log_2 2 - 1 = 0\)</span>. For two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a>, use the <a href="./testing-two-distributions.html#thm-testing-sample-size">bound for a test between two distributions</a> instead.</p>
+</div>
+</section></section><section><section id="sec-fano-channel" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Messages sent through a noisy channel</h1>
+
+</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the lem-information-through-a-channel div. --><div id="lem-information-through-a-channel" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 3 (The outputs carry at most the capacity per use)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+<p>Let <span class="math inline">\(W\)</span> be a <a href="https://morrison-lab.github.io/pds/notation.html#def-random">random</a> message sent with an <span class="math inline">\((M, n)\)</span> <a href="./channel-capacity.html#def-channel-code">channel code</a>, over a <a href="./channel-capacity.html#def-channel">discrete memoryless channel</a> with <a href="./channel-capacity.html#def-channel-capacity">capacity</a> <span class="math inline">\(C\)</span>. The <a href="./mutual-information.html#def-mutual-information">mutual information</a> between the message and the <span class="math inline">\(n\)</span> outputs is at most <span class="math inline">\(n\)</span> times the capacity:</p>
+<p><span id="eq-information-through-a-channel"><span class="math display">\[{\mathbb{I}\mathopen{}\left(W ; (Y_1, \ldots, Y_n)\right)\mathclose{}} \le n C. \tag{24}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(X_j\)</span> be the <a href="./channel-capacity.html#def-channel">input</a> at use <span class="math inline">\(j\)</span>. The <a href="./channel-capacity.html#def-channel-code">code</a> makes it a function of the message, <span class="math inline">\(X_j = x_j(W)\)</span>.</p>
+<p><strong>The outputs together.</strong> The <a href="./chain-rules.html#thm-entropy-chain-rule-n">chain rule for entropy</a> and <a href="./mutual-information.html#cor-conditioning-reduces-entropy">conditioning reduces entropy</a> give <!-- check-title-references: allow --></p>
+<p><span id="eq-information-through-a-channel-outputs"><span class="math display">\[
+\begin{aligned}
+{\mathbb{H}\mathopen{}\left(Y_1, \ldots, Y_n\right)\mathclose{}}
+&amp;= \sum_{j=1}^n{\mathbb{H}\mathopen{}\left(Y_j \mid Y_1, \ldots, Y_{j-1}\right)\mathclose{}} \\
+&amp;\le \sum_{j=1}^n{\mathbb{H}\mathopen{}\left(Y_j\right)\mathclose{}}.
+\end{aligned}
+\tag{25}\]</span></span></p>
+<p><strong>The outputs given the message.</strong> Given <span class="math inline">\(W = w\)</span>, the inputs are the fixed codeword of <span class="math inline">\(w\)</span>, so the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of a list of outputs is the product of the <span class="math inline">\(p(y_j \mid x_j(w))\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of the list is then the sum of the surprisals, and averaging over the outputs and the messages gives</p>
+<p><span id="eq-information-through-a-channel-given"><span class="math display">\[
+\begin{aligned}
+{\mathbb{H}\mathopen{}\left(Y_1, \ldots, Y_n \mid W\right)\mathclose{}}
+&amp;= \sum_{j=1}^n{\mathbb{E}\mathopen{}\left[-\log_2 p(Y_j \mid X_j)\right]\mathclose{}} \\
+&amp;= \sum_{j=1}^n{\mathbb{H}\mathopen{}\left(Y_j \mid X_j\right)\mathclose{}}.
+\end{aligned}
+\tag{26}\]</span></span></p>
+<p><strong>The difference.</strong> Subtract the second from the first, with the <a href="./mutual-information.html#thm-mutual-information-reduction">reduction formula for mutual information</a> on both sides:</p>
+<p><span id="eq-information-through-a-channel-2"><span class="math display">\[
+\begin{aligned}
+{\mathbb{I}\mathopen{}\left(W ; (Y_1, \ldots, Y_n)\right)\mathclose{}}
+&amp;= {\mathbb{H}\mathopen{}\left(Y_1, \ldots, Y_n\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y_1, \ldots, Y_n \mid W\right)\mathclose{}} \\
+&amp;\le \sum_{j=1}^n\mathopen{}\left[{\mathbb{H}\mathopen{}\left(Y_j\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y_j \mid X_j\right)\mathclose{}}\right]\mathclose{} \\
+&amp;= \sum_{j=1}^n{\mathbb{I}\mathopen{}\left(X_j ; Y_j\right)\mathclose{}} \\
+&amp;\le n C,
+\end{aligned}
+\tag{27}\]</span></span></p>
+<p>because the <a href="./channel-capacity.html#def-channel-capacity">capacity</a> is the largest mutual information between one input and its output.</p>
+</div>
+</section><section class="slide level2"><div id="exm-information-through-a-channel" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Sending one digit twice)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares three numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+<p>Send a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a> binary digit <span class="math inline">\(W\)</span> twice through the <a href="./channel-capacity.html#def-binary-symmetric-channel">binary symmetric channel</a> with crossover <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.1\)</span>. The <a href="./channel-capacity.html#def-channel-capacity">capacity</a> is about <span class="math inline">\(0.531\)</span> <a href="./entropy.html#def-bit">bits</a> per use, so by <a href="#/lem-information-through-a-channel" class="quarto-xref">Lemma&nbsp;3</a> the two outputs carry at most about <span class="math inline">\(1.062\)</span> bits about the digit. They carry less, because the second copy partly repeats the first. Each output list has probability</p>
+<p><span id="eq-exm-information-through-a-channel"><span class="math display">\[
+\begin{aligned}
+\mathbb{P}(Y_1 = 0, Y_2 = 0) = \mathbb{P}(Y_1 = 1, Y_2 = 1) &amp;= \frac{0.9^2 + 0.1^2}{2} = 0.41, \\
+\mathbb{P}(Y_1 = 0, Y_2 = 1) = \mathbb{P}(Y_1 = 1, Y_2 = 0) &amp;= 0.9 \cdot 0.1 = 0.09.
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of the list is about <span class="math inline">\(1.680\)</span> bits. Given the digit, each output has entropy <span class="math inline">\(h(0.1) \approx 0.469\)</span> bits, so the <a href="./mutual-information.html#def-mutual-information">mutual information</a> is about <span class="math inline">\(1.680 - 2 \cdot 0.469 = 0.742\)</span> bits.</p>
+</div>
+</section><section class="slide level2"><div id="thm-codes-above-capacity" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (Codes far above capacity are often wrong)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+<p>Let a <a href="./channel-capacity.html#def-channel">discrete memoryless channel</a> have <a href="./channel-capacity.html#def-channel-capacity">capacity</a> <span class="math inline">\(C\)</span>, and let an <span class="math inline">\((M, n)\)</span> <a href="./channel-capacity.html#def-channel-code">channel code</a> for it have a positive <a href="./channel-capacity.html#def-code-rate">rate</a> <span class="math inline">\(R\)</span>. The larger the rate is, compared with the capacity, the larger the least possible <a href="./random-codes.html#def-average-probability-of-error">average probability of error</a>:</p>
+<p><span id="eq-codes-above-capacity"><span class="math display">\[\bar{\lambda} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{29}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let the message <span class="math inline">\(W\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a> on the <span class="math inline">\(M\)</span> messages. Then the <a href="./random-codes.html#def-average-probability-of-error">average probability of error</a> <span class="math inline">\(\bar{\lambda}\)</span> is the <a href="#/def-guess-error">error probability</a> of the decoder’s <a href="#/def-guess">guess</a> of <span class="math inline">\(W\)</span>. The <a href="./channel-capacity.html#def-code-rate">rate</a> of the <a href="./channel-capacity.html#def-channel-code">code</a> is positive, so there are at least two messages. Their number comes from the rate:</p>
+<p><span id="eq-codes-above-capacity-messages"><span class="math display">\[\log_2 M = nR. \tag{30}\]</span></span></p>
+<p>Then</p>
+<p><span id="eq-codes-above-capacity-2"><span class="math display">\[
+\begin{aligned}
+\bar{\lambda}
+&amp;\ge 1 - \frac{{\mathbb{I}\mathopen{}\left(W ; (Y_1, \ldots, Y_n)\right)\mathclose{}} + 1}{\log_2 M} &amp;&amp; \text{(Fano's inequality)} \\
+&amp;\ge 1 - \frac{nC + 1}{nR} &amp;&amp; \text{(capacity per use)} \\
+&amp;= 1 - \frac{C}{R} - \frac{1}{nR}. &amp;&amp; \text{(split the fraction)}
+\end{aligned}
+\tag{31}\]</span></span></p>
+<p>The first step is <a href="#/cor-fano-uniform" class="quarto-xref">Corollary&nbsp;1</a>, and the second is <a href="#/lem-information-through-a-channel" class="quarto-xref">Lemma&nbsp;3</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-codes-above-capacity" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (The least error at each rate)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+<p>Take the <a href="./channel-capacity.html#def-binary-symmetric-channel">binary symmetric channel</a> with crossover <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.1\)</span>, whose <a href="./channel-capacity.html#def-channel-capacity">capacity</a> is about <span class="math inline">\(0.531\)</span> <a href="./entropy.html#def-bit">bits</a> per use. <a href="#/fig-codes-above-capacity" class="quarto-xref">Figure&nbsp;3</a> draws the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> of <a href="#/thm-codes-above-capacity" class="quarto-xref">Theorem&nbsp;3</a> against the <a href="./channel-capacity.html#def-code-rate">rate</a>, for <a href="./channel-capacity.html#def-channel-code">codes</a> that use the channel <span class="math inline">\(20\)</span> and <span class="math inline">\(1000\)</span> times.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>capacity <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fl">0.1</span> <span class="sc">*</span> <span class="fu">log2</span>(<span class="fl">0.1</span>) <span class="sc">+</span> <span class="fl">0.9</span> <span class="sc">*</span> <span class="fu">log2</span>(<span class="fl">0.9</span>)</span>
+<span id="cb5-2"><a aria-label="2"></a>rates <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="fl">0.005</span>)</span>
+<span id="cb5-3"><a aria-label="3"></a>least_error <span class="ot">&lt;-</span> <span class="cf">function</span>(n_uses) {</span>
+<span id="cb5-4"><a aria-label="4"></a>  <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="dv">1</span> <span class="sc">-</span> capacity <span class="sc">/</span> rates <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> (n_uses <span class="sc">*</span> rates))</span>
+<span id="cb5-5"><a aria-label="5"></a>}</span>
+<span id="cb5-6"><a aria-label="6"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb5-7"><a aria-label="7"></a><span class="fu">plot</span>(</span>
+<span id="cb5-8"><a aria-label="8"></a>  <span class="at">x =</span> rates,</span>
+<span id="cb5-9"><a aria-label="9"></a>  <span class="at">y =</span> <span class="fu">least_error</span>(<span class="dv">1000</span>),</span>
+<span id="cb5-10"><a aria-label="10"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb5-11"><a aria-label="11"></a>  <span class="at">lwd =</span> <span class="fl">2.5</span>,</span>
+<span id="cb5-12"><a aria-label="12"></a>  <span class="at">col =</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb5-13"><a aria-label="13"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb5-14"><a aria-label="14"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.6</span>),</span>
+<span id="cb5-15"><a aria-label="15"></a>  <span class="at">bty =</span> <span class="st">"l"</span>,</span>
+<span id="cb5-16"><a aria-label="16"></a>  <span class="at">xlab =</span> <span class="st">"Rate (bits per channel use)"</span>,</span>
+<span id="cb5-17"><a aria-label="17"></a>  <span class="at">ylab =</span> <span class="st">"Lower bound on the average error"</span></span>
+<span id="cb5-18"><a aria-label="18"></a>)</span>
+<span id="cb5-19"><a aria-label="19"></a><span class="fu">lines</span>(<span class="at">x =</span> rates, <span class="at">y =</span> <span class="fu">least_error</span>(<span class="dv">20</span>), <span class="at">lwd =</span> <span class="fl">2.5</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#0072B2"</span>)</span>
+<span id="cb5-20"><a aria-label="20"></a><span class="fu">abline</span>(<span class="at">v =</span> capacity, <span class="at">lty =</span> <span class="dv">3</span>, <span class="at">col =</span> <span class="st">"gray40"</span>)</span>
+<span id="cb5-21"><a aria-label="21"></a><span class="fu">text</span>(<span class="at">x =</span> capacity, <span class="at">y =</span> <span class="fl">0.55</span>, <span class="at">labels =</span> <span class="st">"capacity"</span>, <span class="at">pos =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray25"</span>)</span>
+<span id="cb5-22"><a aria-label="22"></a><span class="fu">legend</span>(</span>
+<span id="cb5-23"><a aria-label="23"></a>  <span class="at">x =</span> <span class="st">"topleft"</span>,</span>
+<span id="cb5-24"><a aria-label="24"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb5-25"><a aria-label="25"></a>  <span class="at">lwd =</span> <span class="fl">2.5</span>,</span>
+<span id="cb5-26"><a aria-label="26"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,</span>
+<span id="cb5-27"><a aria-label="27"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#D55E00"</span>, <span class="st">"#0072B2"</span>),</span>
+<span id="cb5-28"><a aria-label="28"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"1000 uses"</span>, <span class="st">"20 uses"</span>)</span>
+<span id="cb5-29"><a aria-label="29"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-codes-above-capacity" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-codes-above-capacity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> of <a href="#/thm-codes-above-capacity" class="quarto-xref">Theorem&nbsp;3</a> on the <a href="./random-codes.html#def-average-probability-of-error">average probability of error</a>. Where the formula is negative, the figure shows <span class="math inline">\(0\)</span>.
+</figcaption><div aria-describedby="fig-codes-above-capacity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="fano-inequality_files/figure-html/codes-above-capacity-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The lower bound of Theorem&nbsp;3 on the average probability of error. Where the formula is negative, the figure shows 0."><img data-src="fano-inequality_files/figure-html/codes-above-capacity-1.svg" alt="Line chart of a lower bound on the average error against the rate, from 0 to 1. A vertical dotted line marks the capacity, about 0.53. The curve for 1000 uses is 0 up to the capacity and then rises to about 0.47 at rate 1. The curve for 20 uses starts to rise a little later, at rate 0.58, and reaches about 0.42." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>At <a href="./channel-capacity.html#def-code-rate">rate</a> <span class="math inline">\(1\)</span> every list of <span class="math inline">\(n\)</span> digits is a codeword, so nothing is left over to correct mistakes, and long <a href="./channel-capacity.html#def-channel-code">codes</a> are wrong at least about <span class="math inline">\(47\%\)</span> of the time. Below the <a href="./channel-capacity.html#def-channel-capacity">capacity</a> the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> says nothing, and <a href="./random-codes.html#thm-random-coding-bound">codes with few errors exist</a>.</p>
+</div>
+</section><section class="slide level2"><p><a href="#/thm-codes-above-capacity" class="quarto-xref">Theorem&nbsp;3</a> proves part 2 of the <a href="./channel-capacity.html#thm-channel-coding">noisy-channel coding theorem</a>.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+<p>Let <span class="math inline">\(C\)</span> be the <a href="./channel-capacity.html#def-channel-capacity">capacity</a>, and suppose that <span class="math inline">\(R &gt; C\)</span>. A <a href="./channel-capacity.html#def-channel-code">channel code</a> with <span class="math inline">\({\mathopen{}\left\lceil 2^{nR}\right\rceil\mathclose{}}\)</span> messages has a <a href="./channel-capacity.html#def-code-rate">rate</a> of at least <span class="math inline">\(R\)</span>, and the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> of <a href="#/thm-codes-above-capacity" class="quarto-xref">Theorem&nbsp;3</a> grows with the rate. The <a href="./channel-capacity.html#def-maximal-probability-of-error">maximal probability of error</a> is at least the <a href="./random-codes.html#def-average-probability-of-error">average probability of error</a>, so</p>
+<p><span id="eq-codes-above-capacity-3"><span class="math display">\[\lambda^{(n)} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{32}\]</span></span></p>
+<p>As <span class="math inline">\(n\)</span> grows, the right side tends to <span class="math inline">\(1 - C / R\)</span>, which is positive. So <span class="math inline">\(\lambda^{(n)}\)</span> does not tend to <span class="math inline">\(0\)</span>. <a href="./channel-capacity.html#def-channel-code">Codes</a> whose maximal probability of error does tend to <span class="math inline">\(0\)</span> therefore have <span class="math inline">\(R \le C\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-code-at-twice-capacity" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (A code at twice the capacity)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+<p>A <a href="./channel-capacity.html#def-channel-code">channel code</a> has a <a href="./channel-capacity.html#def-code-rate">rate</a> of twice the <a href="./channel-capacity.html#def-channel-capacity">capacity</a> <span class="math inline">\(C\)</span> of its channel, where <span class="math inline">\(C &gt; 0\)</span>.</p>
+<p>Find the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit">limit</a> of the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> in <a href="#/thm-codes-above-capacity" class="quarto-xref">Theorem&nbsp;3</a> as the number <span class="math inline">\(n\)</span> of channel uses grows.</p>
+</div>
+</section><section class="slide level2"><div id="sol-code-at-twice-capacity" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+<p>Put <span class="math inline">\(R = 2C\)</span> in the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> of <a href="#/thm-codes-above-capacity" class="quarto-xref">Theorem&nbsp;3</a>:</p>
+<p><span id="eq-sol-code-at-twice-capacity"><span class="math display">\[
+\begin{aligned}
+\bar{\lambda}
+&amp;\ge 1 - \frac{C}{2C} - \frac{1}{2nC} \\
+&amp;= \frac{1}{2} - \frac{1}{2nC}.
+\end{aligned}
+\tag{33}\]</span></span></p>
+<p>As <span class="math inline">\(n\)</span> grows, the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> tends to <span class="math inline">\(1/2\)</span>. A long <a href="./channel-capacity.html#def-channel-code">code</a> at twice the <a href="./channel-capacity.html#def-channel-capacity">capacity</a> is wrong at least about half of the time.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 09:48:26 (PST)
+Last modified: 2026-12-23 10:16:12 (PST)
 
 An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and [Reed–Solomon codes](#def-reed-solomon-code), and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.
 
@@ -86,7 +86,7 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 > - No codeword has weight 2, because no two columns of $H$ are equal, so no two add to zero.
 > - $1110000$ is a codeword of weight 3, because columns 1, 2 and 3 add to zero.
 >
-> So this is a ${\mathopen{}\left[7, 4, 3\right]\mathclose{}}_{2}$ code. It corrects one error, like the [repetition code](#exm-repetition-code-distance), at [rate](channel-capacity.llms.md#def-code-rate) $4/7$ instead of $1/3$.
+> So the [code](channel-capacity.llms.md#def-channel-code) is a ${\mathopen{}\left[7, 4, 3\right]\mathclose{}}_{2}$ code. It corrects one error, like the [repetition code](#exm-repetition-code-distance), at [rate](channel-capacity.llms.md#def-code-rate) $4/7$ instead of $1/3$.
 >
 > Decoding is direct. Suppose that the codeword $c$ arrives with an error in position $j$. Let $e_j$ be the word with a 1 in position $j$ only. The received word is $y = c + e_j$, and its product with the parity-check matrix is
 >

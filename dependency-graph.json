@@ -53,6 +53,10 @@
      "title": "Channel capacity"
     },
     {
+     "page": "random-codes",
+     "title": "Random codes"
+    },
+    {
      "page": "error-correcting-codes",
      "title": "Error-correcting codes"
     },
@@ -948,6 +952,16 @@
    "position": 2
   },
   {
+   "id": "ids/fano-inequality#lem-information-through-a-channel",
+   "site": "ids",
+   "page": "fano-inequality",
+   "div": "lem-information-through-a-channel",
+   "kind": "lem",
+   "title": "The outputs carry at most the capacity per use",
+   "external": false,
+   "position": 8
+  },
+  {
    "id": "ids/fano-inequality#lem-mutual-information-pairwise",
    "site": "ids",
    "page": "fano-inequality",
@@ -956,6 +970,16 @@
    "title": "Similar distributions give little information about which one is in use",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "ids/fano-inequality#thm-codes-above-capacity",
+   "site": "ids",
+   "page": "fano-inequality",
+   "div": "thm-codes-above-capacity",
+   "kind": "thm",
+   "title": "Codes far above capacity are often wrong",
+   "external": false,
+   "position": 9
   },
   {
    "id": "ids/fano-inequality#thm-fano",
@@ -1828,6 +1852,66 @@
    "position": 6
   },
   {
+   "id": "ids/random-codes#def-average-probability-of-error",
+   "site": "ids",
+   "page": "random-codes",
+   "div": "def-average-probability-of-error",
+   "kind": "def",
+   "title": "Average probability of error",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/random-codes#def-information-density",
+   "site": "ids",
+   "page": "random-codes",
+   "div": "def-information-density",
+   "kind": "def",
+   "title": "Information density",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/random-codes#lem-better-half-of-a-code",
+   "site": "ids",
+   "page": "random-codes",
+   "div": "lem-better-half-of-a-code",
+   "kind": "lem",
+   "title": "The better half of a code has a small maximal error",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/random-codes#lem-unrelated-input-density",
+   "site": "ids",
+   "page": "random-codes",
+   "div": "lem-unrelated-input-density",
+   "kind": "lem",
+   "title": "An unrelated input rarely has a high information density",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/random-codes#prp-mean-information-density",
+   "site": "ids",
+   "page": "random-codes",
+   "div": "prp-mean-information-density",
+   "kind": "prp",
+   "title": "The mean information density is the mutual information",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/random-codes#thm-random-coding-bound",
+   "site": "ids",
+   "page": "random-codes",
+   "div": "thm-random-coding-bound",
+   "kind": "thm",
+   "title": "Some code does at least as well as a random one",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "ids/reed-solomon-codes#def-list-decodable-code",
    "site": "ids",
    "page": "reed-solomon-codes",
@@ -2396,6 +2480,16 @@
    "title": "euclidean distance",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-mean",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-mean",
+   "kind": "def",
+   "title": "mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean"
   },
   {
    "id": "lads/linear-algebra-vectors#def-scalar",
@@ -5268,6 +5362,50 @@
    "pds/random-variables#def-discrete-rv"
   ],
   [
+   "ids/fano-inequality#lem-information-through-a-channel",
+   "ids/chain-rules#thm-entropy-chain-rule-n"
+  ],
+  [
+   "ids/fano-inequality#lem-information-through-a-channel",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/fano-inequality#lem-information-through-a-channel",
+   "ids/channel-capacity#def-channel-capacity"
+  ],
+  [
+   "ids/fano-inequality#lem-information-through-a-channel",
+   "ids/channel-capacity#def-channel-code"
+  ],
+  [
+   "ids/fano-inequality#lem-information-through-a-channel",
+   "ids/channel-capacity#def-code-rate"
+  ],
+  [
+   "ids/fano-inequality#lem-information-through-a-channel",
+   "ids/mutual-information#cor-conditioning-reduces-entropy"
+  ],
+  [
+   "ids/fano-inequality#lem-information-through-a-channel",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/fano-inequality#lem-information-through-a-channel",
+   "ids/mutual-information#thm-mutual-information-reduction"
+  ],
+  [
+   "ids/fano-inequality#lem-information-through-a-channel",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "ids/fano-inequality#lem-information-through-a-channel",
+   "pds/notation#def-random"
+  ],
+  [
+   "ids/fano-inequality#lem-information-through-a-channel",
+   "pds/probability-basics#def-probability"
+  ],
+  [
    "ids/fano-inequality#lem-mutual-information-pairwise",
    "ids/mutual-information#def-mutual-information"
   ],
@@ -5309,6 +5447,46 @@
   ],
   [
    "ids/fano-inequality#lem-mutual-information-pairwise",
+   "pds/random-variables#def-uniform-set"
+  ],
+  [
+   "ids/fano-inequality#thm-codes-above-capacity",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/fano-inequality#thm-codes-above-capacity",
+   "ids/channel-capacity#def-channel-capacity"
+  ],
+  [
+   "ids/fano-inequality#thm-codes-above-capacity",
+   "ids/channel-capacity#def-channel-code"
+  ],
+  [
+   "ids/fano-inequality#thm-codes-above-capacity",
+   "ids/channel-capacity#def-code-rate"
+  ],
+  [
+   "ids/fano-inequality#thm-codes-above-capacity",
+   "ids/fano-inequality#cor-fano-uniform"
+  ],
+  [
+   "ids/fano-inequality#thm-codes-above-capacity",
+   "ids/fano-inequality#def-guess"
+  ],
+  [
+   "ids/fano-inequality#thm-codes-above-capacity",
+   "ids/fano-inequality#def-guess-error"
+  ],
+  [
+   "ids/fano-inequality#thm-codes-above-capacity",
+   "ids/fano-inequality#lem-information-through-a-channel"
+  ],
+  [
+   "ids/fano-inequality#thm-codes-above-capacity",
+   "ids/random-codes#def-average-probability-of-error"
+  ],
+  [
+   "ids/fano-inequality#thm-codes-above-capacity",
    "pds/random-variables#def-uniform-set"
   ],
   [
@@ -7754,6 +7932,194 @@
   [
    "ids/proper-scoring-rules#thm-logarithmic-excess",
    "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/random-codes#def-average-probability-of-error",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/random-codes#def-average-probability-of-error",
+   "ids/channel-capacity#def-channel-code"
+  ],
+  [
+   "ids/random-codes#def-average-probability-of-error",
+   "ids/channel-capacity#def-code-rate"
+  ],
+  [
+   "ids/random-codes#def-average-probability-of-error",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "ids/random-codes#def-average-probability-of-error",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/random-codes#def-information-density",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/random-codes#def-information-density",
+   "ids/channel-capacity#def-channel-code"
+  ],
+  [
+   "ids/random-codes#def-information-density",
+   "ids/channel-capacity#def-code-rate"
+  ],
+  [
+   "ids/random-codes#def-information-density",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/random-codes#lem-better-half-of-a-code",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/random-codes#lem-better-half-of-a-code",
+   "ids/channel-capacity#def-channel-code"
+  ],
+  [
+   "ids/random-codes#lem-better-half-of-a-code",
+   "ids/channel-capacity#def-code-rate"
+  ],
+  [
+   "ids/random-codes#lem-better-half-of-a-code",
+   "ids/channel-capacity#def-maximal-probability-of-error"
+  ],
+  [
+   "ids/random-codes#lem-better-half-of-a-code",
+   "ids/fano-inequality#def-guess"
+  ],
+  [
+   "ids/random-codes#lem-better-half-of-a-code",
+   "ids/random-codes#def-average-probability-of-error"
+  ],
+  [
+   "ids/random-codes#lem-better-half-of-a-code",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "ids/random-codes#lem-better-half-of-a-code",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/random-codes#lem-unrelated-input-density",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/random-codes#lem-unrelated-input-density",
+   "ids/channel-capacity#def-channel-code"
+  ],
+  [
+   "ids/random-codes#lem-unrelated-input-density",
+   "ids/channel-capacity#def-code-rate"
+  ],
+  [
+   "ids/random-codes#lem-unrelated-input-density",
+   "ids/random-codes#def-information-density"
+  ],
+  [
+   "ids/random-codes#lem-unrelated-input-density",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/random-codes#lem-unrelated-input-density",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/random-codes#prp-mean-information-density",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/random-codes#prp-mean-information-density",
+   "ids/channel-capacity#def-channel-code"
+  ],
+  [
+   "ids/random-codes#prp-mean-information-density",
+   "ids/channel-capacity#def-code-rate"
+  ],
+  [
+   "ids/random-codes#prp-mean-information-density",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/random-codes#prp-mean-information-density",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/random-codes#prp-mean-information-density",
+   "ids/mutual-information#thm-mutual-information-kl"
+  ],
+  [
+   "ids/random-codes#prp-mean-information-density",
+   "ids/random-codes#def-information-density"
+  ],
+  [
+   "ids/random-codes#prp-mean-information-density",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/random-codes#prp-mean-information-density",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "ids/channel-capacity#def-channel-code"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "ids/channel-capacity#def-code-rate"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "ids/fano-inequality#def-guess"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "ids/random-codes#def-average-probability-of-error"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "ids/random-codes#def-information-density"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "ids/random-codes#lem-unrelated-input-density"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "pds/notation#def-random"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/random-codes#thm-random-coding-bound",
+   "pds/random-variables#def-distribution"
   ],
   [
    "ids/reed-solomon-codes#def-list-decodable-code",
