@@ -1,7 +1,6 @@
 :::{#exm-expected-scores}
 #### The best forecast for a person on the Titanic
 
-<!-- check-literal-math-letters: ignore-file -->
 
 A person [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) in @exm-titanic-forecasts survived with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.323$.
 @fig-expected-scores shows the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of every [forecast](#def-probability-forecast) for this person.
@@ -57,7 +56,7 @@ par(old_par)
 ```
 
 [Expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of each [forecast](#def-probability-forecast) for a person who survives with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.323$, which the dotted line marks.
-The linear [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is $1 - q(\outvar)$ for the forecast $q$ and the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $\outvar$.
+The linear [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is $1 - \forecastf{\outvar}$ for the forecast $\forecast$ and the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $\outvar$.
 The solid curve continues above the plot.
 
 :::

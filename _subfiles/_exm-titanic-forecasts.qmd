@@ -1,7 +1,6 @@
 :::{#exm-titanic-forecasts}
 #### Two forecasts of who survived the Titanic
 
-<!-- check-literal-math-letters: ignore-file -->
 <!-- no-figure: the example gives two forecasts, each with two numbers -->
 
 Of the $2201$ people on the Titanic, $711$ survived [@dawson1995unusual].
@@ -9,11 +8,11 @@ We choose one of them [at random](https://morrison-lab.github.io/pds/probability
 Let $\Outvar = 1$ if the person survived,
 and let $\Outvar = 2$ if not.
 
-- A forecaster who knows only these two numbers can use the [forecast](#def-probability-forecast) with $q(1) = 711 / 2201 \approx 0.323$
-  and $q(2) \approx 0.677$ for everyone.
+- A forecaster who knows only these two numbers can use the [forecast](#def-probability-forecast) with $\forecastf{1} = 711 / 2201 \approx 0.323$
+  and $\forecastf{2} \approx 0.677$ for everyone.
 - Of the $470$ women and girls, $344$ survived.
   Of the $1731$ men and boys, $367$ survived.
-  A forecaster who learns the person's sex can use $q(1) = 344 / 470 \approx 0.732$ for a woman or girl
-  and $q(1) = 367 / 1731 \approx 0.212$ for a man or boy.
+  A forecaster who learns the person's sex can use $\forecastf{1} = 344 / 470 \approx 0.732$ for a woman or girl
+  and $\forecastf{1} = 367 / 1731 \approx 0.212$ for a man or boy.
 
 :::

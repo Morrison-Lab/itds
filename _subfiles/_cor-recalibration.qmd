@@ -1,15 +1,14 @@
 :::{#cor-recalibration}
 #### Recalibration never raises the expected score
 
-<!-- check-literal-math-letters: ignore-file -->
 
-Let $Q$ be a [forecast](#def-probability-forecast) as in @thm-logarithmic-decomposition.
-The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) and [Brier score](#def-brier-score) of the recalibrated forecast $c_Q$ are at most those of $Q$:
+Let $\Forecast$ be a [forecast](#def-probability-forecast) as in @thm-logarithmic-decomposition.
+The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) and [Brier score](#def-brier-score) of the recalibrated forecast $\calforecast{\Forecast}$ are at most those of $\Forecast$:
 
 $$
 \begin{aligned}
-\E{\Surprisalunderf{c_Q}{\Outvar}} &\le \E{\Surprisalunderf{Q}{\Outvar}} \\
-\E{B(c_Q, \Outvar)} &\le \E{B(Q, \Outvar)}.
+\E{\Surprisalunderf{\calforecast{\Forecast}}{\Outvar}} &\le \E{\Surprisalunderf{\Forecast}{\Outvar}} \\
+\E{\brierscoref{\calforecast{\Forecast}}{\Outvar}} &\le \E{\brierscoref{\Forecast}{\Outvar}}.
 \end{aligned}
 $$ {#eq-recalibration}
 

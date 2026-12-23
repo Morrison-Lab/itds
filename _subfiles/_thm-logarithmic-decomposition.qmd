@@ -1,33 +1,32 @@
 :::{#thm-logarithmic-decomposition}
 #### The expected logarithmic score separates information from calibration
 
-<!-- check-literal-math-letters: ignore-file -->
 
-Let $Q$ be a [forecast](#def-probability-forecast) of $\Outvar$ as in @def-calibrated-forecast,
-and suppose that every value of $Q$ gives a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+Let $\Forecast$ be a [forecast](#def-probability-forecast) of $\Outvar$ as in @def-calibrated-forecast,
+and suppose that every value of $\Forecast$ gives a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
 Then
 
 $$
-\E{\Surprisalunderf{Q}{\Outvar}} = \entropyf{\Outvar} - \mutinfof{Q}{\Outvar} + \E{\kldivf{c_Q}{Q}}.
+\E{\Surprisalunderf{\Forecast}{\Outvar}} = \entropyf{\Outvar} - \mutinfof{\Forecast}{\Outvar} + \E{\kldivf{\calforecast{\Forecast}}{\Forecast}}.
 $$ {#eq-logarithmic-decomposition}
 
-The last term is the [calibration error](#def-calibration-error) of $Q$.
-That term is zero exactly when $Q$ is [calibrated](#def-calibrated-forecast).
+The last term is the [calibration error](#def-calibration-error) of $\Forecast$.
+That term is zero exactly when $\Forecast$ is [calibrated](#def-calibrated-forecast).
 
 :::
 
 ::: proof
 
-Given $Q = q$, the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $\Outvar$ is $c_q$.
-By @thm-logarithmic-excess, the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score of $q$ is then larger than that of $c_q$ by $\kldivf{c_q}{q}$.
-We average over $Q$:
+Given $\Forecast = \forecast$, the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $\Outvar$ is $\calforecast{\forecast}$.
+By @thm-logarithmic-excess, the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score of $\forecast$ is then larger than that of $\calforecast{\forecast}$ by $\kldivf{\calforecast{\forecast}}{\forecast}$.
+We average over $\Forecast$:
 
 $$
-\E{\Surprisalunderf{Q}{\Outvar}} = \E{\Surprisalunderf{c_Q}{\Outvar}} + \E{\kldivf{c_Q}{Q}}.
+\E{\Surprisalunderf{\Forecast}{\Outvar}} = \E{\Surprisalunderf{\calforecast{\Forecast}}{\Outvar}} + \E{\kldivf{\calforecast{\Forecast}}{\Forecast}}.
 $$ {#eq-logarithmic-decomposition-proof}
 
-By @thm-forecast-information with $\Predvar = Q$,
-the first term on the right is $\entropyf{\Outvar} - \mutinfof{Q}{\Outvar}$.
+By @thm-forecast-information with $\Predvar = \Forecast$,
+the first term on the right is $\entropyf{\Outvar} - \mutinfof{\Forecast}{\Outvar}$.
 [A divergence is zero only between equal distributions](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative).
 
 :::

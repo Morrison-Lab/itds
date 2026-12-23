@@ -1,35 +1,33 @@
 :::{#cor-brier-logarithmic}
 #### The excess Brier score is at most the excess logarithmic score
 
-<!-- check-literal-math-letters: ignore-file -->
 
-Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$,
-and let $q$ be a [forecast](#def-probability-forecast).
-The excess [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) of $q$ is at most its excess expected [logarithmic score](#def-logarithmic-score):
+Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$ on $\set{1, \ldots, \nclasses}$,
+and let $\forecast$ be a [forecast](#def-probability-forecast).
+The excess [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) of $\forecast$ is at most its excess expected [logarithmic score](#def-logarithmic-score):
 
 $$
-\sumto{k}{K} \powf{q(k) - p(k)}{2} \le \kldivf{p}{q}.
+\sumto{\classlabel}{\nclasses} \powf{\forecastf{\classlabel} - \truepmff{\classlabel}}{2} \le \kldivf{\truepmf}{\forecast}.
 $$ {#eq-brier-logarithmic}
 
 :::
 
 ::: proof
 
-Let $t = \tvdistf{p}{q}$ be the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance).
-Each difference $\abs{q(k) - p(k)}$ is at most $t$,
-and [the differences add to](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum) $2t$.
+Each difference $\abs{\forecastf{\classlabel} - \truepmff{\classlabel}}$ is at most the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) $\tvdistf{\truepmf}{\forecast}$,
+and [the differences add to](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum) $2\tvdistf{\truepmf}{\forecast}$.
 So
 
 $$
-\sumto{k}{K} \powf{q(k) - p(k)}{2}
-\le t \sumto{k}{K} \abs{q(k) - p(k)}
-= 2 t^2.
+\sumto{\classlabel}{\nclasses} \powf{\forecastf{\classlabel} - \truepmff{\classlabel}}{2}
+\le \tvdistf{\truepmf}{\forecast} \sumto{\classlabel}{\nclasses} \abs{\forecastf{\classlabel} - \truepmff{\classlabel}}
+= 2 \powf{\tvdistf{\truepmf}{\forecast}}{2}.
 $$ {#eq-brier-logarithmic-proof}
 
 [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker) then gives
 
 $$
-2 t^2 \le \kldivf{p}{q}.
+2 \powf{\tvdistf{\truepmf}{\forecast}}{2} \le \kldivf{\truepmf}{\forecast}.
 $$ {#eq-brier-logarithmic-pinsker}
 
 :::

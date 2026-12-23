@@ -1,7 +1,6 @@
 :::{#exm-titanic-information}
 #### Knowing a passenger's sex lowers both expected scores
 
-<!-- check-literal-math-letters: ignore-file -->
 <!-- no-figure: the example is a table of six numbers -->
 
 In @exm-titanic-forecasts, let $\Predvar$ be the person's sex.

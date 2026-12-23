@@ -1,20 +1,19 @@
 :::{#thm-calibration-plug-in}
 #### The estimated calibration error of a calibrated forecast is positive on average
 
-<!-- check-literal-math-letters: ignore-file -->
 
-Let $\nobs$ people be in $G$ groups, with $n_g$ people in group $g$.
+Let $\nobs$ people be in $\ngroups$ groups, with $\groupsize{\groupidx}$ people in group $\groupidx$.
 People survive [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt),
-and each person in group $g$ survives with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $q_g$.
-No $q_g$ is $0$ or $1$.
-The [forecast](#def-probability-forecast) for each person in group $g$ gives survival the same probability $q_g$.
-Let $\samplemean{\Outvar}{g}$ be the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of group $g$ who survive.
-We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [calibration error](#def-calibration-error) for the [Brier score](#def-brier-score) by putting $\samplemean{\Outvar}{g}$ in place of the true probability in @thm-brier-decomposition.
+and each person in group $\groupidx$ survives with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\forecast_{\groupidx}$.
+No $\forecast_{\groupidx}$ is $0$ or $1$.
+The [forecast](#def-probability-forecast) for each person in group $\groupidx$ gives survival the same probability $\forecast_{\groupidx}$.
+Let $\samplemean{\Outvar}{\groupidx}$ be the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of group $\groupidx$ who survive.
+We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [calibration error](#def-calibration-error) for the [Brier score](#def-brier-score) by putting $\samplemean{\Outvar}{\groupidx}$ in place of the true probability in @thm-brier-decomposition.
 The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of this estimate is positive:
 
 $$
-\E{2 \sumto{g}{G} \frac{n_g}{\nobs} \powf{\samplemean{\Outvar}{g} - q_g}{2}}
-= \frac{2}{\nobs} \sumto{g}{G} q_g (1 - q_g).
+\E{2 \sumto{\groupidx}{\ngroups} \frac{\groupsize{\groupidx}}{\nobs} \powf{\samplemean{\Outvar}{\groupidx} - \forecast_{\groupidx}}{2}}
+= \frac{2}{\nobs} \sumto{\groupidx}{\ngroups} \forecast_{\groupidx} (1 - \forecast_{\groupidx}).
 $$ {#eq-calibration-plug-in}
 
 :::
@@ -24,17 +23,17 @@ $$ {#eq-calibration-plug-in}
 The [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) "survived" and "did not survive" give equal terms in @eq-brier-decomposition,
 so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) has the factor $2$.
 
-The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\samplemean{\Outvar}{g}$ is $q_g$,
-so the mean of $\powf{\samplemean{\Outvar}{g} - q_g}{2}$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\samplemean{\Outvar}{g}$.
-The number who survive in group $g$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $n_g$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator).
-Each indicator has variance $q_g (1 - q_g)$,
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\samplemean{\Outvar}{\groupidx}$ is $\forecast_{\groupidx}$,
+so the mean of $\powf{\samplemean{\Outvar}{\groupidx} - \forecast_{\groupidx}}{2}$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\samplemean{\Outvar}{\groupidx}$.
+The number who survive in group $\groupidx$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $\groupsize{\groupidx}$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator).
+Each indicator has variance $\forecast_{\groupidx} (1 - \forecast_{\groupidx})$,
 and [the variance of the sum is the sum of the variances](https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-sum-indpt).
 So
 
 $$
-\Var{\samplemean{\Outvar}{g}} = \frac{n_g q_g (1 - q_g)}{n_g^2} = \frac{q_g (1 - q_g)}{n_g}.
+\Var{\samplemean{\Outvar}{\groupidx}} = \frac{\groupsize{\groupidx} \forecast_{\groupidx} (1 - \forecast_{\groupidx})}{\groupsize{\groupidx}^2} = \frac{\forecast_{\groupidx} (1 - \forecast_{\groupidx})}{\groupsize{\groupidx}}.
 $$ {#eq-calibration-plug-in-variance}
 
-The factor $n_g$ in @eq-calibration-plug-in then cancels.
+The factor $\groupsize{\groupidx}$ in @eq-calibration-plug-in then cancels.
 
 :::

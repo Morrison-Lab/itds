@@ -1,7 +1,6 @@
 :::{#exm-calibration-plug-in}
 #### The mean estimated calibration error depends on the number of groups
 
-<!-- check-literal-math-letters: ignore-file -->
 <!-- no-figure: the example compares two numbers -->
 
 Suppose that $\nobs = 1000$ people satisfy the assumptions of @thm-calibration-plug-in.

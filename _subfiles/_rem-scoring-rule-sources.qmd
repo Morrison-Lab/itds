@@ -1,7 +1,6 @@
 :::{#rem-scoring-rule-sources}
 #### Sources, and other forms of these results
 
-<!-- check-literal-math-letters: ignore-file -->
 
 @gneiting2007strictly change the sign of the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function),
 so a larger score is better.

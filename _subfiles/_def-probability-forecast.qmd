@@ -1,11 +1,10 @@
 :::{#def-probability-forecast}
 #### Probability forecast
 
-<!-- check-literal-math-letters: ignore-file -->
 <!-- def-lhs-ok: a forecast is a mass function, so it uses the notation for one -->
 
-Let $\Outvar$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with values in $\set{1, \ldots, K}$.
-A **probability forecast** of $\Outvar$ is a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $q$ on $\set{1, \ldots, K}$
+Let $\Outvar$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with values in $\set{1, \ldots, \nclasses}$.
+A **probability forecast** of $\Outvar$ is a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\forecast$ on $\set{1, \ldots, \nclasses}$
 that is chosen
 before $\Outvar$ is observed
 [@lai2011evaluating, section 2; @duchi2026information, chapter 14].

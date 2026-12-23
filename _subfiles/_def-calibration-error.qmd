@@ -1,17 +1,16 @@
 :::{#def-calibration-error}
 #### Calibration error
 
-<!-- check-literal-math-letters: ignore-file -->
 <!-- no-graph: the forecast is a mass function, so there is no axis for it -->
 <!-- def-lhs-ok: the definition gives a name to the difference, and no symbol -->
 
-Let $L$ be a [proper scoring rule](#def-proper-scoring-rule),
-and let $Q$ and $c_q$ be as in @def-calibrated-forecast.
-The [forecast](#def-probability-forecast) $c_Q$ replaces each value of $Q$ by the true [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) given that value.
-The **calibration error** of $Q$ is the difference of the two [expected losses](https://morrison-lab.github.io/pds/loss-risk.html#def-risk):
+Let $\loss$ be a [proper scoring rule](#def-proper-scoring-rule),
+and let $\Forecast$ and $\calforecast{\forecast}$ be as in @def-calibrated-forecast.
+The [forecast](#def-probability-forecast) $\calforecast{\Forecast}$ replaces each value of $\Forecast$ by the true [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) given that value.
+The **calibration error** of $\Forecast$ is the difference of the two [expected losses](https://morrison-lab.github.io/pds/loss-risk.html#def-risk):
 
 $$
-\E{L(Q, \Outvar)} - \E{L(c_Q, \Outvar)}.
+\E{\lossf{\Forecast, \Outvar}} - \E{\lossf{\calforecast{\Forecast}, \Outvar}}.
 $$ {#eq-calibration-error}
 
 :::

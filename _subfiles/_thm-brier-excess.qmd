@@ -1,13 +1,12 @@
 :::{#thm-brier-excess}
 #### The Brier score is strictly proper
 
-<!-- check-literal-math-letters: ignore-file -->
 
-Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$.
-Then a [forecast](#def-probability-forecast) $q$ has a larger [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) than $p$ by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) differences:
+Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$ on $\set{1, \ldots, \nclasses}$.
+Then a [forecast](#def-probability-forecast) $\forecast$ has a larger [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) than $\truepmf$ by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) differences:
 
 $$
-\E{B(q, \Outvar)} - \E{B(p, \Outvar)} = \sumto{k}{K} \powf{q(k) - p(k)}{2}.
+\E{\brierscoref{\forecast}{\Outvar}} - \E{\brierscoref{\truepmf}{\Outvar}} = \sumto{\classlabel}{\nclasses} \powf{\forecastf{\classlabel} - \truepmff{\classlabel}}{2}.
 $$ {#eq-brier-excess}
 
 The Brier score is [strictly proper](#def-strictly-proper).
@@ -16,21 +15,21 @@ The Brier score is [strictly proper](#def-strictly-proper).
 
 ::: proof
 
-Fix $k$, and let $I = \indicp{\Outvar = k}$.
-Then $\E{I} = p(k)$.
+Fix $\classlabel$.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\indicp{\Outvar = \classlabel}$ is $\truepmff{\classlabel}$.
 We factor the difference of two [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
 
 $$
 \begin{aligned}
-\E{\powf{q(k) - I}{2} - \powf{p(k) - I}{2}}
-&= \E{\paren{q(k) - p(k)} \paren{q(k) + p(k) - 2I}} \\
-&= \paren{q(k) - p(k)} \paren{q(k) + p(k) - 2p(k)} \\
-&= \powf{q(k) - p(k)}{2}.
+\E{\powf{\forecastf{\classlabel} - \indicp{\Outvar = \classlabel}}{2} - \powf{\truepmff{\classlabel} - \indicp{\Outvar = \classlabel}}{2}}
+&= \E{\paren{\forecastf{\classlabel} - \truepmff{\classlabel}} \paren{\forecastf{\classlabel} + \truepmff{\classlabel} - 2 \indicp{\Outvar = \classlabel}}} \\
+&= \paren{\forecastf{\classlabel} - \truepmff{\classlabel}} \paren{\forecastf{\classlabel} + \truepmff{\classlabel} - 2\truepmff{\classlabel}} \\
+&= \powf{\forecastf{\classlabel} - \truepmff{\classlabel}}{2}.
 \end{aligned}
 $$ {#eq-brier-excess-proof}
 
-The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over $k$ gives the result.
+The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over $\classlabel$ gives the result.
 This sum is positive
-if $q \ne p$.
+if $\forecast \ne \truepmf$.
 
 :::

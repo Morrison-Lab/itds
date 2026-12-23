@@ -1,13 +1,12 @@
 :::{#thm-logarithmic-excess}
 #### The logarithmic score is strictly proper
 
-<!-- check-literal-math-letters: ignore-file -->
 
-Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$.
-Then a [forecast](#def-probability-forecast) $q$ has a larger [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) than $p$ by the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from $p$:
+Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$ on $\set{1, \ldots, \nclasses}$.
+Then a [forecast](#def-probability-forecast) $\forecast$ has a larger [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) than $\truepmf$ by the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $\forecast$ from $\truepmf$:
 
 $$
-\E{\Surprisalunderf{q}{\Outvar}} - \E{\Surprisalunderf{p}{\Outvar}} = \kldivf{p}{q}.
+\E{\Surprisalunderf{\forecast}{\Outvar}} - \E{\Surprisalunderf{\truepmf}{\Outvar}} = \kldivf{\truepmf}{\forecast}.
 $$ {#eq-logarithmic-excess}
 
 The logarithmic score is [strictly proper](#def-strictly-proper).
@@ -16,14 +15,14 @@ The logarithmic score is [strictly proper](#def-strictly-proper).
 
 ::: proof
 
-The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score of $q$ is the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) $\crossentropyf{p}{q}$,
-and the expected score of $p$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{p}$.
-If $q(k) = 0$ for some $k$ with $p(k) > 0$,
+The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score of $\forecast$ is the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) $\crossentropyf{\truepmf}{\forecast}$,
+and the expected score of $\truepmf$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{\truepmf}$.
+If $\forecastf{\classlabel} = 0$ for some $\classlabel$ with $\truepmff{\classlabel} > 0$,
 then both sides are infinite.
 Otherwise [their difference is the divergence](source-coding.qmd#thm-cross-entropy-decomposition).
 The proof of that result uses base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm),
 and it is the same with [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 [The divergence is positive](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative)
-if $q \ne p$.
+if $\forecast \ne \truepmf$.
 
 :::
