@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:01:06 (PST)
+Last modified: 2026-12-23 07:39:37 (PST)
 
 Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a treatment works from $100$ patients. We might ask for a better [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) than the fraction of successes, and how much better any estimator could be. A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [minimax risk](#def-minimax-risk) shows how much improvement is still possible: it is a [mean squared error](#def-mse-parameter-value) that every estimator reaches or exceeds for some value of the true probability. The proofs turn an accurate estimator into an accurate [guess](fano-inequality.llms.md#def-guess), and use the results on wrong guesses from [Testing between two distributions](testing-two-distributions.llms.md) and [Fano’s inequality](fano-inequality.llms.md).
 
