@@ -30,7 +30,7 @@ $$
 \end{aligned}
 $$ {#eq-question-information-bound-2}
 
-with equality exactly when $A$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on its $k$ values.
+with equality exactly when $A$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on its $k$ values.
 A [polar question](#def-polar-question) has $k = 2$ possible answers, and $\log_2 2 = 1$.
 
 :::

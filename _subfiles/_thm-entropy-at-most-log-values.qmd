@@ -10,7 +10,7 @@ the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X
 
 $$\entropyf{X} \le \log_2 k,$$ {#eq-thm-entropy-at-most-log-values}
 
-with equality exactly when $X$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on those $k$ values.
+with equality exactly when $X$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on those $k$ values.
 
 :::
 
