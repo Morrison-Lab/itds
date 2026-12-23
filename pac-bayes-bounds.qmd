@@ -1,5 +1,8 @@
 ---
 title: "PAC-Bayes bounds and adaptive data analysis"
+home-summary: |
+  how far a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) can be from its target
+  when we choose it after seeing the data
 format:
   html: default
   revealjs:

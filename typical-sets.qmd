@@ -1,5 +1,8 @@
 ---
 title: "Typical sets and the asymptotic equipartition property"
+home-summary: |
+  why a long [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is almost always in a small [typical set](typical-sets.qmd#def-typical-set),
+  and why the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the shortest length per value for a [fixed-length code](typical-sets.qmd#def-fixed-length-code) that rarely fails
 format:
   html: default
   revealjs:

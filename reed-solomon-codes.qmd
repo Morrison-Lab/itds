@@ -1,5 +1,8 @@
 ---
 title: "Reed--Solomon codes and list decoding"
+home-summary: |
+  how a decoder can return a short list of messages
+  when too many symbols are corrupted to single one out
 format:
   html: default
   revealjs:

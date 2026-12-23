@@ -1,5 +1,8 @@
 ---
 title: "Information Theory for Data Science"
+execute:
+  # The page list reads the sidebar and every page, so a stored result goes stale.
+  freeze: false
 format:
   html: default
   revealjs:
@@ -22,61 +25,9 @@ and [mutual information](mutual-information.qmd#def-mutual-information) drives t
 
 These notes gather the information theory that data science courses use.
 They are new.
-The pages written so far are:
 
-- [Surprisal and conditional entropy](entropy.qmd): <!-- check-title-references: allow -->
-  [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) and its units, and [joint](entropy.qmd#def-joint-entropy) and [conditional entropy](entropy.qmd#def-conditional-entropy)
-- [Mutual information and questions](mutual-information.qmd): <!-- check-title-references: allow -->
-  [mutual information](mutual-information.qmd#def-mutual-information), the [information gain](mutual-information.qmd#def-information-gain) of decision trees,
-  and how much a question can tell us
-- [Chain rules and stationary sequences](chain-rules.qmd): <!-- check-title-references: allow -->
-  the [data processing inequality](chain-rules.qmd#thm-data-processing-inequality), and text read forward and backward
-- [Source coding](source-coding.qmd):
-  the source coding [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem), and [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) as the cost of coding
-  with a code built for the wrong source
-- [Typical sets and the asymptotic equipartition property](typical-sets.qmd): <!-- check-title-references: allow -->
-  why a long [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is almost always in a small [typical set](typical-sets.qmd#def-typical-set),
-  and why the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the shortest length per value for a [fixed-length code](typical-sets.qmd#def-fixed-length-code) that rarely fails
-- [Huffman codes](huffman-codes.qmd):
-  [prefix codes](huffman-codes.qmd#def-prefix-code), the [Huffman code](huffman-codes.qmd#def-huffman-code) and its optimality, and its length within one [bit](entropy.qmd#def-bit) of the entropy
-- [Stream codes](stream-codes.qmd):
-  the [arithmetic code](stream-codes.qmd#def-arithmetic-code) and the [Lempel--Ziv code](stream-codes.qmd#def-lempel-ziv-code)
-- [Channel capacity](channel-capacity.qmd):
-  [discrete memoryless channels](channel-capacity.qmd#def-channel), the [capacity](channel-capacity.qmd#def-channel-capacity) of the [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel)
-  and the [binary erasure channel](channel-capacity.qmd#def-binary-erasure-channel), and the noisy-channel coding theorem
-- [Error-correcting codes](error-correcting-codes.qmd):
-  [Hamming distance](error-correcting-codes.qmd#def-hamming-distance), the Hamming and [Reed--Solomon codes](error-correcting-codes.qmd#def-reed-solomon-code),
-  and how [locally decodable codes](error-correcting-codes.qmd#def-locally-decodable) lead to hardness amplification
-  and the PCP theorem
-- [Testing between two distributions](testing-two-distributions.qmd): <!-- check-title-references: allow -->
-  the least [total error of a test](testing-two-distributions.qmd#def-total-testing-error), Pinsker's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality),
-  and the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that a [test](testing-two-distributions.qmd#def-two-distribution-test) needs
-- [Fano's inequality](fano-inequality.qmd): <!-- check-title-references: allow -->
-  how often a [guess](fano-inequality.qmd#def-guess) among many possibilities must be wrong,
-  and how the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) needed grow with their number
-- [Minimax lower bounds](minimax-lower-bounds.qmd): <!-- check-title-references: allow -->
-  an error that every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) must have for some value of the parameter,
-  by the methods of Le Cam, Fano, and Assouad
-- [Fisher information and the Van Trees inequality](van-trees-inequality.qmd): <!-- check-title-references: allow -->
-  a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the average error of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator),
-  from the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in the data
-- [Maximum entropy and exponential families](maximum-entropy.qmd): <!-- check-title-references: allow -->
-  the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) for a given [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
-  and its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
-- [PAC-Bayes bounds and adaptive data analysis](pac-bayes-bounds.qmd): <!-- check-title-references: allow -->
-  how far a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) can be from its target
-  when we choose it after seeing the data
-- [Differential privacy](differential-privacy.qmd): <!-- check-title-references: allow -->
-  how to publish a result without revealing much about one person,
-  and how many more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) this needs
-- [Proper scoring rules and calibration](proper-scoring-rules.qmd): <!-- check-title-references: allow -->
-  how to score a [forecast](proper-scoring-rules.qmd#def-probability-forecast) that is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
-  and what the score shows about the forecaster's information
-
-The planned topics still to come are:
-
-- [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and its link to fitting models to data
-- proofs of the [noisy-channel coding theorem](channel-capacity.qmd#thm-channel-coding), and codes that approach [capacity](channel-capacity.qmd#def-channel-capacity)
+The planned topics still to come are proofs of the [noisy-channel coding theorem](channel-capacity.qmd#thm-channel-coding),
+and [codes](source-coding.qmd#def-code) that approach [capacity](channel-capacity.qmd#def-channel-capacity).
 
 [Entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) and [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) are defined in
 [*Probability for Data Science*](https://morrison-lab.github.io/pds/entropy.html#sec-entropy);
@@ -87,9 +38,18 @@ Computational complexity has its own library,
 which relates the shortest description of a single string
 to [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), is covered there.
 
-## Where to read about the planned topics {.unnumbered}
+## Pages {.unnumbered}
 
-Stanford's information theory courses cover many of the planned topics above,
+```{r}
+#| label: page-list
+#| echo: false
+#| results: asis
+#| file: _subfiles/_home-page-list.R
+```
+
+## University courses on these topics {#where-to-read-about-the-planned-topics .unnumbered}
+
+Stanford's information theory courses cover many of the topics above, <!-- check-term-links: allow: information theory is the name of the field -->
 and they publish their course pages:
 
 - [EE 276, *Information Theory*](https://web.stanford.edu/class/ee276/)

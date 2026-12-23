@@ -1,5 +1,8 @@
 ---
 title: "Maximum entropy and exponential families"
+home-summary: |
+  the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) for a given [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
+  and its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
 format:
   html: default
   revealjs:

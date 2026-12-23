@@ -1,5 +1,8 @@
 ---
 title: "Mutual information and questions"
+home-summary: |
+  [mutual information](mutual-information.qmd#def-mutual-information), the [information gain](mutual-information.qmd#def-information-gain) of decision trees,
+  and how much a question can tell us
 format:
   html: default
   revealjs:

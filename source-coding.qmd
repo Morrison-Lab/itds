@@ -1,5 +1,8 @@
 ---
 title: "Source coding"
+home-summary: |
+  the source coding [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem), and [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) as the cost of coding
+  with a code built for the wrong source
 format:
   html: default
   revealjs:

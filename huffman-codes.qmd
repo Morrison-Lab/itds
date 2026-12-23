@@ -1,5 +1,7 @@
 ---
 title: "Huffman codes"
+home-summary: |
+  [prefix codes](huffman-codes.qmd#def-prefix-code), the [Huffman code](huffman-codes.qmd#def-huffman-code) and its optimality, and its length within one [bit](entropy.qmd#def-bit) of the entropy
 format:
   html: default
   revealjs:

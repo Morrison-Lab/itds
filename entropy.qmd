@@ -1,5 +1,7 @@
 ---
 title: "Surprisal and conditional entropy"
+home-summary: |
+  [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) and its units, and [joint](entropy.qmd#def-joint-entropy) and [conditional entropy](entropy.qmd#def-conditional-entropy)
 format:
   html:
     include-in-header: moved-anchors-entropy.html

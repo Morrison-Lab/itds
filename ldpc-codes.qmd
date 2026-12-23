@@ -1,5 +1,8 @@
 ---
 title: "Low-density parity-check codes"
+home-summary: |
+  codes whose checks each involve only a few positions,
+  and a decoder that flips one position at a time
 format:
   html: default
   revealjs:

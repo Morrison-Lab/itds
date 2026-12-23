@@ -1,5 +1,7 @@
 ---
 title: "Stream codes"
+home-summary: |
+  the [arithmetic code](stream-codes.qmd#def-arithmetic-code) and the [Lempel--Ziv code](stream-codes.qmd#def-lempel-ziv-code)
 format:
   html: default
   revealjs:
