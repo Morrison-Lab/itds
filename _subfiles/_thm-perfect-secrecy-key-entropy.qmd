@@ -13,7 +13,7 @@ $$\entropyf{K} \ge \entropyf{M}.$$ {#eq-thm-perfect-secrecy-key-entropy}
 
 By @def-perfect-secrecy, $\mutinfof{M}{C} = 0$,
 so $M$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
-and the equality case of [conditioning reduces entropy](entropy.qmd#cor-conditioning-reduces-entropy) gives the first step:
+and the equality case of [conditioning reduces entropy](mutual-information.qmd#cor-conditioning-reduces-entropy) gives the first step:
 
 $$\entropyf{M} = \entropyf{M \mid C}.$$ {#eq-thm-perfect-secrecy-key-entropy-2}
 
@@ -34,7 +34,7 @@ Subtract $\entropyf{C}$ from both sides:
 
 $$\entropyf{M \mid C} \le \entropyf{K \mid C}.$$ {#eq-thm-perfect-secrecy-key-entropy-5}
 
-By [conditioning reduces entropy](entropy.qmd#cor-conditioning-reduces-entropy) again, $\entropyf{K \mid C} \le \entropyf{K}$.
+By [conditioning reduces entropy](mutual-information.qmd#cor-conditioning-reduces-entropy) again, $\entropyf{K \mid C} \le \entropyf{K}$.
 Chain the three comparisons:
 
 $$\entropyf{M} = \entropyf{M \mid C} \le \entropyf{K \mid C} \le \entropyf{K}.$$ {#eq-thm-perfect-secrecy-key-entropy-6}

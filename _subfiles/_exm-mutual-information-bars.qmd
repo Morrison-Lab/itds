@@ -2,15 +2,15 @@
 #### Entropies of a noisy copy as bars
 
 Take the fair coin $X$ and its noisy copy $Y$
-from @exm-entropy-chain-rule-noisy-copy.
+from the [noisy-copy example](entropy.qmd#exm-entropy-chain-rule-noisy-copy).
 @fig-mutual-information-bars draws each [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) as a bar
-whose length is its value in [bits](#def-bit),
+whose length is its value in [bits](entropy.qmd#def-bit),
 adapting the bar diagram of the same entropies
 in MacKay's book [@mackay2003information, Figure 8.1].
-The bar for $\entropyf{X}$ starts at the left end of the bar for the [joint entropy](#def-joint-entropy) $\entropyf{X, Y}$,
+The bar for $\entropyf{X}$ starts at the left end of the bar for the [joint entropy](entropy.qmd#def-joint-entropy) $\entropyf{X, Y}$,
 and the bar for $\entropyf{Y}$ ends at its right end.
 The two bars overlap by the [mutual information](#def-mutual-information) $\mutinfof{X}{Y}$,
-and the parts outside the overlap are the [conditional entropies](#def-conditional-entropy)
+and the parts outside the overlap are the [conditional entropies](entropy.qmd#def-conditional-entropy)
 $\entropyf{X \mid Y}$ and $\entropyf{Y \mid X}$.
 
 ```{r}

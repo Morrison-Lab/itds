@@ -13,7 +13,7 @@ because $p$ can be any mass function.
 @thm-selection-gap-information is a case of theorem 6.3.2 of @duchi2026information.
 @russo2020data prove a more general form.
 @dwork2015reusable study [adaptive data analysis](#def-adaptive-analysis) and the reuse of a holdout set.
-A reply also contains less [information](entropy.qmd#def-mutual-information) about the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample)
+A reply also contains less [information](mutual-information.qmd#def-mutual-information) about the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample)
 if we add a [random](https://morrison-lab.github.io/pds/notation.html#def-random) number to it [@duchi2026information, section 6.3.3].
 
 :::

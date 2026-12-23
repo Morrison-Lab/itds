@@ -1,7 +1,7 @@
 ::: {#sol-reversed-text-information}
 
 @exr-forward-n-gram-conditional-entropy and @exr-backward-n-gram-conditional-entropy give each character away from the ends of the text
-the same [conditional entropy](#def-conditional-entropy) forward and backward,
+the same [conditional entropy](entropy.qmd#def-conditional-entropy) forward and backward,
 and @exr-reversed-text-total-entropy gives the whole text the same sum of conditional entropies forward and backward.
 So the reversed text carries no more information per character than the text read forward.
 The two games tie only on average:
@@ -14,7 +14,7 @@ because their guesses are worse,
 not because the text holds more information.
 A reader who guesses with a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $g$
 in place of the true [conditional probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) $f$
-spends $\crossentropyf{f}{g}$ [bits](#def-bit) per character on average,
+spends $\crossentropyf{f}{g}$ [bits](entropy.qmd#def-bit) per character on average,
 which exceeds $\entropyf{f}$ by $\kldivf{f}{g}$,
 by the [decomposition of cross-entropy](source-coding.qmd#thm-cross-entropy-decomposition).
 Years of reading forward make $g$ close to $f$ for forward guessing,

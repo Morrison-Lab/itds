@@ -54,7 +54,7 @@ $$ {#eq-entropy-one-value-average}
 The first [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) on the right is $0$,
 because $X$ has only the value $a$ there.
 At most $m - 1$ values have positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in the second,
-so it is [at most the logarithm](entropy.qmd#thm-entropy-at-most-log-values) of $m - 1$.
+so it is [at most the logarithm](mutual-information.qmd#thm-entropy-at-most-log-values) of $m - 1$.
 So
 
 $$

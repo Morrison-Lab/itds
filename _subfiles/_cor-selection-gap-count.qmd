@@ -20,7 +20,7 @@ $$ {#eq-selection-gap-entropy}
 
 ::: proof
 
-The [mutual information](entropy.qmd#def-mutual-information) is the [reduction in entropy](entropy.qmd#thm-mutual-information-reduction),
+The [mutual information](mutual-information.qmd#def-mutual-information) is the [reduction in entropy](mutual-information.qmd#thm-mutual-information-reduction),
 and the [conditional entropy](entropy.qmd#def-conditional-entropy) is not negative.
 So
 
@@ -29,7 +29,7 @@ $$
 $$ {#eq-selection-gap-entropy-proof}
 
 This [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) and @thm-selection-gap-information give @eq-selection-gap-entropy.
-The entropy of $J$ is [at most](entropy.qmd#thm-entropy-at-most-log-values) $\lnf{K}$ [nats](entropy.qmd#def-nat),
+The entropy of $J$ is [at most](mutual-information.qmd#thm-entropy-at-most-log-values) $\lnf{K}$ [nats](entropy.qmd#def-nat),
 which proves @eq-selection-gap-count.
 
 :::

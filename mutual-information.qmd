@@ -1,0 +1,187 @@
+---
+title: "Mutual information and questions"
+format:
+  html: default
+  revealjs:
+    output-file: mutual-information-slides.html
+  pdf:
+    output-file: mutual-information-handout.pdf
+  docx:
+    output-file: mutual-information.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [conditional entropy](entropy.qmd#def-conditional-entropy) is the uncertainty that is left
+in one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) once we know another.
+The uncertainty that is removed is the [mutual information](#def-mutual-information) of the two variables.
+It also tells us which questions are worth asking.
+
+# Mutual information {#sec-mutual-information}
+
+<!-- No slidebreak here: the heading shares its slide with the def-mutual-information div. -->
+
+{{< include ids/_subfiles/_def-mutual-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-mutual-information-symmetric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-mutual-information-reduction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-mutual-information-joint-minus-conditionals.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-entropy-sum-decomposition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-twice-mutual-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mutual-information-identities-noisy-copy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-mutual-information-venn.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mutual-information-bars.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-mutual-information-kl.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mutual-information-noisy-copy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-kl-divergence-nonnegative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-kl-divergence-nonnegative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-entropy-at-most-log-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-entropy-at-most-log-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-mutual-information-nonnegative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mutual-information-dependence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-conditioning-reduces-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-conditioning-reduces-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-mutual-information-kl.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-mutual-information-self.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mutual-information-self.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-information-gain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-information-gain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-information-gain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-information-gain.qmd >}}
+
+# Questions and answers {#sec-questions}
+
+<!-- No slidebreak here: the heading shares its slide with the def-question div. -->
+
+{{< include ids/_subfiles/_def-question.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-possible-answer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-question-partition-events.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-answer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-polar-question.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-question.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-not-question.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-not-polar-question.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-question-partition-source.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-question-types.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-answer-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-answer-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-question-information-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-sixty-three.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

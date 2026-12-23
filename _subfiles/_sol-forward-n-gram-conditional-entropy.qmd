@@ -6,7 +6,7 @@ and $p(x_a \mid x_c, \ldots, x_d)$ for $\P(X_a = x_a \mid X_c = x_c, \ldots, X_d
 Each value's subscript says which variable takes it.
 
 For values $x_1, \ldots, x_{t-1}$ with $p(x_1, \ldots, x_{t-1}) > 0$,
-@def-entropy-given-value makes $\entropyf{X_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1}}$
+The [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) [entropy given one value](entropy.qmd#def-entropy-given-value) makes $\entropyf{X_t \given X_1 = x_1, \ldots, X_{t-1} = x_{t-1}}$
 a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the [conditional probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) $p(\cdot \mid x_1, \ldots, x_{t-1})$ alone.
 The [$N$-gram model](#def-n-gram-model) makes that conditional probability mass function equal to $p(\cdot \mid x_{t-N+1}, \ldots, x_{t-1})$,
 so
@@ -28,15 +28,15 @@ $$
 \end{aligned}
 $$ {#eq-sol-forward-n-gram-conditional-entropy-2}
 
-The first line is @thm-conditional-entropy-average,
+The first line writes the [conditional entropy as an average](entropy.qmd#thm-conditional-entropy-average),
 with $(X_1, \ldots, X_{t-1})$ as the conditioning variable.
 The second line uses the display above.
 The third line sums over $x_1, \ldots, x_{t-N}$ first:
 the second factor of each term does not depend on them,
 and summing $p(x_1, \ldots, x_{t-1})$ over them gives the [marginal](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) $p(x_{t-N+1}, \ldots, x_{t-1})$.
-The fourth line is @thm-conditional-entropy-average again.
+The fourth line is the [average over conditions](entropy.qmd#thm-conditional-entropy-average) again.
 
-The two-variable [chain rule](#thm-entropy-chain-rule),
+The two-variable [chain rule](entropy.qmd#thm-entropy-chain-rule),
 with $(X_{t-N+1}, \ldots, X_{t-1})$ as its first variable and $X_t$ as its second,
 gives
 

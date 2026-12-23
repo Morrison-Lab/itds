@@ -15,12 +15,12 @@ $$\mutinfof{X}{A} = \entropyf{A}.$$ {#eq-thm-answer-information}
 
 Given $X=x$, the answer $A = a(X)$ equals $a(x)$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$,
 so $\P(A = a(x) \mid X = x) = 1$.
-Hence the [conditional surprisal](#def-conditional-surprisal) of the answer $a(x)$ given $x$ is $-\log 1 = 0$,
+Hence the [conditional surprisal](entropy.qmd#def-conditional-surprisal) of the answer $a(x)$ given $x$ is $-\log 1 = 0$,
 and its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) given $X=x$ is $0$:
 
 $$\entropyf{A \mid X=x} = 0.$$ {#eq-thm-answer-information-2}
 
-By @thm-conditional-entropy-average,
+The [average of the entropies given each value](entropy.qmd#thm-conditional-entropy-average) gives
 
 $$
 \begin{aligned}

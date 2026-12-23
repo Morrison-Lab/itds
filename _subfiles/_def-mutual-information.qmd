@@ -5,7 +5,7 @@ The **mutual information** between
 [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$
 with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 is the sum of their [marginal](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) entropies
-minus their [joint entropy](#def-joint-entropy):
+minus their [joint entropy](entropy.qmd#def-joint-entropy):
 
 $$\mutinfof{X}{Y} \eqdef \entropyf{X} + \entropyf{Y} - \entropyf{X, Y}.$$ {#eq-mutual-information}
 

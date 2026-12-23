@@ -21,7 +21,7 @@ the six [answers](#def-answer) spell the binary expansion of $X$:
 $X = 35$ gives $100011$.
 Given the answers so far, each next question splits the values still possible into two equal halves,
 so each answer has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$
-and carries $1$ [bit](#def-bit),
+and carries $1$ [bit](entropy.qmd#def-bit),
 the most that @cor-question-information-bound allows for a polar question.
 The six answers carry $6$ bits in all,
 which is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{X} = \log_2 64 = 6$ bits.

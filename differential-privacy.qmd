@@ -20,7 +20,7 @@ So an output that depends on the sample must be partly [random](https://morrison
 For the two [mechanisms](#def-mechanism) on this page,
 more privacy gives a less accurate result.
 Privacy also gives an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the outputs for two similar samples,
-and on the [information](entropy.qmd#def-mutual-information) that the output contains about the sample.
+and on the [information](mutual-information.qmd#def-mutual-information) that the output contains about the sample.
 So a [test](testing-two-distributions.qmd#def-two-distribution-test) that uses private replies needs more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
 All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
 so divergences are in [nats](entropy.qmd#def-nat).

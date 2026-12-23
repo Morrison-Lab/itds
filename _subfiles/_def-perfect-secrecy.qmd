@@ -9,7 +9,7 @@ The key and the ciphertext together determine the message.
 The cipher has **perfect secrecy**
 when the ciphertext tells an eavesdropper nothing about the message,
 that is,
-when $M$ and $C$ have zero [mutual information](entropy.qmd#def-mutual-information):
+when $M$ and $C$ have zero [mutual information](mutual-information.qmd#def-mutual-information):
 
 $$\mutinfof{M}{C} = 0.$$ {#eq-def-perfect-secrecy}
 

@@ -3,7 +3,7 @@
 <!-- no-figure: the example compares two numbers, with nothing to plot -->
 
 A coin toss $X$ has $k = 2$ values,
-so @thm-entropy-at-most-log-values gives $\entropyf{X} \le \log_2 2 = 1$ [bit](#def-bit).
+so @thm-entropy-at-most-log-values gives $\entropyf{X} \le \log_2 2 = 1$ [bit](entropy.qmd#def-bit).
 
 - A fair coin is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on its two values,
   so by the equality case of @thm-entropy-at-most-log-values

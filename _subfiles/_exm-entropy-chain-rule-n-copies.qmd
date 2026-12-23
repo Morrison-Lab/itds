@@ -7,7 +7,7 @@ Let $X_2$ be a noisy copy of $X_1$ that flips it with [probability](https://morr
 and let $X_3$ be a noisy copy of $X_2$ that flips it with probability $0.2$,
 independently of $X_1$ given $X_2$.
 The chunk builds the [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) of $(X_1, X_2, X_3)$
-and compares their [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), in [bits](#def-bit),
+and compares their [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), in [bits](entropy.qmd#def-bit),
 with the sum in @thm-entropy-chain-rule-n.
 
 ```{r}
@@ -32,7 +32,7 @@ h_sum <- 1 + h_coin + h_coin
 c(h_joint = h_joint, h_sum = h_sum)
 ```
 
-The first term of the sum is $\entropyf{X_1} = 1$ [bit](#def-bit).
+The first term of the sum is $\entropyf{X_1} = 1$ [bit](entropy.qmd#def-bit).
 Given $X_1$, the variable $X_2$ is a coin with flip probability $0.2$,
 and given $(X_1, X_2)$ the variable $X_3$ is the same kind of coin,
 so each of the other two terms is $`r round(h_coin, 3)`$ bits.

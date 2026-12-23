@@ -8,7 +8,7 @@
 In the setting of @def-selection-gap,
 let the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) take [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
 and let $S = (X_1, \ldots, X_{\nobs})$.
-If $J$ contains little [information](entropy.qmd#def-mutual-information) about the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $S$,
+If $J$ contains little [information](mutual-information.qmd#def-mutual-information) about the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) $S$,
 then the [selection gap](#def-selection-gap) is small:
 
 $$
@@ -35,7 +35,7 @@ $$ {#eq-selection-gap-change}
 
 We take the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of both sides over $S$.
 The mean of $\kldivf{p_S}{q}$ is $\mutinfof{J}{S}$,
-by the [formula for mutual information as a divergence](entropy.qmd#thm-mutual-information-kl).
+by the [formula for mutual information as a divergence](mutual-information.qmd#thm-mutual-information-kl).
 The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave),
 so by [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen)
 the mean of the last term is at most the logarithm of the mean:

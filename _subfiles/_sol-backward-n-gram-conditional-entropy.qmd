@@ -18,12 +18,12 @@ $$
 \end{aligned}
 $$ {#eq-sol-backward-n-gram-conditional-entropy}
 
-The first and fourth lines are @thm-conditional-entropy-average.
-The second line uses @exr-reversed-n-gram-model and @def-entropy-given-value.
+The first and fourth lines write the [conditional entropy as an average](entropy.qmd#thm-conditional-entropy-average).
+The second line uses @exr-reversed-n-gram-model and the [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) [entropy given one value](entropy.qmd#def-entropy-given-value).
 The third line sums over $x_{t+N}, \ldots, x_n$ first,
 which gives the [marginal](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) $p(x_{t+1}, \ldots, x_{t+N-1})$.
 
-The [chain rule](#thm-entropy-chain-rule), with $(X_{t+1}, \ldots, X_{t+N-1})$ as its first variable,
+The [chain rule](entropy.qmd#thm-entropy-chain-rule), with $(X_{t+1}, \ldots, X_{t+N-1})$ as its first variable,
 then gives
 
 $$

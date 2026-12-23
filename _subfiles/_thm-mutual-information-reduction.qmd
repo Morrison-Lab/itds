@@ -12,7 +12,7 @@ $$\mutinfof{X}{Y} = \entropyf{Y} - \entropyf{Y \mid X} = \entropyf{X} - \entropy
 
 ::: {.proof}
 
-Subtract $\entropyf{X}$ from both sides of the [chain rule](#thm-entropy-chain-rule):
+Subtract $\entropyf{X}$ from both sides of the [chain rule](entropy.qmd#thm-entropy-chain-rule):
 
 $$\entropyf{Y \mid X} = \entropyf{X, Y} - \entropyf{X}.$$ {#eq-mutual-information-reduction-2}
 
@@ -27,7 +27,7 @@ $$
 \end{aligned}
 $$ {#eq-mutual-information-reduction-3}
 
-The [chain rule](#thm-entropy-chain-rule) also gives $\entropyf{X \mid Y} = \entropyf{X, Y} - \entropyf{Y}$,
+The [chain rule](entropy.qmd#thm-entropy-chain-rule) also gives $\entropyf{X \mid Y} = \entropyf{X, Y} - \entropyf{Y}$,
 so exchanging $X$ and $Y$ in the aligned display above
 gives $\entropyf{X} - \entropyf{X \mid Y} = \mutinfof{X}{Y}$.
 

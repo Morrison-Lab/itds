@@ -1,10 +1,10 @@
 ::: {#sol-reversed-text-total-entropy}
 
-Listing the same variables in another order does not change their [joint entropy](#def-joint-entropy),
+Listing the same variables in another order does not change their [joint entropy](entropy.qmd#def-joint-entropy),
 because the reordered vector takes each reordered value with the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
-as in the proof of @cor-entropy-chain-rule-reversed.
+as in the proof of the [chain rule in the other order](entropy.qmd#cor-entropy-chain-rule-reversed).
 For the same reason,
-reordering the variables in a condition does not change a [conditional entropy](#def-conditional-entropy).
+reordering the variables in a condition does not change a [conditional entropy](entropy.qmd#def-conditional-entropy).
 The [chain rule](#thm-entropy-chain-rule-n), with the variables in their usual order, gives
 
 $$\entropyf{X_1, \ldots, X_n} = \sum_{t=1}^{n} \entropyf{X_t \mid X_1, \ldots, X_{t-1}}.$$ {#eq-sol-reversed-text-total-entropy}

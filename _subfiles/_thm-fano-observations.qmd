@@ -37,7 +37,7 @@ The first step is @lem-mutual-information-pairwise,
 applied to the [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) lists of $\nobs$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome),
 and the second is the [divergence of products](testing-two-distributions.qmd#thm-kl-divergence-n-fold).
 The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @cor-fano-uniform gets smaller
-as the [mutual information](entropy.qmd#def-mutual-information) grows,
+as the [mutual information](mutual-information.qmd#def-mutual-information) grows,
 so it still holds with $\nobs d$ in place of the mutual information.
 
 :::
