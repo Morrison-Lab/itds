@@ -1,0 +1,14 @@
+:::{#sol-first-flip}
+
+The decoder changes the digit for the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $\set{1, 3}$,
+which corrects the error.
+The [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of $H$ are the items,
+and the changed digit takes part in the checks for items $1$ and $3$ only,
+so those two checks are unsatisfied and the other two are not.
+
+The digit for $\set{1, 3}$ is joined to both unsatisfied checks.
+Every other pair holds at most one of the items $1$ and $3$,
+so its digit is joined to at most one of them.
+The [bit-flipping decoder](#def-bit-flipping-decoder) changes the digit with the largest count.
+
+:::

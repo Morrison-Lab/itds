@@ -1,0 +1,8 @@
+:::{#sol-parsing-one-letter}
+
+The [incremental parsing](#def-lempel-ziv-parsing) cuts the message into four phrases: $a$, $aa$, $aaa$, and $aaaa$.
+Each phrase is the shortest [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) that is not an earlier phrase,
+so each is one letter longer than the last.
+Together they use up the message, since $1 + 2 + 3 + 4 = 10$.
+
+:::

@@ -32,6 +32,14 @@ and shows that the model a [maximum likelihood estimate](https://morrison-lab.gi
 
 {{< include ids/_subfiles/_rem-maximum-likelihood-kl-divergence-loss.qmd >}}
 
+## Exercises {#sec-kl-divergence-exercises}
+
+{{< include ids/_subfiles/_exr-two-models-four-flips.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-two-models-four-flips.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

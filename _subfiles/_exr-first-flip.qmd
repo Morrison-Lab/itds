@@ -1,0 +1,9 @@
+:::{#exr-first-flip}
+#### The first flip
+
+The sender sends a codeword of the [code](#def-ldpc-code) in @exm-ldpc-code,
+and the channel changes only the digit for the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $\set{1, 3}$.
+
+Which digit does the [bit-flipping decoder](#def-bit-flipping-decoder) change first?
+
+:::

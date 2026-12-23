@@ -1,0 +1,8 @@
+:::{#exr-list-within-two}
+#### Codewords within distance two
+
+Take a [Reed--Solomon code](error-correcting-codes.qmd#def-reed-solomon-code) with length $n = 7$ and $k = 2$ message symbols.
+
+At most how many codewords lie within [Hamming distance](error-correcting-codes.qmd#def-hamming-distance) $2$ of a received word?
+
+:::

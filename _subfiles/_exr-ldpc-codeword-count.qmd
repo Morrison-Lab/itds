@@ -1,0 +1,8 @@
+:::{#exr-ldpc-codeword-count}
+#### Counting codewords
+
+A [$(3, 6)$-regular LDPC code](#def-ldpc-code) has length $1000$.
+
+At least how many codewords does it have?
+
+:::

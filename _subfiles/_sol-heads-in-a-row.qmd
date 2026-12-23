@@ -1,0 +1,21 @@
+:::{#sol-heads-in-a-row}
+
+The [minimum description length principle](#def-minimum-description-length) first chooses the second model after three flips.
+After $n$ heads, the [two-part description lengths](#def-two-part-description-length) in [bits](entropy.qmd#def-bit) are
+
+$$
+\begin{aligned}
+\text{fair coin}: \quad & 1 + n \log_2 2 = 1 + n, \\
+\text{second model}: \quad & 3 + n \log_2 \frac{1}{0.9} \approx 3 + 0.152 \, n.
+\end{aligned}
+$$ {#eq-sol-heads-in-a-row}
+
+The second is smaller when $1 + n > 3 + 0.152 \, n$,
+that is,
+when $n > 2 / 0.848 \approx 2.36$.
+After two heads the lengths are $3$ and about $3.30$ bits,
+so the principle keeps the fair coin.
+After three they are $4$ and about $3.46$ bits,
+so it chooses the second model.
+
+:::

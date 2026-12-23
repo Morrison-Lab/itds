@@ -1,0 +1,8 @@
+:::{#sol-ldpc-codeword-count}
+
+This [code](#def-ldpc-code) has at least $2^{500}$ codewords.
+By @thm-ldpc-rate its [rate](channel-capacity.qmd#def-code-rate) is at least $1 - 3/6 = 1/2$.
+A code with $2^k$ codewords of length $n$ has rate $k / n$,
+so here $k$ is at least $1000 / 2 = 500$.
+
+:::

@@ -54,6 +54,22 @@ each check involves only a few positions of the word.
 
 {{< include ids/_subfiles/_exm-bit-flipping-decoder.qmd >}}
 
+## Exercises {#sec-ldpc-codes-exercises}
+
+{{< include ids/_subfiles/_exr-ldpc-codeword-count.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-ldpc-codeword-count.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-first-flip.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-first-flip.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

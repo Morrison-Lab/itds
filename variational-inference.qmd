@@ -34,6 +34,14 @@ where closeness is measured by the [KL divergence](kl-divergence.qmd).
 
 {{< include ids/_subfiles/_rem-variational-inference-source.qmd >}}
 
+## Exercises {#sec-variational-inference-exercises}
+
+{{< include ids/_subfiles/_exr-elbo-gap.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-elbo-gap.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

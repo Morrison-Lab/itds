@@ -1,0 +1,18 @@
+:::{#sol-list-within-two}
+
+At most one codeword does.
+The [code](error-correcting-codes.qmd#def-reed-solomon-code) has [minimum distance](error-correcting-codes.qmd#def-hamming-distance) $n - k + 1 = 6$, by [the distance theorem](error-correcting-codes.qmd#thm-reed-solomon-distance).
+If two codewords were both within distance $2$ of the received word,
+they would be within distance $4$ of each other,
+which is less than $6$.
+
+@thm-reed-solomon-list-size gives a weaker answer here:
+
+$$\frac{\binom{7}{2}}{\binom{5}{2}} = \frac{21}{10} = 2.1,$$ {#eq-sol-list-within-two}
+
+so at most two codewords.
+The theorem gives the better answer at larger distances:
+within distance $4$, the [minimum distance](error-correcting-codes.qmd#def-hamming-distance) gives no such answer,
+and the theorem still allows at most $\binom{7}{2} / \binom{3}{2} = 7$ codewords.
+
+:::

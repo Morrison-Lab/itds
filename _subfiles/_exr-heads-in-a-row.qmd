@@ -1,0 +1,11 @@
+:::{#exr-heads-in-a-row}
+#### A run of heads
+
+A coin has two models.
+The fair coin has a codeword of $1$ [bit](entropy.qmd#def-bit),
+and a coin that lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$ has a codeword of $3$ bits.
+Every flip so far has landed heads.
+
+After how many flips does the [minimum description length principle](#def-minimum-description-length) first choose the second model?
+
+:::

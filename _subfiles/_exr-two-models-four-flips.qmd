@@ -1,0 +1,9 @@
+:::{#exr-two-models-four-flips}
+#### Two models for four flips
+
+A coin lands heads three times in four flips.
+One model gives heads [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$, and another gives it probability $0.9$.
+
+Which model has the smaller [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)?
+
+:::
