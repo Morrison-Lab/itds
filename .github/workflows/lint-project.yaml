@@ -17,6 +17,8 @@ jobs:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # `ids` is a self-referential symlink (`ids -> .`, see CLAUDE.md) that
       # lets include paths written as `ids/...` resolve when this repo
