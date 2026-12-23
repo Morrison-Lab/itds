@@ -124,6 +124,10 @@
     {
      "page": "proper-scoring-rules",
      "title": "Proper scoring rules and calibration"
+    },
+    {
+     "page": "feature-selection",
+     "title": "Feature selection"
     }
    ]
   }
@@ -1008,6 +1012,46 @@
    "title": "Few observations cannot tell many similar distributions apart",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "ids/feature-selection#def-forward-selection",
+   "site": "ids",
+   "page": "feature-selection",
+   "div": "def-forward-selection",
+   "kind": "def",
+   "title": "Forward selection by mutual information",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/feature-selection#def-plug-in-information",
+   "site": "ids",
+   "page": "feature-selection",
+   "div": "def-plug-in-information",
+   "kind": "def",
+   "title": "Plug-in estimate of mutual information",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/feature-selection#thm-information-feature-by-feature",
+   "site": "ids",
+   "page": "feature-selection",
+   "div": "thm-information-feature-by-feature",
+   "kind": "thm",
+   "title": "Each feature adds its conditional mutual information",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/feature-selection#thm-plug-in-too-high",
+   "site": "ids",
+   "page": "feature-selection",
+   "div": "thm-plug-in-too-high",
+   "kind": "thm",
+   "title": "The plug-in estimate is too high on average for independent variables",
+   "external": false,
+   "position": 3
   },
   {
    "id": "ids/gaussian-channel#def-gaussian-channel",
@@ -3380,6 +3424,16 @@
    "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function"
   },
   {
+   "id": "pds/loss-risk#def-prediction",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-prediction",
+   "kind": "def",
+   "title": "prediction",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-prediction"
+  },
+  {
    "id": "pds/loss-risk#def-risk",
    "site": "pds",
    "page": "loss-risk",
@@ -3458,6 +3512,16 @@
    "title": "probability",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
+  },
+  {
+   "id": "pds/probability-basics#def-random-choice",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-random-choice",
+   "kind": "def",
+   "title": "random choice",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice"
   },
   {
    "id": "pds/probability-basics#thm-total-prob",
@@ -3828,6 +3892,26 @@
    "title": "score",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-score"
+  },
+  {
+   "id": "sds/model-validation#def-data-set",
+   "site": "sds",
+   "page": "model-validation",
+   "div": "def-data-set",
+   "kind": "def",
+   "title": "data set",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-data-set"
+  },
+  {
+   "id": "sds/model-validation#def-feature",
+   "site": "sds",
+   "page": "model-validation",
+   "div": "def-feature",
+   "kind": "def",
+   "title": "feature",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-feature"
   },
   {
    "id": "sds/model-validation#def-noise",
@@ -5836,6 +5920,114 @@
   [
    "ids/fano-inequality#thm-fano-observations",
    "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/feature-selection#def-forward-selection",
+   "ids/chain-rules#def-conditional-mutual-information"
+  ],
+  [
+   "ids/feature-selection#def-forward-selection",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/feature-selection#def-forward-selection",
+   "pds/loss-risk#def-prediction"
+  ],
+  [
+   "ids/feature-selection#def-forward-selection",
+   "sds/model-validation#def-feature"
+  ],
+  [
+   "ids/feature-selection#def-plug-in-information",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/feature-selection#def-plug-in-information",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/feature-selection#def-plug-in-information",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/feature-selection#def-plug-in-information",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/feature-selection#def-plug-in-information",
+   "sds/exploratory-descriptive#def-sample-proportion"
+  ],
+  [
+   "ids/feature-selection#def-plug-in-information",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/feature-selection#thm-information-feature-by-feature",
+   "ids/chain-rules#def-conditional-mutual-information"
+  ],
+  [
+   "ids/feature-selection#thm-information-feature-by-feature",
+   "ids/chain-rules#thm-mutual-information-chain-rule"
+  ],
+  [
+   "ids/feature-selection#thm-information-feature-by-feature",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/feature-selection#thm-information-feature-by-feature",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/feature-selection#thm-information-feature-by-feature",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/feature-selection#thm-plug-in-too-high",
+   "ids/feature-selection#def-plug-in-information"
+  ],
+  [
+   "ids/feature-selection#thm-plug-in-too-high",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/feature-selection#thm-plug-in-too-high",
+   "ids/mutual-information#thm-mutual-information-nonnegative"
+  ],
+  [
+   "ids/feature-selection#thm-plug-in-too-high",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/feature-selection#thm-plug-in-too-high",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/feature-selection#thm-plug-in-too-high",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/feature-selection#thm-plug-in-too-high",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/feature-selection#thm-plug-in-too-high",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
+   "ids/feature-selection#thm-plug-in-too-high",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/feature-selection#thm-plug-in-too-high",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/feature-selection#thm-plug-in-too-high",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/feature-selection#thm-plug-in-too-high",
+   "sds/model-validation#def-data-set"
   ],
   [
    "ids/gaussian-channel#def-gaussian-channel",
