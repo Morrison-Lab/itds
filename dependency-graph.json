@@ -4385,7 +4385,7 @@
   ],
   [
    "ids/entropy#cor-question-information-bound",
-   "pds/random-variables#def-uniform"
+   "pds/random-variables#def-uniform-set"
   ],
   [
    "ids/entropy#cor-surprisal-discrete-nonnegative",
@@ -4941,7 +4941,7 @@
   ],
   [
    "ids/entropy#thm-entropy-at-most-log-values",
-   "pds/random-variables#def-uniform"
+   "pds/random-variables#def-uniform-set"
   ],
   [
    "ids/entropy#thm-entropy-chain-rule",
@@ -5453,7 +5453,7 @@
   ],
   [
    "ids/error-correcting-codes#thm-hadamard-local-decoding",
-   "pds/random-variables#def-uniform"
+   "pds/random-variables#def-uniform-set"
   ],
   [
    "ids/error-correcting-codes#thm-reed-solomon-distance",

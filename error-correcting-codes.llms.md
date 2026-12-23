@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 21:22:26 (PST)
+Last modified: 2026-12-23 05:02:36 (PST)
 
 An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and [Reed–Solomon codes](#def-reed-solomon-code), and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.
 
@@ -161,11 +161,11 @@ Complexity theory uses codes that can be decoded by reading only a few symbols o
 
 > **NOTE:**
 >
-> **Theorem 5 (Two-query decoding of the Hadamard code)** Let $w$ be a binary string of length $2^k$, with $w(a)$ its symbol at the position indexed by $a \in \mathbb{F}_{2}^k$, that differs from the [Hadamard codeword](#def-hadamard-code) of $x$ in at most a fraction $\delta$ of its positions. Fix $i \in {\mathopen{}\left\{1, \ldots, k\right\}\mathclose{}}$, and let $e_i$ have a 1 in position $i$ only. Choose $a \in \mathbb{F}_{2}^k$ [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) and output $w(a) + w(a + e_i) \pmod 2$. The output equals $x_i$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1 - 2\delta$.
+> **Theorem 5 (Two-query decoding of the Hadamard code)** Let $w$ be a binary string of length $2^k$, with $w(a)$ its symbol at the position indexed by $a \in \mathbb{F}_{2}^k$, that differs from the [Hadamard codeword](#def-hadamard-code) of $x$ in at most a fraction $\delta$ of its positions. Fix $i \in {\mathopen{}\left\{1, \ldots, k\right\}\mathclose{}}$, and let $e_i$ have a 1 in position $i$ only. Choose $a \in \mathbb{F}_{2}^k$ [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) and output $w(a) + w(a + e_i) \pmod 2$. The output equals $x_i$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1 - 2\delta$.
 
 > **NOTE:**
 >
-> *Proof*. Both $a$ and $a + e_i$ are [uniformly distributed](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on $\mathbb{F}_{2}^k$, so each of $w(a)$ and $w(a + e_i)$ is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $\delta$, and the chance that either is wrong is at most $2\delta$, so both are correct with probability at least $1 - 2\delta$. When both are correct, the output is
+> *Proof*. Both $a$ and $a + e_i$ are [uniformly distributed](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $\mathbb{F}_{2}^k$, so each of $w(a)$ and $w(a + e_i)$ is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $\delta$, and the chance that either is wrong is at most $2\delta$, so both are correct with probability at least $1 - 2\delta$. When both are correct, the output is
 >
 > $$x \cdot a + x \cdot \mathopen{}\left(a + e_i\right)\mathclose{} = x \cdot e_i = x_i, \tag{9}$$
 >

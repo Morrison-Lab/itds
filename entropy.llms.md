@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 21:22:26 (PST)
+Last modified: 2026-12-23 05:02:36 (PST)
 
 This page builds on the definitions of [entropy, cross-entropy and Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#sec-entropy) in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
@@ -262,7 +262,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 
 > **NOTE:**
 >
-> **Example 6 (One random decimal digit in hartleys, bits and nats)** Draw one decimal digit [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform), so each of $0, 1, \ldots, 9$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/10$. The digit $7$ has a [surprisal](#def-surprisal) of
+> **Example 6 (One random decimal digit in hartleys, bits and nats)** Draw one decimal digit [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set), so each of $0, 1, \ldots, 9$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/10$. The digit $7$ has a [surprisal](#def-surprisal) of
 >
 > $$\begin{aligned}
 > -\log_{10} \tfrac{1}{10} &= 1 \text{ hartley},\\
@@ -1133,7 +1133,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le \log_2 k, \tag{81}$$
 >
-> with equality exactly when $X$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on those $k$ values.
+> with equality exactly when $X$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on those $k$ values.
 
 > **NOTE:**
 >
@@ -1165,7 +1165,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > A coin toss $X$ has $k = 2$ values, so [Theorem 18](#thm-entropy-at-most-log-values) gives ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le \log_2 2 = 1$ [bit](#def-bit).
 >
-> - A fair coin is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on its two values, so by the equality case of [Theorem 18](#thm-entropy-at-most-log-values) its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) equals $\log_2 2 = 1$ bit.
+> - A fair coin is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on its two values, so by the equality case of [Theorem 18](#thm-entropy-at-most-log-values) its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) equals $\log_2 2 = 1$ bit.
 >
 > - A coin that lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/4$ has entropy below $1$ bit:
 >
@@ -1406,7 +1406,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Example 22 (Is the number at least 32?)**  
 >
-> Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on the [integers](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers) $0, 1, \ldots, 63$, so that $\mathcal{X}= \{0, 1, \ldots, 63\}$. The question “Is $X \ge 32$?” has two [possible answers](#def-possible-answer):
+> Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on the [integers](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers) $0, 1, \ldots, 63$, so that $\mathcal{X}= \{0, 1, \ldots, 63\}$. The question “Is $X \ge 32$?” has two [possible answers](#def-possible-answer):
 >
 > - “yes”, the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $\{32, 33, \ldots, 63\}$;
 > - “no”, the set $\{0, 1, \ldots, 31\}$.
@@ -1510,7 +1510,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > \end{aligned}
 > \tag{104}$$
 >
-> with equality exactly when $A$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on its $k$ values. A [polar question](#def-polar-question) has $k = 2$ possible answers, and $\log_2 2 = 1$.
+> with equality exactly when $A$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on its $k$ values. A [polar question](#def-polar-question) has $k = 2$ possible answers, and $\log_2 2 = 1$.
 
 > **NOTE:**
 >
