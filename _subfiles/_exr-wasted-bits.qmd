@@ -1,0 +1,10 @@
+:::{#exr-wasted-bits}
+#### Bits wasted by a code for another source
+
+Three [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) have [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(1/2, 1/4, 1/4)$.
+A [binary code](#def-code) built for the probabilities $(1/4, 1/4, 1/2)$ gives them codewords of lengths $(2, 2, 1)$.
+
+How many [bits](entropy.qmd#def-bit) per value does this [code](#def-code) waste,
+compared with a code whose lengths are the [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of the true probabilities?
+
+:::

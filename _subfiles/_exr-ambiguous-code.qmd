@@ -1,0 +1,8 @@
+:::{#exr-ambiguous-code}
+#### Three codewords
+
+A [binary code](#def-code) gives three values the codewords $0$, $01$, and $10$.
+
+Is it [uniquely decodable](#def-uniquely-decodable)?
+
+:::

@@ -1,0 +1,8 @@
+:::{#exr-distance-five}
+#### A code with minimum distance five
+
+A [block code](#def-block-code) has [minimum distance](#def-hamming-distance) $5$.
+
+How many changed symbols can a decoder always correct?
+
+:::

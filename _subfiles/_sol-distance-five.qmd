@@ -1,0 +1,13 @@
+:::{#sol-distance-five}
+
+Two.
+By @thm-distance-corrects-errors, decoding to the nearest codeword corrects every pattern of up to
+$\floor{(5 - 1)/2} = 2$ changed symbols.
+
+It cannot always correct three.
+Two codewords at the [minimum distance](#def-hamming-distance) differ in five positions,
+so changing three of those five in one codeword gives a [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) that is three positions from the word sent
+and only two from the other,
+and the decoder picks the wrong one.
+
+:::

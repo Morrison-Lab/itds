@@ -1,0 +1,31 @@
+:::{#sol-pad-used-twice}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- M, K and C are the message, key and ciphertext of @def-perfect-secrecy. -->
+
+The ciphertexts share $n$ [bits](entropy.qmd#def-bit) with the messages.
+Write $M_1$ and $M_2$ for the messages, $K$ for the key, and $C_1$ and $C_2$ for the ciphertexts.
+
+Given $K$, the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(C_1, C_2)$ takes each of its $2^{2n}$ values for exactly one pair of messages,
+so it is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on them whatever the key is.
+Its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is therefore $2n$ bits.
+
+Given both messages, $(C_1, C_2)$ takes a different value for each key,
+so its [conditional entropy](entropy.qmd#def-conditional-entropy) is the entropy of the key, $n$ bits.
+
+By [the entropy form of mutual information](mutual-information.qmd#thm-mutual-information-reduction),
+
+$$
+\begin{aligned}
+\mutinfof{(M_1, M_2)}{(C_1, C_2)}
+&= \entropyf{C_1, C_2} - \entropyf{C_1, C_2 \given M_1, M_2} \\
+&= 2n - n \\
+&= n.
+\end{aligned}
+$$ {#eq-sol-pad-used-twice}
+
+An eavesdropper can see where the bits come from:
+the key cancels in the exclusive or of the two ciphertexts,
+which leaves the exclusive or of the two messages.
+
+:::

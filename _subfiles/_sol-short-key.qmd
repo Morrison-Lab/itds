@@ -1,0 +1,8 @@
+:::{#sol-short-key}
+
+No, the key is too short for [perfect secrecy](#def-perfect-secrecy).
+The message has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\log_2 2^8 = 8$ [bits](entropy.qmd#def-bit).
+A key with at most $2^4$ values has entropy at most $\log_2 2^4 = 4$ bits.
+@thm-perfect-secrecy-key-entropy says that perfect secrecy needs a key with at least the entropy of the message.
+
+:::

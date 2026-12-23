@@ -1,0 +1,9 @@
+:::{#exr-short-key}
+#### A key shorter than the message
+
+A message is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on the $2^8$ [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of eight binary digits.
+The key is a string of four binary digits.
+
+Can the cipher have [perfect secrecy](#def-perfect-secrecy)?
+
+:::

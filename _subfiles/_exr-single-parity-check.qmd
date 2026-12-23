@@ -1,0 +1,8 @@
+:::{#exr-single-parity-check}
+#### One parity digit
+
+A [code](#def-block-code) sends three binary digits followed by their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) modulo $2$.
+
+What is its [minimum distance](#def-hamming-distance)?
+
+:::

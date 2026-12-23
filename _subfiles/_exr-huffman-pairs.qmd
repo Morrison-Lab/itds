@@ -1,0 +1,8 @@
+:::{#exr-huffman-pairs}
+#### Coding two values at a time
+
+A source emits [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) values, each $a$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$ and $b$ with probability $0.1$.
+
+How many [bits](entropy.qmd#def-bit) per value does a [Huffman code](#def-huffman-code) for [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of values use?
+
+:::

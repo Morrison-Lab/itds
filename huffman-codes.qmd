@@ -71,6 +71,30 @@ and how long such a code must be.
 
 {{< include ids/_subfiles/_exm-huffman-entropy-bound.qmd >}}
 
+## Exercises {#sec-huffman-codes-exercises}
+
+{{< include ids/_subfiles/_exr-kraft-four-lengths.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-kraft-four-lengths.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-huffman-by-hand.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-huffman-by-hand.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-huffman-pairs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-huffman-pairs.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

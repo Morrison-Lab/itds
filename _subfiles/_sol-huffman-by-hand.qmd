@@ -1,0 +1,20 @@
+:::{#sol-huffman-by-hand}
+
+As @def-huffman-code says, merge the two smallest numbers at each step:
+
+1. $0.15$ and $0.1$ merge into $0.25$.
+2. $0.25$ and the new $0.25$ merge into $0.5$.
+3. $0.5$ and the new $0.5$ merge into $1$.
+
+The value with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ joins in the last step only, so its codeword has one digit.
+The value with probability $0.25$ joins in the last two steps, so its codeword has two digits,
+and the other two values join in all three.
+One [Huffman code](#def-huffman-code) is $0$, $10$, $110$, $111$.
+Its [expected length](source-coding.qmd#def-expected-length) in [bits](entropy.qmd#def-bit) is
+
+$$0.5 \cdot 1 + 0.25 \cdot 2 + 0.15 \cdot 3 + 0.1 \cdot 3 = 1.75.$$ {#eq-sol-huffman-by-hand}
+
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is about $1.743$ bits,
+so the [code](source-coding.qmd#def-code) is within one bit of it, as @thm-huffman-entropy-bound promises.
+
+:::

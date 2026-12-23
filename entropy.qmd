@@ -244,6 +244,30 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 {{< include ids/_subfiles/_exm-entropy-chain-rule-noisy-copy.qmd >}}
 
+## Exercises {#sec-entropy-exercises}
+
+{{< include ids/_subfiles/_exr-surprisal-ace-of-hearts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-surprisal-ace-of-hearts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-perplexity-three-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-perplexity-three-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-conditional-entropy-parity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-conditional-entropy-parity.qmd >}}
+
 ## Further pages {#sec-entropy-further-pages}
 
 <!-- no-figure: a pointer to other pages -->

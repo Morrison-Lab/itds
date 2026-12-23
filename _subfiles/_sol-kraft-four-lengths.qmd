@@ -1,0 +1,8 @@
+:::{#sol-kraft-four-lengths}
+
+No [prefix code](#def-prefix-code) has these lengths.
+By @thm-kraft-inequality the sum below would have to be at most $1$, and it is not:
+
+$$2^{-1} + 2^{-2} + 2^{-2} + 2^{-3} = \tfrac{9}{8} > 1.$$ {#eq-sol-kraft-four-lengths}
+
+:::
