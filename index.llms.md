@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 05:02:36 (PST)
+Last modified: 2026-12-23 05:22:08 (PST)
 
 ## Welcome
 
@@ -37,13 +37,13 @@ The planned topics still to come are:
 
 ## Where to read about the planned topics
 
-Stanford’s information theory courses cover many of the planned topics above, and they published their course pages. Since December 2026, Stanford has answered “Access forbidden” for the EE 276 and EE 377 pages, so those links go to copies in the Internet Archive’s Wayback Machine:
+Stanford’s information theory courses cover many of the planned topics above, and they publish their course pages:
 
-- [EE 276, *Information Theory*](https://web.archive.org/web/20260518022038/https://web.stanford.edu/class/ee276/) (Tsachy Weissman) covers [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [mutual information](entropy.llms.md#def-mutual-information), the asymptotic equipartition property, [prefix codes](huffman-codes.llms.md#def-prefix-code) and [Huffman codes](huffman-codes.llms.md#def-huffman-code), [channel capacity](channel-capacity.llms.md#def-channel-capacity) and the [channel coding theorem](channel-capacity.llms.md#thm-channel-coding), and lossy compression. Its [reading page](https://web.archive.org/web/20260518022057/https://web.stanford.edu/class/ee276/reading.html) lists books and the founding papers of the field.
+- [EE 276, *Information Theory*](https://web.stanford.edu/class/ee276/) (Tsachy Weissman) covers [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [mutual information](entropy.llms.md#def-mutual-information), the asymptotic equipartition property, [prefix codes](huffman-codes.llms.md#def-prefix-code) and [Huffman codes](huffman-codes.llms.md#def-huffman-code), [channel capacity](channel-capacity.llms.md#def-channel-capacity) and the [channel coding theorem](channel-capacity.llms.md#thm-channel-coding), and lossy compression. Its [reading page](https://web.stanford.edu/class/ee276/reading.html) lists books and the founding papers of the field.
 
 - [EE 274, *Data Compression, Theory and Applications*](https://stanforddatacompressionclass.github.io/Fall22/) covers entropy coding and how tools such as gzip and bzip2 work, then lossy coding of pictures and video.
 
-- [Stats 311/EE 377, *Information Theory and Statistics*](https://web.archive.org/web/20260918172005/https://web.stanford.edu/class/ee377/) (John Duchi) applies these tools to statistics and machine learning. It covers:
+- [Stats 311/EE 377, *Information Theory and Statistics*](https://web.stanford.edu/class/ee377/) (John Duchi) applies these tools to statistics and machine learning. It covers:
 
   - [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and other [divergences](https://morrison-lab.github.io/pds/entropy.html#def-divergence)
   - the [data processing inequality](entropy.llms.md#thm-data-processing-inequality)
@@ -52,7 +52,7 @@ Stanford’s information theory courses cover many of the planned topics above, 
   - [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on [estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error), by the methods of Le Cam, Fano and Assouad
   - proper [loss functions](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) and calibration
 
-  Its textbook, Duchi’s *Information Theory, Learning, and Statistics*, is a draft that Cambridge University Press let him keep free online before publication, as the course’s [book page](https://web.archive.org/web/20260519064218/https://web.stanford.edu/class/ee377/book.html) explains. Stanford now forbids access to that draft too, and as of 2026-12-18 the Wayback Machine has no copy of it. An earlier version, Duchi’s *Lecture Notes on Statistics and Information Theory* (2023), is still [online at the course’s site](https://web.stanford.edu/class/stats311/lecture-notes.pdf).
+  Its textbook, Duchi’s *Information Theory, Learning, and Statistics*, is a draft that Cambridge University Press lets him keep [free online](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf) before publication, as the course’s [book page](https://web.stanford.edu/class/ee377/book.html) explains. An earlier version, Duchi’s *Lecture Notes on Statistics and Information Theory* (2023), is still [online at the course’s site](https://web.stanford.edu/class/stats311/lecture-notes.pdf).
 
 The courses’ own notes, slides and textbook draft carry no license, so these notes link to them and do not reuse their text.
 
