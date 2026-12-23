@@ -9,7 +9,7 @@ behave differently from their counterparts for a [discrete random variable](http
 
 - **Sign.**
   A density can exceed $1$,
-  so the [surprisal](#def-surprisal) $\surprisalf{x}$ and the differential entropy can fall below $0$,
+  so the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) $\surprisalf{x}$ and the differential entropy can fall below $0$,
   as in the
   [uniform example](https://morrison-lab.github.io/pds/entropy.html#exm-entropy-uniform)
   [@cover2006elements, section 8.1].

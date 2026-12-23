@@ -13,7 +13,7 @@ exactly when it is a [maximum likelihood estimate](https://morrison-lab.github.i
 
 Every model has the first part $\codelen_0$,
 so the models differ only in the second part $\surprisalunderf{p_j}{\vx}$.
-The [surprisal](entropy.qmd#def-surprisal) $\log_2 \frac{1}{u}$ decreases
+The [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) $\log_2 \frac{1}{u}$ decreases
 as the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $u$ increases.
 So the second part is smallest for the model with the largest $p_j(\vx)$,
 which is a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).

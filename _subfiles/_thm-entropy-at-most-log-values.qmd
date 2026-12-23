@@ -19,7 +19,7 @@ with equality exactly when $X$ is [uniform](https://morrison-lab.github.io/pds/r
 Let $p$ be the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $X$,
 and let $q$ be the uniform probability mass function on the $k$ values $x$ with $p(x) > 0$,
 so $q(x) = 1/k$ at each of them.
-The [surprisal](#def-surprisal) measured by $q$ is then the same at every one of those values:
+The [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) measured by $q$ is then the same at every one of those values:
 
 $$
 \begin{aligned}

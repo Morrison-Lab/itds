@@ -47,7 +47,7 @@ The final slice has width $`r width`$,
 which is the product $0.5 \times 0.2 \times 0.3 \times 0.5$ of the probabilities of the four values.
 The codeword is $`r codeword`$,
 with $`r n_digits`$ digits,
-which is the message's [surprisal](entropy.qmd#def-surprisal) of $`r round(surprisal, 3)`$ [bits](entropy.qmd#def-bit) rounded up to a whole number,
+which is the message's [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $`r round(surprisal, 3)`$ [bits](entropy.qmd#def-bit) rounded up to a whole number,
 plus one.
 
 :::
