@@ -1,0 +1,28 @@
+:::{#sol-min-entropy-independent}
+
+Let $x^*$ be a most probable value of $X$,
+and let $y^*$ be a most probable value of $Y$.
+[For all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) values $x$ and $y$,
+
+$$
+\ba
+\Pf{X = x, Y = y}
+&= \Pf{X = x} \, \Pf{Y = y} && \text{(independence)} \\
+&\le \Pf{X = x^*} \, \Pf{Y = y^*}. && \text{(largest of each factor)}
+\ea
+$$ {#eq-sol-min-entropy-independent}
+
+The values $x = x^*$ and $y = y^*$ give equality,
+so the right side is the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of any pair.
+Put it into the definition of [min-entropy](#def-min-entropy):
+
+$$
+\ba
+\renyientropyf{\infty}{X, Y}
+&= -\log \sb{\Pf{X = x^*} \, \Pf{Y = y^*}} && \text{(largest probability of a pair)} \\
+&= -\log \Pf{X = x^*} - \log \Pf{Y = y^*} && \text{(logarithm of a product)} \\
+&= \renyientropyf{\infty}{X} + \renyientropyf{\infty}{Y}. && \text{(definition of min-entropy)}
+\ea
+$$ {#eq-sol-min-entropy-independent-2}
+
+:::

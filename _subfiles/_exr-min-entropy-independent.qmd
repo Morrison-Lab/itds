@@ -1,0 +1,10 @@
+:::{#exr-min-entropy-independent}
+#### Min-entropies of independent variables add
+
+Let $X$ and $Y$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv).
+
+Show that the [min-entropy](#def-min-entropy) of the pair is the sum of their min-entropies:
+
+$$\renyientropyf{\infty}{X, Y} = \renyientropyf{\infty}{X} + \renyientropyf{\infty}{Y}.$$ {#eq-exr-min-entropy-independent}
+
+:::
