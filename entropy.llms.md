@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:58:27 (PST)
+Last modified: 2026-12-23 07:51:48 (PST)
 
 This page builds on the definitions of [entropy, cross-entropy and Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#sec-entropy) in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
@@ -106,23 +106,92 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 
 > **NOTE:**
 >
-> **Definition 2 (Bit (shannon))** A **bit**, also called a **shannon** (symbol Sh) ([International Electrotechnical Commission 2008](#ref-iec80000132008)), is the unit of information when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [surprisal](#def-surprisal), and in every quantity built from it, has base $2$.
+> **Proposition 1 (Surprisal is 1 exactly when the probability is one over the base)**  
 >
-> One bit is the surprisal of a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$: for a value $x$ of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$,
+> Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), and let $x$ be a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $X$ with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\mathbb{P}(X= x)$. Let the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) have a base $b$ greater than $1$. Then the surprisal of $x$ is $1$ exactly when $x$ has probability $1/b$:
 >
-> $$\begin{aligned}
-> {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = 1 \text{ bit}
-> &\iff \log_2 {\mathbb{r}\mathopen{}\left(x\right)\mathclose{}} = 1\\
-> &\iff {\mathbb{r}\mathopen{}\left(x\right)\mathclose{}} = 2\\
-> &\iff \mathbb{P}(X=x) = \tfrac{1}{2}.
+> $$\mathopen{}\left({\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = 1\right)\mathclose{} \iff \mathopen{}\left(\mathbb{P}(X= x) = \frac{1}{b}\right)\mathclose{}. \tag{5}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \mathopen{}\left({\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = 1\right)\mathclose{}
+> &\iff \mathopen{}\left(\log_b {\mathbb{r}\mathopen{}\left(x\right)\mathclose{}} = 1\right)\mathclose{} && \text{(surprisal is the logarithm of the rarity)} \\
+> &\iff \mathopen{}\left({\mathbb{r}\mathopen{}\left(x\right)\mathclose{}} = b\right)\mathclose{} && \text{(definition of the logarithm)} \\
+> &\iff \mathopen{}\left(\mathbb{P}(X= x) = \frac{1}{b}\right)\mathclose{}. && \text{(definition of rarity)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
+>
+> The first line is [Theorem 1](#thm-surprisal-log-rarity), and the last holds because [rarity](#def-rarity) is one over the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+
+> **NOTE:**
+>
+> **Example 2 (Three bases for the logarithm)** One toss of a fair coin gives each side [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$, one roll of a fair die gives each face probability $1/6$, and one decimal digit drawn [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) takes each value with probability $1/10$. By [Proposition 1](#prp-surprisal-one-unit), each [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) of the coin, the die, and the digit has [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) $1$ when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) has base $2$, $6$, and $10$, in that order. [Figure 1](#fig-surprisal-one-unit) marks the three probabilities, each on the curve for its base.
+>
+> Show code
+>
+> ``` downlit
+> bases <- c(2, 6, 10)
+> value_prob <- seq(0.01, 1, length.out = 400)
+> surprisal_curves <- vapply(
+>   X = bases,
+>   FUN = function(base) -log(x = value_prob, base = base),
+>   FUN.VALUE = numeric(length(value_prob))
+> )
+> base_colors <- c("#0072B2", "#E69F00", "#009E73")
+> old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+> matplot(
+>   x = value_prob,
+>   y = surprisal_curves,
+>   type = "l",
+>   lty = 1:3,
+>   lwd = 2.5,
+>   col = base_colors,
+>   ylim = c(0, 5),
+>   bty = "l",
+>   xlab = "Probability of the value",
+>   ylab = "Surprisal"
+> )
+> abline(h = 1, lty = 2, col = "gray50")
+> points(x = 1 / bases, y = rep(1, 3), pch = 19, col = base_colors)
+> legend(
+>   x = "top",
+>   inset = c(0, -0.16),
+>   xpd = TRUE,
+>   horiz = TRUE,
+>   bty = "n",
+>   lty = 1:3,
+>   lwd = 2.5,
+>   col = base_colors,
+>   legend = paste("base", bases)
+> )
+> ```
+>
+> Show code
+>
+> ``` downlit
+> par(old_par)
+> ```
+>
+> [![Line chart of surprisal against probability for logarithms with base 2, 6 and 10. Each curve falls steeply near probability 0 and reaches 0 at probability 1. The base 2 curve is the highest and the base 10 curve is the lowest. A dashed horizontal line at surprisal 1 meets the curves at probabilities one half, one sixth and one tenth.](entropy_files/figure-html/surprisal-one-unit-1.svg)](entropy_files/figure-html/surprisal-one-unit-1.svg "Figure 1: Surprisal of a value for three bases, with a dot where each curve reaches 1.")
+>
+> Figure 1: [Surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) for three bases, with a dot where each curve reaches $1$.
+
+> **NOTE:**
+>
+> **Definition 2 (Bit (shannon))** A **bit**, also called a **shannon** (symbol Sh) ([International Electrotechnical Commission 2008](#ref-iec80000132008)), is the unit of information when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), and in every quantity built from it, has base $2$.
+>
+> For a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$, with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\mathbb{P}(X= x)$, the surprisal in bits is
+>
+> $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log_2 \mathbb{P}(X= x). \tag{7}$$
+>
+> By [Proposition 1](#prp-surprisal-one-unit), one bit is the surprisal of a value with probability $1/2$.
 >
 > In words, a bit is the surprisal of the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) of one trial whose two [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) are equally likely, such as one toss of a fair coin.
 
 > **NOTE:**
 >
-> **Example 2 (Surprisal and rarity of a value with probability one quarter)** Take a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/4$:
+> **Example 3 (Surprisal and rarity of a value with probability one quarter)** Take a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/4$:
 >
 > Show code
 >
@@ -140,15 +209,15 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Corollary 1 (Surprisal of a discrete value is nonnegative)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), and let $x$ be a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $X$ with $\mathbb{P}(X=x) > 0$. Then the [rarity](#def-rarity) of $x$ is at least $1$, with equality exactly when $\mathbb{P}(X=x) = 1$, and the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) satisfies
 >
-> $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \ge 0. \tag{6}$$
+> $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \ge 0. \tag{8}$$
 
 > **NOTE:**
 >
-> *Proof*. Since $0 < \mathbb{P}(X=x) \le 1$, the [rarity](#def-rarity) ${\mathbb{r}\mathopen{}\left(x\right)\mathclose{}} = 1 / \mathbb{P}(X=x)$ is at least $1$, with equality exactly when $\mathbb{P}(X=x) = 1$. The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is increasing, and ${\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0$, so by the definition of [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), ${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} \ge 0$.
+> *Proof*. Since $0 < \mathbb{P}(X=x) \le 1$, the [rarity](#def-rarity) ${\mathbb{r}\mathopen{}\left(x\right)\mathclose{}} = 1 / \mathbb{P}(X=x)$ is at least $1$, with equality exactly when $\mathbb{P}(X=x) = 1$. The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is increasing, and it is zero at one. So by [Theorem 1](#thm-surprisal-log-rarity), the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) is ${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} \ge 0$.
 
 > **NOTE:**
 >
-> **Example 3 (Counting bits with fair coins)** One toss of a fair coin has $2$ equally likely [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome), and one binary digit is enough to record which one happened. Two tosses have $4$ outcomes, and two binary digits record them. In general, $k$ tosses have $n = 2^k$ equally likely outcomes, and $k = \log_2 n$ binary digits record them.
+> **Example 4 (Counting bits with fair coins)** One toss of a fair coin has $2$ equally likely [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome), and one binary digit is enough to record which one happened. Two tosses have $4$ outcomes, and two binary digits record them. In general, $k$ tosses have $n = 2^k$ equally likely outcomes, and $k = \log_2 n$ binary digits record them.
 >
 > Each of those $n$ outcomes has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p = 1/n$, so
 >
@@ -158,7 +227,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= \log_2 \frac{1}{p} \\
 > &= -\log_2 p,
 > \end{aligned}
-> \tag{7}$$
+> \tag{9}$$
 >
 > which, by the [definition of surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), is the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of any one of them, in [bits](#def-bit).
 >
@@ -169,19 +238,19 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= -\log_2 2^{-10} \\
 > &= 10 \text{ bits}.
 > \end{aligned}
-> \tag{8}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
 > **Theorem 2 (Surprisal as a logarithm to base one half)** For a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ with $\mathbb{P}(X=x) > 0$, the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) in [bits](#def-bit) is
 >
-> $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = \log_{1/2} \mathbb{P}(X=x). \tag{9}$$
+> $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = \log_{1/2} \mathbb{P}(X=x). \tag{11}$$
 
 > **NOTE:**
 >
 > *Proof*. Write $p = \mathbb{P}(X=x)$. The [change of base formula](https://morrison-lab.github.io/mds/algebra-exponentials.html#rem-logarithm-formula) gives
 >
-> $$\log_b y = \frac{{\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}}}{{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}} \tag{10}$$
+> $$\log_b y = \frac{{\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}}}{{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}} \tag{12}$$
 >
 > for $y > 0$ and $b > 0$ with $b \ne 1$. With $b = 1/2$ and $y = p$,
 >
@@ -193,13 +262,13 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= -\log_2 p \\
 > &= {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}.
 > \end{aligned}
-> \tag{11}$$
+> \tag{13}$$
 >
 > The step from the third to the fourth line is the change of base formula with $b = 2$, and the last step is the [definition of surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal).
 
 > **NOTE:**
 >
-> **Example 4 (Halvings of certainty for a loaded coin)**  
+> **Example 5 (Halvings of certainty for a loaded coin)**  
 >
 > A coin lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$. The chunk computes the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of heads in two ways: as $-\log_2 0.2$, and as $\log_{1/2} 0.2$.
 >
@@ -221,20 +290,17 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 
 > **NOTE:**
 >
-> **Definition 3 (Nat)** A **nat** is the unit of information when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [surprisal](#def-surprisal), and in every quantity built from it, is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+> **Definition 3 (Nat)** A **nat** is the unit of information when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), and in every quantity built from it, is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 >
-> One nat is the surprisal of a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/\text{e}$: for a value $x$ of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$,
+> For a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$, with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\mathbb{P}(X= x)$, the surprisal in nats is
 >
-> $$\begin{aligned}
-> {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = 1 \text{ nat}
-> &\iff -\ln \mathbb{P}(X=x) = 1\\
-> &\iff \mathbb{P}(X=x) = \text{e}^{-1} = 1/\text{e}\approx 0.368.
-> \end{aligned}
-> \tag{12}$$
+> $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\ln \mathbb{P}(X= x). \tag{14}$$
+>
+> By [Proposition 1](#prp-surprisal-one-unit), one nat is the surprisal of a value with probability $1/\text{e}$, about $0.368$.
 
 > **NOTE:**
 >
-> **Example 5 (One fair coin toss in nats)** By [Example 3](#exm-surprisal-coins) with $k = 1$, one toss of a fair coin landing heads has a [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $1$ [bit](#def-bit). In [nats](#def-nat), the same [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) has a surprisal of
+> **Example 6 (One fair coin toss in nats)** By [Example 4](#exm-surprisal-coins) with $k = 1$, one toss of a fair coin landing heads has a [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $1$ [bit](#def-bit). In [nats](#def-nat), the same [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) has a surprisal of
 >
 > $$\begin{aligned}
 > {\mathbb{s}\mathopen{}\left(\text{heads}\right)\mathclose{}}
@@ -242,34 +308,30 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= \ln 2 \\
 > &\approx 0.693 \text{ nats}.
 > \end{aligned}
-> \tag{13}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
-> **Definition 4 (Hartley (ban, dit))** A **hartley** (symbol Hart) ([International Electrotechnical Commission 2008](#ref-iec80000132008)), also called a **ban** or a **dit** (decimal digit), is the unit of information when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [surprisal](#def-surprisal), and in every quantity built from it, has base $10$.
+> **Definition 4 (Hartley (ban, dit))** A **hartley** (symbol Hart) ([International Electrotechnical Commission 2008](#ref-iec80000132008)), also called a **ban** or a **dit** (decimal digit), is the unit of information when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), and in every quantity built from it, has base $10$.
 >
-> One hartley is the surprisal of a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/10$: for a value $x$ of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$,
+> For a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$, with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\mathbb{P}(X= x)$, the surprisal in hartleys is
 >
-> $$\begin{aligned}
-> {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = 1 \text{ hartley}
-> &\iff \log_{10} {\mathbb{r}\mathopen{}\left(x\right)\mathclose{}} = 1\\
-> &\iff {\mathbb{r}\mathopen{}\left(x\right)\mathclose{}} = 10\\
-> &\iff \mathbb{P}(X=x) = \tfrac{1}{10}.
-> \end{aligned}
-> \tag{14}$$
+> $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log_{10} \mathbb{P}(X= x). \tag{16}$$
 >
-> In words, a hartley is the surprisal of the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) of one trial whose ten [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) are equally likely, such as one decimal digit drawn [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform).
+> By [Proposition 1](#prp-surprisal-one-unit), one hartley is the surprisal of a value with probability $1/10$.
+>
+> In words, a hartley is the surprisal of the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) of one trial whose ten [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) are equally likely, such as one decimal digit drawn [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set).
 
 > **NOTE:**
 >
-> **Example 6 (One random decimal digit in hartleys, bits and nats)** Draw one decimal digit [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set), so each of $0, 1, \ldots, 9$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/10$. The digit $7$ has a [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of
+> **Example 7 (One random decimal digit in hartleys, bits and nats)** Draw one decimal digit [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set), so each of $0, 1, \ldots, 9$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/10$. The digit $7$ has a [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of
 >
 > $$\begin{aligned}
 > -\log_{10} \tfrac{1}{10} &= 1 \text{ hartley},\\
 > -\log_2 \tfrac{1}{10} &= \log_2 10 \approx 3.322 \text{ bits},\\
 > -\ln \tfrac{1}{10} &= \ln 10 \approx 2.303 \text{ nats}.
 > \end{aligned}
-> \tag{15}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -280,9 +342,9 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= \frac{-\ln p}{\ln 2}\\
 > &\approx 1.443 \times (-\ln p).
 > \end{aligned}
-> \tag{16}$$
+> \tag{18}$$
 >
-> So a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with a [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $1$ [nat](#def-nat) has a surprisal of $1 / \ln 2 \approx 1.443$ [bits](#def-bit), and the $\ln 2 \approx 0.693$ [nats](#def-nat) of [Example 5](#exm-coin-nats) are exactly $\ln 2 / \ln 2 = 1$ [bit](#def-bit).
+> So a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with a [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $1$ [nat](#def-nat) has a surprisal of $1 / \ln 2 \approx 1.443$ [bits](#def-bit), and the $\ln 2 \approx 0.693$ [nats](#def-nat) of [Example 6](#exm-coin-nats) are exactly $\ln 2 / \ln 2 = 1$ [bit](#def-bit).
 >
 > The same rule converts to and from [hartleys](#def-hartley): a surprisal of $s$ nats is $s / \ln 10$ hartleys, and a surprisal of $s$ bits is $s \cdot\log_{10} 2$ hartleys. So
 >
@@ -290,7 +352,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > - $1$ nat $= 1 / \ln 2 \approx 1.443$ bits $= 1 / \ln 10 \approx 0.434$ hartleys,
 > - $1$ bit $= \ln 2 \approx 0.693$ nats $= \log_{10} 2 \approx 0.301$ hartleys,
 >
-> as [Example 6](#exm-digit-hartleys) shows for one decimal digit.
+> as [Example 7](#exm-digit-hartleys) shows for one decimal digit.
 >
 > A bit as a unit of information is not the same thing as a bit as a binary digit. The name [shannon](#def-bit) refers only to the unit of information, so it avoids this ambiguity. A binary digit whose two values are equally likely has a surprisal of exactly $1$ bit, whichever value it takes. A binary digit that is $0$ nine times in ten does not: the value $0$ has a surprisal of $-\log_2 0.9 \approx 0.152$ bits, and the value $1$ has a surprisal of $-\log_2 0.1 \approx 3.322$ bits.
 
@@ -302,7 +364,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Theorem 3 (Surprisal of a continuous value is the logarithm of the rarity)** Let $X$ be a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{p}$, and let $x$ be a value with $\mathbb{p}(x) > 0$. Then the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $x$ is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of its [rarity](#def-rarity):
 >
-> $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. \tag{17}$$
+> $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. \tag{19}$$
 
 > **NOTE:**
 >
@@ -312,7 +374,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= {\operatorname{log}\mathopen{}\left\{\frac{1}{\mathbb{p}(x)}\right\}\mathclose{}} && \text{(logarithm of a reciprocal)} \\
 > &= {\operatorname{log}\mathopen{}\left\{{\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. && \text{(definition of rarity)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
@@ -343,7 +405,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \\
 > &= {\mathbb{E}\mathopen{}\left[{\operatorname{log}\mathopen{}\left\{{\mathbb{r}\mathopen{}\left(X\right)\mathclose{}}\right\}\mathclose{}}\right]\mathclose{}}.
 > \end{aligned}
-> \tag{19}$$
+> \tag{21}$$
 >
 > The second line is the [definition of surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), and the third is [Theorem 1](#thm-surprisal-log-rarity), so the entropy is also the expectation of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [rarity](#def-rarity).
 >
@@ -353,7 +415,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Definition 5 (Perplexity)** The **perplexity** of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), with the same base as the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in the entropy:
 >
-> $${\mathrm{PP}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}b^{{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}}. \tag{20}$$
+> $${\mathrm{PP}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}b^{{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}}. \tag{22}$$
 >
 > With base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), ${\mathrm{PP}\mathopen{}\left(X\right)\mathclose{}} = 2^{{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}}$ with ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ in [bits](#def-bit). With [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), ${\mathrm{PP}\mathopen{}\left(X\right)\mathclose{}} = \text{e}^{{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}}$ with ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ in [nats](#def-nat). The two give the same value.
 
@@ -361,7 +423,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Theorem 4 (Perplexity is the probability-weighted geometric mean of the rarities)** For a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$, the [perplexity](#def-perplexity) is a weighted geometric mean of the [rarities](#def-rarity), each raised to its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). Take $x$ over the values with $\mathbb{P}(X=x) > 0$. Then
 >
-> $${\mathrm{PP}\mathopen{}\left(X\right)\mathclose{}} = \prod_x {\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}^{\mathbb{P}(X=x)}. \tag{21}$$
+> $${\mathrm{PP}\mathopen{}\left(X\right)\mathclose{}} = \prod_x {\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}^{\mathbb{P}(X=x)}. \tag{23}$$
 
 > **NOTE:**
 >
@@ -378,17 +440,17 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= \prod_x {\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}^{\mathbb{P}(X=x)}
 > && \text{(} b^{\log_b y} = y \text{)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
-> **Example 7 (Perplexity of a uniform distribution)**  
+> **Example 8 (Perplexity of a uniform distribution)**  
 >
 > If $X$ is uniform on $k$ [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization), then every value has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/k$ and [rarity](#def-rarity) $k$, so by [Theorem 4](#thm-perplexity-geometric-mean) the [perplexity](#def-perplexity) of $X$ is $k$. In general, the perplexity is the count of equally likely values that would give the same [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) as $X$.
 
 > **NOTE:**
 >
-> **Example 8 (Perplexity of a loaded die)**  
+> **Example 9 (Perplexity of a loaded die)**  
 >
 > Let $X$ be the roll of the loaded die from [Example 1](#exm-rarity-die), where a six has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$ and each other face has probability $1/10$. The chunk computes the [perplexity](#def-perplexity) from the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) in [bits](#def-bit), and then from the [rarities](#def-rarity) by [Theorem 4](#thm-perplexity-geometric-mean).
 >
@@ -424,13 +486,13 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Definition 6 (Collision probability)** The **collision probability** of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ is the chance that $X$ and a second variable $X'$ take the same value, where $X$ and $X'$ are [IID](https://morrison-lab.github.io/pds/independence.html#def-iid):
 >
-> $$\mathbb{P}(X = X'). \tag{23}$$
+> $$\mathbb{P}(X = X'). \tag{25}$$
 
 > **NOTE:**
 >
 > **Definition 7 (Rényi entropy of order 2 (collision entropy))** The **Rényi entropy of order 2**, also called the **collision entropy** ([Wikipedia contributors 2026](#ref-wikipedia_renyi_entropy)), of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ is the negative [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), where ${\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}$ is the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) evaluated at the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ itself:
 >
-> $${\mathbb{H}_{2}\mathopen{}\left(X\right)\mathclose{}} = -\log {\mathbb{E}\mathopen{}\left[{\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}. \tag{24}$$
+> $${\mathbb{H}_{2}\mathopen{}\left(X\right)\mathclose{}} = -\log {\mathbb{E}\mathopen{}\left[{\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}. \tag{26}$$
 >
 > Rényi introduced this case of a family of [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) ([Rényi 1961](#ref-renyi1961measures)).
 
@@ -438,7 +500,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Theorem 5 (The expected probability is the collision probability)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), and let $X'$ be a variable such that $X$ and $X'$ are [IID](https://morrison-lab.github.io/pds/independence.html#def-iid). Then
 >
-> $${\mathbb{E}\mathopen{}\left[\mathbb{P}(X)\right]\mathclose{}} = \sum_x \mathbb{P}(X=x)^2 = \mathbb{P}(X = X'). \tag{25}$$
+> $${\mathbb{E}\mathopen{}\left[\mathbb{P}(X)\right]\mathclose{}} = \sum_x \mathbb{P}(X=x)^2 = \mathbb{P}(X = X'). \tag{27}$$
 
 > **NOTE:**
 >
@@ -449,7 +511,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= \sum_x \mathbb{P}(X=x) \, \mathbb{P}(X=x) \\
 > &= \sum_x \mathbb{P}(X=x)^2.
 > \end{aligned}
-> \tag{26}$$
+> \tag{28}$$
 >
 > The variables $X$ and $X'$ take the same value exactly when both equal some value $x$. Because $X$ and $X'$ are [IID](https://morrison-lab.github.io/pds/independence.html#def-iid), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that both equal $x$ is $\mathbb{P}(X=x) \, \mathbb{P}(X'=x) = \mathbb{P}(X=x)^2$. Adding over the values $x$ gives
 >
@@ -458,7 +520,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= \sum_x \mathbb{P}(X=x, X'=x) \\
 > &= \sum_x \mathbb{P}(X=x)^2.
 > \end{aligned}
-> \tag{27}$$
+> \tag{29}$$
 >
 > The expectation ${\mathbb{E}\mathopen{}\left[\mathbb{P}(X)\right]\mathclose{}}$ and the [collision probability](#def-collision-probability) $\mathbb{P}(X = X')$ both equal $\sum_x \mathbb{P}(X=x)^2$, so they are equal.
 
@@ -466,7 +528,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Theorem 6 (The collision entropy is at most the Shannon entropy)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with values $x_1, \ldots, x_n$. Then the [collision entropy](#def-renyi-entropy) is at most the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy):
 >
-> $${\mathbb{H}_{2}\mathopen{}\left(X\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{28}$$
+> $${\mathbb{H}_{2}\mathopen{}\left(X\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{30}$$
 >
 > The two coincide exactly when each value that $X$ takes with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) has the same probability.
 
@@ -474,13 +536,13 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > *Proof*. Write ${\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}$ for the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) evaluated at $X$. The function $-\log$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function), so [Jensen’s inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) gives
 >
-> $${\mathbb{E}\mathopen{}\left[-\log {\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \ge -\log {\mathbb{E}\mathopen{}\left[{\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}, \tag{29}$$
+> $${\mathbb{E}\mathopen{}\left[-\log {\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \ge -\log {\mathbb{E}\mathopen{}\left[{\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}, \tag{31}$$
 >
 > with equality exactly when ${\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}$ is constant. The left side is ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$. The right side is ${\mathbb{H}_{2}\mathopen{}\left(X\right)\mathclose{}}$ by its definition. The function ${\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}$ is constant exactly when every value that $X$ takes with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) has that same probability.
 
 > **NOTE:**
 >
-> **Example 9 (Collision entropy and entropy of a three-valued random variable)**  
+> **Example 10 (Collision entropy and entropy of a three-valued random variable)**  
 >
 > Let $X$ take three values with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$, $1/4$ and $1/4$. The code below computes the expected [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), the [collision entropy](#def-renyi-entropy) and the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 >
@@ -514,22 +576,22 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > *Remark 12* (Surprisal and the Fisher information). When the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) depend on a parameter $\theta$, the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ is $-\log \mathbb{p}(x \mid \theta)$, which is minus the log-likelihood:
 >
-> $$\mathbb{s}_{\theta}(x) = -\log \mathbb{p}(x \mid \theta) = -\ell(\theta). \tag{30}$$
+> $$\mathbb{s}_{\theta}(x) = -\log \mathbb{p}(x \mid \theta) = -\ell(\theta). \tag{32}$$
 >
 > Its [derivative with respect to](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\theta$ is minus the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score):
 >
-> $$\frac{\partial}{\partial \theta} \mathbb{s}_{\theta}(x) = -{\ell'\mathopen{}\left(\theta\right)\mathclose{}}. \tag{31}$$
+> $$\frac{\partial}{\partial \theta} \mathbb{s}_{\theta}(x) = -{\ell'\mathopen{}\left(\theta\right)\mathclose{}}. \tag{33}$$
 >
 > The expected squared score is the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), also called the Fisher information. It is also the expected [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the surprisal, when $X$ is drawn from the model at the true parameter value $\theta_0$, and the score is evaluated at that same $X$:
 >
 > $$\mathcal{I}(\theta_0)
 > = \mathbb{E}_{\theta_0}\mathopen{}\left[{\ell'\mathopen{}\left(\theta_0\right)\mathclose{}}^2\right]\mathclose{}
 > = \mathbb{E}_{\theta_0}\mathopen{}\left[\left.{\frac{\partial^2}{\partial \theta^2} \mathbb{s}_{\theta}(X)}\right|_{\theta= \theta_0}\right]\mathclose{}.
-> \tag{32}$$
+> \tag{34}$$
 >
 > It is also the second derivative, at the true parameter value, of the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the model at that value and the model at the varying value ([proved in the sds notes](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-fisher-kl-curvature)):
 >
-> $$\left.{\frac{\partial^2}{\partial \theta^2} {{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}}\right|_{\theta= \theta_0} = \mathcal{I}(\theta_0). \tag{33}$$
+> $$\left.{\frac{\partial^2}{\partial \theta^2} {{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}}\right|_{\theta= \theta_0} = \mathcal{I}(\theta_0). \tag{35}$$
 
 ## 2 Joint and conditional surprisal and entropy
 
@@ -537,17 +599,17 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Definition 8 (Joint surprisal)** Let $X$ and $Y$ be [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) $p(x, y) \stackrel{\text{def}}{=}\mathbb{P}(X=x, Y=y)$. The **joint surprisal** of a pair of [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $(x, y)$ with $p(x, y) > 0$ is the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of that pair:
 >
-> $${\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} \stackrel{\text{def}}{=}-\log p(x, y). \tag{34}$$
+> $${\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} \stackrel{\text{def}}{=}-\log p(x, y). \tag{36}$$
 
 > **NOTE:**
 >
 > **Definition 9 (Conditional surprisal)** For $X$ and $Y$ as in [Definition 8](#def-joint-surprisal), the **conditional surprisal** of a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $y$ given a value $x$ with $\mathbb{P}(X=x) > 0$ and $\mathbb{P}(Y=y \mid X=x) > 0$ is
 >
-> $${\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}} \stackrel{\text{def}}{=}-\log \mathbb{P}(Y=y \mid X=x). \tag{35}$$
+> $${\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}} \stackrel{\text{def}}{=}-\log \mathbb{P}(Y=y \mid X=x). \tag{37}$$
 
 > **NOTE:**
 >
-> **Example 10 (Joint and conditional surprisal of a noisy copy)**  
+> **Example 11 (Joint and conditional surprisal of a noisy copy)**  
 >
 > Let $X$ be a fair coin toss, coded $0$ or $1$. Let $Y$ be a noisy copy of $X$: it equals $X$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$ and the other value with probability $0.2$. Take the pair of values $x = 0$ and $y = 1$. The joint [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is $\mathbb{P}(X=0, Y=1) = 0.1$, the probability of $X=0$ is $0.5$, and the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) is $\mathbb{P}(Y=1 \mid X=0) = 0.2$. The chunk computes the three [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), in [bits](#def-bit).
 >
@@ -568,7 +630,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Theorem 7 (Chain rule for surprisal)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ and [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ and $y$ with $\mathbb{P}(X=x, Y=y) > 0$,
 >
-> $${\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}}. \tag{36}$$
+> $${\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}}. \tag{38}$$
 
 > **NOTE:**
 >
@@ -581,13 +643,13 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= -\log \mathbb{P}(X=x) - \log \mathbb{P}(Y=y \mid X=x) \\
 > &= {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}}.
 > \end{aligned}
-> \tag{37}$$
+> \tag{39}$$
 
 > **NOTE:**
 >
 > **Corollary 2 (Conditional surprisal as a difference)** For $X$, $Y$, $x$ and $y$ as in [Theorem 7](#thm-surprisal-chain-rule),
 >
-> $${\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} - {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}. \tag{38}$$
+> $${\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} - {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}. \tag{40}$$
 
 > **NOTE:**
 >
@@ -598,13 +660,13 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}} - {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \\
 > &= {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}}.
 > \end{aligned}
-> \tag{39}$$
+> \tag{41}$$
 
 > **NOTE:**
 >
-> **Example 11 (Chain rule for surprisal with a noisy copy)**  
+> **Example 12 (Chain rule for surprisal with a noisy copy)**  
 >
-> For the pair of values in [Example 10](#exm-joint-conditional-surprisal), the chunk recomputes the three [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) in [bits](#def-bit).
+> For the pair of values in [Example 11](#exm-joint-conditional-surprisal), the chunk recomputes the three [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) in [bits](#def-bit).
 >
 > Show code
 >
@@ -623,21 +685,21 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Lemma 1 (Chain rule for surprisal with the conditioning reversed)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ and [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $x$ and $y$ with $\mathbb{P}(X=x, Y=y) > 0$,
 >
-> $${\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x \mid y\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(y\right)\mathclose{}}. \tag{40}$$
+> $${\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x \mid y\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(y\right)\mathclose{}}. \tag{42}$$
 
 > **NOTE:**
 >
 > *Proof*. Applying [Theorem 7](#thm-surprisal-chain-rule) with the roles of $X$ and $Y$ swapped gives
 >
-> $${\mathbb{s}\mathopen{}\left(y, x\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(y\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(x \mid y\right)\mathclose{}}. \tag{41}$$
+> $${\mathbb{s}\mathopen{}\left(y, x\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(y\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(x \mid y\right)\mathclose{}}. \tag{43}$$
 >
 > Both $\mathbb{P}(Y=y, X=x)$ and $\mathbb{P}(X=x, Y=y)$ are the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the same pair of values, so ${\mathbb{s}\mathopen{}\left(y, x\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}}$. Substituting this into the display above, and swapping the two summands, gives the claim.
 
 > **NOTE:**
 >
-> **Example 12 (Chain rule for surprisal with the conditioning reversed, for a noisy copy)**  
+> **Example 13 (Chain rule for surprisal with the conditioning reversed, for a noisy copy)**  
 >
-> For the pair of values in [Example 10](#exm-joint-conditional-surprisal), $\mathbb{P}(X=0, Y=1) = 0.1$, $\mathbb{P}(Y=1) = 0.5$ and $\mathbb{P}(X=0 \mid Y=1) = 0.2$. The chunk computes the three [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) in [bits](#def-bit).
+> For the pair of values in [Example 11](#exm-joint-conditional-surprisal), $\mathbb{P}(X=0, Y=1) = 0.1$, $\mathbb{P}(Y=1) = 0.5$ and $\mathbb{P}(X=0 \mid Y=1) = 0.2$. The chunk computes the three [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) in [bits](#def-bit).
 >
 > Show code
 >
@@ -656,25 +718,25 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Definition 10 (Joint entropy)** For $X$ and $Y$ as in [Definition 8](#def-joint-surprisal), their **joint entropy** is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of their [joint surprisal](#def-joint-surprisal):
 >
-> $${\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X, Y\right)\mathclose{}}\right]\mathclose{}}. \tag{42}$$
+> $${\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X, Y\right)\mathclose{}}\right]\mathclose{}}. \tag{44}$$
 
 > **NOTE:**
 >
 > **Definition 11 (Entropy given one value)** For $X$ and $Y$ as in [Definition 8](#def-joint-surprisal), the **entropy of** $Y$ given $X=x$, for a value $x$ with $\mathbb{P}(X=x) > 0$, is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) given $X=x$ of ${\mathbb{s}\mathopen{}\left(Y \mid x\right)\mathclose{}}$, the [conditional surprisal](#def-conditional-surprisal) of $Y$ given $x$:
 >
-> $${\mathbb{H}\mathopen{}\left(Y \mid X=x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{Y \mid X=x}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid x\right)\mathclose{}} \mid X=x\right]\mathclose{}}. \tag{43}$$
+> $${\mathbb{H}\mathopen{}\left(Y \mid X=x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{Y \mid X=x}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid x\right)\mathclose{}} \mid X=x\right]\mathclose{}}. \tag{45}$$
 
 > **NOTE:**
 >
 > **Definition 12 (Conditional entropy)** For $X$ and $Y$ as in [Definition 8](#def-joint-surprisal), the **conditional entropy** of $Y$ given $X$ is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation), over the [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) of $X$ and $Y$, of the [conditional surprisal](#def-conditional-surprisal) of $Y$ given $X$:
 >
-> $${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}. \tag{44}$$
+> $${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}. \tag{46}$$
 
 > **NOTE:**
 >
 > **Theorem 8 (Conditional entropy as an iterated expectation)** For $X$ and $Y$ as in [Definition 8](#def-joint-surprisal), the [conditional entropy](#def-conditional-entropy) of $Y$ given $X$ is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) over $X$ of the [conditional expectation](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) of the [conditional surprisal](#def-conditional-surprisal) given $X$:
 >
-> $${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = {\mathbb{E}_{X}\mathopen{}\left[{\mathbb{E}_{Y \mid X}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}} \mid X\right]\mathclose{}}\right]\mathclose{}}. \tag{45}$$
+> $${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = {\mathbb{E}_{X}\mathopen{}\left[{\mathbb{E}_{Y \mid X}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}} \mid X\right]\mathclose{}}\right]\mathclose{}}. \tag{47}$$
 
 > **NOTE:**
 >
@@ -683,7 +745,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= {\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} \\
 > &= {\mathbb{E}_{X}\mathopen{}\left[{\mathbb{E}_{Y \mid X}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}} \mid X\right]\mathclose{}}\right]\mathclose{}}.
 > \end{aligned}
-> \tag{46}$$
+> \tag{48}$$
 >
 > The first line is [Definition 12](#def-conditional-entropy), and the second is the [law of iterated expectations](https://morrison-lab.github.io/pds/expectation.html#thm-lie).
 >
@@ -691,7 +753,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > $$\sum_{x, y} \mathbb{P}(X=x, Y=y) \, {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}}
 > = \sum_{x} \mathbb{P}(X=x) \sum_{y} \mathbb{P}(Y=y \mid X=x) \, {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}}.
-> \tag{47}$$
+> \tag{49}$$
 >
 > Each [conditional surprisal](#def-conditional-surprisal) is nonnegative, because a [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) is at most $1$. So [Tonelli’s theorem](https://morrison-lab.github.io/pds/expectation.html#thm-fubini-tonelli-measure) allows the regrouping with no [integrability](https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable) condition, and the two sides are equal even when the [conditional entropy](#def-conditional-entropy) is infinite.
 
@@ -699,7 +761,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Theorem 9 (Conditional entropy as an average of entropies given a value)** For $X$ and $Y$ as in [Definition 8](#def-joint-surprisal),
 >
-> $${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = \sum_{x} p(x) \, {\mathbb{H}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}, \tag{48}$$
+> $${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = \sum_{x} p(x) \, {\mathbb{H}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}, \tag{50}$$
 >
 > where $p(x) \stackrel{\text{def}}{=}\mathbb{P}(X=x)$, and the sum runs over the values $x$ with $p(x) > 0$.
 
@@ -711,7 +773,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= \sum_{x} p(x) \, {\mathbb{E}_{Y \mid X=x}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid x\right)\mathclose{}} \mid X=x\right]\mathclose{}} \\
 > &= \sum_{x} p(x) \, {\mathbb{H}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}.
 > \end{aligned}
-> \tag{49}$$
+> \tag{51}$$
 >
 > The first line is [Theorem 8](#thm-conditional-entropy-iterated), the second line is the [definition of expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) over the values $x$ of $X$, and the last line is [Definition 11](#def-entropy-given-value).
 
@@ -719,13 +781,13 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Theorem 10 (Chain rule for entropy)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$,
 >
-> $${\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{50}$$
+> $${\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{52}$$
 
 > **NOTE:**
 >
 > *Proof*. With [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$, the pair $(X, Y)$ takes a value $(x, y)$ with $\mathbb{P}(X=x, Y=y) > 0$, so [Theorem 7](#thm-surprisal-chain-rule) applies at $(x, y) = (X, Y)$:
 >
-> $${\mathbb{s}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{51}$$
+> $${\mathbb{s}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{53}$$
 >
 > Both terms on the right are nonnegative ([Corollary 1](#cor-surprisal-discrete-nonnegative)), so the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the sum is the sum of the expectation of each term:
 >
@@ -735,7 +797,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= {\mathbb{E}_{X}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} + {\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} \\
 > &= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}.
 > \end{aligned}
-> \tag{52}$$
+> \tag{54}$$
 >
 > The first line is [Definition 10](#def-joint-entropy), and the last line is [Remark 8](#rem-entropy-expected-surprisal) and [Definition 12](#def-conditional-entropy).
 
@@ -748,7 +810,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} &= {\mathbb{E}_{X}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \\
 > {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} &= {\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}.
 > \end{aligned}
-> \tag{53}$$
+> \tag{55}$$
 >
 > So the chain rule for entropy is the chain rule for surprisal, averaged over the pair $(X, Y)$. The [joint surprisal](#def-joint-surprisal) is the surprisal of the pair $(X, Y)$, so the [joint entropy](#def-joint-entropy) is also the entropy of that pair.
 
@@ -756,17 +818,17 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Corollary 3 (Chain rule for entropy, other order)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$,
 >
-> $${\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{54}$$
+> $${\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{56}$$
 
 > **NOTE:**
 >
 > *Proof*. The pair $(Y, X)$ takes each value $(y, x)$ with the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $(X, Y)$ takes $(x, y)$, so
 >
-> $${\mathbb{H}\mathopen{}\left(Y, X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}}. \tag{55}$$
+> $${\mathbb{H}\mathopen{}\left(Y, X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}}. \tag{57}$$
 >
 > The [chain rule](#thm-entropy-chain-rule), applied with the roles of $X$ and $Y$ exchanged, gives
 >
-> $${\mathbb{H}\mathopen{}\left(Y, X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}. \tag{56}$$
+> $${\mathbb{H}\mathopen{}\left(Y, X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}. \tag{58}$$
 >
 > Combining the two displays gives the claim.
 
@@ -774,7 +836,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > **Corollary 4 (Conditional entropy as a difference)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
 >
-> $${\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{57}$$
+> $${\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{59}$$
 
 > **NOTE:**
 >
@@ -785,11 +847,11 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} \\
 > &= {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}.
 > \end{aligned}
-> \tag{58}$$
+> \tag{60}$$
 
 > **NOTE:**
 >
-> **Example 13 (Chain rule for entropy with a noisy copy)**  
+> **Example 14 (Chain rule for entropy with a noisy copy)**  
 >
 > Let $X$ be a fair coin toss, coded $0$ or $1$. Let $Y$ be a noisy copy of $X$: it equals $X$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$ and the other value with probability $0.2$. The [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) gives probability $0.4$ to $(0, 0)$ and $(1, 1)$, and $0.1$ to $(0, 1)$ and $(1, 0)$. The chunk computes each [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) from its definition, in [bits](#def-bit).
 >

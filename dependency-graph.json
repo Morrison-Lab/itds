@@ -505,7 +505,7 @@
    "kind": "cor",
    "title": "Conditional entropy as a difference",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "ids/entropy#cor-conditional-surprisal-difference",
@@ -515,7 +515,7 @@
    "kind": "cor",
    "title": "Conditional surprisal as a difference",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "ids/entropy#cor-entropy-chain-rule-reversed",
@@ -525,7 +525,7 @@
    "kind": "cor",
    "title": "Chain rule for entropy, other order",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "ids/entropy#cor-surprisal-discrete-nonnegative",
@@ -535,7 +535,7 @@
    "kind": "cor",
    "title": "Surprisal of a discrete value is nonnegative",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "ids/entropy#def-bit",
@@ -545,7 +545,7 @@
    "kind": "def",
    "title": "Bit (shannon)",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "ids/entropy#def-collision-probability",
@@ -555,7 +555,7 @@
    "kind": "def",
    "title": "Collision probability",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "ids/entropy#def-conditional-entropy",
@@ -565,7 +565,7 @@
    "kind": "def",
    "title": "Conditional entropy",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "ids/entropy#def-conditional-surprisal",
@@ -575,7 +575,7 @@
    "kind": "def",
    "title": "Conditional surprisal",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "ids/entropy#def-entropy-given-value",
@@ -585,7 +585,7 @@
    "kind": "def",
    "title": "Entropy given one value",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "ids/entropy#def-hartley",
@@ -595,7 +595,7 @@
    "kind": "def",
    "title": "Hartley (ban, dit)",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "ids/entropy#def-joint-entropy",
@@ -605,7 +605,7 @@
    "kind": "def",
    "title": "Joint entropy",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "ids/entropy#def-joint-surprisal",
@@ -615,7 +615,7 @@
    "kind": "def",
    "title": "Joint surprisal",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "ids/entropy#def-nat",
@@ -625,7 +625,7 @@
    "kind": "def",
    "title": "Nat",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "ids/entropy#def-perplexity",
@@ -635,7 +635,7 @@
    "kind": "def",
    "title": "Perplexity",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "ids/entropy#def-rarity",
@@ -655,7 +655,7 @@
    "kind": "def",
    "title": "R\u00e9nyi entropy of order 2 (collision entropy)",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "ids/entropy#lem-surprisal-chain-rule-reversed",
@@ -665,7 +665,17 @@
    "kind": "lem",
    "title": "Chain rule for surprisal with the conditioning reversed",
    "external": false,
-   "position": 18
+   "position": 19
+  },
+  {
+   "id": "ids/entropy#prp-surprisal-one-unit",
+   "site": "ids",
+   "page": "entropy",
+   "div": "prp-surprisal-one-unit",
+   "kind": "prp",
+   "title": "Surprisal is 1 exactly when the probability is one over the base",
+   "external": false,
+   "position": 2
   },
   {
    "id": "ids/entropy#thm-collision-entropy-at-most-entropy",
@@ -675,7 +685,7 @@
    "kind": "thm",
    "title": "The collision entropy is at most the Shannon entropy",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "ids/entropy#thm-conditional-entropy-average",
@@ -685,7 +695,7 @@
    "kind": "thm",
    "title": "Conditional entropy as an average of entropies given a value",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "ids/entropy#thm-conditional-entropy-iterated",
@@ -695,7 +705,7 @@
    "kind": "thm",
    "title": "Conditional entropy as an iterated expectation",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "ids/entropy#thm-entropy-chain-rule",
@@ -705,7 +715,7 @@
    "kind": "thm",
    "title": "Chain rule for entropy",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "ids/entropy#thm-expected-probability-collision",
@@ -715,7 +725,7 @@
    "kind": "thm",
    "title": "The expected probability is the collision probability",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "ids/entropy#thm-perplexity-geometric-mean",
@@ -725,7 +735,7 @@
    "kind": "thm",
    "title": "Perplexity is the probability-weighted geometric mean of the rarities",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "ids/entropy#thm-surprisal-chain-rule",
@@ -735,7 +745,7 @@
    "kind": "thm",
    "title": "Chain rule for surprisal",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "ids/entropy#thm-surprisal-log-half",
@@ -745,7 +755,7 @@
    "kind": "thm",
    "title": "Surprisal as a logarithm to base one half",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "ids/entropy#thm-surprisal-log-rarity",
@@ -765,7 +775,7 @@
    "kind": "thm",
    "title": "Surprisal of a continuous value is the logarithm of the rarity",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "ids/error-correcting-codes#def-block-code",
@@ -3288,16 +3298,6 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-realization"
   },
   {
-   "id": "pds/random-variables#def-uniform",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-uniform",
-   "kind": "def",
-   "title": "uniform",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-uniform"
-  },
-  {
    "id": "pds/random-variables#def-uniform-set",
    "site": "pds",
    "page": "random-variables",
@@ -4489,6 +4489,10 @@
   ],
   [
    "ids/entropy#cor-surprisal-discrete-nonnegative",
+   "ids/entropy#thm-surprisal-log-rarity"
+  ],
+  [
+   "ids/entropy#cor-surprisal-discrete-nonnegative",
    "mds/algebra-exponentials#def-logarithm"
   ],
   [
@@ -4505,7 +4509,15 @@
   ],
   [
    "ids/entropy#def-bit",
+   "ids/entropy#prp-surprisal-one-unit"
+  ],
+  [
+   "ids/entropy#def-bit",
    "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/entropy#def-bit",
+   "pds/entropy#def-surprisal"
   ],
   [
    "ids/entropy#def-bit",
@@ -4569,7 +4581,15 @@
   ],
   [
    "ids/entropy#def-hartley",
+   "ids/entropy#prp-surprisal-one-unit"
+  ],
+  [
+   "ids/entropy#def-hartley",
    "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/entropy#def-hartley",
+   "pds/entropy#def-surprisal"
   ],
   [
    "ids/entropy#def-hartley",
@@ -4589,7 +4609,7 @@
   ],
   [
    "ids/entropy#def-hartley",
-   "pds/random-variables#def-uniform"
+   "pds/random-variables#def-uniform-set"
   ],
   [
    "ids/entropy#def-joint-entropy",
@@ -4617,11 +4637,19 @@
   ],
   [
    "ids/entropy#def-nat",
+   "ids/entropy#prp-surprisal-one-unit"
+  ],
+  [
+   "ids/entropy#def-nat",
    "mds/algebra-exponentials#def-logarithm"
   ],
   [
    "ids/entropy#def-nat",
    "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "ids/entropy#def-nat",
+   "pds/entropy#def-surprisal"
   ],
   [
    "ids/entropy#def-nat",
@@ -4726,6 +4754,34 @@
   [
    "ids/entropy#lem-surprisal-chain-rule-reversed",
    "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/entropy#prp-surprisal-one-unit",
+   "ids/entropy#def-rarity"
+  ],
+  [
+   "ids/entropy#prp-surprisal-one-unit",
+   "ids/entropy#thm-surprisal-log-rarity"
+  ],
+  [
+   "ids/entropy#prp-surprisal-one-unit",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/entropy#prp-surprisal-one-unit",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "ids/entropy#prp-surprisal-one-unit",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/entropy#prp-surprisal-one-unit",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/entropy#prp-surprisal-one-unit",
+   "pds/random-variables#def-realization"
   ],
   [
    "ids/entropy#thm-collision-entropy-at-most-entropy",
