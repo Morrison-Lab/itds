@@ -8,6 +8,6 @@ Let a [lossy code](#def-lossy-code) replace the [IID](https://morrison-lab.githu
 and let $d$ be a [distortion measure](#def-distortion-measure).
 The **expected distortion** of the lossy code is the average over the positions of the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $d$:
 
-$$D \eqdef \frac{1}{n} \sumjn \E{d(X_j, \hat{X}_j)}.$$ {#eq-lossy-code-distortion}
+$$D \eqdef \avgto{j}{n} \E{d(X_j, \hat{X}_j)}.$$ {#eq-lossy-code-distortion}
 
 :::

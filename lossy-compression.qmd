@@ -42,6 +42,10 @@ and [mutual information](mutual-information.qmd#def-mutual-information) says how
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-rate-distortion-function.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-binary-rate-distortion.qmd >}}
 
 {{< slidebreak >}}

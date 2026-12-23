@@ -7,7 +7,8 @@
 <!-- letters: n is the length of a code; M the number of its lists. No macro names them. -->
 
 The copies in @exm-hamming-distortion come from a [lossy code](#def-lossy-code).
-Every list of $n = 3$ binary digits is replaced by $000$ or by $111$.
+Every list of $n = 3$ binary digits is replaced by $000$ or by $111$,
+whichever repeats the digit that most of the three share.
 There are $M = 2$ lists of copies,
 so it is a $(2, 3)$ lossy code.
 Storing which list was used takes $\log_2 2 = 1$ [bit](entropy.qmd#def-bit).

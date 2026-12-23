@@ -1,0 +1,21 @@
+:::{#exm-rate-distortion-function}
+#### No mistakes, or as many as you like
+
+<!-- no-figure: the example finds the function at two points -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: X is the source value; x-hat its copy; R the rate-distortion function. No macro names them. -->
+
+Let $X$ be a [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digit,
+with the [Hamming distortion](#def-hamming-distortion).
+At $D = 0$ the copy has to equal the digit,
+so the [rate-distortion function](#def-rate-distortion-function) there is the whole [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the digit:
+
+$$R(0) = \mutinfof{X}{X} = \entropyf{X} = 1 \text{ bit}.$$ {#eq-exm-rate-distortion-function}
+
+At $D = 1/2$ the copy $\hat{X} = 0$ is allowed,
+because it is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$.
+A constant says nothing about the digit,
+so $R(1/2) = 0$.
+
+:::

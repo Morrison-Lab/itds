@@ -1,7 +1,6 @@
 :::{#def-rate-distortion-function}
 #### Rate-distortion function
 
-<!-- check-example-placement: allow: the theorem after this definition gives a formula for it, and has an example -->
 <!-- check-literal-math-letters: ignore-file -->
 <!-- letters: X is the source value; x-hat its copy; d the distortion measure; D an allowed distortion; R the rate-distortion function. No macro names them. -->
 
