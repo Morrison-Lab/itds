@@ -1,0 +1,53 @@
+:::{#thm-random-coding-bound}
+#### Some code does at least as well as a random one
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Let $X_1, \ldots, X_n$ be [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) [inputs](channel-capacity.qmd#def-channel) of a [discrete memoryless channel](channel-capacity.qmd#def-channel),
+and let $Y_1, \ldots, Y_n$ be the outputs.
+For every [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $M$ and every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $t$,
+some $(M, n)$ [channel code](channel-capacity.qmd#def-channel-code) has [average probability of error](#def-average-probability-of-error) at most
+
+$$\Pf{\sumjn i(X_j; Y_j) \le t} + (M - 1) \, 2^{-t}.$$ {#eq-random-coding-bound}
+
+:::
+
+::: proof
+
+**The [code](channel-capacity.qmd#def-channel-code).**
+Draw the $M$ codewords of a code [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt), each with the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) as $(X_1, \ldots, X_n)$.
+Let the score of a codeword be the sum of its $n$ [information densities](#def-information-density) with the $n$ outputs.
+The decoder's [guess](fano-inequality.qmd#def-guess) is the message whose codeword has a score above $t$,
+if there is exactly one,
+and message $1$ otherwise.
+
+**The score is an information density.**
+Treat the $n$ uses as one use of a channel that takes a list of $n$ [inputs](channel-capacity.qmd#def-channel).
+The inputs are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other and the channel is memoryless,
+so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a list of outputs is a product over the uses,
+both overall and after a given list of inputs.
+The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a product is a sum,
+so the information density of the two lists is $\sumjn i(x_j; y_j)$,
+which is the score.
+
+**One message.**
+Suppose that message $w$ is sent.
+The decoder can be wrong only if the score of the codeword of $w$ is at most $t$,
+or if the score of some other codeword is above $t$.
+The first [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) has probability $\Pf{\sumjn i(X_j; Y_j) \le t}$.
+The outputs depend on the codeword of $w$ and on no other codeword,
+so @lem-unrelated-input-density applies to each of the $M - 1$ others,
+and each has a score above $t$ with probability at most $2^{-t}$.
+The probability that at least one of these events happens is at most the sum of their probabilities,
+which is @eq-random-coding-bound.
+
+**One code.**
+The [bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) holds for every message,
+so it holds for the [average probability of error](#def-average-probability-of-error) too,
+averaged over the [random](https://morrison-lab.github.io/pds/notation.html#def-random) codes.
+If every code had a larger average probability of error than the bound,
+the average over the codes would be larger as well.
+So at least one code meets the bound.
+
+:::

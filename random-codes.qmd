@@ -1,0 +1,87 @@
+---
+title: "Random codes"
+home-summary: |
+  a proof that some code sends at any [rate](channel-capacity.qmd#def-code-rate) below [capacity](channel-capacity.qmd#def-channel-capacity) with as few errors as we like
+format:
+  html: default
+  revealjs:
+    output-file: random-codes-slides.html
+  pdf:
+    output-file: random-codes-handout.pdf
+  docx:
+    output-file: random-codes.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [noisy-channel coding theorem](channel-capacity.qmd#thm-channel-coding) says
+that [channel codes](channel-capacity.qmd#def-channel-code) with a small [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of error exist at every [rate](channel-capacity.qmd#def-code-rate) below [capacity](channel-capacity.qmd#def-channel-capacity).
+The proof of that part does not construct a good one.
+Instead it shows that a [code](channel-capacity.qmd#def-channel-code) drawn [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) is good on average,
+so at least one is good.
+
+# Information density {#sec-information-density}
+
+{{< include ids/_subfiles/_def-information-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-information-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_prp-mean-information-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mean-information-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-unrelated-input-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-unrelated-input-density.qmd >}}
+
+# Drawing a code at random {#sec-drawing-a-code}
+
+{{< include ids/_subfiles/_def-average-probability-of-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-average-probability-of-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-random-coding-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-random-coding-bound.qmd >}}
+
+# The better half of a code {#sec-better-half}
+
+{{< include ids/_subfiles/_lem-better-half-of-a-code.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-better-half-of-a-code.qmd >}}
+
+# Codes below capacity {#sec-codes-below-capacity}
+
+<!-- no-figure: the bound this proof uses is drawn in @fig-random-coding-bound -->
+
+Three results combine into a proof of part 1 of the [noisy-channel coding theorem](channel-capacity.qmd#thm-channel-coding):
+@prp-mean-information-density, @thm-random-coding-bound, and @lem-better-half-of-a-code.
+
+{{< include ids/_subfiles/_proof-channel-coding-below-capacity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-random-codes-source.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

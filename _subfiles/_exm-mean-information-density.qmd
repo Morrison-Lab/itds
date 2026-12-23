@@ -1,0 +1,13 @@
+:::{#exm-mean-information-density}
+#### The mean density of one digit through a noisy channel
+
+<!-- no-figure: the example is one average -->
+
+In @exm-information-density the output matches the [input](channel-capacity.qmd#def-channel) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$.
+So the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [information density](#def-information-density) is
+
+$$0.9 \cdot 0.848 + 0.1 \cdot (-2.322) \approx 0.531,$$ {#eq-exm-mean-information-density}
+
+which is the [capacity](channel-capacity.qmd#def-channel-capacity) of this channel, from [its formula](channel-capacity.qmd#exm-bsc-capacity).
+
+:::

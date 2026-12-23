@@ -1,0 +1,31 @@
+:::{#prp-mean-information-density}
+#### The mean information density is the mutual information
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Let $X$ be an [input](channel-capacity.qmd#def-channel) of a [discrete memoryless channel](channel-capacity.qmd#def-channel) and $Y$ its output.
+Then the [expectation of](https://morrison-lab.github.io/pds/expectation.html#def-expectation) their [information density](#def-information-density) $i(X; Y)$ is their [mutual information](mutual-information.qmd#def-mutual-information) in [bits](entropy.qmd#def-bit):
+
+$$\E{i(X; Y)} = \mutinfof{X}{Y}.$$ {#eq-mean-information-density}
+
+:::
+
+::: proof
+
+The [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(X, Y)$ takes each value $(x, y)$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\P(X = x) \, p(y \given x)$,
+so only pairs with $p(y \given x) > 0$ count:
+
+$$
+\begin{aligned}
+\E{i(X; Y)}
+&= \sum_{x, y} \P(X = x) \, p(y \given x) \log_2 \frac{p(y \given x)}{\P(Y = y)} \\
+&= \sum_{x, y} \P(X = x) \, p(y \given x) \log_2 \frac{\P(X = x) \, p(y \given x)}{\P(X = x) \, \P(Y = y)} \\
+&= \mutinfof{X}{Y}.
+\end{aligned}
+$$ {#eq-mean-information-density-2}
+
+The second line multiplies the top and the bottom of the fraction by $\P(X = x)$,
+and the last writes the [mutual information](mutual-information.qmd#def-mutual-information) as a [KL divergence](mutual-information.qmd#thm-mutual-information-kl).
+
+:::
