@@ -11,6 +11,6 @@ $$Y \eqdef X + Z.$$ {#eq-gaussian-channel}
 
 The noise has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$,
 and it is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the input and of the noise at other uses
-[@cover2006elements, section 9.1].
+[@cover2006elements, chapter 9].
 
 :::

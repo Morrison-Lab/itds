@@ -1,8 +1,8 @@
 ::: {#rem-gaussian-channel-source}
 #### Sources
 
-@thm-gaussian-channel-capacity is [Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 9.1.1 of @cover2006elements,
-who also prove a coding theorem for this channel in chapter 9:
+@cover2006elements [chapter 9] prove @thm-gaussian-channel-capacity.
+They also prove a coding [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) for this channel:
 as for a [discrete memoryless channel](channel-capacity.qmd#def-channel), [codes](channel-capacity.qmd#def-channel-code) with few errors exist at every [rate](channel-capacity.qmd#def-code-rate) below the [capacity](#def-gaussian-channel-capacity),
 and at no rate above it.
 
