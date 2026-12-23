@@ -13,7 +13,6 @@ $$C \eqdef \max_{\E{X^2} \le P} \mutinfof{X}{Y}.$$ {#eq-gaussian-channel-capacit
 
 <!-- local-definition-ok: @def-channel-capacity covers channels with finitely many inputs and no power limit -->
 It is measured in [bits](entropy.qmd#def-bit) per channel use, like the [capacity of a discrete channel](channel-capacity.qmd#def-channel-capacity).
-Some input attains the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum),
-as @thm-gaussian-channel-capacity shows.
+An input with a [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) attains the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
 
 :::
