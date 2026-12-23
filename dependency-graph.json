@@ -1194,6 +1194,16 @@
    "position": 1
   },
   {
+   "id": "ids/kl-divergence#thm-data-favor-the-true-model",
+   "site": "ids",
+   "page": "kl-divergence",
+   "div": "thm-data-favor-the-true-model",
+   "kind": "thm",
+   "title": "Data favor the true model at the rate of the divergence",
+   "external": false,
+   "position": 1
+  },
+  {
    "id": "ids/kl-divergence#thm-maximum-likelihood-kl-divergence",
    "site": "ids",
    "page": "kl-divergence",
@@ -2614,6 +2624,16 @@
    "position": 0
   },
   {
+   "id": "ids/variational-inference#def-mean-field-family",
+   "site": "ids",
+   "page": "variational-inference",
+   "div": "def-mean-field-family",
+   "kind": "def",
+   "title": "Mean-field family",
+   "external": false,
+   "position": 2
+  },
+  {
    "id": "ids/variational-inference#thm-evidence-lower-bound-decomposition",
    "site": "ids",
    "page": "variational-inference",
@@ -2622,6 +2642,16 @@
    "title": "The log evidence is the ELBO plus a divergence",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "ids/variational-inference#thm-mean-field-update",
+   "site": "ids",
+   "page": "variational-inference",
+   "div": "thm-mean-field-update",
+   "kind": "thm",
+   "title": "The best factor is proportional to an exponential of an average",
+   "external": false,
+   "position": 3
   },
   {
    "id": "lads/linear-algebra-bases#def-dimension",
@@ -6380,6 +6410,54 @@
   [
    "ids/huffman-codes#thm-kraft-inequality",
    "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/kl-divergence#thm-data-favor-the-true-model",
+   "ids/kl-divergence#thm-maximum-likelihood-kl-divergence"
+  ],
+  [
+   "ids/kl-divergence#thm-data-favor-the-true-model",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/kl-divergence#thm-data-favor-the-true-model",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/kl-divergence#thm-data-favor-the-true-model",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/kl-divergence#thm-data-favor-the-true-model",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/kl-divergence#thm-data-favor-the-true-model",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/kl-divergence#thm-data-favor-the-true-model",
+   "pds/limit-theorems#def-convergence-in-probability"
+  ],
+  [
+   "ids/kl-divergence#thm-data-favor-the-true-model",
+   "pds/limit-theorems#thm-wlln"
+  ],
+  [
+   "ids/kl-divergence#thm-data-favor-the-true-model",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/kl-divergence#thm-data-favor-the-true-model",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/kl-divergence#thm-data-favor-the-true-model",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/kl-divergence#thm-data-favor-the-true-model",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "ids/kl-divergence#thm-maximum-likelihood-kl-divergence",
@@ -10482,6 +10560,18 @@
    "sds/bayesian-inference#def-posterior"
   ],
   [
+   "ids/variational-inference#def-mean-field-family",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/variational-inference#def-mean-field-family",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/variational-inference#def-mean-field-family",
+   "pds/random-variables#def-pmf"
+  ],
+  [
    "ids/variational-inference#thm-evidence-lower-bound-decomposition",
    "ids/variational-inference#def-evidence-lower-bound"
   ],
@@ -10500,6 +10590,50 @@
   [
    "ids/variational-inference#thm-evidence-lower-bound-decomposition",
    "sds/bayesian-inference#def-posterior"
+  ],
+  [
+   "ids/variational-inference#thm-mean-field-update",
+   "ids/variational-inference#def-evidence-lower-bound"
+  ],
+  [
+   "ids/variational-inference#thm-mean-field-update",
+   "ids/variational-inference#def-mean-field-family"
+  ],
+  [
+   "ids/variational-inference#thm-mean-field-update",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/variational-inference#thm-mean-field-update",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/variational-inference#thm-mean-field-update",
+   "mds/algebra-sums#def-proportional"
+  ],
+  [
+   "ids/variational-inference#thm-mean-field-update",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/variational-inference#thm-mean-field-update",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/variational-inference#thm-mean-field-update",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/variational-inference#thm-mean-field-update",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/variational-inference#thm-mean-field-update",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/variational-inference#thm-mean-field-update",
+   "pds/random-variables#def-realization"
   ]
  ],
  "cycles": [],

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 14:32:18 (PST)
+Last modified: 2026-12-23 15:06:33 (PST)
 
 Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic), and we want a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that assumes nothing else. One choice is the distribution with the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) among all those with that mean. Unless the mean is the least or the greatest possible value, this distribution is a member of an [exponential family](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family). When the mean is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in this [family](#def-statistic-family) picks the same distribution. Both facts follow from [one equation](#thm-divergence-decomposition) for the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 

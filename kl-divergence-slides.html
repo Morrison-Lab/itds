@@ -7,7 +7,10 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Information Theory for Data Science – KL divergence and maximum likelihood</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -330,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 14:32:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 15:06:33 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of one model from another is the number of <a href="./entropy.html#def-bit">bits</a> per value that a code built for the model wastes, by the <a href="./source-coding.html#thm-cross-entropy-decomposition">cross-entropy decomposition</a>. This page applies that to data, and shows that the model a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> picks is the model with the least waste.</p>
 </section><section id="sec-maximum-likelihood-kl" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maximum likelihood</h2>
@@ -385,8 +388,69 @@
 </section><section class="slide level2"><div id="rem-maximum-likelihood-kl-divergence-loss" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (One labeled example). </span>Take a single labeled example, so that <span class="math inline">\(n = 1\)</span>. The <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution">empirical distribution</a> then puts all its mass on the observed label. So <a href="#/thm-maximum-likelihood-kl-divergence" class="quarto-xref">Theorem&nbsp;1</a> says that the model with the largest <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> for that label is the model with the smallest divergence from it. This single-example case is the one that <a href="./source-coding.html#rem-cross-entropy-loss">the cross-entropy loss remark</a> describes.</p>
 </div>
-</section><section id="sec-kl-divergence-exercises" class="slide level2" data-number="2"><h2>
-<span class="header-section-number">2</span> Exercises</h2>
+</section><section id="sec-data-favor-the-true-model" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Evidence for the true model</h2>
+<div id="thm-data-favor-the-true-model" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (Data favor the true model at the rate of the divergence)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the true distribution and q another model, as in @thm-maximum-likelihood-kl-divergence; X and n are the data and their number. -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on a <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set">finite set</a>, both positive everywhere. Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> draws from <span class="math inline">\(p\)</span>. Then the average <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> of the two <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <a href="https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability">converges in probability</a> to the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>:</p>
+<p><span id="eq-data-favor-the-true-model"><span class="math display">\[\frac{1}{n}\sum_{i=1}^n\log_2 \frac{p(X_i)}{q(X_i)} \longrightarrow {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \quad \text{as } n \to \infty. \tag{4}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(L_i = \log_2 \frac{p(X_i)}{q(X_i)}\)</span>. The <span class="math inline">\(L_i\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> and have the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a>, because the <span class="math inline">\(X_i\)</span> do. Their common <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> is</p>
+<p><span id="eq-data-favor-the-true-model-2"><span class="math display">\[{\mathbb{E}\mathopen{}\left[L_i\right]\mathclose{}} = \sum_x p(x) \log_2 \frac{p(x)}{q(x)} = {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}. \tag{5}\]</span></span></p>
+<p>The <span class="math inline">\(L_i\)</span> take <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set">finitely many</a> values, so their <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> is finite. If the variance is <span class="math inline">\(0\)</span>, then each <span class="math inline">\(L_i\)</span> equals its mean with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span>, and so does their average. Otherwise, by the <a href="https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln">weak law of large numbers</a>, <!-- check-title-references: allow --> the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">average</a> of the <span class="math inline">\(L_i\)</span> <a href="https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability">converges in probability</a> to their mean.</p>
+</div>
+</section><section class="slide level2"><div id="exm-data-favor-the-true-model" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (A fair coin against a model that expects heads)</strong></span> A coin is fair, and a model says that it lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.6\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> of the model from the truth is</p>
+<p><span id="eq-exm-data-favor-the-true-model"><span class="math display">\[\frac{1}{2} \log_2 \frac{0.5}{0.6} + \frac{1}{2} \log_2 \frac{0.5}{0.4} \approx -0.131517 + 0.160964 = 0.029447 \tag{6}\]</span></span></p>
+<p><a href="./entropy.html#def-bit">bits</a> per flip. <a href="#/fig-data-favor-the-true-model" class="quarto-xref">Figure&nbsp;1</a> adds up the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> in <a href="#/thm-data-favor-the-true-model" class="quarto-xref">Theorem&nbsp;2</a> flip by flip, for six simulated coins.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb2-2"><a aria-label="2"></a>n_coins <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb2-3"><a aria-label="3"></a>fair <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">tails =</span> <span class="fl">0.5</span>, <span class="at">heads =</span> <span class="fl">0.5</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a>model <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">tails =</span> <span class="fl">0.4</span>, <span class="at">heads =</span> <span class="fl">0.6</span>)</span>
+<span id="cb2-5"><a aria-label="5"></a>bits_per_side <span class="ot">&lt;-</span> <span class="fu">log2</span>(fair <span class="sc">/</span> model)</span>
+<span id="cb2-6"><a aria-label="6"></a>divergence <span class="ot">&lt;-</span> <span class="fu">sum</span>(fair <span class="sc">*</span> bits_per_side)</span>
+<span id="cb2-7"><a aria-label="7"></a>simulate_evidence <span class="ot">&lt;-</span> <span class="cf">function</span>(coin) {</span>
+<span id="cb2-8"><a aria-label="8"></a>  flips <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">names</span>(fair), <span class="at">size =</span> n_flips, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-9"><a aria-label="9"></a>  <span class="fu">cumsum</span>(bits_per_side[flips])</span>
+<span id="cb2-10"><a aria-label="10"></a>}</span>
+<span id="cb2-11"><a aria-label="11"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb2-12"><a aria-label="12"></a>evidence <span class="ot">&lt;-</span> <span class="fu">vapply</span>(<span class="fu">seq_len</span>(n_coins), simulate_evidence, <span class="fu">numeric</span>(n_flips))</span>
+<span id="cb2-13"><a aria-label="13"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb2-14"><a aria-label="14"></a><span class="fu">matplot</span>(</span>
+<span id="cb2-15"><a aria-label="15"></a>  <span class="at">x =</span> <span class="fu">seq_len</span>(n_flips),</span>
+<span id="cb2-16"><a aria-label="16"></a>  <span class="at">y =</span> evidence,</span>
+<span id="cb2-17"><a aria-label="17"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb2-18"><a aria-label="18"></a>  <span class="at">lty =</span> <span class="dv">1</span>,</span>
+<span id="cb2-19"><a aria-label="19"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb2-20"><a aria-label="20"></a>  <span class="at">bty =</span> <span class="st">"l"</span>,</span>
+<span id="cb2-21"><a aria-label="21"></a>  <span class="at">xlab =</span> <span class="st">"Flips"</span>,</span>
+<span id="cb2-22"><a aria-label="22"></a>  <span class="at">ylab =</span> <span class="st">"Bits in favor of the fair coin"</span></span>
+<span id="cb2-23"><a aria-label="23"></a>)</span>
+<span id="cb2-24"><a aria-label="24"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">col =</span> <span class="st">"gray60"</span>)</span>
+<span id="cb2-25"><a aria-label="25"></a><span class="fu">abline</span>(<span class="at">a =</span> <span class="dv">0</span>, <span class="at">b =</span> divergence, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">3</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb2-26"><a aria-label="26"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-data-favor-the-true-model" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-data-favor-the-true-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: <a href="./entropy.html#def-bit">Bits</a> in favor of the true model for six simulated coins, and a dashed line that rises by the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> at each flip.
+</figcaption><div aria-describedby="fig-data-favor-the-true-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="kl-divergence_files/figure-html/data-favor-the-true-model-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Bits in favor of the true model for six simulated coins, and a dashed line that rises by the divergence at each flip."><img data-src="kl-divergence_files/figure-html/data-favor-the-true-model-1.svg" alt="Six jagged lines over 2000 flips. The height is the number of bits of evidence for the fair coin. All six start near 0 and some dip below it in the first few hundred flips. Later they rise around a dashed straight line, which reaches about 59 bits at 2000 flips." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>At a height of <span class="math inline">\(10\)</span>, the fair coin gives the flips so far <span class="math inline">\(2^{10}\)</span> times the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that the model gives them. After a few flips, the wrong model can be ahead. After many flips, the average number of <a href="./entropy.html#def-bit">bits</a> per flip is close to the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slope</a> of the dashed line, as <a href="#/thm-data-favor-the-true-model" class="quarto-xref">Theorem&nbsp;2</a> says.</p>
+</div>
+</section><section id="sec-kl-divergence-exercises" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Exercises</h2>
 <div id="exr-two-models-four-flips" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Two models for four flips)</strong></span> A coin lands heads three times in four flips. One model gives heads <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span>, and another gives it probability <span class="math inline">\(0.9\)</span>.</p>
 <p>Which model has the smaller <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> from the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>?</p>
@@ -398,8 +462,17 @@
 \text{model } 0.5: \quad &amp; \tfrac{3}{4} \log_2 \frac{0.75}{0.5} + \tfrac{1}{4} \log_2 \frac{0.25}{0.5} \approx 0.439 - 0.250 = 0.189, \\
 \text{model } 0.9: \quad &amp; \tfrac{3}{4} \log_2 \frac{0.75}{0.9} + \tfrac{1}{4} \log_2 \frac{0.25}{0.1} \approx -0.197 + 0.330 = 0.133.
 \end{aligned}
-\tag{4}\]</span></span></p>
+\tag{7}\]</span></span></p>
 <p><a href="#/thm-maximum-likelihood-kl-divergence" class="quarto-xref">Theorem&nbsp;1</a> says that this model also gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> the larger <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik">likelihood</a>, and it does: <span class="math inline">\(0.9^3 \cdot 0.1 \approx 0.073\)</span> against <span class="math inline">\(0.5^4 \approx 0.063\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-flips-for-ten-bits" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Flips for ten bits)</strong></span> Take the fair coin and the model of <a href="#/exm-data-favor-the-true-model" class="quarto-xref">Example&nbsp;2</a>.</p>
+<p>After how many flips does the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> number of <a href="./entropy.html#def-bit">bits</a> in favor of the fair coin first reach <span class="math inline">\(10\)</span>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-flips-for-ten-bits" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> number of <a href="./entropy.html#def-bit">bits</a> first reaches <span class="math inline">\(10\)</span> at <span class="math inline">\(340\)</span> flips. Each flip adds the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> on average, which is about <span class="math inline">\(0.029447\)</span> bits. The flips add up, so <span class="math inline">\(n\)</span> of them add <span class="math inline">\(0.029447 \, n\)</span> bits on average. Setting <span class="math inline">\(0.029447 \, n= 10\)</span> gives</p>
+<p><span id="eq-sol-flips-for-ten-bits"><span class="math display">\[n\approx 339.6. \tag{8}\]</span></span></p>
+<p>The next whole number is <span class="math inline">\(340\)</span>.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" role="list">
@@ -1267,7 +1340,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 </body></html>

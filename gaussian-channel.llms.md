@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 14:32:18 (PST)
+Last modified: 2026-12-23 15:06:33 (PST)
 
 A radio, a wire, and a measuring instrument all send numbers, and each adds some [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise). If the numbers could be as large as we like, widely spaced values would get through almost any noise. When their size is restricted, the noise decides how many [bits](entropy.llms.md#def-bit) get through.
 

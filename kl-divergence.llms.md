@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 14:32:18 (PST)
+Last modified: 2026-12-23 15:06:33 (PST)
 
 The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of one model from another is the number of [bits](entropy.llms.md#def-bit) per value that a code built for the model wastes, by the [cross-entropy decomposition](source-coding.llms.md#thm-cross-entropy-decomposition). This page applies that to data, and shows that the model a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) picks is the model with the least waste.
 
@@ -78,7 +78,70 @@ The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.h
 >
 > *Remark 1* (One labeled example). Take a single labeled example, so that $n = 1$. The [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution) then puts all its mass on the observed label. So [Theorem 1](#thm-maximum-likelihood-kl-divergence) says that the model with the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) for that label is the model with the smallest divergence from it. This single-example case is the one that [the cross-entropy loss remark](source-coding.llms.md#rem-cross-entropy-loss) describes.
 
-## 2 Exercises
+## 2 Evidence for the true model
+
+> **NOTE:**
+>
+> **Theorem 2 (Data favor the true model at the rate of the divergence)**  
+>
+> Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on a [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set), both positive everywhere. Let $X_1, X_2, \ldots$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) draws from $p$. Then the average [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) [converges in probability](https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability) to the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence):
+>
+> $$\frac{1}{n}\sum_{i=1}^n\log_2 \frac{p(X_i)}{q(X_i)} \longrightarrow {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \quad \text{as } n \to \infty. \tag{4}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $L_i = \log_2 \frac{p(X_i)}{q(X_i)}$. The $L_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and have the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), because the $X_i$ do. Their common [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is
+>
+> $${\mathbb{E}\mathopen{}\left[L_i\right]\mathclose{}} = \sum_x p(x) \log_2 \frac{p(x)}{q(x)} = {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}. \tag{5}$$
+>
+> The $L_i$ take [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values, so their [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is finite. If the variance is $0$, then each $L_i$ equals its mean with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$, and so does their average. Otherwise, by the [weak law of large numbers](https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln), the [average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the $L_i$ [converges in probability](https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability) to their mean.
+
+> **NOTE:**
+>
+> **Example 2 (A fair coin against a model that expects heads)** A coin is fair, and a model says that it lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$. The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the model from the truth is
+>
+> $$\frac{1}{2} \log_2 \frac{0.5}{0.6} + \frac{1}{2} \log_2 \frac{0.5}{0.4} \approx -0.131517 + 0.160964 = 0.029447 \tag{6}$$
+>
+> [bits](entropy.llms.md#def-bit) per flip. [Figure 1](#fig-data-favor-the-true-model) adds up the [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [Theorem 2](#thm-data-favor-the-true-model) flip by flip, for six simulated coins.
+>
+> Show code
+>
+> ``` downlit
+> n_flips <- 2000
+> n_coins <- 6
+> fair <- c(tails = 0.5, heads = 0.5)
+> model <- c(tails = 0.4, heads = 0.6)
+> bits_per_side <- log2(fair / model)
+> divergence <- sum(fair * bits_per_side)
+> simulate_evidence <- function(coin) {
+>   flips <- sample(names(fair), size = n_flips, replace = TRUE)
+>   cumsum(bits_per_side[flips])
+> }
+> set.seed(1)
+> evidence <- vapply(seq_len(n_coins), simulate_evidence, numeric(n_flips))
+> old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+> matplot(
+>   x = seq_len(n_flips),
+>   y = evidence,
+>   type = "l",
+>   lty = 1,
+>   col = "#0072B2",
+>   bty = "l",
+>   xlab = "Flips",
+>   ylab = "Bits in favor of the fair coin"
+> )
+> abline(h = 0, col = "gray60")
+> abline(a = 0, b = divergence, lty = 2, lwd = 3, col = "#D55E00")
+> par(old_par)
+> ```
+>
+> [![Six jagged lines over 2000 flips. The height is the number of bits of evidence for the fair coin. All six start near 0 and some dip below it in the first few hundred flips. Later they rise around a dashed straight line, which reaches about 59 bits at 2000 flips.](kl-divergence_files/figure-html/data-favor-the-true-model-1.svg)](kl-divergence_files/figure-html/data-favor-the-true-model-1.svg "Figure 1: Bits in favor of the true model for six simulated coins, and a dashed line that rises by the divergence at each flip.")
+>
+> Figure 1: [Bits](entropy.llms.md#def-bit) in favor of the true model for six simulated coins, and a dashed line that rises by the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) at each flip.
+>
+> At a height of $10$, the fair coin gives the flips so far $2^{10}$ times the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the model gives them. After a few flips, the wrong model can be ahead. After many flips, the average number of [bits](entropy.llms.md#def-bit) per flip is close to the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of the dashed line, as [Theorem 2](#thm-data-favor-the-true-model) says.
+
+## 3 Exercises
 
 > **NOTE:**
 >
@@ -94,9 +157,23 @@ The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.h
 > \text{model } 0.5: \quad & \tfrac{3}{4} \log_2 \frac{0.75}{0.5} + \tfrac{1}{4} \log_2 \frac{0.25}{0.5} \approx 0.439 - 0.250 = 0.189, \\
 > \text{model } 0.9: \quad & \tfrac{3}{4} \log_2 \frac{0.75}{0.9} + \tfrac{1}{4} \log_2 \frac{0.25}{0.1} \approx -0.197 + 0.330 = 0.133.
 > \end{aligned}
-> \tag{4}$$
+> \tag{7}$$
 >
 > [Theorem 1](#thm-maximum-likelihood-kl-divergence) says that this model also gives the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) the larger [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik), and it does: $0.9^3 \cdot 0.1 \approx 0.073$ against $0.5^4 \approx 0.063$.
+
+> **NOTE:**
+>
+> **Exercise 2 (Flips for ten bits)** Take the fair coin and the model of [Example 2](#exm-data-favor-the-true-model).
+>
+> After how many flips does the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of [bits](entropy.llms.md#def-bit) in favor of the fair coin first reach $10$?
+
+> **NOTE:**
+>
+> *Solution 2*. The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of [bits](entropy.llms.md#def-bit) first reaches $10$ at $340$ flips. Each flip adds the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) on average, which is about $0.029447$ bits. The flips add up, so $n$ of them add $0.029447 \, n$ bits on average. Setting $0.029447 \, n= 10$ gives
+>
+> $$n\approx 339.6. \tag{8}$$
+>
+> The next whole number is $340$.
 
 ## References
 
