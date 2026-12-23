@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:51:48 (PST)
+Last modified: 2026-12-23 08:17:10 (PST)
 
 The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) its [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal). Other summaries of its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) answer other questions. This page adds the smallest of them, the [min-entropy](#def-min-entropy), to the [collision entropy](entropy.llms.md#def-renyi-entropy).
 
@@ -71,9 +71,7 @@ The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a 
 
 > **NOTE:**
 >
-> **Example 2 (Three entropies of one random variable)**  
->
-> The R chunk below computes the [min-entropy](#def-min-entropy), the [collision entropy](entropy.llms.md#def-renyi-entropy) and the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of [Example 1](#exm-min-entropy).
+> **Example 2 (Three entropies of one random variable)** The R chunk below computes the [min-entropy](#def-min-entropy), the [collision entropy](entropy.llms.md#def-renyi-entropy) and the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of [Example 1](#exm-min-entropy).
 >
 > Show code
 >
@@ -92,6 +90,64 @@ The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a 
 > ```
 >
 > The values rise from $1$ to $1.415$ to $1.5$ [bits](entropy.llms.md#def-bit), as [Theorem 1](#thm-min-entropy-at-most-collision-entropy) and the [collision entropy bound](entropy.llms.md#thm-collision-entropy-at-most-entropy) say.
+>
+> [Figure 1](#fig-three-entropies) changes the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). One value has the probability on the horizontal axis, and the other two values share the rest equally. By the same two results, the three entropies keep their order everywhere. The figure also shows them equal at its two ends: when all three values are equally probable, and when one value is certain.
+>
+> Show code
+>
+> ``` downlit
+> largest_prob <- seq(1 / 3, 0.999, length.out = 300)
+> other_prob <- (1 - largest_prob) / 2
+> largest_part <- largest_prob * log2(largest_prob)
+> other_part <- 2 * other_prob * log2(other_prob)
+> square_sum <- largest_prob^2 + 2 * other_prob^2
+> entropy_curves <- cbind(
+>   -(largest_part + other_part),
+>   -log2(square_sum),
+>   -log2(largest_prob)
+> )
+> curve_colors <- c("#0072B2", "#E69F00", "#009E73")
+> old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+> matplot(
+>   x = largest_prob,
+>   y = entropy_curves,
+>   type = "l",
+>   lty = 1:3,
+>   lwd = 2.5,
+>   col = curve_colors,
+>   ylim = c(0, 1.6),
+>   bty = "l",
+>   xlab = "Largest probability",
+>   ylab = "Entropy (bits)"
+> )
+> points(
+>   x = rep(max(p), 3),
+>   y = c(shannon_entropy, collision_entropy, min_entropy),
+>   pch = 19,
+>   col = curve_colors
+> )
+> legend(
+>   x = "top",
+>   inset = c(0, -0.16),
+>   xpd = TRUE,
+>   horiz = TRUE,
+>   bty = "n",
+>   lty = 1:3,
+>   lwd = 2.5,
+>   col = curve_colors,
+>   legend = c("entropy", "collision entropy", "min-entropy")
+> )
+> ```
+>
+> Show code
+>
+> ``` downlit
+> par(old_par)
+> ```
+>
+> [![Line chart of three entropies in bits against the largest probability of a three-valued random variable, from one third to 1. All three curves start at about 1.58 bits and end at 0. In between, the entropy is the highest curve, the collision entropy is in the middle, and the min-entropy is the lowest. Points at a largest probability of 0.5 mark 1.5, about 1.42, and 1 bit.](min-entropy_files/figure-html/three-entropies-1.svg)](min-entropy_files/figure-html/three-entropies-1.svg "Figure 1: Three entropies of a three-valued random variable, with a dot on each curve for the one in Example 1.")
+>
+> Figure 1: Three [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a three-valued [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), with a dot on each curve for the one in [Example 1](#exm-min-entropy).
 
 > **NOTE:**
 >

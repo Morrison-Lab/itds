@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:51:48 (PST)
+Last modified: 2026-12-23 08:17:10 (PST)
 
 A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the [mutual information](mutual-information.llms.md#sec-mutual-information) between what goes in and what comes out.
 
@@ -127,6 +127,44 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > $$C \approx 1 - 0.469 = 0.531 \text{ bits per channel use}. \tag{11}$$
 >
 > Each use carries one [bit](entropy.llms.md#def-bit), but on average only about half a bit of it gets through. At $\epsilon = 1/2$, $h(1/2) = 1$ and $C = 0$: the output is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [input](#def-channel). At $\epsilon = 1$, $C = 1$ again, since the receiver can flip every bit back.
+>
+> [Figure 1](#fig-bsc-capacity) shows the capacity at every crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+>
+> Show code
+>
+> ``` downlit
+> crossover_prob <- seq(0.001, 0.999, length.out = 400)
+> binary_entropy <- function(prob) {
+>   heads_part <- prob * log2(prob)
+>   tails_part <- (1 - prob) * log2(1 - prob)
+>   -(heads_part + tails_part)
+> }
+> capacity <- 1 - binary_entropy(crossover_prob)
+> marked_capacity <- 1 - binary_entropy(0.1)
+> old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+> plot(
+>   x = crossover_prob,
+>   y = capacity,
+>   type = "l",
+>   lwd = 2.5,
+>   col = "#0072B2",
+>   ylim = c(0, 1),
+>   bty = "l",
+>   xlab = "Crossover probability",
+>   ylab = "Capacity (bits per use)"
+> )
+> points(x = 0.1, y = marked_capacity, pch = 19, cex = 1.3, col = "#D55E00")
+> ```
+>
+> Show code
+>
+> ``` downlit
+> par(old_par)
+> ```
+>
+> [![Line chart of capacity in bits per use against the crossover probability from 0 to 1. The curve is a symmetric valley. It starts at 1, falls to 0 at one half, and climbs back to 1. A dot marks about 0.53 bits at a crossover probability of 0.1.](channel-capacity_files/figure-html/bsc-capacity-figure-1.svg)](channel-capacity_files/figure-html/bsc-capacity-figure-1.svg "Figure 1: Capacity of the binary symmetric channel, with a dot at the channel of this example.")
+>
+> Figure 1: [Capacity](#def-channel-capacity) of the [binary symmetric channel](#def-binary-symmetric-channel), with a dot at the channel of this example.
 
 > **NOTE:**
 >

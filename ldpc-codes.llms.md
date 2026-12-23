@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:51:48 (PST)
+Last modified: 2026-12-23 08:17:10 (PST)
 
 A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by a [parity-check matrix](error-correcting-codes.llms.md#def-linear-code). When it has few ones, each check involves only a few positions of the word.
 
@@ -92,9 +92,7 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 
 > **NOTE:**
 >
-> **Example 3 (The Tanner graph of the length-6 code)**  
->
-> For the $H$ of [Example 1](#exm-ldpc-code), the variable nodes are the six pairs of items, and the check nodes are the four items. Each pair is joined to the two items it contains, so every variable node has two edges. Each item is joined to the three pairs that contain it, so every check node has three edges. The R chunk below lists the check nodes joined to each variable node.
+> **Example 3 (The Tanner graph of the length-6 code)** For the $H$ of [Example 1](#exm-ldpc-code), the variable nodes are the six pairs of items, and the check nodes are the four items. Each pair is joined to the two items it contains, so every variable node has two edges. Each item is joined to the three pairs that contain it, so every check node has three edges. The R chunk below lists the check nodes joined to each variable node.
 >
 > Show code
 >
@@ -104,6 +102,50 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 > #> [1,]    1    1    1    2    2    3
 > #> [2,]    2    3    4    3    4    4
 > ```
+>
+> [Figure 1](#fig-tanner-graph) draws those edges.
+>
+> Show code
+>
+> ``` downlit
+> n_pairs <- ncol(H)
+> n_items <- nrow(H)
+> pair_x <- seq_len(n_pairs)
+> item_x <- seq(1.5, n_pairs - 0.5, length.out = n_items)
+> edges <- which(H == 1, arr.ind = TRUE)
+> edge_colors <- c("#0072B2", "#B34700", "#007A5A", "#6A3D9A")
+> old_par <- par(mar = c(1, 1, 1, 1))
+> plot(
+>   x = NULL,
+>   xlim = c(0.2, n_pairs + 0.8),
+>   ylim = c(-0.3, 1.3),
+>   axes = FALSE,
+>   ann = FALSE
+> )
+> segments(
+>   x0 = item_x[edges[, "row"]],
+>   y0 = 0,
+>   x1 = pair_x[edges[, "col"]],
+>   y1 = 1,
+>   col = edge_colors[edges[, "row"]],
+>   lwd = 2
+> )
+> points(x = pair_x, y = rep(1, n_pairs), pch = 21, bg = "white", cex = 5)
+> points(x = item_x, y = rep(0, n_items), pch = 22, bg = "white", cex = 5)
+> pair_names <- paste0(pairs[, 1], ",", pairs[, 2])
+> text(x = pair_x, y = 1, labels = pair_names)
+> text(x = item_x, y = 0, labels = seq_len(n_items))
+> ```
+>
+> Show code
+>
+> ``` downlit
+> par(old_par)
+> ```
+>
+> [![Graph with six circles in a top row, one for each pair of items, and four squares in a bottom row, one for each item. Each circle has two lines, to the squares of the two items in its pair. Each square has three lines.](ldpc-codes_files/figure-html/tanner-graph-figure-1.svg)](ldpc-codes_files/figure-html/tanner-graph-figure-1.svg "Figure 1: The Tanner graph of this example, with the variable nodes at the top and the check nodes at the bottom.")
+>
+> Figure 1: The [Tanner graph](#def-tanner-graph) of this example, with the variable nodes at the top and the check nodes at the bottom.
 
 > **NOTE:**
 >

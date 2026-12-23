@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:51:48 (PST)
+Last modified: 2026-12-23 08:17:10 (PST)
 
 An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and [Reed–Solomon codes](#def-reed-solomon-code), and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.
 
@@ -45,7 +45,7 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 
 > **NOTE:**
 >
-> **Example 1 (The repetition code corrects one error)** The repetition code sends each [bit](entropy.llms.md#def-bit) three times: $E(0) = 000$ and $E(1) = 111$. Its [minimum distance](#def-hamming-distance) is $d = 3$, so by [Theorem 1](#thm-distance-corrects-errors) it corrects $t = 1$ error: a received $010$ decodes to $000$, the codeword it is nearest to. The price is the [rate](#def-code-rate), $R = 1/3$. MacKay ([2003, chap. 1](#ref-mackay2003information)) calls this code $R_3$, and the [channel capacity page](channel-capacity.llms.md#exm-repetition-code) finds its error [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) on a noisy channel.
+> **Example 1 (The repetition code corrects one error)** The repetition code sends each [bit](entropy.llms.md#def-bit) three times: $E(0) = 000$ and $E(1) = 111$. Its [minimum distance](#def-hamming-distance) is $d = 3$, so by [Theorem 1](#thm-distance-corrects-errors) it corrects $t = 1$ error: a received $010$ decodes to $000$, the codeword it is nearest to. The price is the [rate](channel-capacity.llms.md#def-code-rate), $R = 1/3$. MacKay ([2003, chap. 1](#ref-mackay2003information)) calls this code $R_3$, and the [channel capacity page](channel-capacity.llms.md#exm-repetition-code) finds its error [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) on a noisy channel.
 
 > **NOTE:**
 >
@@ -86,7 +86,7 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 > - No codeword has weight 2, because no two columns of $H$ are equal, so no two add to zero.
 > - $1110000$ is a codeword of weight 3, because columns 1, 2 and 3 add to zero.
 >
-> So this is a ${\mathopen{}\left[7, 4, 3\right]\mathclose{}}_{2}$ code. It corrects one error, like the [repetition code](#exm-repetition-code-distance), at [rate](#def-code-rate) $4/7$ instead of $1/3$.
+> So this is a ${\mathopen{}\left[7, 4, 3\right]\mathclose{}}_{2}$ code. It corrects one error, like the [repetition code](#exm-repetition-code-distance), at [rate](channel-capacity.llms.md#def-code-rate) $4/7$ instead of $1/3$.
 >
 > Decoding is direct. Suppose that the codeword $c$ arrives with an error in position $j$. Let $e_j$ be the word with a 1 in position $j$ only. The received word is $y = c + e_j$, and its product with the parity-check matrix is
 >

@@ -7,7 +7,10 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Information Theory for Data Science – Stream codes</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -328,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 07:51:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 08:17:10 (PST)</p>
 </section><section class="slide level2"><p>A <a href="./huffman-codes.html#def-huffman-code">Huffman code</a> gives each value a whole number of <a href="./entropy.html#def-bit">bits</a>, so its <a href="./source-coding.html#def-expected-length">expected length</a> can exceed the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.</p>
 </section><section id="sec-arithmetic-coding" class="slide level2 scrollable" data-number="1"><h2>
 <span class="header-section-number">1</span> Arithmetic coding</h2>
@@ -342,9 +345,7 @@
 </ol>
 </div>
 </section><section class="slide level2"><div id="exm-arithmetic-code" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (An arithmetic code for a short message)</strong></span> &nbsp;</p>
-<!-- no-figure: the example is a table of intervals and one codeword -->
-<p>Take a source with the values <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span>, in that order, and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\((0.5, 0.3, 0.2)\)</span>. The code below follows <a href="#/def-arithmetic-code" class="quarto-xref">Definition&nbsp;1</a> for the message <span class="math inline">\(a, c, b, a\)</span>. It prints the slice after each round, then the codeword and its <a href="./source-coding.html#def-code">codeword length</a>.</p>
+<p><span class="theorem-title"><strong>Example 1 (An arithmetic code for a short message)</strong></span> Take a source with the values <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span>, in that order, and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\((0.5, 0.3, 0.2)\)</span>. The code below follows <a href="#/def-arithmetic-code" class="quarto-xref">Definition&nbsp;1</a> for the message <span class="math inline">\(a, c, b, a\)</span>. It prints the slice after each round, then the codeword and its <a href="./source-coding.html#def-code">codeword length</a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="fl">0.5</span>, <span class="at">b =</span> <span class="fl">0.3</span>, <span class="at">c =</span> <span class="fl">0.2</span>)</span>
 <span id="cb1-2"><a aria-label="2"></a>cdf_before <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(p) <span class="sc">-</span> p</span>
@@ -389,6 +390,54 @@
 </details>
 </div>
 <p>The final slice has width <span class="math inline">\(0.015\)</span>, which is the product <span class="math inline">\(0.5 \times 0.2 \times 0.3 \times 0.5\)</span> of the probabilities of the four values. The codeword is <span class="math inline">\(01110101\)</span>, with <span class="math inline">\(8\)</span> digits, which is the message’s <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of <span class="math inline">\(6.059\)</span> <a href="./entropy.html#def-bit">bits</a> rounded up to a whole number, plus one.</p>
+<p><a href="#/fig-arithmetic-code" class="quarto-xref">Figure&nbsp;1</a> shows the four rounds. Each bar after the first is the slice kept by the bar above it, stretched to the full width, so every bar is cut in the same places. The numbers beside a bar are the two ends of the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a> it stands for.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>row_lower <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, lowers[<span class="sc">-</span>n])</span>
+<span id="cb3-2"><a aria-label="2"></a>row_upper <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, uppers[<span class="sc">-</span>n])</span>
+<span id="cb3-3"><a aria-label="3"></a>slice_left <span class="ot">&lt;-</span> cdf_before</span>
+<span id="cb3-4"><a aria-label="4"></a>slice_right <span class="ot">&lt;-</span> cdf_before <span class="sc">+</span> p</span>
+<span id="cb3-5"><a aria-label="5"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb3-6"><a aria-label="6"></a><span class="fu">plot</span>(</span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb3-8"><a aria-label="8"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.18</span>, <span class="fl">1.18</span>),</span>
+<span id="cb3-9"><a aria-label="9"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span>n <span class="sc">+</span> <span class="fl">0.2</span>, <span class="fl">0.6</span>),</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb3-11"><a aria-label="11"></a>  <span class="at">ann =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-12"><a aria-label="12"></a>)</span>
+<span id="cb3-13"><a aria-label="13"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(n)) {</span>
+<span id="cb3-14"><a aria-label="14"></a>  is_sent <span class="ot">&lt;-</span> <span class="fu">names</span>(p) <span class="sc">==</span> message_values[i]</span>
+<span id="cb3-15"><a aria-label="15"></a>  <span class="fu">rect</span>(</span>
+<span id="cb3-16"><a aria-label="16"></a>    <span class="at">xleft =</span> slice_left,</span>
+<span id="cb3-17"><a aria-label="17"></a>    <span class="at">ybottom =</span> <span class="sc">-</span>i <span class="sc">+</span> <span class="fl">0.65</span>,</span>
+<span id="cb3-18"><a aria-label="18"></a>    <span class="at">xright =</span> slice_right,</span>
+<span id="cb3-19"><a aria-label="19"></a>    <span class="at">ytop =</span> <span class="sc">-</span>i <span class="sc">+</span> <span class="fl">1.25</span>,</span>
+<span id="cb3-20"><a aria-label="20"></a>    <span class="at">col =</span> <span class="fu">ifelse</span>(is_sent, <span class="at">yes =</span> <span class="st">"#A6CEE3"</span>, <span class="at">no =</span> <span class="st">"white"</span>),</span>
+<span id="cb3-21"><a aria-label="21"></a>    <span class="at">border =</span> <span class="st">"gray30"</span></span>
+<span id="cb3-22"><a aria-label="22"></a>  )</span>
+<span id="cb3-23"><a aria-label="23"></a>  <span class="fu">text</span>(</span>
+<span id="cb3-24"><a aria-label="24"></a>    <span class="at">x =</span> (slice_left <span class="sc">+</span> slice_right) <span class="sc">/</span> <span class="dv">2</span>,</span>
+<span id="cb3-25"><a aria-label="25"></a>    <span class="at">y =</span> <span class="sc">-</span>i <span class="sc">+</span> <span class="fl">0.95</span>,</span>
+<span id="cb3-26"><a aria-label="26"></a>    <span class="at">labels =</span> <span class="fu">names</span>(p),</span>
+<span id="cb3-27"><a aria-label="27"></a>    <span class="at">font =</span> <span class="fu">ifelse</span>(is_sent, <span class="at">yes =</span> <span class="dv">2</span>, <span class="at">no =</span> <span class="dv">1</span>)</span>
+<span id="cb3-28"><a aria-label="28"></a>  )</span>
+<span id="cb3-29"><a aria-label="29"></a>  <span class="fu">text</span>(<span class="at">x =</span> <span class="sc">-</span><span class="fl">0.02</span>, <span class="at">y =</span> <span class="sc">-</span>i <span class="sc">+</span> <span class="fl">0.95</span>, <span class="at">labels =</span> <span class="fu">signif</span>(row_lower[i], <span class="dv">4</span>), <span class="at">adj =</span> <span class="dv">1</span>)</span>
+<span id="cb3-30"><a aria-label="30"></a>  <span class="fu">text</span>(<span class="at">x =</span> <span class="fl">1.02</span>, <span class="at">y =</span> <span class="sc">-</span>i <span class="sc">+</span> <span class="fl">0.95</span>, <span class="at">labels =</span> <span class="fu">signif</span>(row_upper[i], <span class="dv">4</span>), <span class="at">adj =</span> <span class="dv">0</span>)</span>
+<span id="cb3-31"><a aria-label="31"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-arithmetic-code" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-arithmetic-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The rounds of the <a href="#/def-arithmetic-code">arithmetic code</a> for the message <span class="math inline">\(a, c, b, a\)</span>, with the slice of the value sent filled in.
+</figcaption><div aria-describedby="fig-arithmetic-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="stream-codes_files/figure-html/arithmetic-code-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The rounds of the arithmetic code for the message a, c, b, a, with the slice of the value sent filled in."><img data-src="stream-codes_files/figure-html/arithmetic-code-figure-1.svg" alt="Four rows, one for each value of the message a, c, b, a. Each row is a bar split into slices for a, b and c, with widths 0.5, 0.3 and 0.2 of the bar, and the slice of the value sent is filled. Numbers at the two ends of each row give the interval that the row covers, which starts as 0 to 1 and shrinks in each round." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="lem-arithmetic-interval" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 1 (The intervals of an arithmetic code)</strong></span> In the <a href="#/def-arithmetic-code">arithmetic code</a> for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> copies of <span class="math inline">\(X\)</span>, the final slice of a message <span class="math inline">\(x = (x_1, \ldots, x_n)\)</span> has width <span class="math inline">\({\mathbb{p}\mathopen{}\left(x_1\right)\mathclose{}} \cdots {\mathbb{p}\mathopen{}\left(x_n\right)\mathclose{}}\)</span>, and the final slices of two different messages do not overlap.</p>
@@ -432,23 +481,23 @@
 <!-- no-figure: the example is a list of phrases -->
 <p>The code below follows <a href="#/def-lempel-ziv-parsing" class="quarto-xref">Definition&nbsp;2</a> for the message <span class="math inline">\(\text{aabababbabbbab}\)</span>. It prints the phrases in order, then the number of symbols left over at the end.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>message_text <span class="ot">&lt;-</span> <span class="st">"aabababbabbbab"</span></span>
-<span id="cb3-2"><a aria-label="2"></a>symbols <span class="ot">&lt;-</span> <span class="fu">strsplit</span>(message_text, <span class="st">""</span>)[[<span class="dv">1</span>]]</span>
-<span id="cb3-3"><a aria-label="3"></a>phrases <span class="ot">&lt;-</span> <span class="fu">character</span>(<span class="dv">0</span>)</span>
-<span id="cb3-4"><a aria-label="4"></a>current <span class="ot">&lt;-</span> <span class="st">""</span></span>
-<span id="cb3-5"><a aria-label="5"></a><span class="cf">for</span> (symbol <span class="cf">in</span> symbols) {</span>
-<span id="cb3-6"><a aria-label="6"></a>  candidate <span class="ot">&lt;-</span> <span class="fu">paste0</span>(current, symbol)</span>
-<span id="cb3-7"><a aria-label="7"></a>  <span class="cf">if</span> (candidate <span class="sc">%in%</span> phrases) {</span>
-<span id="cb3-8"><a aria-label="8"></a>    current <span class="ot">&lt;-</span> candidate</span>
-<span id="cb3-9"><a aria-label="9"></a>  } <span class="cf">else</span> {</span>
-<span id="cb3-10"><a aria-label="10"></a>    phrases <span class="ot">&lt;-</span> <span class="fu">c</span>(phrases, candidate)</span>
-<span id="cb3-11"><a aria-label="11"></a>    current <span class="ot">&lt;-</span> <span class="st">""</span></span>
-<span id="cb3-12"><a aria-label="12"></a>  }</span>
-<span id="cb3-13"><a aria-label="13"></a>}</span>
-<span id="cb3-14"><a aria-label="14"></a>phrases</span>
-<span id="cb3-15"><a aria-label="15"></a><span class="co">#&gt; [1] "a"   "ab"  "aba" "b"   "ba"  "bb"  "bab"</span></span>
-<span id="cb3-16"><a aria-label="16"></a><span class="fu">nchar</span>(current)</span>
-<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; [1] 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>message_text <span class="ot">&lt;-</span> <span class="st">"aabababbabbbab"</span></span>
+<span id="cb5-2"><a aria-label="2"></a>symbols <span class="ot">&lt;-</span> <span class="fu">strsplit</span>(message_text, <span class="st">""</span>)[[<span class="dv">1</span>]]</span>
+<span id="cb5-3"><a aria-label="3"></a>phrases <span class="ot">&lt;-</span> <span class="fu">character</span>(<span class="dv">0</span>)</span>
+<span id="cb5-4"><a aria-label="4"></a>current <span class="ot">&lt;-</span> <span class="st">""</span></span>
+<span id="cb5-5"><a aria-label="5"></a><span class="cf">for</span> (symbol <span class="cf">in</span> symbols) {</span>
+<span id="cb5-6"><a aria-label="6"></a>  candidate <span class="ot">&lt;-</span> <span class="fu">paste0</span>(current, symbol)</span>
+<span id="cb5-7"><a aria-label="7"></a>  <span class="cf">if</span> (candidate <span class="sc">%in%</span> phrases) {</span>
+<span id="cb5-8"><a aria-label="8"></a>    current <span class="ot">&lt;-</span> candidate</span>
+<span id="cb5-9"><a aria-label="9"></a>  } <span class="cf">else</span> {</span>
+<span id="cb5-10"><a aria-label="10"></a>    phrases <span class="ot">&lt;-</span> <span class="fu">c</span>(phrases, candidate)</span>
+<span id="cb5-11"><a aria-label="11"></a>    current <span class="ot">&lt;-</span> <span class="st">""</span></span>
+<span id="cb5-12"><a aria-label="12"></a>  }</span>
+<span id="cb5-13"><a aria-label="13"></a>}</span>
+<span id="cb5-14"><a aria-label="14"></a>phrases</span>
+<span id="cb5-15"><a aria-label="15"></a><span class="co">#&gt; [1] "a"   "ab"  "aba" "b"   "ba"  "bb"  "bab"</span></span>
+<span id="cb5-16"><a aria-label="16"></a><span class="fu">nchar</span>(current)</span>
+<span id="cb5-17"><a aria-label="17"></a><span class="co">#&gt; [1] 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The message has <span class="math inline">\(14\)</span> symbols, and the parsing cuts it into <span class="math inline">\(7\)</span> phrases with none left over.</p>
@@ -462,11 +511,11 @@
 <!-- no-figure: the example is a table of pairs -->
 <p>The code below follows <a href="#/def-lempel-ziv-code" class="quarto-xref">Definition&nbsp;3</a> for the phrases of <a href="#/exm-lempel-ziv-parsing" class="quarto-xref">Example&nbsp;2</a>. It prints each phrase with its pair, then the number of phrases and the length in <a href="./entropy.html#def-bit">bits</a> of the code.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>phrase_length <span class="ot">&lt;-</span> <span class="fu">nchar</span>(phrases)</span>
-<span id="cb4-2"><a aria-label="2"></a>prefixes <span class="ot">&lt;-</span> <span class="fu">substr</span>(phrases, <span class="dv">1</span>, phrase_length <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb4-3"><a aria-label="3"></a>positions <span class="ot">&lt;-</span> <span class="fu">match</span>(prefixes, <span class="fu">c</span>(<span class="st">""</span>, phrases)) <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb4-4"><a aria-label="4"></a>new_symbols <span class="ot">&lt;-</span> <span class="fu">substr</span>(phrases, phrase_length, phrase_length)</span>
-<span id="cb4-5"><a aria-label="5"></a><span class="fu">data.frame</span>(<span class="at">phrase =</span> phrases, <span class="at">position =</span> positions, <span class="at">symbol =</span> new_symbols)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>phrase_length <span class="ot">&lt;-</span> <span class="fu">nchar</span>(phrases)</span>
+<span id="cb6-2"><a aria-label="2"></a>prefixes <span class="ot">&lt;-</span> <span class="fu">substr</span>(phrases, <span class="dv">1</span>, phrase_length <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb6-3"><a aria-label="3"></a>positions <span class="ot">&lt;-</span> <span class="fu">match</span>(prefixes, <span class="fu">c</span>(<span class="st">""</span>, phrases)) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb6-4"><a aria-label="4"></a>new_symbols <span class="ot">&lt;-</span> <span class="fu">substr</span>(phrases, phrase_length, phrase_length)</span>
+<span id="cb6-5"><a aria-label="5"></a><span class="fu">data.frame</span>(<span class="at">phrase =</span> phrases, <span class="at">position =</span> positions, <span class="at">symbol =</span> new_symbols)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -474,12 +523,12 @@
   </script>
 </div>
 </div>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>n_phrases <span class="ot">&lt;-</span> <span class="fu">length</span>(phrases)</span>
-<span id="cb5-2"><a aria-label="2"></a>position_bits <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">log2</span>(n_phrases))</span>
-<span id="cb5-3"><a aria-label="3"></a>code_bits <span class="ot">&lt;-</span> n_phrases <span class="sc">*</span> (position_bits <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb5-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">phrases =</span> n_phrases, <span class="at">code_bits =</span> code_bits)</span>
-<span id="cb5-5"><a aria-label="5"></a><span class="co">#&gt;   phrases code_bits </span></span>
-<span id="cb5-6"><a aria-label="6"></a><span class="co">#&gt;         7        28</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>n_phrases <span class="ot">&lt;-</span> <span class="fu">length</span>(phrases)</span>
+<span id="cb7-2"><a aria-label="2"></a>position_bits <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">log2</span>(n_phrases))</span>
+<span id="cb7-3"><a aria-label="3"></a>code_bits <span class="ot">&lt;-</span> n_phrases <span class="sc">*</span> (position_bits <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb7-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">phrases =</span> n_phrases, <span class="at">code_bits =</span> code_bits)</span>
+<span id="cb7-5"><a aria-label="5"></a><span class="co">#&gt;   phrases code_bits </span></span>
+<span id="cb7-6"><a aria-label="6"></a><span class="co">#&gt;         7        28</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Each position takes <span class="math inline">\(3\)</span> bits, and the code adds one more bit for each new symbol, so the code has <span class="math inline">\(28\)</span> bits. That is more than the <span class="math inline">\(14\)</span> bits of the message itself, so a message this short is too short for the code to save anything.</p>
@@ -1362,7 +1411,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 </body></html>

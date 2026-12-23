@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:51:48 (PST)
+Last modified: 2026-12-23 08:17:10 (PST)
 
 A model that fits the data well gives the data a short [code](source-coding.llms.md#def-code), but a model that is itself long to describe costs [bits](entropy.llms.md#def-bit) of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.
 
@@ -34,9 +34,7 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 
 > **NOTE:**
 >
-> **Example 1 (The two-part description lengths of coin flips)**  
->
-> A coin is flipped $100$ times, and it lands heads $70$ times. The chunk below follows [Definition 1](#def-two-part-description-length) with nine models, the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) models with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $0.1, 0.2, \ldots, 0.9$. It gives each model a codeword of the same length, and it prints the two parts and their sum for each model.
+> **Example 1 (The two-part description lengths of coin flips)** A coin is flipped $100$ times, and it lands heads $70$ times. The chunk below follows [Definition 1](#def-two-part-description-length) with nine models, the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) models with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $0.1, 0.2, \ldots, 0.9$. It gives each model a codeword of the same length, and it prints the two parts and their sum for each model.
 >
 > Show code
 >
@@ -53,6 +51,45 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 > ```
 >
 > Each model takes $3.17$ [bits](entropy.llms.md#def-bit) to name, because nine equally long codewords need $\log_2 9$ bits. The data part is smallest, at $88.1$ bits, for the model with probability of heads $0.7$.
+>
+> [Figure 1](#fig-two-part-description-length) stacks the two parts for each model.
+>
+> Show code
+>
+> ``` downlit
+> part_bits <- rbind(rep(model_bits, length(success_prob)), data_bits)
+> part_colors <- c("#E69F00", "#0072B2")
+> old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+> barplot(
+>   height = part_bits,
+>   names.arg = success_prob,
+>   col = part_colors,
+>   border = NA,
+>   ylim = c(0, 250),
+>   xlab = "Model's probability of heads",
+>   ylab = "Description length (bits)"
+> )
+> legend(
+>   x = "top",
+>   inset = c(0, -0.16),
+>   xpd = TRUE,
+>   horiz = TRUE,
+>   bty = "n",
+>   border = NA,
+>   fill = part_colors,
+>   legend = c("naming the model", "data under the model")
+> )
+> ```
+>
+> Show code
+>
+> ``` downlit
+> par(old_par)
+> ```
+>
+> [![Stacked bar chart of description length in bits for nine models of a coin, with probability of heads from 0.1 to 0.9. The part that names the model is the same thin slice, about 3 bits, at the bottom of every bar. The part for the data falls from about 237 bits at 0.1 to about 88 bits at 0.7, then rises to about 110 bits at 0.9.](minimum-description-length_files/figure-html/two-part-description-length-bars-1.svg)](minimum-description-length_files/figure-html/two-part-description-length-bars-1.svg "Figure 1: Two-part description lengths of 70 heads in 100 flips, for nine models.")
+>
+> Figure 1: [Two-part description lengths](#def-two-part-description-length) of $70$ heads in $100$ flips, for nine models.
 
 > **NOTE:**
 >

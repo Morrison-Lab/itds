@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:51:48 (PST)
+Last modified: 2026-12-23 08:17:10 (PST)
 
 [Source coding](source-coding.llms.md) shows that the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a source is the least average length of a [code](source-coding.llms.md#def-code) for it, up to one [bit](entropy.llms.md#def-bit). This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.
 
@@ -128,9 +128,7 @@ Last modified: 2026-12-23 07:51:48 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (A Huffman code for a five-valued variable)**  
->
-> Let $X$ have five values with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (0.4, 0.2, 0.2, 0.1, 0.1)$. The code below carries out the construction of [Definition 2](#def-huffman-code), breaking ties in favor of the node listed first. It then computes the [expected length](source-coding.llms.md#def-expected-length) $L$ of the code, the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), and the sum ${s_{x}} 2^{-\ell(x)}$ of [Theorem 1](#thm-kraft-inequality).
+> **Example 2 (A Huffman code for a five-valued variable)** Let $X$ have five values with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (0.4, 0.2, 0.2, 0.1, 0.1)$. The code below carries out the construction of [Definition 2](#def-huffman-code), breaking ties in favor of the node listed first. It then computes the [expected length](source-coding.llms.md#def-expected-length) $L$ of the code, the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), and the sum ${s_{x}} 2^{-\ell(x)}$ of [Theorem 1](#thm-kraft-inequality).
 >
 > Show code
 >
@@ -175,6 +173,71 @@ Last modified: 2026-12-23 07:51:48 (PST)
 > ```
 >
 > The code has expected length $L = 2.2$ [bits](entropy.llms.md#def-bit) and the source has entropy ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 2.122$ bits, so $L - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 0.078$ bits. The sum ${s_{x}} 2^{-\ell(x)} = 1$ is the largest value [Theorem 1](#thm-kraft-inequality) allows, and no codeword is the beginning of another, as [Theorem 3](#thm-huffman-prefix-code) says.
+>
+> [Figure 1](#fig-huffman-code) draws the code as a tree. The digits on the way down from the top to a value spell its codeword.
+>
+> Show code
+>
+> ``` downlit
+> ends <- unlist(lapply(codewords, function(w) substring(w, 1, 0:nchar(w))))
+> nodes <- unique(ends)
+> sorted_leaves <- sort(codewords)
+> node_x <- vapply(
+>   X = nodes,
+>   FUN = function(node) mean(which(startsWith(sorted_leaves, node))),
+>   FUN.VALUE = numeric(1),
+>   USE.NAMES = FALSE
+> )
+> node_y <- -nchar(nodes)
+> children <- nodes[nchar(nodes) > 0]
+> parents <- substring(children, 1, nchar(children) - 1)
+> child_x <- node_x[match(children, nodes)]
+> parent_x <- node_x[match(parents, nodes)]
+> last_digit <- substring(children, nchar(children))
+> child_y <- -nchar(children)
+> middle_x <- (child_x + parent_x) / 2
+> leaf_x <- node_x[match(codewords, nodes)]
+> leaf_y <- -nchar(codewords)
+> old_par <- par(mar = c(1, 1, 1, 1))
+> plot(
+>   x = node_x,
+>   y = node_y,
+>   type = "n",
+>   axes = FALSE,
+>   ann = FALSE,
+>   xlim = c(0.6, length(codewords) + 0.4),
+>   ylim = c(min(node_y) - 0.6, 0.2)
+> )
+> segments(
+>   x0 = parent_x,
+>   y0 = child_y + 1,
+>   x1 = child_x,
+>   y1 = child_y,
+>   col = "gray50",
+>   lwd = 2
+> )
+> points(x = node_x, y = node_y, pch = 19, cex = 1.4, col = "#0072B2")
+> label_side <- ifelse(last_digit == "0", yes = -0.12, no = 0.12)
+> text(
+>   x = middle_x + label_side,
+>   y = child_y + 0.62,
+>   labels = last_digit,
+>   col = "#B34700",
+>   font = 2
+> )
+> text(x = leaf_x, y = leaf_y - 0.22, labels = codewords, font = 2)
+> text(x = leaf_x, y = leaf_y - 0.45, labels = paste("p =", p))
+> ```
+>
+> Show code
+>
+> ``` downlit
+> par(old_par)
+> ```
+>
+> [![Binary tree with five leaves, one for each value of X. Each branch to the left is labeled 0 and each branch to the right is labeled 1. Each leaf shows the probability of its value, and the path of digits from the top to the leaf is its codeword.](huffman-codes_files/figure-html/huffman-code-figure-1.svg)](huffman-codes_files/figure-html/huffman-code-figure-1.svg "Figure 1: The Huffman code of this example as a tree, with each codeword above the probability p of its value.")
+>
+> Figure 1: The [Huffman code](#def-huffman-code) of this example as a tree, with each codeword above the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$ of its value.
 
 ## 3 Optimality
 

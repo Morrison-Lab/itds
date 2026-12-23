@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 07:51:48 (PST)
+Last modified: 2026-12-23 08:17:10 (PST)
 
 A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whole number of [bits](entropy.llms.md#def-bit), so its [expected length](source-coding.llms.md#def-expected-length) can exceed the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.
 
@@ -30,9 +30,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 
 > **NOTE:**
 >
-> **Example 1 (An arithmetic code for a short message)**  
->
-> Take a source with the values $a$, $b$ and $c$, in that order, and the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(0.5, 0.3, 0.2)$. The code below follows [Definition 1](#def-arithmetic-code) for the message $a, c, b, a$. It prints the slice after each round, then the codeword and its [codeword length](source-coding.llms.md#def-code).
+> **Example 1 (An arithmetic code for a short message)** Take a source with the values $a$, $b$ and $c$, in that order, and the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(0.5, 0.3, 0.2)$. The code below follows [Definition 1](#def-arithmetic-code) for the message $a, c, b, a$. It prints the slice after each round, then the codeword and its [codeword length](source-coding.llms.md#def-code).
 >
 > Show code
 >
@@ -78,6 +76,54 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 > ```
 >
 > The final slice has width $0.015$, which is the product $0.5 \times 0.2 \times 0.3 \times 0.5$ of the probabilities of the four values. The codeword is $01110101$, with $8$ digits, which is the message’s [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $6.059$ [bits](entropy.llms.md#def-bit) rounded up to a whole number, plus one.
+>
+> [Figure 1](#fig-arithmetic-code) shows the four rounds. Each bar after the first is the slice kept by the bar above it, stretched to the full width, so every bar is cut in the same places. The numbers beside a bar are the two ends of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) it stands for.
+>
+> Show code
+>
+> ``` downlit
+> row_lower <- c(0, lowers[-n])
+> row_upper <- c(1, uppers[-n])
+> slice_left <- cdf_before
+> slice_right <- cdf_before + p
+> old_par <- par(mar = c(1, 1, 1, 1))
+> plot(
+>   x = NULL,
+>   xlim = c(-0.18, 1.18),
+>   ylim = c(-n + 0.2, 0.6),
+>   axes = FALSE,
+>   ann = FALSE
+> )
+> for (i in seq_len(n)) {
+>   is_sent <- names(p) == message_values[i]
+>   rect(
+>     xleft = slice_left,
+>     ybottom = -i + 0.65,
+>     xright = slice_right,
+>     ytop = -i + 1.25,
+>     col = ifelse(is_sent, yes = "#A6CEE3", no = "white"),
+>     border = "gray30"
+>   )
+>   text(
+>     x = (slice_left + slice_right) / 2,
+>     y = -i + 0.95,
+>     labels = names(p),
+>     font = ifelse(is_sent, yes = 2, no = 1)
+>   )
+>   text(x = -0.02, y = -i + 0.95, labels = signif(row_lower[i], 4), adj = 1)
+>   text(x = 1.02, y = -i + 0.95, labels = signif(row_upper[i], 4), adj = 0)
+> }
+> ```
+>
+> Show code
+>
+> ``` downlit
+> par(old_par)
+> ```
+>
+> [![Four rows, one for each value of the message a, c, b, a. Each row is a bar split into slices for a, b and c, with widths 0.5, 0.3 and 0.2 of the bar, and the slice of the value sent is filled. Numbers at the two ends of each row give the interval that the row covers, which starts as 0 to 1 and shrinks in each round.](stream-codes_files/figure-html/arithmetic-code-figure-1.svg)](stream-codes_files/figure-html/arithmetic-code-figure-1.svg "Figure 1: The rounds of the arithmetic code for the message a, c, b, a, with the slice of the value sent filled in.")
+>
+> Figure 1: The rounds of the [arithmetic code](#def-arithmetic-code) for the message $a, c, b, a$, with the slice of the value sent filled in.
 
 > **NOTE:**
 >

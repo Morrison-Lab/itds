@@ -7,7 +7,10 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Information Theory for Data Science – Huffman codes</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -328,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 07:51:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 08:17:10 (PST)</p>
 </section><section class="slide level2"><p><a href="./source-coding.html">Source coding</a> shows that the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of a source is the least average length of a <a href="./source-coding.html#def-code">code</a> for it, up to one <a href="./entropy.html#def-bit">bit</a>. This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.</p>
 </section><section id="sec-prefix-codes" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Prefix codes</h2>
@@ -420,9 +423,7 @@
 <p>Suppose that <span class="math inline">\(c(x)\)</span> were the beginning of <span class="math inline">\(c(x')\)</span> for two different values <span class="math inline">\(x\)</span> and <span class="math inline">\(x'\)</span>. Both paths start at the last node, and the same labels lead to the same child at every step, so the path to <span class="math inline">\(x\)</span> would be the first part of the path to <span class="math inline">\(x'\)</span>. Then the leaf for <span class="math inline">\(x\)</span> would lie on the way to the leaf for <span class="math inline">\(x'\)</span>, and the leaf for <span class="math inline">\(x\)</span> would have a child. No leaf has a child, so no codeword is the beginning of another.</p>
 </div>
 </section><section class="slide level2"><div id="exm-huffman-code" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (A Huffman code for a five-valued variable)</strong></span> &nbsp;</p>
-<!-- no-figure: the example is one table of codewords and three numbers -->
-<p>Let <span class="math inline">\(X\)</span> have five values with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> <span class="math inline">\(p = (0.4, 0.2, 0.2, 0.1, 0.1)\)</span>. The code below carries out the construction of <a href="#/def-huffman-code" class="quarto-xref">Definition&nbsp;2</a>, breaking ties in favor of the node listed first. It then computes the <a href="./source-coding.html#def-expected-length">expected length</a> <span class="math inline">\(L\)</span> of the code, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> with base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>, and the sum <span class="math inline">\({s_{x}} 2^{-\ell(x)}\)</span> of <a href="#/thm-kraft-inequality" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+<p><span class="theorem-title"><strong>Example 2 (A Huffman code for a five-valued variable)</strong></span> Let <span class="math inline">\(X\)</span> have five values with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> <span class="math inline">\(p = (0.4, 0.2, 0.2, 0.1, 0.1)\)</span>. The code below carries out the construction of <a href="#/def-huffman-code" class="quarto-xref">Definition&nbsp;2</a>, breaking ties in favor of the node listed first. It then computes the <a href="./source-coding.html#def-expected-length">expected length</a> <span class="math inline">\(L\)</span> of the code, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> with base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>, and the sum <span class="math inline">\({s_{x}} 2^{-\ell(x)}\)</span> of <a href="#/thm-kraft-inequality" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>huffman_code <span class="ot">&lt;-</span> <span class="cf">function</span>(p) {</span>
 <span id="cb2-2"><a aria-label="2"></a>  codewords <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="st">""</span>, <span class="fu">length</span>(p))</span>
@@ -466,6 +467,71 @@
 </details>
 </div>
 <p>The code has expected length <span class="math inline">\(L = 2.2\)</span> <a href="./entropy.html#def-bit">bits</a> and the source has entropy <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 2.122\)</span> bits, so <span class="math inline">\(L - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 0.078\)</span> bits. The sum <span class="math inline">\({s_{x}} 2^{-\ell(x)} = 1\)</span> is the largest value <a href="#/thm-kraft-inequality" class="quarto-xref">Theorem&nbsp;1</a> allows, and no codeword is the beginning of another, as <a href="#/thm-huffman-prefix-code" class="quarto-xref">Theorem&nbsp;3</a> says.</p>
+<p><a href="#/fig-huffman-code" class="quarto-xref">Figure&nbsp;1</a> draws the code as a tree. The digits on the way down from the top to a value spell its codeword.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>ends <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(codewords, <span class="cf">function</span>(w) <span class="fu">substring</span>(w, <span class="dv">1</span>, <span class="dv">0</span><span class="sc">:</span><span class="fu">nchar</span>(w))))</span>
+<span id="cb4-2"><a aria-label="2"></a>nodes <span class="ot">&lt;-</span> <span class="fu">unique</span>(ends)</span>
+<span id="cb4-3"><a aria-label="3"></a>sorted_leaves <span class="ot">&lt;-</span> <span class="fu">sort</span>(codewords)</span>
+<span id="cb4-4"><a aria-label="4"></a>node_x <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="at">X =</span> nodes,</span>
+<span id="cb4-6"><a aria-label="6"></a>  <span class="at">FUN =</span> <span class="cf">function</span>(node) <span class="fu">mean</span>(<span class="fu">which</span>(<span class="fu">startsWith</span>(sorted_leaves, node))),</span>
+<span id="cb4-7"><a aria-label="7"></a>  <span class="at">FUN.VALUE =</span> <span class="fu">numeric</span>(<span class="dv">1</span>),</span>
+<span id="cb4-8"><a aria-label="8"></a>  <span class="at">USE.NAMES =</span> <span class="cn">FALSE</span></span>
+<span id="cb4-9"><a aria-label="9"></a>)</span>
+<span id="cb4-10"><a aria-label="10"></a>node_y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">nchar</span>(nodes)</span>
+<span id="cb4-11"><a aria-label="11"></a>children <span class="ot">&lt;-</span> nodes[<span class="fu">nchar</span>(nodes) <span class="sc">&gt;</span> <span class="dv">0</span>]</span>
+<span id="cb4-12"><a aria-label="12"></a>parents <span class="ot">&lt;-</span> <span class="fu">substring</span>(children, <span class="dv">1</span>, <span class="fu">nchar</span>(children) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb4-13"><a aria-label="13"></a>child_x <span class="ot">&lt;-</span> node_x[<span class="fu">match</span>(children, nodes)]</span>
+<span id="cb4-14"><a aria-label="14"></a>parent_x <span class="ot">&lt;-</span> node_x[<span class="fu">match</span>(parents, nodes)]</span>
+<span id="cb4-15"><a aria-label="15"></a>last_digit <span class="ot">&lt;-</span> <span class="fu">substring</span>(children, <span class="fu">nchar</span>(children))</span>
+<span id="cb4-16"><a aria-label="16"></a>child_y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">nchar</span>(children)</span>
+<span id="cb4-17"><a aria-label="17"></a>middle_x <span class="ot">&lt;-</span> (child_x <span class="sc">+</span> parent_x) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb4-18"><a aria-label="18"></a>leaf_x <span class="ot">&lt;-</span> node_x[<span class="fu">match</span>(codewords, nodes)]</span>
+<span id="cb4-19"><a aria-label="19"></a>leaf_y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">nchar</span>(codewords)</span>
+<span id="cb4-20"><a aria-label="20"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb4-21"><a aria-label="21"></a><span class="fu">plot</span>(</span>
+<span id="cb4-22"><a aria-label="22"></a>  <span class="at">x =</span> node_x,</span>
+<span id="cb4-23"><a aria-label="23"></a>  <span class="at">y =</span> node_y,</span>
+<span id="cb4-24"><a aria-label="24"></a>  <span class="at">type =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-25"><a aria-label="25"></a>  <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb4-26"><a aria-label="26"></a>  <span class="at">ann =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb4-27"><a aria-label="27"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.6</span>, <span class="fu">length</span>(codewords) <span class="sc">+</span> <span class="fl">0.4</span>),</span>
+<span id="cb4-28"><a aria-label="28"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fu">min</span>(node_y) <span class="sc">-</span> <span class="fl">0.6</span>, <span class="fl">0.2</span>)</span>
+<span id="cb4-29"><a aria-label="29"></a>)</span>
+<span id="cb4-30"><a aria-label="30"></a><span class="fu">segments</span>(</span>
+<span id="cb4-31"><a aria-label="31"></a>  <span class="at">x0 =</span> parent_x,</span>
+<span id="cb4-32"><a aria-label="32"></a>  <span class="at">y0 =</span> child_y <span class="sc">+</span> <span class="dv">1</span>,</span>
+<span id="cb4-33"><a aria-label="33"></a>  <span class="at">x1 =</span> child_x,</span>
+<span id="cb4-34"><a aria-label="34"></a>  <span class="at">y1 =</span> child_y,</span>
+<span id="cb4-35"><a aria-label="35"></a>  <span class="at">col =</span> <span class="st">"gray50"</span>,</span>
+<span id="cb4-36"><a aria-label="36"></a>  <span class="at">lwd =</span> <span class="dv">2</span></span>
+<span id="cb4-37"><a aria-label="37"></a>)</span>
+<span id="cb4-38"><a aria-label="38"></a><span class="fu">points</span>(<span class="at">x =</span> node_x, <span class="at">y =</span> node_y, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">1.4</span>, <span class="at">col =</span> <span class="st">"#0072B2"</span>)</span>
+<span id="cb4-39"><a aria-label="39"></a>label_side <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(last_digit <span class="sc">==</span> <span class="st">"0"</span>, <span class="at">yes =</span> <span class="sc">-</span><span class="fl">0.12</span>, <span class="at">no =</span> <span class="fl">0.12</span>)</span>
+<span id="cb4-40"><a aria-label="40"></a><span class="fu">text</span>(</span>
+<span id="cb4-41"><a aria-label="41"></a>  <span class="at">x =</span> middle_x <span class="sc">+</span> label_side,</span>
+<span id="cb4-42"><a aria-label="42"></a>  <span class="at">y =</span> child_y <span class="sc">+</span> <span class="fl">0.62</span>,</span>
+<span id="cb4-43"><a aria-label="43"></a>  <span class="at">labels =</span> last_digit,</span>
+<span id="cb4-44"><a aria-label="44"></a>  <span class="at">col =</span> <span class="st">"#B34700"</span>,</span>
+<span id="cb4-45"><a aria-label="45"></a>  <span class="at">font =</span> <span class="dv">2</span></span>
+<span id="cb4-46"><a aria-label="46"></a>)</span>
+<span id="cb4-47"><a aria-label="47"></a><span class="fu">text</span>(<span class="at">x =</span> leaf_x, <span class="at">y =</span> leaf_y <span class="sc">-</span> <span class="fl">0.22</span>, <span class="at">labels =</span> codewords, <span class="at">font =</span> <span class="dv">2</span>)</span>
+<span id="cb4-48"><a aria-label="48"></a><span class="fu">text</span>(<span class="at">x =</span> leaf_x, <span class="at">y =</span> leaf_y <span class="sc">-</span> <span class="fl">0.45</span>, <span class="at">labels =</span> <span class="fu">paste</span>(<span class="st">"p ="</span>, p))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-huffman-code" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-huffman-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The <a href="#/def-huffman-code">Huffman code</a> of this example as a tree, with each codeword above the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(p\)</span> of its value.
+</figcaption><div aria-describedby="fig-huffman-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="huffman-codes_files/figure-html/huffman-code-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The Huffman code of this example as a tree, with each codeword above the probability p of its value."><img data-src="huffman-codes_files/figure-html/huffman-code-figure-1.svg" alt="Binary tree with five leaves, one for each value of X. Each branch to the left is labeled 0 and each branch to the right is labeled 1. Each leaf shows the probability of its value, and the path of digits from the top to the leaf is its codeword." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section id="sec-huffman-optimality" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Optimality</h2>
@@ -491,16 +557,16 @@
 <!-- no-figure: the example compares three expected lengths in a table -->
 <p>Take the source of <a href="#/exm-huffman-code" class="quarto-xref">Example&nbsp;2</a>, with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\((0.4, 0.2, 0.2, 0.1, 0.1)\)</span>. Its <a href="#/def-huffman-code">Huffman code</a> has the <a href="./source-coding.html#def-code">codeword length</a>s <span class="math inline">\((2, 2, 2, 3, 3)\)</span>. A fixed-length code gives every value three <a href="./entropy.html#def-bit">bit</a>s. Giving each value <span class="math inline">\(x\)</span> the length <span class="math inline">\({\mathopen{}\left\lceil-\log_2 {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\rceil\mathclose{}}\)</span> is a third choice of lengths. All three choices satisfy the sum in <a href="#/thm-kraft-inequality" class="quarto-xref">Theorem&nbsp;1</a>, so <a href="#/thm-kraft-converse" class="quarto-xref">Theorem&nbsp;2</a> gives a <a href="#/def-prefix-code">prefix code</a> for each. The code below computes their <a href="./source-coding.html#def-expected-length">expected length</a>s.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.2</span>, <span class="fl">0.2</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>)</span>
-<span id="cb4-2"><a aria-label="2"></a>huffman_lengths <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>)</span>
-<span id="cb4-3"><a aria-label="3"></a>fixed_lengths <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">3</span>, <span class="fu">length</span>(p))</span>
-<span id="cb4-4"><a aria-label="4"></a>shannon_lengths <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="sc">-</span><span class="fu">log2</span>(p))</span>
-<span id="cb4-5"><a aria-label="5"></a>length_sets <span class="ot">&lt;-</span> <span class="fu">list</span>(huffman_lengths, fixed_lengths, shannon_lengths)</span>
-<span id="cb4-6"><a aria-label="6"></a><span class="fu">data.frame</span>(</span>
-<span id="cb4-7"><a aria-label="7"></a>  <span class="at">code =</span> <span class="fu">c</span>(<span class="st">"Huffman"</span>, <span class="st">"fixed length"</span>, <span class="st">"Shannon lengths"</span>),</span>
-<span id="cb4-8"><a aria-label="8"></a>  <span class="at">kraft_sum =</span> <span class="fu">vapply</span>(length_sets, <span class="cf">function</span>(l) <span class="fu">sum</span>(<span class="dv">2</span><span class="sc">^</span>(<span class="sc">-</span>l)), <span class="fu">numeric</span>(<span class="dv">1</span>)),</span>
-<span id="cb4-9"><a aria-label="9"></a>  <span class="at">expected_length =</span> <span class="fu">vapply</span>(length_sets, <span class="cf">function</span>(l) <span class="fu">sum</span>(p <span class="sc">*</span> l), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb4-10"><a aria-label="10"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.2</span>, <span class="fl">0.2</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>huffman_lengths <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb6-3"><a aria-label="3"></a>fixed_lengths <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">3</span>, <span class="fu">length</span>(p))</span>
+<span id="cb6-4"><a aria-label="4"></a>shannon_lengths <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="sc">-</span><span class="fu">log2</span>(p))</span>
+<span id="cb6-5"><a aria-label="5"></a>length_sets <span class="ot">&lt;-</span> <span class="fu">list</span>(huffman_lengths, fixed_lengths, shannon_lengths)</span>
+<span id="cb6-6"><a aria-label="6"></a><span class="fu">data.frame</span>(</span>
+<span id="cb6-7"><a aria-label="7"></a>  <span class="at">code =</span> <span class="fu">c</span>(<span class="st">"Huffman"</span>, <span class="st">"fixed length"</span>, <span class="st">"Shannon lengths"</span>),</span>
+<span id="cb6-8"><a aria-label="8"></a>  <span class="at">kraft_sum =</span> <span class="fu">vapply</span>(length_sets, <span class="cf">function</span>(l) <span class="fu">sum</span>(<span class="dv">2</span><span class="sc">^</span>(<span class="sc">-</span>l)), <span class="fu">numeric</span>(<span class="dv">1</span>)),</span>
+<span id="cb6-9"><a aria-label="9"></a>  <span class="at">expected_length =</span> <span class="fu">vapply</span>(length_sets, <span class="cf">function</span>(l) <span class="fu">sum</span>(p <span class="sc">*</span> l), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb6-10"><a aria-label="10"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -526,11 +592,11 @@
 <!-- no-figure: the example is three numbers compared in a sentence -->
 <p>The <a href="#/def-huffman-code">Huffman code</a> of <a href="#/exm-huffman-code" class="quarto-xref">Example&nbsp;2</a> has the <a href="./source-coding.html#def-code">codeword length</a>s <span class="math inline">\((2, 2, 2, 3, 3)\)</span> for the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\((0.4, 0.2, 0.2, 0.1, 0.1)\)</span>. The chunk computes its <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> and <a href="./source-coding.html#def-expected-length">expected length</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.2</span>, <span class="fl">0.2</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>)</span>
-<span id="cb5-2"><a aria-label="2"></a>huffman_lengths <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>)</span>
-<span id="cb5-3"><a aria-label="3"></a>entropy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">sum</span>(p <span class="sc">*</span> <span class="fu">log2</span>(p))</span>
-<span id="cb5-4"><a aria-label="4"></a>expected_length <span class="ot">&lt;-</span> <span class="fu">sum</span>(p <span class="sc">*</span> huffman_lengths)</span>
-<span id="cb5-5"><a aria-label="5"></a><span class="fu">data.frame</span>(entropy, expected_length, <span class="at">upper_bound =</span> entropy <span class="sc">+</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.2</span>, <span class="fl">0.2</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>huffman_lengths <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a>entropy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">sum</span>(p <span class="sc">*</span> <span class="fu">log2</span>(p))</span>
+<span id="cb7-4"><a aria-label="4"></a>expected_length <span class="ot">&lt;-</span> <span class="fu">sum</span>(p <span class="sc">*</span> huffman_lengths)</span>
+<span id="cb7-5"><a aria-label="5"></a><span class="fu">data.frame</span>(entropy, expected_length, <span class="at">upper_bound =</span> entropy <span class="sc">+</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -1412,7 +1478,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 </body></html>
