@@ -25,6 +25,10 @@
      "title": "Source coding"
     },
     {
+     "page": "typical-sets",
+     "title": "Typical sets and the asymptotic equipartition property"
+    },
+    {
      "page": "huffman-codes",
      "title": "Huffman codes"
     },
@@ -2066,6 +2070,106 @@
    "position": 8
   },
   {
+   "id": "ids/typical-sets#def-average-surprisal",
+   "site": "ids",
+   "page": "typical-sets",
+   "div": "def-average-surprisal",
+   "kind": "def",
+   "title": "Average surprisal of a sequence",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/typical-sets#def-fixed-length-code",
+   "site": "ids",
+   "page": "typical-sets",
+   "div": "def-fixed-length-code",
+   "kind": "def",
+   "title": "Fixed-length code",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/typical-sets#def-typical-set",
+   "site": "ids",
+   "page": "typical-sets",
+   "div": "def-typical-set",
+   "kind": "def",
+   "title": "Typical set",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/typical-sets#lem-sequence-probability",
+   "site": "ids",
+   "page": "typical-sets",
+   "div": "lem-sequence-probability",
+   "kind": "lem",
+   "title": "The average surprisal determines the probability of a sequence",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/typical-sets#lem-typical-sequence-probability",
+   "site": "ids",
+   "page": "typical-sets",
+   "div": "lem-typical-sequence-probability",
+   "kind": "lem",
+   "title": "Every typical sequence has a probability near $2^{-\\nobs \\entropyf{X}}$",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/typical-sets#thm-asymptotic-equipartition",
+   "site": "ids",
+   "page": "typical-sets",
+   "div": "thm-asymptotic-equipartition",
+   "kind": "thm",
+   "title": "The average surprisal converges to the entropy (asymptotic equipartition property)",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/typical-sets#thm-fixed-length-enough",
+   "site": "ids",
+   "page": "typical-sets",
+   "div": "thm-fixed-length-enough",
+   "kind": "thm",
+   "title": "More bits per observation than the entropy are enough",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/typical-sets#thm-fixed-length-too-short",
+   "site": "ids",
+   "page": "typical-sets",
+   "div": "thm-fixed-length-too-short",
+   "kind": "thm",
+   "title": "Fewer bits per observation than the entropy are not enough",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/typical-sets#thm-typical-set-probability",
+   "site": "ids",
+   "page": "typical-sets",
+   "div": "thm-typical-set-probability",
+   "kind": "thm",
+   "title": "Long sequences are probably typical",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/typical-sets#thm-typical-set-size",
+   "site": "ids",
+   "page": "typical-sets",
+   "div": "thm-typical-set-size",
+   "kind": "thm",
+   "title": "The typical set has at most $2^{\\nobs \\paren{\\entropyf{X} + \\tolout}}$ sequences",
+   "external": false,
+   "position": 6
+  },
+  {
    "id": "ids/van-trees-inequality#cor-coin-minimax-limit",
    "site": "ids",
    "page": "van-trees-inequality",
@@ -2324,6 +2428,16 @@
    "title": "minimum",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum"
+  },
+  {
+   "id": "mds/algebra-basics#def-power",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-power",
+   "kind": "def",
+   "title": "power",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power"
   },
   {
    "id": "mds/algebra-basics#def-square",
@@ -2886,6 +3000,16 @@
    "url": "https://morrison-lab.github.io/pds/limit-theorems.html#cor-hoeffding-two-sided"
   },
   {
+   "id": "pds/limit-theorems#def-convergence-in-probability",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "def-convergence-in-probability",
+   "kind": "def",
+   "title": "convergence in probability",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability"
+  },
+  {
    "id": "pds/limit-theorems#lem-hoeffding",
    "site": "pds",
    "page": "limit-theorems",
@@ -2896,6 +3020,16 @@
    "url": "https://morrison-lab.github.io/pds/limit-theorems.html#lem-hoeffding"
   },
   {
+   "id": "pds/limit-theorems#thm-chebyshev-sample-mean",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "thm-chebyshev-sample-mean",
+   "kind": "thm",
+   "title": "chebyshev sample mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-chebyshev-sample-mean"
+  },
+  {
    "id": "pds/limit-theorems#thm-markov",
    "site": "pds",
    "page": "limit-theorems",
@@ -2904,6 +3038,16 @@
    "title": "markov",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-markov"
+  },
+  {
+   "id": "pds/limit-theorems#thm-wlln",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "thm-wlln",
+   "kind": "thm",
+   "title": "wlln",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln"
   },
   {
    "id": "pds/loss-risk#def-loss-function",
@@ -8110,6 +8254,310 @@
   [
    "ids/testing-two-distributions#thm-testing-sample-size",
    "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/typical-sets#def-average-surprisal",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "ids/typical-sets#def-average-surprisal",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/typical-sets#def-average-surprisal",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/typical-sets#def-typical-set",
+   "ids/typical-sets#def-average-surprisal"
+  ],
+  [
+   "ids/typical-sets#def-typical-set",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/typical-sets#def-typical-set",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/typical-sets#def-typical-set",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/typical-sets#def-typical-set",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/typical-sets#def-typical-set",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/typical-sets#lem-sequence-probability",
+   "ids/typical-sets#def-average-surprisal"
+  ],
+  [
+   "ids/typical-sets#lem-sequence-probability",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/typical-sets#lem-sequence-probability",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/typical-sets#lem-sequence-probability",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/typical-sets#lem-sequence-probability",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/typical-sets#lem-sequence-probability",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/typical-sets#lem-typical-sequence-probability",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/typical-sets#lem-typical-sequence-probability",
+   "ids/typical-sets#def-average-surprisal"
+  ],
+  [
+   "ids/typical-sets#lem-typical-sequence-probability",
+   "ids/typical-sets#def-typical-set"
+  ],
+  [
+   "ids/typical-sets#lem-typical-sequence-probability",
+   "ids/typical-sets#lem-sequence-probability"
+  ],
+  [
+   "ids/typical-sets#lem-typical-sequence-probability",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "ids/typical-sets#lem-typical-sequence-probability",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/typical-sets#lem-typical-sequence-probability",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/typical-sets#lem-typical-sequence-probability",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/typical-sets#lem-typical-sequence-probability",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/typical-sets#thm-asymptotic-equipartition",
+   "ids/typical-sets#def-average-surprisal"
+  ],
+  [
+   "ids/typical-sets#thm-asymptotic-equipartition",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/typical-sets#thm-asymptotic-equipartition",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "ids/typical-sets#thm-asymptotic-equipartition",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/typical-sets#thm-asymptotic-equipartition",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/typical-sets#thm-asymptotic-equipartition",
+   "pds/limit-theorems#def-convergence-in-probability"
+  ],
+  [
+   "ids/typical-sets#thm-asymptotic-equipartition",
+   "pds/limit-theorems#thm-wlln"
+  ],
+  [
+   "ids/typical-sets#thm-asymptotic-equipartition",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/typical-sets#thm-asymptotic-equipartition",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/typical-sets#thm-asymptotic-equipartition",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/typical-sets#thm-asymptotic-equipartition",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-enough",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-enough",
+   "ids/typical-sets#def-fixed-length-code"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-enough",
+   "ids/typical-sets#def-typical-set"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-enough",
+   "ids/typical-sets#thm-typical-set-probability"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-enough",
+   "ids/typical-sets#thm-typical-set-size"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-enough",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-enough",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-enough",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-enough",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-enough",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-enough",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-enough",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-too-short",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-too-short",
+   "ids/typical-sets#def-fixed-length-code"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-too-short",
+   "ids/typical-sets#def-typical-set"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-too-short",
+   "ids/typical-sets#lem-typical-sequence-probability"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-too-short",
+   "ids/typical-sets#thm-typical-set-probability"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-too-short",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-too-short",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-too-short",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-too-short",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/typical-sets#thm-fixed-length-too-short",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-probability",
+   "ids/typical-sets#def-average-surprisal"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-probability",
+   "ids/typical-sets#def-typical-set"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-probability",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-probability",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-probability",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-probability",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-probability",
+   "pds/limit-theorems#thm-chebyshev-sample-mean"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-probability",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-probability",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-probability",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-probability",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-size",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-size",
+   "ids/typical-sets#def-typical-set"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-size",
+   "ids/typical-sets#lem-typical-sequence-probability"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-size",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-size",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-size",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-size",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/typical-sets#thm-typical-set-size",
+   "pds/random-variables#def-discrete-rv"
   ],
   [
    "ids/van-trees-inequality#cor-coin-minimax-limit",

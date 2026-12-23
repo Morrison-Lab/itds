@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 19:46:54 (PST)
+Last modified: 2026-12-22 21:22:26 (PST)
 
 The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), also called the [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), shows how fast a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) changes with its parameter. It is a local form of the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence): for two nearby values of the parameter, the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is about half of the expected information times the squared difference. So it also shows how accurately the parameter can be [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate). The [Cramér–Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao) uses it for [unbiased estimators](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) only. The [Van Trees inequality](#thm-van-trees) uses it for every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), on average over a [prior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior). For many coin flips, the Van Trees inequality gives a better [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) than the methods in [Minimax lower bounds](minimax-lower-bounds.llms.md).
 
