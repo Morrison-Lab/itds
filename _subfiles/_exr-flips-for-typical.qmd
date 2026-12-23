@@ -1,0 +1,10 @@
+:::{#exr-flips-for-typical}
+#### Flips that make a typical sequence almost certain
+
+For the coin in @exm-average-surprisal,
+the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of one flip is about $0.904$.
+
+Find a number of flips $\nobs$ for which @thm-typical-set-probability guarantees
+that the [typical set](#def-typical-set) with $\tolout = 0.1$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $0.99$.
+
+:::

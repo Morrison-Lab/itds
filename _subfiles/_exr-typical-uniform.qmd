@@ -1,0 +1,11 @@
+:::{#exr-typical-uniform}
+#### Typical sequences of a uniform variable
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: X, K and T are generic letters here, and no macro in macros.qmd names a generic one; see issue 15 -->
+
+Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of $K$ [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization).
+
+Which of the $K^{\nobs}$ [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of $\nobs$ values are in the [typical set](#def-typical-set) $T_{\nobs, \tolout}$?
+
+:::

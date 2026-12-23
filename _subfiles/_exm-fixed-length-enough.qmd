@@ -1,0 +1,17 @@
+:::{#exm-fixed-length-enough}
+#### A thousand flips in 570 binary digits
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: r is a generic letter here, and no macro in macros.qmd names a generic one; see issue 15 -->
+<!-- no-figure: the next example draws this coin's codes for every length -->
+
+Flip the coin in @exm-average-surprisal $1000$ times,
+and let $r = 0.57$.
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $0.469$ [bits](entropy.qmd#def-bit),
+so @thm-fixed-length-enough applies.
+The [typical set](#def-typical-set) with $\tolout = 0.1$ has at most $2^{569}$ [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence),
+so $570$ binary digits are enough to give each one its own [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string).
+This [fixed-length code](#def-fixed-length-code) fails with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) about $0.0009$.
+Storing each flip as one binary digit takes $1000$ digits.
+
+:::

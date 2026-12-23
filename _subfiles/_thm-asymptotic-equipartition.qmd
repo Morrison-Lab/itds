@@ -1,0 +1,32 @@
+:::{#thm-asymptotic-equipartition}
+#### The average surprisal converges to the entropy (asymptotic equipartition property)
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: X and i are generic letters here, and no macro in macros.qmd names a generic one; see issue 15 -->
+
+Let $X_1, X_2, \ldots$ be [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) possible [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization),
+and let $\entropyf{X}$ be the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of one of them.
+Their [average surprisal](#def-average-surprisal) [converges in probability](https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability) to the entropy:
+
+$$
+\smean{\surprisal}\paren{\dsn{X}} \inprob \entropyf{X}.
+$$ {#eq-asymptotic-equipartition}
+
+:::
+
+::: proof
+
+The [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) $\surprisalf{X_1}, \surprisalf{X_2}, \ldots$ are [IID](https://morrison-lab.github.io/pds/independence.html#def-iid),
+because each one is the same function of its own $X_i$.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of each one is $\entropyf{X}$,
+because [entropy is expected surprisal](entropy.qmd#rem-entropy-expected-surprisal).
+Each one has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) possible [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization),
+so its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
+
+If the variance is positive,
+the claim follows from the [weak law of large numbers](https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln), applied to the surprisals. <!-- check-title-references: allow -->
+If the variance is zero,
+every surprisal equals $\entropyf{X}$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$,
+and so does their average.
+
+:::

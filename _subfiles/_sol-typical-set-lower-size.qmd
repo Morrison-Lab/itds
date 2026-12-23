@@ -1,0 +1,20 @@
+:::{#sol-typical-set-lower-size}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: X, T and x are generic letters here, and no macro in macros.qmd names a generic one; see issue 15 -->
+
+$$
+\ba
+1 - \failprob
+&\le \Prf{\paren{\dsn{X}} \in T_{\nobs, \tolout}} && \text{(assumption)} \\
+&= \sum_{\paren{\dsn{x}} \in T_{\nobs, \tolout}} \Prf{X_1 = x_1, \ldots, X_{\nobs} = x_{\nobs}} && \text{(sum over the sequences)} \\
+&\le \card{T_{\nobs, \tolout}} \, 2^{-\nobs \paren{\entropyf{X} - \tolout}}. && \text{(largest typical probability)}
+\ea
+$$ {#eq-sol-typical-set-lower-size}
+
+Dividing both sides by $2^{-\nobs \paren{\entropyf{X} - \tolout}}$ gives the claim.
+So the size of the [typical set](#def-typical-set) is between $1 - \failprob$ times $2^{\nobs \paren{\entropyf{X} - \tolout}}$ and,
+by @thm-typical-set-size,
+$2^{\nobs \paren{\entropyf{X} + \tolout}}$.
+
+:::

@@ -1,0 +1,23 @@
+:::{#exm-typical-set-size}
+#### A small set with most of the probability
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: t is a generic letter here, and no macro in macros.qmd names a generic one; see issue 15 -->
+<!-- no-figure: the example compares three counts -->
+
+There are $2^{100}$ [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of $100$ flips.
+The [typical set](#def-typical-set) in @exm-typical-set holds those with $7$ to $13$ tails,
+and there are
+
+$$
+\sum_{t = 7}^{13} \binomial{100}{t} \approx 2^{52.9}
+$$ {#eq-count-typical-flips}
+
+of them.
+@thm-typical-set-size allows at most $2^{56.9}$.
+So the typical set is about $2^{-47}$ of all the sequences,
+less than one in a hundred trillion.
+The $100$ flips are still in it with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.76$,
+by the calculation in @exm-typical-set-probability.
+
+:::

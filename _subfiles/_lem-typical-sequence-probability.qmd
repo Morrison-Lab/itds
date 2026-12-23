@@ -1,0 +1,26 @@
+:::{#lem-typical-sequence-probability}
+#### Every typical sequence has a probability near $2^{-\nobs \entropyf{X}}$
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: X, x and T are generic letters here, and no macro in macros.qmd names a generic one; see issue 15 -->
+
+Let $\dsn{X}$ be [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{X}$ in [bits](entropy.qmd#def-bit),
+and let $\paren{\dsn{x}}$ be in the [typical set](#def-typical-set) $T_{\nobs, \tolout}$.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) around $2^{-\nobs \entropyf{X}}$:
+
+$$
+\Prf{X_1 = x_1, \ldots, X_{\nobs} = x_{\nobs}} \in \sb{2^{-\nobs \paren{\entropyf{X} + \tolout}}, \, 2^{-\nobs \paren{\entropyf{X} - \tolout}}}.
+$$ {#eq-typical-sequence-probability}
+
+:::
+
+::: proof
+
+By @def-typical-set,
+the [average surprisal](#def-average-surprisal) of the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is in $\sb{\entropyf{X} - \tolout, \, \entropyf{X} + \tolout}$.
+By @lem-sequence-probability,
+its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is $2$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $-\nobs$ times the average surprisal.
+This power decreases as the average surprisal increases,
+so the ends of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) change places.
+
+:::

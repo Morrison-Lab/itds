@@ -1,0 +1,156 @@
+---
+title: "Typical sets and the asymptotic equipartition property"
+format:
+  html: default
+  revealjs:
+    output-file: typical-sets-slides.html
+  pdf:
+    output-file: typical-sets-handout.pdf
+    number-sections: true
+  docx:
+    output-file: typical-sets.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Flip a coin $100$ times.
+There are $2^{100}$ possible [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of heads and tails.
+If the coin is biased,
+almost all of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is on a tiny fraction of them.
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of one flip tells us roughly how many are in this fraction,
+so it also tells us how many [bits](entropy.qmd#def-bit) we need to store each flip of a long sequence.
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page have base $2$,
+so entropies and [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) are in bits.
+
+# The average surprisal of a sequence {#sec-average-surprisal}
+
+<!-- No slidebreak here: the heading shares its slide with the def-average-surprisal div. -->
+
+{{< include ids/_subfiles/_def-average-surprisal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-average-surprisal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-sequence-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-sequence-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-asymptotic-equipartition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-asymptotic-equipartition.qmd >}}
+
+# The typical set {#sec-typical-set}
+
+<!-- No slidebreak here: the heading shares its slide with the def-typical-set div. -->
+
+{{< include ids/_subfiles/_def-typical-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-typical-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-typical-sequence-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-typical-sequence-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-typical-set-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-typical-set-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-typical-set-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-typical-set-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-typical-set-perplexity.qmd >}}
+
+# Codes with one length {#sec-fixed-length-codes}
+
+<!-- No slidebreak here: the heading shares its slide with the def-fixed-length-code div. -->
+
+{{< include ids/_subfiles/_def-fixed-length-code.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-fixed-length-code.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-fixed-length-enough.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-fixed-length-enough.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-fixed-length-too-short.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-fixed-length-too-short.qmd >}}
+
+# Sources and exercises {#sec-typical-set-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-typical-set-sources div. -->
+
+{{< include ids/_subfiles/_rem-typical-set-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-typical-uniform.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-typical-uniform.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-most-probable-sequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-most-probable-sequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-flips-for-typical.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-flips-for-typical.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-typical-set-lower-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-typical-set-lower-size.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

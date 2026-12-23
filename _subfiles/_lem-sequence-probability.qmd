@@ -1,0 +1,31 @@
+:::{#lem-sequence-probability}
+#### The average surprisal determines the probability of a sequence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: X, p, x and i are generic letters here, and no macro in macros.qmd names a generic one; see issue 15 -->
+
+Let $\dsn{X}$ be [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) with [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$,
+and let $\dsn{x}$ be [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with positive [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p(x_i) > 0$.
+With base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm),
+
+$$
+\Prf{X_1 = x_1, \ldots, X_{\nobs} = x_{\nobs}} = 2^{-\nobs \, \smean{\surprisal}\paren{\dsn{x}}},
+$$ {#eq-sequence-probability}
+
+where $\smean{\surprisal}\paren{\dsn{x}}$ is the [average surprisal](#def-average-surprisal) of the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
+
+:::
+
+::: proof
+
+$$
+\ba
+\Prf{X_1 = x_1, \ldots, X_{\nobs} = x_{\nobs}}
+&= \prodto{i}{\nobs} p(x_i) && \text{(independence)} \\
+&= \prodto{i}{\nobs} 2^{-\surprisalf{x_i}} && \text{(definition of surprisal)} \\
+&= 2^{-\sumto{i}{\nobs} \surprisalf{x_i}} && \text{(product of powers)} \\
+&= 2^{-\nobs \, \smean{\surprisal}\paren{\dsn{x}}} && \text{(definition of average surprisal)}
+\ea
+$$ {#eq-sequence-probability-proof}
+
+:::

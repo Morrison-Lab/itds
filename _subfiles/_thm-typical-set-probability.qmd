@@ -1,0 +1,41 @@
+:::{#thm-typical-set-probability}
+#### Long sequences are probably typical
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: X, T and D are generic letters here, and no macro in macros.qmd names a generic one; see issue 15 -->
+
+Let $\dsn{X}$ be [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) possible [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization),
+and let $\varpar$ be the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of one of them.
+For every positive number $\tolout$,
+the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is in the [typical set](#def-typical-set) is
+
+$$
+\Prf{\paren{\dsn{X}} \in T_{\nobs, \tolout}} \ge 1 - \frac{\varpar}{\nobs \tolout^2}.
+$$ {#eq-typical-set-probability}
+
+:::
+
+::: proof
+
+If $\varpar = 0$,
+the [average surprisal](#def-average-surprisal) equals the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$,
+so the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is in the [typical set](#def-typical-set) with probability $1$.
+
+Let $\varpar > 0$.
+The [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $\dsn{X}$ are [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\entropyf{X}$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$.
+Let $D = \abs{\smean{\surprisal}\paren{\dsn{X}} - \entropyf{X}}$ be the [distance](https://morrison-lab.github.io/mds/algebra-basics.html#rem-absolute-value-distance) from their average to the mean.
+Then
+
+$$
+\ba
+\Prf{\paren{\dsn{X}} \in T_{\nobs, \tolout}}
+&= \Prf{D \le \tolout} && \text{(definition of the typical set)} \\
+&= 1 - \Prf{D > \tolout} && \text{(complement)} \\
+&\ge 1 - \Prf{D \ge \tolout} && \text{(a larger event)} \\
+&\ge 1 - \frac{\varpar}{\nobs \tolout^2}. && \text{(Chebyshev's inequality)}
+\ea
+$$ {#eq-typical-set-probability-proof}
+
+The last step is [Chebyshev's inequality for a sample mean](https://morrison-lab.github.io/pds/limit-theorems.html#thm-chebyshev-sample-mean). <!-- check-title-references: allow -->
+
+:::

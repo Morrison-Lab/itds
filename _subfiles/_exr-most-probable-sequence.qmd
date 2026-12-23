@@ -1,0 +1,12 @@
+:::{#exr-most-probable-sequence}
+#### The most probable sequence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- literal letters: T is a generic letter here, and no macro in macros.qmd names a generic one; see issue 15 -->
+
+Flip the coin in @exm-average-surprisal $\nobs$ times.
+The most probable [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of flips is all heads.
+
+For which values of $\tolout$ is it in the [typical set](#def-typical-set) $T_{\nobs, \tolout}$?
+
+:::

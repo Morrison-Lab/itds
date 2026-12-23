@@ -1,0 +1,91 @@
+:::{#exm-fixed-length-too-short}
+#### A step at the entropy
+
+For the coin in @exm-average-surprisal,
+the best [fixed-length code](#def-fixed-length-code) of length $\codelen$ stores the $2^{\codelen}$ most probable [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence),
+which are those with the fewest tails.
+@fig-fixed-length-code shows the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that this [code](#def-fixed-length-code) works.
+For $10$ flips,
+it rises gradually with the number of binary digits per flip.
+For $1000$ flips,
+it is $0.02$ at $0.4$ digits per flip and $0.999$ at $0.55$.
+As the number of flips grows,
+the curve approaches a step at the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), $0.469$:
+@thm-fixed-length-too-short covers the left side of the step,
+and @thm-fixed-length-enough covers the right side.
+
+::: {#fig-fixed-length-code}
+
+```{r}
+#| label: fixed-length-code
+#| fig-alt: >-
+#|   Probability that the best fixed-length code works, against the number
+#|   of binary digits per flip, from 0 to 1.
+#|   The light blue line for 10 flips rises gradually from 0.35 at 0 to 1
+#|   at 1.
+#|   The medium blue line for 100 flips is near 0 up to 0.2, crosses 0.5
+#|   at about 0.43, and is near 1 from 0.65 on.
+#|   The dark blue line for 1000 flips is near 0 up to 0.39 and near 1
+#|   from 0.55 on, with a steep rise between them.
+#|   A vertical dashed line marks the entropy, 0.469.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.4
+# probability that the best fixed-length code can store the flips
+heads_prob <- 0.9
+face_probs <- c(heads_prob, 1 - heads_prob)
+entropy <- -sum(face_probs * log2(face_probs))
+success_probability <- function(code_length, n_flips) {
+  n_tails <- 0:n_flips
+  # work with the share of the 2^code_length strings that each group needs
+  strings_needed <- 2^(lchoose(n_flips, n_tails) / log(2) - code_length)
+  strings_before <- cumsum(c(0, strings_needed[-length(strings_needed)]))
+  share_stored <- pmin(1, pmax(0, 1 - strings_before) / strings_needed)
+  sum(share_stored * dbinom(n_tails, size = n_flips, prob = 1 - heads_prob))
+}
+flip_counts <- c(10, 100, 1000)
+line_colors <- c("#7FB8DA", "#2B83BA", "#08306B")
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = NULL,
+  xlim = c(0, 1),
+  ylim = c(0, 1),
+  xlab = "Binary digits per flip",
+  ylab = "Probability that the code works"
+)
+abline(v = entropy, lwd = 2, lty = 2, col = "#D55E00")
+for (i in seq_along(flip_counts)) {
+  n_flips <- flip_counts[[i]]
+  code_lengths <- 0:n_flips
+  success <- vapply(
+    code_lengths,
+    success_probability,
+    numeric(1),
+    n_flips = n_flips
+  )
+  lines(
+    x = code_lengths / n_flips,
+    y = success,
+    lwd = 2.5,
+    col = line_colors[[i]]
+  )
+}
+legend(
+  x = "top",
+  inset = c(0, -0.15),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = c(2.5, 2.5, 2.5, 2),
+  lty = c(1, 1, 1, 2),
+  col = c(line_colors, "#D55E00"),
+  legend = c("10 flips", "100 flips", "1000 flips", "entropy")
+)
+par(old_par)
+```
+
+[Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the best [fixed-length code](#def-fixed-length-code) can store the flips of a coin that shows heads with probability $0.9$.
+:::
+
+:::

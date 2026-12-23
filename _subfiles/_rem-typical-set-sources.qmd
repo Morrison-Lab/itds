@@ -1,0 +1,15 @@
+:::{#rem-typical-set-sources}
+#### Sources, and other kinds of code
+
+[Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 3 of @shannon1948mathematical is the [asymptotic equipartition property](#thm-asymptotic-equipartition),
+proved for more general sources.
+@cover2006elements [sections 3.1 to 3.3] cover most of the results on this page.
+@mackay2003information [chapter 4] states @thm-fixed-length-enough and @thm-fixed-length-too-short as one theorem,
+and draws curves like those in @fig-fixed-length-code.
+
+A [fixed-length code](#def-fixed-length-code) can fail.
+The [codes](source-coding.qmd#def-code) in the [source coding theorem](source-coding.qmd#thm-source-coding) never fail,
+but their codewords have different lengths.
+Both need about as many [bits](entropy.qmd#def-bit) per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) as the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+
+:::

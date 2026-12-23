@@ -1,0 +1,16 @@
+:::{#exm-sequence-probability}
+#### Probability of one sequence of ten flips
+
+<!-- no-figure: the example checks one number in two ways -->
+
+Take one [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of ten flips with $8$ heads and $2$ tails in a given order.
+In @exm-average-surprisal it has [average surprisal](#def-average-surprisal) $0.786$ [bits](entropy.qmd#def-bit).
+By @lem-sequence-probability,
+its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is about $2^{-7.86} \approx 0.0043$.
+A direct calculation gives the same number:
+$0.9^8 \times 0.1^2 \approx 0.0043$.
+
+There are $\binomial{10}{2} = 45$ such sequences,
+so the probability of $8$ heads and $2$ tails in any order is about $45 \times 0.0043 \approx 0.19$.
+
+:::
