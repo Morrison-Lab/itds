@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 05:40:50 (PST)
+Last modified: 2026-12-23 05:59:36 (PST)
 
 This page builds on the definitions of [entropy, cross-entropy and Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#sec-entropy) in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
@@ -1427,7 +1427,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 
 > **NOTE:**
 >
-> *Remark 18* (Questions as sets of replies in semantics). Hamblin ([1973](#ref-hamblin1973questions)) took a question in natural language to denote the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of propositions that count as its replies, so that a question “sets up a choice-situation between a set of propositions”. Hamblin’s account does not require those propositions to exclude one another. Groenendijk and Stokhof ([1984](#ref-groenendijk1984studies)) took a question’s replies to be [mutually exclusive](https://morrison-lab.github.io/pds/probability-basics.html#def-mutually-exclusive) and to cover every possibility, so that a question [partitions](https://morrison-lab.github.io/pds/probability-basics.html#def-partition) the possibilities. [Definition 15](#def-question) follows Groenendijk and Stokhof: the [possible answers](#def-possible-answer) to a [question](#def-question) partition $\mathcal{X}$.
+> *Remark 18* (Questions as sets of replies in semantics). Hamblin ([1973](#ref-hamblin1973questions)) took a question in natural language to denote the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of propositions that count as its replies, so that a question “sets up a choice-situation between a set of propositions”. Hamblin’s account does not require those propositions to exclude one another. Groenendijk and Stokhof ([1984](#ref-groenendijk1984studies)) took a question’s replies to be [mutually exclusive](https://morrison-lab.github.io/pds/probability-basics.html#def-mutually-exclusive) and to cover every possibility, so that a question [partitions](https://morrison-lab.github.io/pds/probability-basics.html#def-partition) the possibilities. [Definition 15](#def-question) follows Groenendijk and Stokhof: the [possible answers](#def-possible-answer) to a [question](#def-question) partition $\mathcal{X}$.
 
 > **NOTE:**
 >

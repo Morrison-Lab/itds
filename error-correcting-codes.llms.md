@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 05:40:50 (PST)
+Last modified: 2026-12-23 05:59:36 (PST)
 
 An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and [Reed–Solomon codes](#def-reed-solomon-code), and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.
 
@@ -71,7 +71,7 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 
 > **NOTE:**
 >
-> **Example 2 (The (7,4) Hamming code)** Let $H$ be the $3 \times 7$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) with entries 0 and 1, whose $j$th column is the number $j$ written in base 2, most significant digit on top:
+> **Example 2 (The (7,4) Hamming code)** Let $H$ be the $3 \times 7$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with entries 0 and 1, whose $j$th column is the number $j$ written in base 2, most significant digit on top:
 >
 > $$H = \begin{pmatrix}
 > 0 & 0 & 0 & 1 & 1 & 1 & 1 \\
@@ -80,7 +80,7 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 > \end{pmatrix}.
 > \tag{4}$$
 >
-> Columns 1, 2 and 4 of $H$ are $(0, 0, 1)$, $(0, 1, 0)$ and $(1, 0, 0)$, so $H$ has [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) 3. Taking $H$ as the [parity-check matrix](#def-linear-code) therefore gives a [linear code](#def-linear-code) of [dimension](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-dimension) $k = 7 - 3 = 4$, with $2^4 = 16$ codewords. By [Remark 2](#rem-linear-code-weight), $d$ is the smallest [weight](#def-weight) of a nonzero codeword, and $d = 3$:
+> Columns 1, 2 and 4 of $H$ are $(0, 0, 1)$, $(0, 1, 0)$ and $(1, 0, 0)$, so $H$ has [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) 3. Taking $H$ as the [parity-check matrix](#def-linear-code) therefore gives a [linear code](#def-linear-code) of [dimension](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension) $k = 7 - 3 = 4$, with $2^4 = 16$ codewords. By [Remark 2](#rem-linear-code-weight), $d$ is the smallest [weight](#def-weight) of a nonzero codeword, and $d = 3$:
 >
 > - No codeword has weight 1, because no column of $H$ is zero.
 > - No codeword has weight 2, because no two columns of $H$ are equal, so no two add to zero.
@@ -88,11 +88,82 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 >
 > So this is a ${\mathopen{}\left[7, 4, 3\right]\mathclose{}}_{2}$ code. It corrects one error, like the [repetition code](#exm-repetition-code-distance), at [rate](#def-code-rate) $4/7$ instead of $1/3$.
 >
-> Decoding is direct. If the codeword $c$ arrives with an error in position $j$, the received word is $y = c + e_j$, where $e_j$ has a 1 in position $j$ only, and
+> Decoding is direct. Suppose that the codeword $c$ arrives with an error in position $j$. Let $e_j$ be the word with a 1 in position $j$ only. The received word is $y = c + e_j$, and its product with the parity-check matrix is
 >
 > $$H y = H c + H e_j = 0 + (\text{column } j \text{ of } H), \tag{5}$$
 >
-> which is $j$ in base 2. For example, if $c = 0101010$ arrives as $y = 0101110$, then $H y = (1, 0, 1)$, which is 5 in base 2, so the decoder flips position 5. MacKay ([2003, sec. 1.2](#ref-mackay2003information)) builds the same code from parity checks, with its positions in a different order.
+> which is $j$ in base 2. For example, if $c = 0101010$ arrives as $y = 0101110$, then $H y = (1, 0, 1)$, which is 5 in base 2, so the decoder flips position 5. [Figure 1](#fig-hamming-code) shows the two parity checks that fail.
+>
+> Show code
+>
+> ``` downlit
+> # parity checks of the received word 0101110
+> positions <- 1:7
+> place_values <- c(4, 2, 1)
+> received <- c(0, 1, 0, 1, 1, 1, 0)
+> parity_check <- outer(
+>   X = place_values,
+>   Y = positions,
+>   FUN = function(place, position) (position %/% place) %% 2
+> )
+> syndrome <- (parity_check %*% received) %% 2
+> error_position <- sum(place_values * syndrome)
+> cells <- expand.grid(row = 1:3, column = positions)
+> cells$entry <- parity_check[cbind(cells$row, cells$column)]
+> cells$height <- 4 - cells$row
+> old_par <- par(mar = c(0.5, 0.5, 0.5, 0.5))
+> plot(
+>   x = c(-1.6, 9.2),
+>   y = c(-0.6, 4),
+>   type = "n",
+>   axes = FALSE,
+>   xlab = "",
+>   ylab = ""
+> )
+> rect(
+>   xleft = cells$column - 0.5,
+>   ybottom = cells$height - 0.5,
+>   xright = cells$column + 0.5,
+>   ytop = cells$height + 0.5,
+>   col = ifelse(cells$entry == 1, "#0072B2", "white"),
+>   border = "gray60"
+> )
+> text(
+>   x = cells$column,
+>   y = cells$height,
+>   labels = cells$entry,
+>   col = ifelse(cells$entry == 1, "white", "black")
+> )
+> rect(
+>   xleft = error_position - 0.5,
+>   ybottom = 0.5,
+>   xright = error_position + 0.5,
+>   ytop = 3.5,
+>   border = "#D55E00",
+>   lwd = 4
+> )
+> text(x = positions, y = 3.8, labels = positions)
+> text(x = positions, y = 0, labels = received, font = 2)
+> text(x = 0.3, y = c(3.8, 0), labels = c("position", "received"), adj = 1)
+> text(
+>   x = 7.8,
+>   y = 3:1,
+>   labels = ifelse(syndrome == 1, "fails", "passes"),
+>   adj = 0
+> )
+> ```
+>
+> Show code
+>
+> ``` downlit
+> par(old_par)
+> ```
+>
+> [![A grid with three rows and seven columns that shows the parity-check matrix. Blue cells are ones and white cells are zeros. Under the columns is the received word, 0 1 0 1 1 1 0. The first row has ones in columns 4 to 7 and is marked "fails". The second row has ones in columns 2, 3, 6 and 7 and is marked "passes". The third row has ones in columns 1, 3, 5 and 7 and is marked "fails". An orange box surrounds column 5, which has ones in the first and third rows only.](error-correcting-codes_files/figure-html/hamming-code-1.svg)](error-correcting-codes_files/figure-html/hamming-code-1.svg "Figure 1: The received word 0101110 against the rows of H. A row’s check fails when the received word has an odd number of 1s in its blue columns. Column 5 is the only one with a 1 in the first and third rows and a 0 in the second.")
+>
+> Figure 1: The received word $0101110$ against the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of $H$. A row’s check fails when the received word has an odd number of 1s in its blue [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). Column 5 is the only one with a 1 in the first and third rows and a 0 in the second.
+>
+> MacKay ([2003, sec. 1.2](#ref-mackay2003information)) builds the same code from parity checks, with its positions in a different order.
 
 ## 3 Reed–Solomon codes
 
@@ -106,7 +177,7 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 
 > **NOTE:**
 >
-> **Definition 5 (Reed–Solomon code)** Let $\mathbb{F}_{q}$ be a finite field, let $k \le n \le q$, and fix $n$ distinct points $a_1, \ldots, a_n \in \mathbb{F}_{q}$. The **Reed–Solomon code** sends a message $m = (m_0, \ldots, m_{k-1}) \in \mathbb{F}_{q}^k$ to the values of the [polynomial](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial) $f_m(t) \stackrel{\text{def}}{=}m_0 + m_1 t + \cdots + m_{k-1} t^{k-1}$ at the $n$ points:
+> **Definition 5 (Reed–Solomon code)** Let $\mathbb{F}_{q}$ be a finite field. Let $n$ be a [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) that is at most $q$, and let $k$ be a positive integer that is at most $n$. Fix $n$ distinct [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) $a_1, \ldots, a_n$ of $\mathbb{F}_{q}$. The **Reed–Solomon code** sends a message $m = (m_0, \ldots, m_{k-1}) \in \mathbb{F}_{q}^k$ to the values of the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) $f_m(t) \stackrel{\text{def}}{=}m_0 + m_1 t + \cdots + m_{k-1} t^{k-1}$ at these $n$ elements:
 >
 > $$E(m) \stackrel{\text{def}}{=}\mathopen{}\left(f_m(a_1), \ldots, f_m(a_n)\right)\mathclose{}. \tag{6}$$
 >
@@ -122,11 +193,70 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 
 > **NOTE:**
 >
-> **Example 3 (A small Reed–Solomon code)** Take $q = n = 5$, $k = 2$, and the points $0, 1, 2, 3, 4$ of $\mathbb{F}_{5}$, the [integers](https://morrison-lab.github.io/mcs/number-systems.html#def-integers) modulo 5. The message $m = (1, 2)$ gives the line $f_m(t) = 1 + 2t$, and
+> **Example 3 (A small Reed–Solomon code)** The field $\mathbb{F}_{5}$ is the [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) modulo 5. Take $q = n = 5$ and $k = 2$. The positions are the five [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the field, from $0$ to $4$. The message $m = (1, 2)$ gives the line $f_m(t) = 1 + 2t$, and
 >
 > $$E(m) = (1, 3, 0, 2, 4), \tag{7}$$
 >
-> since $f_m(2) = 5 \equiv 0$, $f_m(3) = 7 \equiv 2$ and $f_m(4) = 9 \equiv 4$. By [Theorem 3](#thm-reed-solomon-distance) the [minimum distance](#def-hamming-distance) is $5 - 2 + 1 = 4$, so the code corrects one error. In terms of lines: with one error, the true line passes through at least four of the five received values. Any other line meets the true line in at most one point, so it passes through at most two of the received values, and the nearest codeword is the true line.
+> since $f_m(2) = 5 \equiv 0$, $f_m(3) = 7 \equiv 2$ and $f_m(4) = 9 \equiv 4$. By [Theorem 3](#thm-reed-solomon-distance) the [minimum distance](#def-hamming-distance) is $5 - 2 + 1 = 4$, so the code corrects one error. In terms of lines: with one error, the true line passes through at least four of the five received values. Any other line meets the true line in at most one point, so it passes through at most two of the received values, and the nearest codeword is the true line. [Figure 2](#fig-reed-solomon) shows the message $(1, 2)$ with an error in one value.
+>
+> Show code
+>
+> ``` downlit
+> # one error in the codeword for the line 1 + 2t modulo 5
+> field_size <- 5
+> positions <- 0:4
+> sent <- (1 + 2 * positions) %% field_size
+> received <- sent
+> received[[4]] <- 1
+> is_error <- received != sent
+> old_par <- par(mar = c(4, 4.5, 2.5, 1), las = 1)
+> plot(
+>   x = positions,
+>   y = received,
+>   type = "n",
+>   ylim = c(0, 5),
+>   xlab = "Position t",
+>   ylab = "Value modulo 5"
+> )
+> segments(
+>   x0 = c(0, 2),
+>   y0 = c(1, 0),
+>   x1 = c(2, 4),
+>   y1 = c(5, 4),
+>   lty = 2,
+>   col = "gray50"
+> )
+> points(x = positions, y = sent, pch = 1, cex = 1.6, col = "#0072B2")
+> points(
+>   x = positions,
+>   y = received,
+>   pch = ifelse(is_error, 4, 19),
+>   cex = 1.6,
+>   lwd = 3,
+>   col = ifelse(is_error, "#D55E00", "#0072B2")
+> )
+> legend(
+>   x = "top",
+>   inset = c(0, -0.16),
+>   xpd = TRUE,
+>   horiz = TRUE,
+>   bty = "n",
+>   pch = c(19, 4, 1),
+>   pt.lwd = c(1, 3, 1),
+>   col = c("#0072B2", "#D55E00", "#0072B2"),
+>   legend = c("received, correct", "received, error", "sent")
+> )
+> ```
+>
+> Show code
+>
+> ``` downlit
+> par(old_par)
+> ```
+>
+> [![Value modulo 5 against the position, from 0 to 4. Filled blue points at (0, 1), (1, 3), (2, 0) and (4, 4) are received values that lie on the true line, 1 plus 2t modulo 5. The line is drawn as two rising dashed segments, because it wraps from 5 to 0 at position 2. An orange cross at (3, 1) is the received value with the error, and a hollow blue circle at (3, 2), on the line, is the value that was sent.](error-correcting-codes_files/figure-html/reed-solomon-1.svg)](error-correcting-codes_files/figure-html/reed-solomon-1.svg "Figure 2: The codeword (1, 3, 0, 2, 4) arrives as (1, 3, 0, 1, 4). The dashed line is 1 + 2t modulo 5, which wraps from 5 to 0 at t = 2. Four of the five received values lie on it.")
+>
+> Figure 2: The codeword $(1, 3, 0, 2, 4)$ arrives as $(1, 3, 0, 1, 4)$. The dashed line is $1 + 2t$ modulo 5, which wraps from 5 to 0 at $t = 2$. Four of the five received values lie on it.
 
 ## 4 From codes to complexity
 
