@@ -1390,6 +1390,16 @@
    "position": 0
   },
   {
+   "id": "ids/min-entropy#prp-min-entropy-independent",
+   "site": "ids",
+   "page": "min-entropy",
+   "div": "prp-min-entropy-independent",
+   "kind": "prp",
+   "title": "The min-entropies of independent variables add",
+   "external": false,
+   "position": 2
+  },
+  {
    "id": "ids/min-entropy#thm-min-entropy-at-most-collision-entropy",
    "site": "ids",
    "page": "min-entropy",
@@ -6355,6 +6365,26 @@
   ],
   [
    "ids/min-entropy#def-min-entropy",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/min-entropy#prp-min-entropy-independent",
+   "ids/min-entropy#def-min-entropy"
+  ],
+  [
+   "ids/min-entropy#prp-min-entropy-independent",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/min-entropy#prp-min-entropy-independent",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/min-entropy#prp-min-entropy-independent",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/min-entropy#prp-min-entropy-independent",
    "pds/random-variables#def-discrete-rv"
   ],
   [

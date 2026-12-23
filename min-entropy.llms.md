@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 05:59:36 (PST)
+Last modified: 2026-12-23 06:26:51 (PST)
 
 The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) its [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal). Other summaries of its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) answer other questions. This page adds the smallest of them, the [min-entropy](#def-min-entropy), to the [collision entropy](entropy.llms.md#def-renyi-entropy).
 
@@ -96,6 +96,98 @@ The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a 
 > **NOTE:**
 >
 > *Remark 1* (Min-entropy measures the chance of a single guess). The best single guess at the value of $X$ is its most probable value, and that guess is right with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2^{-{\mathbb{H}_{\infty}\mathopen{}\left(X\right)\mathclose{}}}$. So a [min-entropy](#def-min-entropy) of $k$ [bits](entropy.llms.md#def-bit) says that no guess succeeds with probability above $2^{-k}$. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) gives no such guarantee, because it can be large while one value is very likely. That is why min-entropy is the measure of a secret’s unpredictability.
+
+## 2 Exercises
+
+> **NOTE:**
+>
+> **Exercise 1 (Entropy and min-entropy of a password)** Half of the users of a system keep the default password. Each of the other users has a password chosen from $2^{20}$ further passwords, all with the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). Let $X$ be the password of a user [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
+>
+> Find the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [min-entropy](#def-min-entropy) of $X$ in [bits](entropy.llms.md#def-bit).
+
+> **NOTE:**
+>
+> *Solution 1*. The default password has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$. Each of the others has probability $\frac{1}{2} \cdot 2^{-20} = 2^{-21}$. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) the [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of these values:
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}
+> &= \frac{1}{2} \log_2 2 + 2^{20} \cdot 2^{-21} \log_2 2^{21} && \text{(one default, } 2^{20} \text{ others)} \\
+> &= \frac{1}{2} \cdot 1 + \frac{1}{2} \cdot 21 && \text{(evaluate the logarithms)} \\
+> &= 11. && \text{(add)}
+> \end{aligned}
+> \tag{6}$$
+>
+> The [min-entropy](#def-min-entropy) uses only the largest probability:
+>
+> $${\mathbb{H}_{\infty}\mathopen{}\left(X\right)\mathclose{}} = -\log_2 \frac{1}{2} = 1. \tag{7}$$
+>
+> So $X$ has $11$ [bits](entropy.llms.md#def-bit) of entropy and only $1$ bit of min-entropy.
+
+> **NOTE:**
+>
+> **Exercise 2 (One guess at the password)** An attacker gets a single [guess](fano-inequality.llms.md#def-guess) at the password $X$ of [Exercise 1](#exr-min-entropy-common-password).
+>
+> Which tells the attacker their best chance of success, the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ or its [min-entropy](#def-min-entropy)?
+
+> **NOTE:**
+>
+> *Solution 2*. The [min-entropy](#def-min-entropy) does. By [Remark 1](#rem-min-entropy-guessing), the best [guess](fano-inequality.llms.md#def-guess) succeeds with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2^{-1} = 1/2$: the attacker tries the default password.
+>
+> Someone who read the $11$ [bits](entropy.llms.md#def-bit) of [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) in the same way would expect a chance of $2^{-11}$, about one in two thousand.
+
+> **NOTE:**
+>
+> **Exercise 3 (Min-entropies of independent variables add)** Let $X$ and $Y$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv).
+>
+> Show that the [min-entropy](#def-min-entropy) of the pair is the sum of their min-entropies:
+>
+> $${\mathbb{H}_{\infty}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{H}_{\infty}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}_{\infty}\mathopen{}\left(Y\right)\mathclose{}}. \tag{8}$$
+
+> **NOTE:**
+>
+> *Solution 3*. Let $x^*$ be a most probable value of $X$, and let $y^*$ be a most probable value of $Y$. [For all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) values $x$ and $y$,
+>
+> $$\begin{aligned}
+> {\mathbb{P}\mathopen{}\left(X= x, Y= y\right)\mathclose{}}
+> &= {\mathbb{P}\mathopen{}\left(X= x\right)\mathclose{}} \, {\mathbb{P}\mathopen{}\left(Y= y\right)\mathclose{}} && \text{(independence)} \\
+> &\le {\mathbb{P}\mathopen{}\left(X= x^*\right)\mathclose{}} \, {\mathbb{P}\mathopen{}\left(Y= y^*\right)\mathclose{}}. && \text{(largest of each factor)}
+> \end{aligned}
+> \tag{9}$$
+>
+> The values $x= x^*$ and $y= y^*$ give equality, so the right side is the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of any pair. Put it into the [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) [min-entropy](#def-min-entropy):
+>
+> $$\begin{aligned}
+> {\mathbb{H}_{\infty}\mathopen{}\left(X, Y\right)\mathclose{}}
+> &= -\log \mathopen{}\left[{\mathbb{P}\mathopen{}\left(X= x^*\right)\mathclose{}} \, {\mathbb{P}\mathopen{}\left(Y= y^*\right)\mathclose{}}\right]\mathclose{} && \text{(largest probability of a pair)} \\
+> &= -\log {\mathbb{P}\mathopen{}\left(X= x^*\right)\mathclose{}} - \log {\mathbb{P}\mathopen{}\left(Y= y^*\right)\mathclose{}} && \text{(logarithm of a product)} \\
+> &= {\mathbb{H}_{\infty}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}_{\infty}\mathopen{}\left(Y\right)\mathclose{}}. && \text{(definition of min-entropy)}
+> \end{aligned}
+> \tag{10}$$
+
+> **NOTE:**
+>
+> **Proposition 1 (The min-entropies of independent variables add)** If $X$ and $Y$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), then the [min-entropy](#def-min-entropy) of the pair is the sum of their min-entropies:
+>
+> $${\mathbb{H}_{\infty}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{H}_{\infty}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}_{\infty}\mathopen{}\left(Y\right)\mathclose{}}. \tag{11}$$
+
+> **NOTE:**
+>
+> *Proof*. The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a pair is a product of two factors that are at least zero, one that depends only on $x$ and one that depends only on $y$, so each factor can be made as large as possible separately:
+>
+> $$\begin{aligned}
+> \max_{x, y} {\mathbb{P}\mathopen{}\left(X= x, Y= y\right)\mathclose{}}
+> &= \max_{x, y} \mathopen{}\left[{\mathbb{P}\mathopen{}\left(X= x\right)\mathclose{}} \, {\mathbb{P}\mathopen{}\left(Y= y\right)\mathclose{}}\right]\mathclose{} && \text{(independence)} \\
+> &= \mathopen{}\left[\max_x{\mathbb{P}\mathopen{}\left(X= x\right)\mathclose{}}\right]\mathclose{} \mathopen{}\left[\max_y{\mathbb{P}\mathopen{}\left(Y= y\right)\mathclose{}}\right]\mathclose{}. && \text{(separate factors)}
+> \end{aligned}
+> \tag{12}$$
+>
+> Take $-\log$ of both sides. The left side becomes ${\mathbb{H}_{\infty}\mathopen{}\left(X, Y\right)\mathclose{}}$, and the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the product on the right is a sum of two logarithms, which gives ${\mathbb{H}_{\infty}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}_{\infty}\mathopen{}\left(Y\right)\mathclose{}}$. [Solution 3](#sol-min-entropy-independent) reaches the same result from a most probable value of each variable.
+
+> **NOTE:**
+>
+> **Example 3 (Guessing two passwords)**  
+>
+> Two users of the system in [Exercise 1](#exr-min-entropy-common-password) choose their passwords [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt). Each password has a [min-entropy](#def-min-entropy) of $1$ [bit](entropy.llms.md#def-bit), so by [Proposition 1](#prp-min-entropy-independent) the pair has a min-entropy of $1 + 1 = 2$ bits. An attacker who [guesses](fano-inequality.llms.md#def-guess) both passwords at once is right with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $2^{-2} = 1/4$. Guessing the default password for both users reaches that limit.
 
 ## References
 
