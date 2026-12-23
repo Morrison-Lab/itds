@@ -1,0 +1,9 @@
+# Settings for content-checks.yml (the shared checks in Morrison-Lab/gha).
+# Every check runs on a pull request's added lines unless turned off here.
+checks:
+  # Fail, rather than warn, when a page, TeX or HTML file defines a macro:
+  # new macros belong in Morrison-Lab/macros.
+  check-local-macros:
+    library: 'latex-macros/macros.qmd'
+    paths-ignore: '_extensions/**'
+    fail: 'true'

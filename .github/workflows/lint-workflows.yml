@@ -1,0 +1,24 @@
+# Thin caller of Morrison-Lab/gha's reusable workflow linter: actionlint
+# (syntax, expression semantics, shellcheck over `run:` blocks) plus zizmor
+# (security). Ported from Morrison-Lab/pds.
+#
+# Blocking, because both tools report zero findings against this repo's
+# workflows once this file is added (intended findings are suppressed in place
+# with a `zizmor: ignore` comment), so a new finding means a new
+# problem rather than a backlog. `.github/zizmor.yml` accepts any `@ref` pin (and
+# `.github/dependabot.yml` keeps tag pins current), so a branch pin such as
+# `@main` is not flagged and is left to code review (see that file).
+name: Lint Workflows
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/lint-workflows.yml@v3
