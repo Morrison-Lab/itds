@@ -7,10 +7,10 @@ and by @thm-conditional-entropy-average the [conditional entropy](#def-condition
 
 $$\entropyf{\Rvar \given \fnRvar} = 1 \text{ bit}.$$ {#eq-sol-conditional-entropy-parity}
 
-The other order gives a different number:
-given $\Rvar$, the parity $\fnRvar$ is certain,
+The chain rule checks this number.
+Given $\Rvar$, the parity $\fnRvar$ is certain,
 so $\entropyf{\fnRvar \given \Rvar} = 0$.
-The two orders of the chain rule (@thm-entropy-chain-rule and @cor-entropy-chain-rule-reversed) agree on the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair):
+Then the two orders of the chain rule (@thm-entropy-chain-rule and @cor-entropy-chain-rule-reversed) agree on the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair):
 
 $$
 \begin{aligned}
