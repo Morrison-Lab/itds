@@ -4,10 +4,10 @@ The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectati
 Each flip adds the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) on average,
 which is about $0.029447$ bits.
 The flips add up,
-so $n$ of them add $0.029447 \, n$ bits on average.
-Setting $0.029447 \, n = 10$ gives
+so $\nobs$ of them add $0.029447 \, \nobs$ bits on average.
+Setting $0.029447 \, \nobs = 10$ gives
 
-$$n \approx 339.6.$$ {#eq-sol-flips-for-ten-bits}
+$$\nobs \approx 339.6.$$ {#eq-sol-flips-for-ten-bits}
 
 The next whole number is $340$.
 

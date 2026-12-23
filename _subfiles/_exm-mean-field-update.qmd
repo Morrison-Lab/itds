@@ -10,7 +10,7 @@ By @thm-mean-field-update, the best $q_1$ for a fixed $q_2$ has this [logarithm]
 $$
 \ba
 \ln \frac{q_1(1)}{q_1(0)}
-&= \paren{1 - q_2(1)} \ln \frac{0.05}{0.45} + q_2(1) \ln \frac{0.45}{0.05} \\
+&= \devof{1}{q_2(1)} \ln \frac{0.05}{0.45} + q_2(1) \ln \frac{0.45}{0.05} \\
 &= \paren{2 \, q_2(1) - 1} \ln 9.
 \ea
 $$ {#eq-exm-mean-field-update}

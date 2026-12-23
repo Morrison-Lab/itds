@@ -2,6 +2,7 @@
 #### Mean-field family
 
 <!-- check-literal-math-letters: ignore-file -->
+<!-- wiktionary-link: no-entry: mean-field -->
 <!-- letters: z is the hidden part; q is the stand-in; m is the number of parts of z; j counts the parts of z. No macro names them. -->
 
 Let $z = (z_1, \ldots, z_m)$ be a list of unobserved [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv).
