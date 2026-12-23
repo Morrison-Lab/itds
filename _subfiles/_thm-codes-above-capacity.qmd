@@ -1,0 +1,39 @@
+:::{#thm-codes-above-capacity}
+#### Codes far above capacity are often wrong
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Let a [discrete memoryless channel](channel-capacity.qmd#def-channel) have [capacity](channel-capacity.qmd#def-channel-capacity) $C$,
+and let an $(M, n)$ [channel code](channel-capacity.qmd#def-channel-code) for it have a positive [rate](channel-capacity.qmd#def-code-rate) $R$.
+The larger the rate is, compared with the capacity, the larger the least possible [average probability of error](random-codes.qmd#def-average-probability-of-error):
+
+$$\bar{\lambda} \ge 1 - \frac{C}{R} - \frac{1}{nR}.$$ {#eq-codes-above-capacity}
+
+:::
+
+::: proof
+
+Let the message $W$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on the $M$ messages.
+Then the [average probability of error](random-codes.qmd#def-average-probability-of-error) $\bar{\lambda}$ is the [error probability](#def-guess-error) of the decoder's [guess](#def-guess) of $W$.
+The [rate](channel-capacity.qmd#def-code-rate) of the [code](channel-capacity.qmd#def-channel-code) is positive,
+so there are at least two messages.
+Their number comes from the rate:
+
+$$\log_2 M = nR.$$ {#eq-codes-above-capacity-messages}
+
+Then
+
+$$
+\ba
+\bar{\lambda}
+&\ge 1 - \frac{\mutinfof{W}{(Y_1, \ldots, Y_n)} + 1}{\log_2 M} && \text{(Fano's inequality)} \\
+&\ge 1 - \frac{nC + 1}{nR} && \text{(capacity per use)} \\
+&= 1 - \frac{C}{R} - \frac{1}{nR}. && \text{(split the fraction)}
+\ea
+$$ {#eq-codes-above-capacity-2}
+
+The first step is @cor-fano-uniform,
+and the second is @lem-information-through-a-channel.
+
+:::

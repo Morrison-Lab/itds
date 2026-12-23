@@ -11,8 +11,9 @@ Above [capacity](channel-capacity.qmd#def-channel-capacity), no code can.
 
 @shannon1948mathematical stated this result and sketched its proof.
 The [Random codes](random-codes.qmd) page proves part 1.
-@cover2006elements [section 7.7] also prove it by choosing codewords randomly,
-and @cover2006elements [section 7.9] prove part 2 with a method due to Fano.
+@cover2006elements [section 7.7] also prove it by choosing codewords randomly.
+[Fano's inequality](fano-inequality.qmd#sec-fano-channel) gives part 2, <!-- check-title-references: allow -->
+as in @cover2006elements [section 7.9].
 @mackay2003information [chapters 9 and 10] gives another account.
 
 :::

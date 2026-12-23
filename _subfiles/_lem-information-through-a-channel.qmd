@@ -1,0 +1,61 @@
+:::{#lem-information-through-a-channel}
+#### The outputs carry at most the capacity per use
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Let $W$ be a [random](https://morrison-lab.github.io/pds/notation.html#def-random) message sent with an $(M, n)$ [channel code](channel-capacity.qmd#def-channel-code),
+over a [discrete memoryless channel](channel-capacity.qmd#def-channel) with [capacity](channel-capacity.qmd#def-channel-capacity) $C$.
+The [mutual information](mutual-information.qmd#def-mutual-information) between the message and the $n$ outputs is at most $n$ times the capacity:
+
+$$\mutinfof{W}{(Y_1, \ldots, Y_n)} \le n C.$$ {#eq-information-through-a-channel}
+
+:::
+
+::: proof
+
+Let $X_j$ be the [input](channel-capacity.qmd#def-channel) at use $j$.
+The [code](channel-capacity.qmd#def-channel-code) makes it a function of the message, $X_j = x_j(W)$.
+
+**The outputs together.**
+The [chain rule for entropy](chain-rules.qmd#thm-entropy-chain-rule-n) and [conditioning reduces entropy](mutual-information.qmd#cor-conditioning-reduces-entropy) give <!-- check-title-references: allow -->
+
+$$
+\ba
+\entropyf{Y_1, \ldots, Y_n}
+&= \sumjn \entropyf{Y_j \given Y_1, \ldots, Y_{j-1}} \\
+&\le \sumjn \entropyf{Y_j}.
+\ea
+$$ {#eq-information-through-a-channel-outputs}
+
+**The outputs given the message.**
+Given $W = w$, the inputs are the fixed codeword of $w$,
+so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a list of outputs is the product of the $p(y_j \given x_j(w))$.
+The [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of the list is then the sum of the surprisals,
+and averaging over the outputs and the messages gives
+
+$$
+\ba
+\entropyf{Y_1, \ldots, Y_n \given W}
+&= \sumjn \E{-\log_2 p(Y_j \given X_j)} \\
+&= \sumjn \entropyf{Y_j \given X_j}.
+\ea
+$$ {#eq-information-through-a-channel-given}
+
+**The difference.**
+Subtract the second from the first,
+with the [reduction formula for mutual information](mutual-information.qmd#thm-mutual-information-reduction) on both sides:
+
+$$
+\ba
+\mutinfof{W}{(Y_1, \ldots, Y_n)}
+&= \entropyf{Y_1, \ldots, Y_n} - \entropyf{Y_1, \ldots, Y_n \given W} \\
+&\le \sumjn \sb{\entropyf{Y_j} - \entropyf{Y_j \given X_j}} \\
+&= \sumjn \mutinfof{X_j}{Y_j} \\
+&\le n C,
+\ea
+$$ {#eq-information-through-a-channel-2}
+
+because the [capacity](channel-capacity.qmd#def-channel-capacity) is the largest mutual information between one input and its output.
+
+:::

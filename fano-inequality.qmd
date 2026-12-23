@@ -107,6 +107,38 @@ Fano's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.htm
 
 {{< include ids/_subfiles/_rem-fano-source.qmd >}}
 
+# Messages sent through a noisy channel {#sec-fano-channel}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-information-through-a-channel div. -->
+
+{{< include ids/_subfiles/_lem-information-through-a-channel.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-information-through-a-channel.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-codes-above-capacity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-codes-above-capacity.qmd >}}
+
+{{< slidebreak >}}
+
+@thm-codes-above-capacity proves part 2 of the [noisy-channel coding theorem](channel-capacity.qmd#thm-channel-coding).
+
+{{< include ids/_subfiles/_proof-channel-coding-above-capacity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-code-at-twice-capacity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-code-at-twice-capacity.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

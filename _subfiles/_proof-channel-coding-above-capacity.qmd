@@ -1,0 +1,18 @@
+::: proof
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Let $C$ be the [capacity](channel-capacity.qmd#def-channel-capacity), and suppose that $R > C$.
+A [channel code](channel-capacity.qmd#def-channel-code) with $\ceil{2^{nR}}$ messages has a [rate](channel-capacity.qmd#def-code-rate) of at least $R$,
+and the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) of @thm-codes-above-capacity grows with the rate.
+The [maximal probability of error](channel-capacity.qmd#def-maximal-probability-of-error) is at least the [average probability of error](random-codes.qmd#def-average-probability-of-error), so
+
+$$\lambda^{(n)} \ge 1 - \frac{C}{R} - \frac{1}{nR}.$$ {#eq-codes-above-capacity-3}
+
+As $n$ grows, the right side tends to $1 - C / R$,
+which is positive.
+So $\lambda^{(n)}$ does not tend to $0$.
+[Codes](channel-capacity.qmd#def-channel-code) whose maximal probability of error does tend to $0$ therefore have $R \le C$.
+
+:::
