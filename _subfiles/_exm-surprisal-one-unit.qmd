@@ -6,7 +6,7 @@ one roll of a fair die gives each face probability $1/6$,
 and one decimal digit drawn [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) takes each value with probability $1/10$.
 By @prp-surprisal-one-unit,
 each [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) of the coin, the die, and the digit has [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) $1$ when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) has base $2$, $6$, and $10$, in that order.
-@fig-surprisal-one-unit marks the three outcomes.
+@fig-surprisal-one-unit marks the three probabilities, each on the curve for its base.
 
 ::: {#fig-surprisal-one-unit}
 
@@ -24,9 +24,10 @@ each [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-ex
 #|   probabilities one half, one sixth and one tenth.
 bases <- c(2, 6, 10)
 value_prob <- seq(0.01, 1, length.out = 400)
-surprisal_curves <- sapply(
+surprisal_curves <- vapply(
   X = bases,
-  FUN = function(base) -log(x = value_prob, base = base)
+  FUN = function(base) -log(x = value_prob, base = base),
+  FUN.VALUE = numeric(length(value_prob))
 )
 base_colors <- c("#0072B2", "#E69F00", "#009E73")
 old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)

@@ -5,7 +5,13 @@ A **bit**, also called a **shannon** (symbol Sh) [@iec80000132008], is the unit 
 when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal),
 and in every quantity built from it, has base $2$.
 
-By @prp-surprisal-one-unit, one bit is the surprisal of a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$.
+For a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $\rvar$ of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $\Rvar$,
+with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\P(\Rvar = \rvar)$,
+the surprisal in bits is
+
+$$\surprisalf{\rvar} = -\log_2 \P(\Rvar = \rvar).$$ {#eq-bit}
+
+By @prp-surprisal-one-unit, one bit is the surprisal of a value with probability $1/2$.
 
 In words, a bit is the surprisal of the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) of one trial
 whose two [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) are equally likely,

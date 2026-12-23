@@ -24,6 +24,7 @@ $$
 \end{aligned}
 $$ {#eq-prp-surprisal-one-unit-proof}
 
-The first line is @thm-surprisal-log-rarity.
+The first line is @thm-surprisal-log-rarity,
+and the last holds because [rarity](#def-rarity) is one over the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 
 :::
