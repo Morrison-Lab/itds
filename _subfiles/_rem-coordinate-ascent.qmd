@@ -1,0 +1,12 @@
+::: {#rem-coordinate-ascent}
+#### Updating one factor at a time
+
+@thm-mean-field-update gives a way to fit the [mean-field family](#def-mean-field-family).
+Start with any factors.
+Replace the first by its best value given the others.
+Then replace each of the other factors in turn in the same way,
+and repeat.
+No step makes the [ELBO](#def-evidence-lower-bound) smaller.
+This method is called coordinate ascent variational inference [@blei2017variational].
+
+:::

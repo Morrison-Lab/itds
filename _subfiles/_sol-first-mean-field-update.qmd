@@ -1,0 +1,18 @@
+::: {#sol-first-mean-field-update}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: x is the data; z is the hidden part; q is the stand-in. No macro names them. -->
+
+After one update,
+$q_1(1)$ is $0.8$.
+The average in @thm-mean-field-update has only the term with $z_2 = 1$.
+The [joint probability](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) $\pf{x, z}$ is the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) times a [constant](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant),
+so
+
+$$q_1(0) \propto \expf{\ln 0.1} = 0.1, \qquad q_1(1) \propto \expf{\ln 0.4} = 0.4.$$ {#eq-sol-first-mean-field-update}
+
+Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is $0.5$.
+Divided by it, they become $0.2$ and $0.8$.
+These two numbers are the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $z_1$ given $z_2 = 1$.
+
+:::

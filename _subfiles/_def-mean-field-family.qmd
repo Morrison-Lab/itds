@@ -1,0 +1,15 @@
+:::{#def-mean-field-family}
+#### Mean-field family
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: z is the hidden part; q is the stand-in; m is the number of parts of z; j counts the parts of z. No macro names them. -->
+
+Let $z = (z_1, \ldots, z_m)$ be a list of unobserved [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv).
+The **mean-field family** is the set of all [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $q$ for $z$ that treat its parts as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt):
+
+$$q(z) = \prod_{j=1}^{m} q_j(z_j).$$ {#eq-mean-field-family}
+
+Here each $q_j$ is a probability mass function for $z_j$ alone
+[@blei2017variational].
+
+:::
