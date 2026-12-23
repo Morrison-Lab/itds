@@ -40,6 +40,14 @@ and a decoder can return all of them as a list.
 
 {{< include ids/_subfiles/_rem-reed-solomon-list-decoding-source.qmd >}}
 
+## Exercises {#sec-reed-solomon-codes-exercises}
+
+{{< include ids/_subfiles/_exr-list-within-two.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-list-within-two.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

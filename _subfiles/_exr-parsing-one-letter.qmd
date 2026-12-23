@@ -1,0 +1,8 @@
+:::{#exr-parsing-one-letter}
+#### Ten copies of one letter
+
+A message is the letter $a$ ten times.
+
+Into how many phrases does the [incremental parsing](#def-lempel-ziv-parsing) cut it?
+
+:::

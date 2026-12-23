@@ -1,0 +1,10 @@
+:::{#exr-elbo-gap}
+#### The gap below the log evidence
+
+An unobserved variable $z$ takes two values,
+and the [joint probabilities](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) $\pf{x, z}$ at the observed $x$ are $0.3$ and $0.1$.
+Let $q$ give each value of $z$ [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$.
+
+How far below the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [evidence](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood) is the [ELBO](#def-evidence-lower-bound) of $q$, in [nats](entropy.qmd#def-nat)?
+
+:::

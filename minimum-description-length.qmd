@@ -47,6 +47,14 @@ and chooses the model that makes the sum shortest.
 
 {{< include ids/_subfiles/_rem-minimum-description-length-source.qmd >}}
 
+## Exercises {#sec-minimum-description-length-exercises}
+
+{{< include ids/_subfiles/_exr-heads-in-a-row.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-heads-in-a-row.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

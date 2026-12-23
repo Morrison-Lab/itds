@@ -69,6 +69,22 @@ so that the waste is shared among all of its values.
 
 {{< include ids/_subfiles/_rem-lempel-ziv-source.qmd >}}
 
+## Exercises {#sec-stream-codes-exercises}
+
+{{< include ids/_subfiles/_exr-arithmetic-two-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-arithmetic-two-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-parsing-one-letter.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-parsing-one-letter.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}
