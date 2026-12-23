@@ -1,0 +1,16 @@
+:::{#def-hamming-distortion}
+#### Hamming distortion
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: x-hat is the copy; d the distortion measure. No macro names them. -->
+
+The **Hamming distortion** is the [distortion measure](#def-distortion-measure) that is $1$
+when the copy is wrong
+and $0$ when it is right:
+
+$$d(x, \hat{x}) \eqdef \indicp{\hat{x} \ne x}.$$ {#eq-hamming-distortion}
+
+Its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the copy is wrong.
+Summed over the digits of two lists, it is their [Hamming distance](error-correcting-codes.qmd#def-hamming-distance).
+
+:::

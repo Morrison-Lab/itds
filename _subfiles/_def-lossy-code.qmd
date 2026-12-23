@@ -1,0 +1,10 @@
+:::{#def-lossy-code}
+#### Lossy code
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: n is the length of a code; M the number of its lists. No macro names them. -->
+
+An $(M, n)$ **lossy code** replaces each list of $n$ values by one of $M$ lists of $n$ copies.
+Storing which of the $M$ lists was used takes $\log_2 M$ [bits](entropy.qmd#def-bit) with a fixed length, rounded up.
+
+:::

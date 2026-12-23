@@ -1,0 +1,14 @@
+:::{#exm-distortion-measure}
+#### Two ways to score a copy
+
+<!-- no-figure: the example computes two numbers -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: x-hat is the copy; d the distortion measure. No macro names them. -->
+
+A pixel has brightness $x = 7$,
+and the compressed picture shows $\hat{x} = 5$.
+The [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) is $d(7, 5) = (7 - 5)^2 = 4$.
+A [distortion measure](#def-distortion-measure) that asks only whether the copy is right gives $d(7, 5) = 1$.
+
+:::

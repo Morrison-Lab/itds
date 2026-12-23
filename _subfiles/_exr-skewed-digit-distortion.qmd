@@ -1,0 +1,9 @@
+::: {#exr-skewed-digit-distortion}
+#### Bits for a skewed digit
+
+A sensor reports a binary digit that is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) each time.
+A copy may get $5\%$ of the digits wrong on average.
+
+How many [bits](entropy.qmd#def-bit) per digit does the best [lossy code](#def-lossy-code) need?
+
+:::

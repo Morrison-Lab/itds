@@ -1,0 +1,19 @@
+:::{#exm-rate-distortion-convex}
+#### Keeping every second digit
+
+<!-- no-figure: the example compares two numbers -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: D is an allowed distortion; R the rate-distortion function. No macro names them. -->
+
+Store every second digit of a list of [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digits,
+and [guess](fano-inequality.qmd#def-guess) the others.
+The stored positions have mean [Hamming distortion](#def-hamming-distortion) $D_1 = 0$ and need $R(0) = 1$ [bit](entropy.qmd#def-bit) each.
+The guessed positions have $D_2 = 1/2$ and need $R(1/2) = 0$ bits.
+Together they use half a bit per digit,
+and a quarter of the digits are wrong.
+Spreading the same number of mistakes evenly needs far less:
+
+$$R(1/4) \approx 0.189 \le 0.5 = \frac{R(0) + R(1/2)}{2}.$$ {#eq-exm-rate-distortion-convex}
+
+:::

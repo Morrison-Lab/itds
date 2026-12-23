@@ -1,0 +1,13 @@
+:::{#def-lossy-code-distortion}
+#### Expected distortion of a lossy code
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: X is the source value; x-hat its copy; d the distortion measure; D the expected distortion of a code; n its length. No macro names them. -->
+
+Let a [lossy code](#def-lossy-code) replace the [IID](https://morrison-lab.github.io/pds/independence.html#def-iid) values $X_1, \ldots, X_n$ by the copies $\hat{X}_1, \ldots, \hat{X}_n$,
+and let $d$ be a [distortion measure](#def-distortion-measure).
+The **expected distortion** of the lossy code is the average over the positions of the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $d$:
+
+$$D \eqdef \avgto{j}{n} \E{d(X_j, \hat{X}_j)}.$$ {#eq-lossy-code-distortion}
+
+:::

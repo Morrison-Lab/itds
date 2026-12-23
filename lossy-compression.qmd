@@ -1,0 +1,126 @@
+---
+title: "Lossy compression"
+home-summary: |
+  how few [bits](entropy.qmd#def-bit) a copy needs when some mistakes are allowed
+format:
+  html: default
+  revealjs:
+    output-file: lossy-compression-slides.html
+  pdf:
+    output-file: lossy-compression-handout.pdf
+  docx:
+    output-file: lossy-compression.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Photos, songs, and videos are stored as copies that are close to the original, not equal to it.
+A copy without mistakes needs at least the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+as the [source coding theorem](source-coding.qmd#thm-source-coding) shows. <!-- check-title-references: allow -->
+Rough copies need fewer [bits](entropy.qmd#def-bit),
+and [mutual information](mutual-information.qmd#def-mutual-information) says how many.
+
+# Scoring a copy {#sec-scoring-a-copy}
+
+{{< include ids/_subfiles/_def-distortion-measure.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-distortion-measure.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-hamming-distortion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-hamming-distortion.qmd >}}
+
+# The rate-distortion function {#sec-rate-distortion-function}
+
+{{< include ids/_subfiles/_def-rate-distortion-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-rate-distortion-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-binary-rate-distortion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-binary-rate-distortion.qmd >}}
+
+# A limit for every code {#sec-lossy-code-limit}
+
+{{< include ids/_subfiles/_def-lossy-code.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-lossy-code.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-lossy-code-distortion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-lossy-code-distortion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-rate-distortion-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-rate-distortion-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-lossy-code-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-lossy-code-size.qmd >}}
+
+# Codes that reach the limit {#sec-lossy-codes-near-limit}
+
+{{< include ids/_subfiles/_lem-random-lossy-code.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-random-lossy-code.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-rate-distortion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-rate-distortion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-rate-distortion-source.qmd >}}
+
+# Exercises {#sec-lossy-compression-exercises}
+
+{{< include ids/_subfiles/_exr-skewed-digit-distortion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-skewed-digit-distortion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-guess-everything.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-guess-everything.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
