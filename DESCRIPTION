@@ -18,7 +18,8 @@ Suggests:
     rmarkdown,
     spelling,
     usethis,
-    devtools
+    devtools,
+    yaml
 VignetteBuilder: knitr
 Imports: 
     dplyr

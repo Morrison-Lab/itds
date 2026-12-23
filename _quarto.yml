@@ -38,4 +38,6 @@ format:
 knitr:
   opts_chunk:
     collapse: true
+    # Keep a figure chunk's code in one fold: par(old_par) runs after the plot.
+    fig.show: hold
     comment: "#>"

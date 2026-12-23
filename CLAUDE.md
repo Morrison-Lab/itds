@@ -16,8 +16,10 @@ Authoritative style guides:
 - `index.qmd`, `appendix-*.qmd`, and the top-level topic pages --- Quarto
   source pages. The topic pages are listed in reading order in
   `_quarto-website.yml`, in a docked sidebar and in matching navbar
-  dropdowns. The navbar's `left` menus mirror the sidebar's `contents`
-  one-for-one, so a page added, renamed, or moved must be edited in both.
+  dropdowns.
+  Each page list is written once, in the navbar's `left` menus
+  under a YAML anchor, and the sidebar reuses it,
+  so a page added, renamed, or moved is edited in one place.
 - `_subfiles/` --- the fragments the topic pages include (created with the first fragment)
 - `references.qmd` --- standalone reference page; excluded from the default website
   render (`!references.qmd` in `_quarto-website.yml`), so it isn't part of the
