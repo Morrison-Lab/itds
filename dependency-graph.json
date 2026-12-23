@@ -4397,6 +4397,10 @@
   ],
   [
    "ids/entropy#cor-surprisal-discrete-nonnegative",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "ids/entropy#cor-surprisal-discrete-nonnegative",
    "pds/random-variables#def-discrete-rv"
   ],
   [
@@ -4526,6 +4530,10 @@
   [
    "ids/entropy#def-joint-entropy",
    "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/entropy#def-joint-surprisal",
+   "pds/entropy#def-surprisal"
   ],
   [
    "ids/entropy#def-joint-surprisal",
@@ -4918,6 +4926,10 @@
   [
    "ids/entropy#thm-entropy-at-most-log-values",
    "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/entropy#thm-entropy-at-most-log-values",
+   "pds/entropy#def-surprisal"
   ],
   [
    "ids/entropy#thm-entropy-at-most-log-values",
@@ -5330,6 +5342,10 @@
   [
    "ids/entropy#thm-surprisal-log-rarity-continuous",
    "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/entropy#thm-surprisal-log-rarity-continuous",
+   "pds/entropy#def-surprisal"
   ],
   [
    "ids/entropy#thm-surprisal-log-rarity-continuous",
@@ -6797,6 +6813,10 @@
   ],
   [
    "ids/minimum-description-length#def-two-part-description-length",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "ids/minimum-description-length#def-two-part-description-length",
    "pds/probability-basics#def-probability"
   ],
   [
@@ -6806,6 +6826,10 @@
   [
    "ids/minimum-description-length#thm-minimum-description-length-maximum-likelihood",
    "ids/source-coding#def-code"
+  ],
+  [
+   "ids/minimum-description-length#thm-minimum-description-length-maximum-likelihood",
+   "pds/entropy#def-surprisal"
   ],
   [
    "ids/minimum-description-length#thm-minimum-description-length-maximum-likelihood",

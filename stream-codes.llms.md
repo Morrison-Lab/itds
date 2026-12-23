@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 05:22:08 (PST)
+Last modified: 2026-12-23 05:40:50 (PST)
 
 A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whole number of [bits](entropy.llms.md#def-bit), so its [expected length](source-coding.llms.md#def-expected-length) can exceed the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.
 
@@ -77,7 +77,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 > #> [1] "01110101"
 > ```
 >
-> The final slice has width $0.015$, which is the product $0.5 \times 0.2 \times 0.3 \times 0.5$ of the probabilities of the four values. The codeword is $01110101$, with $8$ digits, which is the message’s [surprisal](entropy.llms.md#def-surprisal) of $6.059$ [bits](entropy.llms.md#def-bit) rounded up to a whole number, plus one.
+> The final slice has width $0.015$, which is the product $0.5 \times 0.2 \times 0.3 \times 0.5$ of the probabilities of the four values. The codeword is $01110101$, with $8$ digits, which is the message’s [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $6.059$ [bits](entropy.llms.md#def-bit) rounded up to a whole number, plus one.
 
 > **NOTE:**
 >

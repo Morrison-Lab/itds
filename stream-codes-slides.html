@@ -328,7 +328,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 05:22:08 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 05:40:50 (PST)</p>
 </section><section class="slide level2"><p>A <a href="./huffman-codes.html#def-huffman-code">Huffman code</a> gives each value a whole number of <a href="./entropy.html#def-bit">bits</a>, so its <a href="./source-coding.html#def-expected-length">expected length</a> can exceed the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.</p>
 </section><section id="sec-arithmetic-coding" class="slide level2 scrollable" data-number="1"><h2>
 <span class="header-section-number">1</span> Arithmetic coding</h2>
@@ -388,7 +388,7 @@
 <span id="cb2-11"><a aria-label="11"></a><span class="co">#&gt; [1] "01110101"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The final slice has width <span class="math inline">\(0.015\)</span>, which is the product <span class="math inline">\(0.5 \times 0.2 \times 0.3 \times 0.5\)</span> of the probabilities of the four values. The codeword is <span class="math inline">\(01110101\)</span>, with <span class="math inline">\(8\)</span> digits, which is the message’s <a href="./entropy.html#def-surprisal">surprisal</a> of <span class="math inline">\(6.059\)</span> <a href="./entropy.html#def-bit">bits</a> rounded up to a whole number, plus one.</p>
+<p>The final slice has width <span class="math inline">\(0.015\)</span>, which is the product <span class="math inline">\(0.5 \times 0.2 \times 0.3 \times 0.5\)</span> of the probabilities of the four values. The codeword is <span class="math inline">\(01110101\)</span>, with <span class="math inline">\(8\)</span> digits, which is the message’s <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of <span class="math inline">\(6.059\)</span> <a href="./entropy.html#def-bit">bits</a> rounded up to a whole number, plus one.</p>
 </div>
 </section><section class="slide level2"><div id="lem-arithmetic-interval" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 1 (The intervals of an arithmetic code)</strong></span> In the <a href="#/def-arithmetic-code">arithmetic code</a> for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> copies of <span class="math inline">\(X\)</span>, the final slice of a message <span class="math inline">\(x = (x_1, \ldots, x_n)\)</span> has width <span class="math inline">\({\mathbb{p}\mathopen{}\left(x_1\right)\mathclose{}} \cdots {\mathbb{p}\mathopen{}\left(x_n\right)\mathclose{}}\)</span>, and the final slices of two different messages do not overlap.</p>

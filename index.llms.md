@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 05:22:08 (PST)
+Last modified: 2026-12-23 05:40:50 (PST)
 
 ## Welcome
 
@@ -12,7 +12,7 @@ Information theory quantifies uncertainty and information: how many [bits](entro
 
 These notes gather the information theory that data science courses use. They are new. The pages written so far are:
 
-- [Entropy and mutual information](entropy.llms.md): [surprisal](entropy.llms.md#def-surprisal), joint and [conditional entropy](entropy.llms.md#def-conditional-entropy), mutual information, and the [information gain](entropy.llms.md#def-information-gain) of decision trees
+- [Entropy and mutual information](entropy.llms.md): [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), joint and [conditional entropy](entropy.llms.md#def-conditional-entropy), mutual information, and the [information gain](entropy.llms.md#def-information-gain) of decision trees
 - [Source coding](source-coding.llms.md): the source coding [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem), and [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) as the cost of coding with a code built for the wrong source
 - [Typical sets and the asymptotic equipartition property](typical-sets.llms.md): why a long [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is almost always in a small [typical set](typical-sets.llms.md#def-typical-set), and why the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the shortest length per value for a [fixed-length code](typical-sets.llms.md#def-fixed-length-code) that rarely fails
 - [Huffman codes](huffman-codes.llms.md): [prefix codes](huffman-codes.llms.md#def-prefix-code), the [Huffman code](huffman-codes.llms.md#def-huffman-code) and its optimality, and its length within one [bit](entropy.llms.md#def-bit) of the entropy

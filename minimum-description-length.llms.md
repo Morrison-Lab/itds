@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 05:22:08 (PST)
+Last modified: 2026-12-23 05:40:50 (PST)
 
 A model that fits the data well gives the data a short [code](source-coding.llms.md#def-code), but a model that is itself long to describe costs [bits](entropy.llms.md#def-bit) of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.
 
@@ -22,13 +22,15 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 
 > **NOTE:**
 >
-> **Definition 1 (Two-part description length)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be data, and let $p_1, \ldots, p_m$ be models, each of which gives $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Let a [prefix code](huffman-codes.llms.md#def-prefix-code) on the models give each model $p_j$ a codeword of ${\ell\mathopen{}\left(p_j\right)\mathclose{}}$ [bits](entropy.llms.md#def-bit).
+> **Definition 1 (Two-part description length)**  
+>
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be data, and let $p_1, \ldots, p_m$ be models, each of which gives $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Let a [prefix code](huffman-codes.llms.md#def-prefix-code) on the models give each model $p_j$ a codeword of ${\ell\mathopen{}\left(p_j\right)\mathclose{}}$ [bits](entropy.llms.md#def-bit).
 >
 > The **two-part description length** of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ under a model $p_j$ is
 >
 > $${\ell\mathopen{}\left(p_j\right)\mathclose{}} + {\mathbb{s}_{p_j}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}. \tag{1}$$
 >
-> The first part is the length of the codeword that names the model. The second part is the [surprisal](entropy.llms.md#def-surprisal) $\log_2 \frac{1}{p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ under the model, which is the length in bits of a [code](source-coding.llms.md#def-code) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ built from the model.
+> The first part is the length of the codeword that names the model. The second part is the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) $\log_2 \frac{1}{p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ under the model, which is the length in bits of a [code](source-coding.llms.md#def-code) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ built from the model.
 
 > **NOTE:**
 >
@@ -82,7 +84,7 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 
 > **NOTE:**
 >
-> *Proof*. Every model has the first part $\ell_0$, so the models differ only in the second part ${\mathbb{s}_{p_j}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$. The [surprisal](entropy.llms.md#def-surprisal) $\log_2 \frac{1}{u}$ decreases as the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $u$ increases. So the second part is smallest for the model with the largest $p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, which is a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+> *Proof*. Every model has the first part $\ell_0$, so the models differ only in the second part ${\mathbb{s}_{p_j}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$. The [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) $\log_2 \frac{1}{u}$ decreases as the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $u$ increases. So the second part is smallest for the model with the largest $p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, which is a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
 
 > **NOTE:**
 >

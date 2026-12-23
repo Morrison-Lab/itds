@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 05:22:08 (PST)
+Last modified: 2026-12-23 05:40:50 (PST)
 
 ## 1 Codes
 
@@ -96,7 +96,7 @@ Last modified: 2026-12-23 05:22:08 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Where the theorem comes from). Shannon ([1948](#ref-shannon1948mathematical)) proved that no compression of the output of a source can beat its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy). Cover and Thomas ([2006, sec. 5.3](#ref-cover2006elements) to 5.5) prove each part of [Theorem 2](#thm-source-coding). For part 2, they give each value $x$ with $p(x) > 0$ the length $\ell(x) = \lceil -\log_2 p(x) \rceil$, its [surprisal](entropy.llms.md#def-surprisal) in [bits](entropy.llms.md#def-bit) rounded up; Kraft’s condition ([Cover and Thomas 2006, sec. 5.2](#ref-cover2006elements)) guarantees that there is a code with these lengths.
+> *Remark 2* (Where the theorem comes from). Shannon ([1948](#ref-shannon1948mathematical)) proved that no compression of the output of a source can beat its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy). Cover and Thomas ([2006, sec. 5.3](#ref-cover2006elements) to 5.5) prove each part of [Theorem 2](#thm-source-coding). For part 2, they give each value $x$ with $p(x) > 0$ the length $\ell(x) = \lceil -\log_2 p(x) \rceil$, its [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) in [bits](entropy.llms.md#def-bit) rounded up; Kraft’s condition ([Cover and Thomas 2006, sec. 5.2](#ref-cover2006elements)) guarantees that there is a code with these lengths.
 
 ## 3 Coding with the wrong distribution
 
