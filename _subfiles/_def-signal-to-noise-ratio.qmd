@@ -2,7 +2,7 @@
 #### Signal-to-noise ratio
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X, Y and Z are the input, the output and the noise of @def-gaussian-channel, P is the power limit, f and g are densities, and C is a capacity. -->
+<!-- letters: P is the power limit. No macro names them. -->
 
 The **signal-to-noise ratio** of a [Gaussian channel](#def-gaussian-channel) is
 its [power limit](#def-power-limit) $P$ divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$ of its [noise](#def-gaussian-channel):

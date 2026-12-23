@@ -4,7 +4,7 @@
 <!-- no-figure: the example computes one ratio twice -->
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X, Y and Z are the input, the output and the noise of @def-gaussian-channel, P is the power limit, f and g are densities, and C is a capacity. -->
+<!-- letters: P is the power limit. No macro names them. -->
 
 A [Gaussian channel](#def-gaussian-channel) with [power limit](#def-power-limit) $P = 12$ and [noise](#def-gaussian-channel) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar = 4$ has [signal-to-noise ratio](#def-signal-to-noise-ratio) $3$.
 Measure the voltages in units half as large.

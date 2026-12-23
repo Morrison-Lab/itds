@@ -2,7 +2,7 @@
 title: "Gaussian channels"
 home-summary: |
   how many [bits](entropy.qmd#def-bit) get through [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) noise,
-  and how much power each extra bit costs
+  and how much more power each extra bit needs
 format:
   html: default
   revealjs:

@@ -1,7 +1,7 @@
 :::{#sol-rounding-the-output}
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X, Y and Z are the input, the output and the noise of @def-gaussian-channel, P is the power limit, f and g are densities, and C is a capacity. -->
+<!-- letters: Z is the noise (the macro \noise is the error of a regression model). No macro names them. -->
 
 When the voltage is $1$,
 the sign is wrong
@@ -21,6 +21,6 @@ $$1 - h(0.159) \approx 0.37,$$ {#eq-sol-rounding-the-output-2}
 where $h$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
 
 The outputs before rounding carry about $0.49$ [bits](entropy.qmd#def-bit), by @exm-two-voltages-information,
-so about a quarter of the [information](#def-gaussian-channel-information) is lost with the sizes of the outputs.
+so about a quarter of the [information](#def-gaussian-channel-information) is lost by keeping only the sign.
 
 :::

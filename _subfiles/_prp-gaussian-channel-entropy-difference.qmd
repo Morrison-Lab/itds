@@ -2,7 +2,7 @@
 #### The information is the entropy of the output minus the entropy of the noise
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X, Y and Z are the input, the output and the noise of @def-gaussian-channel, P is the power limit, f and g are densities, and C is a capacity. -->
+<!-- letters: X is the input; Y the output; Z the noise (the macro \noise is the error of a regression model); m a cutoff; f the density of an input or output; g the density of the noise. No macro names them. -->
 
 Let $X$ be an [input](#def-gaussian-channel) of a [Gaussian channel](#def-gaussian-channel) that meets a [power limit](#def-power-limit), and $Y$ its output.
 The [information](#def-gaussian-channel-information) is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the output minus the entropy of the [noise](#def-gaussian-channel), in [bits](entropy.qmd#def-bit):
@@ -32,7 +32,8 @@ For the other, the [density](https://morrison-lab.github.io/pds/random-variables
 so it is never above the largest value of $g$,
 and $-\log_2 f_Y(Y)$ is never below some constant.
 It is not too large either.
-Choose $m$ so that $\abs{X}$ is at most $m$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1/2$.
+Choose $m$
+so that $\abs{X}$ is at most $m$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1/2$.
 The noise density $g$ falls
 as we move away from $0$,
 so

@@ -2,7 +2,7 @@
 #### Gaussian channel
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X, Y and Z are the input, the output and the noise of @def-gaussian-channel, P is the power limit, f and g are densities, and C is a capacity. -->
+<!-- letters: X is the input; Y the output; Z the noise (the macro \noise is the error of a regression model). No macro names them. -->
 
 A **Gaussian channel** adds [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) to a number.
 At each use, its output $Y$ is the sum of its [input](channel-capacity.qmd#def-channel) $X$ and the noise $Z$:

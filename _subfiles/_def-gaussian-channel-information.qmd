@@ -3,7 +3,7 @@
 
 <!-- local-definition-ok: the mutual information of @def-mutual-information needs two discrete variables, and the output here has a density -->
 <!-- check-literal-math-letters: ignore-file -->
-<!-- X, Y and Z are the input, the output and the noise of @def-gaussian-channel, P is the power limit, f and g are densities, and C is a capacity. -->
+<!-- letters: X is the input; Y the output; f the density of an input or output; g the density of the noise. No macro names them. -->
 
 Let $X$ be an [input](#def-gaussian-channel) of a [Gaussian channel](#def-gaussian-channel) and $Y$ its output.
 Let $g$ be the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [noise](#def-gaussian-channel).
