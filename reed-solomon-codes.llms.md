@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 15:06:33 (PST)
+Last modified: 2026-12-23 15:36:48 (PST)
 
 A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) recovers the message when fewer than $d / 2$ symbols are corrupted, where $d$ is its [minimum distance](error-correcting-codes.llms.md#def-hamming-distance). Past that point a received word can be near several codewords, and a decoder can return all of them as a list.
 
@@ -26,9 +26,7 @@ A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) re
 
 > **NOTE:**
 >
-> **Example 1 (A received word with two codewords nearby)**  
->
-> Take the [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) with $q = n = 5$ and $k = 2$ from [the small example](error-correcting-codes.llms.md#exm-reed-solomon), whose codewords are the values of the 25 lines $m_0 + m_1 t$ at the points $0, 1, 2, 3, 4$. Its [minimum distance](error-correcting-codes.llms.md#def-hamming-distance) is $4$, so every received word has at most one codeword within distance $1$. Within distance $2$ it can have more. The R chunk below lists the lines within distance $2$ of the received word $r = (1, 3, 1, 0, 4)$.
+> **Example 1 (A received word with two codewords nearby)** Take the [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) with $q = n = 5$ and $k = 2$ from [the small example](error-correcting-codes.llms.md#exm-reed-solomon), whose codewords are the values of the 25 lines $m_0 + m_1 t$ at the points $0, 1, 2, 3, 4$. Its [minimum distance](error-correcting-codes.llms.md#def-hamming-distance) is $4$, so every received word has at most one codeword within distance $1$. Within distance $2$ it can have more. The R chunk below lists the lines within distance $2$ of the received word $r = (1, 3, 1, 0, 4)$.
 >
 > Show code
 >
@@ -43,6 +41,56 @@ A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) re
 > ```
 >
 > Two lines are within distance $2$ of $r$, so this received word has a list of size 2 at distance $2$. A decoder that outputs one codeword must choose between them.
+>
+> [Figure 1](#fig-list-decoding-reed-solomon) draws the two lines and the received word.
+>
+> Show code
+>
+> ``` downlit
+> nearby <- lines[lines$distance <= 2, ]
+> old_par <- par(mar = c(4, 4, 3.5, 1), las = 1, xpd = NA)
+> plot(
+>   x = points,
+>   y = received,
+>   cex = 4.5,
+>   lwd = 2,
+>   ylim = c(-0.2, 4.2),
+>   xlim = c(-0.2, 4.2),
+>   bty = "l",
+>   xlab = "Position",
+>   ylab = "Symbol"
+> )
+> shifts <- c(-0.06, 0.06)
+> colors <- c("#D55E00", "#0072B2")
+> marks <- c(17, 15)
+> for (i in 1:2) {
+>   symbols_sent <- codeword(nearby$m0[i], nearby$m1[i])
+>   points(
+>     x = points + shifts[i],
+>     y = symbols_sent,
+>     pch = marks[i],
+>     cex = 1.4,
+>     col = colors[i]
+>   )
+> }
+> legend(
+>   x = "top",
+>   inset = c(0, -0.2),
+>   horiz = TRUE,
+>   bty = "n",
+>   pch = c(1, marks),
+>   pt.cex = c(2, 1.4, 1.4),
+>   col = c("black", colors),
+>   legend = c("received", paste0(nearby$m0, " + ", nearby$m1, "t"))
+> )
+> par(old_par)
+> ```
+>
+> [![Chart of a symbol from 0 to 4 at each of five positions, 0 to 4. Open circles mark the received word 1, 3, 1, 0, 4. Orange triangles mark the codeword 1, 3, 0, 2, 4, inside the circles at positions 0, 1 and 4. Blue squares mark the codeword 3, 2, 1, 0, 4, inside them at 2, 3 and 4.](reed-solomon-codes_files/figure-html/list-decoding-reed-solomon-figure-1.svg)](reed-solomon-codes_files/figure-html/list-decoding-reed-solomon-figure-1.svg "Figure 1: The received word and the two codewords within distance 2 of it.")
+>
+> Figure 1: The received word and the two codewords within [distance](error-correcting-codes.llms.md#def-hamming-distance) $2$ of it.
+>
+> Each codeword agrees with the received word at three of the five positions.
 
 > **NOTE:**
 >

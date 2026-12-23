@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 15:06:33 (PST)
+Last modified: 2026-12-23 15:36:48 (PST)
 
 A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mutual information](mutual-information.llms.md#def-mutual-information) says exactly how much the ciphertext can reveal, and so how much key a cipher needs.
 
@@ -86,9 +86,7 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 
 > **NOTE:**
 >
-> **Example 2 (The key of a one-time pad is as long as the message)**  
->
-> The R chunk below computes the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the message and of the key of [Example 1](#exm-perfect-secrecy).
+> **Example 2 (The key of a one-time pad is as long as the message)** The R chunk below computes the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the message and of the key of [Example 1](#exm-perfect-secrecy).
 >
 > Show code
 >
@@ -103,6 +101,47 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 > ```
 >
 > The message has $1.846$ [bits](entropy.llms.md#def-bit) of entropy, and the key has $2$ bits, so the key’s entropy is at least the message’s, as [Theorem 1](#thm-perfect-secrecy-key-entropy) requires. A key with fewer than $1.846$ bits of entropy could not give this message [perfect secrecy](#def-perfect-secrecy).
+>
+> [Figure 1](#fig-perfect-secrecy-key-entropy) shows what an eavesdropper learns from the ciphertext $0$ with two keys. The short key is one fair binary digit, used for both digits of the message.
+>
+> Show code
+>
+> ``` downlit
+> after_ciphertext <- function(keys) {
+>   could_send <- vapply(0:3, function(m) mean(bitwXor(m, keys) == 0), numeric(1))
+>   joint_prob <- prior * could_send
+>   joint_prob / sum(joint_prob)
+> }
+> beliefs <- rbind(
+>   before = prior,
+>   two_digit_key = after_ciphertext(keys = 0:3),
+>   one_digit_key = after_ciphertext(keys = c(0, 3))
+> )
+> bar_colors <- c("gray70", "#0072B2", "#D55E00")
+> old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+> barplot(
+>   height = beliefs,
+>   beside = TRUE,
+>   names.arg = 0:3,
+>   col = bar_colors,
+>   ylim = c(0, 1),
+>   xlab = "Message",
+>   ylab = "Probability"
+> )
+> legend(
+>   x = "topright",
+>   bty = "n",
+>   fill = bar_colors,
+>   legend = c("before", "after, two-digit key", "after, one-digit key")
+> )
+> par(old_par)
+> ```
+>
+> [![Grouped bars for the four messages 0, 1, 2 and 3. Before the ciphertext is seen, their probabilities are 0.4, 0.3, 0.2 and 0.1. With the two-digit key they stay the same after it is seen. With the one-digit key they become 0.8, 0, 0 and 0.2.](perfect-secrecy_files/figure-html/perfect-secrecy-key-entropy-figure-1.svg)](perfect-secrecy_files/figure-html/perfect-secrecy-key-entropy-figure-1.svg "Figure 1: The probability of each message before and after the ciphertext 0 is seen.")
+>
+> Figure 1: The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each message before and after the ciphertext $0$ is seen.
+>
+> With the short key, two of the messages can no longer be the one that was sent.
 
 > **NOTE:**
 >

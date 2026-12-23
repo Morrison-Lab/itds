@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 15:06:33 (PST)
+Last modified: 2026-12-23 15:36:48 (PST)
 
 Photos, songs, and videos are stored as copies that are close to the original, not equal to it. A copy without mistakes needs at least the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), as the [source coding theorem](source-coding.llms.md#thm-source-coding) shows. Rough copies need fewer [bits](entropy.llms.md#def-bit), and [mutual information](mutual-information.llms.md#def-mutual-information) says how many.
 

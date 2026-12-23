@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 15:06:33 (PST)
+Last modified: 2026-12-23 15:36:48 (PST)
 
 ## 1 Codes
 
@@ -147,9 +147,7 @@ Last modified: 2026-12-23 15:06:33 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Cross-entropy, entropy and divergence for a uniform code)**  
->
-> Let $p = (1/2, 1/4, 1/4)$ be the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a three-valued [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), and let $q = (1/3, 1/3, 1/3)$ assign $1/3$ to each of the three values. The chunk computes the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy), the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [bits](entropy.llms.md#def-bit).
+> **Example 2 (Cross-entropy, entropy and divergence for a uniform code)** Let $p = (1/2, 1/4, 1/4)$ be the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a three-valued [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), and let $q = (1/3, 1/3, 1/3)$ assign $1/3$ to each of the three values. The chunk computes the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy), the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [bits](entropy.llms.md#def-bit).
 >
 > Show code
 >
@@ -169,6 +167,39 @@ Last modified: 2026-12-23 15:06:33 (PST)
 > ```
 >
 > The cross-entropy is ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = 1.585$ bits. The entropy is ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}} = 1.5$ bits, and the divergence is ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0.085$ bits. They satisfy [Theorem 4](#thm-cross-entropy-decomposition): 1.5 + 0.085 = 1.585.
+>
+> In [Figure 1](#fig-cross-entropy-decomposition), the first value gets any [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and the rest is split equally between the other two.
+>
+> Show code
+>
+> ``` downlit
+> first_prob <- seq(0.02, 0.98, by = 0.005)
+> mean_bits <- function(first) {
+>   -p[1] * log2(first) - sum(p[2:3]) * log2((1 - first) / 2)
+> }
+> old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+> plot(
+>   x = first_prob,
+>   y = mean_bits(first_prob),
+>   type = "l",
+>   lwd = 2.5,
+>   col = "#0072B2",
+>   ylim = c(0, 4),
+>   bty = "l",
+>   xlab = "Probability assigned to the first value",
+>   ylab = "Bits per value"
+> )
+> abline(h = shannon_entropy, lty = 2, lwd = 2, col = "gray40")
+> text(x = 0.02, y = shannon_entropy, labels = "entropy", adj = c(0, 1.6))
+> points(x = 1 / 3, y = cross_entropy, pch = 19, cex = 1.3, col = "#D55E00")
+> par(old_par)
+> ```
+>
+> [![Line chart of cross-entropy in bits against the probability assigned to the first value, from 0.02 to 0.98. The curve is a valley. It touches a dashed horizontal line, the entropy of 1.5 bits, at one half. A dot at one third is a little above the line, at 1.585 bits.](source-coding_files/figure-html/cross-entropy-decomposition-figure-1.svg)](source-coding_files/figure-html/cross-entropy-decomposition-figure-1.svg "Figure 1: The cross-entropy for each choice of the first probability (solid), with a dot at the uniform choice.")
+>
+> Figure 1: The [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) for each choice of the first [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) (solid), with a dot at the uniform choice.
+>
+> The height of the curve above the dashed line is the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), which is $0$ only when the assigned [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) are the true ones.
 
 > **NOTE:**
 >

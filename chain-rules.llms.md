@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 15:06:33 (PST)
+Last modified: 2026-12-23 15:36:48 (PST)
 
 The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the entropy of a pair of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable). The same [argument](https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument) extends to longer lists of variables and to [mutual information](mutual-information.llms.md#def-mutual-information).
 
@@ -342,9 +342,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
-> **Example 7 (Each extra noisy copy loses information)**  
->
-> For the chain $X_1 \to X_2 \to X_3$ in [Example 6](#exm-markov-chain-noisy-copies), the chunk computes the [mutual information](mutual-information.llms.md#def-mutual-information) of $X_1$ with $X_2$ and with $X_3$, in [bits](entropy.llms.md#def-bit). Each variable is a fair coin. The variable $X_3$ differs from $X_1$ when exactly one of the two copies flips, which has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2 \times 0.2 \times 0.8 = 0.32$.
+> **Example 7 (Each extra noisy copy loses information)** For the chain $X_1 \to X_2 \to X_3$ in [Example 6](#exm-markov-chain-noisy-copies), the chunk computes the [mutual information](mutual-information.llms.md#def-mutual-information) of $X_1$ with $X_2$ and with $X_3$, in [bits](entropy.llms.md#def-bit). Each variable is a fair coin. The variable $X_3$ differs from $X_1$ when exactly one of the two copies flips, which has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2 \times 0.2 \times 0.8 = 0.32$.
 >
 > Show code
 >
@@ -358,6 +356,32 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 > ```
 >
 > Here ${\mathbb{I}\mathopen{}\left(X_1 ; X_3\right)\mathclose{}} = 0.096$ bits is below ${\mathbb{I}\mathopen{}\left(X_1 ; X_2\right)\mathclose{}} = 0.278$ bits ([Theorem 5](#thm-data-processing-inequality)).
+>
+> [Figure 1](#fig-data-processing-inequality-noisy-copies) continues the chain to ten copies.
+>
+> Show code
+>
+> ``` downlit
+> n_copies <- 0:10
+> differs_prob <- (1 - (1 - 2 * 0.2)^n_copies) / 2
+> bits_left <- c(1, 1 - h_coin(flip = differs_prob[-1]))
+> old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+> barplot(
+>   height = bits_left,
+>   names.arg = n_copies,
+>   col = "#0072B2",
+>   ylim = c(0, 1),
+>   xlab = "Number of noisy copies in a row",
+>   ylab = "Bits about the first variable"
+> )
+> par(old_par)
+> ```
+>
+> [![Bar chart of bits about the first variable against the number of noisy copies, from 0 to 10. The bars fall quickly: 1 bit with no copy, 0.278 after one, 0.096 after two, 0.034 after three, and almost nothing after five.](chain-rules_files/figure-html/data-processing-inequality-noisy-copies-figure-1.svg)](chain-rules_files/figure-html/data-processing-inequality-noisy-copies-figure-1.svg "Figure 1: The mutual information of the first variable with the last one in a chain of noisy copies.")
+>
+> Figure 1: The [mutual information](mutual-information.llms.md#def-mutual-information) of the first variable with the last one in a chain of noisy copies.
+>
+> Each copy keeps less than $0.36$ of the [bits](entropy.llms.md#def-bit) before it. By [Theorem 5](#thm-data-processing-inequality), no later copy can have more.
 
 # 2 Stationary sequences
 

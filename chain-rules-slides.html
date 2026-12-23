@@ -7,7 +7,10 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Information Theory for Data Science – Chain rules and stationary sequences</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -330,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 15:06:33 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 15:36:48 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule for entropy</a> splits the entropy of a pair of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>. The same <a href="https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument">argument</a> extends to longer lists of variables and to <a href="./mutual-information.html#def-mutual-information">mutual information</a>.</p>
 </section><section><section id="sec-chain-rules" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Chain rules</h1>
@@ -593,9 +596,7 @@
 <p>Since <a href="./mutual-information.html#thm-mutual-information-symmetric">mutual information is symmetric</a>, <span class="math inline">\({\mathbb{I}\mathopen{}\left(Y ; X\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}\)</span> and <span class="math inline">\({\mathbb{I}\mathopen{}\left(Z ; X\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Z\right)\mathclose{}}\)</span>, so <span class="math inline">\({\mathbb{I}\mathopen{}\left(X ; Z\right)\mathclose{}} \le {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-data-processing-inequality-noisy-copies" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Each extra noisy copy loses information)</strong></span> &nbsp;</p>
-<!-- no-figure: the example reports a handful of numbers, with nothing to plot -->
-<p>For the chain <span class="math inline">\(X_1 \to X_2 \to X_3\)</span> in <a href="#/exm-markov-chain-noisy-copies" class="quarto-xref">Example&nbsp;6</a>, the chunk computes the <a href="./mutual-information.html#def-mutual-information">mutual information</a> of <span class="math inline">\(X_1\)</span> with <span class="math inline">\(X_2\)</span> and with <span class="math inline">\(X_3\)</span>, in <a href="./entropy.html#def-bit">bits</a>. Each variable is a fair coin. The variable <span class="math inline">\(X_3\)</span> differs from <span class="math inline">\(X_1\)</span> when exactly one of the two copies flips, which has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(2 \times 0.2 \times 0.8 = 0.32\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 7 (Each extra noisy copy loses information)</strong></span> For the chain <span class="math inline">\(X_1 \to X_2 \to X_3\)</span> in <a href="#/exm-markov-chain-noisy-copies" class="quarto-xref">Example&nbsp;6</a>, the chunk computes the <a href="./mutual-information.html#def-mutual-information">mutual information</a> of <span class="math inline">\(X_1\)</span> with <span class="math inline">\(X_2\)</span> and with <span class="math inline">\(X_3\)</span>, in <a href="./entropy.html#def-bit">bits</a>. Each variable is a fair coin. The variable <span class="math inline">\(X_3\)</span> differs from <span class="math inline">\(X_1\)</span> when exactly one of the two copies flips, which has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(2 \times 0.2 \times 0.8 = 0.32\)</span>.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>h_coin <span class="ot">&lt;-</span> <span class="cf">function</span>(flip) <span class="sc">-</span>flip <span class="sc">*</span> <span class="fu">log2</span>(flip) <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> flip) <span class="sc">*</span> <span class="fu">log2</span>(<span class="dv">1</span> <span class="sc">-</span> flip)</span>
 <span id="cb7-2"><a aria-label="2"></a>i_x1_x2 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">h_coin</span>(<span class="at">flip =</span> <span class="fl">0.2</span>)</span>
@@ -606,6 +607,36 @@
 </details>
 </div>
 <p>Here <span class="math inline">\({\mathbb{I}\mathopen{}\left(X_1 ; X_3\right)\mathclose{}} = 0.096\)</span> bits is below <span class="math inline">\({\mathbb{I}\mathopen{}\left(X_1 ; X_2\right)\mathclose{}} = 0.278\)</span> bits (<a href="#/thm-data-processing-inequality" class="quarto-xref">Theorem&nbsp;5</a>).</p>
+<p><a href="#/fig-data-processing-inequality-noisy-copies" class="quarto-xref">Figure&nbsp;1</a> continues the chain to ten copies.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>n_copies <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb8-2"><a aria-label="2"></a>differs_prob <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.2</span>)<span class="sc">^</span>n_copies) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb8-3"><a aria-label="3"></a>bits_left <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span> <span class="sc">-</span> <span class="fu">h_coin</span>(<span class="at">flip =</span> differs_prob[<span class="sc">-</span><span class="dv">1</span>]))</span>
+<span id="cb8-4"><a aria-label="4"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb8-5"><a aria-label="5"></a><span class="fu">barplot</span>(</span>
+<span id="cb8-6"><a aria-label="6"></a>  <span class="at">height =</span> bits_left,</span>
+<span id="cb8-7"><a aria-label="7"></a>  <span class="at">names.arg =</span> n_copies,</span>
+<span id="cb8-8"><a aria-label="8"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb8-9"><a aria-label="9"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb8-10"><a aria-label="10"></a>  <span class="at">xlab =</span> <span class="st">"Number of noisy copies in a row"</span>,</span>
+<span id="cb8-11"><a aria-label="11"></a>  <span class="at">ylab =</span> <span class="st">"Bits about the first variable"</span></span>
+<span id="cb8-12"><a aria-label="12"></a>)</span>
+<span id="cb8-13"><a aria-label="13"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-data-processing-inequality-noisy-copies" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-data-processing-inequality-noisy-copies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The <a href="./mutual-information.html#def-mutual-information">mutual information</a> of the first variable with the last one in a chain of noisy copies.
+</figcaption><div aria-describedby="fig-data-processing-inequality-noisy-copies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="chain-rules_files/figure-html/data-processing-inequality-noisy-copies-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The mutual information of the first variable with the last one in a chain of noisy copies."><img data-src="chain-rules_files/figure-html/data-processing-inequality-noisy-copies-figure-1.svg" alt="Bar chart of bits about the first variable against the number of noisy copies, from 0 to 10. The bars fall quickly: 1 bit with no copy, 0.278 after one, 0.096 after two, 0.034 after three, and almost nothing after five." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>Each copy keeps less than <span class="math inline">\(0.36\)</span> of the <a href="./entropy.html#def-bit">bits</a> before it. By <a href="#/thm-data-processing-inequality" class="quarto-xref">Theorem&nbsp;5</a>, no later copy can have more.</p>
 </div>
 </section></section><section><section id="sec-stationary-sequences" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Stationary sequences</h1>
@@ -1677,7 +1708,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 </body></html>
