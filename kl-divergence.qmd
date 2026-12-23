@@ -35,6 +35,14 @@ and shows that the model a [maximum likelihood estimate](https://morrison-lab.gi
 
 {{< include ids/_subfiles/_rem-maximum-likelihood-kl-divergence-loss.qmd >}}
 
+## Evidence for the true model {#sec-data-favor-the-true-model}
+
+{{< include ids/_subfiles/_thm-data-favor-the-true-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-data-favor-the-true-model.qmd >}}
+
 ## Exercises {#sec-kl-divergence-exercises}
 
 {{< include ids/_subfiles/_exr-two-models-four-flips.qmd >}}
@@ -42,6 +50,14 @@ and shows that the model a [maximum likelihood estimate](https://morrison-lab.gi
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_sol-two-models-four-flips.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-flips-for-ten-bits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-flips-for-ten-bits.qmd >}}
 
 ## References {.unnumbered}
 
