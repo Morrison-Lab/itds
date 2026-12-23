@@ -1,0 +1,19 @@
+::: {#exm-huffman-code-drinks}
+#### Two merges for three drinks
+
+<!-- no-figure: the later example draws a tree -->
+
+Tea, coffee, and cocoa have [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.7$, $0.2$, and $0.1$.
+The construction of a [Huffman code](#def-huffman-code) takes two steps:
+
+1. Coffee and cocoa carry the smallest numbers.
+   Their new parent carries $0.2 + 0.1 = 0.3$.
+2. The parent and tea are the two nodes left.
+   The last node carries $0.3 + 0.7 = 1$.
+
+Label the edges to tea and to coffee $0$,
+and the edges to the parent and to cocoa $1$.
+The [codewords](source-coding.qmd#def-code) are $0$ for tea, $10$ for coffee, and $11$ for cocoa,
+as in the [code for three drinks](source-coding.qmd#exm-code).
+
+:::

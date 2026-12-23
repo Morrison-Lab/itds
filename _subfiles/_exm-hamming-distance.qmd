@@ -1,0 +1,65 @@
+::: {#exm-hamming-distance}
+#### Distances between four codewords
+
+In @exm-block-code, the [codewords](#def-block-code) $0011$ and $1100$ differ in every position,
+so their [Hamming distance](#def-hamming-distance) is $4$.
+The codewords $0000$ and $0011$ differ in two positions.
+@fig-hamming-distance draws all six [distances](#def-hamming-distance).
+The smallest is $2$,
+so the [minimum distance](#def-hamming-distance) is $2$.
+
+::: {#fig-hamming-distance}
+
+```{r}
+#| label: hamming-distance-figure
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Square with one of the codewords 0000, 0011, 1111 and 1100 at each
+#|   corner. Each of the four sides is labeled 2, and each of the two dashed
+#|   diagonals is labeled 4.
+corners <- data.frame(
+  word = c("0000", "0011", "1111", "1100"),
+  x = c(0, 1, 1, 0),
+  y = c(0, 0, 1, 1)
+)
+old_par <- par(mar = c(1, 1, 1, 1))
+plot(
+  x = NULL,
+  xlim = c(-0.6, 1.6),
+  ylim = c(-0.15, 1.15),
+  axes = FALSE,
+  ann = FALSE
+)
+polygon(x = corners$x, y = corners$y, lwd = 2.5, border = "#0072B2")
+segments(
+  x0 = c(0, 0),
+  y0 = c(0, 1),
+  x1 = c(1, 1),
+  y1 = c(1, 0),
+  lty = 2,
+  lwd = 2.5,
+  col = "#D55E00"
+)
+points(x = corners$x, y = corners$y, pch = 19, cex = 1.6)
+text(
+  x = corners$x,
+  y = corners$y,
+  labels = corners$word,
+  pos = c(2, 4, 4, 2),
+  offset = 0.8,
+  font = 2
+)
+side_x <- c(0.5, 1.04, 0.5, -0.04)
+side_y <- c(-0.06, 0.5, 1.06, 0.5)
+text(x = side_x, y = side_y, labels = 2, col = "#0072B2")
+text(x = c(0.3, 0.3), y = c(0.22, 0.78), labels = 4, col = "#B34700")
+par(old_par)
+```
+
+The [Hamming distance](#def-hamming-distance) between each two of the four [codewords](#def-block-code).
+:::
+
+:::

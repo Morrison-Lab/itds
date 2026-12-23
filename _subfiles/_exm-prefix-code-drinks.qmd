@@ -1,0 +1,12 @@
+::: {#exm-prefix-code-drinks}
+#### Three codewords
+
+<!-- no-figure: the example is three codewords -->
+
+The [code for three drinks](source-coding.qmd#exm-code) has the [codewords](source-coding.qmd#def-code) $0$, $10$, and $11$.
+It is a [prefix code](#def-prefix-code):
+the two longer codewords do not start with $0$,
+and neither of them is the beginning of the other.
+A decoder that has read $10$ knows at once that the drink is coffee.
+
+:::

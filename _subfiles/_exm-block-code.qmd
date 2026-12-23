@@ -1,0 +1,23 @@
+::: {#exm-block-code}
+#### Sending each digit twice
+
+<!-- no-figure: the example is a table -->
+
+Send each of two binary digits twice, as in @tbl-block-code.
+
+::: {#tbl-block-code}
+
+| Message | [Codeword](#def-block-code) |
+|:--|:--|
+| 00 | 0000 |
+| 01 | 0011 |
+| 10 | 1100 |
+| 11 | 1111 |
+
+The four messages and their [codewords](#def-block-code).
+:::
+
+The [block code](#def-block-code) has message length $2$ and [block length](#def-block-code) $4$,
+so its [rate](channel-capacity.qmd#def-code-rate) is $2/4 = 1/2$.
+
+:::
