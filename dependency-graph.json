@@ -57,6 +57,10 @@
      "title": "Random codes"
     },
     {
+     "page": "gaussian-channel",
+     "title": "Gaussian channels"
+    },
+    {
      "page": "error-correcting-codes",
      "title": "Error-correcting codes"
     },
@@ -998,6 +1002,76 @@
    "div": "thm-fano-observations",
    "kind": "thm",
    "title": "Few observations cannot tell many similar distributions apart",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/gaussian-channel#def-gaussian-channel",
+   "site": "ids",
+   "page": "gaussian-channel",
+   "div": "def-gaussian-channel",
+   "kind": "def",
+   "title": "Gaussian channel",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/gaussian-channel#def-gaussian-channel-capacity",
+   "site": "ids",
+   "page": "gaussian-channel",
+   "div": "def-gaussian-channel-capacity",
+   "kind": "def",
+   "title": "Capacity of a Gaussian channel",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/gaussian-channel#def-gaussian-channel-information",
+   "site": "ids",
+   "page": "gaussian-channel",
+   "div": "def-gaussian-channel-information",
+   "kind": "def",
+   "title": "Information through a Gaussian channel",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/gaussian-channel#def-power-limit",
+   "site": "ids",
+   "page": "gaussian-channel",
+   "div": "def-power-limit",
+   "kind": "def",
+   "title": "Power limit",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/gaussian-channel#def-signal-to-noise-ratio",
+   "site": "ids",
+   "page": "gaussian-channel",
+   "div": "def-signal-to-noise-ratio",
+   "kind": "def",
+   "title": "Signal-to-noise ratio",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "site": "ids",
+   "page": "gaussian-channel",
+   "div": "prp-gaussian-channel-entropy-difference",
+   "kind": "prp",
+   "title": "The information is the entropy of the output minus the entropy of the noise",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "site": "ids",
+   "page": "gaussian-channel",
+   "div": "thm-gaussian-channel-capacity",
+   "kind": "thm",
+   "title": "The capacity grows with the logarithm of the signal-to-noise ratio",
    "external": false,
    "position": 6
   },
@@ -2562,6 +2636,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power"
   },
   {
+   "id": "mds/algebra-basics#def-power-exponent",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-power-exponent",
+   "kind": "def",
+   "title": "power exponent",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent"
+  },
+  {
    "id": "mds/algebra-basics#def-square",
    "site": "mds",
    "page": "algebra-basics",
@@ -3620,6 +3704,16 @@
    "title": "score",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-score"
+  },
+  {
+   "id": "sds/model-validation#def-noise",
+   "site": "sds",
+   "page": "model-validation",
+   "div": "def-noise",
+   "kind": "def",
+   "title": "noise",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-noise"
   },
   {
    "id": "sds/nonparametric-models#def-empirical-distribution",
@@ -5608,6 +5702,226 @@
   [
    "ids/fano-inequality#thm-fano-observations",
    "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel",
+   "sds/model-validation#def-noise"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-capacity",
+   "ids/channel-capacity#def-channel-capacity"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-capacity",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-capacity",
+   "ids/gaussian-channel#def-gaussian-channel"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-capacity",
+   "ids/gaussian-channel#def-gaussian-channel-information"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-capacity",
+   "ids/gaussian-channel#def-power-limit"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-capacity",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-capacity",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-information",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-information",
+   "ids/gaussian-channel#def-gaussian-channel"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-information",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-information",
+   "ids/random-codes#prp-mean-information-density"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-information",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-information",
+   "mds/algebra-sums#def-quotient"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-information",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-information",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/gaussian-channel#def-gaussian-channel-information",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/gaussian-channel#def-power-limit",
+   "ids/gaussian-channel#def-gaussian-channel"
+  ],
+  [
+   "ids/gaussian-channel#def-power-limit",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/gaussian-channel#def-power-limit",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/gaussian-channel#def-signal-to-noise-ratio",
+   "ids/gaussian-channel#def-gaussian-channel"
+  ],
+  [
+   "ids/gaussian-channel#def-signal-to-noise-ratio",
+   "ids/gaussian-channel#def-power-limit"
+  ],
+  [
+   "ids/gaussian-channel#def-signal-to-noise-ratio",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "ids/gaussian-channel#def-gaussian-channel"
+  ],
+  [
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "ids/gaussian-channel#def-gaussian-channel-information"
+  ],
+  [
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "ids/gaussian-channel#def-power-limit"
+  ],
+  [
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "mds/algebra-sums#def-quotient"
+  ],
+  [
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "ids/gaussian-channel#def-gaussian-channel"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "ids/gaussian-channel#def-gaussian-channel-capacity"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "ids/gaussian-channel#def-power-limit"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "ids/gaussian-channel#def-signal-to-noise-ratio"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "ids/gaussian-channel#prp-gaussian-channel-entropy-difference"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "ids/maximum-entropy#thm-normal-maximum-entropy"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "mds/calculus-integration#def-riemann-integral"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/gaussian-channel#thm-gaussian-channel-capacity",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "ids/huffman-codes#def-huffman-code",
