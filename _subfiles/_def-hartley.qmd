@@ -2,23 +2,19 @@
 #### Hartley (ban, dit)
 
 A **hartley** (symbol Hart) [@iec80000132008], also called a **ban** or a **dit** (decimal digit), is the unit of information
-when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [surprisal](#def-surprisal),
+when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal),
 and in every quantity built from it, has base $10$.
 
-One hartley is the surprisal of a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/10$:
-for a value $x$ of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$,
+For a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $\rvar$ of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $\Rvar$,
+with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\P(\Rvar = \rvar)$,
+the surprisal in hartleys is
 
-$$
-\begin{aligned}
-\surprisalf{x} = 1 \text{ hartley}
-&\iff \log_{10} \rarityf{x} = 1\\
-&\iff \rarityf{x} = 10\\
-&\iff \P(X=x) = \tfrac{1}{10}.
-\end{aligned}
-$$ {#eq-hartley}
+$$\surprisalf{\rvar} = -\log_{10} \P(\Rvar = \rvar).$$ {#eq-hartley}
+
+By @prp-surprisal-one-unit, one hartley is the surprisal of a value with probability $1/10$.
 
 In words, a hartley is the surprisal of the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) of one trial
 whose ten [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) are equally likely,
-such as one decimal digit drawn [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform).
+such as one decimal digit drawn [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set).
 
 :::

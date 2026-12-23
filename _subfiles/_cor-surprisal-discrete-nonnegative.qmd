@@ -16,9 +16,8 @@ $$\surprisalf{x} \ge 0.$$ {#eq-surprisal-discrete-nonnegative}
 Since $0 < \P(X=x) \le 1$,
 the [rarity](#def-rarity) $\rarityf{x} = 1 / \P(X=x)$ is at least $1$,
 with equality exactly when $\P(X=x) = 1$.
-The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is increasing,
-and $\logf{1} = 0$,
-so by the definition of [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal),
-$\surprisalf{x} = \logf{\rarityf{x}} \ge 0$.
+The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is increasing, and it is zero at one.
+So by @thm-surprisal-log-rarity,
+the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) is $\surprisalf{x} = \logf{\rarityf{x}} \ge 0$.
 
 :::

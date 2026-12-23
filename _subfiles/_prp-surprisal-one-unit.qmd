@@ -1,0 +1,30 @@
+:::{#prp-surprisal-one-unit}
+#### Surprisal is 1 exactly when the probability is one over the base
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- The letter b is the base of a logarithm, which has no macro. -->
+
+Let $\Rvar$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv),
+and let $\rvar$ be a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $\Rvar$ with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\P(\Rvar = \rvar)$.
+Let the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) have a base $b$ greater than $1$.
+Then the surprisal of $\rvar$ is $1$ exactly when $\rvar$ has probability $1/b$:
+
+$$\paren{\surprisalf{\rvar} = 1} \iff \paren{\P(\Rvar = \rvar) = \frac{1}{b}}.$$ {#eq-prp-surprisal-one-unit}
+
+:::
+
+::: proof
+
+$$
+\begin{aligned}
+\paren{\surprisalf{\rvar} = 1}
+&\iff \paren{\log_b \rarityf{\rvar} = 1} && \text{(surprisal is the logarithm of the rarity)} \\
+&\iff \paren{\rarityf{\rvar} = b} && \text{(definition of the logarithm)} \\
+&\iff \paren{\P(\Rvar = \rvar) = \frac{1}{b}}. && \text{(definition of rarity)}
+\end{aligned}
+$$ {#eq-prp-surprisal-one-unit-proof}
+
+The first line is @thm-surprisal-log-rarity,
+and the last holds because [rarity](#def-rarity) is one over the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+
+:::

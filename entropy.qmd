@@ -44,6 +44,14 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_prp-surprisal-one-unit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-surprisal-one-unit.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_def-bit.qmd >}}
 
 {{< slidebreak >}}
