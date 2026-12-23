@@ -1,0 +1,60 @@
+:::{#exm-gaussian-channel}
+#### Two voltages in noise
+
+A wire carries a [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digit as one of two voltages.
+The digit $1$ is sent as the voltage $1$,
+and the digit $0$ as the voltage $-1$.
+The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the voltage is always $1$,
+so a [power limit](#def-power-limit) of $1$ allows both.
+The wire adds [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [noise](#def-gaussian-channel) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar = 1$.
+@fig-gaussian-channel shows the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the output for each voltage, and overall.
+
+::: {#fig-gaussian-channel}
+
+```{r}
+#| label: gaussian-channel
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   Three density curves against the output, from minus 5 to 5. A blue dashed
+#|   bell is centered at minus 1, and an orange dotted bell is centered at 1.
+#|   The two bells overlap a great deal. A black solid curve, the average of
+#|   the two bells, is lower and wider, with a flat top around 0.
+outputs <- seq(-5, 5, length.out = 1001)
+given_low <- dnorm(outputs, mean = -1)
+given_high <- dnorm(outputs, mean = 1)
+overall <- (given_low + given_high) / 2
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = outputs,
+  y = overall,
+  type = "l",
+  lwd = 2.5,
+  ylim = c(0, 0.5),
+  bty = "l",
+  xlab = "Output",
+  ylab = "Density"
+)
+lines(x = outputs, y = given_low, lwd = 2, lty = 2, col = "#0072B2")
+lines(x = outputs, y = given_high, lwd = 2, lty = 3, col = "#D55E00")
+legend(
+  x = "topright",
+  bty = "n",
+  lwd = 2,
+  lty = c(2, 3, 1),
+  col = c("#0072B2", "#D55E00", "black"),
+  legend = c("input -1", "input 1", "overall")
+)
+par(old_par)
+```
+
+The [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the output for each voltage,
+and the overall density.
+:::
+
+The two bells overlap,
+so an output near $0$ says little about the digit.
+
+:::

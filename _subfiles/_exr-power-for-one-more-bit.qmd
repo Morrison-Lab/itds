@@ -1,0 +1,11 @@
+:::{#exr-power-for-one-more-bit}
+#### The power for one more bit
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and Z are the input, the output and the noise of @def-gaussian-channel, P is the power limit, f and g are densities, and C is a capacity. -->
+
+A [Gaussian channel](#def-gaussian-channel) has [noise](#def-gaussian-channel) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$ and a [power limit](#def-power-limit) of $P$.
+
+Find the power limit that raises its [capacity](#def-gaussian-channel-capacity) by one [bit](entropy.qmd#def-bit) per use, in terms of $P$.
+
+:::

@@ -1,0 +1,66 @@
+:::{#thm-gaussian-channel-capacity}
+#### The capacity grows with the logarithm of the signal-to-noise ratio
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and Z are the input, the output and the noise of @def-gaussian-channel, P is the power limit, f and g are densities, and C is a capacity. -->
+
+The [capacity of a Gaussian channel](#def-gaussian-channel-capacity) depends only on its [signal-to-noise ratio](#def-signal-to-noise-ratio) $P / \varpar$:
+
+$$C = \frac{1}{2} \log_2 \paren{1 + \frac{P}{\varpar}}.$$ {#eq-gaussian-channel-capacity-formula}
+
+A [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [input](#def-gaussian-channel) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $P$ reaches it.
+
+:::
+
+::: proof
+
+**No [input](#def-gaussian-channel) does better.**
+Let $X$ meet the [power limit](#def-power-limit).
+The input and the [noise](#def-gaussian-channel) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so their [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) add:
+
+$$
+\ba
+\Var{Y} &= \Var{X} + \varpar \\
+&\le \E{X^2} + \varpar \\
+&\le P + \varpar.
+\ea
+$$ {#eq-gaussian-channel-capacity-variance}
+
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$ is finite,
+as the proof of @prp-gaussian-channel-entropy-difference shows.
+Among [densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) with a given variance and a finite entropy, [the Gaussian one has the largest entropy](maximum-entropy.qmd#thm-normal-maximum-entropy),
+and the noise is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal),
+so
+
+$$
+\ba
+\mutinfof{X}{Y}
+&= \entropyf{Y} - \entropyf{Z} \\
+&\le \frac{1}{2} \log_2 \paren{2 \circconst \euler \Var{Y}} - \frac{1}{2} \log_2 \paren{2 \circconst \euler \varpar} \\
+&\le \frac{1}{2} \log_2 \paren{2 \circconst \euler \paren{P + \varpar}} - \frac{1}{2} \log_2 \paren{2 \circconst \euler \varpar} \\
+&= \frac{1}{2} \log_2 \paren{1 + \frac{P}{\varpar}}.
+\ea
+$$ {#eq-gaussian-channel-capacity-upper}
+
+**A Gaussian input reaches the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).**
+Let $X$ be Gaussian with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and variance $P$.
+Both steps with an [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) are equalities
+if $\Var{Y} = P + \varpar$
+and $Y$ is Gaussian.
+The first holds
+because $\Var{X} = \E{X^2} = P$.
+For the second, complete the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) in the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) of $f_X(x) \, g(y - x)$:
+
+$$
+\frac{x^2}{P} + \frac{\devof{y}{x}^2}{\varpar}
+= \frac{y^2}{P + \varpar} + \frac{P + \varpar}{P \varpar} \devof{x}{\frac{P y}{P + \varpar}}^2.
+$$ {#eq-gaussian-channel-capacity-square}
+
+The density of $Y$ at $y$ is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of $f_X(x) \, g(y - x)$ over $x$.
+The last square is the only part that depends on $x$,
+and its factor has the same integral for every $y$,
+so $f_Y(y)$ is a constant times $\expf{-y^2 / \paren{2 \paren{P + \varpar}}}$,
+which is the density of a Gaussian variable.
+
+:::

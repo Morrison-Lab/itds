@@ -1,0 +1,26 @@
+:::{#sol-rounding-the-output}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and Z are the input, the output and the noise of @def-gaussian-channel, P is the power limit, f and g are densities, and C is a capacity. -->
+
+When the voltage is $1$,
+the sign is wrong
+if $1 + Z$ is negative,
+which has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)
+
+$$\Pf{Z < -1} = \normcdf(-1) \approx 0.159,$$ {#eq-sol-rounding-the-output}
+
+where $\normcdf$ is the [cumulative distribution function](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) variable with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$.
+The [noise](#def-gaussian-channel) is as likely to be above $1$ as below $-1$,
+so the probability is the same for the voltage $-1$.
+The [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel) has crossover probability $0.159$,
+and by the [formula for its capacity](channel-capacity.qmd#thm-bsc-capacity),
+
+$$1 - h(0.159) \approx 0.37,$$ {#eq-sol-rounding-the-output-2}
+
+where $h$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
+
+The outputs before rounding carry about $0.49$ [bits](entropy.qmd#def-bit), by @exm-two-voltages-information,
+so about a quarter of the [information](#def-gaussian-channel-information) is lost with the sizes of the outputs.
+
+:::

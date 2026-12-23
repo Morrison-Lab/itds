@@ -1,0 +1,17 @@
+<!-- check-example-placement: allow: the theorem after this definition gives a formula for it, and has an example -->
+
+:::{#def-gaussian-channel-capacity}
+#### Capacity of a Gaussian channel
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and Z are the input, the output and the noise of @def-gaussian-channel, P is the power limit, f and g are densities, and C is a capacity. -->
+
+The **capacity** of a [Gaussian channel](#def-gaussian-channel) is the largest [information](#def-gaussian-channel-information)
+that any [input](#def-gaussian-channel) within the [power limit](#def-power-limit) gives:
+
+$$C \eqdef \max_{\E{X^2} \le P} \mutinfof{X}{Y}.$$ {#eq-gaussian-channel-capacity}
+
+<!-- local-definition-ok: @def-channel-capacity covers channels with finitely many inputs and no power limit -->
+It is measured in [bits](entropy.qmd#def-bit) per channel use, like the [capacity of a discrete channel](channel-capacity.qmd#def-channel-capacity).
+
+:::

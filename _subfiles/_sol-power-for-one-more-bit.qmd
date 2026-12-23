@@ -1,0 +1,21 @@
+:::{#sol-power-for-one-more-bit}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and Z are the input, the output and the noise of @def-gaussian-channel, P is the power limit, f and g are densities, and C is a capacity. -->
+
+Let the new [power limit](#def-power-limit) be $P'$.
+By @thm-gaussian-channel-capacity,
+
+$$
+\ba
+\frac{1}{2} \log_2 \paren{1 + P'} &= \frac{1}{2} \log_2 \paren{1 + P} + 1 \\
+\log_2 \paren{1 + P'} &= \log_2 \paren{1 + P} + 2 \\
+1 + P' &= 4 \paren{1 + P} \\
+P' &= 4 P + 3.
+\ea
+$$ {#eq-sol-power-for-one-more-bit}
+
+When $P$ is large,
+each extra [bit](entropy.qmd#def-bit) needs a power limit about four times as large.
+
+:::

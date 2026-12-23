@@ -1,0 +1,29 @@
+:::{#exm-two-voltages-information}
+#### The information in two voltages
+
+<!-- no-figure: the example computes one number -->
+
+```{r}
+#| label: two-voltages-information
+#| code-fold: true
+# bits that an input of +1 or -1 carries through noise with sd noise_sd
+voltage_information <- function(noise_sd) {
+  log_ratio <- function(noise) {
+    # log2 of the density given input 1, over the average of the two densities
+    1 - log2(1 + exp(-2 * (1 + noise) / noise_sd^2))
+  }
+  integrand <- function(noise) dnorm(noise, sd = noise_sd) * log_ratio(noise)
+  limit <- 8 * noise_sd
+  result <- integrate(integrand, lower = -limit, upper = limit)
+  result$value
+}
+two_voltages <- voltage_information(noise_sd = 1)
+round(two_voltages, 3)
+```
+
+In @exm-gaussian-channel, the [information](#def-gaussian-channel-information) is an [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) with no simple formula,
+and the R chunk computes it numerically.
+The digit carries $1$ [bit](entropy.qmd#def-bit),
+and about `r round(two_voltages, 3)` bits of it get through the [noise](#def-gaussian-channel) at each use.
+
+:::

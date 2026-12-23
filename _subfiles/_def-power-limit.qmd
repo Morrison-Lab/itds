@@ -1,0 +1,11 @@
+:::{#def-power-limit}
+#### Power limit
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y and Z are the input, the output and the noise of @def-gaussian-channel, P is the power limit, f and g are densities, and C is a capacity. -->
+
+A **power limit** on a [Gaussian channel](#def-gaussian-channel) is a positive number $P$ that the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [input](#def-gaussian-channel) cannot exceed:
+
+$$\E{X^2} \le P.$$ {#eq-power-limit}
+
+:::

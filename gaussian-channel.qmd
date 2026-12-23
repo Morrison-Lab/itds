@@ -1,0 +1,96 @@
+---
+title: "Gaussian channels"
+home-summary: |
+  how many [bits](entropy.qmd#def-bit) get through [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) noise,
+  and how much power each extra bit costs
+format:
+  html: default
+  revealjs:
+    output-file: gaussian-channel-slides.html
+  pdf:
+    output-file: gaussian-channel-handout.pdf
+  docx:
+    output-file: gaussian-channel.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+A radio, a wire, and a measuring instrument all send numbers,
+and each adds some [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise).
+If the numbers could be as large as we like,
+widely spaced values would get through almost any noise.
+When their size is restricted,
+the noise decides how many [bits](entropy.qmd#def-bit) get through.
+
+# Adding noise to a number {#sec-gaussian-channel}
+
+{{< include ids/_subfiles/_def-gaussian-channel.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-power-limit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-gaussian-channel.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-signal-to-noise-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-signal-to-noise-ratio.qmd >}}
+
+# Information through the noise {#sec-gaussian-channel-information}
+
+{{< include ids/_subfiles/_def-gaussian-channel-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-two-voltages-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_prp-gaussian-channel-entropy-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-two-voltages-entropies.qmd >}}
+
+# The most that gets through {#sec-gaussian-channel-capacity}
+
+{{< include ids/_subfiles/_def-gaussian-channel-capacity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-gaussian-channel-capacity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-gaussian-channel-capacity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-gaussian-channel-source.qmd >}}
+
+# Exercises {#sec-gaussian-channel-exercises}
+
+{{< include ids/_subfiles/_exr-power-for-one-more-bit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-power-for-one-more-bit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-rounding-the-output.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-rounding-the-output.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
