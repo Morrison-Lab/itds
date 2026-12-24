@@ -51,6 +51,10 @@ Fano's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.htm
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-entropy-one-value.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-fano.qmd >}}
 
 {{< slidebreak >}}
@@ -73,7 +77,15 @@ Fano's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.htm
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-mutual-information-pairwise.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-fano-observations.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-fano-observations.qmd >}}
 
 {{< slidebreak >}}
 

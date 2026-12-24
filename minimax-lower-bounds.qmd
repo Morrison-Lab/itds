@@ -71,6 +71,10 @@ and [Fano's inequality](fano-inequality.qmd). <!-- check-title-references: allow
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-le-cam.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_cor-coin-minimax-risk.qmd >}}
 
 {{< slidebreak >}}
@@ -92,6 +96,10 @@ and [Fano's inequality](fano-inequality.qmd). <!-- check-title-references: allow
 <!-- No slidebreak here: the heading shares its slide with the thm-assouad div. -->
 
 {{< include ids/_subfiles/_thm-assouad.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-assouad.qmd >}}
 
 {{< slidebreak >}}
 

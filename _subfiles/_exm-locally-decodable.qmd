@@ -1,0 +1,16 @@
+::: {#exm-locally-decodable}
+#### Two queries, however long the message
+
+<!-- no-figure: the example solves one inequality -->
+
+By @thm-hadamard-local-decoding,
+the [Hadamard code](#def-hadamard-code) finds any digit of the message from two symbols,
+with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1 - 2\errfrac$.
+With at most $1/6$ of the positions wrong, the probability is at least
+
+$$1 - 2 \cdot \frac{1}{6} = \frac{2}{3}.$$ {#eq-exm-locally-decodable}
+
+So the Hadamard code is [locally decodable](#def-locally-decodable) with $2$ queries and error fraction $1/6$.
+The number of queries is the same for a message of $10$ digits as for one of $1000$.
+
+:::

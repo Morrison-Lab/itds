@@ -1,0 +1,30 @@
+::: {#exm-arithmetic-interval}
+#### The final slices of two letters
+
+<!-- no-figure: the example is a table -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: a and b are the values of the source, as in the definition of an arithmetic code. No macro names them. -->
+
+A source has the values $a$ and $b$, in that order,
+with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.75$ and $0.25$.
+@tbl-arithmetic-interval lists the final slices of the four messages of length $2$.
+
+::: {#tbl-arithmetic-interval}
+
+| Message | Final slice | Width |
+|:--|:--|--:|
+| $aa$ | $[0, 0.5625)$ | $0.5625$ |
+| $ab$ | $[0.5625, 0.75)$ | $0.1875$ |
+| $ba$ | $[0.75, 0.9375)$ | $0.1875$ |
+| $bb$ | $[0.9375, 1)$ | $0.0625$ |
+
+The final slices of the [arithmetic code](#def-arithmetic-code) for two letters.
+:::
+
+Each width is a product of two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+such as $0.75 \cdot 0.25 = 0.1875$ for $ab$.
+The slices do not overlap,
+and together they fill $[0, 1)$.
+
+:::

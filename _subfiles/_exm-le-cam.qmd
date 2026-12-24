@@ -1,0 +1,16 @@
+::: {#exm-le-cam}
+#### Two coins and 25 flips
+
+<!-- no-figure: the example computes one bound -->
+
+Suppose that a coin may land heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.6$.
+So $\change = 0.1$.
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the second coin from the first is $0.0204$ [nats](entropy.qmd#def-nat).
+For $25$ flips, the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @thm-le-cam is
+
+$$\frac{0.1^2}{8} \devof{1}{\sqrt{\tfrac{25}{2} \cdot 0.0204}} \approx 0.00062.$$ {#eq-exm-le-cam}
+
+The average of $25$ flips, with heads counted as $1$ and tails as $0$,
+has [mean squared error](#def-mse-parameter-value) $0.5 \cdot 0.5 / 25 = 0.01$ for the fair coin.
+
+:::

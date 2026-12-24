@@ -1,0 +1,17 @@
+::: {#exm-flips-small-bias}
+#### A coin with 55 heads in 100
+
+<!-- no-figure: the example compares two numbers -->
+
+One coin is fair,
+and another lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.55$,
+so $\change = 0.05$ and $1/\change^2 = 400$.
+Suppose that the [total error](#def-total-testing-error) must be at most $\failprob = 0.1$.
+@cor-flips-small-bias puts the number of flips needed between
+
+$$\frac{3 \cdot 0.9^2}{4} \cdot 400 = 243 \quad \text{and} \quad \ceil{2 \ln 20 \cdot 400} = 2397.$$ {#eq-exm-flips-small-bias}
+
+If $\change$ is half as large,
+both numbers are about four times as large.
+
+:::

@@ -1,0 +1,12 @@
+::: {#exm-kl-divergence-n-fold}
+#### Ten flips of each coin
+
+<!-- no-figure: the example is one product -->
+
+Flip one of the two coins in @exm-pinsker-two-outcomes ten times.
+There are $2^{10} = 1024$ possible lists of results.
+By @thm-kl-divergence-n-fold,
+the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on these lists needs no sum over them.
+It is $10 \cdot 0.087 = 0.87$ [nats](entropy.qmd#def-nat).
+
+:::

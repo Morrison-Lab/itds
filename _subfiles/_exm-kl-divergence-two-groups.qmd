@@ -1,0 +1,20 @@
+::: {#exm-kl-divergence-two-groups}
+#### Even and odd sides of a loaded die
+
+<!-- no-figure: the example compares two numbers -->
+
+A loaded die shows six with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ and each other side with probability $0.1$.
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the loaded die from a fair one is
+
+$$\tfrac{5}{6} \ln \frac{1/6}{0.1} + \tfrac{1}{6} \ln \frac{1/6}{0.5} \approx 0.243 \text{ nats}.$$ {#eq-exm-kl-divergence-two-groups}
+
+Now record only whether the side is even.
+The probability of an even side is $0.5$ for the fair die and $0.7$ for the loaded one,
+and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) falls to
+
+$$0.5 \ln \frac{0.5}{0.7} + 0.5 \ln \frac{0.5}{0.3} \approx 0.087 \text{ nats}.$$ {#eq-exm-kl-divergence-two-groups-even}
+
+The record no longer says which even side came up,
+and six is the only even side that is more likely on the loaded die.
+
+:::

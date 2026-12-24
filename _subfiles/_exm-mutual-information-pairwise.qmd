@@ -1,0 +1,22 @@
+::: {#exm-mutual-information-pairwise}
+#### Telling two coins apart by one flip
+
+<!-- no-figure: the example compares two numbers -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: X is the coin and Y the result of a flip, as in @lem-mutual-information-pairwise. No macro names them. -->
+
+A bag holds a fair coin and a coin that lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.75$.
+Let $X$ be the coin drawn, each with probability $1/2$,
+and let $Y$ be the result of one flip.
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of one coin from the other is $0.208$ [bits](entropy.qmd#def-bit) in one direction
+and $0.189$ bits in the other,
+and that of a coin from itself is $0$.
+The average over the four choices is
+
+$$\frac{0.208 + 0.189 + 0 + 0}{4} \approx 0.099 \text{ bits}.$$ {#eq-exm-mutual-information-pairwise}
+
+By @lem-mutual-information-pairwise, one flip gives at most $0.099$ bits about which coin was drawn.
+The [mutual information](mutual-information.qmd#def-mutual-information) is $0.049$ bits.
+
+:::

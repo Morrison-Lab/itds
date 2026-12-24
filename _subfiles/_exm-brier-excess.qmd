@@ -1,0 +1,16 @@
+::: {#exm-brier-excess}
+#### Saying 50 percent when rain is 70 percent likely
+
+<!-- no-figure: the example compares two numbers -->
+
+Rain comes with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.7$.
+A forecaster who says $0.7$ has [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score)
+
+$$0.7 \, (0.3^2 + 0.3^2) + 0.3 \, (0.7^2 + 0.7^2) = 0.42.$$ {#eq-exm-brier-excess}
+
+A forecaster who says $0.5$ has the score $0.5^2 + 0.5^2 = 0.5$ on every day.
+The difference is $0.08$,
+which is $(0.5 - 0.7)^2 + (0.5 - 0.3)^2$,
+as @thm-brier-excess says.
+
+:::

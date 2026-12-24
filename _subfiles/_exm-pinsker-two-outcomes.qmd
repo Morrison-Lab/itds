@@ -1,0 +1,15 @@
+::: {#exm-pinsker-two-outcomes}
+#### A fair coin and a coin with 70 heads in 100
+
+<!-- no-figure: the example compares two numbers -->
+
+One coin lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ and another with probability $0.7$.
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the second coin from the first is $0.087$ [nats](entropy.qmd#def-nat),
+computed in @exm-kl-divergence-two-groups.
+The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @lem-pinsker-two-outcomes is
+
+$$2 \, (0.5 - 0.7)^2 = 0.08 \text{ nats}.$$ {#eq-exm-pinsker-two-outcomes}
+
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is larger than the bound.
+
+:::

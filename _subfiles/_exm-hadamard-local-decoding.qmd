@@ -1,0 +1,31 @@
+::: {#exm-hadamard-local-decoding}
+#### Finding one digit after an error
+
+<!-- no-figure: the example is a table -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: x is the message; w the received word; a a random position, as in @thm-hadamard-local-decoding. No macro names them. -->
+
+In @exm-hadamard-code, the message $x = 10$ has the [codeword](#def-block-code) $0011$,
+with its positions in the order $00, 01, 10, 11$.
+An error in the first position changes it to $w = 1011$,
+so a fraction $\errfrac = 1/4$ of the positions is wrong.
+To find $x_1$, the decoder adds $w(a)$ and $w(a + 10)$.
+
+::: {#tbl-hadamard-local-decoding}
+
+| $a$ | $a + 10$ | $w(a)$ | $w(a + 10)$ | Output |
+|:--|:--|--:|--:|--:|
+| $00$ | $10$ | $1$ | $1$ | $0$ |
+| $01$ | $11$ | $0$ | $1$ | $1$ |
+| $10$ | $00$ | $1$ | $1$ | $0$ |
+| $11$ | $01$ | $1$ | $0$ | $1$ |
+
+The output for each choice of $a$, with $x_1 = 1$.
+:::
+
+In @tbl-hadamard-local-decoding, two of the four choices of $a$ give the right digit,
+which is $1 - 2 \errfrac = 1/2$ of them.
+So the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @thm-hadamard-local-decoding is reached.
+
+:::

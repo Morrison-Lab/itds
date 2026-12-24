@@ -78,6 +78,10 @@ so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are 
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-brier-excess.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-logarithmic-excess.qmd >}}
 
 {{< slidebreak >}}
@@ -97,6 +101,10 @@ so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are 
 <!-- No slidebreak here: the heading shares its slide with the thm-forecast-information div. -->
 
 {{< include ids/_subfiles/_thm-forecast-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-forecast-information.qmd >}}
 
 {{< slidebreak >}}
 

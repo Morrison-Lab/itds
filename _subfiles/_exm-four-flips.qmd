@@ -1,0 +1,15 @@
+::: {#exm-four-flips}
+#### Four flips cannot tell the coins apart
+
+<!-- no-figure: the example computes one bound -->
+
+Flip one of the two coins in @exm-pinsker-two-outcomes four times,
+and [guess](fano-inequality.qmd#def-guess) which coin it was.
+With the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $0.087$ [nats](entropy.qmd#def-nat) per flip,
+@thm-testing-sample-size says that every [test](#def-two-distribution-test) has [total error](#def-total-testing-error) at least
+
+$$1 - \sqrt{\tfrac{4}{2} \cdot 0.087} \approx 0.58.$$ {#eq-exm-four-flips}
+
+A test that ignores the flips has total error $1$.
+
+:::

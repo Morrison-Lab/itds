@@ -1,0 +1,74 @@
+::: {#exm-lempel-ziv-optimality}
+#### Coding a hundred thousand flips of a loaded coin
+
+A coin lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$,
+so its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $0.469$ [bits](entropy.qmd#def-bit) per flip.
+@fig-lempel-ziv-optimality shows the length of the [Lempel--Ziv code](#def-lempel-ziv-code) for longer and longer messages of flips.
+
+::: {#fig-lempel-ziv-optimality}
+
+```{r}
+#| label: lempel-ziv-optimality
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: >-
+#|   Bits per flip against the number of flips, from 10 to 100,000 on a
+#|   logarithmic scale. A solid jagged curve starts at 1.2, peaks near 1.5,
+#|   crosses a dotted line at 1 before 100 flips, and then falls slowly overall.
+#|   At 100,000 flips it is still above a dashed line that marks the
+#|   entropy, 0.469.
+set.seed(271)
+n_flips <- 1e5
+prob_heads <- 0.9
+flips <- rbinom(n = n_flips, size = 1, prob = prob_heads)
+# children[i, j] is the phrase made by adding symbol j - 1 to phrase i - 1
+children <- matrix(data = 0, nrow = n_flips + 1, ncol = 2)
+n_phrases <- 0
+phrase <- 0
+phrases_so_far <- numeric(n_flips)
+for (i in seq_len(n_flips)) {
+  next_phrase <- children[phrase + 1, flips[i] + 1]
+  if (next_phrase == 0) {
+    n_phrases <- n_phrases + 1
+    children[phrase + 1, flips[i] + 1] <- n_phrases
+  }
+  phrase <- next_phrase
+  phrases_so_far[i] <- n_phrases
+}
+exponents <- seq(1, 5, by = 0.1)
+lengths_shown <- round(10^exponents)
+phrases_shown <- phrases_so_far[lengths_shown]
+position_bits <- ceiling(log2(phrases_shown))
+bits_per_flip <- phrases_shown * (position_bits + 1) / lengths_shown
+coin_entropy <- -prob_heads * log2(prob_heads) -
+  (1 - prob_heads) * log2(1 - prob_heads)
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = lengths_shown,
+  y = bits_per_flip,
+  type = "l",
+  log = "x",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 1.6),
+  xlab = "Flips in the message",
+  ylab = "Bits per flip"
+)
+abline(h = 1, lty = 3)
+abline(h = coin_entropy, lty = 2, col = "#D55E00")
+text(x = 1e5, y = 1.08, labels = "one bit per flip", adj = 1)
+text(x = 1e5, y = coin_entropy - 0.1, labels = "entropy", adj = 1)
+par(old_par)
+```
+
+The length of the [Lempel--Ziv code](#def-lempel-ziv-code) per flip, for messages from one run of flips.
+:::
+
+Short messages take more than one [bit](entropy.qmd#def-bit) per flip,
+as in @exm-lempel-ziv-code.
+At $100{,}000$ flips the [code](#def-lempel-ziv-code) uses `r round(bits_per_flip[length(bits_per_flip)], 2)` bits per flip.
+The curve falls toward $0.469$ slowly.
+
+:::

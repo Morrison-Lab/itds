@@ -1,0 +1,22 @@
+::: {#exm-fano-observations}
+#### Sixteen loaded dice
+
+<!-- no-figure: the example computes one bound -->
+
+A box holds $16$ dice, each with $16$ sides.
+Each die has one side that comes up twice as often as each of its other sides,
+and it is a different side for each die.
+So the more likely side has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2/17$,
+and each other side has probability $1/17$.
+Two dice differ on two sides only,
+so the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of one from another is
+
+$$\frac{2}{17} \log_2 2 + \frac{1}{17} \log_2 \frac{1}{2} = \frac{1}{17} \text{ bits}.$$ {#eq-exm-fano-observations}
+
+Draw a die, each with the same probability,
+and roll it $17$ times.
+By @thm-fano-observations, every [guess](#def-guess) of which die it is has [error probability](#def-guess-error) at least
+
+$$1 - \frac{17 \cdot \frac{1}{17} + 1}{\log_2 16} = \frac{1}{2}.$$ {#eq-exm-fano-observations-error}
+
+:::
