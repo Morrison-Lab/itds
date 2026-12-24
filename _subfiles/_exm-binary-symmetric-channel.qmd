@@ -1,0 +1,74 @@
+::: {#exm-binary-symmetric-channel}
+#### Four digits, one flipped
+
+Send the digits $0110$ through the [binary symmetric channel](#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$,
+drawn in @fig-binary-symmetric-channel.
+They arrive as $0100$
+when the third digit is flipped
+and the others are not.
+The probability of that output is
+
+$$0.9 \cdot 0.9 \cdot 0.1 \cdot 0.9 = 0.0729.$$ {#eq-exm-binary-symmetric-channel}
+
+::: {#fig-binary-symmetric-channel}
+
+```{r}
+#| label: binary-symmetric-channel
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3.4
+#| fig-alt: >-
+#|   Two dots on the left, the inputs 0 and 1, and two on the right, the
+#|   outputs 0 and 1. Solid arrows from each input to the same output are
+#|   labeled 0.9. Dashed arrows from each input to the other output are
+#|   labeled 0.1.
+draw_channel <- function(arrows_table, outputs) {
+  heights <- seq(1, 0, length.out = length(outputs))
+  names(heights) <- outputs
+  input_height <- c("0" = 1, "1" = 0)
+  plot(
+    x = NULL,
+    xlim = c(-0.35, 1.35),
+    ylim = c(-0.15, 1.2),
+    axes = FALSE,
+    ann = FALSE
+  )
+  text(x = c(-0.1, 1.1), y = 1.18, labels = c("sent", "received"))
+  from <- input_height[arrows_table$sent]
+  to <- heights[arrows_table$received]
+  arrows(
+    x0 = 0.02,
+    y0 = from,
+    x1 = 0.97,
+    y1 = to,
+    length = 0.12,
+    lwd = 2.5,
+    lty = ifelse(arrows_table$right, yes = 1, no = 2),
+    col = ifelse(arrows_table$right, yes = "#0072B2", no = "#D55E00")
+  )
+  outward <- ifelse(arrows_table$sent == "0", yes = 1, no = -1)
+  gap <- ifelse(arrows_table$right, yes = 0.07, no = 0.09)
+  text(
+    x = 0.35,
+    y = 0.65 * from + 0.35 * to + outward * gap,
+    labels = arrows_table$prob
+  )
+  text(x = -0.1, y = input_height, labels = names(input_height), font = 2)
+  text(x = 1.1, y = heights, labels = outputs, font = 2)
+}
+flips <- data.frame(
+  sent = c("0", "0", "1", "1"),
+  received = c("0", "1", "1", "0"),
+  prob = c(0.9, 0.1, 0.9, 0.1),
+  right = c(TRUE, FALSE, TRUE, FALSE)
+)
+old_par <- par(mar = c(0, 0, 0, 0))
+draw_channel(flips, outputs = c("0", "1"))
+par(old_par)
+```
+
+The [binary symmetric channel](#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$.
+:::
+
+:::

@@ -25,8 +25,8 @@ and the divergence is $\kldivf{p}{q} = `r round(divergence, 3)`$ bits.
 They satisfy @thm-cross-entropy-decomposition:
 `r shannon_entropy` + `r round(divergence, 3)` = `r round(cross_entropy, 3)`.
 
-In @fig-cross-entropy-decomposition, the first value gets any [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
-and the rest is split equally between the other two.
+In @fig-cross-entropy-decomposition, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) assigned to the first value runs from 0.02 to 0.98.
+The rest is split equally between the other two values.
 
 ::: {#fig-cross-entropy-decomposition}
 

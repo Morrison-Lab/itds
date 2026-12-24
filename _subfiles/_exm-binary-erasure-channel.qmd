@@ -1,0 +1,41 @@
+::: {#exm-binary-erasure-channel}
+#### Four digits, one erased
+
+Send the digits $0110$ through the [binary erasure channel](#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$,
+drawn in @fig-binary-erasure-channel.
+The second digit is erased,
+and the others arrive, with probability
+
+$$0.8 \cdot 0.2 \cdot 0.8 \cdot 0.8 = 0.1024.$$ {#eq-exm-binary-erasure-channel}
+
+The receiver sees which digit is missing,
+so only $0010$ and $0110$ are possible.
+
+::: {#fig-binary-erasure-channel}
+
+```{r}
+#| label: binary-erasure-channel
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3.4
+#| fig-alt: >-
+#|   Two dots on the left, the inputs 0 and 1, and three on the right, the
+#|   outputs 0, e, and 1. Solid arrows from each input to the same output are
+#|   labeled 0.8. Dashed arrows from both inputs to e are labeled 0.2.
+# draw_channel() comes from the binary symmetric channel example
+erasures <- data.frame(
+  sent = c("0", "0", "1", "1"),
+  received = c("0", "e", "1", "e"),
+  prob = c(0.8, 0.2, 0.8, 0.2),
+  right = c(TRUE, FALSE, TRUE, FALSE)
+)
+old_par <- par(mar = c(0, 0, 0, 0))
+draw_channel(erasures, outputs = c("0", "e", "1"))
+par(old_par)
+```
+
+The [binary erasure channel](#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$.
+:::
+
+:::

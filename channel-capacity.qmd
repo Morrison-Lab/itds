@@ -28,11 +28,23 @@ between what goes in and what comes out.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-channel.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_def-binary-symmetric-channel.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-binary-symmetric-channel.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_def-binary-erasure-channel.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-binary-erasure-channel.qmd >}}
 
 {{< slidebreak >}}
 
@@ -46,11 +58,19 @@ between what goes in and what comes out.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-channel-capacity.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_rem-capacity-meaning.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_def-binary-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-binary-entropy.qmd >}}
 
 {{< slidebreak >}}
 
@@ -93,6 +113,10 @@ between what goes in and what comes out.
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_thm-channel-coding.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-channel-coding.qmd >}}
 
 {{< slidebreak >}}
 

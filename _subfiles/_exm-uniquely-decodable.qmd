@@ -1,0 +1,15 @@
+::: {#exm-uniquely-decodable}
+#### Reading three orders
+
+<!-- no-figure: the example is one string of digits -->
+
+The [code](#def-code) of @exm-code is [uniquely decodable](#def-uniquely-decodable).
+A [codeword](#def-code) that starts with $0$ is $0$ itself,
+and one that starts with $1$ has two digits.
+So the [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) $10011$ can be split only as $10$, $0$, $11$:
+coffee, tea, cocoa.
+
+If the codewords of coffee and cocoa were $1$ and $11$,
+the string $11$ could mean two coffees or one cocoa.
+
+:::

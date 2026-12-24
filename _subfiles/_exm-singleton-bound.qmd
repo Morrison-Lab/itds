@@ -1,0 +1,18 @@
+::: {#exm-singleton-bound}
+#### Two codes against the bound
+
+<!-- no-figure: the example compares two numbers -->
+
+The [code](#def-block-code) of @exm-block-code has [minimum distance](#def-hamming-distance) $2$.
+@thm-singleton-bound allows
+
+$$4 - 2 + 1 = 3,$$ {#eq-exm-singleton-bound}
+
+so the code stays one below the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+The code of @exm-repetition-code-distance has message length $1$ and [block length](#def-block-code) $3$.
+Its minimum distance is $3$,
+which is the largest that @thm-singleton-bound allows:
+
+$$3 - 1 + 1 = 3.$$ {#eq-exm-singleton-bound-2}
+
+:::

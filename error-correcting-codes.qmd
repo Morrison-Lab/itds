@@ -31,7 +31,15 @@ lead to central results of computational complexity.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-block-code.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_def-hamming-distance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-hamming-distance.qmd >}}
 
 {{< slidebreak >}}
 
@@ -68,6 +76,10 @@ lead to central results of computational complexity.
 <!-- No slidebreak here: the heading shares its slide with the thm-singleton-bound div. -->
 
 {{< include ids/_subfiles/_thm-singleton-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-singleton-bound.qmd >}}
 
 {{< slidebreak >}}
 

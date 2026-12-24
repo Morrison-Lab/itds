@@ -51,7 +51,7 @@ par(old_par)
 The [mutual information](mutual-information.qmd#def-mutual-information) of the first variable with the last one in a chain of noisy copies.
 :::
 
-Each copy keeps less than $0.36$ of the [bits](entropy.qmd#def-bit) before it.
+Each copy keeps less than half of the [bits](entropy.qmd#def-bit) before it.
 By @thm-data-processing-inequality, no later copy can have more.
 
 :::

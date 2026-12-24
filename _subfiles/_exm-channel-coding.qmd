@@ -1,0 +1,17 @@
+::: {#exm-channel-coding}
+#### Two rates for one channel
+
+<!-- no-figure: the example compares two rates with the capacity -->
+
+The [binary symmetric channel](#def-binary-symmetric-channel) of @exm-bsc-capacity has [capacity](#def-channel-capacity) about $0.531$ [bits](entropy.qmd#def-bit) per use.
+
+- At [rate](#def-code-rate) $0.5$, part 1 of @thm-channel-coding applies.
+  Long [codes](#def-channel-code) can send $500$ digits in every $1000$ uses,
+  with as small a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a mistake as we like.
+- At rate $0.6$, part 2 applies.
+  No [sequence](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence) of codes has a [maximal probability of error](#def-maximal-probability-of-error) that tends to $0$.
+
+The repetition code of @exm-repetition-code has rate $1/3$ and is wrong with probability $0.028$.
+Long enough codes have a smaller probability of a mistake at a larger rate.
+
+:::

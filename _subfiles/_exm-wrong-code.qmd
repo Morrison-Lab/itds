@@ -1,0 +1,26 @@
+::: {#exm-wrong-code}
+#### A code for the wrong cafe
+
+<!-- no-figure: the example compares two numbers -->
+
+Another cafe sells the drinks of @exm-code with the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) reversed:
+$0.1$ for tea, $0.2$ for coffee, and $0.7$ for cocoa.
+A [code](#def-code) built for that cafe gives them the lengths
+
+$$
+\ba
+\ceil{-\log_2 0.1} &= 4, \\
+\ceil{-\log_2 0.2} &= 3, \\
+\ceil{-\log_2 0.7} &= 1.
+\ea
+$$ {#eq-exm-wrong-code}
+
+In the first cafe the [expected length](#def-expected-length) of that code is
+
+$$0.7 \cdot 4 + 0.2 \cdot 3 + 0.1 \cdot 1 = 3.5 \text{ bits}.$$ {#eq-exm-wrong-code-2}
+
+The [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) is about $2.841$ [bits](entropy.qmd#def-bit),
+and $3.5$ is between it and $3.841$,
+as @thm-wrong-code says.
+
+:::

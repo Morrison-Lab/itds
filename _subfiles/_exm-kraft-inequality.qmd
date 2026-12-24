@@ -1,0 +1,14 @@
+::: {#exm-kraft-inequality}
+#### No room for a fourth drink
+
+<!-- no-figure: the example is one sum -->
+
+The [codewords](source-coding.qmd#def-code) of @exm-prefix-code-drinks have lengths $1$, $2$, and $2$:
+
+$$\frac{1}{2} + \frac{1}{4} + \frac{1}{4} = 1.$$ {#eq-exm-kraft-inequality}
+
+The sum is already the largest that @thm-kraft-inequality allows.
+A codeword for a fourth drink would push it over $1$.
+So a [prefix code](#def-prefix-code) for four drinks needs a longer codeword for at least one of the first three.
+
+:::

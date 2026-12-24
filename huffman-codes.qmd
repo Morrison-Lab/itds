@@ -27,7 +27,15 @@ and how long such a code must be.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-prefix-code-drinks.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-kraft-inequality.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-kraft-inequality.qmd >}}
 
 {{< slidebreak >}}
 
@@ -46,6 +54,10 @@ and how long such a code must be.
 <!-- No slidebreak here: the heading shares its slide with the def-huffman-code div. -->
 
 {{< include ids/_subfiles/_def-huffman-code.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-huffman-code-drinks.qmd >}}
 
 {{< slidebreak >}}
 
