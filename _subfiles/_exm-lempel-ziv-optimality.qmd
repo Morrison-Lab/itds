@@ -16,7 +16,7 @@ so its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is
 #| fig-alt: >-
 #|   Bits per flip against the number of flips, from 10 to 100,000 on a
 #|   logarithmic scale. A solid jagged curve starts at 1.2, peaks near 1.5,
-#|   crosses a dotted line at 1 before 100 flips, and keeps falling slowly.
+#|   crosses a dotted line at 1 before 100 flips, and then falls slowly overall.
 #|   At 100,000 flips it is still above a dashed line that marks the
 #|   entropy, 0.469.
 set.seed(271)

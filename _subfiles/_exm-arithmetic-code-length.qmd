@@ -14,10 +14,10 @@ $$
 $$ {#eq-exm-arithmetic-code-length}
 
 One letter has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $0.811$ [bits](entropy.qmd#def-bit),
-so @thm-arithmetic-code-length promises fewer than about $3.623$ bits.
+so @thm-arithmetic-code-length guarantees fewer than about $3.623$ bits.
 For two letters the [code](#def-arithmetic-code) is wasteful,
 because sending one digit per letter takes only $2$ bits.
 For a message of $100$ letters,
-@thm-arithmetic-code-length promises fewer than about $0.832$ bits per letter.
+@thm-arithmetic-code-length guarantees fewer than about $0.832$ bits per letter.
 
 :::
