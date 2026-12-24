@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:03:48 (PST)
+Last modified: 2026-12-23 16:31:44 (PST)
 
 The [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding) says that [channel codes](channel-capacity.llms.md#def-channel-code) with a small [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of error exist at every [rate](channel-capacity.llms.md#def-code-rate) below [capacity](channel-capacity.llms.md#def-channel-capacity). The proof of that part does not construct a good one. Instead it shows that a [code](channel-capacity.llms.md#def-channel-code) drawn [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) is good on average, so at least one is good.
 

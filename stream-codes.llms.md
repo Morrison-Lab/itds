@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:03:48 (PST)
+Last modified: 2026-12-23 16:31:44 (PST)
 
 A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whole number of [bits](entropy.llms.md#def-bit), so its [expected length](source-coding.llms.md#def-expected-length) can exceed the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.
 
@@ -113,11 +113,6 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 >   text(x = -0.02, y = -i + 0.95, labels = signif(row_lower[i], 4), adj = 1)
 >   text(x = 1.02, y = -i + 0.95, labels = signif(row_upper[i], 4), adj = 0)
 > }
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -139,6 +134,23 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 
 > **NOTE:**
 >
+> **Example 2 (The final slices of two letters)**  
+>
+> A source has the values $a$ and $b$, in that order, with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.75$ and $0.25$. [Table 1](#tbl-arithmetic-interval) lists the final slices of the four messages of length $2$.
+>
+> | Message | Final slice      |    Width |
+> |:--------|:-----------------|---------:|
+> | $aa$    | $[0, 0.5625)$    | $0.5625$ |
+> | $ab$    | $[0.5625, 0.75)$ | $0.1875$ |
+> | $ba$    | $[0.75, 0.9375)$ | $0.1875$ |
+> | $bb$    | $[0.9375, 1)$    | $0.0625$ |
+>
+> Table 1: The final slices of the [arithmetic code](#def-arithmetic-code) for two letters.
+>
+> Each width is a product of two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), such as $0.75 \cdot 0.25 = 0.1875$ for $ab$. The slices do not overlap, and together they fill $[0, 1)$.
+
+> **NOTE:**
+>
 > **Theorem 1 (Arithmetic codes are prefix codes)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) whose values each have [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). Then the codewords of the [arithmetic code](#def-arithmetic-code) for $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of $X$ form a [prefix code](huffman-codes.llms.md#def-prefix-code) on the messages of length $n$.
 
 > **NOTE:**
@@ -150,6 +162,23 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 > Because $k \ge -\log_2 w + 1$, we have $2^{-k} \le w/2$. So $t > m - 2^{-k} \ge m - w/2 = a$, and $t + 2^{-k} \le m + w/2 = a + w$. Therefore the slice $[t, t + 2^{-k})$, which holds the numbers whose [bits](entropy.llms.md#def-bit) begin with $c(x)$, lies inside the final slice of $x$.
 >
 > Suppose that $c(x)$ were the beginning of $c(x')$ for two different messages $x$ and $x'$. Every number whose digits begin with $c(x')$ also begins with $c(x)$, so the slice of $c(x')$ lies inside the slice of $c(x)$. The first lies inside the final slice of $x'$, and the second inside the final slice of $x$, so these two final slices would share a point. [Lemma 1](#lem-arithmetic-interval) rules that out, so no codeword is the beginning of another.
+
+> **NOTE:**
+>
+> **Example 3 (Four codewords for two letters)**  
+>
+> Continue [Example 2](#exm-arithmetic-interval). [Table 2](#tbl-arithmetic-prefix-code) gives the [codeword](source-coding.llms.md#def-code) of each message: the first digits of the midpoint of its final slice, written in base $2$.
+>
+> | Message | Midpoint | In base 2 | Length | [Codeword](source-coding.llms.md#def-code) |
+> |:---|---:|:---|---:|:---|
+> | $aa$ | $0.28125$ | $0.01001$ | $2$ | $01$ |
+> | $ab$ | $0.65625$ | $0.10101$ | $4$ | $1010$ |
+> | $ba$ | $0.84375$ | $0.11011$ | $4$ | $1101$ |
+> | $bb$ | $0.96875$ | $0.11111$ | $5$ | $11111$ |
+>
+> Table 2: The codewords of the [arithmetic code](#def-arithmetic-code) for two letters.
+>
+> No [codeword](source-coding.llms.md#def-code) is the start of another, so the four form a [prefix code](huffman-codes.llms.md#def-prefix-code).
 
 > **NOTE:**
 >
@@ -169,6 +198,21 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 
 > **NOTE:**
 >
+> **Example 4 (Bits per letter for two letters and for a hundred)**  
+>
+> The [codewords](source-coding.llms.md#def-code) in [Example 3](#exm-arithmetic-prefix-code) have [expected length](source-coding.llms.md#def-expected-length)
+>
+> $$\begin{aligned}
+> L
+> &= 0.5625 \cdot 2 + 0.1875 \cdot 4 + 0.1875 \cdot 4 + 0.0625 \cdot 5 \\
+> &= 2.9375 \text{ bits}.
+> \end{aligned}
+> \tag{4}$$
+>
+> One letter has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $0.811$ [bits](entropy.llms.md#def-bit), so [Theorem 2](#thm-arithmetic-code-length) guarantees fewer than about $3.623$ bits. For two letters the [code](#def-arithmetic-code) is wasteful, because sending one digit per letter takes only $2$ bits. For a message of $100$ letters, [Theorem 2](#thm-arithmetic-code-length) guarantees fewer than about $0.832$ bits per letter.
+
+> **NOTE:**
+>
 > *Remark 1* (Where arithmetic codes come from). Cover and Thomas ([2006, sec. 5.9](#ref-cover2006elements)) give Shannon–Fano–Elias coding, which assigns each value a codeword from the midpoint of its slice of $[0, 1)$, in the way that [Definition 1](#def-arithmetic-code) does for a whole message. Cover and Thomas describe arithmetic coding, which finds the slice of a long message one value at a time, in section 13.3.
 
 ## 2 Lempel–Ziv coding
@@ -181,7 +225,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 
 > **NOTE:**
 >
-> **Example 2 (The incremental parsing of a short message)**  
+> **Example 5 (The incremental parsing of a short message)**  
 >
 > The code below follows [Definition 2](#def-lempel-ziv-parsing) for the message $\text{aabababbabbbab}$. It prints the phrases in order, then the number of symbols left over at the end.
 >
@@ -217,9 +261,9 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 
 > **NOTE:**
 >
-> **Example 3 (The Lempel–Ziv code of a short message)**  
+> **Example 6 (The Lempel–Ziv code of a short message)**  
 >
-> The code below follows [Definition 3](#def-lempel-ziv-code) for the phrases of [Example 2](#exm-lempel-ziv-parsing). It prints each phrase with its pair, then the number of phrases and the length in [bits](entropy.llms.md#def-bit) of the code.
+> The code below follows [Definition 3](#def-lempel-ziv-code) for the phrases of [Example 5](#exm-lempel-ziv-parsing). It prints each phrase with its pair, then the number of phrases and the length in [bits](entropy.llms.md#def-bit) of the code.
 >
 > Show code
 >
@@ -248,11 +292,68 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 >
 > **Theorem 3 (The Lempel–Ziv code reaches the entropy)** Let $X_1, X_2, \ldots$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ that takes a finite number of values, and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm). Let ${\ell\mathopen{}\left(x\right)\mathclose{}}$ be the number of [bits](entropy.llms.md#def-bit) that the [Lempel–Ziv code](#def-lempel-ziv-code) uses for the message $x = (X_1, \ldots, X_n)$. Then with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one,
 >
-> $$\lim_{n \to \infty} \frac{{\ell\mathopen{}\left(x\right)\mathclose{}}}{n} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{4}$$
+> $$\lim_{n \to \infty} \frac{{\ell\mathopen{}\left(x\right)\mathclose{}}}{n} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{5}$$
 
 > **NOTE:**
 >
 > *Proof*. Cover and Thomas ([2006, sec. 13.5](#ref-cover2006elements)) prove optimality for more general sources than [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of $X$. The proof is not reproduced here.
+
+> **NOTE:**
+>
+> **Example 7 (Coding a hundred thousand flips of a loaded coin)** A coin lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$, so its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $0.469$ [bits](entropy.llms.md#def-bit) per flip. [Figure 2](#fig-lempel-ziv-optimality) shows the length of the [Lempel–Ziv code](#def-lempel-ziv-code) for longer and longer messages of flips.
+>
+> Show code
+>
+> ``` downlit
+> set.seed(271)
+> n_flips <- 1e5
+> prob_heads <- 0.9
+> flips <- rbinom(n = n_flips, size = 1, prob = prob_heads)
+> # children[i, j] is the phrase made by adding symbol j - 1 to phrase i - 1
+> children <- matrix(data = 0, nrow = n_flips + 1, ncol = 2)
+> n_phrases <- 0
+> phrase <- 0
+> phrases_so_far <- numeric(n_flips)
+> for (i in seq_len(n_flips)) {
+>   next_phrase <- children[phrase + 1, flips[i] + 1]
+>   if (next_phrase == 0) {
+>     n_phrases <- n_phrases + 1
+>     children[phrase + 1, flips[i] + 1] <- n_phrases
+>   }
+>   phrase <- next_phrase
+>   phrases_so_far[i] <- n_phrases
+> }
+> exponents <- seq(1, 5, by = 0.1)
+> lengths_shown <- round(10^exponents)
+> phrases_shown <- phrases_so_far[lengths_shown]
+> position_bits <- ceiling(log2(phrases_shown))
+> bits_per_flip <- phrases_shown * (position_bits + 1) / lengths_shown
+> coin_entropy <- -prob_heads * log2(prob_heads) -
+>   (1 - prob_heads) * log2(1 - prob_heads)
+> old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+> plot(
+>   x = lengths_shown,
+>   y = bits_per_flip,
+>   type = "l",
+>   log = "x",
+>   lwd = 2,
+>   col = "#0072B2",
+>   ylim = c(0, 1.6),
+>   xlab = "Flips in the message",
+>   ylab = "Bits per flip"
+> )
+> abline(h = 1, lty = 3)
+> abline(h = coin_entropy, lty = 2, col = "#D55E00")
+> text(x = 1e5, y = 1.08, labels = "one bit per flip", adj = 1)
+> text(x = 1e5, y = coin_entropy - 0.1, labels = "entropy", adj = 1)
+> par(old_par)
+> ```
+>
+> [![Bits per flip against the number of flips, from 10 to 100,000 on a logarithmic scale. A solid jagged curve starts at 1.2, peaks near 1.5, crosses a dotted line at 1 before 100 flips, and then falls slowly overall. At 100,000 flips it is still above a dashed line that marks the entropy, 0.469.](stream-codes_files/figure-html/lempel-ziv-optimality-1.svg)](stream-codes_files/figure-html/lempel-ziv-optimality-1.svg "Figure 2: The length of the Lempel–Ziv code per flip, for messages from one run of flips.")
+>
+> Figure 2: The length of the [Lempel–Ziv code](#def-lempel-ziv-code) per flip, for messages from one run of flips.
+>
+> Short messages take more than one [bit](entropy.llms.md#def-bit) per flip, as in [Example 6](#exm-lempel-ziv-code). At $100{,}000$ flips the [code](#def-lempel-ziv-code) uses 0.67 bits per flip. The curve falls toward $0.469$ slowly.
 
 > **NOTE:**
 >
@@ -270,7 +371,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 >
 > *Solution 1*. The [arithmetic code](#def-arithmetic-code) gives the codeword $1001$. In the first round $b$ owns the slice $[0.5, 0.8)$. In the second, $a$ owns the first half of that slice, $[0.5, 0.65)$. Its width is $0.3 \cdot 0.5 = 0.15$, so the codeword has
 >
-> $${\mathopen{}\left\lceil-\log_2 0.15\right\rceil\mathclose{}} + 1 = {\mathopen{}\left\lceil 2.74\right\rceil\mathclose{}} + 1 = 4 \tag{5}$$
+> $${\mathopen{}\left\lceil-\log_2 0.15\right\rceil\mathclose{}} + 1 = {\mathopen{}\left\lceil 2.74\right\rceil\mathclose{}} + 1 = 4 \tag{6}$$
 >
 > digits. The midpoint of the slice is $0.575 = \tfrac{1}{2} + \tfrac{1}{16} + 0.0125$. The last term is below $\tfrac{1}{16}$, so it does not reach the first four binary digits, which are $1001$.
 

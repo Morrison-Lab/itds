@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:03:48 (PST)
+Last modified: 2026-12-23 16:31:44 (PST)
 
 Suppose we have some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), such as the results of ten flips of one coin. One of two known [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) produced all of them, and we must decide which one. For the coin, we might know that it is either fair or lands heads 90% of the time. If the two distributions are similar, every method of deciding is often wrong unless we have many observations. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) describes how different they are: the smaller it is, the more observations a [test](#def-two-distribution-test) needs to tell them apart.
 
@@ -56,11 +56,6 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 >   labels = ifelse(choices == 1, yes = "biased", no = "fair"),
 >   col = ifelse(choices == 1, yes = "black", no = "white")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -118,11 +113,6 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 >   fill = c("#0072B2", "#E69F00"),
 >   legend = c("wrong when the coin is fair", "wrong when the coin is biased")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -203,11 +193,6 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 >   fill = die_colors,
 >   legend = c("fair die", "loaded die")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -253,12 +238,26 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 
 > **NOTE:**
 >
+> **Example 4 (Even and odd sides of a loaded die)**  
+>
+> A loaded die shows six with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ and each other side with probability $0.1$. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the loaded die from a fair one is
+>
+> $$\tfrac{5}{6} \ln \frac{1/6}{0.1} + \tfrac{1}{6} \ln \frac{1/6}{0.5} \approx 0.243 \text{ nats}. \tag{9}$$
+>
+> Now record only whether the side is even. The probability of an even side is $0.5$ for the fair die and $0.7$ for the loaded one, and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) falls to
+>
+> $$0.5 \ln \frac{0.5}{0.7} + 0.5 \ln \frac{0.5}{0.3} \approx 0.087 \text{ nats}. \tag{10}$$
+>
+> The record no longer says which even side came up, and six is the only even side that is more likely on the loaded die.
+
+> **NOTE:**
+>
 > **Lemma 2 (With two outcomes, the divergence is at least twice the squared difference)**  
 >
 > Let $a$ be in $\mathopen{}\left[0, 1\right]\mathclose{}$ and let $b$ be in $\mathopen{}\left(0, 1\right)\mathclose{}$. Measured in [nats](entropy.llms.md#def-nat), the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $(a, 1 - a)$ and $(b, 1 - b)$ is at least twice the squared difference of $a$ and $b$:
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left((a, 1 - a) \,\Vert\, (b, 1 - b)\right)\mathclose{}} \ge 2 {\mathopen{}\left(a - b\right)\mathclose{}}^2.
-> \tag{9}$$
+> \tag{11}$$
 
 > **NOTE:**
 >
@@ -270,7 +269,7 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > &= \frac{b - a}{b (1 - b)} - 4 {\mathopen{}\left(b - a\right)\mathclose{}} && \text{(common denominator)} \\
 > &= {\mathopen{}\left(b - a\right)\mathclose{}} \mathopen{}\left(\frac{1}{b (1 - b)} - 4\right)\mathclose{}. && \text{(factor out } b - a \text{)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{12}$$
 >
 > The product $b (1 - b) = \tfrac{1}{4} - {\mathopen{}\left(b - \tfrac{1}{2}\right)\mathclose{}}^2$ is at most $\tfrac{1}{4}$, so the last factor is never negative. Hence $g$ does not increase where $b < a$, and does not decrease where $b > a$.
 >
@@ -282,19 +281,29 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 
 > **NOTE:**
 >
+> **Example 5 (A fair coin and a coin with 70 heads in 100)**  
+>
+> One coin lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ and another with probability $0.7$. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the second coin from the first is $0.087$ [nats](entropy.llms.md#def-nat), computed in [Example 4](#exm-kl-divergence-two-groups). The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Lemma 2](#lem-pinsker-two-outcomes) is
+>
+> $$2 \, (0.5 - 0.7)^2 = 0.08 \text{ nats}. \tag{13}$$
+>
+> The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is larger than the bound.
+
+> **NOTE:**
+>
 > **Theorem 2 (Pinsker’s inequality: the total variation distance is at most the square root of half the divergence)**  
 >
 > Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. Their [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) ${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}$ is at most the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of half their [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ in [nats](entropy.llms.md#def-nat):
 >
 > $${{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} \le \sqrt{\tfrac{1}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}.
-> \tag{11}$$
+> \tag{14}$$
 
 > **NOTE:**
 >
 > *Proof*. If $p = q$, both sides are $0$. If some [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under $p$ and probability $0$ under $q$, the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is infinite, and there is nothing to prove. In the remaining case, let $A = {{\mathopen{}\left\{k : p_k > q_k\right\}\mathclose{}}}$, and let $a = \sum_{k \in A} p_k$ and $b = \sum_{k \in A} q_k$. The [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ [attains the largest absolute difference](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum) between the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under $p$ and $q$, so
 >
 > $$a - b = {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}.
-> \tag{12}$$
+> \tag{15}$$
 >
 > Since $p$ and $q$ are different, this [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is positive, and $a$ is larger than $b$.
 >
@@ -306,13 +315,13 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > &\ge 2 {\mathopen{}\left(a - b\right)\mathclose{}}^2 && \text{(inequality for two outcomes)} \\
 > &= 2 \, {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}^2. && \text{(} a - b \text{ is the distance)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{16}$$
 >
-> The first step is [Lemma 1](#lem-kl-divergence-two-groups), and the second is [Lemma 2](#lem-pinsker-two-outcomes). Dividing by $2$ and taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) gives [Equation 11](#eq-pinsker).
+> The first step is [Lemma 1](#lem-kl-divergence-two-groups), and the second is [Lemma 2](#lem-pinsker-two-outcomes). Dividing by $2$ and taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) gives [Equation 14](#eq-pinsker).
 
 > **NOTE:**
 >
-> **Example 4 (Pinsker’s inequality for a fair coin and a second coin)**  
+> **Example 6 (Pinsker’s inequality for a fair coin and a second coin)**  
 >
 > Let $p = (0.5, 0.5)$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a fair coin, and let $q = (b, 1 - b)$ be the mass function of a second coin that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $b$. Their [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is $\mathopen{}\left|0.5 - b\right|\mathclose{}$. [Figure 4](#fig-pinsker) compares it with the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Theorem 2](#thm-pinsker).
 >
@@ -347,11 +356,6 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 >   col = c("#0072B2", "#D55E00"),
 >   legend = c("total variation distance", "Pinsker's bound")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > kl_example <- 0.5 * log(0.5 / 0.6) + 0.5 * log(0.5 / 0.4)
 > ```
@@ -371,11 +375,11 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > Let $p$ be a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. The $n$-fold product of $p$ is the [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) of $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from $p$ ([Wikipedia contributors 2026a](#ref-wikipedia_product_measure)):
 >
 > $${p^{\otimes n}}(x_1, \ldots, x_n) \stackrel{\text{def}}{=}\prod_{i=1}^{n} p_{x_i}.
-> \tag{14}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
-> **Example 5 (Two flips of a biased coin)**  
+> **Example 7 (Two flips of a biased coin)**  
 >
 > Let $q = (0.9, 0.1)$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a coin that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$, where [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $1$ is heads. Its [2-fold product](#def-n-fold-mass-function) gives each pair of flips a probability:
 >
@@ -395,7 +399,7 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, where every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_k$ under $p$ also has a positive probability $q_k$ under $q$. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between their $n$-fold products is $n$ times the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between $p$ and $q$:
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left({p^{\otimes n}} \,\Vert\, {q^{\otimes n}}\right)\mathclose{}} = n\, {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}.
-> \tag{15}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
@@ -409,9 +413,15 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > &= \sum_{i=1}^{n} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} && \text{(each } X_i \text{ has mass function } p \text{)} \\
 > &= n\, {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}. && \text{(} n\text{ equal terms)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{19}$$
 >
 > The third step is [linearity of expectation](https://morrison-lab.github.io/pds/expectation.html#lem-linearity-finite-sum).
+
+> **NOTE:**
+>
+> **Example 8 (Ten flips of each coin)**  
+>
+> Flip one of the two coins in [Example 5](#exm-pinsker-two-outcomes) ten times. There are $2^{10} = 1024$ possible lists of results. By [Theorem 3](#thm-kl-divergence-n-fold), the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on these lists needs no sum over them. It is $10 \cdot 0.087 = 0.87$ [nats](entropy.llms.md#def-nat).
 
 > **NOTE:**
 >
@@ -420,7 +430,7 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, where every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_k$ under $p$ also has a positive probability $q_k$ under $q$. Let $\Psi$ be a [test between](#def-two-distribution-test) the $n$-fold products ${p^{\otimes n}}$ and ${q^{\otimes n}}$. Its [total error](#def-total-testing-error) ${{\operatorname{err}_{{p^{\otimes n}}, {q^{\otimes n}}}}\mathopen{}\left(\Psi\right)\mathclose{}}$ is at least one minus the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $n/ 2$ times the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ in [nats](entropy.llms.md#def-nat):
 >
 > $${{\operatorname{err}_{{p^{\otimes n}}, {q^{\otimes n}}}}\mathopen{}\left(\Psi\right)\mathclose{}} \ge 1 - \sqrt{\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}.
-> \tag{17}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
@@ -430,9 +440,19 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > &\ge 1 - \sqrt{\tfrac{1}{2} {{D_{\mathrm{KL}}}\mathopen{}\left({p^{\otimes n}} \,\Vert\, {q^{\otimes n}}\right)\mathclose{}}} && \text{(Pinsker's inequality)} \\
 > &= 1 - \sqrt{\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}. && \text{(divergence of the products)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{21}$$
 >
 > The three steps are [Theorem 1](#thm-least-testing-error), [Theorem 2](#thm-pinsker), and [Theorem 3](#thm-kl-divergence-n-fold).
+
+> **NOTE:**
+>
+> **Example 9 (Four flips cannot tell the coins apart)**  
+>
+> Flip one of the two coins in [Example 5](#exm-pinsker-two-outcomes) four times, and [guess](fano-inequality.llms.md#def-guess) which coin it was. With the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $0.087$ [nats](entropy.llms.md#def-nat) per flip, [Theorem 4](#thm-testing-sample-size) says that every [test](#def-two-distribution-test) has [total error](#def-total-testing-error) at least
+>
+> $$1 - \sqrt{\tfrac{4}{2} \cdot 0.087} \approx 0.58. \tag{22}$$
+>
+> A test that ignores the flips has total error $1$.
 
 > **NOTE:**
 >
@@ -441,25 +461,25 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > Let $p$ and $q$ be different [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, where every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_k$ under $p$ also has a positive probability $q_k$ under $q$. Let $\delta$ be in $\mathopen{}\left(0, 1\right)\mathclose{}$, and suppose that a [test between](#def-two-distribution-test) the $n$-fold products of $p$ and $q$ has [total error](#def-total-testing-error) at most $\delta$. The number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $n$ is at least $2 (1 - \delta)^2$ divided by the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ in [nats](entropy.llms.md#def-nat):
 >
 > $$n\ge \frac{2 (1 - \delta)^2}{{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}.
-> \tag{19}$$
+> \tag{23}$$
 
 > **NOTE:**
 >
 > *Proof*. The [total error](#def-total-testing-error) is at most $\delta$, and by [Theorem 4](#thm-testing-sample-size) it is at least $1 - \sqrt{\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}$, so
 >
 > $$\sqrt{\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}} \ge 1 - \delta.
-> \tag{20}$$
+> \tag{24}$$
 >
 > Both sides are nonnegative, so squaring keeps the order:
 >
 > $$\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge (1 - \delta)^2.
-> \tag{21}$$
+> \tag{25}$$
 >
-> The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is positive, [because](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) $p$ and $q$ are different, so solving for $n$ gives [Equation 19](#eq-testing-sample-size-n).
+> The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is positive, [because](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) $p$ and $q$ are different, so solving for $n$ gives [Equation 23](#eq-testing-sample-size-n).
 
 > **NOTE:**
 >
-> **Example 6 (Flips needed to notice a slightly biased coin)**  
+> **Example 10 (Flips needed to notice a slightly biased coin)**  
 >
 > A coin shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.6$, and it is flipped $n$ times. [Figure 5](#fig-testing-sample-size) shows the least [total error of a test](#def-total-testing-error), from [Theorem 1](#thm-least-testing-error), and the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [total error](#def-total-testing-error) from [Theorem 4](#thm-testing-sample-size). Two [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of flips with the same number of heads have the same probability under each coin, so the least total error is the sum, over the possible numbers of heads, of the smaller of the two [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) probabilities.
 >
@@ -501,11 +521,6 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 >   col = c("#0072B2", "#D55E00"),
 >   legend = c("least total error of any test", "lower bound")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > max_error <- 0.1
 > flips_bound <- ceiling(2 * (1 - max_error)^2 / kl_coins)
@@ -543,7 +558,7 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > &\le \tfrac{4}{3} \cdot 2 \Delta^2 && \text{(} 1 - 4 \Delta^2 \ge \tfrac{3}{4} \text{)} \\
 > &= \tfrac{8}{3} \Delta^2. && \text{(multiply)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{26}$$
 >
 > The first [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is [a property of the logarithm](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent). The second holds because the difference is at most one quarter.
 
@@ -565,7 +580,7 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > &\ge \frac{2 (1 - \delta)^2}{\tfrac{8}{3} \Delta^2} && \text{(the divergence is at most } \tfrac{8}{3} \Delta^2 \text{)} \\
 > &= \frac{3 (1 - \delta)^2}{4 \Delta^2}. && \text{(simplify)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{27}$$
 >
 > The first step is [Corollary 1](#cor-testing-sample-size), and the second is [Exercise 1](#exr-kl-divergence-small-bias).
 
@@ -595,7 +610,7 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > &\le 2 \text{e}^{-{\ln\mathopen{}\left(2 / \delta\right)\mathclose{}}} && \text{(} n\Delta^2 / 2 \ge {\ln\mathopen{}\left(2 / \delta\right)\mathclose{}} \text{)} \\
 > &= \delta. && \text{(simplify)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{28}$$
 
 > **NOTE:**
 >
@@ -606,11 +621,21 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > $$\frac{3 (1 - \delta)^2}{4} \cdot\frac{1}{\Delta^2}
 > \le n^* \le
 > {\mathopen{}\left\lceil 2 {\ln\mathopen{}\left(\frac{2}{\delta}\right)\mathclose{}} \cdot\frac{1}{\Delta^2}\right\rceil\mathclose{}}.
-> \tag{25}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
 > *Proof*. The left [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) follows from [Corollary 1](#cor-testing-sample-size), as [Exercise 2](#exr-flips-needed-small-bias) shows. The right inequality follows from [Exercise 3](#exr-flips-enough-small-bias), because the [test](#def-two-distribution-test) there has [total error](#def-total-testing-error) at most $\delta$ at that number of flips.
+
+> **NOTE:**
+>
+> **Example 11 (A coin with 55 heads in 100)**  
+>
+> One coin is fair, and another lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.55$, so $\Delta= 0.05$ and $1/\Delta^2 = 400$. Suppose that the [total error](#def-total-testing-error) must be at most $\delta= 0.1$. [Corollary 2](#cor-flips-small-bias) puts the number of flips needed between
+>
+> $$\frac{3 \cdot 0.9^2}{4} \cdot 400 = 243 \quad \text{and} \quad {\mathopen{}\left\lceil 2 \ln 20 \cdot 400\right\rceil\mathclose{}} = 2397. \tag{30}$$
+>
+> If $\Delta$ is half as large, both numbers are about four times as large.
 
 > **NOTE:**
 >

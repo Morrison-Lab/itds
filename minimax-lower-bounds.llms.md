@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:03:48 (PST)
+Last modified: 2026-12-23 16:31:44 (PST)
 
 Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a treatment works from $100$ patients. We might ask for a better [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) than the fraction of successes, and how much better any estimator could be. A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [minimax risk](#def-minimax-risk) shows how much improvement is still possible: it is a [mean squared error](#def-mse-parameter-value) that every estimator reaches or exceeds for some value of the true probability. The proofs turn an accurate estimator into an accurate [guess](fano-inequality.llms.md#def-guess), and use the results on wrong guesses from [Testing between two distributions](testing-two-distributions.llms.md) and [Fano’s inequality](fano-inequality.llms.md).
 
@@ -63,11 +63,6 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 >   col = curve_colors,
 >   legend = paste(flip_counts, "flips")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -131,11 +126,6 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 >   col = c("#0072B2", "#D55E00"),
 >   legend = c("fraction of heads", "with 4 imaginary flips")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -232,12 +222,22 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 
 > **NOTE:**
 >
+> **Example 5 (Two coins and 25 flips)**  
+>
+> Suppose that a coin may land heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.6$. So $\Delta= 0.1$. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the second coin from the first is $0.0204$ [nats](entropy.llms.md#def-nat). For $25$ flips, the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Theorem 1](#thm-le-cam) is
+>
+> $$\frac{0.1^2}{8} {\mathopen{}\left(1 - \sqrt{\tfrac{25}{2} \cdot 0.0204}\right)\mathclose{}} \approx 0.00062. \tag{13}$$
+>
+> The average of $25$ flips, with heads counted as $1$ and tails as $0$, has [mean squared error](#def-mse-parameter-value) $0.5 \cdot 0.5 / 25 = 0.01$ for the fair coin.
+
+> **NOTE:**
+>
 > **Corollary 1 (The minimax risk of a coin is between two multiples of one over the number of flips)** A coin with any [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads is flipped $n$ times, where $n$ is at least $3$. The [minimax risk](#def-minimax-risk) ${{R^{*}_{n}}\mathopen{}\left(\mathopen{}\left[0, 1\right]\mathclose{}\right)\mathclose{}}$ is between two multiples of $1 / n$:
 >
 > $$\frac{3}{256} \cdot\frac{1}{n}
 > \le {{R^{*}_{n}}\mathopen{}\left(\mathopen{}\left[0, 1\right]\mathclose{}\right)\mathclose{}} \le
 > \frac{1}{4} \cdot\frac{1}{n}.
-> \tag{13}$$
+> \tag{14}$$
 
 > **NOTE:**
 >
@@ -246,7 +246,7 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > For the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound), we apply [Theorem 1](#thm-le-cam) to $\theta_1 = \tfrac{1}{2}$ and $\theta_2 = \tfrac{1}{2} + \Delta$ with
 >
 > $$\Delta= \sqrt{\frac{3}{16 n}}.
-> \tag{14}$$
+> \tag{15}$$
 >
 > This $\Delta$ is at most $\tfrac{1}{4}$, because $n$ is at least $3$. So both coins show heads and tails with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), as [Theorem 1](#thm-le-cam) requires, and [the divergence between the two coins](testing-two-distributions.llms.md#exr-kl-divergence-small-bias) is at most $\tfrac{8}{3} \Delta^2$ [nats](entropy.llms.md#def-nat). Then
 >
@@ -256,16 +256,16 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > &= \sqrt{\tfrac{4 n}{3} \Delta^2} && \text{(multiply)} \\
 > &= \sqrt{\tfrac{1}{4}} = \tfrac{1}{2}, && \text{(} \Delta^2 = 3 / (16 n) \text{)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{16}$$
 >
 > and the right side of [Equation 11](#eq-le-cam) is at least
 >
 > $$\frac{\Delta^2}{8} \mathopen{}\left(1 - \tfrac{1}{2}\right)\mathclose{} = \frac{\Delta^2}{16} = \frac{3}{256 n}.
-> \tag{16}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
-> **Example 5 (Accuracy that no estimator can beat)** [Figure 3](#fig-coin-minimax-risk) shows both sides of [Corollary 1](#cor-coin-minimax-risk) as errors on the scale of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads, by taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root). With $n= 100$ flips, the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) has a [root mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-rmse) of at most $\sqrt{1 / 400} = 0.05$. Every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a root mean squared error of at least $\sqrt{3 / 25600} \approx 0.011$ for some coin. Both numbers are halved when the number of flips is multiplied by $4$. So the [worst-case mean squared error](#def-worst-case-mse) of the fraction of heads falls as fast as that of any estimator, apart from a constant factor.
+> **Example 6 (Accuracy that no estimator can beat)** [Figure 3](#fig-coin-minimax-risk) shows both sides of [Corollary 1](#cor-coin-minimax-risk) as errors on the scale of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads, by taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root). With $n= 100$ flips, the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) has a [root mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-rmse) of at most $\sqrt{1 / 400} = 0.05$. Every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a root mean squared error of at least $\sqrt{3 / 25600} \approx 0.011$ for some coin. Both numbers are halved when the number of flips is multiplied by $4$. So the [worst-case mean squared error](#def-worst-case-mse) of the fraction of heads falls as fast as that of any estimator, apart from a constant factor.
 >
 > Show code
 >
@@ -314,11 +314,6 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 >   col = c("#0072B2", "#D55E00"),
 >   legend = c("fraction of heads", "lower bound")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -332,23 +327,23 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 >
 > **Theorem 2 (Fano’s method: the minimax risk is large if many similar distributions have distant parameters)**  
 >
-> Let $\theta_1, \ldots, \theta_m$ be values in the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) $\Theta$, where $m$ is at least $2$. Suppose that the [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) $\mathopen{}\left\lVert\theta_x - \theta_z\right\rVert\mathclose{}$ between every two of them is at least a positive number $\Delta$. Suppose that $p_{\theta_1}, \ldots, p_{\theta_m}$ give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome), and that every [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p_{\theta_x} \,\Vert\, p_{\theta_z}\right)\mathclose{}}$ is at most $d$ [bits](entropy.llms.md#def-bit). The [minimax risk](#def-minimax-risk) ${{R^{*}_{n}}\mathopen{}\left(\Theta\right)\mathclose{}}$ is at least $\Delta^2 / 4$ times the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [error probability of a guess](fano-inequality.llms.md#def-guess-error) in [Equation 18](#eq-fano-minimax-guess):
+> Let $\theta_1, \ldots, \theta_m$ be values in the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) $\Theta$, where $m$ is at least $2$. Suppose that the [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) $\mathopen{}\left\lVert\theta_x - \theta_z\right\rVert\mathclose{}$ between every two of them is at least a positive number $\Delta$. Suppose that $p_{\theta_1}, \ldots, p_{\theta_m}$ give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome), and that every [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p_{\theta_x} \,\Vert\, p_{\theta_z}\right)\mathclose{}}$ is at most $d$ [bits](entropy.llms.md#def-bit). The [minimax risk](#def-minimax-risk) ${{R^{*}_{n}}\mathopen{}\left(\Theta\right)\mathclose{}}$ is at least $\Delta^2 / 4$ times the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [error probability of a guess](fano-inequality.llms.md#def-guess-error) in [Equation 19](#eq-fano-minimax-guess):
 >
 > $${{R^{*}_{n}}\mathopen{}\left(\Theta\right)\mathclose{}} \ge \frac{\Delta^2}{4} \mathopen{}\left(1 - \frac{nd + 1}{\log_2 m}\right)\mathclose{}.
-> \tag{17}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $\hat{\theta}$ be an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), and let $\hat{X}$ be the number of the nearest value, as in [Lemma 1](#lem-estimate-to-guess). It is a [guess](fano-inequality.llms.md#def-guess) of $X$ from $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), so [Fano’s inequality for many observations](fano-inequality.llms.md#thm-fano-observations) says that
 >
 > $${\Pr\mathopen{}\left(\hat{X} \ne X\right)\mathclose{}} \ge 1 - \frac{nd + 1}{\log_2 m}.
-> \tag{18}$$
+> \tag{19}$$
 >
-> By [Lemma 1](#lem-estimate-to-guess), the [worst-case mean squared error](#def-worst-case-mse) of $\hat{\theta}$ is at least $\Delta^2 / 4$ times the left side. The right side of [Equation 17](#eq-fano-minimax) does not depend on the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), so it is also a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) over estimators.
+> By [Lemma 1](#lem-estimate-to-guess), the [worst-case mean squared error](#def-worst-case-mse) of $\hat{\theta}$ is at least $\Delta^2 / 4$ times the left side. The right side of [Equation 18](#eq-fano-minimax) does not depend on the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), so it is also a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) over estimators.
 
 > **NOTE:**
 >
-> **Example 6 (Estimating the success probabilities of 1024 treatments)**  
+> **Example 7 (Estimating the success probabilities of 1024 treatments)**  
 >
 > One of $m = 1024$ treatments works with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$, and the others work with probability $0.5$. We do not know which treatment is the better one. In each round, every treatment is tried on one new patient, and all the results are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). The parameter is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the $1024$ success probabilities, so the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) has $1024$ values. Two of them differ by $0.1$ in two of the probabilities, so their squared [distance](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance) is $\Delta^2 = 2 \times 0.1^2 = 0.02$. The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between any two is $d \approx 0.0585$ [bits](entropy.llms.md#def-bit), as for [one biased coin among many](fano-inequality.llms.md#exm-fano-sample-size). Every result of a round has positive probability for each of the $1024$ values, as [Theorem 2](#thm-fano-minimax) requires.
 >
@@ -357,7 +352,7 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > $${{R^{*}_{50}}\mathopen{}\left(\Theta\right)\mathclose{}}
 > \ge \frac{0.02}{4} \mathopen{}\left(1 - \frac{50 \times 0.0585 + 1}{10}\right)\mathclose{}
 > \approx 0.0030.
-> \tag{19}$$
+> \tag{20}$$
 >
 > For two of the $1024$ values, [Theorem 1](#thm-le-cam) gives a negative [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound). Their divergence is about $0.0405$ [nats](entropy.llms.md#def-nat), and the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) in [Equation 11](#eq-le-cam) is $\sqrt{25 \times 0.0405} \approx 1.01$. The lower bound from [Theorem 2](#thm-fano-minimax) is positive because it uses all $1024$ values.
 
@@ -370,7 +365,7 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > For each list $v = (v_1, \ldots, v_k)$ of zeros and ones, let $\theta_v$ be a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $k$ numbers in the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) $\Theta$. Suppose that component $j$ of $\theta_v$ depends only on $v_j$, and that its two values differ by at least $\Delta> 0$. Suppose that all the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p_{\theta_v}$ give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome), and that the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p_{\theta_v} \,\Vert\, p_{\theta_w}\right)\mathclose{}}$ is at most $d$ [nats](entropy.llms.md#def-nat) whenever $w$ is $v$ with one $0$ changed to $1$. The [minimax risk](#def-minimax-risk) ${{R^{*}_{n}}\mathopen{}\left(\Theta\right)\mathclose{}}$ is at least $k$ times the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) that [Theorem 1](#thm-le-cam) gives for one component:
 >
 > $${{R^{*}_{n}}\mathopen{}\left(\Theta\right)\mathclose{}} \ge \frac{k \Delta^2}{8} \mathopen{}\left(1 - \sqrt{\tfrac{nd}{2}}\right)\mathclose{}.
-> \tag{20}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
@@ -382,16 +377,24 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > &= \frac{1}{2^k} \sum_v \sum_{j=1}^{k} {\mathbb{E}_{\theta_v}\mathopen{}\left[{\mathopen{}\left(\hat{\theta}_j - \theta_{v, j}\right)\mathclose{}}^2\right]\mathclose{}} && \text{(squared distance is a sum)} \\
 > &= \sum_{j=1}^{k} \frac{1}{2^k} \sum_v {\mathbb{E}_{\theta_v}\mathopen{}\left[{\mathopen{}\left(\hat{\theta}_j - \theta_{v, j}\right)\mathclose{}}^2\right]\mathclose{}}. && \text{(exchange the sums)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{22}$$
 >
 > Now we fix a component $j$. We divide the $2^k$ lists into $2^{k - 1}$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(v, w)$. The list $v$ has a zero at position $j$, and $w$ is $v$ with that zero changed to a one. Within a pair, $p_{\theta_v}$ and $p_{\theta_w}$ are two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with different numbers $\theta_{v, j}$ and $\theta_{w, j}$ as their parameters, and $\hat{\theta}_j$ is an estimator of that number. So we apply [Theorem 1](#thm-le-cam) with these two numbers as the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space). The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the two distributions is at most $d$, so
 >
 > $$\tfrac{1}{2} {\mathbb{E}_{\theta_v}\mathopen{}\left[{\mathopen{}\left(\hat{\theta}_j - \theta_{v, j}\right)\mathclose{}}^2\right]\mathclose{}}
 > + \tfrac{1}{2} {\mathbb{E}_{\theta_w}\mathopen{}\left[{\mathopen{}\left(\hat{\theta}_j - \theta_{w, j}\right)\mathclose{}}^2\right]\mathclose{}}
 > \ge \frac{\Delta^2}{8} \mathopen{}\left(1 - \sqrt{\tfrac{nd}{2}}\right)\mathclose{}.
-> \tag{22}$$
+> \tag{23}$$
 >
-> The average over all $2^k$ lists is the average of the left side over the $2^{k - 1}$ pairs, so it has the same [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound). Adding these $k$ lower bounds gives the right side of [Equation 20](#eq-assouad). It does not depend on the estimator, so it is also a lower bound on the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum).
+> The average over all $2^k$ lists is the average of the left side over the $2^{k - 1}$ pairs, so it has the same [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound). Adding these $k$ lower bounds gives the right side of [Equation 21](#eq-assouad). It does not depend on the estimator, so it is also a lower bound on the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum).
+
+> **NOTE:**
+>
+> **Example 8 (Ten coins, each flipped 25 times)**  
+>
+> Take ten coins like the one in [Example 5](#exm-le-cam): each lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.6$. One [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is a flip of every coin, and the ten flips are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Changing one coin from $0.5$ to $0.6$ gives a [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $0.0204$ [nats](entropy.llms.md#def-nat), because the flips are independent and the other nine coins stay the same. For $25$ observations, the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Theorem 3](#thm-assouad) is ten times the one for a single coin:
+>
+> $$10 \cdot 0.00062 = 0.0062. \tag{24}$$
 
 > **NOTE:**
 >
@@ -402,17 +405,17 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > $$\frac{3}{256} \cdot\frac{k}{n}
 > \le {{R^{*}_{n}}\mathopen{}\left(\mathopen{}\left[0, 1\right]\mathclose{}^k\right)\mathclose{}} \le
 > \frac{1}{4} \cdot\frac{k}{n}.
-> \tag{23}$$
+> \tag{25}$$
 
 > **NOTE:**
 >
 > *Proof*. For the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound), we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) by the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of its coin. The [mean squared error](#def-mse-parameter-value) is the sum over the coins, and each term is at most $\tfrac{1}{4 n}$ by [Example 2](#exm-worst-case-mse).
 >
-> For the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound), let component $j$ of $\theta_v$ be $\tfrac{1}{2} + v_j \Delta$, with the same $\Delta= \sqrt{3 / (16 n)} \le \tfrac{1}{4}$ as in [Corollary 1](#cor-coin-minimax-risk). These probabilities are between $\tfrac{1}{2}$ and $\tfrac{3}{4}$, so every result of a round has positive probability, as [Theorem 3](#thm-assouad) requires. If $w$ is $v$ with one $0$ changed to $1$, then the two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a round differ only in one coin. The factors of the other coins cancel in $p_{\theta_v} / p_{\theta_w}$, so the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is the one between a fair coin and a coin with probability $\tfrac{1}{2} + \Delta$ of heads, which is at most $\tfrac{8}{3} \Delta^2$ [nats](entropy.llms.md#def-nat). As in [Equation 15](#eq-coin-minimax-risk-root), the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) in [Theorem 3](#thm-assouad) is at most $\tfrac{1}{2}$, so the right side of [Equation 20](#eq-assouad) is at least $k \Delta^2 / 16 = \tfrac{3 k}{256 n}$.
+> For the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound), let component $j$ of $\theta_v$ be $\tfrac{1}{2} + v_j \Delta$, with the same $\Delta= \sqrt{3 / (16 n)} \le \tfrac{1}{4}$ as in [Corollary 1](#cor-coin-minimax-risk). These probabilities are between $\tfrac{1}{2}$ and $\tfrac{3}{4}$, so every result of a round has positive probability, as [Theorem 3](#thm-assouad) requires. If $w$ is $v$ with one $0$ changed to $1$, then the two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a round differ only in one coin. The factors of the other coins cancel in $p_{\theta_v} / p_{\theta_w}$, so the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is the one between a fair coin and a coin with probability $\tfrac{1}{2} + \Delta$ of heads, which is at most $\tfrac{8}{3} \Delta^2$ [nats](entropy.llms.md#def-nat). As in [Equation 16](#eq-coin-minimax-risk-root), the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) in [Theorem 3](#thm-assouad) is at most $\tfrac{1}{2}$, so the right side of [Equation 21](#eq-assouad) is at least $k \Delta^2 / 16 = \tfrac{3 k}{256 n}$.
 
 > **NOTE:**
 >
-> **Example 7 (The success probabilities of 20 treatments)**  
+> **Example 9 (The success probabilities of 20 treatments)**  
 >
 > A trial gives each of $k = 20$ treatments to its own group of $n= 100$ patients, and all the results are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the $20$ success [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) by the $20$ observed fractions of successes. The [mean squared error](#def-mse-parameter-value) for the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $20$ probabilities is at most $20 / 400 = 0.05$. By [Corollary 2](#cor-many-coins-minimax-risk), every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a mean squared error of at least $\tfrac{3 \times 20}{256 \times 100} \approx 0.0023$ for some list of success probabilities. With $40$ treatments, twice as many patients per treatment are needed to keep both numbers the same.
 
@@ -433,7 +436,7 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > **Exercise 1 (Imaginary flips can make the error the same for every coin)** The second [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) in [Example 2](#exm-worst-case-mse) is computed from the number of heads $H$ in $n$ flips:
 >
 > $$\hat{\theta}= \frac{H + \sqrt{n} / 2}{n+ \sqrt{n}}.
-> \tag{24}$$
+> \tag{26}$$
 >
 > Show that for every [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $\theta$, its [mean squared error](#def-mse-parameter-value) ${\operatorname{MSE}_{\theta}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ is $\tfrac{1}{4 \mathopen{}\left(\sqrt{n} + 1\right)\mathclose{}^2}$.
 
@@ -448,7 +451,7 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > &= \frac{H + \sqrt{n} / 2 - \mathopen{}\left(n+ \sqrt{n}\right)\mathclose{} \theta}{n+ \sqrt{n}} && \text{(common denominator)} \\
 > &= \frac{{\mathopen{}\left(H - n\theta\right)\mathclose{}} + \sqrt{n} {\mathopen{}\left(\tfrac{1}{2} - \theta\right)\mathclose{}}}{n+ \sqrt{n}}. && \text{(group the terms)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{27}$$
 >
 > The number of heads $H$ is [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $n\theta$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $n\theta(1 - \theta)$. So the first term of the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) has mean $0$. The second term is a constant, so the product of the two terms has mean $0$ too:
 >
@@ -461,16 +464,16 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > &= \frac{n/ 4}{n\mathopen{}\left(\sqrt{n} + 1\right)\mathclose{}^2} && \text{(factor out } \sqrt{n} \text{)} \\
 > &= \frac{1}{4 \mathopen{}\left(\sqrt{n} + 1\right)\mathclose{}^2}. && \text{(cancel } n\text{)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{28}$$
 
 > **NOTE:**
 >
 > **Exercise 2 (The best distance for Le Cam’s method)** Let $\Delta$ be a positive number that is at most $\tfrac{1}{4}$, and suppose that the coin is flipped at least $6$ times. In the proof of [Corollary 1](#cor-coin-minimax-risk), the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) from [Theorem 1](#thm-le-cam) is at least
 >
 > $$\frac{\Delta^2}{8} \mathopen{}\left(1 - \Delta\sqrt{\tfrac{4 n}{3}}\right)\mathclose{}.
-> \tag{27}$$
+> \tag{29}$$
 >
-> Find the largest lower bound that [Equation 27](#eq-exr-le-cam-separation) gives.
+> Find the largest lower bound that [Equation 29](#eq-exr-le-cam-separation) gives.
 
 > **NOTE:**
 >
@@ -479,17 +482,17 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > Let $c = \sqrt{4 n/ 3}$. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\Delta^2 \mathopen{}\left(1 - c \Delta\right)\mathclose{} = \Delta^2 - c \Delta^3$ is
 >
 > $$2 \Delta- 3 c \Delta^2 = \Delta\mathopen{}\left(2 - 3 c \Delta\right)\mathclose{}.
-> \tag{28}$$
+> \tag{30}$$
 >
 > It is positive for $\Delta< \tfrac{2}{3 c}$ and negative for $\Delta> \tfrac{2}{3 c}$, so the largest value is at
 >
 > $$\Delta= \frac{2}{3 c} = \frac{2}{3} \sqrt{\frac{3}{4 n}} = \frac{1}{\sqrt{3 n}}.
-> \tag{29}$$
+> \tag{31}$$
 >
 > For at least $6$ flips, this $\Delta$ is at most $1 / \sqrt{18} \approx 0.236$, which is less than $\tfrac{1}{4}$. There $c \Delta= \tfrac{2}{3}$, so the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is
 >
 > $$\frac{1}{8} \cdot\frac{1}{3 n} \mathopen{}\left(1 - \tfrac{2}{3}\right)\mathclose{} = \frac{1}{72 n}.
-> \tag{30}$$
+> \tag{32}$$
 >
 > It is a little larger than $\tfrac{3}{256 n}$, because $\tfrac{1}{72} \approx 0.0139$ and $\tfrac{3}{256} \approx 0.0117$.
 
@@ -497,7 +500,7 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 >
 > **Exercise 3 (Changing which treatment is better changes the distribution a little)**  
 >
-> As in [Example 6](#exm-fano-minimax), one of $m$ treatments works with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2} + \varepsilon$, and the others work with probability $\tfrac{1}{2}$. The number $\varepsilon$ is positive and at most $\tfrac{1}{4}$. Each round tries every treatment on one new patient, and the results are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Let $p_x$ be the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the results of a round if treatment $x$ is the better one.
+> As in [Example 7](#exm-fano-minimax), one of $m$ treatments works with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2} + \varepsilon$, and the others work with probability $\tfrac{1}{2}$. The number $\varepsilon$ is positive and at most $\tfrac{1}{4}$. Each round tries every treatment on one new patient, and the results are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Let $p_x$ be the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the results of a round if treatment $x$ is the better one.
 >
 > Show that ${{D_{\mathrm{KL}}}\mathopen{}\left(p_x \,\Vert\, p_z\right)\mathclose{}}$ is at most $12 \varepsilon^2$ [bits](entropy.llms.md#def-bit) for every two treatments $x$ and $z$.
 
@@ -512,7 +515,7 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > &= \mathopen{}\left(\tfrac{1}{2} + \varepsilon\right)\mathclose{} {\ln\mathopen{}\left(\frac{1/2 + \varepsilon}{1/2}\right)\mathclose{}} + \mathopen{}\left(\tfrac{1}{2} - \varepsilon\right)\mathclose{} {\ln\mathopen{}\left(\frac{1/2 - \varepsilon}{1/2}\right)\mathclose{}} \\
 > &\quad + \tfrac{1}{2} {\ln\mathopen{}\left(\frac{1/2}{1/2 + \varepsilon}\right)\mathclose{}} + \tfrac{1}{2} {\ln\mathopen{}\left(\frac{1/2}{1/2 - \varepsilon}\right)\mathclose{}}. && \text{(definition)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{33}$$
 >
 > The [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in the second line are the negatives of those in the first, so
 >
@@ -524,7 +527,7 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > &= \frac{4 \varepsilon^2}{1 - 2 \varepsilon} && \text{(common denominator)} \\
 > &\le 8 \varepsilon^2. && \text{(} \varepsilon\text{ is at most } \tfrac{1}{4} \text{)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{34}$$
 >
 > One nat is less than $1.5$ [bits](entropy.llms.md#def-bit), so $8 \varepsilon^2$ nats are less than $12 \varepsilon^2$ bits.
 
@@ -549,7 +552,7 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > &\ge \frac{\varepsilon^2}{8} && \text{(} \log_2 m \ge 4 \text{)} \\
 > &= \frac{\log_2 m}{192 n}. && \text{(value of } \varepsilon^2 \text{)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{35}$$
 >
 > Now suppose that we knew which treatment was the better one. The other success probabilities are known to be $\tfrac{1}{2}$, so we would [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) only one number. The fraction of successes of that treatment has a [mean squared error](#def-mse-parameter-value) of at most $\tfrac{1}{4 n}$, however many treatments there are. The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) above is $\tfrac{\log_2 m}{48}$ times as large, and this factor is larger than any given number if there are enough treatments.
 

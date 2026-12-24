@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 16:03:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:31:44 (PST)</p>
 </section><section class="slide level2"><p>A <a href="./huffman-codes.html#def-huffman-code">Huffman code</a> gives each value a whole number of <a href="./entropy.html#def-bit">bits</a>, so its <a href="./source-coding.html#def-expected-length">expected length</a> can exceed the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.</p>
 </section><section id="sec-arithmetic-coding" class="slide level2 scrollable" data-number="1"><h2>
 <span class="header-section-number">1</span> Arithmetic coding</h2>
@@ -423,8 +423,8 @@
 <span id="cb3-28"><a aria-label="28"></a>  )</span>
 <span id="cb3-29"><a aria-label="29"></a>  <span class="fu">text</span>(<span class="at">x =</span> <span class="sc">-</span><span class="fl">0.02</span>, <span class="at">y =</span> <span class="sc">-</span>i <span class="sc">+</span> <span class="fl">0.95</span>, <span class="at">labels =</span> <span class="fu">signif</span>(row_lower[i], <span class="dv">4</span>), <span class="at">adj =</span> <span class="dv">1</span>)</span>
 <span id="cb3-30"><a aria-label="30"></a>  <span class="fu">text</span>(<span class="at">x =</span> <span class="fl">1.02</span>, <span class="at">y =</span> <span class="sc">-</span>i <span class="sc">+</span> <span class="fl">0.95</span>, <span class="at">labels =</span> <span class="fu">signif</span>(row_upper[i], <span class="dv">4</span>), <span class="at">adj =</span> <span class="dv">0</span>)</span>
-<span id="cb3-31"><a aria-label="31"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-31"><a aria-label="31"></a>}</span>
+<span id="cb3-32"><a aria-label="32"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-arithmetic-code" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-arithmetic-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The rounds of the <a href="#/def-arithmetic-code">arithmetic code</a> for the message <span class="math inline">\(a, c, b, a\)</span>, with the slice of the value sent filled in.
@@ -449,6 +449,50 @@ Figure&nbsp;1: The rounds of the <a href="#/def-arithmetic-code">arithmetic code
 <p>The parts that the values of <span class="math inline">\(X\)</span> own are the slices <span class="math inline">\([F(x), F(x) + {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}})\)</span>, which do not overlap, because each starts where the one before it ends. So the parts of one slice do not overlap either.</p>
 <p>Let <span class="math inline">\(x\)</span> and <span class="math inline">\(x'\)</span> be two different messages, and let <span class="math inline">\(j\)</span> be the first position where they differ. Before round <span class="math inline">\(j\)</span>, both messages have the same slice. At round <span class="math inline">\(j\)</span> they take different parts of it, which do not overlap. Later rounds keep each slice inside its own part, so the final slices do not overlap.</p>
 </div>
+</section><section class="slide level2"><div id="exm-arithmetic-interval" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (The final slices of two letters)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is a table -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: a and b are the values of the source, as in the definition of an arithmetic code. No macro names them. -->
+<p>A source has the values <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, in that order, with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(0.75\)</span> and <span class="math inline">\(0.25\)</span>. <a href="#/tbl-arithmetic-interval" class="quarto-xref">Table&nbsp;1</a> lists the final slices of the four messages of length <span class="math inline">\(2\)</span>.</p>
+<div id="tbl-arithmetic-interval" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-arithmetic-interval-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The final slices of the <a href="#/def-arithmetic-code">arithmetic code</a> for two letters.
+</figcaption><div aria-describedby="tbl-arithmetic-interval-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Message</th>
+<th style="text-align: left;">Final slice</th>
+<th style="text-align: right;">Width</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(aa\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([0, 0.5625)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.5625\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(ab\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([0.5625, 0.75)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1875\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(ba\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([0.75, 0.9375)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.1875\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(bb\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([0.9375, 1)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0625\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Each width is a product of two <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>, such as <span class="math inline">\(0.75 \cdot 0.25 = 0.1875\)</span> for <span class="math inline">\(ab\)</span>. The slices do not overlap, and together they fill <span class="math inline">\([0, 1)\)</span>.</p>
+</div>
 </section><section class="slide level2"><div id="thm-arithmetic-prefix-code" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Arithmetic codes are prefix codes)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> whose values each have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>. Then the codewords of the <a href="#/def-arithmetic-code">arithmetic code</a> for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> copies of <span class="math inline">\(X\)</span> form a <a href="./huffman-codes.html#def-prefix-code">prefix code</a> on the messages of length <span class="math inline">\(n\)</span>.</p>
 </div>
@@ -457,6 +501,58 @@ Figure&nbsp;1: The rounds of the <a href="#/def-arithmetic-code">arithmetic code
 <p><span id="eq-arithmetic-prefix-code"><span class="math display">\[t \le m &lt; t + 2^{-k}. \tag{1}\]</span></span></p>
 <p>Because <span class="math inline">\(k \ge -\log_2 w + 1\)</span>, we have <span class="math inline">\(2^{-k} \le w/2\)</span>. So <span class="math inline">\(t &gt; m - 2^{-k} \ge m - w/2 = a\)</span>, and <span class="math inline">\(t + 2^{-k} \le m + w/2 = a + w\)</span>. Therefore the slice <span class="math inline">\([t, t + 2^{-k})\)</span>, which holds the numbers whose <a href="./entropy.html#def-bit">bits</a> begin with <span class="math inline">\(c(x)\)</span>, lies inside the final slice of <span class="math inline">\(x\)</span>.</p>
 <p>Suppose that <span class="math inline">\(c(x)\)</span> were the beginning of <span class="math inline">\(c(x')\)</span> for two different messages <span class="math inline">\(x\)</span> and <span class="math inline">\(x'\)</span>. Every number whose digits begin with <span class="math inline">\(c(x')\)</span> also begins with <span class="math inline">\(c(x)\)</span>, so the slice of <span class="math inline">\(c(x')\)</span> lies inside the slice of <span class="math inline">\(c(x)\)</span>. The first lies inside the final slice of <span class="math inline">\(x'\)</span>, and the second inside the final slice of <span class="math inline">\(x\)</span>, so these two final slices would share a point. <a href="#/lem-arithmetic-interval" class="quarto-xref">Lemma&nbsp;1</a> rules that out, so no codeword is the beginning of another.</p>
+</div>
+</section><section class="slide level2"><div id="exm-arithmetic-prefix-code" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Four codewords for two letters)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is a table -->
+<p>Continue <a href="#/exm-arithmetic-interval" class="quarto-xref">Example&nbsp;2</a>. <a href="#/tbl-arithmetic-prefix-code" class="quarto-xref">Table&nbsp;2</a> gives the <a href="./source-coding.html#def-code">codeword</a> of each message: the first digits of the midpoint of its final slice, written in base <span class="math inline">\(2\)</span>.</p>
+<div id="tbl-arithmetic-prefix-code" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-arithmetic-prefix-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: The codewords of the <a href="#/def-arithmetic-code">arithmetic code</a> for two letters.
+</figcaption><div aria-describedby="tbl-arithmetic-prefix-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Message</th>
+<th style="text-align: right;">Midpoint</th>
+<th style="text-align: left;">In base 2</th>
+<th style="text-align: right;">Length</th>
+<th style="text-align: left;"><a href="./source-coding.html#def-code">Codeword</a></th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(aa\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.28125\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.01001\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(01\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(ab\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.65625\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.10101\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1010\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(ba\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.84375\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.11011\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1101\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(bb\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.96875\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.11111\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(11111\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>No <a href="./source-coding.html#def-code">codeword</a> is the start of another, so the four form a <a href="./huffman-codes.html#def-prefix-code">prefix code</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-arithmetic-code-length" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (The expected length of an arithmetic code)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> that takes a finite number of values, each with positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, and let <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> be its <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> with base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>. Then the <a href="#/def-arithmetic-code">arithmetic code</a> for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> copies of <span class="math inline">\(X\)</span> has <a href="./source-coding.html#def-expected-length">expected length</a></p>
@@ -467,6 +563,19 @@ Figure&nbsp;1: The rounds of the <a href="#/def-arithmetic-code">arithmetic code
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/lem-arithmetic-interval" class="quarto-xref">Lemma&nbsp;1</a>, the final slice of a message <span class="math inline">\(x = (x_1, \ldots, x_n)\)</span> has width <span class="math inline">\(w = {\mathbb{p}\mathopen{}\left(x_1\right)\mathclose{}} \cdots {\mathbb{p}\mathopen{}\left(x_n\right)\mathclose{}}\)</span>. So the <a href="./source-coding.html#def-code">codeword length</a> satisfies</p>
 <p><span id="eq-arithmetic-code-length-2"><span class="math display">\[{\ell\mathopen{}\left(x\right)\mathclose{}} = {\mathopen{}\left\lceil-\log_2 w\right\rceil\mathclose{}} + 1 &lt; -\log_2 w + 2 = \sum_{i=1}^{n} \mathopen{}\left(-\log_2 {\mathbb{p}\mathopen{}\left(x_i\right)\mathclose{}}\right)\mathclose{} + 2. \tag{3}\]</span></span></p>
 <p>Taking the average over messages, and using that each copy <span class="math inline">\(X_i\)</span> has the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[-\log_2 {\mathbb{p}\mathopen{}\left(X_i\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span>, gives <span class="math inline">\(L&lt; n {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 2\)</span>. Dividing by <span class="math inline">\(n\)</span> gives the length per copy.</p>
+</div>
+</section><section class="slide level2"><div id="exm-arithmetic-code-length" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Bits per letter for two letters and for a hundred)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares a few numbers -->
+<p>The <a href="./source-coding.html#def-code">codewords</a> in <a href="#/exm-arithmetic-prefix-code" class="quarto-xref">Example&nbsp;3</a> have <a href="./source-coding.html#def-expected-length">expected length</a></p>
+<p><span id="eq-exm-arithmetic-code-length"><span class="math display">\[
+\begin{aligned}
+L
+&amp;= 0.5625 \cdot 2 + 0.1875 \cdot 4 + 0.1875 \cdot 4 + 0.0625 \cdot 5 \\
+&amp;= 2.9375 \text{ bits}.
+\end{aligned}
+\tag{4}\]</span></span></p>
+<p>One letter has <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> <span class="math inline">\(0.811\)</span> <a href="./entropy.html#def-bit">bits</a>, so <a href="#/thm-arithmetic-code-length" class="quarto-xref">Theorem&nbsp;2</a> guarantees fewer than about <span class="math inline">\(3.623\)</span> bits. For two letters the <a href="#/def-arithmetic-code">code</a> is wasteful, because sending one digit per letter takes only <span class="math inline">\(2\)</span> bits. For a message of <span class="math inline">\(100\)</span> letters, <a href="#/thm-arithmetic-code-length" class="quarto-xref">Theorem&nbsp;2</a> guarantees fewer than about <span class="math inline">\(0.832\)</span> bits per letter.</p>
 </div>
 </section><section class="slide level2"><div id="rem-arithmetic-code-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Where arithmetic codes come from). </span><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 5.9</a>)</span> give Shannon–Fano–Elias coding, which assigns each value a codeword from the midpoint of its slice of <span class="math inline">\([0, 1)\)</span>, in the way that <a href="#/def-arithmetic-code" class="quarto-xref">Definition&nbsp;1</a> does for a whole message. Cover and Thomas describe arithmetic coding, which finds the slice of a long message one value at a time, in section 13.3.</p>
@@ -479,27 +588,27 @@ Figure&nbsp;1: The rounds of the <a href="#/def-arithmetic-code">arithmetic code
 <p>Every phrase is therefore an earlier phrase, or the empty string, followed by one new symbol. The last phrase may be cut short by the end of the message, in which case it repeats an earlier phrase.</p>
 </div>
 </section><section class="slide level2"><div id="exm-lempel-ziv-parsing" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The incremental parsing of a short message)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (The incremental parsing of a short message)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a list of phrases -->
 <p>The code below follows <a href="#/def-lempel-ziv-parsing" class="quarto-xref">Definition&nbsp;2</a> for the message <span class="math inline">\(\text{aabababbabbbab}\)</span>. It prints the phrases in order, then the number of symbols left over at the end.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>message_text <span class="ot">&lt;-</span> <span class="st">"aabababbabbbab"</span></span>
-<span id="cb5-2"><a aria-label="2"></a>symbols <span class="ot">&lt;-</span> <span class="fu">strsplit</span>(message_text, <span class="st">""</span>)[[<span class="dv">1</span>]]</span>
-<span id="cb5-3"><a aria-label="3"></a>phrases <span class="ot">&lt;-</span> <span class="fu">character</span>(<span class="dv">0</span>)</span>
-<span id="cb5-4"><a aria-label="4"></a>current <span class="ot">&lt;-</span> <span class="st">""</span></span>
-<span id="cb5-5"><a aria-label="5"></a><span class="cf">for</span> (symbol <span class="cf">in</span> symbols) {</span>
-<span id="cb5-6"><a aria-label="6"></a>  candidate <span class="ot">&lt;-</span> <span class="fu">paste0</span>(current, symbol)</span>
-<span id="cb5-7"><a aria-label="7"></a>  <span class="cf">if</span> (candidate <span class="sc">%in%</span> phrases) {</span>
-<span id="cb5-8"><a aria-label="8"></a>    current <span class="ot">&lt;-</span> candidate</span>
-<span id="cb5-9"><a aria-label="9"></a>  } <span class="cf">else</span> {</span>
-<span id="cb5-10"><a aria-label="10"></a>    phrases <span class="ot">&lt;-</span> <span class="fu">c</span>(phrases, candidate)</span>
-<span id="cb5-11"><a aria-label="11"></a>    current <span class="ot">&lt;-</span> <span class="st">""</span></span>
-<span id="cb5-12"><a aria-label="12"></a>  }</span>
-<span id="cb5-13"><a aria-label="13"></a>}</span>
-<span id="cb5-14"><a aria-label="14"></a>phrases</span>
-<span id="cb5-15"><a aria-label="15"></a><span class="co">#&gt; [1] "a"   "ab"  "aba" "b"   "ba"  "bb"  "bab"</span></span>
-<span id="cb5-16"><a aria-label="16"></a><span class="fu">nchar</span>(current)</span>
-<span id="cb5-17"><a aria-label="17"></a><span class="co">#&gt; [1] 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>message_text <span class="ot">&lt;-</span> <span class="st">"aabababbabbbab"</span></span>
+<span id="cb4-2"><a aria-label="2"></a>symbols <span class="ot">&lt;-</span> <span class="fu">strsplit</span>(message_text, <span class="st">""</span>)[[<span class="dv">1</span>]]</span>
+<span id="cb4-3"><a aria-label="3"></a>phrases <span class="ot">&lt;-</span> <span class="fu">character</span>(<span class="dv">0</span>)</span>
+<span id="cb4-4"><a aria-label="4"></a>current <span class="ot">&lt;-</span> <span class="st">""</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="cf">for</span> (symbol <span class="cf">in</span> symbols) {</span>
+<span id="cb4-6"><a aria-label="6"></a>  candidate <span class="ot">&lt;-</span> <span class="fu">paste0</span>(current, symbol)</span>
+<span id="cb4-7"><a aria-label="7"></a>  <span class="cf">if</span> (candidate <span class="sc">%in%</span> phrases) {</span>
+<span id="cb4-8"><a aria-label="8"></a>    current <span class="ot">&lt;-</span> candidate</span>
+<span id="cb4-9"><a aria-label="9"></a>  } <span class="cf">else</span> {</span>
+<span id="cb4-10"><a aria-label="10"></a>    phrases <span class="ot">&lt;-</span> <span class="fu">c</span>(phrases, candidate)</span>
+<span id="cb4-11"><a aria-label="11"></a>    current <span class="ot">&lt;-</span> <span class="st">""</span></span>
+<span id="cb4-12"><a aria-label="12"></a>  }</span>
+<span id="cb4-13"><a aria-label="13"></a>}</span>
+<span id="cb4-14"><a aria-label="14"></a>phrases</span>
+<span id="cb4-15"><a aria-label="15"></a><span class="co">#&gt; [1] "a"   "ab"  "aba" "b"   "ba"  "bb"  "bab"</span></span>
+<span id="cb4-16"><a aria-label="16"></a><span class="fu">nchar</span>(current)</span>
+<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; [1] 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The message has <span class="math inline">\(14\)</span> symbols, and the parsing cuts it into <span class="math inline">\(7\)</span> phrases with none left over.</p>
@@ -509,15 +618,15 @@ Figure&nbsp;1: The rounds of the <a href="#/def-arithmetic-code">arithmetic code
 <p>The code writes each position in <span class="math inline">\({\mathopen{}\left\lceil\log_2 c(n)\right\rceil\mathclose{}}\)</span> <a href="./entropy.html#def-bit">bits</a> of its own. The code needs no table of phrases to decode: a decoder that reads the pairs in order rebuilds each phrase from the earlier ones. The decoder does need <span class="math inline">\(c(n)\)</span> to know the width of each position, so the encoder sends <span class="math inline">\(c(n)\)</span> first.</p>
 </div>
 </section><section class="slide level2"><div id="exm-lempel-ziv-code" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The Lempel–Ziv code of a short message)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 6 (The Lempel–Ziv code of a short message)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a table of pairs -->
-<p>The code below follows <a href="#/def-lempel-ziv-code" class="quarto-xref">Definition&nbsp;3</a> for the phrases of <a href="#/exm-lempel-ziv-parsing" class="quarto-xref">Example&nbsp;2</a>. It prints each phrase with its pair, then the number of phrases and the length in <a href="./entropy.html#def-bit">bits</a> of the code.</p>
+<p>The code below follows <a href="#/def-lempel-ziv-code" class="quarto-xref">Definition&nbsp;3</a> for the phrases of <a href="#/exm-lempel-ziv-parsing" class="quarto-xref">Example&nbsp;5</a>. It prints each phrase with its pair, then the number of phrases and the length in <a href="./entropy.html#def-bit">bits</a> of the code.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>phrase_length <span class="ot">&lt;-</span> <span class="fu">nchar</span>(phrases)</span>
-<span id="cb6-2"><a aria-label="2"></a>prefixes <span class="ot">&lt;-</span> <span class="fu">substr</span>(phrases, <span class="dv">1</span>, phrase_length <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb6-3"><a aria-label="3"></a>positions <span class="ot">&lt;-</span> <span class="fu">match</span>(prefixes, <span class="fu">c</span>(<span class="st">""</span>, phrases)) <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb6-4"><a aria-label="4"></a>new_symbols <span class="ot">&lt;-</span> <span class="fu">substr</span>(phrases, phrase_length, phrase_length)</span>
-<span id="cb6-5"><a aria-label="5"></a><span class="fu">data.frame</span>(<span class="at">phrase =</span> phrases, <span class="at">position =</span> positions, <span class="at">symbol =</span> new_symbols)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>phrase_length <span class="ot">&lt;-</span> <span class="fu">nchar</span>(phrases)</span>
+<span id="cb5-2"><a aria-label="2"></a>prefixes <span class="ot">&lt;-</span> <span class="fu">substr</span>(phrases, <span class="dv">1</span>, phrase_length <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb5-3"><a aria-label="3"></a>positions <span class="ot">&lt;-</span> <span class="fu">match</span>(prefixes, <span class="fu">c</span>(<span class="st">""</span>, phrases)) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb5-4"><a aria-label="4"></a>new_symbols <span class="ot">&lt;-</span> <span class="fu">substr</span>(phrases, phrase_length, phrase_length)</span>
+<span id="cb5-5"><a aria-label="5"></a><span class="fu">data.frame</span>(<span class="at">phrase =</span> phrases, <span class="at">position =</span> positions, <span class="at">symbol =</span> new_symbols)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -525,22 +634,83 @@ Figure&nbsp;1: The rounds of the <a href="#/def-arithmetic-code">arithmetic code
   </script>
 </div>
 </div>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>n_phrases <span class="ot">&lt;-</span> <span class="fu">length</span>(phrases)</span>
-<span id="cb7-2"><a aria-label="2"></a>position_bits <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">log2</span>(n_phrases))</span>
-<span id="cb7-3"><a aria-label="3"></a>code_bits <span class="ot">&lt;-</span> n_phrases <span class="sc">*</span> (position_bits <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb7-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">phrases =</span> n_phrases, <span class="at">code_bits =</span> code_bits)</span>
-<span id="cb7-5"><a aria-label="5"></a><span class="co">#&gt;   phrases code_bits </span></span>
-<span id="cb7-6"><a aria-label="6"></a><span class="co">#&gt;         7        28</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>n_phrases <span class="ot">&lt;-</span> <span class="fu">length</span>(phrases)</span>
+<span id="cb6-2"><a aria-label="2"></a>position_bits <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">log2</span>(n_phrases))</span>
+<span id="cb6-3"><a aria-label="3"></a>code_bits <span class="ot">&lt;-</span> n_phrases <span class="sc">*</span> (position_bits <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb6-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">phrases =</span> n_phrases, <span class="at">code_bits =</span> code_bits)</span>
+<span id="cb6-5"><a aria-label="5"></a><span class="co">#&gt;   phrases code_bits </span></span>
+<span id="cb6-6"><a aria-label="6"></a><span class="co">#&gt;         7        28</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Each position takes <span class="math inline">\(3\)</span> bits, and the code adds one more bit for each new symbol, so the code has <span class="math inline">\(28\)</span> bits. The coded length is more than the <span class="math inline">\(14\)</span> bits of the message itself, so a message this short is too short for the code to save anything.</p>
 </div>
 </section><section class="slide level2"><div id="thm-lempel-ziv-optimality" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (The Lempel–Ziv code reaches the entropy)</strong></span> Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> copies of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> that takes a finite number of values, and let <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> be its <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> with base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>. Let <span class="math inline">\({\ell\mathopen{}\left(x\right)\mathclose{}}\)</span> be the number of <a href="./entropy.html#def-bit">bits</a> that the <a href="#/def-lempel-ziv-code">Lempel–Ziv code</a> uses for the message <span class="math inline">\(x = (X_1, \ldots, X_n)\)</span>. Then with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> one,</p>
-<p><span id="eq-lempel-ziv-optimality"><span class="math display">\[\lim_{n \to \infty} \frac{{\ell\mathopen{}\left(x\right)\mathclose{}}}{n} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{4}\]</span></span></p>
+<p><span id="eq-lempel-ziv-optimality"><span class="math display">\[\lim_{n \to \infty} \frac{{\ell\mathopen{}\left(x\right)\mathclose{}}}{n} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{5}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 13.5</a>)</span> prove optimality for more general sources than <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> copies of <span class="math inline">\(X\)</span>. The proof is not reproduced here.</p>
+</div>
+</section><section class="slide level2"><div id="exm-lempel-ziv-optimality" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Coding a hundred thousand flips of a loaded coin)</strong></span> A coin lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span>, so its <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> is <span class="math inline">\(0.469\)</span> <a href="./entropy.html#def-bit">bits</a> per flip. <a href="#/fig-lempel-ziv-optimality" class="quarto-xref">Figure&nbsp;2</a> shows the length of the <a href="#/def-lempel-ziv-code">Lempel–Ziv code</a> for longer and longer messages of flips.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">271</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>n_flips <span class="ot">&lt;-</span> <span class="fl">1e5</span></span>
+<span id="cb7-3"><a aria-label="3"></a>prob_heads <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
+<span id="cb7-4"><a aria-label="4"></a>flips <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="at">n =</span> n_flips, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> prob_heads)</span>
+<span id="cb7-5"><a aria-label="5"></a><span class="co"># children[i, j] is the phrase made by adding symbol j - 1 to phrase i - 1</span></span>
+<span id="cb7-6"><a aria-label="6"></a>children <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="dv">0</span>, <span class="at">nrow =</span> n_flips <span class="sc">+</span> <span class="dv">1</span>, <span class="at">ncol =</span> <span class="dv">2</span>)</span>
+<span id="cb7-7"><a aria-label="7"></a>n_phrases <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb7-8"><a aria-label="8"></a>phrase <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb7-9"><a aria-label="9"></a>phrases_so_far <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n_flips)</span>
+<span id="cb7-10"><a aria-label="10"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(n_flips)) {</span>
+<span id="cb7-11"><a aria-label="11"></a>  next_phrase <span class="ot">&lt;-</span> children[phrase <span class="sc">+</span> <span class="dv">1</span>, flips[i] <span class="sc">+</span> <span class="dv">1</span>]</span>
+<span id="cb7-12"><a aria-label="12"></a>  <span class="cf">if</span> (next_phrase <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb7-13"><a aria-label="13"></a>    n_phrases <span class="ot">&lt;-</span> n_phrases <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb7-14"><a aria-label="14"></a>    children[phrase <span class="sc">+</span> <span class="dv">1</span>, flips[i] <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> n_phrases</span>
+<span id="cb7-15"><a aria-label="15"></a>  }</span>
+<span id="cb7-16"><a aria-label="16"></a>  phrase <span class="ot">&lt;-</span> next_phrase</span>
+<span id="cb7-17"><a aria-label="17"></a>  phrases_so_far[i] <span class="ot">&lt;-</span> n_phrases</span>
+<span id="cb7-18"><a aria-label="18"></a>}</span>
+<span id="cb7-19"><a aria-label="19"></a>exponents <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span id="cb7-20"><a aria-label="20"></a>lengths_shown <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="dv">10</span><span class="sc">^</span>exponents)</span>
+<span id="cb7-21"><a aria-label="21"></a>phrases_shown <span class="ot">&lt;-</span> phrases_so_far[lengths_shown]</span>
+<span id="cb7-22"><a aria-label="22"></a>position_bits <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">log2</span>(phrases_shown))</span>
+<span id="cb7-23"><a aria-label="23"></a>bits_per_flip <span class="ot">&lt;-</span> phrases_shown <span class="sc">*</span> (position_bits <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> lengths_shown</span>
+<span id="cb7-24"><a aria-label="24"></a>coin_entropy <span class="ot">&lt;-</span> <span class="sc">-</span>prob_heads <span class="sc">*</span> <span class="fu">log2</span>(prob_heads) <span class="sc">-</span></span>
+<span id="cb7-25"><a aria-label="25"></a>  (<span class="dv">1</span> <span class="sc">-</span> prob_heads) <span class="sc">*</span> <span class="fu">log2</span>(<span class="dv">1</span> <span class="sc">-</span> prob_heads)</span>
+<span id="cb7-26"><a aria-label="26"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb7-27"><a aria-label="27"></a><span class="fu">plot</span>(</span>
+<span id="cb7-28"><a aria-label="28"></a>  <span class="at">x =</span> lengths_shown,</span>
+<span id="cb7-29"><a aria-label="29"></a>  <span class="at">y =</span> bits_per_flip,</span>
+<span id="cb7-30"><a aria-label="30"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb7-31"><a aria-label="31"></a>  <span class="at">log =</span> <span class="st">"x"</span>,</span>
+<span id="cb7-32"><a aria-label="32"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb7-33"><a aria-label="33"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb7-34"><a aria-label="34"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.6</span>),</span>
+<span id="cb7-35"><a aria-label="35"></a>  <span class="at">xlab =</span> <span class="st">"Flips in the message"</span>,</span>
+<span id="cb7-36"><a aria-label="36"></a>  <span class="at">ylab =</span> <span class="st">"Bits per flip"</span></span>
+<span id="cb7-37"><a aria-label="37"></a>)</span>
+<span id="cb7-38"><a aria-label="38"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">1</span>, <span class="at">lty =</span> <span class="dv">3</span>)</span>
+<span id="cb7-39"><a aria-label="39"></a><span class="fu">abline</span>(<span class="at">h =</span> coin_entropy, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb7-40"><a aria-label="40"></a><span class="fu">text</span>(<span class="at">x =</span> <span class="fl">1e5</span>, <span class="at">y =</span> <span class="fl">1.08</span>, <span class="at">labels =</span> <span class="st">"one bit per flip"</span>, <span class="at">adj =</span> <span class="dv">1</span>)</span>
+<span id="cb7-41"><a aria-label="41"></a><span class="fu">text</span>(<span class="at">x =</span> <span class="fl">1e5</span>, <span class="at">y =</span> coin_entropy <span class="sc">-</span> <span class="fl">0.1</span>, <span class="at">labels =</span> <span class="st">"entropy"</span>, <span class="at">adj =</span> <span class="dv">1</span>)</span>
+<span id="cb7-42"><a aria-label="42"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-lempel-ziv-optimality" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lempel-ziv-optimality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The length of the <a href="#/def-lempel-ziv-code">Lempel–Ziv code</a> per flip, for messages from one run of flips.
+</figcaption><div aria-describedby="fig-lempel-ziv-optimality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="stream-codes_files/figure-html/lempel-ziv-optimality-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The length of the Lempel–Ziv code per flip, for messages from one run of flips."><img data-src="stream-codes_files/figure-html/lempel-ziv-optimality-1.svg" alt="Bits per flip against the number of flips, from 10 to 100,000 on a logarithmic scale. A solid jagged curve starts at 1.2, peaks near 1.5, crosses a dotted line at 1 before 100 flips, and then falls slowly overall. At 100,000 flips it is still above a dashed line that marks the entropy, 0.469." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>Short messages take more than one <a href="./entropy.html#def-bit">bit</a> per flip, as in <a href="#/exm-lempel-ziv-code" class="quarto-xref">Example&nbsp;6</a>. At <span class="math inline">\(100{,}000\)</span> flips the <a href="#/def-lempel-ziv-code">code</a> uses 0.67 bits per flip. The curve falls toward <span class="math inline">\(0.469\)</span> slowly.</p>
 </div>
 </section><section class="slide level2"><div id="rem-lempel-ziv-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Where the Lempel–Ziv code comes from). </span><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 13.4</a>)</span> describe the <a href="#/def-lempel-ziv-parsing">incremental parsing</a> of this code, and a second form of the code that points back into the message instead. The code needs no knowledge of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>, yet <a href="#/thm-lempel-ziv-optimality" class="quarto-xref">Theorem&nbsp;3</a> shows that it still reaches the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>.</p>
@@ -553,7 +723,7 @@ Figure&nbsp;1: The rounds of the <a href="#/def-arithmetic-code">arithmetic code
 </div>
 </section><section class="slide level2"><div id="sol-arithmetic-two-values" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>The <a href="#/def-arithmetic-code">arithmetic code</a> gives the codeword <span class="math inline">\(1001\)</span>. In the first round <span class="math inline">\(b\)</span> owns the slice <span class="math inline">\([0.5, 0.8)\)</span>. In the second, <span class="math inline">\(a\)</span> owns the first half of that slice, <span class="math inline">\([0.5, 0.65)\)</span>. Its width is <span class="math inline">\(0.3 \cdot 0.5 = 0.15\)</span>, so the codeword has</p>
-<p><span id="eq-sol-arithmetic-two-values"><span class="math display">\[{\mathopen{}\left\lceil-\log_2 0.15\right\rceil\mathclose{}} + 1 = {\mathopen{}\left\lceil 2.74\right\rceil\mathclose{}} + 1 = 4 \tag{5}\]</span></span></p>
+<p><span id="eq-sol-arithmetic-two-values"><span class="math display">\[{\mathopen{}\left\lceil-\log_2 0.15\right\rceil\mathclose{}} + 1 = {\mathopen{}\left\lceil 2.74\right\rceil\mathclose{}} + 1 = 4 \tag{6}\]</span></span></p>
 <p>digits. The midpoint of the slice is <span class="math inline">\(0.575 = \tfrac{1}{2} + \tfrac{1}{16} + 0.0125\)</span>. The last term is below <span class="math inline">\(\tfrac{1}{16}\)</span>, so it does not reach the first four binary digits, which are <span class="math inline">\(1001\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-parsing-one-letter" class="theorem exercise">

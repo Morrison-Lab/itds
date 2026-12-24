@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 16:03:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:31:44 (PST)</p>
 </section><section class="slide level2"><p>Suppose that we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that a treatment works from <span class="math inline">\(100\)</span> patients. We might ask for a better <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> than the fraction of successes, and how much better any estimator could be. A <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="#/def-minimax-risk">minimax risk</a> shows how much improvement is still possible: it is a <a href="#/def-mse-parameter-value">mean squared error</a> that every estimator reaches or exceeds for some value of the true probability. The proofs turn an accurate estimator into an accurate <a href="./fano-inequality.html#def-guess">guess</a>, and use the results on wrong guesses from <a href="./testing-two-distributions.html">Testing between two distributions</a> <!-- check-title-references: allow --> and <a href="./fano-inequality.html">Fano’s inequality</a>. <!-- check-title-references: allow --></p>
 </section><section><section id="sec-worst-case-error" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The worst case of an estimator</h1>
@@ -382,8 +382,8 @@
 <span id="cb1-25"><a aria-label="25"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
 <span id="cb1-26"><a aria-label="26"></a>  <span class="at">col =</span> curve_colors,</span>
 <span id="cb1-27"><a aria-label="27"></a>  <span class="at">legend =</span> <span class="fu">paste</span>(flip_counts, <span class="st">"flips"</span>)</span>
-<span id="cb1-28"><a aria-label="28"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-28"><a aria-label="28"></a>)</span>
+<span id="cb1-29"><a aria-label="29"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-mse-parameter-value" class="quarto-float quarto-figure quarto-figure-center" alt="Mean squared error against the probability of heads, from 0 to 1, for three numbers of flips. Each curve is an arch that is zero at both ends and highest at 0.5. The greatest heights are about 0.031 for 8 flips, 0.016 for 16 flips, and 0.008 for 32 flips.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mse-parameter-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: <a href="#/def-mse-parameter-value">Mean squared error</a> of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a> as an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads.
@@ -419,35 +419,35 @@ Figure&nbsp;1: <a href="#/def-mse-parameter-value">Mean squared error</a> of the
 {{\operatorname{MSE}_{\sup}}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = \frac{1}{4 \mathopen{}\left(\sqrt{n} + 1\right)\mathclose{}^2}.
 \tag{5}\]</span></span></p>
 <p><a href="#/fig-worst-case-mse" class="quarto-xref">Figure&nbsp;2</a> compares the two estimators for <span class="math inline">\(n= 16\)</span> flips, where their <a href="#/def-worst-case-mse">worst-case mean squared errors</a> are <span class="math inline">\(\tfrac{1}{64} \approx 0.0156\)</span> and <span class="math inline">\(\tfrac{1}{100} = 0.01\)</span>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># mean squared errors of two estimators from 16 flips</span></span>
-<span id="cb3-2"><a aria-label="2"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">16</span></span>
-<span id="cb3-3"><a aria-label="3"></a>heads_prob <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">501</span>)</span>
-<span id="cb3-4"><a aria-label="4"></a>mse_fraction <span class="ot">&lt;-</span> heads_prob <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob) <span class="sc">/</span> n_flips</span>
-<span id="cb3-5"><a aria-label="5"></a>mse_shrunken <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> (<span class="fu">sqrt</span>(n_flips) <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb3-6"><a aria-label="6"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb3-7"><a aria-label="7"></a><span class="fu">plot</span>(</span>
-<span id="cb3-8"><a aria-label="8"></a>  <span class="at">x =</span> heads_prob,</span>
-<span id="cb3-9"><a aria-label="9"></a>  <span class="at">y =</span> mse_fraction,</span>
-<span id="cb3-10"><a aria-label="10"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
-<span id="cb3-11"><a aria-label="11"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb3-12"><a aria-label="12"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
-<span id="cb3-13"><a aria-label="13"></a>  <span class="at">xlab =</span> <span class="st">"Probability of heads"</span>,</span>
-<span id="cb3-14"><a aria-label="14"></a>  <span class="at">ylab =</span> <span class="st">""</span></span>
-<span id="cb3-15"><a aria-label="15"></a>)</span>
-<span id="cb3-16"><a aria-label="16"></a><span class="fu">title</span>(<span class="at">ylab =</span> <span class="st">"Mean squared error"</span>, <span class="at">line =</span> <span class="dv">4</span>)</span>
-<span id="cb3-17"><a aria-label="17"></a><span class="fu">abline</span>(<span class="at">h =</span> mse_shrunken, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb3-18"><a aria-label="18"></a><span class="fu">legend</span>(</span>
-<span id="cb3-19"><a aria-label="19"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb3-20"><a aria-label="20"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb3-21"><a aria-label="21"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-22"><a aria-label="22"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-23"><a aria-label="23"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb3-24"><a aria-label="24"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb3-25"><a aria-label="25"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb3-26"><a aria-label="26"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
-<span id="cb3-27"><a aria-label="27"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fraction of heads"</span>, <span class="st">"with 4 imaginary flips"</span>)</span>
-<span id="cb3-28"><a aria-label="28"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># mean squared errors of two estimators from 16 flips</span></span>
+<span id="cb2-2"><a aria-label="2"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">16</span></span>
+<span id="cb2-3"><a aria-label="3"></a>heads_prob <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">501</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a>mse_fraction <span class="ot">&lt;-</span> heads_prob <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob) <span class="sc">/</span> n_flips</span>
+<span id="cb2-5"><a aria-label="5"></a>mse_shrunken <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> (<span class="fu">sqrt</span>(n_flips) <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb2-6"><a aria-label="6"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb2-7"><a aria-label="7"></a><span class="fu">plot</span>(</span>
+<span id="cb2-8"><a aria-label="8"></a>  <span class="at">x =</span> heads_prob,</span>
+<span id="cb2-9"><a aria-label="9"></a>  <span class="at">y =</span> mse_fraction,</span>
+<span id="cb2-10"><a aria-label="10"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb2-11"><a aria-label="11"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb2-12"><a aria-label="12"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb2-13"><a aria-label="13"></a>  <span class="at">xlab =</span> <span class="st">"Probability of heads"</span>,</span>
+<span id="cb2-14"><a aria-label="14"></a>  <span class="at">ylab =</span> <span class="st">""</span></span>
+<span id="cb2-15"><a aria-label="15"></a>)</span>
+<span id="cb2-16"><a aria-label="16"></a><span class="fu">title</span>(<span class="at">ylab =</span> <span class="st">"Mean squared error"</span>, <span class="at">line =</span> <span class="dv">4</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a><span class="fu">abline</span>(<span class="at">h =</span> mse_shrunken, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb2-18"><a aria-label="18"></a><span class="fu">legend</span>(</span>
+<span id="cb2-19"><a aria-label="19"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb2-20"><a aria-label="20"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb2-21"><a aria-label="21"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-22"><a aria-label="22"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-23"><a aria-label="23"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb2-24"><a aria-label="24"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb2-25"><a aria-label="25"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb2-26"><a aria-label="26"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
+<span id="cb2-27"><a aria-label="27"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fraction of heads"</span>, <span class="st">"with 4 imaginary flips"</span>)</span>
+<span id="cb2-28"><a aria-label="28"></a>)</span>
+<span id="cb2-29"><a aria-label="29"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-worst-case-mse" class="quarto-float quarto-figure quarto-figure-center" alt="Mean squared error against the probability of heads, from 0 to 1. A solid arch is zero at both ends and has its greatest height, about 0.0156, at 0.5. A dashed horizontal line is at 0.01. The arch is above the line from 0.2 to 0.8 and below it elsewhere.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-worst-case-mse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: <a href="#/def-mse-parameter-value">Mean squared errors</a> of two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimators</a> of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads from <span class="math inline">\(16\)</span> flips. The second one is less accurate for a very biased coin, and it has the smaller <a href="#/def-worst-case-mse">worst case</a>.
@@ -539,20 +539,27 @@ Figure&nbsp;2: <a href="#/def-mse-parameter-value">Mean squared errors</a> of tw
 \tag{12}\]</span></span></p>
 <p>The second step is the <a href="./testing-two-distributions.html#thm-testing-sample-size">lower bound on the total error of a test from many observations</a>. With the factor <span class="math inline">\(\Delta^2 / 4\)</span> from <a href="#/lem-estimate-to-guess" class="quarto-xref">Lemma&nbsp;1</a>, we get <a href="#/eq-le-cam" class="quarto-xref">Equation&nbsp;11</a>. The <a href="#/def-worst-case-mse">worst-case mean squared error</a> of every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> is at least the average on the left, so the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum">infimum</a> over estimators is at least the right side.</p>
 </div>
+</section><section class="slide level2"><div id="exm-le-cam" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Two coins and 25 flips)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one bound -->
+<p>Suppose that a coin may land heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> or <span class="math inline">\(0.6\)</span>. So <span class="math inline">\(\Delta= 0.1\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of the second coin from the first is <span class="math inline">\(0.0204\)</span> <a href="./entropy.html#def-nat">nats</a>. For <span class="math inline">\(25\)</span> flips, the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> in <a href="#/thm-le-cam" class="quarto-xref">Theorem&nbsp;1</a> is</p>
+<p><span id="eq-exm-le-cam"><span class="math display">\[\frac{0.1^2}{8} {\mathopen{}\left(1 - \sqrt{\tfrac{25}{2} \cdot 0.0204}\right)\mathclose{}} \approx 0.00062. \tag{13}\]</span></span></p>
+<p>The average of <span class="math inline">\(25\)</span> flips, with heads counted as <span class="math inline">\(1\)</span> and tails as <span class="math inline">\(0\)</span>, has <a href="#/def-mse-parameter-value">mean squared error</a> <span class="math inline">\(0.5 \cdot 0.5 / 25 = 0.01\)</span> for the fair coin.</p>
+</div>
 </section><section class="slide level2"><div id="cor-coin-minimax-risk" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (The minimax risk of a coin is between two multiples of one over the number of flips)</strong></span> A coin with any <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads is flipped <span class="math inline">\(n\)</span> times, where <span class="math inline">\(n\)</span> is at least <span class="math inline">\(3\)</span>. The <a href="#/def-minimax-risk">minimax risk</a> <span class="math inline">\({{R^{*}_{n}}\mathopen{}\left(\mathopen{}\left[0, 1\right]\mathclose{}\right)\mathclose{}}\)</span> is between two multiples of <span class="math inline">\(1 / n\)</span>:</p>
 <p><span id="eq-coin-minimax-risk"><span class="math display">\[
 \frac{3}{256} \cdot\frac{1}{n}
 \le {{R^{*}_{n}}\mathopen{}\left(\mathopen{}\left[0, 1\right]\mathclose{}\right)\mathclose{}} \le
 \frac{1}{4} \cdot\frac{1}{n}.
-\tag{13}\]</span></span></p>
+\tag{14}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> is the <a href="#/def-worst-case-mse">worst-case mean squared error</a> of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a> in <a href="#/exm-worst-case-mse" class="quarto-xref">Example&nbsp;2</a>.</p>
 <p>For the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a>, we apply <a href="#/thm-le-cam" class="quarto-xref">Theorem&nbsp;1</a> to <span class="math inline">\(\theta_1 = \tfrac{1}{2}\)</span> and <span class="math inline">\(\theta_2 = \tfrac{1}{2} + \Delta\)</span> with</p>
 <p><span id="eq-coin-separation"><span class="math display">\[
 \Delta= \sqrt{\frac{3}{16 n}}.
-\tag{14}\]</span></span></p>
+\tag{15}\]</span></span></p>
 <p>This <span class="math inline">\(\Delta\)</span> is at most <span class="math inline">\(\tfrac{1}{4}\)</span>, because <span class="math inline">\(n\)</span> is at least <span class="math inline">\(3\)</span>. So both coins show heads and tails with positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, as <a href="#/thm-le-cam" class="quarto-xref">Theorem&nbsp;1</a> requires, and <a href="./testing-two-distributions.html#exr-kl-divergence-small-bias">the divergence between the two coins</a> is at most <span class="math inline">\(\tfrac{8}{3} \Delta^2\)</span> <a href="./entropy.html#def-nat">nats</a>. Then</p>
 <p><span id="eq-coin-minimax-risk-root"><span class="math display">\[
 \begin{aligned}
@@ -561,59 +568,59 @@ Figure&nbsp;2: <a href="#/def-mse-parameter-value">Mean squared errors</a> of tw
 &amp;= \sqrt{\tfrac{4 n}{3} \Delta^2} &amp;&amp; \text{(multiply)} \\
 &amp;= \sqrt{\tfrac{1}{4}} = \tfrac{1}{2}, &amp;&amp; \text{(} \Delta^2 = 3 / (16 n) \text{)}
 \end{aligned}
-\tag{15}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p>and the right side of <a href="#/eq-le-cam" class="quarto-xref">Equation&nbsp;11</a> is at least</p>
 <p><span id="eq-coin-minimax-risk-value"><span class="math display">\[
 \frac{\Delta^2}{8} \mathopen{}\left(1 - \tfrac{1}{2}\right)\mathclose{} = \frac{\Delta^2}{16} = \frac{3}{256 n}.
-\tag{16}\]</span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-coin-minimax-risk" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Accuracy that no estimator can beat)</strong></span> <a href="#/fig-coin-minimax-risk" class="quarto-xref">Figure&nbsp;3</a> shows both sides of <a href="#/cor-coin-minimax-risk" class="quarto-xref">Corollary&nbsp;1</a> as errors on the scale of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads, by taking <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square roots</a>. With <span class="math inline">\(n= 100\)</span> flips, the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a> has a <a href="https://morrison-lab.github.io/sds/estimation.html#def-rmse">root mean squared error</a> of at most <span class="math inline">\(\sqrt{1 / 400} = 0.05\)</span>. Every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> has a root mean squared error of at least <span class="math inline">\(\sqrt{3 / 25600} \approx 0.011\)</span> for some coin. Both numbers are halved when the number of flips is multiplied by <span class="math inline">\(4\)</span>. So the <a href="#/def-worst-case-mse">worst-case mean squared error</a> of the fraction of heads falls as fast as that of any estimator, apart from a constant factor.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># worst-case root mean squared error: fraction of heads, and the lower bound</span></span>
-<span id="cb5-2"><a aria-label="2"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="fu">log10</span>(<span class="dv">3</span>), <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">200</span>)</span>
-<span id="cb5-3"><a aria-label="3"></a>rmse_fraction <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> n_flips))</span>
-<span id="cb5-4"><a aria-label="4"></a>rmse_bound <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">3</span> <span class="sc">/</span> (<span class="dv">256</span> <span class="sc">*</span> n_flips))</span>
-<span id="cb5-5"><a aria-label="5"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb5-6"><a aria-label="6"></a><span class="fu">plot</span>(</span>
-<span id="cb5-7"><a aria-label="7"></a>  <span class="at">x =</span> n_flips,</span>
-<span id="cb5-8"><a aria-label="8"></a>  <span class="at">y =</span> rmse_fraction,</span>
-<span id="cb5-9"><a aria-label="9"></a>  <span class="at">type =</span> <span class="st">"n"</span>,</span>
-<span id="cb5-10"><a aria-label="10"></a>  <span class="at">log =</span> <span class="st">"xy"</span>,</span>
-<span id="cb5-11"><a aria-label="11"></a>  <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
-<span id="cb5-12"><a aria-label="12"></a>  <span class="at">yaxt =</span> <span class="st">"n"</span>,</span>
-<span id="cb5-13"><a aria-label="13"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.001</span>, <span class="fl">0.3</span>),</span>
-<span id="cb5-14"><a aria-label="14"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
-<span id="cb5-15"><a aria-label="15"></a>  <span class="at">ylab =</span> <span class="st">""</span></span>
-<span id="cb5-16"><a aria-label="16"></a>)</span>
-<span id="cb5-17"><a aria-label="17"></a><span class="fu">title</span>(<span class="at">ylab =</span> <span class="st">"Root mean squared error"</span>, <span class="at">line =</span> <span class="fl">3.8</span>)</span>
-<span id="cb5-18"><a aria-label="18"></a>ticks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">10000</span>)</span>
-<span id="cb5-19"><a aria-label="19"></a><span class="fu">axis</span>(</span>
-<span id="cb5-20"><a aria-label="20"></a>  <span class="at">side =</span> <span class="dv">1</span>,</span>
-<span id="cb5-21"><a aria-label="21"></a>  <span class="at">at =</span> ticks,</span>
-<span id="cb5-22"><a aria-label="22"></a>  <span class="at">labels =</span> <span class="fu">format</span>(ticks, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb5-23"><a aria-label="23"></a>)</span>
-<span id="cb5-24"><a aria-label="24"></a><span class="fu">axis</span>(<span class="at">side =</span> <span class="dv">2</span>, <span class="at">at =</span> <span class="fu">c</span>(<span class="fl">0.001</span>, <span class="fl">0.01</span>, <span class="fl">0.1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0.001"</span>, <span class="st">"0.01"</span>, <span class="st">"0.1"</span>))</span>
-<span id="cb5-25"><a aria-label="25"></a><span class="fu">polygon</span>(</span>
-<span id="cb5-26"><a aria-label="26"></a>  <span class="at">x =</span> <span class="fu">c</span>(n_flips, <span class="fu">rev</span>(n_flips)),</span>
-<span id="cb5-27"><a aria-label="27"></a>  <span class="at">y =</span> <span class="fu">c</span>(rmse_fraction, <span class="fu">rev</span>(rmse_bound)),</span>
-<span id="cb5-28"><a aria-label="28"></a>  <span class="at">col =</span> <span class="st">"#DDDDDD"</span>,</span>
-<span id="cb5-29"><a aria-label="29"></a>  <span class="at">border =</span> <span class="cn">NA</span></span>
-<span id="cb5-30"><a aria-label="30"></a>)</span>
-<span id="cb5-31"><a aria-label="31"></a><span class="fu">lines</span>(<span class="at">x =</span> n_flips, <span class="at">y =</span> rmse_fraction, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#0072B2"</span>)</span>
-<span id="cb5-32"><a aria-label="32"></a><span class="fu">lines</span>(<span class="at">x =</span> n_flips, <span class="at">y =</span> rmse_bound, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb5-33"><a aria-label="33"></a><span class="fu">box</span>()</span>
-<span id="cb5-34"><a aria-label="34"></a><span class="fu">legend</span>(</span>
-<span id="cb5-35"><a aria-label="35"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb5-36"><a aria-label="36"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb5-37"><a aria-label="37"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-38"><a aria-label="38"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-39"><a aria-label="39"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb5-40"><a aria-label="40"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb5-41"><a aria-label="41"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb5-42"><a aria-label="42"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
-<span id="cb5-43"><a aria-label="43"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fraction of heads"</span>, <span class="st">"lower bound"</span>)</span>
-<span id="cb5-44"><a aria-label="44"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 6 (Accuracy that no estimator can beat)</strong></span> <a href="#/fig-coin-minimax-risk" class="quarto-xref">Figure&nbsp;3</a> shows both sides of <a href="#/cor-coin-minimax-risk" class="quarto-xref">Corollary&nbsp;1</a> as errors on the scale of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads, by taking <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square roots</a>. With <span class="math inline">\(n= 100\)</span> flips, the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a> has a <a href="https://morrison-lab.github.io/sds/estimation.html#def-rmse">root mean squared error</a> of at most <span class="math inline">\(\sqrt{1 / 400} = 0.05\)</span>. Every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> has a root mean squared error of at least <span class="math inline">\(\sqrt{3 / 25600} \approx 0.011\)</span> for some coin. Both numbers are halved when the number of flips is multiplied by <span class="math inline">\(4\)</span>. So the <a href="#/def-worst-case-mse">worst-case mean squared error</a> of the fraction of heads falls as fast as that of any estimator, apart from a constant factor.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># worst-case root mean squared error: fraction of heads, and the lower bound</span></span>
+<span id="cb3-2"><a aria-label="2"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="fu">log10</span>(<span class="dv">3</span>), <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">200</span>)</span>
+<span id="cb3-3"><a aria-label="3"></a>rmse_fraction <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> n_flips))</span>
+<span id="cb3-4"><a aria-label="4"></a>rmse_bound <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">3</span> <span class="sc">/</span> (<span class="dv">256</span> <span class="sc">*</span> n_flips))</span>
+<span id="cb3-5"><a aria-label="5"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a><span class="fu">plot</span>(</span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="at">x =</span> n_flips,</span>
+<span id="cb3-8"><a aria-label="8"></a>  <span class="at">y =</span> rmse_fraction,</span>
+<span id="cb3-9"><a aria-label="9"></a>  <span class="at">type =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="at">log =</span> <span class="st">"xy"</span>,</span>
+<span id="cb3-11"><a aria-label="11"></a>  <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="at">yaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-13"><a aria-label="13"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.001</span>, <span class="fl">0.3</span>),</span>
+<span id="cb3-14"><a aria-label="14"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
+<span id="cb3-15"><a aria-label="15"></a>  <span class="at">ylab =</span> <span class="st">""</span></span>
+<span id="cb3-16"><a aria-label="16"></a>)</span>
+<span id="cb3-17"><a aria-label="17"></a><span class="fu">title</span>(<span class="at">ylab =</span> <span class="st">"Root mean squared error"</span>, <span class="at">line =</span> <span class="fl">3.8</span>)</span>
+<span id="cb3-18"><a aria-label="18"></a>ticks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">10000</span>)</span>
+<span id="cb3-19"><a aria-label="19"></a><span class="fu">axis</span>(</span>
+<span id="cb3-20"><a aria-label="20"></a>  <span class="at">side =</span> <span class="dv">1</span>,</span>
+<span id="cb3-21"><a aria-label="21"></a>  <span class="at">at =</span> ticks,</span>
+<span id="cb3-22"><a aria-label="22"></a>  <span class="at">labels =</span> <span class="fu">format</span>(ticks, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-23"><a aria-label="23"></a>)</span>
+<span id="cb3-24"><a aria-label="24"></a><span class="fu">axis</span>(<span class="at">side =</span> <span class="dv">2</span>, <span class="at">at =</span> <span class="fu">c</span>(<span class="fl">0.001</span>, <span class="fl">0.01</span>, <span class="fl">0.1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0.001"</span>, <span class="st">"0.01"</span>, <span class="st">"0.1"</span>))</span>
+<span id="cb3-25"><a aria-label="25"></a><span class="fu">polygon</span>(</span>
+<span id="cb3-26"><a aria-label="26"></a>  <span class="at">x =</span> <span class="fu">c</span>(n_flips, <span class="fu">rev</span>(n_flips)),</span>
+<span id="cb3-27"><a aria-label="27"></a>  <span class="at">y =</span> <span class="fu">c</span>(rmse_fraction, <span class="fu">rev</span>(rmse_bound)),</span>
+<span id="cb3-28"><a aria-label="28"></a>  <span class="at">col =</span> <span class="st">"#DDDDDD"</span>,</span>
+<span id="cb3-29"><a aria-label="29"></a>  <span class="at">border =</span> <span class="cn">NA</span></span>
+<span id="cb3-30"><a aria-label="30"></a>)</span>
+<span id="cb3-31"><a aria-label="31"></a><span class="fu">lines</span>(<span class="at">x =</span> n_flips, <span class="at">y =</span> rmse_fraction, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#0072B2"</span>)</span>
+<span id="cb3-32"><a aria-label="32"></a><span class="fu">lines</span>(<span class="at">x =</span> n_flips, <span class="at">y =</span> rmse_bound, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb3-33"><a aria-label="33"></a><span class="fu">box</span>()</span>
+<span id="cb3-34"><a aria-label="34"></a><span class="fu">legend</span>(</span>
+<span id="cb3-35"><a aria-label="35"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb3-36"><a aria-label="36"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb3-37"><a aria-label="37"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-38"><a aria-label="38"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-39"><a aria-label="39"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-40"><a aria-label="40"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb3-41"><a aria-label="41"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb3-42"><a aria-label="42"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
+<span id="cb3-43"><a aria-label="43"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fraction of heads"</span>, <span class="st">"lower bound"</span>)</span>
+<span id="cb3-44"><a aria-label="44"></a>)</span>
+<span id="cb3-45"><a aria-label="45"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-coin-minimax-risk" class="quarto-float quarto-figure quarto-figure-center" alt="Root mean squared error against the number of flips, both on logarithmic scales, from 3 to 10000 flips. Two parallel straight lines fall from left to right, and the solid line is above the dashed one. The solid line falls from about 0.29 to 0.005. The dashed line falls from about 0.06 to 0.001. The region between the lines is shaded.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-coin-minimax-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">Square roots</a> of the <a href="#/def-worst-case-mse">worst-case mean squared error</a> of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a> and of the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="#/def-minimax-risk">minimax risk</a>. The square root of the minimax risk is in the shaded region.
@@ -636,20 +643,20 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the thm-fano-minimax div. --><div id="thm-fano-minimax" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Fano’s method: the minimax risk is large if many similar distributions have distant parameters)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<p>Let <span class="math inline">\(\theta_1, \ldots, \theta_m\)</span> be values in the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space">parameter space</a> <span class="math inline">\(\Theta\)</span>, where <span class="math inline">\(m\)</span> is at least <span class="math inline">\(2\)</span>. Suppose that the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance">distance</a> <span class="math inline">\(\mathopen{}\left\lVert\theta_x - \theta_z\right\rVert\mathclose{}\)</span> between every two of them is at least a positive number <span class="math inline">\(\Delta\)</span>. Suppose that <span class="math inline">\(p_{\theta_1}, \ldots, p_{\theta_m}\)</span> give positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> to the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a>, and that every <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p_{\theta_x} \,\Vert\, p_{\theta_z}\right)\mathclose{}}\)</span> is at most <span class="math inline">\(d\)</span> <a href="./entropy.html#def-bit">bits</a>. The <a href="#/def-minimax-risk">minimax risk</a> <span class="math inline">\({{R^{*}_{n}}\mathopen{}\left(\Theta\right)\mathclose{}}\)</span> is at least <span class="math inline">\(\Delta^2 / 4\)</span> times the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="./fano-inequality.html#def-guess-error">error probability of a guess</a> in <a href="#/eq-fano-minimax-guess" class="quarto-xref">Equation&nbsp;18</a>:</p>
+<p>Let <span class="math inline">\(\theta_1, \ldots, \theta_m\)</span> be values in the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space">parameter space</a> <span class="math inline">\(\Theta\)</span>, where <span class="math inline">\(m\)</span> is at least <span class="math inline">\(2\)</span>. Suppose that the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance">distance</a> <span class="math inline">\(\mathopen{}\left\lVert\theta_x - \theta_z\right\rVert\mathclose{}\)</span> between every two of them is at least a positive number <span class="math inline">\(\Delta\)</span>. Suppose that <span class="math inline">\(p_{\theta_1}, \ldots, p_{\theta_m}\)</span> give positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> to the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a>, and that every <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p_{\theta_x} \,\Vert\, p_{\theta_z}\right)\mathclose{}}\)</span> is at most <span class="math inline">\(d\)</span> <a href="./entropy.html#def-bit">bits</a>. The <a href="#/def-minimax-risk">minimax risk</a> <span class="math inline">\({{R^{*}_{n}}\mathopen{}\left(\Theta\right)\mathclose{}}\)</span> is at least <span class="math inline">\(\Delta^2 / 4\)</span> times the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="./fano-inequality.html#def-guess-error">error probability of a guess</a> in <a href="#/eq-fano-minimax-guess" class="quarto-xref">Equation&nbsp;19</a>:</p>
 <p><span id="eq-fano-minimax"><span class="math display">\[
 {{R^{*}_{n}}\mathopen{}\left(\Theta\right)\mathclose{}} \ge \frac{\Delta^2}{4} \mathopen{}\left(1 - \frac{nd + 1}{\log_2 m}\right)\mathclose{}.
-\tag{17}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\hat{\theta}\)</span> be an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a>, and let <span class="math inline">\(\hat{X}\)</span> be the number of the nearest value, as in <a href="#/lem-estimate-to-guess" class="quarto-xref">Lemma&nbsp;1</a>. It is a <a href="./fano-inequality.html#def-guess">guess</a> of <span class="math inline">\(X\)</span> from <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>, so <a href="./fano-inequality.html#thm-fano-observations">Fano’s inequality for many observations</a> says that</p>
 <p><span id="eq-fano-minimax-guess"><span class="math display">\[
 {\Pr\mathopen{}\left(\hat{X} \ne X\right)\mathclose{}} \ge 1 - \frac{nd + 1}{\log_2 m}.
-\tag{18}\]</span></span></p>
-<p>By <a href="#/lem-estimate-to-guess" class="quarto-xref">Lemma&nbsp;1</a>, the <a href="#/def-worst-case-mse">worst-case mean squared error</a> of <span class="math inline">\(\hat{\theta}\)</span> is at least <span class="math inline">\(\Delta^2 / 4\)</span> times the left side. The right side of <a href="#/eq-fano-minimax" class="quarto-xref">Equation&nbsp;17</a> does not depend on the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a>, so it is also a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum">infimum</a> over estimators.</p>
+\tag{19}\]</span></span></p>
+<p>By <a href="#/lem-estimate-to-guess" class="quarto-xref">Lemma&nbsp;1</a>, the <a href="#/def-worst-case-mse">worst-case mean squared error</a> of <span class="math inline">\(\hat{\theta}\)</span> is at least <span class="math inline">\(\Delta^2 / 4\)</span> times the left side. The right side of <a href="#/eq-fano-minimax" class="quarto-xref">Equation&nbsp;18</a> does not depend on the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a>, so it is also a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum">infimum</a> over estimators.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fano-minimax" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Estimating the success probabilities of 1024 treatments)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 7 (Estimating the success probabilities of 1024 treatments)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- no-figure: the example evaluates two bounds at one sample size -->
 <p>One of <span class="math inline">\(m = 1024\)</span> treatments works with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.6\)</span>, and the others work with probability <span class="math inline">\(0.5\)</span>. We do not know which treatment is the better one. In each round, every treatment is tried on one new patient, and all the results are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>. The parameter is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector">vector</a> of the <span class="math inline">\(1024\)</span> success probabilities, so the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space">parameter space</a> has <span class="math inline">\(1024\)</span> values. Two of them differ by <span class="math inline">\(0.1\)</span> in two of the probabilities, so their squared <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-distance">distance</a> is <span class="math inline">\(\Delta^2 = 2 \times 0.1^2 = 0.02\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between any two is <span class="math inline">\(d \approx 0.0585\)</span> <a href="./entropy.html#def-bit">bits</a>, as for <a href="./fano-inequality.html#exm-fano-sample-size">one biased coin among many</a>. Every result of a round has positive probability for each of the <span class="math inline">\(1024\)</span> values, as <a href="#/thm-fano-minimax" class="quarto-xref">Theorem&nbsp;2</a> requires.</p>
@@ -658,7 +665,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 {{R^{*}_{50}}\mathopen{}\left(\Theta\right)\mathclose{}}
 \ge \frac{0.02}{4} \mathopen{}\left(1 - \frac{50 \times 0.0585 + 1}{10}\right)\mathclose{}
 \approx 0.0030.
-\tag{19}\]</span></span></p>
+\tag{20}\]</span></span></p>
 <p>For two of the <span class="math inline">\(1024\)</span> values, <a href="#/thm-le-cam" class="quarto-xref">Theorem&nbsp;1</a> gives a negative <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a>. Their divergence is about <span class="math inline">\(0.0405\)</span> <a href="./entropy.html#def-nat">nats</a>, and the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> in <a href="#/eq-le-cam" class="quarto-xref">Equation&nbsp;11</a> is <span class="math inline">\(\sqrt{25 \times 0.0405} \approx 1.01\)</span>. The lower bound from <a href="#/thm-fano-minimax" class="quarto-xref">Theorem&nbsp;2</a> is positive because it uses all <span class="math inline">\(1024\)</span> values.</p>
 </div>
 </section></section><section><section id="sec-assouad" class="title-slide slide level1 center" data-number="5"><h1>
@@ -670,7 +677,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 <p>For each list <span class="math inline">\(v = (v_1, \ldots, v_k)\)</span> of zeros and ones, let <span class="math inline">\(\theta_v\)</span> be a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector">vector</a> of <span class="math inline">\(k\)</span> numbers in the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space">parameter space</a> <span class="math inline">\(\Theta\)</span>. Suppose that component <span class="math inline">\(j\)</span> of <span class="math inline">\(\theta_v\)</span> depends only on <span class="math inline">\(v_j\)</span>, and that its two values differ by at least <span class="math inline">\(\Delta&gt; 0\)</span>. Suppose that all the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass functions</a> <span class="math inline">\(p_{\theta_v}\)</span> give positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> to the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a>, and that the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p_{\theta_v} \,\Vert\, p_{\theta_w}\right)\mathclose{}}\)</span> is at most <span class="math inline">\(d\)</span> <a href="./entropy.html#def-nat">nats</a> whenever <span class="math inline">\(w\)</span> is <span class="math inline">\(v\)</span> with one <span class="math inline">\(0\)</span> changed to <span class="math inline">\(1\)</span>. The <a href="#/def-minimax-risk">minimax risk</a> <span class="math inline">\({{R^{*}_{n}}\mathopen{}\left(\Theta\right)\mathclose{}}\)</span> is at least <span class="math inline">\(k\)</span> times the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> that <a href="#/thm-le-cam" class="quarto-xref">Theorem&nbsp;1</a> gives for one component:</p>
 <p><span id="eq-assouad"><span class="math display">\[
 {{R^{*}_{n}}\mathopen{}\left(\Theta\right)\mathclose{}} \ge \frac{k \Delta^2}{8} \mathopen{}\left(1 - \sqrt{\tfrac{nd}{2}}\right)\mathclose{}.
-\tag{20}\]</span></span></p>
+\tag{21}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\hat{\theta}\)</span> be an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a>. Let <span class="math inline">\(\hat{\theta}_j\)</span> be component <span class="math inline">\(j\)</span> of <span class="math inline">\(\hat{\theta}\)</span>, and let <span class="math inline">\(\theta_{v, j}\)</span> be component <span class="math inline">\(j\)</span> of <span class="math inline">\(\theta_v\)</span>. There are <span class="math inline">\(2^k\)</span> lists <span class="math inline">\(v\)</span>, and the <a href="#/def-worst-case-mse">worst-case mean squared error</a> is at least the average over them:</p>
@@ -681,14 +688,20 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 &amp;= \frac{1}{2^k} \sum_v \sum_{j=1}^{k} {\mathbb{E}_{\theta_v}\mathopen{}\left[{\mathopen{}\left(\hat{\theta}_j - \theta_{v, j}\right)\mathclose{}}^2\right]\mathclose{}} &amp;&amp; \text{(squared distance is a sum)} \\
 &amp;= \sum_{j=1}^{k} \frac{1}{2^k} \sum_v {\mathbb{E}_{\theta_v}\mathopen{}\left[{\mathopen{}\left(\hat{\theta}_j - \theta_{v, j}\right)\mathclose{}}^2\right]\mathclose{}}. &amp;&amp; \text{(exchange the sums)}
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{22}\]</span></span></p>
 <p>Now we fix a component <span class="math inline">\(j\)</span>. We divide the <span class="math inline">\(2^k\)</span> lists into <span class="math inline">\(2^{k - 1}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pairs</a> <span class="math inline">\((v, w)\)</span>. The list <span class="math inline">\(v\)</span> has a zero at position <span class="math inline">\(j\)</span>, and <span class="math inline">\(w\)</span> is <span class="math inline">\(v\)</span> with that zero changed to a one. Within a pair, <span class="math inline">\(p_{\theta_v}\)</span> and <span class="math inline">\(p_{\theta_w}\)</span> are two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> with different numbers <span class="math inline">\(\theta_{v, j}\)</span> and <span class="math inline">\(\theta_{w, j}\)</span> as their parameters, and <span class="math inline">\(\hat{\theta}_j\)</span> is an estimator of that number. So we apply <a href="#/thm-le-cam" class="quarto-xref">Theorem&nbsp;1</a> with these two numbers as the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space">parameter space</a>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between the two distributions is at most <span class="math inline">\(d\)</span>, so</p>
 <p><span id="eq-assouad-pair"><span class="math display">\[
 \tfrac{1}{2} {\mathbb{E}_{\theta_v}\mathopen{}\left[{\mathopen{}\left(\hat{\theta}_j - \theta_{v, j}\right)\mathclose{}}^2\right]\mathclose{}}
 + \tfrac{1}{2} {\mathbb{E}_{\theta_w}\mathopen{}\left[{\mathopen{}\left(\hat{\theta}_j - \theta_{w, j}\right)\mathclose{}}^2\right]\mathclose{}}
 \ge \frac{\Delta^2}{8} \mathopen{}\left(1 - \sqrt{\tfrac{nd}{2}}\right)\mathclose{}.
-\tag{22}\]</span></span></p>
-<p>The average over all <span class="math inline">\(2^k\)</span> lists is the average of the left side over the <span class="math inline">\(2^{k - 1}\)</span> pairs, so it has the same <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a>. Adding these <span class="math inline">\(k\)</span> lower bounds gives the right side of <a href="#/eq-assouad" class="quarto-xref">Equation&nbsp;20</a>. It does not depend on the estimator, so it is also a lower bound on the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum">infimum</a>.</p>
+\tag{23}\]</span></span></p>
+<p>The average over all <span class="math inline">\(2^k\)</span> lists is the average of the left side over the <span class="math inline">\(2^{k - 1}\)</span> pairs, so it has the same <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a>. Adding these <span class="math inline">\(k\)</span> lower bounds gives the right side of <a href="#/eq-assouad" class="quarto-xref">Equation&nbsp;21</a>. It does not depend on the estimator, so it is also a lower bound on the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum">infimum</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-assouad" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Ten coins, each flipped 25 times)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one product -->
+<p>Take ten coins like the one in <a href="#/exm-le-cam" class="quarto-xref">Example&nbsp;5</a>: each lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> or <span class="math inline">\(0.6\)</span>. One <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observation</a> is a flip of every coin, and the ten flips are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>. Changing one coin from <span class="math inline">\(0.5\)</span> to <span class="math inline">\(0.6\)</span> gives a <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of <span class="math inline">\(0.0204\)</span> <a href="./entropy.html#def-nat">nats</a>, because the flips are independent and the other nine coins stay the same. For <span class="math inline">\(25\)</span> observations, the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> in <a href="#/thm-assouad" class="quarto-xref">Theorem&nbsp;3</a> is ten times the one for a single coin:</p>
+<p><span id="eq-exm-assouad"><span class="math display">\[10 \cdot 0.00062 = 0.0062. \tag{24}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-many-coins-minimax-risk" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 2 (The minimax risk for many coins is between two multiples of the number of coins over the number of flips)</strong></span> &nbsp;</p>
@@ -698,14 +711,14 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 \frac{3}{256} \cdot\frac{k}{n}
 \le {{R^{*}_{n}}\mathopen{}\left(\mathopen{}\left[0, 1\right]\mathclose{}^k\right)\mathclose{}} \le
 \frac{1}{4} \cdot\frac{k}{n}.
-\tag{23}\]</span></span></p>
+\tag{25}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a>, we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> each <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> by the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a> of its coin. The <a href="#/def-mse-parameter-value">mean squared error</a> is the sum over the coins, and each term is at most <span class="math inline">\(\tfrac{1}{4 n}\)</span> by <a href="#/exm-worst-case-mse" class="quarto-xref">Example&nbsp;2</a>.</p>
-<p>For the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a>, let component <span class="math inline">\(j\)</span> of <span class="math inline">\(\theta_v\)</span> be <span class="math inline">\(\tfrac{1}{2} + v_j \Delta\)</span>, with the same <span class="math inline">\(\Delta= \sqrt{3 / (16 n)} \le \tfrac{1}{4}\)</span> as in <a href="#/cor-coin-minimax-risk" class="quarto-xref">Corollary&nbsp;1</a>. These probabilities are between <span class="math inline">\(\tfrac{1}{2}\)</span> and <span class="math inline">\(\tfrac{3}{4}\)</span>, so every result of a round has positive probability, as <a href="#/thm-assouad" class="quarto-xref">Theorem&nbsp;3</a> requires. If <span class="math inline">\(w\)</span> is <span class="math inline">\(v\)</span> with one <span class="math inline">\(0\)</span> changed to <span class="math inline">\(1\)</span>, then the two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> of a round differ only in one coin. The factors of the other coins cancel in <span class="math inline">\(p_{\theta_v} / p_{\theta_w}\)</span>, so the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is the one between a fair coin and a coin with probability <span class="math inline">\(\tfrac{1}{2} + \Delta\)</span> of heads, which is at most <span class="math inline">\(\tfrac{8}{3} \Delta^2\)</span> <a href="./entropy.html#def-nat">nats</a>. As in <a href="#/eq-coin-minimax-risk-root" class="quarto-xref">Equation&nbsp;15</a>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> in <a href="#/thm-assouad" class="quarto-xref">Theorem&nbsp;3</a> is at most <span class="math inline">\(\tfrac{1}{2}\)</span>, so the right side of <a href="#/eq-assouad" class="quarto-xref">Equation&nbsp;20</a> is at least <span class="math inline">\(k \Delta^2 / 16 = \tfrac{3 k}{256 n}\)</span>.</p>
+<p>For the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a>, let component <span class="math inline">\(j\)</span> of <span class="math inline">\(\theta_v\)</span> be <span class="math inline">\(\tfrac{1}{2} + v_j \Delta\)</span>, with the same <span class="math inline">\(\Delta= \sqrt{3 / (16 n)} \le \tfrac{1}{4}\)</span> as in <a href="#/cor-coin-minimax-risk" class="quarto-xref">Corollary&nbsp;1</a>. These probabilities are between <span class="math inline">\(\tfrac{1}{2}\)</span> and <span class="math inline">\(\tfrac{3}{4}\)</span>, so every result of a round has positive probability, as <a href="#/thm-assouad" class="quarto-xref">Theorem&nbsp;3</a> requires. If <span class="math inline">\(w\)</span> is <span class="math inline">\(v\)</span> with one <span class="math inline">\(0\)</span> changed to <span class="math inline">\(1\)</span>, then the two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> of a round differ only in one coin. The factors of the other coins cancel in <span class="math inline">\(p_{\theta_v} / p_{\theta_w}\)</span>, so the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is the one between a fair coin and a coin with probability <span class="math inline">\(\tfrac{1}{2} + \Delta\)</span> of heads, which is at most <span class="math inline">\(\tfrac{8}{3} \Delta^2\)</span> <a href="./entropy.html#def-nat">nats</a>. As in <a href="#/eq-coin-minimax-risk-root" class="quarto-xref">Equation&nbsp;16</a>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> in <a href="#/thm-assouad" class="quarto-xref">Theorem&nbsp;3</a> is at most <span class="math inline">\(\tfrac{1}{2}\)</span>, so the right side of <a href="#/eq-assouad" class="quarto-xref">Equation&nbsp;21</a> is at least <span class="math inline">\(k \Delta^2 / 16 = \tfrac{3 k}{256 n}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-many-coins-minimax-risk" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The success probabilities of 20 treatments)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 9 (The success probabilities of 20 treatments)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- no-figure: the example evaluates two formulas -->
 <p>A trial gives each of <span class="math inline">\(k = 20\)</span> treatments to its own group of <span class="math inline">\(n= 100\)</span> patients, and all the results are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>. We <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> the <span class="math inline">\(20\)</span> success <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> by the <span class="math inline">\(20\)</span> observed fractions of successes. The <a href="#/def-mse-parameter-value">mean squared error</a> for the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector">vector</a> of <span class="math inline">\(20\)</span> probabilities is at most <span class="math inline">\(20 / 400 = 0.05\)</span>. By <a href="#/cor-many-coins-minimax-risk" class="quarto-xref">Corollary&nbsp;2</a>, every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> has a mean squared error of at least <span class="math inline">\(\tfrac{3 \times 20}{256 \times 100} \approx 0.0023\)</span> for some list of success probabilities. With <span class="math inline">\(40\)</span> treatments, twice as many patients per treatment are needed to keep both numbers the same.</p>
@@ -729,7 +742,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 <p><span class="theorem-title"><strong>Exercise 1 (Imaginary flips can make the error the same for every coin)</strong></span> The second <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> in <a href="#/exm-worst-case-mse" class="quarto-xref">Example&nbsp;2</a> is computed from the number of heads <span class="math inline">\(H\)</span> in <span class="math inline">\(n\)</span> flips:</p>
 <p><span id="eq-exr-shrunken-fraction"><span class="math display">\[
 \hat{\theta}= \frac{H + \sqrt{n} / 2}{n+ \sqrt{n}}.
-\tag{24}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>Show that for every <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads <span class="math inline">\(\theta\)</span>, its <a href="#/def-mse-parameter-value">mean squared error</a> <span class="math inline">\({\operatorname{MSE}_{\theta}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> is <span class="math inline">\(\tfrac{1}{4 \mathopen{}\left(\sqrt{n} + 1\right)\mathclose{}^2}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-shrunken-fraction" class="proof solution">
@@ -743,7 +756,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 &amp;= \frac{H + \sqrt{n} / 2 - \mathopen{}\left(n+ \sqrt{n}\right)\mathclose{} \theta}{n+ \sqrt{n}} &amp;&amp; \text{(common denominator)} \\
 &amp;= \frac{{\mathopen{}\left(H - n\theta\right)\mathclose{}} + \sqrt{n} {\mathopen{}\left(\tfrac{1}{2} - \theta\right)\mathclose{}}}{n+ \sqrt{n}}. &amp;&amp; \text{(group the terms)}
 \end{aligned}
-\tag{25}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p>The number of heads <span class="math inline">\(H\)</span> is <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial">binomial</a>, with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> <span class="math inline">\(n\theta\)</span> and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <span class="math inline">\(n\theta(1 - \theta)\)</span>. So the first term of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator">numerator</a> has mean <span class="math inline">\(0\)</span>. The second term is a constant, so the product of the two terms has mean <span class="math inline">\(0\)</span> too:</p>
 <p><span id="eq-sol-shrunken-fraction"><span class="math display">\[
 \begin{aligned}
@@ -755,14 +768,14 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 &amp;= \frac{n/ 4}{n\mathopen{}\left(\sqrt{n} + 1\right)\mathclose{}^2} &amp;&amp; \text{(factor out } \sqrt{n} \text{)} \\
 &amp;= \frac{1}{4 \mathopen{}\left(\sqrt{n} + 1\right)\mathclose{}^2}. &amp;&amp; \text{(cancel } n\text{)}
 \end{aligned}
-\tag{26}\]</span></span></p>
+\tag{28}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-le-cam-separation" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (The best distance for Le Cam’s method)</strong></span> Let <span class="math inline">\(\Delta\)</span> be a positive number that is at most <span class="math inline">\(\tfrac{1}{4}\)</span>, and suppose that the coin is flipped at least <span class="math inline">\(6\)</span> times. In the proof of <a href="#/cor-coin-minimax-risk" class="quarto-xref">Corollary&nbsp;1</a>, the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> from <a href="#/thm-le-cam" class="quarto-xref">Theorem&nbsp;1</a> is at least</p>
 <p><span id="eq-exr-le-cam-separation"><span class="math display">\[
 \frac{\Delta^2}{8} \mathopen{}\left(1 - \Delta\sqrt{\tfrac{4 n}{3}}\right)\mathclose{}.
-\tag{27}\]</span></span></p>
-<p>Find the largest lower bound that <a href="#/eq-exr-le-cam-separation" class="quarto-xref">Equation&nbsp;27</a> gives.</p>
+\tag{29}\]</span></span></p>
+<p>Find the largest lower bound that <a href="#/eq-exr-le-cam-separation" class="quarto-xref">Equation&nbsp;29</a> gives.</p>
 </div>
 </section><section class="slide level2"><div id="sol-le-cam-separation" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span></p>
@@ -770,21 +783,21 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 <p>Let <span class="math inline">\(c = \sqrt{4 n/ 3}\)</span>. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of <span class="math inline">\(\Delta^2 \mathopen{}\left(1 - c \Delta\right)\mathclose{} = \Delta^2 - c \Delta^3\)</span> is</p>
 <p><span id="eq-sol-le-cam-separation-derivative"><span class="math display">\[
 2 \Delta- 3 c \Delta^2 = \Delta\mathopen{}\left(2 - 3 c \Delta\right)\mathclose{}.
-\tag{28}\]</span></span></p>
+\tag{30}\]</span></span></p>
 <p>It is positive for <span class="math inline">\(\Delta&lt; \tfrac{2}{3 c}\)</span> and negative for <span class="math inline">\(\Delta&gt; \tfrac{2}{3 c}\)</span>, so the largest value is at</p>
 <p><span id="eq-sol-le-cam-separation"><span class="math display">\[
 \Delta= \frac{2}{3 c} = \frac{2}{3} \sqrt{\frac{3}{4 n}} = \frac{1}{\sqrt{3 n}}.
-\tag{29}\]</span></span></p>
+\tag{31}\]</span></span></p>
 <p>For at least <span class="math inline">\(6\)</span> flips, this <span class="math inline">\(\Delta\)</span> is at most <span class="math inline">\(1 / \sqrt{18} \approx 0.236\)</span>, which is less than <span class="math inline">\(\tfrac{1}{4}\)</span>. There <span class="math inline">\(c \Delta= \tfrac{2}{3}\)</span>, so the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> is</p>
 <p><span id="eq-sol-le-cam-separation-bound"><span class="math display">\[
 \frac{1}{8} \cdot\frac{1}{3 n} \mathopen{}\left(1 - \tfrac{2}{3}\right)\mathclose{} = \frac{1}{72 n}.
-\tag{30}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>It is a little larger than <span class="math inline">\(\tfrac{3}{256 n}\)</span>, because <span class="math inline">\(\tfrac{1}{72} \approx 0.0139\)</span> and <span class="math inline">\(\tfrac{3}{256} \approx 0.0117\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-one-better-divergence" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Changing which treatment is better changes the distribution a little)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<p>As in <a href="#/exm-fano-minimax" class="quarto-xref">Example&nbsp;6</a>, one of <span class="math inline">\(m\)</span> treatments works with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\tfrac{1}{2} + \varepsilon\)</span>, and the others work with probability <span class="math inline">\(\tfrac{1}{2}\)</span>. The number <span class="math inline">\(\varepsilon\)</span> is positive and at most <span class="math inline">\(\tfrac{1}{4}\)</span>. Each round tries every treatment on one new patient, and the results are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>. Let <span class="math inline">\(p_x\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> of the results of a round if treatment <span class="math inline">\(x\)</span> is the better one.</p>
+<p>As in <a href="#/exm-fano-minimax" class="quarto-xref">Example&nbsp;7</a>, one of <span class="math inline">\(m\)</span> treatments works with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\tfrac{1}{2} + \varepsilon\)</span>, and the others work with probability <span class="math inline">\(\tfrac{1}{2}\)</span>. The number <span class="math inline">\(\varepsilon\)</span> is positive and at most <span class="math inline">\(\tfrac{1}{4}\)</span>. Each round tries every treatment on one new patient, and the results are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>. Let <span class="math inline">\(p_x\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> of the results of a round if treatment <span class="math inline">\(x\)</span> is the better one.</p>
 <p>Show that <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p_x \,\Vert\, p_z\right)\mathclose{}}\)</span> is at most <span class="math inline">\(12 \varepsilon^2\)</span> <a href="./entropy.html#def-bit">bits</a> for every two treatments <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-one-better-divergence" class="proof solution">
@@ -798,7 +811,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 &amp;= \mathopen{}\left(\tfrac{1}{2} + \varepsilon\right)\mathclose{} {\ln\mathopen{}\left(\frac{1/2 + \varepsilon}{1/2}\right)\mathclose{}} + \mathopen{}\left(\tfrac{1}{2} - \varepsilon\right)\mathclose{} {\ln\mathopen{}\left(\frac{1/2 - \varepsilon}{1/2}\right)\mathclose{}} \\
 &amp;\quad + \tfrac{1}{2} {\ln\mathopen{}\left(\frac{1/2}{1/2 + \varepsilon}\right)\mathclose{}} + \tfrac{1}{2} {\ln\mathopen{}\left(\frac{1/2}{1/2 - \varepsilon}\right)\mathclose{}}. &amp;&amp; \text{(definition)}
 \end{aligned}
-\tag{31}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> in the second line are the negatives of those in the first, so</p>
 <p><span id="eq-sol-one-better-divergence"><span class="math display">\[
 \begin{aligned}
@@ -809,7 +822,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 &amp;= \frac{4 \varepsilon^2}{1 - 2 \varepsilon} &amp;&amp; \text{(common denominator)} \\
 &amp;\le 8 \varepsilon^2. &amp;&amp; \text{(} \varepsilon\text{ is at most } \tfrac{1}{4} \text{)}
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{34}\]</span></span></p>
 <p>One nat is less than <span class="math inline">\(1.5\)</span> <a href="./entropy.html#def-bit">bits</a>, so <span class="math inline">\(8 \varepsilon^2\)</span> nats are less than <span class="math inline">\(12 \varepsilon^2\)</span> bits.</p>
 </div>
 </section><section class="slide level2"><div id="exr-one-better-treatment" class="theorem exercise">
@@ -831,7 +844,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 &amp;\ge \frac{\varepsilon^2}{8} &amp;&amp; \text{(} \log_2 m \ge 4 \text{)} \\
 &amp;= \frac{\log_2 m}{192 n}. &amp;&amp; \text{(value of } \varepsilon^2 \text{)}
 \end{aligned}
-\tag{33}\]</span></span></p>
+\tag{35}\]</span></span></p>
 <p>Now suppose that we knew which treatment was the better one. The other success probabilities are known to be <span class="math inline">\(\tfrac{1}{2}\)</span>, so we would <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> only one number. The fraction of successes of that treatment has a <a href="#/def-mse-parameter-value">mean squared error</a> of at most <span class="math inline">\(\tfrac{1}{4 n}\)</span>, however many treatments there are. The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> above is <span class="math inline">\(\tfrac{\log_2 m}{48}\)</span> times as large, and this factor is larger than any given number if there are enough treatments.</p>
 </div>
 </section><section class="slide level2"><div id="rem-minimax-source" class="proof remark">

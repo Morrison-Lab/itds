@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 16:03:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:31:44 (PST)</p>
 </section><section class="slide level2"><p>Suppose we have some <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>, such as the results of ten flips of one coin. One of two known <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> produced all of them, and we must decide which one. For the coin, we might know that it is either fair or lands heads 90% of the time. If the two distributions are similar, every method of deciding is often wrong unless we have many observations. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> describes how different they are: the smaller it is, the more observations a <a href="#/def-two-distribution-test">test</a> needs to tell them apart.</p>
 </section><section><section id="sec-two-distribution-tests" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Tests and their errors</h1>
@@ -378,8 +378,8 @@
 <span id="cb1-23"><a aria-label="23"></a>  <span class="at">y =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">times =</span> <span class="dv">2</span>),</span>
 <span id="cb1-24"><a aria-label="24"></a>  <span class="at">labels =</span> <span class="fu">ifelse</span>(choices <span class="sc">==</span> <span class="dv">1</span>, <span class="at">yes =</span> <span class="st">"biased"</span>, <span class="at">no =</span> <span class="st">"fair"</span>),</span>
 <span id="cb1-25"><a aria-label="25"></a>  <span class="at">col =</span> <span class="fu">ifelse</span>(choices <span class="sc">==</span> <span class="dv">1</span>, <span class="at">yes =</span> <span class="st">"black"</span>, <span class="at">no =</span> <span class="st">"white"</span>)</span>
-<span id="cb1-26"><a aria-label="26"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-26"><a aria-label="26"></a>)</span>
+<span id="cb1-27"><a aria-label="27"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-two-distribution-test" class="quarto-float quarto-figure quarto-figure-center" alt="Grid of eight tiles, with one row for each test and one column for each side of a coin. Always fair has two fair tiles. Biased if heads has a biased tile for heads and a fair tile for tails. Biased if tails has a fair tile for heads and a biased tile for tails. Always biased has two biased tiles.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-two-distribution-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Choice of each <a href="#/def-two-distribution-test">test between</a> a fair coin and a biased coin, for a flip that shows heads and for a flip that shows tails.
@@ -410,39 +410,39 @@ Figure&nbsp;1: Choice of each <a href="#/def-two-distribution-test">test between
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p><a href="#/fig-total-testing-error" class="quarto-xref">Figure&nbsp;2</a> shows the <a href="#/def-total-testing-error">total error</a> of each <a href="#/def-two-distribution-test">test</a> in <a href="#/exm-two-distribution-test" class="quarto-xref">Example&nbsp;1</a>. The test “biased if heads” is wrong with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> when the coin is fair, and with probability <span class="math inline">\(0.1\)</span> when the coin is biased, so its total error is <span class="math inline">\(0.5 + 0.1 = 0.6\)</span>. The two tests that ignore the flip are always wrong for one of the coins, so each has total error <span class="math inline">\(1\)</span>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># each test is the vector of its choices for heads and for tails</span></span>
-<span id="cb3-2"><a aria-label="2"></a>fair <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>)</span>
-<span id="cb3-3"><a aria-label="3"></a>biased <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.9</span>, <span class="fl">0.1</span>)</span>
-<span id="cb3-4"><a aria-label="4"></a>tests <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="st">"biased if tails"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
-<span id="cb3-6"><a aria-label="6"></a>  <span class="st">"always biased"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>),</span>
-<span id="cb3-7"><a aria-label="7"></a>  <span class="st">"always fair"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>),</span>
-<span id="cb3-8"><a aria-label="8"></a>  <span class="st">"biased if heads"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>)</span>
-<span id="cb3-9"><a aria-label="9"></a>)</span>
-<span id="cb3-10"><a aria-label="10"></a>errors <span class="ot">&lt;-</span> <span class="fu">sapply</span>(</span>
-<span id="cb3-11"><a aria-label="11"></a>  <span class="at">X =</span> tests,</span>
-<span id="cb3-12"><a aria-label="12"></a>  <span class="at">FUN =</span> <span class="cf">function</span>(choice) {</span>
-<span id="cb3-13"><a aria-label="13"></a>    <span class="fu">c</span>(<span class="at">fair =</span> <span class="fu">sum</span>(fair[choice <span class="sc">==</span> <span class="dv">1</span>]), <span class="at">biased =</span> <span class="fu">sum</span>(biased[choice <span class="sc">==</span> <span class="dv">0</span>]))</span>
-<span id="cb3-14"><a aria-label="14"></a>  }</span>
-<span id="cb3-15"><a aria-label="15"></a>)</span>
-<span id="cb3-16"><a aria-label="16"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb3-17"><a aria-label="17"></a><span class="fu">barplot</span>(</span>
-<span id="cb3-18"><a aria-label="18"></a>  errors,</span>
-<span id="cb3-19"><a aria-label="19"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-20"><a aria-label="20"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#E69F00"</span>),</span>
-<span id="cb3-21"><a aria-label="21"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.5</span>),</span>
-<span id="cb3-22"><a aria-label="22"></a>  <span class="at">xlab =</span> <span class="st">"Total error"</span></span>
-<span id="cb3-23"><a aria-label="23"></a>)</span>
-<span id="cb3-24"><a aria-label="24"></a><span class="fu">legend</span>(</span>
-<span id="cb3-25"><a aria-label="25"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb3-26"><a aria-label="26"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.18</span>),</span>
-<span id="cb3-27"><a aria-label="27"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-28"><a aria-label="28"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-29"><a aria-label="29"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb3-30"><a aria-label="30"></a>  <span class="at">fill =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#E69F00"</span>),</span>
-<span id="cb3-31"><a aria-label="31"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"wrong when the coin is fair"</span>, <span class="st">"wrong when the coin is biased"</span>)</span>
-<span id="cb3-32"><a aria-label="32"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># each test is the vector of its choices for heads and for tails</span></span>
+<span id="cb2-2"><a aria-label="2"></a>fair <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a>biased <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.9</span>, <span class="fl">0.1</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a>tests <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-5"><a aria-label="5"></a>  <span class="st">"biased if tails"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb2-6"><a aria-label="6"></a>  <span class="st">"always biased"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>),</span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="st">"always fair"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>),</span>
+<span id="cb2-8"><a aria-label="8"></a>  <span class="st">"biased if heads"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb2-9"><a aria-label="9"></a>)</span>
+<span id="cb2-10"><a aria-label="10"></a>errors <span class="ot">&lt;-</span> <span class="fu">sapply</span>(</span>
+<span id="cb2-11"><a aria-label="11"></a>  <span class="at">X =</span> tests,</span>
+<span id="cb2-12"><a aria-label="12"></a>  <span class="at">FUN =</span> <span class="cf">function</span>(choice) {</span>
+<span id="cb2-13"><a aria-label="13"></a>    <span class="fu">c</span>(<span class="at">fair =</span> <span class="fu">sum</span>(fair[choice <span class="sc">==</span> <span class="dv">1</span>]), <span class="at">biased =</span> <span class="fu">sum</span>(biased[choice <span class="sc">==</span> <span class="dv">0</span>]))</span>
+<span id="cb2-14"><a aria-label="14"></a>  }</span>
+<span id="cb2-15"><a aria-label="15"></a>)</span>
+<span id="cb2-16"><a aria-label="16"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a><span class="fu">barplot</span>(</span>
+<span id="cb2-18"><a aria-label="18"></a>  errors,</span>
+<span id="cb2-19"><a aria-label="19"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-20"><a aria-label="20"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#E69F00"</span>),</span>
+<span id="cb2-21"><a aria-label="21"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.5</span>),</span>
+<span id="cb2-22"><a aria-label="22"></a>  <span class="at">xlab =</span> <span class="st">"Total error"</span></span>
+<span id="cb2-23"><a aria-label="23"></a>)</span>
+<span id="cb2-24"><a aria-label="24"></a><span class="fu">legend</span>(</span>
+<span id="cb2-25"><a aria-label="25"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb2-26"><a aria-label="26"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.18</span>),</span>
+<span id="cb2-27"><a aria-label="27"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-28"><a aria-label="28"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-29"><a aria-label="29"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb2-30"><a aria-label="30"></a>  <span class="at">fill =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#E69F00"</span>),</span>
+<span id="cb2-31"><a aria-label="31"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"wrong when the coin is fair"</span>, <span class="st">"wrong when the coin is biased"</span>)</span>
+<span id="cb2-32"><a aria-label="32"></a>)</span>
+<span id="cb2-33"><a aria-label="33"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-total-testing-error" class="quarto-float quarto-figure quarto-figure-center" alt="Stacked horizontal bars, one for each of four tests. Biased if heads has the shortest bar, at 0.6. Always fair and always biased each have a bar of length 1. Biased if tails has the longest bar, at 1.4.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-total-testing-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: <a href="#/def-total-testing-error">Total error</a> of each <a href="#/def-two-distribution-test">test between</a> a fair coin and a coin that shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span>, after one flip. Each bar adds the probability of a wrong choice for the fair coin and for the biased coin.
@@ -497,33 +497,33 @@ Figure&nbsp;2: <a href="#/def-total-testing-error">Total error</a> of each <a hr
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p>A die is either fair, with <span class="math inline">\(p_k = 1/6\)</span> for every face, or loaded, with <span class="math inline">\(q_6 = 1/2\)</span> and <span class="math inline">\(q_k = 1/10\)</span> for each other face. It is rolled once. Only the face <span class="math inline">\(6\)</span> has <span class="math inline">\(q_k &gt; p_k\)</span>, so the best <a href="#/def-two-distribution-test">test</a> in <a href="#/thm-least-testing-error" class="quarto-xref">Theorem&nbsp;1</a> chooses “loaded” exactly when the roll is a six. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> is the difference at that face, <span class="math inline">\(1/2 - 1/6 = 1/3\)</span>, so the least <a href="#/def-total-testing-error">total error</a> is <span class="math inline">\(1 - 1/3 = 2/3\)</span>.</p>
 <p>At each face, the best test chooses the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> that gives the face the larger <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, so it adds the smaller of <span class="math inline">\(p_k\)</span> and <span class="math inline">\(q_k\)</span> to the total error. <a href="#/fig-least-testing-error" class="quarto-xref">Figure&nbsp;3</a> shades those smaller probabilities, and their sum is <span class="math inline">\(1/6 + 5 \times 1/10 = 2/3\)</span> again.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># fill the smaller bar at each face, and leave the larger one white</span></span>
-<span id="cb5-2"><a aria-label="2"></a>fair_die <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span>, <span class="dv">6</span>)</span>
-<span id="cb5-3"><a aria-label="3"></a>loaded_die <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>, <span class="dv">5</span>), <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb5-4"><a aria-label="4"></a>heights <span class="ot">&lt;-</span> <span class="fu">rbind</span>(fair_die, loaded_die)</span>
-<span id="cb5-5"><a aria-label="5"></a>smaller <span class="ot">&lt;-</span> heights <span class="sc">==</span> <span class="fu">rep</span>(<span class="fu">pmin</span>(fair_die, loaded_die), <span class="at">each =</span> <span class="dv">2</span>)</span>
-<span id="cb5-6"><a aria-label="6"></a>die_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#E69F00"</span>)</span>
-<span id="cb5-7"><a aria-label="7"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb5-8"><a aria-label="8"></a><span class="fu">barplot</span>(</span>
-<span id="cb5-9"><a aria-label="9"></a>  heights,</span>
-<span id="cb5-10"><a aria-label="10"></a>  <span class="at">beside =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-11"><a aria-label="11"></a>  <span class="at">names.arg =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>,</span>
-<span id="cb5-12"><a aria-label="12"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>),</span>
-<span id="cb5-13"><a aria-label="13"></a>  <span class="at">col =</span> <span class="fu">ifelse</span>(smaller, <span class="at">yes =</span> die_colors, <span class="at">no =</span> <span class="st">"white"</span>),</span>
-<span id="cb5-14"><a aria-label="14"></a>  <span class="at">border =</span> <span class="fu">rep</span>(die_colors, <span class="at">times =</span> <span class="dv">6</span>),</span>
-<span id="cb5-15"><a aria-label="15"></a>  <span class="at">xlab =</span> <span class="st">"Face"</span>,</span>
-<span id="cb5-16"><a aria-label="16"></a>  <span class="at">ylab =</span> <span class="st">"Probability"</span></span>
-<span id="cb5-17"><a aria-label="17"></a>)</span>
-<span id="cb5-18"><a aria-label="18"></a><span class="fu">legend</span>(</span>
-<span id="cb5-19"><a aria-label="19"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb5-20"><a aria-label="20"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.15</span>),</span>
-<span id="cb5-21"><a aria-label="21"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-22"><a aria-label="22"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-23"><a aria-label="23"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb5-24"><a aria-label="24"></a>  <span class="at">fill =</span> die_colors,</span>
-<span id="cb5-25"><a aria-label="25"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fair die"</span>, <span class="st">"loaded die"</span>)</span>
-<span id="cb5-26"><a aria-label="26"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># fill the smaller bar at each face, and leave the larger one white</span></span>
+<span id="cb3-2"><a aria-label="2"></a>fair_die <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span>, <span class="dv">6</span>)</span>
+<span id="cb3-3"><a aria-label="3"></a>loaded_die <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>, <span class="dv">5</span>), <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a>heights <span class="ot">&lt;-</span> <span class="fu">rbind</span>(fair_die, loaded_die)</span>
+<span id="cb3-5"><a aria-label="5"></a>smaller <span class="ot">&lt;-</span> heights <span class="sc">==</span> <span class="fu">rep</span>(<span class="fu">pmin</span>(fair_die, loaded_die), <span class="at">each =</span> <span class="dv">2</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a>die_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#E69F00"</span>)</span>
+<span id="cb3-7"><a aria-label="7"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb3-8"><a aria-label="8"></a><span class="fu">barplot</span>(</span>
+<span id="cb3-9"><a aria-label="9"></a>  heights,</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="at">beside =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-11"><a aria-label="11"></a>  <span class="at">names.arg =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>,</span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>),</span>
+<span id="cb3-13"><a aria-label="13"></a>  <span class="at">col =</span> <span class="fu">ifelse</span>(smaller, <span class="at">yes =</span> die_colors, <span class="at">no =</span> <span class="st">"white"</span>),</span>
+<span id="cb3-14"><a aria-label="14"></a>  <span class="at">border =</span> <span class="fu">rep</span>(die_colors, <span class="at">times =</span> <span class="dv">6</span>),</span>
+<span id="cb3-15"><a aria-label="15"></a>  <span class="at">xlab =</span> <span class="st">"Face"</span>,</span>
+<span id="cb3-16"><a aria-label="16"></a>  <span class="at">ylab =</span> <span class="st">"Probability"</span></span>
+<span id="cb3-17"><a aria-label="17"></a>)</span>
+<span id="cb3-18"><a aria-label="18"></a><span class="fu">legend</span>(</span>
+<span id="cb3-19"><a aria-label="19"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb3-20"><a aria-label="20"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.15</span>),</span>
+<span id="cb3-21"><a aria-label="21"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-22"><a aria-label="22"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-23"><a aria-label="23"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-24"><a aria-label="24"></a>  <span class="at">fill =</span> die_colors,</span>
+<span id="cb3-25"><a aria-label="25"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fair die"</span>, <span class="st">"loaded die"</span>)</span>
+<span id="cb3-26"><a aria-label="26"></a>)</span>
+<span id="cb3-27"><a aria-label="27"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-least-testing-error" class="quarto-float quarto-figure quarto-figure-center" alt="Side-by-side bars for the six faces of a die. A fair die has bars of the same height, one sixth, at every face. A loaded die has bars of height 0.1 at faces one to five and 0.5 at face six. At each face the shorter of the two bars is filled: the loaded bar at faces one to five and the fair bar at face six.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-least-testing-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">Probabilities</a> of the six faces for a fair die and a loaded die. At each face the shorter bar is filled, and the filled heights add up to the least <a href="#/def-total-testing-error">total error</a>, <span class="math inline">\(2/3\)</span>.
@@ -573,6 +573,15 @@ a {\ln\mathopen{}\left(\frac{a}{b}\right)\mathclose{}} - \sum_{k \in A} p_k {\ln
 \tag{8}\]</span></span></p>
 <p>which is <a href="#/eq-kl-divergence-two-groups-part" class="quarto-xref">Equation&nbsp;7</a>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-kl-divergence-two-groups" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Even and odd sides of a loaded die)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers -->
+<p>A loaded die shows six with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> and each other side with probability <span class="math inline">\(0.1\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of the loaded die from a fair one is</p>
+<p><span id="eq-exm-kl-divergence-two-groups"><span class="math display">\[\tfrac{5}{6} \ln \frac{1/6}{0.1} + \tfrac{1}{6} \ln \frac{1/6}{0.5} \approx 0.243 \text{ nats}. \tag{9}\]</span></span></p>
+<p>Now record only whether the side is even. The probability of an even side is <span class="math inline">\(0.5\)</span> for the fair die and <span class="math inline">\(0.7\)</span> for the loaded one, and the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> falls to</p>
+<p><span id="eq-exm-kl-divergence-two-groups-even"><span class="math display">\[0.5 \ln \frac{0.5}{0.7} + 0.5 \ln \frac{0.5}{0.3} \approx 0.087 \text{ nats}. \tag{10}\]</span></span></p>
+<p>The record no longer says which even side came up, and six is the only even side that is more likely on the loaded die.</p>
+</div>
 </section><section class="slide level2"><div id="lem-pinsker-two-outcomes" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 2 (With two outcomes, the divergence is at least twice the squared difference)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
@@ -580,7 +589,7 @@ a {\ln\mathopen{}\left(\frac{a}{b}\right)\mathclose{}} - \sum_{k \in A} p_k {\ln
 <p>Let <span class="math inline">\(a\)</span> be in <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span> and let <span class="math inline">\(b\)</span> be in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>. Measured in <a href="./entropy.html#def-nat">nats</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass functions</a> <span class="math inline">\((a, 1 - a)\)</span> and <span class="math inline">\((b, 1 - b)\)</span> is at least twice the squared difference of <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>:</p>
 <p><span id="eq-pinsker-two-outcomes"><span class="math display">\[
 {{D_{\mathrm{KL}}}\mathopen{}\left((a, 1 - a) \,\Vert\, (b, 1 - b)\right)\mathclose{}} \ge 2 {\mathopen{}\left(a - b\right)\mathclose{}}^2.
-\tag{9}\]</span></span></p>
+\tag{11}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(g(b) \stackrel{\text{def}}{=}{{D_{\mathrm{KL}}}\mathopen{}\left((a, 1 - a) \,\Vert\, (b, 1 - b)\right)\mathclose{}} - 2 {\mathopen{}\left(a - b\right)\mathclose{}}^2\)</span> for a fixed <span class="math inline">\(a\)</span>. The part of the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> that depends on <span class="math inline">\(b\)</span> is <span class="math inline">\(-a {\ln\mathopen{}\left(b\right)\mathclose{}} - (1 - a) {\ln\mathopen{}\left(1 - b\right)\mathclose{}}\)</span>, so the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of <span class="math inline">\(g\)</span> is</p>
@@ -591,7 +600,7 @@ g'(b)
 &amp;= \frac{b - a}{b (1 - b)} - 4 {\mathopen{}\left(b - a\right)\mathclose{}} &amp;&amp; \text{(common denominator)} \\
 &amp;= {\mathopen{}\left(b - a\right)\mathclose{}} \mathopen{}\left(\frac{1}{b (1 - b)} - 4\right)\mathclose{}. &amp;&amp; \text{(factor out } b - a \text{)}
 \end{aligned}
-\tag{10}\]</span></span></p>
+\tag{12}\]</span></span></p>
 <p>The product <span class="math inline">\(b (1 - b) = \tfrac{1}{4} - {\mathopen{}\left(b - \tfrac{1}{2}\right)\mathclose{}}^2\)</span> is at most <span class="math inline">\(\tfrac{1}{4}\)</span>, so the last factor is never negative. Hence <span class="math inline">\(g\)</span> does not increase where <span class="math inline">\(b &lt; a\)</span>, and does not decrease where <span class="math inline">\(b &gt; a\)</span>.</p>
 <ul>
 <li>If <span class="math inline">\(a\)</span> is in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>, then <span class="math inline">\(g\)</span> is smallest at <span class="math inline">\(b = a\)</span>, where <span class="math inline">\(g(a) = 0\)</span>.</li>
@@ -600,6 +609,13 @@ g'(b)
 </ul>
 <p>In each case <span class="math inline">\(g(b) \ge 0\)</span> for every <span class="math inline">\(b\)</span> in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>, which is the claim.</p>
 </div>
+</section><section class="slide level2"><div id="exm-pinsker-two-outcomes" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (A fair coin and a coin with 70 heads in 100)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers -->
+<p>One coin lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> and another with probability <span class="math inline">\(0.7\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of the second coin from the first is <span class="math inline">\(0.087\)</span> <a href="./entropy.html#def-nat">nats</a>, computed in <a href="#/exm-kl-divergence-two-groups" class="quarto-xref">Example&nbsp;4</a>. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> in <a href="#/lem-pinsker-two-outcomes" class="quarto-xref">Lemma&nbsp;2</a> is</p>
+<p><span id="eq-exm-pinsker-two-outcomes"><span class="math display">\[2 \, (0.5 - 0.7)^2 = 0.08 \text{ nats}. \tag{13}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is larger than the bound.</p>
+</div>
 </section><section class="slide level2"><div id="thm-pinsker" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Pinsker’s inequality: the total variation distance is at most the square root of half the divergence)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
@@ -607,13 +623,13 @@ g'(b)
 <p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. Their <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> is at most the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of half their <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span> in <a href="./entropy.html#def-nat">nats</a>:</p>
 <p><span id="eq-pinsker"><span class="math display">\[
 {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} \le \sqrt{\tfrac{1}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}.
-\tag{11}\]</span></span></p>
+\tag{14}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>If <span class="math inline">\(p = q\)</span>, both sides are <span class="math inline">\(0\)</span>. If some <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> has a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> under <span class="math inline">\(p\)</span> and probability <span class="math inline">\(0\)</span> under <span class="math inline">\(q\)</span>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is infinite, and there is nothing to prove. In the remaining case, let <span class="math inline">\(A = {{\mathopen{}\left\{k : p_k &gt; q_k\right\}\mathclose{}}}\)</span>, and let <span class="math inline">\(a = \sum_{k \in A} p_k\)</span> and <span class="math inline">\(b = \sum_{k \in A} q_k\)</span>. The <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a> <span class="math inline">\(A\)</span> <a href="https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum">attains the largest absolute difference</a> between the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> under <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>, so</p>
 <p><span id="eq-pinsker-proof-event"><span class="math display">\[
 a - b = {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}.
-\tag{12}\]</span></span></p>
+\tag{15}\]</span></span></p>
 <p>Since <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> are different, this <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">distance</a> is positive, and <span class="math inline">\(a\)</span> is larger than <span class="math inline">\(b\)</span>.</p>
 <p>The number <span class="math inline">\(b\)</span> is in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>. It is less than <span class="math inline">\(1\)</span> because it is less than <span class="math inline">\(a\)</span>, which is at most <span class="math inline">\(1\)</span>. It is positive because <span class="math inline">\(a\)</span> is positive: some outcome in <span class="math inline">\(A\)</span> has a positive probability under <span class="math inline">\(p\)</span>, and then also under <span class="math inline">\(q\)</span>. Both <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma">lemmas</a> apply:</p>
 <p><span id="eq-pinsker-proof"><span class="math display">\[
@@ -623,44 +639,44 @@ a - b = {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}.
 &amp;\ge 2 {\mathopen{}\left(a - b\right)\mathclose{}}^2 &amp;&amp; \text{(inequality for two outcomes)} \\
 &amp;= 2 \, {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}^2. &amp;&amp; \text{(} a - b \text{ is the distance)}
 \end{aligned}
-\tag{13}\]</span></span></p>
-<p>The first step is <a href="#/lem-kl-divergence-two-groups" class="quarto-xref">Lemma&nbsp;1</a>, and the second is <a href="#/lem-pinsker-two-outcomes" class="quarto-xref">Lemma&nbsp;2</a>. Dividing by <span class="math inline">\(2\)</span> and taking <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square roots</a> gives <a href="#/eq-pinsker" class="quarto-xref">Equation&nbsp;11</a>.</p>
+\tag{16}\]</span></span></p>
+<p>The first step is <a href="#/lem-kl-divergence-two-groups" class="quarto-xref">Lemma&nbsp;1</a>, and the second is <a href="#/lem-pinsker-two-outcomes" class="quarto-xref">Lemma&nbsp;2</a>. Dividing by <span class="math inline">\(2\)</span> and taking <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square roots</a> gives <a href="#/eq-pinsker" class="quarto-xref">Equation&nbsp;14</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-pinsker" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Pinsker’s inequality for a fair coin and a second coin)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 6 (Pinsker’s inequality for a fair coin and a second coin)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p>Let <span class="math inline">\(p = (0.5, 0.5)\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = (b, 1 - b)\)</span> be the mass function of a second coin that shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(b\)</span>. Their <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> is <span class="math inline">\(\mathopen{}\left|0.5 - b\right|\mathclose{}\)</span>. <a href="#/fig-pinsker" class="quarto-xref">Figure&nbsp;4</a> compares it with the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> in <a href="#/thm-pinsker" class="quarto-xref">Theorem&nbsp;2</a>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># distance and bound between a fair coin and a coin with each heads probability</span></span>
-<span id="cb7-2"><a aria-label="2"></a>heads_prob <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.001</span>, <span class="fl">0.999</span>, <span class="at">length.out =</span> <span class="dv">999</span>)</span>
-<span id="cb7-3"><a aria-label="3"></a>tv_distance <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="fl">0.5</span> <span class="sc">-</span> heads_prob)</span>
-<span id="cb7-4"><a aria-label="4"></a>kl_nats <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> heads_prob) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob))</span>
-<span id="cb7-5"><a aria-label="5"></a>pinsker_bound <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(kl_nats <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb7-6"><a aria-label="6"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb7-7"><a aria-label="7"></a><span class="fu">plot</span>(</span>
-<span id="cb7-8"><a aria-label="8"></a>  <span class="at">x =</span> heads_prob,</span>
-<span id="cb7-9"><a aria-label="9"></a>  <span class="at">y =</span> tv_distance,</span>
-<span id="cb7-10"><a aria-label="10"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
-<span id="cb7-11"><a aria-label="11"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb7-12"><a aria-label="12"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
-<span id="cb7-13"><a aria-label="13"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.2</span>),</span>
-<span id="cb7-14"><a aria-label="14"></a>  <span class="at">xlab =</span> <span class="st">"Probability of heads of the second coin"</span>,</span>
-<span id="cb7-15"><a aria-label="15"></a>  <span class="at">ylab =</span> <span class="st">"Distance"</span></span>
-<span id="cb7-16"><a aria-label="16"></a>)</span>
-<span id="cb7-17"><a aria-label="17"></a><span class="fu">lines</span>(<span class="at">x =</span> heads_prob, <span class="at">y =</span> pinsker_bound, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb7-18"><a aria-label="18"></a><span class="fu">legend</span>(</span>
-<span id="cb7-19"><a aria-label="19"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb7-20"><a aria-label="20"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.14</span>),</span>
-<span id="cb7-21"><a aria-label="21"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-22"><a aria-label="22"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-23"><a aria-label="23"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb7-24"><a aria-label="24"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb7-25"><a aria-label="25"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb7-26"><a aria-label="26"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
-<span id="cb7-27"><a aria-label="27"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"total variation distance"</span>, <span class="st">"Pinsker's bound"</span>)</span>
-<span id="cb7-28"><a aria-label="28"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span>
-<span id="cb8-2"><a aria-label="2"></a>kl_example <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.6</span>) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># distance and bound between a fair coin and a coin with each heads probability</span></span>
+<span id="cb4-2"><a aria-label="2"></a>heads_prob <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.001</span>, <span class="fl">0.999</span>, <span class="at">length.out =</span> <span class="dv">999</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>tv_distance <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="fl">0.5</span> <span class="sc">-</span> heads_prob)</span>
+<span id="cb4-4"><a aria-label="4"></a>kl_nats <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> heads_prob) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob))</span>
+<span id="cb4-5"><a aria-label="5"></a>pinsker_bound <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(kl_nats <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb4-6"><a aria-label="6"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb4-7"><a aria-label="7"></a><span class="fu">plot</span>(</span>
+<span id="cb4-8"><a aria-label="8"></a>  <span class="at">x =</span> heads_prob,</span>
+<span id="cb4-9"><a aria-label="9"></a>  <span class="at">y =</span> tv_distance,</span>
+<span id="cb4-10"><a aria-label="10"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.2</span>),</span>
+<span id="cb4-14"><a aria-label="14"></a>  <span class="at">xlab =</span> <span class="st">"Probability of heads of the second coin"</span>,</span>
+<span id="cb4-15"><a aria-label="15"></a>  <span class="at">ylab =</span> <span class="st">"Distance"</span></span>
+<span id="cb4-16"><a aria-label="16"></a>)</span>
+<span id="cb4-17"><a aria-label="17"></a><span class="fu">lines</span>(<span class="at">x =</span> heads_prob, <span class="at">y =</span> pinsker_bound, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb4-18"><a aria-label="18"></a><span class="fu">legend</span>(</span>
+<span id="cb4-19"><a aria-label="19"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb4-20"><a aria-label="20"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.14</span>),</span>
+<span id="cb4-21"><a aria-label="21"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-22"><a aria-label="22"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-23"><a aria-label="23"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-24"><a aria-label="24"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-25"><a aria-label="25"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb4-26"><a aria-label="26"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
+<span id="cb4-27"><a aria-label="27"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"total variation distance"</span>, <span class="st">"Pinsker's bound"</span>)</span>
+<span id="cb4-28"><a aria-label="28"></a>)</span>
+<span id="cb4-29"><a aria-label="29"></a><span class="fu">par</span>(old_par)</span>
+<span id="cb4-30"><a aria-label="30"></a>kl_example <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.6</span>) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-pinsker" class="quarto-float quarto-figure quarto-figure-center" alt="Two curves against the probability of heads of the second coin, from 0 to 1. A solid V-shaped curve is zero at 0.5 and rises to 0.5 at each end. A dashed curve touches the solid one at 0.5, stays close to it from about 0.3 to 0.7, and rises steeply above it near 0 and 1.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pinsker-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">Total variation distance</a> between a fair coin and a second coin, and the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> on it from Pinsker’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a>.
@@ -688,10 +704,10 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-d
 <p>Let <span class="math inline">\(p\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. The <strong><span class="math inline">\(n\)</span>-fold product</strong> of <span class="math inline">\(p\)</span> is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf">joint probability mass function</a> of <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> from <span class="math inline">\(p\)</span> <span class="citation" data-cites="wikipedia_product_measure">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>:</p>
 <p><span id="eq-n-fold-mass-function"><span class="math display">\[
 {p^{\otimes n}}(x_1, \ldots, x_n) \stackrel{\text{def}}{=}\prod_{i=1}^{n} p_{x_i}.
-\tag{14}\]</span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-n-fold-mass-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Two flips of a biased coin)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 7 (Two flips of a biased coin)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <!-- no-figure: the example is a table of four probabilities -->
@@ -735,7 +751,7 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-d
 <p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, where every <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> with a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(p_k\)</span> under <span class="math inline">\(p\)</span> also has a positive probability <span class="math inline">\(q_k\)</span> under <span class="math inline">\(q\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> between their <a href="#/def-n-fold-mass-function"><span class="math inline">\(n\)</span>-fold products</a> is <span class="math inline">\(n\)</span> times the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>:</p>
 <p><span id="eq-kl-divergence-n-fold"><span class="math display">\[
 {{D_{\mathrm{KL}}}\mathopen{}\left({p^{\otimes n}} \,\Vert\, {q^{\otimes n}}\right)\mathclose{}} = n\, {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}.
-\tag{15}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>, each with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p\)</span>, so that their <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf">joint mass function</a> is <span class="math inline">\({p^{\otimes n}}\)</span>. Each <span class="math inline">\(p_{X_i}\)</span> is positive with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span>, and so is each <span class="math inline">\(q_{X_i}\)</span>, so every <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> below is finite. Then</p>
@@ -748,8 +764,13 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-d
 &amp;= \sum_{i=1}^{n} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &amp;&amp; \text{(each } X_i \text{ has mass function } p \text{)} \\
 &amp;= n\, {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}. &amp;&amp; \text{(} n\text{ equal terms)}
 \end{aligned}
-\tag{16}\]</span></span></p>
+\tag{19}\]</span></span></p>
 <p>The third step is <a href="https://morrison-lab.github.io/pds/expectation.html#lem-linearity-finite-sum">linearity of expectation</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-kl-divergence-n-fold" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Ten flips of each coin)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one product -->
+<p>Flip one of the two coins in <a href="#/exm-pinsker-two-outcomes" class="quarto-xref">Example&nbsp;5</a> ten times. There are <span class="math inline">\(2^{10} = 1024\)</span> possible lists of results. By <a href="#/thm-kl-divergence-n-fold" class="quarto-xref">Theorem&nbsp;3</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> between the two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass functions</a> on these lists needs no sum over them. It is <span class="math inline">\(10 \cdot 0.087 = 0.87\)</span> <a href="./entropy.html#def-nat">nats</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-testing-sample-size" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (A small divergence keeps the total error large)</strong></span> &nbsp;</p>
@@ -758,7 +779,7 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-d
 <p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, where every <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> with a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(p_k\)</span> under <span class="math inline">\(p\)</span> also has a positive probability <span class="math inline">\(q_k\)</span> under <span class="math inline">\(q\)</span>. Let <span class="math inline">\(\Psi\)</span> be a <a href="#/def-two-distribution-test">test between</a> the <a href="#/def-n-fold-mass-function"><span class="math inline">\(n\)</span>-fold products</a> <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span>. Its <a href="#/def-total-testing-error">total error</a> <span class="math inline">\({{\operatorname{err}_{{p^{\otimes n}}, {q^{\otimes n}}}}\mathopen{}\left(\Psi\right)\mathclose{}}\)</span> is at least one minus the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of <span class="math inline">\(n/ 2\)</span> times the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span> in <a href="./entropy.html#def-nat">nats</a>:</p>
 <p><span id="eq-testing-sample-size"><span class="math display">\[
 {{\operatorname{err}_{{p^{\otimes n}}, {q^{\otimes n}}}}\mathopen{}\left(\Psi\right)\mathclose{}} \ge 1 - \sqrt{\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}.
-\tag{17}\]</span></span></p>
+\tag{20}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-testing-sample-size-proof"><span class="math display">\[
@@ -768,8 +789,15 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-d
 &amp;\ge 1 - \sqrt{\tfrac{1}{2} {{D_{\mathrm{KL}}}\mathopen{}\left({p^{\otimes n}} \,\Vert\, {q^{\otimes n}}\right)\mathclose{}}} &amp;&amp; \text{(Pinsker's inequality)} \\
 &amp;= 1 - \sqrt{\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}. &amp;&amp; \text{(divergence of the products)}
 \end{aligned}
-\tag{18}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <p>The three steps are <a href="#/thm-least-testing-error" class="quarto-xref">Theorem&nbsp;1</a>, <a href="#/thm-pinsker" class="quarto-xref">Theorem&nbsp;2</a>, and <a href="#/thm-kl-divergence-n-fold" class="quarto-xref">Theorem&nbsp;3</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-four-flips" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Four flips cannot tell the coins apart)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one bound -->
+<p>Flip one of the two coins in <a href="#/exm-pinsker-two-outcomes" class="quarto-xref">Example&nbsp;5</a> four times, and <a href="./fano-inequality.html#def-guess">guess</a> which coin it was. With the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of <span class="math inline">\(0.087\)</span> <a href="./entropy.html#def-nat">nats</a> per flip, <a href="#/thm-testing-sample-size" class="quarto-xref">Theorem&nbsp;4</a> says that every <a href="#/def-two-distribution-test">test</a> has <a href="#/def-total-testing-error">total error</a> at least</p>
+<p><span id="eq-exm-four-flips"><span class="math display">\[1 - \sqrt{\tfrac{4}{2} \cdot 0.087} \approx 0.58. \tag{22}\]</span></span></p>
+<p>A test that ignores the flips has total error <span class="math inline">\(1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="cor-testing-sample-size" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (A test with a small total error needs at least a constant over the divergence in observations)</strong></span> &nbsp;</p>
@@ -778,63 +806,63 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-d
 <p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be different <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, where every <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> with a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(p_k\)</span> under <span class="math inline">\(p\)</span> also has a positive probability <span class="math inline">\(q_k\)</span> under <span class="math inline">\(q\)</span>. Let <span class="math inline">\(\delta\)</span> be in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>, and suppose that a <a href="#/def-two-distribution-test">test between</a> the <a href="#/def-n-fold-mass-function"><span class="math inline">\(n\)</span>-fold products</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> has <a href="#/def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span>. The number of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> <span class="math inline">\(n\)</span> is at least <span class="math inline">\(2 (1 - \delta)^2\)</span> divided by the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span> in <a href="./entropy.html#def-nat">nats</a>:</p>
 <p><span id="eq-testing-sample-size-n"><span class="math display">\[
 n\ge \frac{2 (1 - \delta)^2}{{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}.
-\tag{19}\]</span></span></p>
+\tag{23}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="#/def-total-testing-error">total error</a> is at most <span class="math inline">\(\delta\)</span>, and by <a href="#/thm-testing-sample-size" class="quarto-xref">Theorem&nbsp;4</a> it is at least <span class="math inline">\(1 - \sqrt{\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}\)</span>, so</p>
 <p><span id="eq-testing-sample-size-n-root"><span class="math display">\[
 \sqrt{\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}} \ge 1 - \delta.
-\tag{20}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>Both sides are nonnegative, so squaring keeps the order:</p>
 <p><span id="eq-testing-sample-size-n-square"><span class="math display">\[
 \tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge (1 - \delta)^2.
-\tag{21}\]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is positive, <a href="https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative">because <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> are different</a>, so solving for <span class="math inline">\(n\)</span> gives <a href="#/eq-testing-sample-size-n" class="quarto-xref">Equation&nbsp;19</a>.</p>
+\tag{25}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is positive, <a href="https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative">because <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> are different</a>, so solving for <span class="math inline">\(n\)</span> gives <a href="#/eq-testing-sample-size-n" class="quarto-xref">Equation&nbsp;23</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-testing-sample-size" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Flips needed to notice a slightly biased coin)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 10 (Flips needed to notice a slightly biased coin)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p>A coin shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> or <span class="math inline">\(0.6\)</span>, and it is flipped <span class="math inline">\(n\)</span> times. <a href="#/fig-testing-sample-size" class="quarto-xref">Figure&nbsp;5</a> shows the least <a href="#/def-total-testing-error">total error of a test</a>, from <a href="#/thm-least-testing-error" class="quarto-xref">Theorem&nbsp;1</a>, and the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="#/def-total-testing-error">total error</a> from <a href="#/thm-testing-sample-size" class="quarto-xref">Theorem&nbsp;4</a>. Two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence">sequences</a> of flips with the same number of heads have the same probability under each coin, so the least total error is the sum, over the possible numbers of heads, of the smaller of the two <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial">binomial</a> probabilities.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># least total error of a test between coins with heads probability 0.5 and 0.6</span></span>
-<span id="cb9-2"><a aria-label="2"></a>least_error <span class="ot">&lt;-</span> <span class="cf">function</span>(n_flips) {</span>
-<span id="cb9-3"><a aria-label="3"></a>  n_heads <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n_flips</span>
-<span id="cb9-4"><a aria-label="4"></a>  <span class="fu">sum</span>(<span class="fu">pmin</span>(</span>
-<span id="cb9-5"><a aria-label="5"></a>    <span class="fu">dbinom</span>(n_heads, <span class="at">size =</span> n_flips, <span class="at">prob =</span> <span class="fl">0.5</span>),</span>
-<span id="cb9-6"><a aria-label="6"></a>    <span class="fu">dbinom</span>(n_heads, <span class="at">size =</span> n_flips, <span class="at">prob =</span> <span class="fl">0.6</span>)</span>
-<span id="cb9-7"><a aria-label="7"></a>  ))</span>
-<span id="cb9-8"><a aria-label="8"></a>}</span>
-<span id="cb9-9"><a aria-label="9"></a>flips <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">400</span></span>
-<span id="cb9-10"><a aria-label="10"></a>exact_error <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="at">X =</span> flips, <span class="at">FUN =</span> least_error)</span>
-<span id="cb9-11"><a aria-label="11"></a>kl_coins <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.6</span>) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.4</span>)</span>
-<span id="cb9-12"><a aria-label="12"></a>error_bound <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sqrt</span>(flips <span class="sc">*</span> kl_coins <span class="sc">/</span> <span class="dv">2</span>))</span>
-<span id="cb9-13"><a aria-label="13"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb9-14"><a aria-label="14"></a><span class="fu">plot</span>(</span>
-<span id="cb9-15"><a aria-label="15"></a>  <span class="at">x =</span> flips,</span>
-<span id="cb9-16"><a aria-label="16"></a>  <span class="at">y =</span> exact_error,</span>
-<span id="cb9-17"><a aria-label="17"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
-<span id="cb9-18"><a aria-label="18"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb9-19"><a aria-label="19"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
-<span id="cb9-20"><a aria-label="20"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
-<span id="cb9-21"><a aria-label="21"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
-<span id="cb9-22"><a aria-label="22"></a>  <span class="at">ylab =</span> <span class="st">"Total error"</span></span>
-<span id="cb9-23"><a aria-label="23"></a>)</span>
-<span id="cb9-24"><a aria-label="24"></a><span class="fu">lines</span>(<span class="at">x =</span> flips, <span class="at">y =</span> error_bound, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb9-25"><a aria-label="25"></a><span class="fu">legend</span>(</span>
-<span id="cb9-26"><a aria-label="26"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb9-27"><a aria-label="27"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.14</span>),</span>
-<span id="cb9-28"><a aria-label="28"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-29"><a aria-label="29"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-30"><a aria-label="30"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb9-31"><a aria-label="31"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb9-32"><a aria-label="32"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb9-33"><a aria-label="33"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
-<span id="cb9-34"><a aria-label="34"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"least total error of any test"</span>, <span class="st">"lower bound"</span>)</span>
-<span id="cb9-35"><a aria-label="35"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span>
-<span id="cb10-2"><a aria-label="2"></a>max_error <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb10-3"><a aria-label="3"></a>flips_bound <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> max_error)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> kl_coins)</span>
-<span id="cb10-4"><a aria-label="4"></a>flips_needed <span class="ot">&lt;-</span> <span class="fu">min</span>(flips[exact_error <span class="sc">&lt;=</span> max_error])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># least total error of a test between coins with heads probability 0.5 and 0.6</span></span>
+<span id="cb5-2"><a aria-label="2"></a>least_error <span class="ot">&lt;-</span> <span class="cf">function</span>(n_flips) {</span>
+<span id="cb5-3"><a aria-label="3"></a>  n_heads <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n_flips</span>
+<span id="cb5-4"><a aria-label="4"></a>  <span class="fu">sum</span>(<span class="fu">pmin</span>(</span>
+<span id="cb5-5"><a aria-label="5"></a>    <span class="fu">dbinom</span>(n_heads, <span class="at">size =</span> n_flips, <span class="at">prob =</span> <span class="fl">0.5</span>),</span>
+<span id="cb5-6"><a aria-label="6"></a>    <span class="fu">dbinom</span>(n_heads, <span class="at">size =</span> n_flips, <span class="at">prob =</span> <span class="fl">0.6</span>)</span>
+<span id="cb5-7"><a aria-label="7"></a>  ))</span>
+<span id="cb5-8"><a aria-label="8"></a>}</span>
+<span id="cb5-9"><a aria-label="9"></a>flips <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">400</span></span>
+<span id="cb5-10"><a aria-label="10"></a>exact_error <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="at">X =</span> flips, <span class="at">FUN =</span> least_error)</span>
+<span id="cb5-11"><a aria-label="11"></a>kl_coins <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.6</span>) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.4</span>)</span>
+<span id="cb5-12"><a aria-label="12"></a>error_bound <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sqrt</span>(flips <span class="sc">*</span> kl_coins <span class="sc">/</span> <span class="dv">2</span>))</span>
+<span id="cb5-13"><a aria-label="13"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb5-14"><a aria-label="14"></a><span class="fu">plot</span>(</span>
+<span id="cb5-15"><a aria-label="15"></a>  <span class="at">x =</span> flips,</span>
+<span id="cb5-16"><a aria-label="16"></a>  <span class="at">y =</span> exact_error,</span>
+<span id="cb5-17"><a aria-label="17"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb5-18"><a aria-label="18"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb5-19"><a aria-label="19"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb5-20"><a aria-label="20"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb5-21"><a aria-label="21"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
+<span id="cb5-22"><a aria-label="22"></a>  <span class="at">ylab =</span> <span class="st">"Total error"</span></span>
+<span id="cb5-23"><a aria-label="23"></a>)</span>
+<span id="cb5-24"><a aria-label="24"></a><span class="fu">lines</span>(<span class="at">x =</span> flips, <span class="at">y =</span> error_bound, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb5-25"><a aria-label="25"></a><span class="fu">legend</span>(</span>
+<span id="cb5-26"><a aria-label="26"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb5-27"><a aria-label="27"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.14</span>),</span>
+<span id="cb5-28"><a aria-label="28"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-29"><a aria-label="29"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-30"><a aria-label="30"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb5-31"><a aria-label="31"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb5-32"><a aria-label="32"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb5-33"><a aria-label="33"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
+<span id="cb5-34"><a aria-label="34"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"least total error of any test"</span>, <span class="st">"lower bound"</span>)</span>
+<span id="cb5-35"><a aria-label="35"></a>)</span>
+<span id="cb5-36"><a aria-label="36"></a><span class="fu">par</span>(old_par)</span>
+<span id="cb5-37"><a aria-label="37"></a>max_error <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb5-38"><a aria-label="38"></a>flips_bound <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> max_error)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> kl_coins)</span>
+<span id="cb5-39"><a aria-label="39"></a>flips_needed <span class="ot">&lt;-</span> <span class="fu">min</span>(flips[exact_error <span class="sc">&lt;=</span> max_error])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-testing-sample-size" class="quarto-float quarto-figure quarto-figure-center" alt="Two falling curves against the number of flips, from 0 to 400. Both start at 1. A dashed curve falls faster and reaches 0 just before 100 flips. A solid curve falls more slowly and is about 0.04 at 400 flips. At every number of flips, the solid curve is at or above the dashed one.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-testing-sample-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: Least <a href="#/def-total-testing-error">total error of a test</a> between a fair coin and a coin that shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.6\)</span>, and the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on it from the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>. Where the formula for the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> is negative, the figure shows <span class="math inline">\(0\)</span>.
@@ -877,7 +905,7 @@ Figure&nbsp;5: Least <a href="#/def-total-testing-error">total error of a test</
 &amp;\le \tfrac{4}{3} \cdot 2 \Delta^2 &amp;&amp; \text{(} 1 - 4 \Delta^2 \ge \tfrac{3}{4} \text{)} \\
 &amp;= \tfrac{8}{3} \Delta^2. &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>The first <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> is <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent">a property of the logarithm</a>. The second holds because the difference is at most one quarter.</p>
 </div>
 </section><section class="slide level2"><div id="exr-flips-needed-small-bias" class="theorem exercise">
@@ -899,7 +927,7 @@ n
 &amp;\ge \frac{2 (1 - \delta)^2}{\tfrac{8}{3} \Delta^2} &amp;&amp; \text{(the divergence is at most } \tfrac{8}{3} \Delta^2 \text{)} \\
 &amp;= \frac{3 (1 - \delta)^2}{4 \Delta^2}. &amp;&amp; \text{(simplify)}
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p>The first step is <a href="#/cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a>, and the second is <a href="#/exr-kl-divergence-small-bias" class="quarto-xref">Exercise&nbsp;1</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-flips-enough-small-bias" class="theorem exercise">
@@ -924,7 +952,7 @@ n
 &amp;\le 2 \text{e}^{-{\ln\mathopen{}\left(2 / \delta\right)\mathclose{}}} &amp;&amp; \text{(} n\Delta^2 / 2 \ge {\ln\mathopen{}\left(2 / \delta\right)\mathclose{}} \text{)} \\
 &amp;= \delta. &amp;&amp; \text{(simplify)}
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{28}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-flips-small-bias" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 2 (The number of flips needed is between two constants over the squared difference)</strong></span> &nbsp;</p>
@@ -935,10 +963,17 @@ n
 \frac{3 (1 - \delta)^2}{4} \cdot\frac{1}{\Delta^2}
 \le n^* \le
 {\mathopen{}\left\lceil 2 {\ln\mathopen{}\left(\frac{2}{\delta}\right)\mathclose{}} \cdot\frac{1}{\Delta^2}\right\rceil\mathclose{}}.
-\tag{25}\]</span></span></p>
+\tag{29}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The left <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> follows from <a href="#/cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a>, as <a href="#/exr-flips-needed-small-bias" class="quarto-xref">Exercise&nbsp;2</a> shows. The right inequality follows from <a href="#/exr-flips-enough-small-bias" class="quarto-xref">Exercise&nbsp;3</a>, because the <a href="#/def-two-distribution-test">test</a> there has <a href="#/def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> at that number of flips.</p>
+</div>
+</section><section class="slide level2"><div id="exm-flips-small-bias" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (A coin with 55 heads in 100)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers -->
+<p>One coin is fair, and another lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.55\)</span>, so <span class="math inline">\(\Delta= 0.05\)</span> and <span class="math inline">\(1/\Delta^2 = 400\)</span>. Suppose that the <a href="#/def-total-testing-error">total error</a> must be at most <span class="math inline">\(\delta= 0.1\)</span>. <a href="#/cor-flips-small-bias" class="quarto-xref">Corollary&nbsp;2</a> puts the number of flips needed between</p>
+<p><span id="eq-exm-flips-small-bias"><span class="math display">\[\frac{3 \cdot 0.9^2}{4} \cdot 400 = 243 \quad \text{and} \quad {\mathopen{}\left\lceil 2 \ln 20 \cdot 400\right\rceil\mathclose{}} = 2397. \tag{30}\]</span></span></p>
+<p>If <span class="math inline">\(\Delta\)</span> is half as large, both numbers are about four times as large.</p>
 </div>
 </section><section class="slide level2"><div id="rem-testing-two-distributions-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Sources, and distributions with densities). </span></p>

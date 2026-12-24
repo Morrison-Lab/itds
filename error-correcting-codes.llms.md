@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:03:48 (PST)
+Last modified: 2026-12-23 16:31:44 (PST)
 
 An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and [Reed–Solomon codes](#def-reed-solomon-code), and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.
 
@@ -372,7 +372,34 @@ Complexity theory uses codes that can be decoded by reading only a few symbols o
 
 > **NOTE:**
 >
+> **Example 8 (Finding one digit after an error)**  
+>
+> In [Example 7](#exm-hadamard-code), the message $x = 10$ has the [codeword](#def-block-code) $0011$, with its positions in the order $00, 01, 10, 11$. An error in the first position changes it to $w = 1011$, so a fraction $\delta= 1/4$ of the positions is wrong. To find $x_1$, the decoder adds $w(a)$ and $w(a + 10)$.
+>
+> | $a$  | $a + 10$ | $w(a)$ | $w(a + 10)$ | Output |
+> |:-----|:---------|-------:|------------:|-------:|
+> | $00$ | $10$     |    $1$ |         $1$ |    $0$ |
+> | $01$ | $11$     |    $0$ |         $1$ |    $1$ |
+> | $10$ | $00$     |    $1$ |         $1$ |    $0$ |
+> | $11$ | $01$     |    $1$ |         $0$ |    $1$ |
+>
+> Table 2: The output for each choice of $a$, with $x_1 = 1$.
+>
+> In [Table 2](#tbl-hadamard-local-decoding), two of the four choices of $a$ give the right digit, which is $1 - 2 \delta= 1/2$ of them. So the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Theorem 5](#thm-hadamard-local-decoding) is reached.
+
+> **NOTE:**
+>
 > **Definition 7 (Locally decodable code)** A [block code](#def-block-code) $E$ is **locally decodable** with $r$ queries and error fraction $\delta$ if there is a randomized decoder with the following property. For every message $x$, every word $w$ that differs from $E(x)$ in at most a fraction $\delta$ of its positions, and every index $i$, the decoder, given $i$ and access to $w$, reads at most $r$ symbols of $w$ and outputs $x_i$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $2/3$ over the decoder’s own coin flips.
+
+> **NOTE:**
+>
+> **Example 9 (Two queries, however long the message)**  
+>
+> By [Theorem 5](#thm-hadamard-local-decoding), the [Hadamard code](#def-hadamard-code) finds any digit of the message from two symbols, with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1 - 2\delta$. With at most $1/6$ of the positions wrong, the probability is at least
+>
+> $$1 - 2 \cdot \frac{1}{6} = \frac{2}{3}. \tag{12}$$
+>
+> So the Hadamard code is [locally decodable](#def-locally-decodable) with $2$ queries and error fraction $1/6$. The number of queries is the same for a message of $10$ digits as for one of $1000$.
 
 > **NOTE:**
 >

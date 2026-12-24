@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 16:03:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:31:44 (PST)</p>
 </section><section class="slide level2"><p>A weather forecaster says that the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of rain is <span class="math inline">\(0.7\)</span>, and it rains. A score says how good such a <a href="#/def-probability-forecast">forecast</a> was. A <a href="#/def-proper-scoring-rule">proper scoring rule</a> gives the best average score to a forecaster who reports the true probabilities. For the <a href="#/def-logarithmic-score">logarithmic score</a>, the average score of a wrong forecast is larger than the best average score by a <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a>. With extra knowledge, the best average score is smaller by a <a href="./mutual-information.html#def-mutual-information">mutual information</a>. The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> score is a sum of parts, and one part is zero exactly when the forecast is <a href="#/def-calibrated-forecast">calibrated</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-scoring-a-forecast" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Scoring a forecast</h1>
@@ -449,18 +449,25 @@
 \tag{6}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> over <span class="math inline">\(k\)</span> gives the result. This sum is positive if <span class="math inline">\(q\ne p\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-brier-excess" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Saying 50 percent when rain is 70 percent likely)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers -->
+<p>Rain comes with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.7\)</span>. A forecaster who says <span class="math inline">\(0.7\)</span> has <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="#/def-brier-score">Brier score</a></p>
+<p><span id="eq-exm-brier-excess"><span class="math display">\[0.7 \, (0.3^2 + 0.3^2) + 0.3 \, (0.7^2 + 0.7^2) = 0.42. \tag{7}\]</span></span></p>
+<p>A forecaster who says <span class="math inline">\(0.5\)</span> has the score <span class="math inline">\(0.5^2 + 0.5^2 = 0.5\)</span> on every day. The difference is <span class="math inline">\(0.08\)</span>, which is <span class="math inline">\((0.5 - 0.7)^2 + (0.5 - 0.3)^2\)</span>, as <a href="#/thm-brier-excess" class="quarto-xref">Theorem&nbsp;1</a> says.</p>
+</div>
 </section><section class="slide level2"><div id="thm-logarithmic-excess" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (The logarithmic score is strictly proper)</strong></span> Let <span class="math inline">\(Y\)</span> have the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p\)</span> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. Then a <a href="#/def-probability-forecast">forecast</a> <span class="math inline">\(q\)</span> has a larger <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="#/def-logarithmic-score">logarithmic score</a> than <span class="math inline">\(p\)</span> by the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of <span class="math inline">\(q\)</span> from <span class="math inline">\(p\)</span>:</p>
 <p><span id="eq-logarithmic-excess"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{q}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{p}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} = {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}.
-\tag{7}\]</span></span></p>
+\tag{8}\]</span></span></p>
 <p>The logarithmic score is <a href="#/def-strictly-proper">strictly proper</a>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> score of <span class="math inline">\(q\)</span> is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>, and the expected score of <span class="math inline">\(p\)</span> is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}\)</span>. If <span class="math inline">\({q\mathopen{}\left(k\right)\mathclose{}} = 0\)</span> for some <span class="math inline">\(k\)</span> with <span class="math inline">\({p\mathopen{}\left(k\right)\mathclose{}} &gt; 0\)</span>, then both sides are infinite. Otherwise <a href="./source-coding.html#thm-cross-entropy-decomposition">their difference is the divergence</a>. The proof of that result uses base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>, and it is the same with <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural logarithms</a>. <a href="https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative">The divergence is positive</a> if <span class="math inline">\(q\ne p\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-expected-scores" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (The best forecast for a person on the Titanic)</strong></span> A person <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice">chosen at random</a> in <a href="#/exm-titanic-forecasts" class="quarto-xref">Example&nbsp;1</a> survived with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.323\)</span>. <a href="#/fig-expected-scores" class="quarto-xref">Figure&nbsp;1</a> shows the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-risk">expected loss</a> of every <a href="#/def-probability-forecast">forecast</a> for this person. The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="#/def-brier-score">Brier score</a> and the expected <a href="#/def-logarithmic-score">logarithmic score</a> are smallest at the forecast <span class="math inline">\(0.323\)</span>. The expected loss of <a href="#/exm-linear-score" class="quarto-xref">Example&nbsp;4</a> is smallest at the forecast <span class="math inline">\(0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 7 (The best forecast for a person on the Titanic)</strong></span> A person <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice">chosen at random</a> in <a href="#/exm-titanic-forecasts" class="quarto-xref">Example&nbsp;1</a> survived with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.323\)</span>. <a href="#/fig-expected-scores" class="quarto-xref">Figure&nbsp;1</a> shows the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-risk">expected loss</a> of every <a href="#/def-probability-forecast">forecast</a> for this person. The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="#/def-brier-score">Brier score</a> and the expected <a href="#/def-logarithmic-score">logarithmic score</a> are smallest at the forecast <span class="math inline">\(0.323\)</span>. The expected loss of <a href="#/exm-linear-score" class="quarto-xref">Example&nbsp;4</a> is smallest at the forecast <span class="math inline">\(0\)</span>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># expected loss of each forecast, for a person who survives with chance 711/2201</span></span>
 <span id="cb1-2"><a aria-label="2"></a>survival <span class="ot">&lt;-</span> <span class="dv">711</span> <span class="sc">/</span> <span class="dv">2201</span></span>
 <span id="cb1-3"><a aria-label="3"></a>forecast <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.005</span>, <span class="fl">0.995</span>, <span class="at">by =</span> <span class="fl">0.005</span>)</span>
@@ -495,8 +502,8 @@
 <span id="cb1-32"><a aria-label="32"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
 <span id="cb1-33"><a aria-label="33"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.13</span>),</span>
 <span id="cb1-34"><a aria-label="34"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span></span>
-<span id="cb1-35"><a aria-label="35"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-35"><a aria-label="35"></a>)</span>
+<span id="cb1-36"><a aria-label="36"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-expected-scores" class="quarto-float quarto-figure quarto-figure-center" alt="Three curves of expected loss against the forecast probability of survival from 0 to 1. A solid curve for one score and a dashed curve for the other are both lowest where they meet a dotted vertical line at 0.323, at heights of about 0.63 and 0.44. A third, dot-dashed line is straight and rises from 0.32 at the left edge to 0.68 at the right edge.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-expected-scores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-risk">Expected loss</a> of each <a href="#/def-probability-forecast">forecast</a> for a person who survives with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.323\)</span>, which the dotted line marks. The linear <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">loss</a> is <span class="math inline">\(1 - {q\mathopen{}\left(y\right)\mathclose{}}\)</span> for the forecast <span class="math inline">\(q\)</span> and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(y\)</span>. The solid curve continues above the plot.
@@ -517,7 +524,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 <p><span class="theorem-title"><strong>Corollary 1 (The excess Brier score is at most the excess logarithmic score)</strong></span> Let <span class="math inline">\(Y\)</span> have the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p\)</span> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, and let <span class="math inline">\(q\)</span> be a <a href="#/def-probability-forecast">forecast</a>. The excess <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="#/def-brier-score">Brier score</a> of <span class="math inline">\(q\)</span> is at most its excess expected <a href="#/def-logarithmic-score">logarithmic score</a>:</p>
 <p><span id="eq-brier-logarithmic"><span class="math display">\[
 \sum_{k=1}^{K} {\mathopen{}\left({q\mathopen{}\left(k\right)\mathclose{}} - {p\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}^{2} \le {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}.
-\tag{8}\]</span></span></p>
+\tag{9}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Each difference <span class="math inline">\(\mathopen{}\left|{q\mathopen{}\left(k\right)\mathclose{}} - {p\mathopen{}\left(k\right)\mathclose{}}\right|\mathclose{}\)</span> is at most the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>, and <a href="https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum">the differences add to</a> <span class="math inline">\(2{{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>. So</p>
@@ -525,14 +532,14 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 \sum_{k=1}^{K} {\mathopen{}\left({q\mathopen{}\left(k\right)\mathclose{}} - {p\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}^{2}
 \le {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} \sum_{k=1}^{K} \mathopen{}\left|{q\mathopen{}\left(k\right)\mathclose{}} - {p\mathopen{}\left(k\right)\mathclose{}}\right|\mathclose{}
 = 2 {\mathopen{}\left({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\right)\mathclose{}}^{2}.
-\tag{9}\]</span></span></p>
+\tag{10}\]</span></span></p>
 <p><a href="./testing-two-distributions.html#thm-pinsker">Pinsker’s inequality</a> then gives</p>
 <p><span id="eq-brier-logarithmic-pinsker"><span class="math display">\[
 2 {\mathopen{}\left({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\right)\mathclose{}}^{2} \le {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}.
-\tag{10}\]</span></span></p>
+\tag{11}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-brier-logarithmic" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (An exaggerated forecast of a coin toss)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 8 (An exaggerated forecast of a coin toss)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two numbers -->
 <p>Suppose that <span class="math inline">\(Y\)</span> is <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> each, and that a <a href="#/def-probability-forecast">forecast</a> has <span class="math inline">\({q\mathopen{}\left(1\right)\mathclose{}} = 0.9\)</span> and <span class="math inline">\({q\mathopen{}\left(2\right)\mathclose{}} = 0.1\)</span>.</p>
 <ul>
@@ -548,48 +555,58 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 <p><span class="theorem-title"><strong>Theorem 3 (Extra information lowers the best expected logarithmic score by the mutual information)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> with <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set">finitely many</a> values, and let <span class="math inline">\(Y\)</span> have values in <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. Let <span class="math inline">\(p\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of <span class="math inline">\(Y\)</span>, and let <span class="math inline">\(p_{x}(k) = {{\Pr\mathopen{}\left(Y= k \mid X= x\right)\mathclose{}}}\)</span> for each value <span class="math inline">\(x\)</span> of positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>. Compare the <a href="#/def-probability-forecast">forecast</a> <span class="math inline">\(p\)</span> with the forecast <span class="math inline">\(p_{X}\)</span>, which uses <span class="math inline">\(X\)</span>. Their <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="#/def-logarithmic-score">logarithmic scores</a> differ by the <a href="./mutual-information.html#def-mutual-information">mutual information</a>:</p>
 <p><span id="eq-forecast-information"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{p}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{p_{X}}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}.
-\tag{11}\]</span></span></p>
+\tag{12}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The first <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> score is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}\)</span>. Given <span class="math inline">\(X= x\)</span>, the expected score of <span class="math inline">\(p_{x}\)</span> is the entropy of <span class="math inline">\(p_{x}\)</span>. The average over <span class="math inline">\(X\)</span> is the <a href="./entropy.html#thm-conditional-entropy-average">conditional entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\mid X\right)\mathclose{}}\)</span>. <a href="./mutual-information.html#thm-mutual-information-reduction">The mutual information is the difference of these two entropies</a>.</p>
 <p>By <a href="#/thm-logarithmic-excess" class="quarto-xref">Theorem&nbsp;2</a>, no <a href="#/def-probability-forecast">forecast</a> that ignores <span class="math inline">\(X\)</span> has a smaller expected score than <span class="math inline">\(p\)</span>. Given <span class="math inline">\(X= x\)</span>, no forecast has a smaller expected score than <span class="math inline">\(p_{x}\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-forecast-information" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (A gauge that is right four times in five)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers -->
+<p>Rain falls on half of all days. A gauge gives the right answer on <span class="math inline">\(80\%\)</span> of the rainy days and on <span class="math inline">\(80\%\)</span> of the dry ones.</p>
+<ul>
+<li>A forecaster without the gauge says <span class="math inline">\(0.5\)</span> every day, and has <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="#/def-logarithmic-score">logarithmic score</a> <span class="math inline">\(1\)</span> <a href="./entropy.html#def-bit">bit</a>.</li>
+<li>A forecaster with the gauge says <span class="math inline">\(0.8\)</span> or <span class="math inline">\(0.2\)</span>, and has expected score <span class="math inline">\(-0.8 \log_2 0.8 - 0.2 \log_2 0.2 \approx 0.722\)</span> bits.</li>
+</ul>
+<p>By <a href="#/thm-forecast-information" class="quarto-xref">Theorem&nbsp;3</a>, the difference, <span class="math inline">\(0.278\)</span> bits, is the <a href="./mutual-information.html#def-mutual-information">mutual information</a> of the gauge and the weather.</p>
+</div>
 </section><section class="slide level2"><div id="thm-forecast-variance" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Extra information lowers the best expected Brier score by a sum of variances)</strong></span> In the setting of <a href="#/thm-forecast-information" class="quarto-xref">Theorem&nbsp;3</a>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="#/def-brier-score">Brier scores</a> differ by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variances</a> of the <a href="#/def-probability-forecast">forecast</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>:</p>
 <p><span id="eq-forecast-variance"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{B\mathopen{}\left(p, Y\right)\mathclose{}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{B\mathopen{}\left(p_{X}, Y\right)\mathclose{}}\right]\mathclose{}} = \sum_{k=1}^{K} {\operatorname{Var}\mathopen{}\left(p_{X}(k)\right)\mathclose{}}.
-\tag{12}\]</span></span></p>
+\tag{13}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Given <span class="math inline">\(X= x\)</span>, the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of <span class="math inline">\(Y\)</span> is <span class="math inline">\(p_{x}\)</span>. By <a href="#/thm-brier-excess" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="#/def-probability-forecast">forecast</a> <span class="math inline">\(p\)</span> then has a larger <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> score than <span class="math inline">\(p_{x}\)</span> by <span class="math inline">\(\sum_{k=1}^{K} {\mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}} - p_{x}(k)\right)\mathclose{}}^{2}\)</span>. The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of <span class="math inline">\(p_{X}(k)\)</span> is <span class="math inline">\({p\mathopen{}\left(k\right)\mathclose{}}\)</span> by the <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob">law of total probability</a>. So the average of <span class="math inline">\({\mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}} - p_{X}(k)\right)\mathclose{}}^{2}\)</span> over <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of <span class="math inline">\(p_{X}(k)\)</span>.</p>
 <p>By <a href="#/thm-brier-excess" class="quarto-xref">Theorem&nbsp;1</a>, no forecast that ignores <span class="math inline">\(X\)</span> has a smaller expected score than <span class="math inline">\(p\)</span>. Given <span class="math inline">\(X= x\)</span>, no forecast has a smaller expected score than <span class="math inline">\(p_{x}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-titanic-information" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Knowing a passenger’s sex lowers both expected scores)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 10 (Knowing a passenger’s sex lowers both expected scores)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a table of six numbers -->
 <p>In <a href="#/exm-titanic-forecasts" class="quarto-xref">Example&nbsp;1</a>, let <span class="math inline">\(X\)</span> be the person’s sex. The chunk computes the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="#/def-logarithmic-score">logarithmic score</a> and <a href="#/def-brier-score">Brier score</a> of the two <a href="#/def-probability-forecast">forecasts</a> for a person <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice">chosen at random</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>counts <span class="ot">&lt;-</span> <span class="fu">apply</span>(Titanic, <span class="fu">c</span>(<span class="st">"Sex"</span>, <span class="st">"Survived"</span>), sum)</span>
-<span id="cb3-2"><a aria-label="2"></a>weight <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(counts) <span class="sc">/</span> <span class="fu">sum</span>(counts)</span>
-<span id="cb3-3"><a aria-label="3"></a>survival_by_sex <span class="ot">&lt;-</span> counts[, <span class="st">"Yes"</span>] <span class="sc">/</span> <span class="fu">rowSums</span>(counts)</span>
-<span id="cb3-4"><a aria-label="4"></a></span>
-<span id="cb3-5"><a aria-label="5"></a><span class="co"># expected scores in each group, for a forecast probability of survival</span></span>
-<span id="cb3-6"><a aria-label="6"></a>log_score <span class="ot">&lt;-</span> <span class="cf">function</span>(forecast, truth) {</span>
-<span id="cb3-7"><a aria-label="7"></a>  <span class="sc">-</span>truth <span class="sc">*</span> <span class="fu">log</span>(forecast) <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> truth) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> forecast)</span>
-<span id="cb3-8"><a aria-label="8"></a>}</span>
-<span id="cb3-9"><a aria-label="9"></a>brier_score <span class="ot">&lt;-</span> <span class="cf">function</span>(forecast, truth) {</span>
-<span id="cb3-10"><a aria-label="10"></a>  <span class="dv">2</span> <span class="sc">*</span> truth <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> forecast)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> truth) <span class="sc">*</span> forecast<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb3-11"><a aria-label="11"></a>}</span>
-<span id="cb3-12"><a aria-label="12"></a>average_scores <span class="ot">&lt;-</span> <span class="cf">function</span>(forecast) {</span>
-<span id="cb3-13"><a aria-label="13"></a>  <span class="fu">c</span>(</span>
-<span id="cb3-14"><a aria-label="14"></a>    <span class="at">logarithmic =</span> <span class="fu">sum</span>(weight <span class="sc">*</span> <span class="fu">log_score</span>(forecast, survival_by_sex)),</span>
-<span id="cb3-15"><a aria-label="15"></a>    <span class="at">brier =</span> <span class="fu">sum</span>(weight <span class="sc">*</span> <span class="fu">brier_score</span>(forecast, survival_by_sex))</span>
-<span id="cb3-16"><a aria-label="16"></a>  )</span>
-<span id="cb3-17"><a aria-label="17"></a>}</span>
-<span id="cb3-18"><a aria-label="18"></a></span>
-<span id="cb3-19"><a aria-label="19"></a>same_for_all <span class="ot">&lt;-</span> <span class="fu">average_scores</span>(<span class="fu">sum</span>(counts[, <span class="st">"Yes"</span>]) <span class="sc">/</span> <span class="fu">sum</span>(counts))</span>
-<span id="cb3-20"><a aria-label="20"></a>by_sex <span class="ot">&lt;-</span> <span class="fu">average_scores</span>(survival_by_sex)</span>
-<span id="cb3-21"><a aria-label="21"></a><span class="fu">round</span>(<span class="fu">rbind</span>(same_for_all, by_sex, <span class="at">decrease =</span> same_for_all <span class="sc">-</span> by_sex), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>counts <span class="ot">&lt;-</span> <span class="fu">apply</span>(Titanic, <span class="fu">c</span>(<span class="st">"Sex"</span>, <span class="st">"Survived"</span>), sum)</span>
+<span id="cb2-2"><a aria-label="2"></a>weight <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(counts) <span class="sc">/</span> <span class="fu">sum</span>(counts)</span>
+<span id="cb2-3"><a aria-label="3"></a>survival_by_sex <span class="ot">&lt;-</span> counts[, <span class="st">"Yes"</span>] <span class="sc">/</span> <span class="fu">rowSums</span>(counts)</span>
+<span id="cb2-4"><a aria-label="4"></a></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="co"># expected scores in each group, for a forecast probability of survival</span></span>
+<span id="cb2-6"><a aria-label="6"></a>log_score <span class="ot">&lt;-</span> <span class="cf">function</span>(forecast, truth) {</span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="sc">-</span>truth <span class="sc">*</span> <span class="fu">log</span>(forecast) <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> truth) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> forecast)</span>
+<span id="cb2-8"><a aria-label="8"></a>}</span>
+<span id="cb2-9"><a aria-label="9"></a>brier_score <span class="ot">&lt;-</span> <span class="cf">function</span>(forecast, truth) {</span>
+<span id="cb2-10"><a aria-label="10"></a>  <span class="dv">2</span> <span class="sc">*</span> truth <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> forecast)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> truth) <span class="sc">*</span> forecast<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb2-11"><a aria-label="11"></a>}</span>
+<span id="cb2-12"><a aria-label="12"></a>average_scores <span class="ot">&lt;-</span> <span class="cf">function</span>(forecast) {</span>
+<span id="cb2-13"><a aria-label="13"></a>  <span class="fu">c</span>(</span>
+<span id="cb2-14"><a aria-label="14"></a>    <span class="at">logarithmic =</span> <span class="fu">sum</span>(weight <span class="sc">*</span> <span class="fu">log_score</span>(forecast, survival_by_sex)),</span>
+<span id="cb2-15"><a aria-label="15"></a>    <span class="at">brier =</span> <span class="fu">sum</span>(weight <span class="sc">*</span> <span class="fu">brier_score</span>(forecast, survival_by_sex))</span>
+<span id="cb2-16"><a aria-label="16"></a>  )</span>
+<span id="cb2-17"><a aria-label="17"></a>}</span>
+<span id="cb2-18"><a aria-label="18"></a></span>
+<span id="cb2-19"><a aria-label="19"></a>same_for_all <span class="ot">&lt;-</span> <span class="fu">average_scores</span>(<span class="fu">sum</span>(counts[, <span class="st">"Yes"</span>]) <span class="sc">/</span> <span class="fu">sum</span>(counts))</span>
+<span id="cb2-20"><a aria-label="20"></a>by_sex <span class="ot">&lt;-</span> <span class="fu">average_scores</span>(survival_by_sex)</span>
+<span id="cb2-21"><a aria-label="21"></a><span class="fu">round</span>(<span class="fu">rbind</span>(same_for_all, by_sex, <span class="at">decrease =</span> same_for_all <span class="sc">-</span> by_sex), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>#&gt;              logarithmic brier
 #&gt; same_for_all       0.629 0.437
@@ -608,11 +625,11 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 <p>Let <span class="math inline">\(Q\)</span> be a <a href="#/def-probability-forecast">probability forecast</a> of <span class="math inline">\(Y\)</span> that depends on a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> with <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set">finitely many</a> values. So <span class="math inline">\(Q\)</span> is a <a href="https://morrison-lab.github.io/pds/notation.html#def-random">random</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a>. For each value <span class="math inline">\(q\)</span> that <span class="math inline">\(Q\)</span> takes with positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, let</p>
 <p><span id="eq-calibrated-forecast"><span class="math display">\[
 {{c_{q}}\mathopen{}\left(k\right)\mathclose{}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y= k \mid Q= q\right)\mathclose{}}}.
-\tag{13}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>The <a href="#/def-probability-forecast">forecast</a> is <strong>calibrated</strong> if <span class="math inline">\({c_{q}} = q\)</span> for every such value <span class="math inline">\(q\)</span> <span class="citation" data-cites="duchi2026information">(<a href="#/references" role="doc-biblioref" onclick="">Duchi 2026, chap. 15</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-calibrated-forecast" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Two calibrated forecasts and one exaggerated forecast)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 11 (Two calibrated forecasts and one exaggerated forecast)</strong></span> &nbsp;</p>
 <!-- no-figure: the example checks three forecasts in words -->
 <ul>
 <li>Both <a href="#/def-probability-forecast">forecasts</a> in <a href="#/exm-titanic-forecasts" class="quarto-xref">Example&nbsp;1</a> are <a href="#/def-calibrated-forecast">calibrated</a>. In each group of people with the same forecast, the forecast is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">proportion</a> who survived.</li>
@@ -627,19 +644,19 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 <p>Let <span class="math inline">\(L\)</span> be a <a href="#/def-proper-scoring-rule">proper scoring rule</a>, and let <span class="math inline">\(Q\)</span> and <span class="math inline">\({c_{q}}\)</span> be as in <a href="#/def-calibrated-forecast" class="quarto-xref">Definition&nbsp;6</a>. The <a href="#/def-probability-forecast">forecast</a> <span class="math inline">\({c_{Q}}\)</span> replaces each value of <span class="math inline">\(Q\)</span> by the true <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> given that value. The <strong>calibration error</strong> of <span class="math inline">\(Q\)</span> is the difference of the two <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-risk">expected losses</a>:</p>
 <p><span id="eq-calibration-error"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(Q, Y\right)\mathclose{}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{L\mathopen{}\left({c_{Q}}, Y\right)\mathclose{}}\right]\mathclose{}}.
-\tag{14}\]</span></span></p>
+\tag{15}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-calibration-error" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (The calibration error of the exaggerated forecast)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 12 (The calibration error of the exaggerated forecast)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a table of six numbers -->
-<p>The third <a href="#/def-probability-forecast">forecast</a> <span class="math inline">\(Q\)</span> of <a href="#/exm-calibrated-forecast" class="quarto-xref">Example&nbsp;9</a> says <span class="math inline">\(0.9\)</span> for a woman or girl and <span class="math inline">\(0.1\)</span> for a man or boy. Then <span class="math inline">\({c_{Q}}\)</span> is the second forecast of <a href="#/exm-titanic-forecasts" class="quarto-xref">Example&nbsp;1</a>, with <span class="math inline">\(0.732\)</span> and <span class="math inline">\(0.212\)</span>. The chunk builds on <a href="#/exm-titanic-information" class="quarto-xref">Example&nbsp;8</a> to compute the <a href="#/def-calibration-error">calibration error</a> for the <a href="#/def-logarithmic-score">logarithmic score</a> and for the <a href="#/def-brier-score">Brier score</a>.</p>
+<p>The third <a href="#/def-probability-forecast">forecast</a> <span class="math inline">\(Q\)</span> of <a href="#/exm-calibrated-forecast" class="quarto-xref">Example&nbsp;11</a> says <span class="math inline">\(0.9\)</span> for a woman or girl and <span class="math inline">\(0.1\)</span> for a man or boy. Then <span class="math inline">\({c_{Q}}\)</span> is the second forecast of <a href="#/exm-titanic-forecasts" class="quarto-xref">Example&nbsp;1</a>, with <span class="math inline">\(0.732\)</span> and <span class="math inline">\(0.212\)</span>. The chunk builds on <a href="#/exm-titanic-information" class="quarto-xref">Example&nbsp;10</a> to compute the <a href="#/def-calibration-error">calibration error</a> for the <a href="#/def-logarithmic-score">logarithmic score</a> and for the <a href="#/def-brier-score">Brier score</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>exaggerated_forecast <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Male =</span> <span class="fl">0.1</span>, <span class="at">Female =</span> <span class="fl">0.9</span>)</span>
-<span id="cb5-2"><a aria-label="2"></a>exaggerated <span class="ot">&lt;-</span> <span class="fu">average_scores</span>(exaggerated_forecast)</span>
-<span id="cb5-3"><a aria-label="3"></a><span class="fu">round</span>(</span>
-<span id="cb5-4"><a aria-label="4"></a>  <span class="fu">rbind</span>(exaggerated, by_sex, <span class="at">calibration_error =</span> exaggerated <span class="sc">-</span> by_sex),</span>
-<span id="cb5-5"><a aria-label="5"></a>  <span class="dv">4</span></span>
-<span id="cb5-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>exaggerated_forecast <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Male =</span> <span class="fl">0.1</span>, <span class="at">Female =</span> <span class="fl">0.9</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a>exaggerated <span class="ot">&lt;-</span> <span class="fu">average_scores</span>(exaggerated_forecast)</span>
+<span id="cb4-3"><a aria-label="3"></a><span class="fu">round</span>(</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="fu">rbind</span>(exaggerated, by_sex, <span class="at">calibration_error =</span> exaggerated <span class="sc">-</span> by_sex),</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="dv">4</span></span>
+<span id="cb4-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>#&gt;                   logarithmic  brier
 #&gt; exaggerated            0.5975 0.3784
@@ -652,14 +669,14 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 <p><span class="theorem-title"><strong>Theorem 5 (The expected logarithmic score separates information from calibration)</strong></span> Let <span class="math inline">\(Q\)</span> be a <a href="#/def-probability-forecast">forecast</a> of <span class="math inline">\(Y\)</span> as in <a href="#/def-calibrated-forecast" class="quarto-xref">Definition&nbsp;6</a>, and suppose that every value of <span class="math inline">\(Q\)</span> gives a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> to every <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a>. Then</p>
 <p><span id="eq-logarithmic-decomposition"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{Q}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{I}\mathopen{}\left(Q ; Y\right)\mathclose{}} + {\mathbb{E}\mathopen{}\left[{{D_{\mathrm{KL}}}\mathopen{}\left({c_{Q}} \,\Vert\, Q\right)\mathclose{}}\right]\mathclose{}}.
-\tag{15}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p>The last term is the <a href="#/def-calibration-error">calibration error</a> of <span class="math inline">\(Q\)</span>. That term is zero exactly when <span class="math inline">\(Q\)</span> is <a href="#/def-calibrated-forecast">calibrated</a>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Given <span class="math inline">\(Q= q\)</span>, the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of <span class="math inline">\(Y\)</span> is <span class="math inline">\({c_{q}}\)</span>. By <a href="#/thm-logarithmic-excess" class="quarto-xref">Theorem&nbsp;2</a>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> score of <span class="math inline">\(q\)</span> is then larger than that of <span class="math inline">\({c_{q}}\)</span> by <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left({c_{q}} \,\Vert\, q\right)\mathclose{}}\)</span>. We average over <span class="math inline">\(Q\)</span>:</p>
 <p><span id="eq-logarithmic-decomposition-proof"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{Q}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{{c_{Q}}}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[{{D_{\mathrm{KL}}}\mathopen{}\left({c_{Q}} \,\Vert\, Q\right)\mathclose{}}\right]\mathclose{}}.
-\tag{16}\]</span></span></p>
+\tag{17}\]</span></span></p>
 <p>By <a href="#/thm-forecast-information" class="quarto-xref">Theorem&nbsp;3</a> with <span class="math inline">\(X= Q\)</span>, the first term on the right is <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{I}\mathopen{}\left(Q ; Y\right)\mathclose{}}\)</span>. <a href="https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative">A divergence is zero only between equal distributions</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-brier-decomposition" class="theorem">
@@ -670,14 +687,14 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 &amp;= {\mathbb{E}\mathopen{}\left[{B\mathopen{}\left(p, Y\right)\mathclose{}}\right]\mathclose{}} - \sum_{k=1}^{K} {\operatorname{Var}\mathopen{}\left({{c_{Q}}\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}} \\
 &amp;\quad + \sum_{k=1}^{K} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{c_{Q}}\mathopen{}\left(k\right)\mathclose{}} - {Q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}.
 \end{aligned}
-\tag{17}\]</span></span></p>
+\tag{18}\]</span></span></p>
 <p>The last <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> is the <a href="#/def-calibration-error">calibration error</a> of <span class="math inline">\(Q\)</span>. That sum is zero exactly when <span class="math inline">\(Q\)</span> is <a href="#/def-calibrated-forecast">calibrated</a>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Given <span class="math inline">\(Q= q\)</span>, the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of <span class="math inline">\(Y\)</span> is <span class="math inline">\({c_{q}}\)</span>. By <a href="#/thm-brier-excess" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> score of <span class="math inline">\(q\)</span> is then larger than that of <span class="math inline">\({c_{q}}\)</span> by <span class="math inline">\(\sum_{k=1}^{K} {\mathopen{}\left({{c_{q}}\mathopen{}\left(k\right)\mathclose{}} - {q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}^{2}\)</span>. We average over <span class="math inline">\(Q\)</span>:</p>
 <p><span id="eq-brier-decomposition-proof"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{B\mathopen{}\left(Q, Y\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{B\mathopen{}\left({c_{Q}}, Y\right)\mathclose{}}\right]\mathclose{}} + \sum_{k=1}^{K} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{c_{Q}}\mathopen{}\left(k\right)\mathclose{}} - {Q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}.
-\tag{18}\]</span></span></p>
+\tag{19}\]</span></span></p>
 <p><a href="#/thm-forecast-variance" class="quarto-xref">Theorem&nbsp;4</a> with <span class="math inline">\(X= Q\)</span> gives the first term on the right.</p>
 </div>
 </section><section class="slide level2"><div id="cor-recalibration" class="theorem corollary">
@@ -687,41 +704,41 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{{c_{Q}}}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} &amp;\le {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{Q}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} \\
 {\mathbb{E}\mathopen{}\left[{B\mathopen{}\left({c_{Q}}, Y\right)\mathclose{}}\right]\mathclose{}} &amp;\le {\mathbb{E}\mathopen{}\left[{B\mathopen{}\left(Q, Y\right)\mathclose{}}\right]\mathclose{}}.
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{20}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>In <a href="#/eq-logarithmic-decomposition-proof" class="quarto-xref">Equation&nbsp;16</a> and <a href="#/eq-brier-decomposition-proof" class="quarto-xref">Equation&nbsp;18</a>, the last term is not negative.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>In <a href="#/eq-logarithmic-decomposition-proof" class="quarto-xref">Equation&nbsp;17</a> and <a href="#/eq-brier-decomposition-proof" class="quarto-xref">Equation&nbsp;19</a>, the last term is not negative.</p>
 </div>
 </section><section class="slide level2"><div id="exm-score-decomposition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (The exaggerated forecast is informative but not calibrated)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 13 (The exaggerated forecast is informative but not calibrated)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a table of eight numbers -->
-<p>The chunk computes each part of <a href="#/eq-logarithmic-decomposition" class="quarto-xref">Equation&nbsp;15</a> and <a href="#/eq-brier-decomposition" class="quarto-xref">Equation&nbsp;17</a> for the <a href="#/def-probability-forecast">forecast</a> <span class="math inline">\(Q\)</span> of <a href="#/exm-calibration-error" class="quarto-xref">Example&nbsp;10</a>. It uses the formulas in the two <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem">theorems</a>, not differences of <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-risk">expected losses</a>.</p>
+<p>The chunk computes each part of <a href="#/eq-logarithmic-decomposition" class="quarto-xref">Equation&nbsp;16</a> and <a href="#/eq-brier-decomposition" class="quarto-xref">Equation&nbsp;18</a> for the <a href="#/def-probability-forecast">forecast</a> <span class="math inline">\(Q\)</span> of <a href="#/exm-calibration-error" class="quarto-xref">Example&nbsp;12</a>. It uses the formulas in the two <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem">theorems</a>, not differences of <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-risk">expected losses</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>overall <span class="ot">&lt;-</span> <span class="fu">sum</span>(weight <span class="sc">*</span> survival_by_sex)</span>
-<span id="cb7-2"><a aria-label="2"></a>divergence <span class="ot">&lt;-</span> <span class="cf">function</span>(p, q) {</span>
-<span id="cb7-3"><a aria-label="3"></a>  p <span class="sc">*</span> <span class="fu">log</span>(p <span class="sc">/</span> q) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">*</span> <span class="fu">log</span>((<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> q))</span>
-<span id="cb7-4"><a aria-label="4"></a>}</span>
-<span id="cb7-5"><a aria-label="5"></a>no_information <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb7-6"><a aria-label="6"></a>  <span class="at">logarithmic =</span> <span class="fu">log_score</span>(overall, overall),</span>
-<span id="cb7-7"><a aria-label="7"></a>  <span class="at">brier =</span> <span class="fu">brier_score</span>(overall, overall)</span>
-<span id="cb7-8"><a aria-label="8"></a>)</span>
-<span id="cb7-9"><a aria-label="9"></a>information <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb7-10"><a aria-label="10"></a>  <span class="fu">sum</span>(weight <span class="sc">*</span> <span class="fu">divergence</span>(survival_by_sex, overall)),</span>
-<span id="cb7-11"><a aria-label="11"></a>  <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(weight <span class="sc">*</span> (survival_by_sex <span class="sc">-</span> overall)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb7-12"><a aria-label="12"></a>)</span>
-<span id="cb7-13"><a aria-label="13"></a>calibration_error <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb7-14"><a aria-label="14"></a>  <span class="fu">sum</span>(weight <span class="sc">*</span> <span class="fu">divergence</span>(survival_by_sex, exaggerated_forecast)),</span>
-<span id="cb7-15"><a aria-label="15"></a>  <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(weight <span class="sc">*</span> (survival_by_sex <span class="sc">-</span> exaggerated_forecast)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb7-16"><a aria-label="16"></a>)</span>
-<span id="cb7-17"><a aria-label="17"></a><span class="fu">round</span>(</span>
-<span id="cb7-18"><a aria-label="18"></a>  <span class="fu">rbind</span>(</span>
-<span id="cb7-19"><a aria-label="19"></a>    no_information,</span>
-<span id="cb7-20"><a aria-label="20"></a>    information,</span>
-<span id="cb7-21"><a aria-label="21"></a>    calibration_error,</span>
-<span id="cb7-22"><a aria-label="22"></a>    <span class="at">total =</span> no_information <span class="sc">-</span> information <span class="sc">+</span> calibration_error</span>
-<span id="cb7-23"><a aria-label="23"></a>  ),</span>
-<span id="cb7-24"><a aria-label="24"></a>  <span class="dv">4</span></span>
-<span id="cb7-25"><a aria-label="25"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>overall <span class="ot">&lt;-</span> <span class="fu">sum</span>(weight <span class="sc">*</span> survival_by_sex)</span>
+<span id="cb6-2"><a aria-label="2"></a>divergence <span class="ot">&lt;-</span> <span class="cf">function</span>(p, q) {</span>
+<span id="cb6-3"><a aria-label="3"></a>  p <span class="sc">*</span> <span class="fu">log</span>(p <span class="sc">/</span> q) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">*</span> <span class="fu">log</span>((<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> q))</span>
+<span id="cb6-4"><a aria-label="4"></a>}</span>
+<span id="cb6-5"><a aria-label="5"></a>no_information <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb6-6"><a aria-label="6"></a>  <span class="at">logarithmic =</span> <span class="fu">log_score</span>(overall, overall),</span>
+<span id="cb6-7"><a aria-label="7"></a>  <span class="at">brier =</span> <span class="fu">brier_score</span>(overall, overall)</span>
+<span id="cb6-8"><a aria-label="8"></a>)</span>
+<span id="cb6-9"><a aria-label="9"></a>information <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb6-10"><a aria-label="10"></a>  <span class="fu">sum</span>(weight <span class="sc">*</span> <span class="fu">divergence</span>(survival_by_sex, overall)),</span>
+<span id="cb6-11"><a aria-label="11"></a>  <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(weight <span class="sc">*</span> (survival_by_sex <span class="sc">-</span> overall)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb6-12"><a aria-label="12"></a>)</span>
+<span id="cb6-13"><a aria-label="13"></a>calibration_error <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb6-14"><a aria-label="14"></a>  <span class="fu">sum</span>(weight <span class="sc">*</span> <span class="fu">divergence</span>(survival_by_sex, exaggerated_forecast)),</span>
+<span id="cb6-15"><a aria-label="15"></a>  <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sum</span>(weight <span class="sc">*</span> (survival_by_sex <span class="sc">-</span> exaggerated_forecast)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb6-16"><a aria-label="16"></a>)</span>
+<span id="cb6-17"><a aria-label="17"></a><span class="fu">round</span>(</span>
+<span id="cb6-18"><a aria-label="18"></a>  <span class="fu">rbind</span>(</span>
+<span id="cb6-19"><a aria-label="19"></a>    no_information,</span>
+<span id="cb6-20"><a aria-label="20"></a>    information,</span>
+<span id="cb6-21"><a aria-label="21"></a>    calibration_error,</span>
+<span id="cb6-22"><a aria-label="22"></a>    <span class="at">total =</span> no_information <span class="sc">-</span> information <span class="sc">+</span> calibration_error</span>
+<span id="cb6-23"><a aria-label="23"></a>  ),</span>
+<span id="cb6-24"><a aria-label="24"></a>  <span class="dv">4</span></span>
+<span id="cb6-25"><a aria-label="25"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>#&gt;                   logarithmic  brier
 #&gt; no_information         0.6291 0.4374
@@ -731,7 +748,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 </div>
 </div>
 <ul>
-<li>In the output, <code>total</code> gives the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="#/def-logarithmic-score">logarithmic score</a> and <a href="#/def-brier-score">Brier score</a> of <span class="math inline">\(Q\)</span> in <a href="#/exm-calibration-error" class="quarto-xref">Example&nbsp;10</a>.</li>
+<li>In the output, <code>total</code> gives the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="#/def-logarithmic-score">logarithmic score</a> and <a href="#/def-brier-score">Brier score</a> of <span class="math inline">\(Q\)</span> in <a href="#/exm-calibration-error" class="quarto-xref">Example&nbsp;12</a>.</li>
 <li>For the logarithmic score and for the Brier score, <code>information</code> is larger than <code>calibration_error</code>. So <span class="math inline">\(Q\)</span> does better than the forecast <span class="math inline">\(0.323\)</span> for everyone.</li>
 <li>The <a href="#/def-calibration-error">calibration error</a> for the Brier score is at most the one for the logarithmic score, as <a href="#/cor-brier-logarithmic" class="quarto-xref">Corollary&nbsp;1</a> implies for each group.</li>
 </ul>
@@ -744,18 +761,18 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 <p><span id="eq-calibration-plug-in"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[2 \sum_{g=1}^{G} \frac{{n_{g}}}{n} {\mathopen{}\left({{\bar{Y}}_{g}} - q_{g}\right)\mathclose{}}^{2}\right]\mathclose{}}
 = \frac{2}{n} \sum_{g=1}^{G} q_{g} (1 - q_{g}).
-\tag{20}\]</span></span></p>
+\tag{21}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> “survived” and “did not survive” give equal terms in <a href="#/eq-brier-decomposition" class="quarto-xref">Equation&nbsp;17</a>, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> has the factor <span class="math inline">\(2\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> “survived” and “did not survive” give equal terms in <a href="#/eq-brier-decomposition" class="quarto-xref">Equation&nbsp;18</a>, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> has the factor <span class="math inline">\(2\)</span>.</p>
 <p>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of <span class="math inline">\({{\bar{Y}}_{g}}\)</span> is <span class="math inline">\(q_{g}\)</span>, so the mean of <span class="math inline">\({\mathopen{}\left({{\bar{Y}}_{g}} - q_{g}\right)\mathclose{}}^{2}\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of <span class="math inline">\({{\bar{Y}}_{g}}\)</span>. The number who survive in group <span class="math inline">\(g\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of <span class="math inline">\({n_{g}}\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator">indicators</a>. Each indicator has variance <span class="math inline">\(q_{g} (1 - q_{g})\)</span>, and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-sum-indpt">the variance of the sum is the sum of the variances</a>. So</p>
 <p><span id="eq-calibration-plug-in-variance"><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left({{\bar{Y}}_{g}}\right)\mathclose{}} = \frac{{n_{g}} q_{g} (1 - q_{g})}{{n_{g}}^2} = \frac{q_{g} (1 - q_{g})}{{n_{g}}}.
-\tag{21}\]</span></span></p>
-<p>The factor <span class="math inline">\({n_{g}}\)</span> in <a href="#/eq-calibration-plug-in" class="quarto-xref">Equation&nbsp;20</a> then cancels.</p>
+\tag{22}\]</span></span></p>
+<p>The factor <span class="math inline">\({n_{g}}\)</span> in <a href="#/eq-calibration-plug-in" class="quarto-xref">Equation&nbsp;21</a> then cancels.</p>
 </div>
 </section><section class="slide level2"><div id="exm-calibration-plug-in" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (The mean estimated calibration error depends on the number of groups)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 14 (The mean estimated calibration error depends on the number of groups)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two numbers -->
 <p>Suppose that <span class="math inline">\(n= 1000\)</span> people satisfy the assumptions of <a href="#/thm-calibration-plug-in" class="quarto-xref">Theorem&nbsp;7</a>.</p>
 <ul>
@@ -776,7 +793,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 <p><span class="theorem-title"><strong>Exercise 1 (The spherical score is proper)</strong></span> The spherical score of a <a href="#/def-probability-forecast">forecast</a> <span class="math inline">\(q\)</span> for the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(y\)</span> is</p>
 <p><span id="eq-spherical-score"><span class="math display">\[
 {L\mathopen{}\left(q, y\right)\mathclose{}} = -\frac{{q\mathopen{}\left(y\right)\mathclose{}}}{\sqrt{\sum_{k=1}^{K} {q\mathopen{}\left(k\right)\mathclose{}}^2}}.
-\tag{22}\]</span></span></p>
+\tag{23}\]</span></span></p>
 <p>Show that the spherical score is a <a href="#/def-proper-scoring-rule">proper scoring rule</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-spherical-score" class="proof solution">
@@ -785,19 +802,19 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 <p>Let <span class="math inline">\(Y\)</span> have the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p\)</span>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz">Cauchy–Schwarz inequality</a> says that</p>
 <p><span id="eq-spherical-score-cauchy-schwarz"><span class="math display">\[
 \sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}} {q\mathopen{}\left(k\right)\mathclose{}} \le \sqrt{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2} \, \sqrt{\sum_{k=1}^{K} {q\mathopen{}\left(k\right)\mathclose{}}^2}.
-\tag{23}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>We divide by the last <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> and change the sign:</p>
 <p><span id="eq-spherical-score-solution"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(q, Y\right)\mathclose{}}\right]\mathclose{}}
 = -\frac{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}} {q\mathopen{}\left(k\right)\mathclose{}}}{\sqrt{\sum_{k=1}^{K} {q\mathopen{}\left(k\right)\mathclose{}}^2}}
 \ge -\sqrt{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2}.
-\tag{24}\]</span></span></p>
+\tag{25}\]</span></span></p>
 <p>The choice <span class="math inline">\(q= p\)</span> gives</p>
 <p><span id="eq-spherical-score-truth"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(p, Y\right)\mathclose{}}\right]\mathclose{}}
 = -\frac{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2}{\sqrt{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2}}
 = -\sqrt{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2},
-\tag{25}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>so no <a href="#/def-probability-forecast">forecast</a> has a smaller <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-risk">expected loss</a> than <span class="math inline">\(p\)</span> <span class="citation" data-cites="duchi2026information">(<a href="#/references" role="doc-biblioref" onclick="">Duchi 2026</a>, example 14.2.4)</span>.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>

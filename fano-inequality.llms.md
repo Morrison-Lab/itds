@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:03:48 (PST)
+Last modified: 2026-12-23 16:31:44 (PST)
 
 Suppose that one of many possibilities is true, such as which one of $1024$ treatments works, and that we [guess](#def-guess) which one from some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If the observations carry little [information](mutual-information.llms.md#def-mutual-information) about it, the guess is often wrong, whatever method we use. Fano’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on how often. [Testing between two distributions](testing-two-distributions.llms.md) covers the case of two possibilities.
 
@@ -79,17 +79,32 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 
 > **NOTE:**
 >
+> **Example 3 (A plan that works nine times in ten)**  
+>
+> Someone takes the bus to work with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$. Otherwise they walk, cycle, drive, or take the train. With the bus, there are five ways to travel, and the four rarer ones have probability $\delta= 0.1$ together.
+>
+> - If the other four ways each have probability $0.025$, the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $0.669$ [bits](entropy.llms.md#def-bit).
+> - If the only other way ever used is the train, the entropy is $h(0.1) \approx 0.469$ bits.
+>
+> The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Lemma 1](#lem-entropy-one-value) is
+>
+> $$h(0.1) + 0.1 \log_2 4 \approx 0.669 \text{ bits}, \tag{8}$$
+>
+> where $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). The first case reaches the bound, because its rare ways are equally likely.
+
+> **NOTE:**
+>
 > **Theorem 1 (Fano’s inequality: The uncertainty left by a guess is small if the guess is rarely wrong)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes one of $m \ge 2$ values, let $\hat{X}$ be a [guess](#def-guess) of $X$, and let $\delta$ be its [error probability](#def-guess-error). With $h$ the [binary entropy function](channel-capacity.llms.md#def-binary-entropy), the [conditional entropy](entropy.llms.md#def-conditional-entropy) of $X$ given the guess, in [bits](entropy.llms.md#def-bit), satisfies
 >
 > $${\mathbb{H}\mathopen{}\left(X \mid\hat{X}\right)\mathclose{}} \le h(\delta) + \delta\log_2 (m - 1).
-> \tag{8}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $Z = {\mathbb{1}\mathopen{}\left(\hat{X} \ne X\right)\mathclose{}}$, which is $1$ exactly when the [guess](#def-guess) is wrong. For each value $a$ with ${\mathbb{P}\mathopen{}\left(\hat{X} = a\right)\mathclose{}} > 0$, let $\delta_a = {{\Pr\mathopen{}\left(X \ne a \mid\hat{X} = a\right)\mathclose{}}}$. The average of the $\delta_a$ is the [error probability](#def-guess-error):
 >
 > $$\sum_a {\mathbb{P}\mathopen{}\left(\hat{X} = a\right)\mathclose{}} \, \delta_a = \delta.
-> \tag{9}$$
+> \tag{10}$$
 >
 > Given $\hat{X} = a$, the variable $Z$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\delta_a$, so its [entropy given that value](entropy.llms.md#def-entropy-given-value) is $h(\delta_a)$. Then
 >
@@ -102,13 +117,13 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &\le {\mathbb{H}\mathopen{}\left(Z\right)\mathclose{}} + \delta\log_2 (m - 1) && \text{(conditioning reduces entropy)} \\
 > &= h(\delta) + \delta\log_2 (m - 1). && \text{(} Z \text{ is } 1 \text{ with probability } \delta\text{)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{11}$$
 >
-> The first and fourth steps are the [formula for conditional entropy as an average](entropy.llms.md#thm-conditional-entropy-average), the second is [Lemma 1](#lem-entropy-one-value) for the [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) of $X$ given $\hat{X} = a$, the third is [Equation 9](#eq-fano-average), and the fifth holds because [conditioning reduces entropy](mutual-information.llms.md#cor-conditioning-reduces-entropy).
+> The first and fourth steps are the [formula for conditional entropy as an average](entropy.llms.md#thm-conditional-entropy-average), the second is [Lemma 1](#lem-entropy-one-value) for the [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) of $X$ given $\hat{X} = a$, the third is [Equation 10](#eq-fano-average), and the fifth holds because [conditioning reduces entropy](mutual-information.llms.md#cor-conditioning-reduces-entropy).
 
 > **NOTE:**
 >
-> **Example 3 (The uncertainty left by a noisy gauge)** In [Example 2](#exm-guess-error), there are $m = 8$ settings. [Figure 1](#fig-fano) shows the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Theorem 1](#thm-fano), in [bits](entropy.llms.md#def-bit), for every [error probability](#def-guess-error).
+> **Example 4 (The uncertainty left by a noisy gauge)** In [Example 2](#exm-guess-error), there are $m = 8$ settings. [Figure 1](#fig-fano) shows the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Theorem 1](#thm-fano), in [bits](entropy.llms.md#def-bit), for every [error probability](#def-guess-error).
 >
 > Show code
 >
@@ -139,11 +154,6 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > )
 > points(x = 0.4, y = gauge_bound, pch = 19, cex = 1.3, col = "#D55E00")
 > text(x = 0.42, y = gauge_bound - 0.15, labels = "noisy gauge", pos = 4)
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -160,14 +170,14 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &= h(0.4) + 0.4 \log_2 7 \\
 > &\approx 2.09 \text{ bits}.
 > \end{aligned}
-> \tag{11}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
 > **Corollary 1 (With little information about many possibilities, every guess is often wrong)** Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $m \ge 2$ values, and let $Y$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with finite [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy). Every [guess](#def-guess) $\hat{X} = g(Y)$ has [error probability](#def-guess-error)
 >
 > $$\delta\ge 1 - \frac{{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + 1}{\log_2 m},
-> \tag{12}$$
+> \tag{13}$$
 >
 > where the [mutual information](mutual-information.llms.md#def-mutual-information) is in [bits](entropy.llms.md#def-bit).
 
@@ -183,16 +193,16 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &\le h(\delta) + \delta\log_2 (m - 1) && \text{(Fano's inequality)} \\
 > &\le 1 + \delta\log_2 m. && \text{(} h(\delta) \le 1 \text{ and } m - 1 \le m \text{)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 >
 > The first step is the [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality), the third is the [reduction formula for mutual information](mutual-information.llms.md#thm-mutual-information-reduction), and the fourth is [Theorem 1](#thm-fano). In the last step, $h(\delta)$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a variable with at most two values, so it is at most $\log_2 2 = 1$. Subtract $1$ from both ends of the chain, and divide by $\log_2 m$, which is positive:
 >
 > $$1 - \frac{{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + 1}{\log_2 m} \le \delta.
-> \tag{14}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
-> **Example 4 (One bit about 1024 possibilities)**  
+> **Example 5 (One bit about 1024 possibilities)**  
 >
 > Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $m = 1024$ values, so $\log_2 m = 10$. If $Y$ carries ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = 1$ [bit](entropy.llms.md#def-bit) about $X$, then by [Corollary 1](#cor-fano-uniform) every [guess](#def-guess) has [error probability](#def-guess-error) at least $1 - (1 + 1)/10 = 0.8$. For an error probability of at most $0.1$, $Y$ must carry at least $0.9 \cdot 10 - 1 = 8$ bits.
 
@@ -205,14 +215,14 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > Let $p_1, \ldots, p_m$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on ${\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}$, and let $Y$ have [conditional mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) $p_x$ given $X = x$. The [mutual information](mutual-information.llms.md#def-mutual-information) of $X$ and $Y$ is at most the average [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) over all $m^2$ choices of $x$ and $z$:
 >
 > $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \le \frac{1}{m^2} \sum_{x=1}^{m} \sum_{z=1}^{m} {{D_{\mathrm{KL}}}\mathopen{}\left(p_x \,\Vert\, p_z\right)\mathclose{}}.
-> \tag{15}$$
+> \tag{16}$$
 
 > **NOTE:**
 >
 > *Proof*. The [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $Y$ is the average $\bar{p}(y) = \frac{1}{m}\sum_{z=1}^{m} p_z(y)$. The function $-\log_2$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on the positive numbers, so by [Jensen’s inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) there, for each [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $y$ of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
 >
 > $$-\log_2 \bar{p}(y) \le -\frac{1}{m}\sum_{z=1}^{m} \log_2 p_z(y).
-> \tag{16}$$
+> \tag{17}$$
 >
 > The sums over $y$ below run over the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). Then
 >
@@ -224,9 +234,19 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &= \frac{1}{m^2} \sum_{x=1}^{m} \sum_{z=1}^{m} \sum_y p_x(y) \log_2 \frac{p_x(y)}{p_z(y)} && \text{(average over } z \text{ outside)} \\
 > &= \frac{1}{m^2} \sum_{x=1}^{m} \sum_{z=1}^{m} {{D_{\mathrm{KL}}}\mathopen{}\left(p_x \,\Vert\, p_z\right)\mathclose{}}. && \text{(definition of the divergence)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{18}$$
 >
 > The first step is the [formula for mutual information as a divergence](mutual-information.llms.md#thm-mutual-information-kl), where the [joint mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) is $p_x(y) / m$.
+
+> **NOTE:**
+>
+> **Example 6 (Telling two coins apart by one flip)**  
+>
+> A bag holds a fair coin and a coin that lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.75$. Let $X$ be the coin drawn, each with probability $1/2$, and let $Y$ be the result of one flip. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of one coin from the other is $0.208$ [bits](entropy.llms.md#def-bit) in one direction and $0.189$ bits in the other, and that of a coin from itself is $0$. The average over the four choices is
+>
+> $$\frac{0.208 + 0.189 + 0 + 0}{4} \approx 0.099 \text{ bits}. \tag{19}$$
+>
+> By [Lemma 2](#lem-mutual-information-pairwise), one flip gives at most $0.099$ bits about which coin was drawn. The [mutual information](mutual-information.llms.md#def-mutual-information) is $0.049$ bits.
 
 > **NOTE:**
 >
@@ -235,7 +255,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > Let $p_1, \ldots, p_m$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that give positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to the same [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome), where $m$ is at least $2$. The subscript of $p_x$ says which [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) it is. Suppose that every [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p_x \,\Vert\, p_z\right)\mathclose{}}$ is at most $d$ [bits](entropy.llms.md#def-bit). Let $X$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on ${\mathopen{}\left\{1, \ldots, m\right\}\mathclose{}}$, and given $X = x$, let $Y$ be $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from $p_x$. Every [guess](#def-guess) of $X$ from $Y$ has [error probability](#def-guess-error)
 >
 > $$\delta\ge 1 - \frac{nd + 1}{\log_2 m}.
-> \tag{18}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
@@ -247,9 +267,21 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &= \frac{1}{m^2} \sum_{x=1}^{m} \sum_{z=1}^{m} n\, {{D_{\mathrm{KL}}}\mathopen{}\left(p_x \,\Vert\, p_z\right)\mathclose{}} && \text{(divergence of the products)} \\
 > &\le nd. && \text{(each divergence is at most } d \text{)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{21}$$
 >
 > The first step is [Lemma 2](#lem-mutual-information-pairwise), applied to the [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) lists of $n$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome), and the second is the [divergence of products](testing-two-distributions.llms.md#thm-kl-divergence-n-fold). The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Corollary 1](#cor-fano-uniform) gets smaller as the [mutual information](mutual-information.llms.md#def-mutual-information) grows, so it still holds with $nd$ in place of the mutual information.
+
+> **NOTE:**
+>
+> **Example 7 (Sixteen loaded dice)**  
+>
+> A box holds $16$ dice, each with $16$ sides. Each die has one side that comes up twice as often as each of its other sides, and it is a different side for each die. So the more likely side has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2/17$, and each other side has probability $1/17$. Two dice differ on two sides only, so the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of one from another is
+>
+> $$\frac{2}{17} \log_2 2 + \frac{1}{17} \log_2 \frac{1}{2} = \frac{1}{17} \text{ bits}. \tag{22}$$
+>
+> Draw a die, each with the same probability, and roll it $17$ times. By [Theorem 2](#thm-fano-observations), every [guess](#def-guess) of which die it is has [error probability](#def-guess-error) at least
+>
+> $$1 - \frac{17 \cdot \frac{1}{17} + 1}{\log_2 16} = \frac{1}{2}. \tag{23}$$
 
 > **NOTE:**
 >
@@ -258,20 +290,20 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > In [Theorem 2](#thm-fano-observations), let the largest [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $d$ be positive. The number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that a [guess](#def-guess) with [error probability](#def-guess-error) $\delta$ needs satisfies
 >
 > $$n\ge \frac{(1 - \delta) \log_2 m - 1}{d}.
-> \tag{20}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
-> *Proof*. Rearranging [Equation 18](#eq-fano-observations) gives
+> *Proof*. Rearranging [Equation 20](#eq-fano-observations) gives
 >
 > $$nd + 1 \ge (1 - \delta) \log_2 m.
-> \tag{21}$$
+> \tag{25}$$
 >
 > Subtract $1$ from both sides, and divide by $d$.
 
 > **NOTE:**
 >
-> **Example 5 (Finding the one biased coin among many)**  
+> **Example 8 (Finding the one biased coin among many)**  
 >
 > One of $m$ coins shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$, and the others are fair. Each is equally likely to be the biased one. One [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is a round in which every coin is flipped once, so a round has $K = 2^m$ possible [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). For example, the coins could be treatments, of which only one works better than the rest.
 >
@@ -284,7 +316,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &= 0.1 \log_2 1.5 \\
 > &\approx 0.0585 \text{ bits}.
 > \end{aligned}
-> \tag{22}$$
+> \tag{26}$$
 >
 > This [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is the same for every $x \ne z$, so it is the largest one, $d$.
 >
@@ -348,11 +380,6 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >     "best guess, 16 coins", "lower bound, 16 coins"
 >   )
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > max_error <- 0.1
 > needed_few <- min(rounds[error_few <= max_error])
@@ -391,7 +418,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &\le \log_2 2^r && \text{(at most } 2^r \text{ values)} \\
 > &= r. && \text{(simplify)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{27}$$
 >
 > The first step is the [reduction formula for mutual information](mutual-information.llms.md#thm-mutual-information-reduction), and the third holds because [the entropy is at most the logarithm of the number of values](mutual-information.llms.md#thm-entropy-at-most-log-values). The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Corollary 1](#cor-fano-uniform) gets smaller as the [mutual information](mutual-information.llms.md#def-mutual-information) grows, so it still holds with $r$ in place of the mutual information.
 
@@ -421,7 +448,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > Let $W$ be a [random](https://morrison-lab.github.io/pds/notation.html#def-random) message sent with an $(M, n)$ [channel code](channel-capacity.llms.md#def-channel-code), over a [discrete memoryless channel](channel-capacity.llms.md#def-channel) with [capacity](channel-capacity.llms.md#def-channel-capacity) $C$. The [mutual information](mutual-information.llms.md#def-mutual-information) between the message and the $n$ outputs is at most $n$ times the capacity:
 >
-> $${\mathbb{I}\mathopen{}\left(W ; (Y_1, \ldots, Y_n)\right)\mathclose{}} \le n C. \tag{24}$$
+> $${\mathbb{I}\mathopen{}\left(W ; (Y_1, \ldots, Y_n)\right)\mathclose{}} \le n C. \tag{28}$$
 
 > **NOTE:**
 >
@@ -434,7 +461,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &= \sum_{j=1}^n{\mathbb{H}\mathopen{}\left(Y_j \mid Y_1, \ldots, Y_{j-1}\right)\mathclose{}} \\
 > &\le \sum_{j=1}^n{\mathbb{H}\mathopen{}\left(Y_j\right)\mathclose{}}.
 > \end{aligned}
-> \tag{25}$$
+> \tag{29}$$
 >
 > **The outputs given the message.** Given $W = w$, the inputs are the fixed codeword of $w$, so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a list of outputs is the product of the $p(y_j \mid x_j(w))$. The [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of the list is then the sum of the surprisals, and averaging over the outputs and the messages gives
 >
@@ -443,7 +470,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &= \sum_{j=1}^n{\mathbb{E}\mathopen{}\left[-\log_2 p(Y_j \mid X_j)\right]\mathclose{}} \\
 > &= \sum_{j=1}^n{\mathbb{H}\mathopen{}\left(Y_j \mid X_j\right)\mathclose{}}.
 > \end{aligned}
-> \tag{26}$$
+> \tag{30}$$
 >
 > **The difference.** Subtract the second from the first, with the [reduction formula for mutual information](mutual-information.llms.md#thm-mutual-information-reduction) on both sides:
 >
@@ -454,13 +481,13 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &= \sum_{j=1}^n{\mathbb{I}\mathopen{}\left(X_j ; Y_j\right)\mathclose{}} \\
 > &\le n C,
 > \end{aligned}
-> \tag{27}$$
+> \tag{31}$$
 >
 > because the [capacity](channel-capacity.llms.md#def-channel-capacity) is the largest mutual information between one input and its output.
 
 > **NOTE:**
 >
-> **Example 6 (Sending one digit twice)**  
+> **Example 9 (Sending one digit twice)**  
 >
 > Send a [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digit $W$ twice through the [binary symmetric channel](channel-capacity.llms.md#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$. The [capacity](channel-capacity.llms.md#def-channel-capacity) is about $0.531$ [bits](entropy.llms.md#def-bit) per use, so by [Lemma 3](#lem-information-through-a-channel) the two outputs carry at most about $1.062$ bits about the digit. They carry less, because the second copy partly repeats the first. Each output list has probability
 >
@@ -468,7 +495,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > \mathbb{P}(Y_1 = 0, Y_2 = 0) = \mathbb{P}(Y_1 = 1, Y_2 = 1) &= \frac{0.9^2 + 0.1^2}{2} = 0.41, \\
 > \mathbb{P}(Y_1 = 0, Y_2 = 1) = \mathbb{P}(Y_1 = 1, Y_2 = 0) &= 0.9 \cdot 0.1 = 0.09.
 > \end{aligned}
-> \tag{28}$$
+> \tag{32}$$
 >
 > The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the list is about $1.680$ bits. Given the digit, each output has entropy $h(0.1) \approx 0.469$ bits, so the [mutual information](mutual-information.llms.md#def-mutual-information) is about $1.680 - 2 \cdot 0.469 = 0.742$ bits.
 
@@ -478,13 +505,13 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > Let a [discrete memoryless channel](channel-capacity.llms.md#def-channel) have [capacity](channel-capacity.llms.md#def-channel-capacity) $C$, and let an $(M, n)$ [channel code](channel-capacity.llms.md#def-channel-code) for it have a positive [rate](channel-capacity.llms.md#def-code-rate) $R$. The larger the rate is, compared with the capacity, the larger the least possible [average probability of error](random-codes.llms.md#def-average-probability-of-error):
 >
-> $$\bar{\lambda} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{29}$$
+> $$\bar{\lambda} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{33}$$
 
 > **NOTE:**
 >
 > *Proof*. Let the message $W$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on the $M$ messages. Then the [average probability of error](random-codes.llms.md#def-average-probability-of-error) $\bar{\lambda}$ is the [error probability](#def-guess-error) of the decoder’s [guess](#def-guess) of $W$. The [rate](channel-capacity.llms.md#def-code-rate) of the [code](channel-capacity.llms.md#def-channel-code) is positive, so there are at least two messages. Their number comes from the rate:
 >
-> $$\log_2 M = nR. \tag{30}$$
+> $$\log_2 M = nR. \tag{34}$$
 >
 > Then
 >
@@ -494,13 +521,13 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &\ge 1 - \frac{nC + 1}{nR} && \text{(capacity per use)} \\
 > &= 1 - \frac{C}{R} - \frac{1}{nR}. && \text{(split the fraction)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{35}$$
 >
 > The first step is [Corollary 1](#cor-fano-uniform), and the second is [Lemma 3](#lem-information-through-a-channel).
 
 > **NOTE:**
 >
-> **Example 7 (The least error at each rate)**  
+> **Example 10 (The least error at each rate)**  
 >
 > Take the [binary symmetric channel](channel-capacity.llms.md#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$, whose [capacity](channel-capacity.llms.md#def-channel-capacity) is about $0.531$ [bits](entropy.llms.md#def-bit) per use. [Figure 3](#fig-codes-above-capacity) draws the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) of [Theorem 3](#thm-codes-above-capacity) against the [rate](channel-capacity.llms.md#def-code-rate), for [codes](channel-capacity.llms.md#def-channel-code) that use the channel $20$ and $1000$ times.
 >
@@ -536,11 +563,6 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >   col = c("#D55E00", "#0072B2"),
 >   legend = c("1000 uses", "20 uses")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -558,7 +580,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > Let $C$ be the [capacity](channel-capacity.llms.md#def-channel-capacity), and suppose that $R > C$. A [channel code](channel-capacity.llms.md#def-channel-code) with ${\mathopen{}\left\lceil 2^{nR}\right\rceil\mathclose{}}$ messages has a [rate](channel-capacity.llms.md#def-code-rate) of at least $R$, and the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) of [Theorem 3](#thm-codes-above-capacity) grows with the rate. The [maximal probability of error](channel-capacity.llms.md#def-maximal-probability-of-error) is at least the [average probability of error](random-codes.llms.md#def-average-probability-of-error), so
 >
-> $$\lambda^{(n)} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{32}$$
+> $$\lambda^{(n)} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{36}$$
 >
 > As $n$ grows, the right side tends to $1 - C / R$, which is positive. So $\lambda^{(n)}$ does not tend to $0$. [Codes](channel-capacity.llms.md#def-channel-code) whose maximal probability of error does tend to $0$ therefore have $R \le C$.
 
@@ -581,7 +603,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &\ge 1 - \frac{C}{2C} - \frac{1}{2nC} \\
 > &= \frac{1}{2} - \frac{1}{2nC}.
 > \end{aligned}
-> \tag{33}$$
+> \tag{37}$$
 >
 > As $n$ grows, the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) tends to $1/2$. A long [code](channel-capacity.llms.md#def-channel-code) at twice the [capacity](channel-capacity.llms.md#def-channel-capacity) is wrong at least about half of the time.
 

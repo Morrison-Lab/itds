@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:03:48 (PST)
+Last modified: 2026-12-23 16:31:44 (PST)
 
 A weather forecaster says that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of rain is $0.7$, and it rains. A score says how good such a [forecast](#def-probability-forecast) was. A [proper scoring rule](#def-proper-scoring-rule) gives the best average score to a forecaster who reports the true probabilities. For the [logarithmic score](#def-logarithmic-score), the average score of a wrong forecast is larger than the best average score by a [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). With extra knowledge, the best average score is smaller by a [mutual information](mutual-information.llms.md#def-mutual-information). The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score is a sum of parts, and one part is zero exactly when the forecast is [calibrated](#def-calibrated-forecast). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 
@@ -145,10 +145,20 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 
 > **NOTE:**
 >
+> **Example 6 (Saying 50 percent when rain is 70 percent likely)**  
+>
+> Rain comes with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.7$. A forecaster who says $0.7$ has [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score)
+>
+> $$0.7 \, (0.3^2 + 0.3^2) + 0.3 \, (0.7^2 + 0.7^2) = 0.42. \tag{7}$$
+>
+> A forecaster who says $0.5$ has the score $0.5^2 + 0.5^2 = 0.5$ on every day. The difference is $0.08$, which is $(0.5 - 0.7)^2 + (0.5 - 0.3)^2$, as [Theorem 1](#thm-brier-excess) says.
+
+> **NOTE:**
+>
 > **Theorem 2 (The logarithmic score is strictly proper)** Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. Then a [forecast](#def-probability-forecast) $q$ has a larger [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) than $p$ by the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from $p$:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathbb{S}_{q}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{p}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} = {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}.
-> \tag{7}$$
+> \tag{8}$$
 >
 > The logarithmic score is [strictly proper](#def-strictly-proper).
 
@@ -158,7 +168,7 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 
 > **NOTE:**
 >
-> **Example 6 (The best forecast for a person on the Titanic)** A person [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) in [Example 1](#exm-titanic-forecasts) survived with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.323$. [Figure 1](#fig-expected-scores) shows the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of every [forecast](#def-probability-forecast) for this person. The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) and the expected [logarithmic score](#def-logarithmic-score) are smallest at the forecast $0.323$. The expected loss of [Example 4](#exm-linear-score) is smallest at the forecast $0$.
+> **Example 7 (The best forecast for a person on the Titanic)** A person [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) in [Example 1](#exm-titanic-forecasts) survived with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.323$. [Figure 1](#fig-expected-scores) shows the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of every [forecast](#def-probability-forecast) for this person. The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) and the expected [logarithmic score](#def-logarithmic-score) are smallest at the forecast $0.323$. The expected loss of [Example 4](#exm-linear-score) is smallest at the forecast $0$.
 >
 > Show code
 >
@@ -198,11 +208,6 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 >   inset = c(0, -0.13),
 >   xpd = TRUE
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -215,7 +220,7 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > **Corollary 1 (The excess Brier score is at most the excess logarithmic score)** Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, and let $q$ be a [forecast](#def-probability-forecast). The excess [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) of $q$ is at most its excess expected [logarithmic score](#def-logarithmic-score):
 >
 > $$\sum_{k=1}^{K} {\mathopen{}\left({q\mathopen{}\left(k\right)\mathclose{}} - {p\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}^{2} \le {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}.
-> \tag{8}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
@@ -224,16 +229,16 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > $$\sum_{k=1}^{K} {\mathopen{}\left({q\mathopen{}\left(k\right)\mathclose{}} - {p\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}^{2}
 > \le {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} \sum_{k=1}^{K} \mathopen{}\left|{q\mathopen{}\left(k\right)\mathclose{}} - {p\mathopen{}\left(k\right)\mathclose{}}\right|\mathclose{}
 > = 2 {\mathopen{}\left({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\right)\mathclose{}}^{2}.
-> \tag{9}$$
+> \tag{10}$$
 >
 > [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker) then gives
 >
 > $$2 {\mathopen{}\left({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\right)\mathclose{}}^{2} \le {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}.
-> \tag{10}$$
+> \tag{11}$$
 
 > **NOTE:**
 >
-> **Example 7 (An exaggerated forecast of a coin toss)**  
+> **Example 8 (An exaggerated forecast of a coin toss)**  
 >
 > Suppose that $Y$ is $1$ or $2$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ each, and that a [forecast](#def-probability-forecast) has ${q\mathopen{}\left(1\right)\mathclose{}} = 0.9$ and ${q\mathopen{}\left(2\right)\mathclose{}} = 0.1$.
 >
@@ -249,7 +254,7 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > **Theorem 3 (Extra information lowers the best expected logarithmic score by the mutual information)** Let $X$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values, and let $Y$ have values in ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. Let $p$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $Y$, and let $p_{x}(k) = {{\Pr\mathopen{}\left(Y= k \mid X= x\right)\mathclose{}}}$ for each value $x$ of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). Compare the [forecast](#def-probability-forecast) $p$ with the forecast $p_{X}$, which uses $X$. Their [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic scores](#def-logarithmic-score) differ by the [mutual information](mutual-information.llms.md#def-mutual-information):
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathbb{S}_{p}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{p_{X}}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}.
-> \tag{11}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
@@ -259,10 +264,21 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 
 > **NOTE:**
 >
+> **Example 9 (A gauge that is right four times in five)**  
+>
+> Rain falls on half of all days. A gauge gives the right answer on $80\%$ of the rainy days and on $80\%$ of the dry ones.
+>
+> - A forecaster without the gauge says $0.5$ every day, and has [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) $1$ [bit](entropy.llms.md#def-bit).
+> - A forecaster with the gauge says $0.8$ or $0.2$, and has expected score $-0.8 \log_2 0.8 - 0.2 \log_2 0.2 \approx 0.722$ bits.
+>
+> By [Theorem 3](#thm-forecast-information), the difference, $0.278$ bits, is the [mutual information](mutual-information.llms.md#def-mutual-information) of the gauge and the weather.
+
+> **NOTE:**
+>
 > **Theorem 4 (Extra information lowers the best expected Brier score by a sum of variances)** In the setting of [Theorem 3](#thm-forecast-information), the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier scores](#def-brier-score) differ by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [forecast](#def-probability-forecast) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 >
 > $${\mathbb{E}\mathopen{}\left[{B\mathopen{}\left(p, Y\right)\mathclose{}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{B\mathopen{}\left(p_{X}, Y\right)\mathclose{}}\right]\mathclose{}} = \sum_{k=1}^{K} {\operatorname{Var}\mathopen{}\left(p_{X}(k)\right)\mathclose{}}.
-> \tag{12}$$
+> \tag{13}$$
 
 > **NOTE:**
 >
@@ -272,7 +288,7 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 
 > **NOTE:**
 >
-> **Example 8 (Knowing a passenger’s sex lowers both expected scores)**  
+> **Example 10 (Knowing a passenger’s sex lowers both expected scores)**  
 >
 > In [Example 1](#exm-titanic-forecasts), let $X$ be the person’s sex. The chunk computes the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) and [Brier score](#def-brier-score) of the two [forecasts](#def-probability-forecast) for a person [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
 >
@@ -318,13 +334,13 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > Let $Q$ be a [probability forecast](#def-probability-forecast) of $Y$ that depends on a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values. So $Q$ is a [random](https://morrison-lab.github.io/pds/notation.html#def-random) [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf). For each value $q$ that $Q$ takes with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), let
 >
 > $${{c_{q}}\mathopen{}\left(k\right)\mathclose{}} \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y= k \mid Q= q\right)\mathclose{}}}.
-> \tag{13}$$
+> \tag{14}$$
 >
 > The [forecast](#def-probability-forecast) is **calibrated** if ${c_{q}} = q$ for every such value $q$ ([Duchi 2026, chap. 15](#ref-duchi2026information)).
 
 > **NOTE:**
 >
-> **Example 9 (Two calibrated forecasts and one exaggerated forecast)**  
+> **Example 11 (Two calibrated forecasts and one exaggerated forecast)**  
 >
 > - Both [forecasts](#def-probability-forecast) in [Example 1](#exm-titanic-forecasts) are [calibrated](#def-calibrated-forecast). In each group of people with the same forecast, the forecast is the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) who survived.
 > - Suppose that a third forecaster says ${q\mathopen{}\left(1\right)\mathclose{}} = 0.9$ for a woman or girl and ${q\mathopen{}\left(1\right)\mathclose{}} = 0.1$ for a man or boy. Of the people with the forecast $0.9$, the proportion who survived is $0.732$. So the third forecast is not calibrated.
@@ -338,13 +354,13 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > Let $L$ be a [proper scoring rule](#def-proper-scoring-rule), and let $Q$ and ${c_{q}}$ be as in [Definition 6](#def-calibrated-forecast). The [forecast](#def-probability-forecast) ${c_{Q}}$ replaces each value of $Q$ by the true [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) given that value. The **calibration error** of $Q$ is the difference of the two [expected losses](https://morrison-lab.github.io/pds/loss-risk.html#def-risk):
 >
 > $${\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(Q, Y\right)\mathclose{}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{L\mathopen{}\left({c_{Q}}, Y\right)\mathclose{}}\right]\mathclose{}}.
-> \tag{14}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
-> **Example 10 (The calibration error of the exaggerated forecast)**  
+> **Example 12 (The calibration error of the exaggerated forecast)**  
 >
-> The third [forecast](#def-probability-forecast) $Q$ of [Example 9](#exm-calibrated-forecast) says $0.9$ for a woman or girl and $0.1$ for a man or boy. Then ${c_{Q}}$ is the second forecast of [Example 1](#exm-titanic-forecasts), with $0.732$ and $0.212$. The chunk builds on [Example 8](#exm-titanic-information) to compute the [calibration error](#def-calibration-error) for the [logarithmic score](#def-logarithmic-score) and for the [Brier score](#def-brier-score).
+> The third [forecast](#def-probability-forecast) $Q$ of [Example 11](#exm-calibrated-forecast) says $0.9$ for a woman or girl and $0.1$ for a man or boy. Then ${c_{Q}}$ is the second forecast of [Example 1](#exm-titanic-forecasts), with $0.732$ and $0.212$. The chunk builds on [Example 10](#exm-titanic-information) to compute the [calibration error](#def-calibration-error) for the [logarithmic score](#def-logarithmic-score) and for the [Brier score](#def-brier-score).
 >
 > Show code
 >
@@ -367,7 +383,7 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > **Theorem 5 (The expected logarithmic score separates information from calibration)** Let $Q$ be a [forecast](#def-probability-forecast) of $Y$ as in [Definition 6](#def-calibrated-forecast), and suppose that every value of $Q$ gives a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). Then
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathbb{S}_{Q}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{I}\mathopen{}\left(Q ; Y\right)\mathclose{}} + {\mathbb{E}\mathopen{}\left[{{D_{\mathrm{KL}}}\mathopen{}\left({c_{Q}} \,\Vert\, Q\right)\mathclose{}}\right]\mathclose{}}.
-> \tag{15}$$
+> \tag{16}$$
 >
 > The last term is the [calibration error](#def-calibration-error) of $Q$. That term is zero exactly when $Q$ is [calibrated](#def-calibrated-forecast).
 
@@ -376,7 +392,7 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > *Proof*. Given $Q= q$, the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $Y$ is ${c_{q}}$. By [Theorem 2](#thm-logarithmic-excess), the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score of $q$ is then larger than that of ${c_{q}}$ by ${{D_{\mathrm{KL}}}\mathopen{}\left({c_{q}} \,\Vert\, q\right)\mathclose{}}$. We average over $Q$:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathbb{S}_{Q}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{{c_{Q}}}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[{{D_{\mathrm{KL}}}\mathopen{}\left({c_{Q}} \,\Vert\, Q\right)\mathclose{}}\right]\mathclose{}}.
-> \tag{16}$$
+> \tag{17}$$
 >
 > By [Theorem 3](#thm-forecast-information) with $X= Q$, the first term on the right is ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{I}\mathopen{}\left(Q ; Y\right)\mathclose{}}$. [A divergence is zero only between equal distributions](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative).
 
@@ -389,7 +405,7 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > &= {\mathbb{E}\mathopen{}\left[{B\mathopen{}\left(p, Y\right)\mathclose{}}\right]\mathclose{}} - \sum_{k=1}^{K} {\operatorname{Var}\mathopen{}\left({{c_{Q}}\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}} \\
 > &\quad + \sum_{k=1}^{K} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{c_{Q}}\mathopen{}\left(k\right)\mathclose{}} - {Q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}.
 > \end{aligned}
-> \tag{17}$$
+> \tag{18}$$
 >
 > The last [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the [calibration error](#def-calibration-error) of $Q$. That sum is zero exactly when $Q$ is [calibrated](#def-calibrated-forecast).
 
@@ -398,7 +414,7 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > *Proof*. Given $Q= q$, the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $Y$ is ${c_{q}}$. By [Theorem 1](#thm-brier-excess), the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score of $q$ is then larger than that of ${c_{q}}$ by $\sum_{k=1}^{K} {\mathopen{}\left({{c_{q}}\mathopen{}\left(k\right)\mathclose{}} - {q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}^{2}$. We average over $Q$:
 >
 > $${\mathbb{E}\mathopen{}\left[{B\mathopen{}\left(Q, Y\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{B\mathopen{}\left({c_{Q}}, Y\right)\mathclose{}}\right]\mathclose{}} + \sum_{k=1}^{K} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{c_{Q}}\mathopen{}\left(k\right)\mathclose{}} - {Q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}.
-> \tag{18}$$
+> \tag{19}$$
 >
 > [Theorem 4](#thm-forecast-variance) with $X= Q$ gives the first term on the right.
 
@@ -410,17 +426,17 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{{c_{Q}}}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} &\le {\mathbb{E}\mathopen{}\left[{\mathbb{S}_{Q}\mathopen{}\left(Y\right)\mathclose{}}\right]\mathclose{}} \\
 > {\mathbb{E}\mathopen{}\left[{B\mathopen{}\left({c_{Q}}, Y\right)\mathclose{}}\right]\mathclose{}} &\le {\mathbb{E}\mathopen{}\left[{B\mathopen{}\left(Q, Y\right)\mathclose{}}\right]\mathclose{}}.
 > \end{aligned}
-> \tag{19}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
-> *Proof*. In [Equation 16](#eq-logarithmic-decomposition-proof) and [Equation 18](#eq-brier-decomposition-proof), the last term is not negative.
+> *Proof*. In [Equation 17](#eq-logarithmic-decomposition-proof) and [Equation 19](#eq-brier-decomposition-proof), the last term is not negative.
 
 > **NOTE:**
 >
-> **Example 11 (The exaggerated forecast is informative but not calibrated)**  
+> **Example 13 (The exaggerated forecast is informative but not calibrated)**  
 >
-> The chunk computes each part of [Equation 15](#eq-logarithmic-decomposition) and [Equation 17](#eq-brier-decomposition) for the [forecast](#def-probability-forecast) $Q$ of [Example 10](#exm-calibration-error). It uses the formulas in the two [theorems](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem), not differences of [expected losses](https://morrison-lab.github.io/pds/loss-risk.html#def-risk).
+> The chunk computes each part of [Equation 16](#eq-logarithmic-decomposition) and [Equation 18](#eq-brier-decomposition) for the [forecast](#def-probability-forecast) $Q$ of [Example 12](#exm-calibration-error). It uses the formulas in the two [theorems](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem), not differences of [expected losses](https://morrison-lab.github.io/pds/loss-risk.html#def-risk).
 >
 > Show code
 >
@@ -458,7 +474,7 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 >     #> calibration_error      0.0671 0.0318
 >     #> total                  0.5975 0.3784
 >
-> - In the output, `total` gives the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) and [Brier score](#def-brier-score) of $Q$ in [Example 10](#exm-calibration-error).
+> - In the output, `total` gives the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) and [Brier score](#def-brier-score) of $Q$ in [Example 12](#exm-calibration-error).
 > - For the logarithmic score and for the Brier score, `information` is larger than `calibration_error`. So $Q$ does better than the forecast $0.323$ for everyone.
 > - The [calibration error](#def-calibration-error) for the Brier score is at most the one for the logarithmic score, as [Corollary 1](#cor-brier-logarithmic) implies for each group.
 
@@ -470,22 +486,22 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 >
 > $${\mathbb{E}\mathopen{}\left[2 \sum_{g=1}^{G} \frac{{n_{g}}}{n} {\mathopen{}\left({{\bar{Y}}_{g}} - q_{g}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = \frac{2}{n} \sum_{g=1}^{G} q_{g} (1 - q_{g}).
-> \tag{20}$$
+> \tag{21}$$
 
 > **NOTE:**
 >
-> *Proof*. The [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) “survived” and “did not survive” give equal terms in [Equation 17](#eq-brier-decomposition), so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) has the factor $2$.
+> *Proof*. The [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) “survived” and “did not survive” give equal terms in [Equation 18](#eq-brier-decomposition), so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) has the factor $2$.
 >
 > The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of ${{\bar{Y}}_{g}}$ is $q_{g}$, so the mean of ${\mathopen{}\left({{\bar{Y}}_{g}} - q_{g}\right)\mathclose{}}^{2}$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of ${{\bar{Y}}_{g}}$. The number who survive in group $g$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of ${n_{g}}$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator). Each indicator has variance $q_{g} (1 - q_{g})$, and [the variance of the sum is the sum of the variances](https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-sum-indpt). So
 >
 > $${\operatorname{Var}\mathopen{}\left({{\bar{Y}}_{g}}\right)\mathclose{}} = \frac{{n_{g}} q_{g} (1 - q_{g})}{{n_{g}}^2} = \frac{q_{g} (1 - q_{g})}{{n_{g}}}.
-> \tag{21}$$
+> \tag{22}$$
 >
-> The factor ${n_{g}}$ in [Equation 20](#eq-calibration-plug-in) then cancels.
+> The factor ${n_{g}}$ in [Equation 21](#eq-calibration-plug-in) then cancels.
 
 > **NOTE:**
 >
-> **Example 12 (The mean estimated calibration error depends on the number of groups)**  
+> **Example 14 (The mean estimated calibration error depends on the number of groups)**  
 >
 > Suppose that $n= 1000$ people satisfy the assumptions of [Theorem 7](#thm-calibration-plug-in).
 >
@@ -509,7 +525,7 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > **Exercise 1 (The spherical score is proper)** The spherical score of a [forecast](#def-probability-forecast) $q$ for the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $y$ is
 >
 > $${L\mathopen{}\left(q, y\right)\mathclose{}} = -\frac{{q\mathopen{}\left(y\right)\mathclose{}}}{\sqrt{\sum_{k=1}^{K} {q\mathopen{}\left(k\right)\mathclose{}}^2}}.
-> \tag{22}$$
+> \tag{23}$$
 >
 > Show that the spherical score is a [proper scoring rule](#def-proper-scoring-rule).
 
@@ -520,21 +536,21 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$. The [Cauchy–Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz) says that
 >
 > $$\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}} {q\mathopen{}\left(k\right)\mathclose{}} \le \sqrt{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2} \, \sqrt{\sum_{k=1}^{K} {q\mathopen{}\left(k\right)\mathclose{}}^2}.
-> \tag{23}$$
+> \tag{24}$$
 >
 > We divide by the last [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) and change the sign:
 >
 > $${\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(q, Y\right)\mathclose{}}\right]\mathclose{}}
 > = -\frac{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}} {q\mathopen{}\left(k\right)\mathclose{}}}{\sqrt{\sum_{k=1}^{K} {q\mathopen{}\left(k\right)\mathclose{}}^2}}
 > \ge -\sqrt{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2}.
-> \tag{24}$$
+> \tag{25}$$
 >
 > The choice $q= p$ gives
 >
 > $${\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(p, Y\right)\mathclose{}}\right]\mathclose{}}
 > = -\frac{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2}{\sqrt{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2}}
 > = -\sqrt{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2},
-> \tag{25}$$
+> \tag{26}$$
 >
 > so no [forecast](#def-probability-forecast) has a smaller [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) than $p$ ([Duchi 2026](#ref-duchi2026information), example 14.2.4).
 

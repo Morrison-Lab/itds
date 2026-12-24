@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:03:48 (PST)
+Last modified: 2026-12-23 16:31:44 (PST)
 
 A [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) often has more [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) than a [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) needs. The [mutual information](mutual-information.llms.md#def-mutual-information) between some features and the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is the drop that they allow in the [best expected logarithmic score](proper-scoring-rules.llms.md#thm-forecast-information). So it compares sets of features before anyone chooses a model.
 
