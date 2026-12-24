@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 15:36:48 (PST)
+Last modified: 2026-12-23 16:03:48 (PST)
 
 [Source coding](source-coding.llms.md) shows that the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a source is the least average length of a [code](source-coding.llms.md#def-code) for it, up to one [bit](entropy.llms.md#def-bit). This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.
 
@@ -23,6 +23,12 @@ Last modified: 2026-12-23 15:36:48 (PST)
 > **NOTE:**
 >
 > **Definition 1 (Prefix code)** A [binary code](source-coding.llms.md#def-code) for a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ is a **prefix code**, also called a **prefix-free code** or an **instantaneous code**, if no codeword is the beginning of another codeword. Writing $c(x)$ for the codeword of the value $x$, the condition is that, for every two different values $x$ and $x'$, the string $c(x')$ does not start with the string $c(x)$.
+
+> **NOTE:**
+>
+> **Example 1 (Three codewords)**  
+>
+> The [code for three drinks](source-coding.llms.md#exm-code) has the [codewords](source-coding.llms.md#def-code) $0$, $10$, and $11$. It is a [prefix code](#def-prefix-code): the two longer codewords do not start with $0$, and neither of them is the beginning of the other. A decoder that has read $10$ knows at once that the drink is coffee.
 
 > **NOTE:**
 >
@@ -46,9 +52,19 @@ Last modified: 2026-12-23 15:36:48 (PST)
 
 > **NOTE:**
 >
+> **Example 2 (No room for a fourth drink)**  
+>
+> The [codewords](source-coding.llms.md#def-code) of [Example 1](#exm-prefix-code-drinks) have lengths $1$, $2$, and $2$:
+>
+> $$\frac{1}{2} + \frac{1}{4} + \frac{1}{4} = 1. \tag{3}$$
+>
+> The sum is already the largest that [Theorem 1](#thm-kraft-inequality) allows. A codeword for a fourth drink would push it over $1$. So a [prefix code](#def-prefix-code) for four drinks needs a longer codeword for at least one of the first three.
+
+> **NOTE:**
+>
 > **Theorem 2 (Prefix codes exist for lengths that satisfy Kraft’s inequality)** Let $\ell_1 \le \ell_2 \le \cdots \le \ell_n$ be [positive integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-positive-integer)s with
 >
-> $$\sum_{i=1}^{n} 2^{-\ell_i} \le 1. \tag{3}$$
+> $$\sum_{i=1}^{n} 2^{-\ell_i} \le 1. \tag{4}$$
 >
 > Then some [prefix code](#def-prefix-code) on $n$ values has [codeword length](source-coding.llms.md#def-code)s $\ell_1, \ldots, \ell_n$.
 
@@ -56,7 +72,7 @@ Last modified: 2026-12-23 15:36:48 (PST)
 >
 > *Proof*. For each $i$, let
 >
-> $$a_i = {s_{j < i}} 2^{-\ell_j}, \tag{4}$$
+> $$a_i = {s_{j < i}} 2^{-\ell_j}, \tag{5}$$
 >
 > so that $a_1 = 0$. Let the codeword $c_i$ be the $\ell_i$ [bits](entropy.llms.md#def-bit) that spell $N_i = 2^{\ell_i} a_i$ as a base-2 number, with zeros added at the front to reach $\ell_i$ digits.
 >
@@ -68,7 +84,7 @@ Last modified: 2026-12-23 15:36:48 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (A prefix code and a code that is not)**  
+> **Example 3 (A prefix code and a code that is not)**  
 >
 > Take four values with the [codeword length](source-coding.llms.md#def-code)s $(1, 2, 3, 3)$. The code $0, 10, 110, 111$ is a [prefix code](#def-prefix-code). The code $0, 01, 011, 111$ has the same lengths, but the codeword $01$ starts with the codeword $0$, so it is not a prefix code. The code below tests the definition on every pair of codewords, and adds up $2^{-\ell(x)}$ for each code, as in [Theorem 1](#thm-kraft-inequality).
 >
@@ -118,6 +134,17 @@ Last modified: 2026-12-23 15:36:48 (PST)
 
 > **NOTE:**
 >
+> **Example 4 (Two merges for three drinks)**  
+>
+> Tea, coffee, and cocoa have [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.7$, $0.2$, and $0.1$. The construction of a [Huffman code](#def-huffman-code) takes two steps:
+>
+> 1.  Coffee and cocoa carry the smallest numbers. Their new parent carries $0.2 + 0.1 = 0.3$.
+> 2.  The parent and tea are the two nodes left. The last node carries $0.3 + 0.7 = 1$.
+>
+> Label the edges to tea and to coffee $0$, and the edges to the parent and to cocoa $1$. The [codewords](source-coding.llms.md#def-code) are $0$ for tea, $10$ for coffee, and $11$ for cocoa, as in the [code for three drinks](source-coding.llms.md#exm-code).
+
+> **NOTE:**
+>
 > **Theorem 3 (Huffman codes are prefix codes)** Every [Huffman code](#def-huffman-code) is a [prefix code](#def-prefix-code).
 
 > **NOTE:**
@@ -128,7 +155,7 @@ Last modified: 2026-12-23 15:36:48 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (A Huffman code for a five-valued variable)** Let $X$ have five values with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (0.4, 0.2, 0.2, 0.1, 0.1)$. The code below carries out the construction of [Definition 2](#def-huffman-code), breaking ties in favor of the node listed first. It then computes the [expected length](source-coding.llms.md#def-expected-length) $L$ of the code, the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), and the sum ${s_{x}} 2^{-\ell(x)}$ of [Theorem 1](#thm-kraft-inequality).
+> **Example 5 (A Huffman code for a five-valued variable)** Let $X$ have five values with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (0.4, 0.2, 0.2, 0.1, 0.1)$. The code below carries out the construction of [Definition 2](#def-huffman-code), breaking ties in favor of the node listed first. It then computes the [expected length](source-coding.llms.md#def-expected-length) $L$ of the code, the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), and the sum ${s_{x}} 2^{-\ell(x)}$ of [Theorem 1](#thm-kraft-inequality).
 >
 > Show code
 >
@@ -227,11 +254,6 @@ Last modified: 2026-12-23 15:36:48 (PST)
 > )
 > text(x = leaf_x, y = leaf_y - 0.22, labels = codewords, font = 2)
 > text(x = leaf_x, y = leaf_y - 0.45, labels = paste("p =", p))
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -260,15 +282,15 @@ Last modified: 2026-12-23 15:36:48 (PST)
 >
 > Next, let $X'$ be the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that merges $x$ and $y$ into one value $z$ with $\mathbb{p}'\mathopen{}\left(z\right)\mathclose{} = {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{p}\mathopen{}\left(y\right)\mathclose{}}$ and keeps every other value and probability. Any prefix code for $X$ in which $x$ and $y$ are siblings turns into a prefix code for $X'$ by deleting the last bit of their common codeword to make the codeword of $z$. The two codes differ only in the lengths of $x$, $y$ and $z$, so their expected lengths satisfy
 >
-> $$L= L' + {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{p}\mathopen{}\left(y\right)\mathclose{}}. \tag{5}$$
+> $$L= L' + {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{p}\mathopen{}\left(y\right)\mathclose{}}. \tag{6}$$
 >
 > The Huffman code for $X$ is built from a Huffman code for $X'$ by replacing the codeword of $z$ with two codewords, one that ends in $0$ and one that ends in $1$. By the induction hypothesis, a Huffman code for $X'$ has the least expected length $L'$ among prefix codes for $X'$. So no prefix code for $X$ in which $x$ and $y$ are siblings has an expected length below that of the Huffman code for $X$. By the first part, some prefix code with the least expected length has $x$ and $y$ as siblings, so the Huffman code has the least expected length among all prefix codes.
 
 > **NOTE:**
 >
-> **Example 3 (Three prefix codes for one source)**  
+> **Example 6 (Three prefix codes for one source)**  
 >
-> Take the source of [Example 2](#exm-huffman-code), with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(0.4, 0.2, 0.2, 0.1, 0.1)$. Its [Huffman code](#def-huffman-code) has the [codeword length](source-coding.llms.md#def-code)s $(2, 2, 2, 3, 3)$. A fixed-length code gives every value three [bit](entropy.llms.md#def-bit)s. Giving each value $x$ the length ${\mathopen{}\left\lceil-\log_2 {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\rceil\mathclose{}}$ is a third choice of lengths. All three choices satisfy the sum in [Theorem 1](#thm-kraft-inequality), so [Theorem 2](#thm-kraft-converse) gives a [prefix code](#def-prefix-code) for each. The code below computes their [expected length](source-coding.llms.md#def-expected-length)s.
+> Take the source of [Example 5](#exm-huffman-code), with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(0.4, 0.2, 0.2, 0.1, 0.1)$. Its [Huffman code](#def-huffman-code) has the [codeword length](source-coding.llms.md#def-code)s $(2, 2, 2, 3, 3)$. A fixed-length code gives every value three [bit](entropy.llms.md#def-bit)s. Giving each value $x$ the length ${\mathopen{}\left\lceil-\log_2 {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\rceil\mathclose{}}$ is a third choice of lengths. All three choices satisfy the sum in [Theorem 1](#thm-kraft-inequality), so [Theorem 2](#thm-kraft-converse) gives a [prefix code](#def-prefix-code) for each. The code below computes their [expected length](source-coding.llms.md#def-expected-length)s.
 >
 > Show code
 >
@@ -291,7 +313,7 @@ Last modified: 2026-12-23 15:36:48 (PST)
 >
 > **Theorem 5 (A Huffman code is within one bit of the entropy)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes $n \ge 2$ values, each with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} > 0$. Then a [Huffman code](#def-huffman-code) for $X$ has [expected length](source-coding.llms.md#def-expected-length) $L$ with
 >
-> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le L< {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 1, \tag{6}$$
+> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le L< {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 1, \tag{7}$$
 >
 > where ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 
@@ -305,9 +327,9 @@ Last modified: 2026-12-23 15:36:48 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (The bound for the Huffman code of the earlier example)**  
+> **Example 7 (The bound for the Huffman code of the earlier example)**  
 >
-> The [Huffman code](#def-huffman-code) of [Example 2](#exm-huffman-code) has the [codeword length](source-coding.llms.md#def-code)s $(2, 2, 2, 3, 3)$ for the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(0.4, 0.2, 0.2, 0.1, 0.1)$. The chunk computes its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [expected length](source-coding.llms.md#def-expected-length).
+> The [Huffman code](#def-huffman-code) of [Example 5](#exm-huffman-code) has the [codeword length](source-coding.llms.md#def-code)s $(2, 2, 2, 3, 3)$ for the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $(0.4, 0.2, 0.2, 0.1, 0.1)$. The chunk computes its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [expected length](source-coding.llms.md#def-expected-length).
 >
 > Show code
 >
@@ -331,7 +353,7 @@ Last modified: 2026-12-23 15:36:48 (PST)
 >
 > *Solution 1*. No [prefix code](#def-prefix-code) has these lengths. By [Theorem 1](#thm-kraft-inequality) the sum below would have to be at most $1$, and it is not:
 >
-> $$\tfrac{1}{2} + \tfrac{1}{4} + \tfrac{1}{4} + \tfrac{1}{8} = \tfrac{9}{8} > 1. \tag{7}$$
+> $$\tfrac{1}{2} + \tfrac{1}{4} + \tfrac{1}{4} + \tfrac{1}{8} = \tfrac{9}{8} > 1. \tag{8}$$
 
 > **NOTE:**
 >
@@ -349,7 +371,7 @@ Last modified: 2026-12-23 15:36:48 (PST)
 >
 > The value with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ joins in the last step only, so its codeword has one digit. The value with probability $0.25$ joins in the last two steps, so its codeword has two digits, and the other two values join in all three. One [Huffman code](#def-huffman-code) is $0$, $10$, $110$, $111$. Its [expected length](source-coding.llms.md#def-expected-length) in [bits](entropy.llms.md#def-bit) is
 >
-> $$0.5 \cdot 1 + 0.25 \cdot 2 + 0.15 \cdot 3 + 0.1 \cdot 3 = 1.75. \tag{8}$$
+> $$0.5 \cdot 1 + 0.25 \cdot 2 + 0.15 \cdot 3 + 0.1 \cdot 3 = 1.75. \tag{9}$$
 >
 > The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is about $1.743$ bits, so the [code](source-coding.llms.md#def-code) is within one bit of it, as [Theorem 5](#thm-huffman-entropy-bound) promises.
 
@@ -370,7 +392,7 @@ Last modified: 2026-12-23 15:36:48 (PST)
 >
 > The [Huffman code](#def-huffman-code) merges the pair of tails with one of the $0.09$ pairs, then the result with the other, and then with the pair of heads. The codewords have lengths $1$, $2$, $3$, and $3$, so the [expected length](source-coding.llms.md#def-expected-length) is
 >
-> $$0.81 \cdot 1 + 0.09 \cdot 2 + 0.09 \cdot 3 + 0.01 \cdot 3 = 1.29 \tag{9}$$
+> $$0.81 \cdot 1 + 0.09 \cdot 2 + 0.09 \cdot 3 + 0.01 \cdot 3 = 1.29 \tag{10}$$
 >
 > [bits](entropy.llms.md#def-bit) per pair, which is $0.645$ bits per flip.
 >

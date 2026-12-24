@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 15:36:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:03:48 (PST)</p>
 </section><section class="slide level2"><p>A cipher hides a message from an eavesdropper who sees only the ciphertext. <a href="./mutual-information.html#def-mutual-information">Mutual information</a> says exactly how much the ciphertext can reveal, and so how much key a cipher needs.</p>
 </section><section id="sec-perfect-secrecy" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Perfect secrecy</h2>
@@ -396,7 +396,7 @@
 </details>
 </div>
 <p>The message has <span class="math inline">\(1.846\)</span> <a href="./entropy.html#def-bit">bits</a> of entropy, and the key has <span class="math inline">\(2\)</span> bits, so the key’s entropy is at least the message’s, as <a href="#/thm-perfect-secrecy-key-entropy" class="quarto-xref">Theorem&nbsp;1</a> requires. A key with fewer than <span class="math inline">\(1.846\)</span> bits of entropy could not give this message <a href="#/def-perfect-secrecy">perfect secrecy</a>.</p>
-<p><a href="#/fig-perfect-secrecy-key-entropy" class="quarto-xref">Figure&nbsp;1</a> shows what an eavesdropper learns from the ciphertext <span class="math inline">\(0\)</span> with two keys. The short key is one fair binary digit, used for both digits of the message.</p>
+<p><a href="#/fig-perfect-secrecy-key-entropy" class="quarto-xref">Figure&nbsp;1</a> shows what an eavesdropper learns from the ciphertext <span class="math inline">\(0\)</span> with two different keys. The first is the two-digit key of <a href="#/exm-perfect-secrecy" class="quarto-xref">Example&nbsp;1</a>. The second is one fair binary digit, used for both digits of the message.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>after_ciphertext <span class="ot">&lt;-</span> <span class="cf">function</span>(keys) {</span>
 <span id="cb3-2"><a aria-label="2"></a>  could_send <span class="ot">&lt;-</span> <span class="fu">vapply</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>, <span class="cf">function</span>(m) <span class="fu">mean</span>(<span class="fu">bitwXor</span>(m, keys) <span class="sc">==</span> <span class="dv">0</span>), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
 <span id="cb3-3"><a aria-label="3"></a>  joint_prob <span class="ot">&lt;-</span> prior <span class="sc">*</span> could_send</span>
@@ -440,7 +440,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/probability-basic
 </div>
 </figure>
 </div>
-<p>With the short key, two of the messages can no longer be the one that was sent.</p>
+<p>With the one-digit key, the messages 1 and 2 are ruled out.</p>
 </div>
 </section><section class="slide level2"><div id="rem-perfect-secrecy-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Source of the definition and the theorem). </span><a href="#/def-perfect-secrecy">Perfect secrecy</a> and the <a href="#/thm-perfect-secrecy-key-entropy">theorem on the key</a> are from <span class="citation" data-cites="shannon1949communication">(<a href="#/references" role="doc-biblioref" onclick="">Shannon 1949</a>)</span>. The proof above uses only the <a href="./entropy.html#thm-entropy-chain-rule">chain rule</a> and <a href="./mutual-information.html#cor-conditioning-reduces-entropy">conditioning reduces entropy</a>, both of which are results about <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>.</p>

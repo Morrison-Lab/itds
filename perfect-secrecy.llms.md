@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 15:36:48 (PST)
+Last modified: 2026-12-23 16:03:48 (PST)
 
 A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mutual information](mutual-information.llms.md#def-mutual-information) says exactly how much the ciphertext can reveal, and so how much key a cipher needs.
 
@@ -102,7 +102,7 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 >
 > The message has $1.846$ [bits](entropy.llms.md#def-bit) of entropy, and the key has $2$ bits, so the key’s entropy is at least the message’s, as [Theorem 1](#thm-perfect-secrecy-key-entropy) requires. A key with fewer than $1.846$ bits of entropy could not give this message [perfect secrecy](#def-perfect-secrecy).
 >
-> [Figure 1](#fig-perfect-secrecy-key-entropy) shows what an eavesdropper learns from the ciphertext $0$ with two keys. The short key is one fair binary digit, used for both digits of the message.
+> [Figure 1](#fig-perfect-secrecy-key-entropy) shows what an eavesdropper learns from the ciphertext $0$ with two different keys. The first is the two-digit key of [Example 1](#exm-perfect-secrecy). The second is one fair binary digit, used for both digits of the message.
 >
 > Show code
 >
@@ -141,7 +141,7 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 >
 > Figure 1: The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each message before and after the ciphertext $0$ is seen.
 >
-> With the short key, two of the messages can no longer be the one that was sent.
+> With the one-digit key, the messages 1 and 2 are ruled out.
 
 > **NOTE:**
 >

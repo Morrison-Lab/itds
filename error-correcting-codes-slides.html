@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 15:36:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:03:48 (PST)</p>
 </section><section class="slide level2"><p>An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and <a href="#/def-reed-solomon-code">Reed–Solomon codes</a>, and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.</p>
 </section><section id="sec-codes-and-distance" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Codes and distance</h2>
@@ -341,9 +341,101 @@
 <div id="def-block-code" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Block code)</strong></span> Let <span class="math inline">\(\Sigma\)</span> be a finite alphabet with <span class="math inline">\(q \ge 2\)</span> symbols, and let <span class="math inline">\(k \le n\)</span> be <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-positive-integer">positive integers</a>. A <strong>block code</strong> with message length <span class="math inline">\(k\)</span> and block length <span class="math inline">\(n\)</span> is a one-to-one map <span class="math inline">\(E : \Sigma^k \to \Sigma^n\)</span>. Its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-image">image</a> <span class="math inline">\(C = {\mathopen{}\left\{E(m) : m \in \Sigma^k\right\}\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> of <em>codewords</em>. As the encoder of a <span class="math inline">\((q^k, n)\)</span> <a href="./channel-capacity.html#def-channel-code">channel code</a> for a <a href="./channel-capacity.html#def-channel">discrete memoryless channel</a> whose <a href="./channel-capacity.html#def-channel">input</a> alphabet is <span class="math inline">\(\Sigma\)</span>, it has <a href="./channel-capacity.html#def-code-rate">rate</a> <span class="math inline">\(k \log_2(q) / n\)</span> <a href="./entropy.html#def-bit">bits</a> per channel use, which is <span class="math inline">\(k / n\)</span> when <span class="math inline">\(q = 2\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-block-code" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Sending each digit twice)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is a table -->
+<p>Send each of two binary digits twice, as in <a href="#/tbl-block-code" class="quarto-xref">Table&nbsp;1</a>.</p>
+<div id="tbl-block-code" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-block-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The four messages and their <a href="#/def-block-code">codewords</a>.
+</figcaption><div aria-describedby="tbl-block-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Message</th>
+<th style="text-align: left;"><a href="#/def-block-code">Codeword</a></th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">00</td>
+<td style="text-align: left;">0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">0011</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">1100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">1111</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The <a href="#/def-block-code">block code</a> has message length <span class="math inline">\(2\)</span> and <a href="#/def-block-code">block length</a> <span class="math inline">\(4\)</span>, so its <a href="./channel-capacity.html#def-code-rate">rate</a> is <span class="math inline">\(2/4 = 1/2\)</span>.</p>
+</div>
 </section><section class="slide level2"><div id="def-hamming-distance" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Hamming distance and minimum distance)</strong></span> The <strong>Hamming distance</strong> <span class="math inline">\({\Delta\mathopen{}\left(x, y\right)\mathclose{}}\)</span> between two strings <span class="math inline">\(x, y \in \Sigma^n\)</span> is the number of positions <span class="math inline">\(i\)</span> with <span class="math inline">\(x_i \ne y_i\)</span>. The <strong>minimum distance</strong> of a <a href="#/def-block-code">block code</a> with codewords <span class="math inline">\(C\)</span> is</p>
 <p><span id="eq-hamming-distance"><span class="math display">\[d \stackrel{\text{def}}{=}\min {\mathopen{}\left\{{\Delta\mathopen{}\left(c, c'\right)\mathclose{}} : c, c' \in C, \ c \ne c'\right\}\mathclose{}}. \tag{1}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-hamming-distance" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Distances between four codewords)</strong></span> In <a href="#/exm-block-code" class="quarto-xref">Example&nbsp;1</a>, the <a href="#/def-block-code">codewords</a> <span class="math inline">\(0011\)</span> and <span class="math inline">\(1100\)</span> differ in every position, so their <a href="#/def-hamming-distance">Hamming distance</a> is <span class="math inline">\(4\)</span>. The codewords <span class="math inline">\(0000\)</span> and <span class="math inline">\(0011\)</span> differ in two positions. <a href="#/fig-hamming-distance" class="quarto-xref">Figure&nbsp;1</a> draws all six <a href="#/def-hamming-distance">distances</a>. The smallest is <span class="math inline">\(2\)</span>, so the <a href="#/def-hamming-distance">minimum distance</a> is <span class="math inline">\(2\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>corners <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-2"><a aria-label="2"></a>  <span class="at">word =</span> <span class="fu">c</span>(<span class="st">"0000"</span>, <span class="st">"0011"</span>, <span class="st">"1111"</span>, <span class="st">"1100"</span>),</span>
+<span id="cb1-3"><a aria-label="3"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>),</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb1-5"><a aria-label="5"></a>)</span>
+<span id="cb1-6"><a aria-label="6"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb1-7"><a aria-label="7"></a><span class="fu">plot</span>(</span>
+<span id="cb1-8"><a aria-label="8"></a>  <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-9"><a aria-label="9"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.6</span>, <span class="fl">1.6</span>),</span>
+<span id="cb1-10"><a aria-label="10"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.15</span>, <span class="fl">1.15</span>),</span>
+<span id="cb1-11"><a aria-label="11"></a>  <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-12"><a aria-label="12"></a>  <span class="at">ann =</span> <span class="cn">FALSE</span></span>
+<span id="cb1-13"><a aria-label="13"></a>)</span>
+<span id="cb1-14"><a aria-label="14"></a><span class="fu">polygon</span>(<span class="at">x =</span> corners<span class="sc">$</span>x, <span class="at">y =</span> corners<span class="sc">$</span>y, <span class="at">lwd =</span> <span class="fl">2.5</span>, <span class="at">border =</span> <span class="st">"#0072B2"</span>)</span>
+<span id="cb1-15"><a aria-label="15"></a><span class="fu">segments</span>(</span>
+<span id="cb1-16"><a aria-label="16"></a>  <span class="at">x0 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>),</span>
+<span id="cb1-17"><a aria-label="17"></a>  <span class="at">y0 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb1-18"><a aria-label="18"></a>  <span class="at">x1 =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>),</span>
+<span id="cb1-19"><a aria-label="19"></a>  <span class="at">y1 =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>),</span>
+<span id="cb1-20"><a aria-label="20"></a>  <span class="at">lty =</span> <span class="dv">2</span>,</span>
+<span id="cb1-21"><a aria-label="21"></a>  <span class="at">lwd =</span> <span class="fl">2.5</span>,</span>
+<span id="cb1-22"><a aria-label="22"></a>  <span class="at">col =</span> <span class="st">"#D55E00"</span></span>
+<span id="cb1-23"><a aria-label="23"></a>)</span>
+<span id="cb1-24"><a aria-label="24"></a><span class="fu">points</span>(<span class="at">x =</span> corners<span class="sc">$</span>x, <span class="at">y =</span> corners<span class="sc">$</span>y, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">1.6</span>)</span>
+<span id="cb1-25"><a aria-label="25"></a><span class="fu">text</span>(</span>
+<span id="cb1-26"><a aria-label="26"></a>  <span class="at">x =</span> corners<span class="sc">$</span>x,</span>
+<span id="cb1-27"><a aria-label="27"></a>  <span class="at">y =</span> corners<span class="sc">$</span>y,</span>
+<span id="cb1-28"><a aria-label="28"></a>  <span class="at">labels =</span> corners<span class="sc">$</span>word,</span>
+<span id="cb1-29"><a aria-label="29"></a>  <span class="at">pos =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>),</span>
+<span id="cb1-30"><a aria-label="30"></a>  <span class="at">offset =</span> <span class="fl">0.8</span>,</span>
+<span id="cb1-31"><a aria-label="31"></a>  <span class="at">font =</span> <span class="dv">2</span></span>
+<span id="cb1-32"><a aria-label="32"></a>)</span>
+<span id="cb1-33"><a aria-label="33"></a>side_x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">1.04</span>, <span class="fl">0.5</span>, <span class="sc">-</span><span class="fl">0.04</span>)</span>
+<span id="cb1-34"><a aria-label="34"></a>side_y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.06</span>, <span class="fl">0.5</span>, <span class="fl">1.06</span>, <span class="fl">0.5</span>)</span>
+<span id="cb1-35"><a aria-label="35"></a><span class="fu">text</span>(<span class="at">x =</span> side_x, <span class="at">y =</span> side_y, <span class="at">labels =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#0072B2"</span>)</span>
+<span id="cb1-36"><a aria-label="36"></a><span class="fu">text</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="fl">0.3</span>, <span class="fl">0.3</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">0.22</span>, <span class="fl">0.78</span>), <span class="at">labels =</span> <span class="dv">4</span>, <span class="at">col =</span> <span class="st">"#B34700"</span>)</span>
+<span id="cb1-37"><a aria-label="37"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-hamming-distance" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hamming-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The <a href="#/def-hamming-distance">Hamming distance</a> between each two of the four <a href="#/def-block-code">codewords</a>.
+</figcaption><div aria-describedby="fig-hamming-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="error-correcting-codes_files/figure-html/hamming-distance-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The Hamming distance between each two of the four codewords."><img data-src="error-correcting-codes_files/figure-html/hamming-distance-figure-1.svg" alt="Square with one of the codewords 0000, 0011, 1111 and 1100 at each corner. Each of the four sides is labeled 2, and each of the two dashed diagonals is labeled 4." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2 scrollable"><div id="thm-distance-corrects-errors" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Minimum distance sets how many errors a code handles)</strong></span> Let a <a href="#/def-block-code">block code</a> have <a href="#/def-hamming-distance">minimum distance</a> <span class="math inline">\(d\)</span>, and let <span class="math inline">\(y\)</span> be a codeword <span class="math inline">\(c\)</span> with some of its symbols changed.</p>
@@ -365,7 +457,7 @@
 <p>where <span class="math inline">\(d - t \ge t + 1\)</span> because <span class="math inline">\(2t \le d - 1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-repetition-code-distance" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The repetition code corrects one error)</strong></span> The repetition code sends each <a href="./entropy.html#def-bit">bit</a> three times: <span class="math inline">\(E(0) = 000\)</span> and <span class="math inline">\(E(1) = 111\)</span>. Its <a href="#/def-hamming-distance">minimum distance</a> is <span class="math inline">\(d = 3\)</span>, so by <a href="#/thm-distance-corrects-errors" class="quarto-xref">Theorem&nbsp;1</a> it corrects <span class="math inline">\(t = 1\)</span> error: a received <span class="math inline">\(010\)</span> decodes to <span class="math inline">\(000\)</span>, the codeword it is nearest to. The price is the <a href="./channel-capacity.html#def-code-rate">rate</a>, <span class="math inline">\(R = 1/3\)</span>. <span class="citation" data-cites="mackay2003information">MacKay (<a href="#/references" role="doc-biblioref" onclick="">2003, chap. 1</a>)</span> calls this code <span class="math inline">\(R_3\)</span>, and the <a href="./channel-capacity.html#exm-repetition-code">channel capacity page</a> finds its error <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> on a noisy channel.</p>
+<p><span class="theorem-title"><strong>Example 3 (The repetition code corrects one error)</strong></span> The repetition code sends each <a href="./entropy.html#def-bit">bit</a> three times: <span class="math inline">\(E(0) = 000\)</span> and <span class="math inline">\(E(1) = 111\)</span>. Its <a href="#/def-hamming-distance">minimum distance</a> is <span class="math inline">\(d = 3\)</span>, so by <a href="#/thm-distance-corrects-errors" class="quarto-xref">Theorem&nbsp;1</a> it corrects <span class="math inline">\(t = 1\)</span> error: a received <span class="math inline">\(010\)</span> decodes to <span class="math inline">\(000\)</span>, the codeword it is nearest to. The price is the <a href="./channel-capacity.html#def-code-rate">rate</a>, <span class="math inline">\(R = 1/3\)</span>. <span class="citation" data-cites="mackay2003information">MacKay (<a href="#/references" role="doc-biblioref" onclick="">2003, chap. 1</a>)</span> calls this code <span class="math inline">\(R_3\)</span>, and the <a href="./channel-capacity.html#exm-repetition-code">channel capacity page</a> finds its error <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> on a noisy channel.</p>
 </div>
 </section><section class="slide level2"><div id="rem-shannon-vs-hamming" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Random errors and worst-case errors). </span><a href="./source-coding.html">Source coding</a> removes redundancy from a message; error-correcting codes add redundancy back, in a controlled way, so that the receiver can undo changes to the message. <span class="citation" data-cites="shannon1948mathematical">Shannon (<a href="#/references" role="doc-biblioref" onclick="">1948</a>)</span> modeled those changes by chance and found that a code can make the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of a decoding mistake as small as wanted at every <a href="#/def-code-rate">rate</a> below the <a href="./channel-capacity.html#def-channel-capacity">channel capacity</a>, and at no rate above it. The codes on this page instead guard against any pattern of up to <span class="math inline">\(t\)</span> changed symbols, however they arise, which is the model complexity theory uses.</p>
@@ -385,7 +477,7 @@
 <p><span class="proof-title"><em>Remark 2</em> (The minimum distance of a linear code is its smallest nonzero weight). </span>For codewords <span class="math inline">\(c \ne c'\)</span> of a <a href="#/def-linear-code">linear code</a>, <span class="math inline">\({\Delta\mathopen{}\left(c, c'\right)\mathclose{}}\)</span> is the <a href="#/def-weight">weight</a> of <span class="math inline">\(c - c'\)</span>, which is itself a nonzero codeword. So the <a href="#/def-hamming-distance">minimum distance</a> is the smallest weight of a nonzero codeword.</p>
 </div>
 </section><section class="slide level2"><div id="exm-hamming-code" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The (7,4) Hamming code)</strong></span> Let <span class="math inline">\(H\)</span> be the <span class="math inline">\(3 \times 7\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix">matrix</a> with entries 0 and 1, whose <span class="math inline">\(j\)</span>th column is the number <span class="math inline">\(j\)</span> written in base 2, most significant digit on top:</p>
+<p><span class="theorem-title"><strong>Example 4 (The (7,4) Hamming code)</strong></span> Let <span class="math inline">\(H\)</span> be the <span class="math inline">\(3 \times 7\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix">matrix</a> with entries 0 and 1, whose <span class="math inline">\(j\)</span>th column is the number <span class="math inline">\(j\)</span> written in base 2, most significant digit on top:</p>
 <p><span id="eq-hamming-code"><span class="math display">\[
 H = \begin{pmatrix}
 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 &amp; 1 &amp; 1 \\
@@ -403,70 +495,70 @@ H = \begin{pmatrix}
 <p>So the <a href="./channel-capacity.html#def-channel-code">code</a> is a <span class="math inline">\({\mathopen{}\left[7, 4, 3\right]\mathclose{}}_{2}\)</span> code. It corrects one error, like the <a href="#/exm-repetition-code-distance">repetition code</a>, at <a href="./channel-capacity.html#def-code-rate">rate</a> <span class="math inline">\(4/7\)</span> instead of <span class="math inline">\(1/3\)</span>.</p>
 <p>Decoding is direct. Suppose that the codeword <span class="math inline">\(c\)</span> arrives with an error in position <span class="math inline">\(j\)</span>. Let <span class="math inline">\(e_j\)</span> be the word with a 1 in position <span class="math inline">\(j\)</span> only. The received word is <span class="math inline">\(y = c + e_j\)</span>, and its product with the parity-check matrix is</p>
 <p><span id="eq-hamming-code-2"><span class="math display">\[H y = H c + H e_j = 0 + (\text{column } j \text{ of } H), \tag{5}\]</span></span></p>
-<p>which is <span class="math inline">\(j\)</span> in base 2. For example, if <span class="math inline">\(c = 0101010\)</span> arrives as <span class="math inline">\(y = 0101110\)</span>, then <span class="math inline">\(H y = (1, 0, 1)\)</span>, which is 5 in base 2, so the decoder flips position 5. <a href="#/fig-hamming-code" class="quarto-xref">Figure&nbsp;1</a> shows the two parity checks that fail.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># parity checks of the received word 0101110</span></span>
-<span id="cb1-2"><a aria-label="2"></a>positions <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">7</span></span>
-<span id="cb1-3"><a aria-label="3"></a>place_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>)</span>
-<span id="cb1-4"><a aria-label="4"></a>received <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
-<span id="cb1-5"><a aria-label="5"></a>parity_check <span class="ot">&lt;-</span> <span class="fu">outer</span>(</span>
-<span id="cb1-6"><a aria-label="6"></a>  <span class="at">X =</span> place_values,</span>
-<span id="cb1-7"><a aria-label="7"></a>  <span class="at">Y =</span> positions,</span>
-<span id="cb1-8"><a aria-label="8"></a>  <span class="at">FUN =</span> <span class="cf">function</span>(place, position) (position <span class="sc">%/%</span> place) <span class="sc">%%</span> <span class="dv">2</span></span>
-<span id="cb1-9"><a aria-label="9"></a>)</span>
-<span id="cb1-10"><a aria-label="10"></a>syndrome <span class="ot">&lt;-</span> (parity_check <span class="sc">%*%</span> received) <span class="sc">%%</span> <span class="dv">2</span></span>
-<span id="cb1-11"><a aria-label="11"></a>error_position <span class="ot">&lt;-</span> <span class="fu">sum</span>(place_values <span class="sc">*</span> syndrome)</span>
-<span id="cb1-12"><a aria-label="12"></a>cells <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">row =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">column =</span> positions)</span>
-<span id="cb1-13"><a aria-label="13"></a>cells<span class="sc">$</span>entry <span class="ot">&lt;-</span> parity_check[<span class="fu">cbind</span>(cells<span class="sc">$</span>row, cells<span class="sc">$</span>column)]</span>
-<span id="cb1-14"><a aria-label="14"></a>cells<span class="sc">$</span>height <span class="ot">&lt;-</span> <span class="dv">4</span> <span class="sc">-</span> cells<span class="sc">$</span>row</span>
-<span id="cb1-15"><a aria-label="15"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>))</span>
-<span id="cb1-16"><a aria-label="16"></a><span class="fu">plot</span>(</span>
-<span id="cb1-17"><a aria-label="17"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.6</span>, <span class="fl">9.2</span>),</span>
-<span id="cb1-18"><a aria-label="18"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.6</span>, <span class="dv">4</span>),</span>
-<span id="cb1-19"><a aria-label="19"></a>  <span class="at">type =</span> <span class="st">"n"</span>,</span>
-<span id="cb1-20"><a aria-label="20"></a>  <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb1-21"><a aria-label="21"></a>  <span class="at">xlab =</span> <span class="st">""</span>,</span>
-<span id="cb1-22"><a aria-label="22"></a>  <span class="at">ylab =</span> <span class="st">""</span></span>
-<span id="cb1-23"><a aria-label="23"></a>)</span>
-<span id="cb1-24"><a aria-label="24"></a><span class="fu">rect</span>(</span>
-<span id="cb1-25"><a aria-label="25"></a>  <span class="at">xleft =</span> cells<span class="sc">$</span>column <span class="sc">-</span> <span class="fl">0.5</span>,</span>
-<span id="cb1-26"><a aria-label="26"></a>  <span class="at">ybottom =</span> cells<span class="sc">$</span>height <span class="sc">-</span> <span class="fl">0.5</span>,</span>
-<span id="cb1-27"><a aria-label="27"></a>  <span class="at">xright =</span> cells<span class="sc">$</span>column <span class="sc">+</span> <span class="fl">0.5</span>,</span>
-<span id="cb1-28"><a aria-label="28"></a>  <span class="at">ytop =</span> cells<span class="sc">$</span>height <span class="sc">+</span> <span class="fl">0.5</span>,</span>
-<span id="cb1-29"><a aria-label="29"></a>  <span class="at">col =</span> <span class="fu">ifelse</span>(cells<span class="sc">$</span>entry <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"#0072B2"</span>, <span class="st">"white"</span>),</span>
-<span id="cb1-30"><a aria-label="30"></a>  <span class="at">border =</span> <span class="st">"gray60"</span></span>
-<span id="cb1-31"><a aria-label="31"></a>)</span>
-<span id="cb1-32"><a aria-label="32"></a><span class="fu">text</span>(</span>
-<span id="cb1-33"><a aria-label="33"></a>  <span class="at">x =</span> cells<span class="sc">$</span>column,</span>
-<span id="cb1-34"><a aria-label="34"></a>  <span class="at">y =</span> cells<span class="sc">$</span>height,</span>
-<span id="cb1-35"><a aria-label="35"></a>  <span class="at">labels =</span> cells<span class="sc">$</span>entry,</span>
-<span id="cb1-36"><a aria-label="36"></a>  <span class="at">col =</span> <span class="fu">ifelse</span>(cells<span class="sc">$</span>entry <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"white"</span>, <span class="st">"black"</span>)</span>
-<span id="cb1-37"><a aria-label="37"></a>)</span>
-<span id="cb1-38"><a aria-label="38"></a><span class="fu">rect</span>(</span>
-<span id="cb1-39"><a aria-label="39"></a>  <span class="at">xleft =</span> error_position <span class="sc">-</span> <span class="fl">0.5</span>,</span>
-<span id="cb1-40"><a aria-label="40"></a>  <span class="at">ybottom =</span> <span class="fl">0.5</span>,</span>
-<span id="cb1-41"><a aria-label="41"></a>  <span class="at">xright =</span> error_position <span class="sc">+</span> <span class="fl">0.5</span>,</span>
-<span id="cb1-42"><a aria-label="42"></a>  <span class="at">ytop =</span> <span class="fl">3.5</span>,</span>
-<span id="cb1-43"><a aria-label="43"></a>  <span class="at">border =</span> <span class="st">"#D55E00"</span>,</span>
-<span id="cb1-44"><a aria-label="44"></a>  <span class="at">lwd =</span> <span class="dv">4</span></span>
-<span id="cb1-45"><a aria-label="45"></a>)</span>
-<span id="cb1-46"><a aria-label="46"></a><span class="fu">text</span>(<span class="at">x =</span> positions, <span class="at">y =</span> <span class="fl">3.8</span>, <span class="at">labels =</span> positions)</span>
-<span id="cb1-47"><a aria-label="47"></a><span class="fu">text</span>(<span class="at">x =</span> positions, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">labels =</span> received, <span class="at">font =</span> <span class="dv">2</span>)</span>
-<span id="cb1-48"><a aria-label="48"></a><span class="fu">text</span>(<span class="at">x =</span> <span class="fl">0.3</span>, <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">3.8</span>, <span class="dv">0</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"position"</span>, <span class="st">"received"</span>), <span class="at">adj =</span> <span class="dv">1</span>)</span>
-<span id="cb1-49"><a aria-label="49"></a><span class="fu">text</span>(</span>
-<span id="cb1-50"><a aria-label="50"></a>  <span class="at">x =</span> <span class="fl">7.8</span>,</span>
-<span id="cb1-51"><a aria-label="51"></a>  <span class="at">y =</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">1</span>,</span>
-<span id="cb1-52"><a aria-label="52"></a>  <span class="at">labels =</span> <span class="fu">ifelse</span>(syndrome <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"fails"</span>, <span class="st">"passes"</span>),</span>
-<span id="cb1-53"><a aria-label="53"></a>  <span class="at">adj =</span> <span class="dv">0</span></span>
-<span id="cb1-54"><a aria-label="54"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>which is <span class="math inline">\(j\)</span> in base 2. For example, if <span class="math inline">\(c = 0101010\)</span> arrives as <span class="math inline">\(y = 0101110\)</span>, then <span class="math inline">\(H y = (1, 0, 1)\)</span>, which is 5 in base 2, so the decoder flips position 5. <a href="#/fig-hamming-code" class="quarto-xref">Figure&nbsp;2</a> shows the two parity checks that fail.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># parity checks of the received word 0101110</span></span>
+<span id="cb2-2"><a aria-label="2"></a>positions <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">7</span></span>
+<span id="cb2-3"><a aria-label="3"></a>place_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a>received <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb2-5"><a aria-label="5"></a>parity_check <span class="ot">&lt;-</span> <span class="fu">outer</span>(</span>
+<span id="cb2-6"><a aria-label="6"></a>  <span class="at">X =</span> place_values,</span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="at">Y =</span> positions,</span>
+<span id="cb2-8"><a aria-label="8"></a>  <span class="at">FUN =</span> <span class="cf">function</span>(place, position) (position <span class="sc">%/%</span> place) <span class="sc">%%</span> <span class="dv">2</span></span>
+<span id="cb2-9"><a aria-label="9"></a>)</span>
+<span id="cb2-10"><a aria-label="10"></a>syndrome <span class="ot">&lt;-</span> (parity_check <span class="sc">%*%</span> received) <span class="sc">%%</span> <span class="dv">2</span></span>
+<span id="cb2-11"><a aria-label="11"></a>error_position <span class="ot">&lt;-</span> <span class="fu">sum</span>(place_values <span class="sc">*</span> syndrome)</span>
+<span id="cb2-12"><a aria-label="12"></a>cells <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">row =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">column =</span> positions)</span>
+<span id="cb2-13"><a aria-label="13"></a>cells<span class="sc">$</span>entry <span class="ot">&lt;-</span> parity_check[<span class="fu">cbind</span>(cells<span class="sc">$</span>row, cells<span class="sc">$</span>column)]</span>
+<span id="cb2-14"><a aria-label="14"></a>cells<span class="sc">$</span>height <span class="ot">&lt;-</span> <span class="dv">4</span> <span class="sc">-</span> cells<span class="sc">$</span>row</span>
+<span id="cb2-15"><a aria-label="15"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>))</span>
+<span id="cb2-16"><a aria-label="16"></a><span class="fu">plot</span>(</span>
+<span id="cb2-17"><a aria-label="17"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.6</span>, <span class="fl">9.2</span>),</span>
+<span id="cb2-18"><a aria-label="18"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.6</span>, <span class="dv">4</span>),</span>
+<span id="cb2-19"><a aria-label="19"></a>  <span class="at">type =</span> <span class="st">"n"</span>,</span>
+<span id="cb2-20"><a aria-label="20"></a>  <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb2-21"><a aria-label="21"></a>  <span class="at">xlab =</span> <span class="st">""</span>,</span>
+<span id="cb2-22"><a aria-label="22"></a>  <span class="at">ylab =</span> <span class="st">""</span></span>
+<span id="cb2-23"><a aria-label="23"></a>)</span>
+<span id="cb2-24"><a aria-label="24"></a><span class="fu">rect</span>(</span>
+<span id="cb2-25"><a aria-label="25"></a>  <span class="at">xleft =</span> cells<span class="sc">$</span>column <span class="sc">-</span> <span class="fl">0.5</span>,</span>
+<span id="cb2-26"><a aria-label="26"></a>  <span class="at">ybottom =</span> cells<span class="sc">$</span>height <span class="sc">-</span> <span class="fl">0.5</span>,</span>
+<span id="cb2-27"><a aria-label="27"></a>  <span class="at">xright =</span> cells<span class="sc">$</span>column <span class="sc">+</span> <span class="fl">0.5</span>,</span>
+<span id="cb2-28"><a aria-label="28"></a>  <span class="at">ytop =</span> cells<span class="sc">$</span>height <span class="sc">+</span> <span class="fl">0.5</span>,</span>
+<span id="cb2-29"><a aria-label="29"></a>  <span class="at">col =</span> <span class="fu">ifelse</span>(cells<span class="sc">$</span>entry <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"#0072B2"</span>, <span class="st">"white"</span>),</span>
+<span id="cb2-30"><a aria-label="30"></a>  <span class="at">border =</span> <span class="st">"gray60"</span></span>
+<span id="cb2-31"><a aria-label="31"></a>)</span>
+<span id="cb2-32"><a aria-label="32"></a><span class="fu">text</span>(</span>
+<span id="cb2-33"><a aria-label="33"></a>  <span class="at">x =</span> cells<span class="sc">$</span>column,</span>
+<span id="cb2-34"><a aria-label="34"></a>  <span class="at">y =</span> cells<span class="sc">$</span>height,</span>
+<span id="cb2-35"><a aria-label="35"></a>  <span class="at">labels =</span> cells<span class="sc">$</span>entry,</span>
+<span id="cb2-36"><a aria-label="36"></a>  <span class="at">col =</span> <span class="fu">ifelse</span>(cells<span class="sc">$</span>entry <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"white"</span>, <span class="st">"black"</span>)</span>
+<span id="cb2-37"><a aria-label="37"></a>)</span>
+<span id="cb2-38"><a aria-label="38"></a><span class="fu">rect</span>(</span>
+<span id="cb2-39"><a aria-label="39"></a>  <span class="at">xleft =</span> error_position <span class="sc">-</span> <span class="fl">0.5</span>,</span>
+<span id="cb2-40"><a aria-label="40"></a>  <span class="at">ybottom =</span> <span class="fl">0.5</span>,</span>
+<span id="cb2-41"><a aria-label="41"></a>  <span class="at">xright =</span> error_position <span class="sc">+</span> <span class="fl">0.5</span>,</span>
+<span id="cb2-42"><a aria-label="42"></a>  <span class="at">ytop =</span> <span class="fl">3.5</span>,</span>
+<span id="cb2-43"><a aria-label="43"></a>  <span class="at">border =</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb2-44"><a aria-label="44"></a>  <span class="at">lwd =</span> <span class="dv">4</span></span>
+<span id="cb2-45"><a aria-label="45"></a>)</span>
+<span id="cb2-46"><a aria-label="46"></a><span class="fu">text</span>(<span class="at">x =</span> positions, <span class="at">y =</span> <span class="fl">3.8</span>, <span class="at">labels =</span> positions)</span>
+<span id="cb2-47"><a aria-label="47"></a><span class="fu">text</span>(<span class="at">x =</span> positions, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">labels =</span> received, <span class="at">font =</span> <span class="dv">2</span>)</span>
+<span id="cb2-48"><a aria-label="48"></a><span class="fu">text</span>(<span class="at">x =</span> <span class="fl">0.3</span>, <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">3.8</span>, <span class="dv">0</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"position"</span>, <span class="st">"received"</span>), <span class="at">adj =</span> <span class="dv">1</span>)</span>
+<span id="cb2-49"><a aria-label="49"></a><span class="fu">text</span>(</span>
+<span id="cb2-50"><a aria-label="50"></a>  <span class="at">x =</span> <span class="fl">7.8</span>,</span>
+<span id="cb2-51"><a aria-label="51"></a>  <span class="at">y =</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">1</span>,</span>
+<span id="cb2-52"><a aria-label="52"></a>  <span class="at">labels =</span> <span class="fu">ifelse</span>(syndrome <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"fails"</span>, <span class="st">"passes"</span>),</span>
+<span id="cb2-53"><a aria-label="53"></a>  <span class="at">adj =</span> <span class="dv">0</span></span>
+<span id="cb2-54"><a aria-label="54"></a>)</span>
+<span id="cb2-55"><a aria-label="55"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-hamming-code" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hamming-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The received word <span class="math inline">\(0101110\)</span> against the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">rows</a> of <span class="math inline">\(H\)</span>. A row’s check fails when the received word has an odd number of 1s in its blue <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column">columns</a>. Column 5 is the only one with a 1 in the first and third rows and a 0 in the second.
+Figure&nbsp;2: The received word <span class="math inline">\(0101110\)</span> against the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">rows</a> of <span class="math inline">\(H\)</span>. A row’s check fails when the received word has an odd number of 1s in its blue <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column">columns</a>. Column 5 is the only one with a 1 in the first and third rows and a 0 in the second.
 </figcaption><div aria-describedby="fig-hamming-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="error-correcting-codes_files/figure-html/hamming-code-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The received word 0101110 against the rows of H. A row’s check fails when the received word has an odd number of 1s in its blue columns. Column 5 is the only one with a 1 in the first and third rows and a 0 in the second."><img data-src="error-correcting-codes_files/figure-html/hamming-code-1.svg" alt="A grid with three rows and seven columns that shows the parity-check matrix. Blue cells are ones and white cells are zeros. Under the columns is the received word, 0 1 0 1 1 1 0. The first row has ones in columns 4 to 7 and is marked &quot;fails&quot;. The second row has ones in columns 2, 3, 6 and 7 and is marked &quot;passes&quot;. The third row has ones in columns 1, 3, 5 and 7 and is marked &quot;fails&quot;. An orange box surrounds column 5, which has ones in the first and third rows only." width="672"></a></p>
+<figure><p><a href="error-correcting-codes_files/figure-html/hamming-code-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The received word 0101110 against the rows of H. A row’s check fails when the received word has an odd number of 1s in its blue columns. Column 5 is the only one with a 1 in the first and third rows and a 0 in the second."><img data-src="error-correcting-codes_files/figure-html/hamming-code-1.svg" alt="A grid with three rows and seven columns that shows the parity-check matrix. Blue cells are ones and white cells are zeros. Under the columns is the received word, 0 1 0 1 1 1 0. The first row has ones in columns 4 to 7 and is marked &quot;fails&quot;. The second row has ones in columns 2, 3, 6 and 7 and is marked &quot;passes&quot;. The third row has ones in columns 1, 3, 5 and 7 and is marked &quot;fails&quot;. An orange box surrounds column 5, which has ones in the first and third rows only." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -485,9 +577,17 @@ Figure&nbsp;1: The received word <span class="math inline">\(0101110\)</span> ag
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Delete the last <span class="math inline">\(d - 1\)</span> symbols of every codeword. Two different codewords differ in at least <span class="math inline">\(d\)</span> positions, so they still differ in one of the first <span class="math inline">\(n - d + 1\)</span> positions. So the <span class="math inline">\(q^k\)</span> codewords stay distinct as strings of length <span class="math inline">\(n - d + 1\)</span>, of which there are <span class="math inline">\(q^{n - d + 1}\)</span>. Hence <span class="math inline">\(q^k \le q^{n - d + 1}\)</span>, that is, <span class="math inline">\(k \le n - d + 1\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-singleton-bound" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Two codes against the bound)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers -->
+<p>The <a href="#/def-block-code">code</a> of <a href="#/exm-block-code" class="quarto-xref">Example&nbsp;1</a> has <a href="#/def-hamming-distance">minimum distance</a> <span class="math inline">\(2\)</span>. <a href="#/thm-singleton-bound" class="quarto-xref">Theorem&nbsp;2</a> allows</p>
+<p><span id="eq-exm-singleton-bound"><span class="math display">\[4 - 2 + 1 = 3, \tag{6}\]</span></span></p>
+<p>so the code stays one below the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a>. The code of <a href="#/exm-repetition-code-distance" class="quarto-xref">Example&nbsp;3</a> has message length <span class="math inline">\(1\)</span> and <a href="#/def-block-code">block length</a> <span class="math inline">\(3\)</span>. Its minimum distance is <span class="math inline">\(3\)</span>, which is the largest that <a href="#/thm-singleton-bound" class="quarto-xref">Theorem&nbsp;2</a> allows:</p>
+<p><span id="eq-exm-singleton-bound-2"><span class="math display">\[3 - 1 + 1 = 3. \tag{7}\]</span></span></p>
+</div>
 </section><section class="slide level2"><div id="def-reed-solomon-code" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Reed–Solomon code)</strong></span> Let <span class="math inline">\(\mathbb{F}_{q}\)</span> be a finite field. Let <span class="math inline">\(n\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer">positive integer</a> that is at most <span class="math inline">\(q\)</span>, and let <span class="math inline">\(k\)</span> be a positive integer that is at most <span class="math inline">\(n\)</span>. Fix <span class="math inline">\(n\)</span> distinct <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-element">elements</a> <span class="math inline">\(a_1, \ldots, a_n\)</span> of <span class="math inline">\(\mathbb{F}_{q}\)</span>. The <strong>Reed–Solomon code</strong> sends a message <span class="math inline">\(m = (m_0, \ldots, m_{k-1}) \in \mathbb{F}_{q}^k\)</span> to the values of the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial">polynomial</a> <span class="math inline">\(f_m(t) \stackrel{\text{def}}{=}m_0 + m_1 t + \cdots + m_{k-1} t^{k-1}\)</span> at these <span class="math inline">\(n\)</span> elements:</p>
-<p><span id="eq-reed-solomon-code"><span class="math display">\[E(m) \stackrel{\text{def}}{=}\mathopen{}\left(f_m(a_1), \ldots, f_m(a_n)\right)\mathclose{}. \tag{6}\]</span></span></p>
+<p><span id="eq-reed-solomon-code"><span class="math display">\[E(m) \stackrel{\text{def}}{=}\mathopen{}\left(f_m(a_1), \ldots, f_m(a_n)\right)\mathclose{}. \tag{8}\]</span></span></p>
 <p><span class="citation" data-cites="reed1960polynomial">Reed and Solomon (<a href="#/references" role="doc-biblioref" onclick="">1960</a>)</span> introduced these codes.</p>
 </div>
 </section><section class="slide level2"><div id="thm-reed-solomon-distance" class="theorem">
@@ -497,9 +597,9 @@ Figure&nbsp;1: The received word <span class="math inline">\(0101110\)</span> ag
 <p><span class="proof-title"><em>Proof</em>. </span>The map <span class="math inline">\(m \mapsto E(m)\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-map">linear</a>, because <span class="math inline">\(f_{m + m'} = f_m + f_{m'}\)</span> and <span class="math inline">\(f_{b m} = b f_m\)</span> for every <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar">scalar</a> <span class="math inline">\(b \in \mathbb{F}_{q}\)</span>. If <span class="math inline">\(m \ne 0\)</span>, then <span class="math inline">\(f_m\)</span> is a nonzero <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial">polynomial</a> of <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree">degree</a> at most <span class="math inline">\(k - 1\)</span>, so it has at most <span class="math inline">\(k - 1\)</span> roots, and <span class="math inline">\(E(m)\)</span> has at least <span class="math inline">\(n - k + 1 \ge 1\)</span> nonzero entries. So <span class="math inline">\(E\)</span> is one-to-one, the codewords form a <span class="math inline">\(k\)</span>-dimensional <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-subspace">subspace</a>, and by <a href="#/rem-linear-code-weight" class="quarto-xref">Remark&nbsp;2</a> the <a href="#/def-hamming-distance">minimum distance</a> is at least <span class="math inline">\(n - k + 1\)</span>. The <a href="#/thm-singleton-bound">Singleton bound</a> says it is at most <span class="math inline">\(n - k + 1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-reed-solomon" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (A small Reed–Solomon code)</strong></span> The field <span class="math inline">\(\mathbb{F}_{5}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers">integers</a> modulo 5. Take <span class="math inline">\(q = n = 5\)</span> and <span class="math inline">\(k = 2\)</span>. The positions are the five <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-element">elements</a> of the field, from <span class="math inline">\(0\)</span> to <span class="math inline">\(4\)</span>. The message <span class="math inline">\(m = (1, 2)\)</span> gives the line <span class="math inline">\(f_m(t) = 1 + 2t\)</span>, and</p>
-<p><span id="eq-reed-solomon"><span class="math display">\[E(m) = (1, 3, 0, 2, 4), \tag{7}\]</span></span></p>
-<p>since <span class="math inline">\(f_m(2) = 5 \equiv 0\)</span>, <span class="math inline">\(f_m(3) = 7 \equiv 2\)</span> and <span class="math inline">\(f_m(4) = 9 \equiv 4\)</span>. By <a href="#/thm-reed-solomon-distance" class="quarto-xref">Theorem&nbsp;3</a> the <a href="#/def-hamming-distance">minimum distance</a> is <span class="math inline">\(5 - 2 + 1 = 4\)</span>, so the code corrects one error. In terms of lines: with one error, the true line passes through at least four of the five received values. Any other line meets the true line in at most one point, so it passes through at most two of the received values, and the nearest codeword is the true line. <a href="#/fig-reed-solomon" class="quarto-xref">Figure&nbsp;2</a> shows the message <span class="math inline">\((1, 2)\)</span> with an error in one value.</p>
+<p><span class="theorem-title"><strong>Example 6 (A small Reed–Solomon code)</strong></span> The field <span class="math inline">\(\mathbb{F}_{5}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers">integers</a> modulo 5. Take <span class="math inline">\(q = n = 5\)</span> and <span class="math inline">\(k = 2\)</span>. The positions are the five <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-element">elements</a> of the field, from <span class="math inline">\(0\)</span> to <span class="math inline">\(4\)</span>. The message <span class="math inline">\(m = (1, 2)\)</span> gives the line <span class="math inline">\(f_m(t) = 1 + 2t\)</span>, and</p>
+<p><span id="eq-reed-solomon"><span class="math display">\[E(m) = (1, 3, 0, 2, 4), \tag{9}\]</span></span></p>
+<p>since <span class="math inline">\(f_m(2) = 5 \equiv 0\)</span>, <span class="math inline">\(f_m(3) = 7 \equiv 2\)</span> and <span class="math inline">\(f_m(4) = 9 \equiv 4\)</span>. By <a href="#/thm-reed-solomon-distance" class="quarto-xref">Theorem&nbsp;3</a> the <a href="#/def-hamming-distance">minimum distance</a> is <span class="math inline">\(5 - 2 + 1 = 4\)</span>, so the code corrects one error. In terms of lines: with one error, the true line passes through at least four of the five received values. Any other line meets the true line in at most one point, so it passes through at most two of the received values, and the nearest codeword is the true line. <a href="#/fig-reed-solomon" class="quarto-xref">Figure&nbsp;3</a> shows the message <span class="math inline">\((1, 2)\)</span> with an error in one value.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># one error in the codeword for the line 1 + 2t modulo 5</span></span>
 <span id="cb3-2"><a aria-label="2"></a>field_size <span class="ot">&lt;-</span> <span class="dv">5</span></span>
 <span id="cb3-3"><a aria-label="3"></a>positions <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span></span>
@@ -543,16 +643,16 @@ Figure&nbsp;1: The received word <span class="math inline">\(0101110\)</span> ag
 <span id="cb3-41"><a aria-label="41"></a>  <span class="at">pt.lwd =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">1</span>),</span>
 <span id="cb3-42"><a aria-label="42"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#0072B2"</span>),</span>
 <span id="cb3-43"><a aria-label="43"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"received, correct"</span>, <span class="st">"received, error"</span>, <span class="st">"sent"</span>)</span>
-<span id="cb3-44"><a aria-label="44"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-44"><a aria-label="44"></a>)</span>
+<span id="cb3-45"><a aria-label="45"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-reed-solomon" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-reed-solomon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: The codeword <span class="math inline">\((1, 3, 0, 2, 4)\)</span> arrives as <span class="math inline">\((1, 3, 0, 1, 4)\)</span>. The dashed line is <span class="math inline">\(1 + 2t\)</span> modulo 5, which wraps from 5 to 0 at <span class="math inline">\(t = 2\)</span>. Four of the five received values lie on it.
+Figure&nbsp;3: The codeword <span class="math inline">\((1, 3, 0, 2, 4)\)</span> arrives as <span class="math inline">\((1, 3, 0, 1, 4)\)</span>. The dashed line is <span class="math inline">\(1 + 2t\)</span> modulo 5, which wraps from 5 to 0 at <span class="math inline">\(t = 2\)</span>. Four of the five received values lie on it.
 </figcaption><div aria-describedby="fig-reed-solomon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="error-correcting-codes_files/figure-html/reed-solomon-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The codeword (1, 3, 0, 2, 4) arrives as (1, 3, 0, 1, 4). The dashed line is 1 + 2t modulo 5, which wraps from 5 to 0 at t = 2. Four of the five received values lie on it."><img data-src="error-correcting-codes_files/figure-html/reed-solomon-1.svg" alt="Value modulo 5 against the position, from 0 to 4. Filled blue points at (0, 1), (1, 3), (2, 0) and (4, 4) are received values that lie on the true line, 1 plus 2t modulo 5. The line is drawn as two rising dashed segments, because it wraps from 5 to 0 at position 2. An orange cross at (3, 1) is the received value with the error, and a hollow blue circle at (3, 2), on the line, is the value that was sent." width="576"></a></p>
+<figure><p><a href="error-correcting-codes_files/figure-html/reed-solomon-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The codeword (1, 3, 0, 2, 4) arrives as (1, 3, 0, 1, 4). The dashed line is 1 + 2t modulo 5, which wraps from 5 to 0 at t = 2. Four of the five received values lie on it."><img data-src="error-correcting-codes_files/figure-html/reed-solomon-1.svg" alt="Value modulo 5 against the position, from 0 to 4. Filled blue points at (0, 1), (1, 3), (2, 0) and (4, 4) are received values that lie on the true line, 1 plus 2t modulo 5. The line is drawn as two rising dashed segments, because it wraps from 5 to 0 at position 2. An orange cross at (3, 1) is the received value with the error, and a hollow blue circle at (3, 2), on the line, is the value that was sent." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -566,7 +666,7 @@ Figure&nbsp;2: The codeword <span class="math inline">\((1, 3, 0, 2, 4)\)</span>
 <p>Complexity theory uses codes that can be decoded by reading only a few symbols of the received word. The <a href="https://morrison-lab.github.io/acc/"><em>Algorithmic Computability and Complexity</em></a> library covers the complexity classes these results are about.</p>
 </section><section class="slide level2"><div id="def-hadamard-code" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Hadamard code)</strong></span> The <strong>Hadamard code</strong> sends a message <span class="math inline">\(x \in \mathbb{F}_{2}^k\)</span>, for <span class="math inline">\(k \ge 1\)</span>, to the <span class="math inline">\(2^k\)</span> values</p>
-<p><span id="eq-def-hadamard-code"><span class="math display">\[x \cdot a = x_1 a_1 + \cdots + x_k a_k \pmod 2, \tag{8}\]</span></span></p>
+<p><span id="eq-def-hadamard-code"><span class="math display">\[x \cdot a = x_1 a_1 + \cdots + x_k a_k \pmod 2, \tag{10}\]</span></span></p>
 <p>one for each <span class="math inline">\(a \in \mathbb{F}_{2}^k\)</span>, so its <a href="#/def-block-code">block length</a> is <span class="math inline">\(n = 2^k\)</span>. Also called the <strong>Walsh–Hadamard code</strong> <span class="citation" data-cites="arora2009computational">(<a href="#/references" role="doc-biblioref" onclick="">Arora and Barak 2009, chap. 11</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-hadamard-distance" class="theorem">
@@ -576,7 +676,7 @@ Figure&nbsp;2: The codeword <span class="math inline">\((1, 3, 0, 2, 4)\)</span>
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(x \ne 0\)</span>, and pick <span class="math inline">\(i\)</span> with <span class="math inline">\(x_i = 1\)</span>. Let <span class="math inline">\(e_i\)</span> have a 1 in position <span class="math inline">\(i\)</span> only. Then <span class="math inline">\(x \cdot \mathopen{}\left(a + e_i\right)\mathclose{} = x \cdot a + 1\)</span>, so pairing each <span class="math inline">\(a\)</span> with <span class="math inline">\(a + e_i\)</span> pairs a 0 with a 1, and exactly half of the <span class="math inline">\(2^k\)</span> entries of the codeword of <span class="math inline">\(x\)</span> are 1. So every nonzero message has a codeword of <a href="#/def-weight">weight</a> <span class="math inline">\(2^{k-1} \ge 1\)</span>. Each entry <span class="math inline">\(x \cdot a\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-map">linear</a> in <span class="math inline">\(x\)</span>, so the encoding map is linear, and only the zero message has the zero codeword, so the map is one-to-one and the code is linear. Then <a href="#/rem-linear-code-weight" class="quarto-xref">Remark&nbsp;2</a> gives the <a href="#/def-hamming-distance">minimum distance</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-hadamard-code" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The Hadamard code with <span class="math inline">\(k = 2\)</span>)</strong></span> List the positions <span class="math inline">\(a\)</span> in the order <span class="math inline">\(00, 01, 10, 11\)</span>. The <a href="#/def-hadamard-code">Hadamard code</a> sends the four messages to</p>
+<p><span class="theorem-title"><strong>Example 7 (The Hadamard code with <span class="math inline">\(k = 2\)</span>)</strong></span> List the positions <span class="math inline">\(a\)</span> in the order <span class="math inline">\(00, 01, 10, 11\)</span>. The <a href="#/def-hadamard-code">Hadamard code</a> sends the four messages to</p>
 <ul>
 <li>
 <span class="math inline">\(x = 00 \mapsto 0000\)</span>,</li>
@@ -594,7 +694,7 @@ Figure&nbsp;2: The codeword <span class="math inline">\((1, 3, 0, 2, 4)\)</span>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Both <span class="math inline">\(a\)</span> and <span class="math inline">\(a + e_i\)</span> are <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniformly distributed</a> on <span class="math inline">\(\mathbb{F}_{2}^k\)</span>, so each of <span class="math inline">\(w(a)\)</span> and <span class="math inline">\(w(a + e_i)\)</span> is wrong with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> at most <span class="math inline">\(\delta\)</span>, and the chance that either is wrong is at most <span class="math inline">\(2\delta\)</span>, so both are correct with probability at least <span class="math inline">\(1 - 2\delta\)</span>. When both are correct, the output is</p>
-<p><span id="eq-hadamard-local-decoding"><span class="math display">\[x \cdot a + x \cdot \mathopen{}\left(a + e_i\right)\mathclose{} = x \cdot e_i = x_i, \tag{9}\]</span></span></p>
+<p><span id="eq-hadamard-local-decoding"><span class="math display">\[x \cdot a + x \cdot \mathopen{}\left(a + e_i\right)\mathclose{} = x \cdot e_i = x_i, \tag{11}\]</span></span></p>
 <p>because <span class="math inline">\(x \cdot a + x \cdot a = 0\)</span> modulo 2.</p>
 </div>
 </section><section class="slide level2"><div id="def-locally-decodable" class="theorem definition">

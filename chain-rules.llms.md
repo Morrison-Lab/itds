@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 15:36:48 (PST)
+Last modified: 2026-12-23 16:03:48 (PST)
 
 The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the entropy of a pair of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable). The same [argument](https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument) extends to longer lists of variables and to [mutual information](mutual-information.llms.md#def-mutual-information).
 
@@ -381,7 +381,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > Figure 1: The [mutual information](mutual-information.llms.md#def-mutual-information) of the first variable with the last one in a chain of noisy copies.
 >
-> Each copy keeps less than $0.36$ of the [bits](entropy.llms.md#def-bit) before it. By [Theorem 5](#thm-data-processing-inequality), no later copy can have more.
+> Each copy keeps less than half of the [bits](entropy.llms.md#def-bit) before it. By [Theorem 5](#thm-data-processing-inequality), no later copy can have more.
 
 # 2 Stationary sequences
 

@@ -333,34 +333,86 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 15:36:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:03:48 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-codes" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Codes</h2>
 <!-- No slidebreak here: the heading shares its slide with the def-code div. -->
 <div id="def-code" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Binary code)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a>. A <strong>binary code</strong> for <span class="math inline">\(X\)</span> assigns each value <span class="math inline">\(x\)</span> a <em>codeword</em>, a string of <span class="math inline">\(\ell(x)\)</span> <a href="./entropy.html#def-bit">bits</a>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-code" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (A code for three drinks)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is a table -->
+<p>A cafe sells tea, coffee, and cocoa. <a href="#/tbl-code" class="quarto-xref">Table&nbsp;1</a> gives a <a href="#/def-code">binary code</a> for the next order.</p>
+<div id="tbl-code" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The three drinks and their <a href="#/def-code">codewords</a>.
+</figcaption><div aria-describedby="tbl-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Drink</th>
+<th style="text-align: right;"><a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">Probability</a></th>
+<th style="text-align: left;"><a href="#/def-code">Codeword</a></th>
+<th style="text-align: right;">Length</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">tea</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">coffee</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cocoa</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: left;">11</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="def-uniquely-decodable" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Uniquely decodable code)</strong></span> A <a href="#/def-code">binary code</a> is <strong>uniquely decodable</strong> if every finite <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence">sequence</a> of codewords, written one after another, can be split back into codewords in only one way.</p>
+</div>
+</section><section class="slide level2"><div id="exm-uniquely-decodable" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Reading three orders)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one string of digits -->
+<p>The <a href="#/def-code">code</a> of <a href="#/exm-code" class="quarto-xref">Example&nbsp;1</a> is <a href="#/def-uniquely-decodable">uniquely decodable</a>. A <a href="#/def-code">codeword</a> that starts with <span class="math inline">\(0\)</span> is <span class="math inline">\(0\)</span> itself, and one that starts with <span class="math inline">\(1\)</span> has two digits. So the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string">string</a> <span class="math inline">\(10011\)</span> can be split only as <span class="math inline">\(10\)</span>, <span class="math inline">\(0\)</span>, <span class="math inline">\(11\)</span>: coffee, tea, cocoa.</p>
+<p>If the codewords of coffee and cocoa were <span class="math inline">\(1\)</span> and <span class="math inline">\(11\)</span>, the string <span class="math inline">\(11\)</span> could mean two coffees or one cocoa.</p>
 </div>
 </section><section class="slide level2"><div id="def-expected-length" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Expected length)</strong></span> The <strong>expected length</strong> of a <a href="#/def-code">binary code</a> for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of its <a href="#/def-code">codeword length</a>:</p>
 <p><span id="eq-expected-length"><span class="math display">\[L \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\ell(X)\right]\mathclose{}}. \tag{1}\]</span></span></p>
 </div>
+</section><section class="slide level2"><div id="exm-expected-length" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (The average length of an order)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one sum -->
+<p>In <a href="#/exm-code" class="quarto-xref">Example&nbsp;1</a> the <a href="#/def-code">codeword length</a> is <span class="math inline">\(1\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.7\)</span> and <span class="math inline">\(2\)</span> with probability <span class="math inline">\(0.3\)</span>. The <a href="#/def-expected-length">expected length</a> is</p>
+<p><span id="eq-exm-expected-length"><span class="math display">\[1 \cdot 0.7 + 2 \cdot 0.3 = 1.3 \text{ bits}. \tag{2}\]</span></span></p>
+</div>
 </section><section class="slide level2"><div id="thm-expected-length-sum" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Expected length as a sum over values)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> <span class="math inline">\(p(x) \stackrel{\text{def}}{=}\mathbb{P}(X=x)\)</span>. The <a href="#/def-expected-length">expected length</a> of a <a href="#/def-code">binary code</a> for <span class="math inline">\(X\)</span> is</p>
-<p><span id="eq-thm-expected-length-sum"><span class="math display">\[L = \sum_{x} p(x) \, \ell(x). \tag{2}\]</span></span></p>
+<p><span id="eq-thm-expected-length-sum"><span class="math display">\[L = \sum_{x} p(x) \, \ell(x). \tag{3}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="#/def-code">codeword length</a> <span class="math inline">\(\ell(X)\)</span> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> whose possible values are the <a href="#/def-code">codeword lengths</a> <span class="math inline">\(\ell(x)\)</span>. By the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">definition of expectation</a>,</p>
-<p><span id="eq-thm-expected-length-sum-2"><span class="math display">\[L = \sum_{k} k \, \mathbb{P}(\ell(X) = k). \tag{3}\]</span></span></p>
+<p><span id="eq-thm-expected-length-sum-2"><span class="math display">\[L = \sum_{k} k \, \mathbb{P}(\ell(X) = k). \tag{4}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a> <span class="math inline">\(\ell(X) = k\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union">union</a> of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-mutually-exclusive">disjoint</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">events</a> <span class="math inline">\(X = x\)</span> over the values <span class="math inline">\(x\)</span> with <span class="math inline">\(\ell(x) = k\)</span>. So <span class="math inline">\(\mathbb{P}(\ell(X) = k) = \sum_{x : \ell(x) = k} p(x)\)</span>, and</p>
-<p><span id="eq-thm-expected-length-sum-3"><span class="math display">\[L = \sum_{k} \sum_{x : \ell(x) = k} k \, p(x). \tag{4}\]</span></span></p>
+<p><span id="eq-thm-expected-length-sum-3"><span class="math display">\[L = \sum_{k} \sum_{x : \ell(x) = k} k \, p(x). \tag{5}\]</span></span></p>
 <p>On the inner sum <span class="math inline">\(k = \ell(x)\)</span>. Every value <span class="math inline">\(x\)</span> lies in exactly one inner sum, so the double sum runs once over each value:</p>
-<p><span id="eq-thm-expected-length-sum-4"><span class="math display">\[L = \sum_{x} \ell(x) \, p(x). \tag{5}\]</span></span></p>
+<p><span id="eq-thm-expected-length-sum-4"><span class="math display">\[L = \sum_{x} \ell(x) \, p(x). \tag{6}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-expected-length-sum" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Expected length of a code for a three-valued variable)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 4 (Expected length of a code for a three-valued variable)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is three numbers -->
 <p>Let <span class="math inline">\(X\)</span> have <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> <span class="math inline">\(p = (1/2, 1/4, 1/4)\)</span>, and let a <a href="#/def-code">binary code</a> for <span class="math inline">\(X\)</span> have <a href="#/def-code">codeword lengths</a> <span class="math inline">\(\ell = (1, 2, 2)\)</span>. The code below computes the <a href="#/def-expected-length">expected length</a> from its definition, as the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of <span class="math inline">\(\ell(X)\)</span>, and as the sum in <a href="#/thm-expected-length-sum" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 <div class="cell">
@@ -395,6 +447,13 @@
 <li><p>Coding <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> copies of <span class="math inline">\(X\)</span> at a time, some uniquely decodable binary code spends, on average, fewer than <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 1/n\)</span> <a href="./entropy.html#def-bit">bits</a> per copy.</p></li>
 </ol>
 </div>
+</section><section class="slide level2"><div id="exm-source-coding" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (The entropy and the average length for three drinks)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares three numbers -->
+<p>The order of <a href="#/exm-code" class="quarto-xref">Example&nbsp;1</a> has <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a></p>
+<p><span id="eq-exm-source-coding"><span class="math display">\[-0.7 \log_2 0.7 - 0.2 \log_2 0.2 - 0.1 \log_2 0.1 \approx 1.157 \text{ bits}. \tag{7}\]</span></span></p>
+<p>By part 1 of <a href="#/thm-source-coding" class="quarto-xref">Theorem&nbsp;2</a>, no <a href="#/def-uniquely-decodable">uniquely decodable code</a> has a smaller <a href="#/def-expected-length">expected length</a>. The <a href="#/def-code">code</a> of <a href="#/exm-code" class="quarto-xref">Example&nbsp;1</a> has expected length <span class="math inline">\(1.3\)</span>, which is less than the <span class="math inline">\(1.157 + 1\)</span> of part 2. Coding two <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> orders at a time can bring the average down to <span class="math inline">\(1.17\)</span> <a href="./entropy.html#def-bit">bits</a> per order, with a <a href="./huffman-codes.html#def-huffman-code">Huffman code</a> for the nine <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair">pairs</a> of drinks.</p>
+</div>
 </section><section class="slide level2"><div id="rem-source-coding-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Where the theorem comes from). </span><span class="citation" data-cites="shannon1948mathematical">Shannon (<a href="#/references" role="doc-biblioref" onclick="">1948</a>)</span> proved that no compression of the output of a source can beat its <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>. <span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 5.3</a> to 5.5)</span> prove each part of <a href="#/thm-source-coding" class="quarto-xref">Theorem&nbsp;2</a>. For part 2, they give each value <span class="math inline">\(x\)</span> with <span class="math inline">\(p(x) &gt; 0\)</span> the length <span class="math inline">\(\ell(x) = \lceil -\log_2 p(x) \rceil\)</span>, its <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> in <a href="./entropy.html#def-bit">bits</a> rounded up; Kraft’s condition <span class="citation" data-cites="cover2006elements">(<a href="#/references" role="doc-biblioref" onclick="">Cover and Thomas 2006, sec. 5.2</a>)</span> guarantees that there is a code with these lengths.</p>
 </div>
@@ -403,39 +462,54 @@
 <!-- No slidebreak here: the heading shares its slide with the thm-wrong-code div. -->
 <div id="thm-wrong-code" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (The cost of coding with the wrong distribution)</strong></span> Let <span class="math inline">\(X\)</span> take a finite number of values, with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> <span class="math inline">\(p\)</span>, and let <span class="math inline">\(q\)</span> be such a function, possibly different from <span class="math inline">\(p\)</span>, with <span class="math inline">\(q(x) &gt; 0\)</span> wherever <span class="math inline">\(p(x) &gt; 0\)</span>. Suppose a code gives each value <span class="math inline">\(x\)</span> with <span class="math inline">\(p(x) &gt; 0\)</span> the length <span class="math inline">\(\ell(x) = \lceil -\log_2 q(x) \rceil\)</span>. Then its <a href="#/def-expected-length">expected length</a> <span class="math inline">\(L\)</span> under <span class="math inline">\(p\)</span> satisfies</p>
-<p><span id="eq-wrong-code"><span class="math display">\[{\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} \le L &lt; {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} + 1, \tag{6}\]</span></span></p>
+<p><span id="eq-wrong-code"><span class="math display">\[{\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} \le L &lt; {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} + 1, \tag{8}\]</span></span></p>
 <p>where <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a> of <span class="math inline">\(q\)</span> relative to <span class="math inline">\(p\)</span>, with base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Every sum here runs over the values <span class="math inline">\(x\)</span> with <span class="math inline">\(p(x) &gt; 0\)</span>. Rounding up adds less than one binary digit, so for each such <span class="math inline">\(x\)</span></p>
-<p><span id="eq-wrong-code-2"><span class="math display">\[-\log_2 q(x) \le \ell(x) &lt; -\log_2 q(x) + 1. \tag{7}\]</span></span></p>
+<p><span id="eq-wrong-code-2"><span class="math display">\[-\log_2 q(x) \le \ell(x) &lt; -\log_2 q(x) + 1. \tag{9}\]</span></span></p>
 <p>Multiply each part by <span class="math inline">\(p(x) &gt; 0\)</span> and sum. Since <span class="math inline">\(\sum_{x} p(x) = 1\)</span>,</p>
 <p><span id="eq-wrong-code-3"><span class="math display">\[
 -\sum_{x} p(x) \log_2 q(x)
 \le \sum_{x} p(x) \, \ell(x)
 &lt; -\sum_{x} p(x) \log_2 q(x) + 1.
-\tag{8}\]</span></span></p>
+\tag{10}\]</span></span></p>
 <p>The middle sum is <span class="math inline">\(L\)</span> by <a href="#/thm-expected-length-sum" class="quarto-xref">Theorem&nbsp;1</a>, and the outer sums are <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-wrong-code" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (A code for the wrong cafe)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers -->
+<p>Another cafe sells the drinks of <a href="#/exm-code" class="quarto-xref">Example&nbsp;1</a> with the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> reversed: <span class="math inline">\(0.1\)</span> for tea, <span class="math inline">\(0.2\)</span> for coffee, and <span class="math inline">\(0.7\)</span> for cocoa. A <a href="#/def-code">code</a> built for that cafe gives them the lengths</p>
+<p><span id="eq-exm-wrong-code"><span class="math display">\[
+\begin{aligned}
+{\mathopen{}\left\lceil-\log_2 0.1\right\rceil\mathclose{}} &amp;= 4, \\
+{\mathopen{}\left\lceil-\log_2 0.2\right\rceil\mathclose{}} &amp;= 3, \\
+{\mathopen{}\left\lceil-\log_2 0.7\right\rceil\mathclose{}} &amp;= 1.
+\end{aligned}
+\tag{11}\]</span></span></p>
+<p>In the first cafe the <a href="#/def-expected-length">expected length</a> of that code is</p>
+<p><span id="eq-exm-wrong-code-2"><span class="math display">\[0.7 \cdot 4 + 0.2 \cdot 3 + 0.1 \cdot 1 = 3.5 \text{ bits}. \tag{12}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a> is about <span class="math inline">\(2.841\)</span> <a href="./entropy.html#def-bit">bits</a>, and <span class="math inline">\(3.5\)</span> is between it and <span class="math inline">\(3.841\)</span>, as <a href="#/thm-wrong-code" class="quarto-xref">Theorem&nbsp;3</a> says.</p>
 </div>
 </section><section class="slide level2"><div id="thm-cross-entropy-decomposition" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Cross-entropy is entropy plus divergence)</strong></span> Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on the values <span class="math inline">\(x_1, \ldots, x_n\)</span>, with <span class="math inline">\(q(x) &gt; 0\)</span> wherever <span class="math inline">\(p(x) &gt; 0\)</span>. Write <span class="math inline">\({\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}\)</span> for the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of <span class="math inline">\(p\)</span>, <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> for the <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a> of <span class="math inline">\(q\)</span> relative to <span class="math inline">\(p\)</span>, and <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span> for the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of <span class="math inline">\(q\)</span> from <span class="math inline">\(p\)</span>, all with base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>. Then</p>
-<p><span id="eq-thm-cross-entropy-decomposition"><span class="math display">\[{\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(p\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}. \tag{9}\]</span></span></p>
+<p><span id="eq-thm-cross-entropy-decomposition"><span class="math display">\[{\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(p\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}. \tag{13}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Every <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> here runs over the values <span class="math inline">\(x\)</span> with <span class="math inline">\(p(x) &gt; 0\)</span>. For every such <span class="math inline">\(x\)</span>,</p>
 <p><span id="eq-thm-cross-entropy-decomposition-2"><span class="math display">\[
 -\log_2 q(x)
 = -\log_2 p(x) + \log_2 \frac{p(x)}{q(x)}.
-\tag{10}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>Multiply by <span class="math inline">\(p(x)\)</span> and add over <span class="math inline">\(x\)</span>:</p>
 <p><span id="eq-thm-cross-entropy-decomposition-3"><span class="math display">\[
 -\sum_x p(x) \log_2 q(x)
 = -\sum_x p(x) \log_2 p(x) + \sum_x p(x) \log_2 \frac{p(x)}{q(x)}.
-\tag{11}\]</span></span></p>
-<p>From left to right, the three <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sums</a> in <a href="#/eq-thm-cross-entropy-decomposition-3" class="quarto-xref">Equation&nbsp;11</a> are <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>, <span class="math inline">\({\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}\)</span>, and <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span>.</p>
+\tag{15}\]</span></span></p>
+<p>From left to right, the three <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sums</a> in <a href="#/eq-thm-cross-entropy-decomposition-3" class="quarto-xref">Equation&nbsp;15</a> are <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>, <span class="math inline">\({\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}\)</span>, and <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cross-entropy-decomposition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Cross-entropy, entropy and divergence for a uniform code)</strong></span> Let <span class="math inline">\(p = (1/2, 1/4, 1/4)\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> of a three-valued <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a>, and let <span class="math inline">\(q = (1/3, 1/3, 1/3)\)</span> assign <span class="math inline">\(1/3\)</span> to each of the three values. The chunk computes the <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, and the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> in <a href="./entropy.html#def-bit">bits</a>.</p>
+<p><span class="theorem-title"><strong>Example 7 (Cross-entropy, entropy and divergence for a uniform code)</strong></span> Let <span class="math inline">\(p = (1/2, 1/4, 1/4)\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> of a three-valued <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a>, and let <span class="math inline">\(q = (1/3, 1/3, 1/3)\)</span> assign <span class="math inline">\(1/3\)</span> to each of the three values. The chunk computes the <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, and the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> in <a href="./entropy.html#def-bit">bits</a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>)</span>
 <span id="cb2-2"><a aria-label="2"></a>q <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">3</span>, <span class="dv">3</span>)</span>
@@ -452,7 +526,7 @@
 </details>
 </div>
 <p>The cross-entropy is <span class="math inline">\({\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = 1.585\)</span> bits. The entropy is <span class="math inline">\({\mathbb{H}\mathopen{}\left(p\right)\mathclose{}} = 1.5\)</span> bits, and the divergence is <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0.085\)</span> bits. They satisfy <a href="#/thm-cross-entropy-decomposition" class="quarto-xref">Theorem&nbsp;4</a>: 1.5 + 0.085 = 1.585.</p>
-<p>In <a href="#/fig-cross-entropy-decomposition" class="quarto-xref">Figure&nbsp;1</a>, the first value gets any <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, and the rest is split equally between the other two.</p>
+<p>In <a href="#/fig-cross-entropy-decomposition" class="quarto-xref">Figure&nbsp;1</a>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> assigned to the first value runs from 0.02 to 0.98. The rest is split equally between the other two values.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>first_prob <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.02</span>, <span class="fl">0.98</span>, <span class="at">by =</span> <span class="fl">0.005</span>)</span>
 <span id="cb3-2"><a aria-label="2"></a>mean_bits <span class="ot">&lt;-</span> <span class="cf">function</span>(first) {</span>
 <span id="cb3-3"><a aria-label="3"></a>  <span class="sc">-</span>p[<span class="dv">1</span>] <span class="sc">*</span> <span class="fu">log2</span>(first) <span class="sc">-</span> <span class="fu">sum</span>(p[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>]) <span class="sc">*</span> <span class="fu">log2</span>((<span class="dv">1</span> <span class="sc">-</span> first) <span class="sc">/</span> <span class="dv">2</span>)</span>
@@ -512,15 +586,15 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/entropy.html#def-
 </div>
 </section><section class="slide level2"><div id="sol-wasted-bits" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>Under the true <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> this <a href="#/def-code">code</a> has <a href="#/def-expected-length">expected length</a></p>
-<p><span id="eq-sol-wasted-bits"><span class="math display">\[\tfrac{1}{2} \cdot 2 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 1 = 1.75. \tag{12}\]</span></span></p>
+<p><span id="eq-sol-wasted-bits"><span class="math display">\[\tfrac{1}{2} \cdot 2 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 1 = 1.75. \tag{16}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisals</a> of the true probabilities are <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(2\)</span> <a href="./entropy.html#def-bit">bits</a>, and a code with those lengths has expected length</p>
-<p><span id="eq-sol-wasted-bits-2"><span class="math display">\[\tfrac{1}{2} \cdot 1 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 2 = 1.5. \tag{13}\]</span></span></p>
+<p><span id="eq-sol-wasted-bits-2"><span class="math display">\[\tfrac{1}{2} \cdot 1 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 2 = 1.5. \tag{17}\]</span></span></p>
 <p>So the code wastes <span class="math inline">\(0.25\)</span> bits per value. <a href="#/thm-cross-entropy-decomposition" class="quarto-xref">Theorem&nbsp;4</a> says that the waste is a <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>, from the true probabilities to the ones that fit the code:</p>
 <p><span id="eq-sol-wasted-bits-3"><span class="math display">\[
 \tfrac{1}{2} \log_2 \frac{1/2}{1/4} + \tfrac{1}{4} \log_2 \frac{1/4}{1/4} + \tfrac{1}{4} \log_2 \frac{1/4}{1/2}
 = \tfrac{1}{2} + 0 - \tfrac{1}{4}
 = 0.25.
-\tag{14}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
