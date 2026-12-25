@@ -1,13 +1,13 @@
 :::{#sol-better-messages}
 
-No.
+No, the error for each question reaches $1 / 256$ when there are enough questions.
 Let $\nobs$ be the number of people and $\ncomp$ the number of questions.
 We divide @eq-short-messages by $\ncomp$.
 The error for each question is at least the smaller of $\ncomp / (316 \nobs \nmsgbits)$ and $1 / 256$.
 The first number grows with $\ncomp$,
 and it reaches $1 / 256$ at $\ncomp = 316 \nobs \nmsgbits / 256$.
 For more questions than that,
-the error for each question is at least $1 / 256$ in the worst case.
+the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) for each question is at least $1 / 256$.
 Other messages can change the constant $316$,
 but they cannot stop this growth.
 
