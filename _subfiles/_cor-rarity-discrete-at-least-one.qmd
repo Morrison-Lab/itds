@@ -1,0 +1,34 @@
+:::{#cor-rarity-discrete-at-least-one}
+#### The rarity of a discrete value with positive probability is at least one
+
+Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv),
+and let $x$ be a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $X$ with $\P(X=x) > 0$.
+Then the [rarity](#def-rarity) of $x$ is at least $1$:
+
+$$\rarityf{x} \ge 1.$$ {#eq-rarity-discrete-at-least-one}
+
+Equality holds exactly when $\P(X=x) = 1$.
+The [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of such a value is likewise [nonnegative](https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative).
+
+:::
+
+::: proof
+
+By @def-rarity, and since a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is at most $1$:
+
+$$
+\begin{aligned}
+\rarityf{x}
+&= \frac{1}{\P(X=x)}
+&& \text{(definition of the rarity)} \\
+&\ge \frac{1}{1}
+&& \text{(} 0 < \P(X=x) \le 1 \text{, and } 1/p \text{ is decreasing for } p > 0 \text{)} \\
+&= 1.
+&&
+\end{aligned}
+$$ {#eq-rarity-discrete-at-least-one-proof}
+
+Since $1/p$ is strictly decreasing for $p > 0$,
+the middle step is an equality exactly when $\P(X=x) = 1$.
+
+:::

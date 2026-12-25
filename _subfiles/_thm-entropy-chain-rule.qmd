@@ -14,7 +14,7 @@ so @thm-surprisal-chain-rule applies at $(x, y) = (X, Y)$:
 
 $$\surprisalf{X, Y} = \surprisalf{X} + \surprisalf{Y \mid X}.$$ {#eq-entropy-chain-rule-2}
 
-Both terms on the right are nonnegative (@cor-surprisal-discrete-nonnegative),
+Both terms on the right are nonnegative, since [no surprisal of a discrete value is negative](https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative),
 so the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the sum is the sum of the expectation of each term:
 
 $$
