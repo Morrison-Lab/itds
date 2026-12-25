@@ -8,7 +8,7 @@ Of the $1731$ men and boys, $367$ survived [@dawson1995unusual].
 The [entropy](#def-loss-entropy) of the [zero-one score](#def-zero-one-score) is $126 / 470$ for the first group and $367 / 1731$ for the second.
 The first group is the fraction $\combwt = 470 / 2201$ of all the people,
 so the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the two entropies is $\paren{126 + 367} / 2201 \approx 0.224$.
-The entropy [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) the people together is $711 / 2201 \approx 0.323$,
+The entropy for the two groups together is $711 / 2201 \approx 0.323$,
 which is larger,
 as @thm-loss-entropy-concave says.
 

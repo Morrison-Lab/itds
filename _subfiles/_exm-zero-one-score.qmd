@@ -3,7 +3,8 @@
 
 <!-- no-figure: the example counts wrong guesses -->
 
-Of the $2201$ people on the Titanic, $711$ survived [@dawson1995unusual].
+Of the $2201$ people on the Titanic, $711$ survived [@dawson1995unusual],
+as [an earlier example](proper-scoring-rules.qmd#exm-titanic-forecasts) says.
 The [forecast](proper-scoring-rules.qmd#def-probability-forecast) that gives everyone the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of surviving $711 / 2201 \approx 0.323$ [guesses](fano-inequality.qmd#def-guess) that nobody survived.
 Its [zero-one score](#def-zero-one-score) is $1$ for each of the $711$ survivors,
 so its average score is $0.323$.

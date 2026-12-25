@@ -2,7 +2,7 @@
 #### Sources, and other names
 
 
-The [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) form of a [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule) goes back to McCarthy and to Savage,
+The [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) form of a [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule) goes back to McCarthy and to Savage,
 as @duchi2026information [section 14.6] explains.
 @gneiting2007strictly give a version for general [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
 [Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 14.2.1 of @duchi2026information also covers [forecasts](proper-scoring-rules.qmd#def-probability-forecast) with zero [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and infinite [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function),

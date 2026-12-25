@@ -27,5 +27,6 @@ The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infi
 
 For the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score), the two terms of @eq-loss-information are the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{\Outvar}$ and the [conditional entropy](entropy.qmd#thm-conditional-entropy-average) $\entropyf{\Outvar \given \Predvar}$ by @thm-loss-entropies.
 [Their difference is the mutual information](mutual-information.qmd#thm-mutual-information-reduction).
+The page on [proper scoring rules](proper-scoring-rules.qmd#def-proper-scoring-rule) states [the same fact for forecasts](proper-scoring-rules.qmd#thm-forecast-information), and [its version for the Brier score](proper-scoring-rules.qmd#thm-forecast-variance).
 
 :::

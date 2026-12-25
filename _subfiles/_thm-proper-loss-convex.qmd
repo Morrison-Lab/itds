@@ -3,7 +3,7 @@
 
 
 Consider only [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, \nclasses}$ that are positive everywhere,
-and only [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) with finite values.
+and only [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) with finite values, which may be negative.
 
 1. Let $\negentropy$ be a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) with a [subgradient](#def-subgradient) $\subgradat{\forecast}$ at every $\forecast$.
    Then the loss
@@ -23,7 +23,8 @@ and only [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-fun
 
 *Part 1.*
 Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$.
-The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\subgradatf{\forecast}{\Outvar}$ is $\sumto{\classlabel}{\nclasses} \truepmff{\classlabel} \subgradatf{\forecast}{\classlabel}$, so
+The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\subgradatf{\forecast}{\Outvar}$ is $\sumto{\classlabel}{\nclasses} \truepmff{\classlabel} \subgradatf{\forecast}{\classlabel}$,
+so
 
 $$
 \ba
@@ -34,12 +35,13 @@ $$
 $$ {#eq-proper-loss-convex-proof}
 
 The two sides are equal when the [forecast](proper-scoring-rules.qmd#def-probability-forecast) is $\truepmf$ itself.
-So $\truepmf$ has the smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk), and that [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is $-\negentropyf{\truepmf}$.
+So $\truepmf$ has the smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk), which is $-\negentropyf{\truepmf}$.
 
 *Part 2.*
 Let $\negentropy = -\lossentropy$ and $\subgradatf{\forecast}{\classlabel} = -\lossf{\forecast, \classlabel}$.
-By @thm-loss-entropy-concave, $\negentropy$ is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
-The loss is [proper](proper-scoring-rules.qmd#def-proper-scoring-rule),
+The proof of @thm-loss-entropy-concave also works when all the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) are positive everywhere,
+so $\negentropy$ is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
+The [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is [proper](proper-scoring-rules.qmd#def-proper-scoring-rule),
 so its [entropy](#def-loss-entropy) at $\forecast$ is the expected loss of $\forecast$ when the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) has the mass function $\forecast$:
 
 $$
@@ -48,7 +50,8 @@ $$ {#eq-proper-loss-convex-entropy}
 
 So the right side of @eq-proper-loss-convex is $-\subgradatf{\forecast}{\outvar}$, which is $\lossf{\forecast, \outvar}$.
 It remains to check that $\subgradat{\forecast}$ is a [subgradient](#def-subgradient).
-The entropy at $\truepmf$ is at most the expected loss of $\forecast$ under $\truepmf$, so
+The entropy at $\truepmf$ is at most the expected loss of $\forecast$ under $\truepmf$,
+so
 
 $$
 \ba

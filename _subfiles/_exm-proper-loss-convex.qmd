@@ -5,7 +5,9 @@
 
 Let $\negentropyf{\forecast} = \sumto{\classlabel}{\nclasses} \forecastf{\classlabel} \lnf{\forecastf{\classlabel}}$,
 which is minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
-Its [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) in $\forecastf{\classlabel}$ is $\subgradatf{\forecast}{\classlabel} = 1 + \lnf{\forecastf{\classlabel}}$.
+Its [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) $\subgradatf{\forecast}{\classlabel} = 1 + \lnf{\forecastf{\classlabel}}$ are a [subgradient](#def-subgradient) of $\negentropy$ at $\forecast$,
+because the left side of @eq-subgradient minus the right side is the [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{\truepmf}{\forecast}$,
+which [is never negative](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative).
 With these numbers, the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) in @eq-proper-loss-convex is
 
 $$

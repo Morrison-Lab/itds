@@ -5,7 +5,7 @@
 
 Let $\negentropy$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) values of the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, \nclasses}$ that are positive everywhere.
 Let $\forecast$ be one of these mass functions.
-A **subgradient** of $\negentropy$ at $\forecast$ is a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of numbers $\subgradatf{\forecast}{1}, \ldots, \subgradatf{\forecast}{\nclasses}$ such that
+A **subgradient** of $\negentropy$ at $\forecast$ consists of numbers $\subgradatf{\forecast}{1}, \ldots, \subgradatf{\forecast}{\nclasses}$ such that
 
 $$
 \negentropyf{\truepmf} \ge \negentropyf{\forecast} + \sumto{\classlabel}{\nclasses} \subgradatf{\forecast}{\classlabel} \paren{\truepmff{\classlabel} - \forecastf{\classlabel}}

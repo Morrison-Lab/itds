@@ -2,7 +2,7 @@
 title: "Loss functions and generalized entropy"
 home-summary: |
   how each [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has an [entropy](loss-functions-and-entropy.qmd#def-loss-entropy) of its own,
-  and how every [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule) comes from a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function)
+  and how every [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule) comes from a convex function
 format:
   html: default
   revealjs:
@@ -20,9 +20,8 @@ The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entrop
 Any other [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has a smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) too,
 and this page calls it the [entropy of the loss](#def-loss-entropy).
 The drop in this [entropy](#def-loss-entropy) says how much a [predictor](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) tells us about an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
-The entropy also determines the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function):
-every [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule) can be rebuilt from its entropy,
-and the cost of a wrong forecast is a [Bregman divergence](#def-bregman-divergence).
+Every [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule) is built from a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on), which is minus its entropy.
+The cost of a wrong forecast is then a [Bregman divergence](#def-bregman-divergence).
 All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 
 # The entropy of a loss {#sec-loss-entropy}

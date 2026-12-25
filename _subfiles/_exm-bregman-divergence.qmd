@@ -5,6 +5,7 @@ Let the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def
 and let $\negentropy$ be minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
 Then $\negentropyf{\forecast}$ depends only on $\forecastf{1}$.
 @fig-bregman-divergence draws it with its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at $\forecastf{1} = 0.8$.
+Let $\truepmff{1} = 711 / 2201 \approx 0.323$, the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the people on the Titanic who survived.
 The [Bregman divergence](#def-bregman-divergence) of $\forecast$ from $\truepmf$ is the height of the curve above this line at $\truepmff{1}$.
 It is not negative,
 because the curve is never below the line.
@@ -56,7 +57,7 @@ arrows(
   length = 0.08,
   lwd = 2
 )
-text(truth_one, -0.95, "Bregman divergence", pos = 4)
+text(truth_one, -0.95, "Bregman divergence", pos = 2)
 legend(
   "top",
   legend = c("minus the entropy", "tangent line at 0.8"),
