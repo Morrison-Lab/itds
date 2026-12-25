@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:23:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 20:15:00 (PST)</p>
 </section><section class="slide level2"><p>A <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data set</a> often has more <a href="https://morrison-lab.github.io/sds/model-validation.html#def-feature">features</a> than a <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">prediction</a> needs. The <a href="./mutual-information.html#def-mutual-information">mutual information</a> between some features and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> is the drop that they allow in the <a href="./proper-scoring-rules.html#thm-forecast-information">best expected logarithmic score</a>. So it compares sets of features before anyone chooses a model.</p>
 </section><section><section id="sec-what-each-feature-adds" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Adding features one by one</h1>
@@ -614,6 +614,14 @@ Figure&nbsp;2: The average <a href="#/def-plug-in-information">plug-in estimate<
 <p><span id="eq-sol-lamp-with-a-hint"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X_3 ; Y\right)\mathclose{}} = 1 - h(0.1) \approx 0.531. \tag{11}\]</span></span></p>
 <p>Here <span class="math inline">\(h\)</span> is the <a href="./channel-capacity.html#def-binary-entropy">binary entropy function</a>. So <a href="#/def-forward-selection">forward selection</a> chooses the photograph first. The best <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pair</a> is the two switches, with <span class="math inline">\(1\)</span> bit, and the photograph is not in it.</p>
 </div>
+</section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
+
+</section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="murphy2022probabilistic">Murphy (<a href="#/references" role="doc-biblioref" onclick="">2022, sec. 6.3</a>)</span>: <a href="./mutual-information.html#def-mutual-information">mutual information</a>, and the use of <a href="./fano-inequality.html#thm-fano">Fano’s inequality</a> to justify choosing variables by it. A free copy is on <a href="https://probml.github.io/pml-book/book1.html">the author’s book page</a>.</li>
+</ul>
+</div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
@@ -625,6 +633,9 @@ Cover, Thomas M. 1974. <span>“The Best Two Independent Measurements Are Not th
 </div>
 <div id="ref-dawson1995unusual" class="csl-entry" role="listitem">
 Dawson, Robert J. MacG. 1995. <span>“The <span>‘Unusual Episode’</span> Data Revisited.”</span> <em>Journal of Statistics Education</em> 3 (3). <a href="https://doi.org/10.1080/10691898.1995.11910499">https://doi.org/10.1080/10691898.1995.11910499</a>.
+</div>
+<div id="ref-murphy2022probabilistic" class="csl-entry" role="listitem">
+Murphy, Kevin P. 2022. <em>Probabilistic Machine Learning: An Introduction</em>. MIT Press. <a href="https://probml.github.io/pml-book/book1.html">https://probml.github.io/pml-book/book1.html</a>.
 </div>
 <div id="ref-paninski2003estimation" class="csl-entry" role="listitem">
 Paninski, Liam. 2003. <span>“Estimation of Entropy and Mutual Information.”</span> <em>Neural Computation</em> 15 (6): 1191–253. <a href="https://doi.org/10.1162/089976603321780272">https://doi.org/10.1162/089976603321780272</a>.

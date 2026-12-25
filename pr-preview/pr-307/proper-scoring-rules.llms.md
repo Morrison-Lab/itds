@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:23:48 (PST)
+Last modified: 2026-12-24 20:15:00 (PST)
 
 A weather forecaster says that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of rain is $0.7$, and it rains. A score says how good such a [forecast](#def-probability-forecast) was. A [proper scoring rule](#def-proper-scoring-rule) gives the best average score to a forecaster who reports the true probabilities. For the [logarithmic score](#def-logarithmic-score), the average score of a wrong forecast is larger than the best average score by a [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). With extra knowledge, the best average score is smaller by a [mutual information](mutual-information.llms.md#def-mutual-information). The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score is a sum of parts, and one part is zero exactly when the forecast is [calibrated](#def-calibrated-forecast). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 
@@ -760,6 +760,13 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > \tag{30}$$
 >
 > so no [forecast](#def-probability-forecast) has a smaller [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) than $p$ ([Duchi 2026](#ref-duchi2026information), example 14.2.4).
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, chaps. 14–15](#ref-duchi2026information)): [proper scoring rules](proper-scoring-rules.llms.md#def-proper-scoring-rule) and calibration. A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Gneiting and Raftery ([2007](#ref-gneiting2007strictly)): [proper scoring rules](proper-scoring-rules.llms.md#def-proper-scoring-rule) and their use in [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 
 # References
 

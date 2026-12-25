@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:23:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 20:15:00 (PST)</p>
 </section><section class="slide level2"><p>Suppose that we know only the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of a <a href="https://morrison-lab.github.io/sds/sufficiency.html#def-statistic">statistic</a>, and we want a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> that assumes nothing else. One choice is the distribution with the largest <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> among all those with that mean. Unless the mean is the least or the greatest possible value, this distribution is a member of an <a href="https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family">exponential family</a>. When the mean is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> of some <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>, <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a> in this <a href="#/def-statistic-family">family</a> picks the same distribution. Both facts follow from <a href="#/thm-divergence-decomposition">one equation</a> for the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-mean-constraint" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Many distributions with one mean</h1>
@@ -899,9 +899,24 @@ p(x) = \begin{cases}
 <p>For <span class="math inline">\(\mathbb{f}= g\)</span>, the left side is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of <span class="math inline">\(g\)</span>. So <span class="math inline">\(g\)</span> attains the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a>.</p>
 <p>For any <span class="math inline">\(X\)</span>, <a href="#/lem-density-cross-entropy" class="quarto-xref">Lemma&nbsp;2</a> says that the entropy is at most <span class="math inline">\(1 - {\ln\mathopen{}\left({\lambda}\right)\mathclose{}}\)</span>, with equality only when <span class="math inline">\(\mathbb{f}\)</span> and <span class="math inline">\(g\)</span> are <a href="https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere">equal almost everywhere</a>. In that case <span class="math inline">\(X\)</span> has the exponential distribution.</p>
 </div>
+</section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
+
+</section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026, sec. 14.4</a>)</span>: <a href="https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family">exponential families</a> and <a href="./maximum-entropy.html#def-maximum-entropy-distribution">maximum entropy distributions</a>. A free copy is on <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">the author’s website</a>.</li>
+<li>
+<span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, secs. 12.1 and 12.2</a>)</span>: <a href="./maximum-entropy.html#def-maximum-entropy-distribution">maximum entropy distributions</a>, with examples.</li>
+<li>
+<span class="citation" data-cites="mackay2003information">MacKay (<a href="#/references" role="doc-biblioref" onclick="">2003</a>, exercise 22.13)</span>: an exercise on <a href="./maximum-entropy.html#def-maximum-entropy-distribution">maximum entropy distributions</a> and <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a> in <a href="https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family">exponential families</a>, with warnings about some uses of the first.</li>
+</ul>
+</div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-cover2006elements" class="csl-entry" role="listitem">
+Cover, Thomas M., and Joy A. Thomas. 2006. <em>Elements of Information Theory</em>. 2nd ed. Wiley-Interscience. <a href="https://doi.org/10.1002/047174882X">https://doi.org/10.1002/047174882X</a>.
+</div>
 <div id="ref-duchi2026information" class="csl-entry" role="listitem">
 Duchi, John. 2026. <em>Information Theory, Learning, and Statistics</em>. <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">https://web.stanford.edu/~jduchi/projects/Duchi27.pdf</a>.
 </div>
@@ -910,6 +925,9 @@ Enk, Steven J. van. 2014. <span>“The <span>Brandeis</span> Dice Problem and St
 </div>
 <div id="ref-jaynes1957information" class="csl-entry" role="listitem">
 Jaynes, E. T. 1957. <span>“Information Theory and Statistical Mechanics.”</span> <em>Physical Review</em> 106 (4): 620–30. <a href="https://doi.org/10.1103/PhysRev.106.620">https://doi.org/10.1103/PhysRev.106.620</a>.
+</div>
+<div id="ref-mackay2003information" class="csl-entry" role="listitem">
+MacKay, David J. C. 2003. <em>Information Theory, Inference, and Learning Algorithms</em>. Cambridge University Press.
 </div>
 <div id="ref-rau2011inferring" class="csl-entry" role="listitem">
 Rau, Jochen. 2011. <span>“Inferring the <span>Gibbs</span> State of a Small Quantum System.”</span> <em>Physical Review A</em> 84 (1): 012101. <a href="https://doi.org/10.1103/PhysRevA.84.012101">https://doi.org/10.1103/PhysRevA.84.012101</a>.

@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:23:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 20:15:00 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of one model from another is the number of <a href="./entropy.html#def-bit">bits</a> per value that a code built for the model wastes, by the <a href="./source-coding.html#thm-cross-entropy-decomposition">cross-entropy decomposition</a>. This page applies that to data, and shows that the model a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> picks is the model with the least waste.</p>
 </section><section id="sec-maximum-likelihood-kl" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maximum likelihood</h2>
@@ -544,9 +544,34 @@ Figure&nbsp;2: <a href="./entropy.html#def-bit">Bits</a> in favor of the true mo
 0.5 \log_2 0.5 + 0.3 \log_2 0.3 + 0.2 \log_2 0.2 \approx -0.500 - 0.521 - 0.464 = -1.485.
 \tag{10}\]</span></span></p>
 </div>
+</section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+<div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026, sec. 2.1</a>)</span>: the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> and its basic properties. A free copy is on <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">the author’s website</a>.</li>
+<li>
+<span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, secs. 2.3 and 2.6</a>)</span>: the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a>, there called <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">relative entropy</a>.</li>
+<li>
+<span class="citation" data-cites="mackay2003information">MacKay (<a href="#/references" role="doc-biblioref" onclick="">2003, sec. 2.6</a>)</span>: the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> and Gibbs’ <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a>.</li>
+<li>
+<span class="citation" data-cites="murphy2022probabilistic">Murphy (<a href="#/references" role="doc-biblioref" onclick="">2022, sec. 6.2</a>)</span>: the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a>, its link to <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a>, and the effect of exchanging its two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a>. A free copy is on <a href="https://probml.github.io/pml-book/book1.html">the author’s book page</a>.</li>
+</ul>
+</div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
-<div id="refs" role="list">
-
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-cover2006elements" class="csl-entry" role="listitem">
+Cover, Thomas M., and Joy A. Thomas. 2006. <em>Elements of Information Theory</em>. 2nd ed. Wiley-Interscience. <a href="https://doi.org/10.1002/047174882X">https://doi.org/10.1002/047174882X</a>.
+</div>
+<div id="ref-duchi2026information" class="csl-entry" role="listitem">
+Duchi, John. 2026. <em>Information Theory, Learning, and Statistics</em>. <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">https://web.stanford.edu/~jduchi/projects/Duchi27.pdf</a>.
+</div>
+<div id="ref-mackay2003information" class="csl-entry" role="listitem">
+MacKay, David J. C. 2003. <em>Information Theory, Inference, and Learning Algorithms</em>. Cambridge University Press.
+</div>
+<div id="ref-murphy2022probabilistic" class="csl-entry" role="listitem">
+Murphy, Kevin P. 2022. <em>Probabilistic Machine Learning: An Introduction</em>. MIT Press. <a href="https://probml.github.io/pml-book/book1.html">https://probml.github.io/pml-book/book1.html</a>.
+</div>
 </div>
 
 

@@ -110,6 +110,10 @@
      "title": "Minimax lower bounds"
     },
     {
+     "page": "assouad-method",
+     "title": "Assouad's method"
+    },
+    {
      "page": "van-trees-inequality",
      "title": "Fisher information and the Van Trees inequality"
     },
@@ -120,6 +124,10 @@
     {
      "page": "pac-bayes-bounds",
      "title": "PAC-Bayes bounds and adaptive data analysis"
+    },
+    {
+     "page": "divergence-lower-bounds",
+     "title": "Lower bounds from f-divergences"
     },
     {
      "page": "concentration-inequalities",
@@ -153,6 +161,106 @@
   }
  ],
  "nodes": [
+  {
+   "id": "ids/assouad-method#cor-assouad-neighbors",
+   "site": "ids",
+   "page": "assouad-method",
+   "div": "cor-assouad-neighbors",
+   "kind": "cor",
+   "title": "It is enough to compare lists that differ in one entry",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/assouad-method#cor-unequal-groups",
+   "site": "ids",
+   "page": "assouad-method",
+   "div": "cor-unequal-groups",
+   "kind": "cor",
+   "title": "With groups of different sizes, the lower bound adds one over each size",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/assouad-method#def-component-average",
+   "site": "ids",
+   "page": "assouad-method",
+   "div": "def-component-average",
+   "kind": "def",
+   "title": "Average mass functions of a block",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/assouad-method#def-hypercube-family",
+   "site": "ids",
+   "page": "assouad-method",
+   "div": "def-hypercube-family",
+   "kind": "def",
+   "title": "Hypercube family",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/assouad-method#def-lipschitz-function",
+   "site": "ids",
+   "page": "assouad-method",
+   "div": "def-lipschitz-function",
+   "kind": "def",
+   "title": "Lipschitz function",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/assouad-method#lem-bumps-lower-bound",
+   "site": "ids",
+   "page": "assouad-method",
+   "div": "lem-bumps-lower-bound",
+   "kind": "lem",
+   "title": "Small bumps on a flat curve are hard to detect",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/assouad-method#lem-logistic-divergence",
+   "site": "ids",
+   "page": "assouad-method",
+   "div": "lem-logistic-divergence",
+   "kind": "lem",
+   "title": "The divergence between two logistic outcomes is at most one eighth of the squared difference in log-odds",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/assouad-method#thm-assouad-averages",
+   "site": "ids",
+   "page": "assouad-method",
+   "div": "thm-assouad-averages",
+   "kind": "thm",
+   "title": "Assouad's method: each block adds the error of one test",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/assouad-method#thm-curve-rate",
+   "site": "ids",
+   "page": "assouad-method",
+   "div": "thm-curve-rate",
+   "kind": "thm",
+   "title": "The error for an unknown curve decreases like the sample size to the power minus two thirds",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/assouad-method#thm-logistic-lower-bound",
+   "site": "ids",
+   "page": "assouad-method",
+   "div": "thm-logistic-lower-bound",
+   "kind": "thm",
+   "title": "Every estimator of logistic regression coefficients has an error of at least a sum over the covariates",
+   "external": false,
+   "position": 6
+  },
   {
    "id": "ids/bounded-differences#cor-entropy-concentration",
    "site": "ids",
@@ -712,6 +820,66 @@
    "title": "Randomized response is differentially private",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "site": "ids",
+   "page": "divergence-lower-bounds",
+   "div": "cor-chapman-robbins",
+   "kind": "cor",
+   "title": "Hammersley--Chapman--Robbins bound: the variance of an unbiased estimator is at least a squared difference divided by a chi-squared divergence",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/divergence-lower-bounds#def-divergence-generator-conjugate",
+   "site": "ids",
+   "page": "divergence-lower-bounds",
+   "div": "def-divergence-generator-conjugate",
+   "kind": "def",
+   "title": "Convex conjugate of a divergence generator",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/divergence-lower-bounds#lem-generator-above-tangent",
+   "site": "ids",
+   "page": "divergence-lower-bounds",
+   "div": "lem-generator-above-tangent",
+   "kind": "lem",
+   "title": "A divergence generator is never below its tangent lines",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "site": "ids",
+   "page": "divergence-lower-bounds",
+   "div": "prp-log-mean-bound",
+   "kind": "prp",
+   "title": "For the Kullback--Leibler divergence, the lower bound with the logarithm of a mean is at least the lower bound from the convex conjugate",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "site": "ids",
+   "page": "divergence-lower-bounds",
+   "div": "thm-chi-squared-mean-difference",
+   "kind": "thm",
+   "title": "The squared difference of two means is at most the chi-squared divergence times a variance",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "site": "ids",
+   "page": "divergence-lower-bounds",
+   "div": "thm-f-divergence-variational",
+   "kind": "thm",
+   "title": "Every function of the outcome with finite conjugate values gives a lower bound on an f-divergence",
+   "external": false,
+   "position": 2
   },
   {
    "id": "ids/entropy#cor-conditional-entropy-difference",
@@ -2759,7 +2927,7 @@
    "page": "surrogate-losses",
    "div": "def-convex-conjugate",
    "kind": "def",
-   "title": "Convex conjugate",
+   "title": "Convex conjugate on the unit interval",
    "external": false,
    "position": 4
   },
@@ -3244,6 +3412,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension"
   },
   {
+   "id": "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-cauchy-schwarz",
+   "kind": "thm",
+   "title": "cauchy schwarz",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz"
+  },
+  {
    "id": "lads/linear-algebra-inner-products#thm-triangle-inequality",
    "site": "lads",
    "page": "linear-algebra-inner-products",
@@ -3272,6 +3450,16 @@
    "title": "matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-euclidean-distance",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-euclidean-distance",
+   "kind": "def",
+   "title": "euclidean distance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance"
   },
   {
    "id": "lads/linear-algebra-subspaces#def-rank",
@@ -3574,6 +3762,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree"
   },
   {
+   "id": "mds/algebra-polynomials#def-slope",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-slope",
+   "kind": "def",
+   "title": "slope",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope"
+  },
+  {
    "id": "mds/algebra-sums#def-denominator",
    "site": "mds",
    "page": "algebra-sums",
@@ -3592,6 +3790,16 @@
    "title": "fraction",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction"
+  },
+  {
+   "id": "mds/algebra-sums#def-proportion",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-proportion",
+   "kind": "def",
+   "title": "proportion",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion"
   },
   {
    "id": "mds/algebra-sums#def-proportional",
@@ -3864,6 +4072,16 @@
    "url": "https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy"
   },
   {
+   "id": "pds/entropy#def-divergence",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-divergence",
+   "kind": "def",
+   "title": "divergence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-divergence"
+  },
+  {
    "id": "pds/entropy#def-entropy",
    "site": "pds",
    "page": "entropy",
@@ -4124,6 +4342,16 @@
    "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln"
   },
   {
+   "id": "pds/loss-risk#def-input",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-input",
+   "kind": "def",
+   "title": "input",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-input"
+  },
+  {
    "id": "pds/loss-risk#def-loss-function",
    "site": "pds",
    "page": "loss-risk",
@@ -4132,6 +4360,16 @@
    "title": "loss function",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function"
+  },
+  {
+   "id": "pds/loss-risk#def-outcome",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-outcome",
+   "kind": "def",
+   "title": "outcome",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-outcome"
   },
   {
    "id": "pds/loss-risk#def-prediction",
@@ -4202,6 +4440,16 @@
    "title": "experiment outcome",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome"
+  },
+  {
+   "id": "pds/probability-basics#def-log-odds",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-log-odds",
+   "kind": "def",
+   "title": "log odds",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds"
   },
   {
    "id": "pds/probability-basics#def-mutually-exclusive",
@@ -4474,6 +4722,16 @@
    "url": "https://morrison-lab.github.io/sds/classification.html#def-class"
   },
   {
+   "id": "sds/estimation#def-bias",
+   "site": "sds",
+   "page": "estimation",
+   "div": "def-bias",
+   "kind": "def",
+   "title": "bias",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/estimation.html#def-bias"
+  },
+  {
    "id": "sds/estimation#def-estimate",
    "site": "sds",
    "page": "estimation",
@@ -4494,6 +4752,16 @@
    "url": "https://morrison-lab.github.io/sds/estimation.html#def-estimator"
   },
   {
+   "id": "sds/estimation#def-mse",
+   "site": "sds",
+   "page": "estimation",
+   "div": "def-mse",
+   "kind": "def",
+   "title": "mse",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/estimation.html#def-mse"
+  },
+  {
    "id": "sds/estimation#def-unbiased",
    "site": "sds",
    "page": "estimation",
@@ -4502,6 +4770,16 @@
    "title": "unbiased",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/estimation.html#def-unbiased"
+  },
+  {
+   "id": "sds/estimation#thm-mse-bias-variance",
+   "site": "sds",
+   "page": "estimation",
+   "div": "thm-mse-bias-variance",
+   "kind": "thm",
+   "title": "mse bias variance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/estimation.html#thm-mse-bias-variance"
   },
   {
    "id": "sds/exploratory-descriptive#def-observation",
@@ -4634,6 +4912,16 @@
    "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-score"
   },
   {
+   "id": "sds/logistic-inference#def-logistic-regression",
+   "site": "sds",
+   "page": "logistic-inference",
+   "div": "def-logistic-regression",
+   "kind": "def",
+   "title": "logistic regression",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression"
+  },
+  {
    "id": "sds/model-validation#def-data-set",
    "site": "sds",
    "page": "model-validation",
@@ -4735,6 +5023,434 @@
   }
  ],
  "edges": [
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "ids/assouad-method#def-component-average"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "ids/assouad-method#def-hypercube-family"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "ids/assouad-method#thm-assouad-averages"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "ids/testing-two-distributions#thm-pinsker"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "mds/algebra-convexity#def-concave"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "mds/algebra-convexity#thm-jensen"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "pds/entropy#thm-tv-distance-half-sum"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/assouad-method#cor-assouad-neighbors",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "ids/assouad-method#def-component-average"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "ids/assouad-method#def-hypercube-family"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "ids/testing-two-distributions#thm-kl-divergence-n-fold"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "mds/algebra-sums#def-proportion"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/assouad-method#cor-unequal-groups",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/assouad-method#def-component-average",
+   "ids/assouad-method#def-hypercube-family"
+  ],
+  [
+   "ids/assouad-method#def-component-average",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/assouad-method#def-component-average",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/assouad-method#def-hypercube-family",
+   "lads/linear-algebra-orthogonality#def-euclidean-distance"
+  ],
+  [
+   "ids/assouad-method#def-hypercube-family",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/assouad-method#def-hypercube-family",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/assouad-method#def-lipschitz-function",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "ids/assouad-method#def-hypercube-family"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "ids/assouad-method#def-lipschitz-function"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "ids/assouad-method#thm-assouad-averages"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "ids/testing-two-distributions#thm-pinsker"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "lads/linear-algebra-orthogonality#def-euclidean-distance"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "mds/algebra-polynomials#def-slope"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "pds/entropy#def-divergence"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/assouad-method#lem-bumps-lower-bound",
+   "vcods/optimization-convexity#cor-log-below-tangent"
+  ],
+  [
+   "ids/assouad-method#lem-logistic-divergence",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/assouad-method#lem-logistic-divergence",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/assouad-method#lem-logistic-divergence",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/assouad-method#lem-logistic-divergence",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "ids/assouad-method#lem-logistic-divergence",
+   "mds/calculus-derivatives#def-tangent-line"
+  ],
+  [
+   "ids/assouad-method#lem-logistic-divergence",
+   "pds/entropy#def-divergence"
+  ],
+  [
+   "ids/assouad-method#lem-logistic-divergence",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "ids/assouad-method#lem-logistic-divergence",
+   "pds/probability-basics#def-log-odds"
+  ],
+  [
+   "ids/assouad-method#lem-logistic-divergence",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/assouad-method#lem-logistic-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/assouad-method#lem-logistic-divergence",
+   "vcods/optimization-optimality#thm-taylor-1d"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "ids/assouad-method#def-component-average"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "ids/assouad-method#def-hypercube-family"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "ids/minimax-lower-bounds#lem-estimate-to-guess"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "ids/testing-two-distributions#def-total-testing-error"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "ids/testing-two-distributions#thm-least-testing-error"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "lads/linear-algebra-orthogonality#def-euclidean-distance"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "sds/estimation#def-mse"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/assouad-method#thm-assouad-averages",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "ids/assouad-method#def-lipschitz-function"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "ids/assouad-method#lem-bumps-lower-bound"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "mds/algebra-sums#def-proportion"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "sds/estimation#def-bias"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "sds/estimation#thm-mse-bias-variance"
+  ],
+  [
+   "ids/assouad-method#thm-curve-rate",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "ids/assouad-method#def-hypercube-family"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "ids/assouad-method#lem-logistic-divergence"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "ids/assouad-method#thm-assouad-averages"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "ids/testing-two-distributions#thm-pinsker"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "pds/entropy#def-divergence"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "pds/probability-basics#def-log-odds"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/assouad-method#thm-logistic-lower-bound",
+   "sds/logistic-inference#def-logistic-regression"
+  ],
   [
    "ids/bounded-differences#cor-entropy-concentration",
    "ids/bounded-differences#thm-bounded-differences"
@@ -6017,6 +6733,182 @@
   ],
   [
    "ids/differential-privacy#thm-randomized-response-private",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "ids/f-divergences#def-chi-squared-divergence"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "sds/estimation#def-unbiased"
+  ],
+  [
+   "ids/divergence-lower-bounds#def-divergence-generator-conjugate",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/divergence-lower-bounds#def-divergence-generator-conjugate",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/divergence-lower-bounds#def-divergence-generator-conjugate",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/divergence-lower-bounds#lem-generator-above-tangent",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/divergence-lower-bounds#lem-generator-above-tangent",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "ids/divergence-lower-bounds#lem-generator-above-tangent",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/divergence-lower-bounds#lem-generator-above-tangent",
+   "mds/calculus-derivatives#def-tangent-line"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "ids/divergence-lower-bounds#lem-generator-above-tangent"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "ids/pac-bayes-bounds#thm-change-of-distribution"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "ids/f-divergences#def-chi-squared-divergence"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "ids/divergence-lower-bounds#def-divergence-generator-conjugate"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "ids/divergence-lower-bounds#lem-generator-above-tangent"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "ids/f-divergences#def-f-divergence"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
    "pds/random-variables#def-pmf"
   ],
   [
@@ -11318,6 +12210,10 @@
   [
    "ids/surrogate-losses#def-conditional-margin-risk",
    "sds/classification#def-class"
+  ],
+  [
+   "ids/surrogate-losses#def-convex-conjugate",
+   "ids/divergence-lower-bounds#def-divergence-generator-conjugate"
   ],
   [
    "ids/surrogate-losses#def-excess-error",

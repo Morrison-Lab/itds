@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:23:48 (PST)
+Last modified: 2026-12-24 20:15:00 (PST)
 
 A [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) often has more [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) than a [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) needs. The [mutual information](mutual-information.llms.md#def-mutual-information) between some features and the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is the drop that they allow in the [best expected logarithmic score](proper-scoring-rules.llms.md#thm-forecast-information). So it compares sets of features before anyone chooses a model.
 
@@ -309,6 +309,12 @@ A [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-s
 >
 > Here $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). So [forward selection](#def-forward-selection) chooses the photograph first. The best [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) is the two switches, with $1$ bit, and the photograph is not in it.
 
+# Further reading
+
+> **NOTE:**
+>
+> - Murphy ([2022, sec. 6.3](#ref-murphy2022probabilistic)): [mutual information](mutual-information.llms.md#def-mutual-information), and the use of [Fano’s inequality](fano-inequality.llms.md#thm-fano) to justify choosing variables by it. A free copy is on [the author’s book page](https://probml.github.io/pml-book/book1.html).
+
 # References
 
 Battiti, Roberto. 1994. “Using Mutual Information for Selecting Features in Supervised Neural Net Learning.” *IEEE Transactions on Neural Networks* 5 (4): 537–50. <https://doi.org/10.1109/72.298224>.
@@ -316,6 +322,8 @@ Battiti, Roberto. 1994. “Using Mutual Information for Selecting Features in Su
 Cover, Thomas M. 1974. “The Best Two Independent Measurements Are Not the Two Best.” *IEEE Transactions on Systems, Man, and Cybernetics* SMC-4 (1): 116–17. <https://doi.org/10.1109/TSMC.1974.5408535>.
 
 Dawson, Robert J. MacG. 1995. “The ‘Unusual Episode’ Data Revisited.” *Journal of Statistics Education* 3 (3). <https://doi.org/10.1080/10691898.1995.11910499>.
+
+Murphy, Kevin P. 2022. *Probabilistic Machine Learning: An Introduction*. MIT Press. <https://probml.github.io/pml-book/book1.html>.
 
 Paninski, Liam. 2003. “Estimation of Entropy and Mutual Information.” *Neural Computation* 15 (6): 1191–253. <https://doi.org/10.1162/089976603321780272>.
 
