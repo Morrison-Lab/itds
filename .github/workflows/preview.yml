@@ -37,8 +37,10 @@ jobs:
       tinytex: true
       # `_quarto.yml` already selects the `website` profile by default.
       render-profile: ''
-      # The html pages, Word files and slide decks each render for the whole
-      # site, html first: the slides lose their figures when html comes last.
+      # The html pages, the slide decks and the PDFs each render in a job of
+      # their own, at the same time, and a last job merges them (gha#2907).
+      # gha requires html first.
+      parallel-formats: true
       # Word files are left out to save build time (itds#229), since gha's
       # `skip-docx` is on by default; the publish build still renders them.
       # Label a PR `preview:docx` to get its Word files, with tracked changes,
