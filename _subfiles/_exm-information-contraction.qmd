@@ -9,7 +9,7 @@ We compare the [information](mutual-information.qmd#def-mutual-information) abou
 
 ```{r}
 #| label: information-contraction
-#| code-fold: false
+#| code-fold: show
 #| collapse: false
 binary_divergence <- function(first, second) {
   first * log(first / second) +
