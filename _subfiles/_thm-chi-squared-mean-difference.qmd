@@ -1,0 +1,58 @@
+:::{#thm-chi-squared-mean-difference}
+#### The squared difference of two means is at most the chi-squared divergence times a variance
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Let $g$ be a function that gives a number to each outcome.
+Let $m_p$ and $m_q$ be the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $g$ under $p$ and under $q$,
+and let $v_q$ be the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $g$ under $q$.
+The [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) difference of the two means is at most the [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence) times this variance:
+
+$$
+\devof{m_p}{m_q}^2 \le \chisqdivf{p}{q} \, v_q.
+$$ {#eq-chi-squared-mean-difference}
+
+The two sides are equal for the function $g(k) = p_k / q_k$.
+
+:::
+
+::: proof
+
+For any two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf), the differences $p_k - q_k$ add to zero.
+So we can subtract the constant $m_q$ from $g$:
+
+$$
+\ba
+m_p - m_q
+&= \sumto{k}{K} \devof{p_k}{q_k} g(k) && \text{(definitions of the means)} \\
+&= \sumto{k}{K} \devof{p_k}{q_k} \devof{g(k)}{m_q} && \text{(the differences add to zero)} \\
+&= \sumto{k}{K} \frac{p_k - q_k}{\sqrt{q_k}} \cd \sqrt{q_k} \devof{g(k)}{m_q}. && \text{(multiply and divide by } \sqrt{q_k} \text{)}
+\ea
+$$ {#eq-chi-squared-mean-difference-proof}
+
+By the [Cauchy--Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz),
+the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of this sum is at most the product of two [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square).
+The first sum of squares is the [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence),
+and the second is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance):
+
+$$
+\ba
+\sumto{k}{K} \frac{\devof{p_k}{q_k}^2}{q_k} &= \chisqdivf{p}{q}, \\
+\sumto{k}{K} q_k \devof{g(k)}{m_q}^2 &= v_q.
+\ea
+$$ {#eq-chi-squared-mean-difference-squares}
+
+Now let $g(k) = p_k / q_k$,
+which has mean $1$ under $q$.
+Then
+
+$$
+\sqrt{q_k} \devof{g(k)}{m_q} = \sqrt{q_k} \paren{\frac{p_k}{q_k} - 1} = \frac{p_k - q_k}{\sqrt{q_k}}.
+$$ {#eq-chi-squared-mean-difference-equal}
+
+The two factors in the last line of @eq-chi-squared-mean-difference-proof are then equal,
+so the square of the sum is equal to the product of the two sums of squares.
+
+:::

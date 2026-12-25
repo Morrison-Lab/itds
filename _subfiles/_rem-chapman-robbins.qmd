@@ -1,0 +1,16 @@
+:::{#rem-chapman-robbins}
+#### Relation to the Cramér--Rao lower bound
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+The [Cramér--Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao) needs [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) with respect to the parameter.
+@cor-chapman-robbins does not need them,
+so it also works for a parameter that takes only separate values,
+such as the number of defective items in a box.
+For a [smooth family of mass functions](van-trees-inequality.qmd#def-smooth-family) with positive [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf),
+the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the right side of @eq-chapman-robbins as $\param_1$ tends to $\param$ is one over the expected information,
+which is the Cramér--Rao lower bound.
+@exr-chi-squared-information asks for the main step.
+
+:::

@@ -1,0 +1,7 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [{sections 2.3.2 and 9.4}]: [Fano's inequality](fano-inequality.qmd#thm-fano) and [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) from it.
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @cover2006elements [{sections 2.10 and 7.9}]: [Fano's inequality](fano-inequality.qmd#thm-fano) and its use for [channel codes](channel-capacity.qmd#def-channel-code) above the [capacity](channel-capacity.qmd#def-channel-capacity).
+:::

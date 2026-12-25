@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [chapter 8]: private [mechanisms](differential-privacy.qmd#def-mechanism) and the privacy that remains when several of them use one person's record.
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+:::

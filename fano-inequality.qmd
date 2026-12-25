@@ -167,6 +167,10 @@ Fano's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.htm
 
 {{< include ids/_subfiles/_sol-code-at-twice-capacity.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-fano-inequality.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

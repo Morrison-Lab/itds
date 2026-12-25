@@ -1,0 +1,7 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [{sections 11.1 and 11.2}]: the [Cramér--Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao) and [the Van Trees inequality](van-trees-inequality.qmd#thm-van-trees).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @cover2006elements [section 11.10]: [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) and the [Cramér--Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao).
+:::

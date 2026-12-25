@@ -1,0 +1,9 @@
+:::{#rem-divergence-variational-source}
+#### Sources
+
+The [Wikipedia article on f-divergences](https://en.wikipedia.org/wiki/F-divergence) [@wikipedia_f_divergence] gives the variational form and its version for the [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence).
+@duchi2026information [[Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 6.1.1] proves the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) with the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a mean,
+which is called the Donsker--Varadhan representation.
+The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @cor-chapman-robbins comes from @hammersley1950estimating and @chapman1951minimum.
+
+:::

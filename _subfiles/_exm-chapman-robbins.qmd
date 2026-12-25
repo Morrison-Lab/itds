@@ -1,0 +1,75 @@
+:::{#exm-chapman-robbins}
+#### The bound for ten flips of a fair coin
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) be the number of heads in ten [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) flips of a coin,
+let $\param$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads,
+and take a fair coin, with $\param = 0.5$.
+@fig-chapman-robbins shows the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @eq-chapman-robbins for each other value $\param_1$.
+Every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) on the curve is a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased).
+The largest bounds come from values $\param_1$ close to $0.5$.
+They approach $0.025$,
+which is the variance of the [sample proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of heads.
+The variance of an unbiased estimator is at least every one of these bounds,
+so it is at least the number that they approach.
+
+::: {#fig-chapman-robbins}
+
+```{r}
+#| label: chapman-robbins
+#| fig-alt: >-
+#|   A symmetric hump-shaped curve against the other value of the parameter,
+#|   from 0.02 to 0.98. It peaks at 0.025 near 0.5, where it touches a dashed
+#|   horizontal line, and falls to nearly zero at both ends.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3.6
+# squared difference over the chi-squared divergence, for ten flips
+heads <- 0:10
+fair_count <- dbinom(heads, size = 10, prob = 0.5)
+other_values <- seq(0.02, 0.98, by = 0.01)
+other_values <- other_values[abs(other_values - 0.5) > 1e-6]
+variance_bounds <- vapply(
+  X = other_values,
+  FUN = function(other) {
+    other_count <- dbinom(heads, size = 10, prob = other)
+    (other - 0.5)^2 / sum((other_count - fair_count)^2 / fair_count)
+  },
+  FUN.VALUE = numeric(1)
+)
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = other_values,
+  y = variance_bounds,
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 0.028),
+  xlab = "Other value of the parameter",
+  ylab = ""
+)
+title(ylab = "Variance", line = 4)
+abline(h = 0.5 * 0.5 / 10, lwd = 2, lty = 2, col = "#D55E00")
+legend(
+  x = "top",
+  inset = c(0, -0.17),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("lower bound", "variance of the sample proportion")
+)
+par(old_par)
+```
+
+[Lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads,
+from ten flips of a fair coin.
+Each other value of the probability gives one [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+:::
+
+:::

@@ -1,0 +1,71 @@
+:::{#thm-curve-rate}
+#### The error for an unknown curve decreases like the sample size to the power minus two thirds
+
+In the setting of @lem-bumps-lower-bound,
+let the [Lipschitz](#def-lipschitz-function) constant $\lipconst$ be at least $1$,
+and let the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size $\nobs$ be at least $3 \lipconst$.
+The smallest [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse), averaged over the positions, is between two multiples of $\powf{\lipconst / \nobs}{2 / 3}$:
+
+$$
+\frac{1}{1536} \powf{\frac{\lipconst}{\nobs}}{2/3}
+\le \inf_{\eparam} \frac{1}{\nobs} \maxMSE{\eparam} \le
+17 \powf{\frac{\lipconst}{\nobs}}{2/3}.
+$$ {#eq-curve-rate}
+
+:::
+
+::: proof
+
+Let $\blocktarget = \powf{\nobs / \lipconst}{2/3}$.
+The number $\blocktarget$ is at least $3^{2/3} \approx 2.08$ and at most $\nobs$.
+
+*The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).*
+Let $\blocksize$ be the largest even number that is at most $\blocktarget$.
+Then $\blocksize$ is at least $\blocktarget / 2$.
+The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $\blocksize$ is at least $4$,
+so $2$ is at most half of that square.
+Therefore
+
+$$
+\blocksize (\blocksize^2 + 2)
+\le \tfrac{3}{2} \blocksize^3
+\le \tfrac{3}{2} \blocktarget^3
+= \frac{3 \nobs^2}{2 \lipconst^2}.
+$$ {#eq-curve-rate-block-size}
+
+So @lem-bumps-lower-bound gives
+
+$$
+\ba
+\frac{1}{\nobs} \maxMSE{\eparam}
+&\ge \frac{1}{384} \cd \frac{\lipconst^2}{\nobs^2} \cd \frac{\blocktarget^2}{4} && \text{(} \blocksize \ge \blocktarget / 2 \text{)} \\
+&= \frac{1}{1536} \sqf{\frac{\lipconst}{\nobs}} \powf{\frac{\nobs}{\lipconst}}{4/3} && \text{(value of } \blocktarget \text{)} \\
+&= \frac{1}{1536} \powf{\frac{\lipconst}{\nobs}}{2/3}.
+\ea
+$$ {#eq-curve-rate-lower}
+
+*The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound).*
+Let $\blocksize$ be $\blocktarget$ rounded up to an [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers),
+so $\blocksize$ is at most $\blocktarget + 1 \le 2 \blocktarget$.
+We divide the positions into blocks of neighboring positions. <!-- check-term-links: allow: these blocks are defined here -->
+Every block has at least $\blocksize$ positions and fewer than $2 \blocksize$.
+At each position of a block,
+the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) in that block that are $1$.
+
+The mean of this estimate is an average of values of $\targetfn$ at positions that are less than $2 \blocksize / \nobs$ apart.
+So its [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) is at most $2 \lipconst \blocksize / \nobs$.
+Its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is at most $1 / (4 \blocksize)$,
+because each outcome has variance at most $\tfrac{1}{4}$.
+[The mean squared error is the squared bias plus the variance](https://morrison-lab.github.io/sds/estimation.html#thm-mse-bias-variance),
+so at every position it is at most
+
+$$
+\ba
+\sqf{\frac{2 \lipconst \blocksize}{\nobs}} + \frac{1}{4 \blocksize}
+&\le \frac{16 \lipconst^2 \blocktarget^2}{\nobs^2} + \frac{1}{4 \blocktarget} && \text{(} \blocksize \text{ is between } \blocktarget \text{ and } 2 \blocktarget \text{)} \\
+&= \paren{16 + \tfrac{1}{4}} \powf{\frac{\lipconst}{\nobs}}{2/3} && \text{(value of } \blocktarget \text{)} \\
+&\le 17 \powf{\frac{\lipconst}{\nobs}}{2/3}.
+\ea
+$$ {#eq-curve-rate-upper}
+
+:::

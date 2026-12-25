@@ -161,6 +161,10 @@ the Van Trees inequality gives a better [lower bound](https://morrison-lab.githu
 
 {{< include ids/_subfiles/_sol-coins-near-fair.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-van-trees-inequality.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}
