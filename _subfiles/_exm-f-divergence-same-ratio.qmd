@@ -1,0 +1,34 @@
+:::{#exm-f-divergence-same-ratio}
+#### The number of heads keeps every f-divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example compares two numbers -->
+
+```{r}
+#| label: f-divergence-same-ratio
+#| include: false
+# chi-squared divergence between ten flips of two coins, two ways
+flip_counts <- 0:10
+sequences_each <- choose(10, flip_counts)
+fair_each <- 0.5^10
+biased_each <- 0.9^flip_counts * 0.1^(10 - flip_counts)
+chisq_sequences <- sum(sequences_each * (fair_each - biased_each)^2 / biased_each)
+fair_count <- dbinom(flip_counts, size = 10, prob = 0.5)
+biased_count <- dbinom(flip_counts, size = 10, prob = 0.9)
+chisq_counts <- sum((fair_count - biased_count)^2 / biased_count)
+```
+
+Flip a coin ten times.
+The coin is either fair or shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$.
+There are $2^{10} = 1024$ [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of flips.
+A sequence with $h$ heads has probability $0.5^{10}$ for the fair coin and $0.9^h \, 0.1^{10 - h}$ for the other coin.
+The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two depends only on $h$.
+So by @thm-f-divergence-same-ratio,
+the number of heads has the same [f-divergence](#def-f-divergence) as the whole sequence.
+
+For the [chi-squared divergence](#def-chi-squared-divergence),
+the sum over the $1024$ sequences is about $`r format(round(chisq_sequences), big.mark = ",")`$,
+and the sum over the $11$ numbers of heads is also about $`r format(round(chisq_counts), big.mark = ",")`$.
+
+:::

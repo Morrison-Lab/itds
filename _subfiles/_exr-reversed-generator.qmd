@@ -1,0 +1,14 @@
+:::{#exr-reversed-generator}
+#### Reversing the two mass functions
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $\divgen$ be a [divergence generator](#def-divergence-generator),
+and let $h(t) = t \divgenf{1/t}$ for every positive number $t$.
+Let $p$ and $q$ be two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+
+Show that $h$ is also a divergence generator,
+and that its [f-divergence](#def-f-divergence) of $p$ from $q$ is the f-divergence with generator $\divgen$ in the reversed order, $\fdivf{\divgen}{q}{p}$.
+
+:::

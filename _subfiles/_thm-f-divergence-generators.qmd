@@ -1,0 +1,59 @@
+:::{#thm-f-divergence-generators}
+#### Five familiar distances and divergences are f-divergences
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance), the [Kullback--Leibler divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in both directions in [nats](entropy.qmd#def-nat), the [chi-squared divergence](#def-chi-squared-divergence), and the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](#def-hellinger-distance) are [f-divergences](#def-f-divergence) of $p$ from $q$.
+Their [divergence generators](#def-divergence-generator) are
+
+$$
+\ba
+\divgenf{t} &= \tfrac{1}{2} \abs{t - 1} && \text{for } \tvdistf{p}{q}, \\
+\divgenf{t} &= t \ln t && \text{for } \kldivf{p}{q}, \\
+\divgenf{t} &= - \ln t && \text{for } \kldivf{q}{p}, \\
+\divgenf{t} &= \powf{t - 1}{2} && \text{for } \chisqdivf{p}{q}, \\
+\divgenf{t} &= \tfrac{1}{2} \powf{\sqrt{t} - 1}{2} && \text{for } \helldistf{p}{q}^2.
+\ea
+$$ {#eq-f-divergence-generators}
+
+:::
+
+::: proof
+
+Each function is $0$ at $t = 1$.
+The first one satisfies @eq-divergence-generator by the [triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric) for [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value):
+
+$$
+\ba
+\abs{\lambda s + (1 - \lambda) t - 1}
+&= \abs{\lambda \devof{s}{1} + (1 - \lambda) \devof{t}{1}} && \text{(} \lambda + (1 - \lambda) = 1 \text{)} \\
+&\le \lambda \abs{s - 1} + (1 - \lambda) \abs{t - 1}. && \text{(triangle inequality)}
+\ea
+$$ {#eq-f-divergence-generators-triangle}
+
+The [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the other four are $\frac{1}{t}$, $\frac{1}{t^2}$, $2$, and $\tfrac{1}{4} t^{-3/2}$.
+They are positive for every positive $t$,
+so these four [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) satisfy @eq-divergence-generator by [the second-derivative test](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-hessian),
+whose proof uses only the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) between $s$ and $t$.
+
+Put $t = p_k / q_k$ in each function and multiply by $q_k$:
+
+$$
+\ba
+q_k \cd \tfrac{1}{2} \abs{\frac{p_k}{q_k} - 1} &= \tfrac{1}{2} \abs{p_k - q_k}, \\
+q_k \cd \frac{p_k}{q_k} \lnf{\frac{p_k}{q_k}} &= p_k \lnf{\frac{p_k}{q_k}}, \\
+- q_k \lnf{\frac{p_k}{q_k}} &= q_k \lnf{\frac{q_k}{p_k}}, \\
+q_k \powf{\frac{p_k}{q_k} - 1}{2} &= \frac{\devof{p_k}{q_k}^2}{q_k}, \\
+q_k \cd \tfrac{1}{2} \powf{\sqrt{\frac{p_k}{q_k}} - 1}{2} &= \tfrac{1}{2} \powf{\sqrt{p_k} - \sqrt{q_k}}{2}.
+\ea
+$$ {#eq-f-divergence-generators-terms}
+
+Add each line over the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+The first line adds to the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance),
+because [that distance is half the sum of the absolute differences](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum).
+The next two lines add to [the divergences of two mass functions](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-discrete).
+The last two add to the [chi-squared divergence](#def-chi-squared-divergence) in @eq-chi-squared-divergence and to the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [Hellinger distance](#def-hellinger-distance) in @eq-hellinger-distance.
+
+:::

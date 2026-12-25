@@ -1,0 +1,14 @@
+:::{#def-chi-squared-divergence}
+#### Chi-squared divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+The **chi-squared divergence** of $p$ from $q$ is
+
+$$
+\chisqdivf{p}{q} \eqdef \sumto{k}{K} \frac{\devof{p_k}{q_k}^2}{q_k}.
+$$ {#eq-chi-squared-divergence}
+
+:::

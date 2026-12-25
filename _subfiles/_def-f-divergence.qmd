@@ -1,0 +1,15 @@
+:::{#def-f-divergence}
+#### f-divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+and let $\divgen$ be a [divergence generator](#def-divergence-generator).
+The **f-divergence** of $p$ from $q$ with generator $\divgen$ is the mean, under $q$, of $\divgen$ of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the probabilities:
+
+$$
+\fdivf{\divgen}{p}{q} \eqdef \sumto{k}{K} q_k \divgenf{\frac{p_k}{q_k}}.
+$$ {#eq-f-divergence}
+
+:::

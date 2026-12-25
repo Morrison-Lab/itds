@@ -1,0 +1,48 @@
+:::{#exm-f-divergence-generators}
+#### Five numbers for the same two coins
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+@fig-f-divergence-generators shows the five quantities in @thm-f-divergence-generators for the coins $p = (0.5, 0.5)$ and $q = (0.9, 0.1)$.
+They are different numbers for the same two coins,
+so a value of one of them cannot be compared with a value of another.
+The [chi-squared divergence](#def-chi-squared-divergence) is the largest
+because it divides by $q_2 = 0.1$.
+
+::: {#fig-f-divergence-generators fig-alt="Horizontal bars for five quantities. The chi-squared divergence is the longest, about 1.78. The Kullback-Leibler divergence of p from q is about 0.51, the total variation distance is 0.4, the divergence of q from p is about 0.37, and the squared Hellinger distance is the shortest, about 0.11."}
+<!-- check-hardcoded-values: allow: alt text cannot hold inline code -->
+
+```{r}
+#| label: f-divergence-generators
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3.2
+# mean of a generator of the ratio p / q under q
+f_divergence <- function(p, q, generator) sum(q * generator(p / q))
+fair <- c(0.5, 0.5)
+biased <- c(0.9, 0.1)
+values <- c(
+  "squared Hellinger" = f_divergence(fair, biased, function(t) (sqrt(t) - 1)^2 / 2),
+  "divergence of q from p" = f_divergence(fair, biased, function(t) -log(t)),
+  "total variation" = f_divergence(fair, biased, function(t) abs(t - 1) / 2),
+  "divergence of p from q" = f_divergence(fair, biased, function(t) t * log(t)),
+  "chi-squared" = f_divergence(fair, biased, function(t) (t - 1)^2)
+)
+old_par <- par(mar = c(4, 10, 1, 1), las = 1)
+bar_centers <- barplot(
+  values,
+  horiz = TRUE,
+  col = "#0072B2",
+  xlim = c(0, 2),
+  xlab = "Value"
+)
+text(x = values, y = bar_centers, labels = sprintf("%.2f", values), pos = 4)
+par(old_par)
+```
+
+Five quantities that compare a fair coin $p$ with a coin $q$ that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$.
+:::
+
+:::

@@ -1,0 +1,42 @@
+:::{#lem-jensen-divergence-generator}
+#### Jensen's inequality: a divergence generator of a weighted average is at most the weighted average of its values
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- s and t are positive numbers that a generator takes, and lambda is a weight between 0 and 1 -->
+
+Let $\divgen$ be a [divergence generator](#def-divergence-generator).
+Let $t_1, \ldots, t_K$ be positive numbers,
+and let $w_1, \ldots, w_K$ be numbers that are at least $0$ and add to $1$.
+The generator of the average of the $t_k$ with these $w_k$ is at most the average of the values of the generator:
+
+$$
+\divgenf{\sumto{k}{K} w_k t_k} \le \sumto{k}{K} w_k \divgenf{t_k}.
+$$ {#eq-jensen-divergence-generator}
+
+:::
+
+::: proof
+
+The [usual form of the inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) is for a function
+that is defined for every number.
+A [divergence generator](#def-divergence-generator) is defined only for positive numbers,
+but the same [induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction) on $K$ works.
+
+For $K = 1$ the two sides are equal.
+Suppose that the inequality holds for $K - 1$ numbers.
+If $w_K = 1$, the other $w_k$ are $0$ and the two sides are equal.
+Otherwise let $s = \sumto{k}{K - 1} \frac{w_k}{1 - w_K} t_k$,
+which is positive.
+Then
+
+$$
+\ba
+\divgenf{\sumto{k}{K} w_k t_k}
+&= \divgenf{(1 - w_K) s + w_K t_K} && \text{(definition of } s \text{)} \\
+&\le (1 - w_K) \divgenf{s} + w_K \divgenf{t_K} && \text{(} \divgen \text{ is a generator)} \\
+&\le (1 - w_K) \sumto{k}{K - 1} \frac{w_k}{1 - w_K} \divgenf{t_k} + w_K \divgenf{t_K} && \text{(} K - 1 \text{ numbers)} \\
+&= \sumto{k}{K} w_k \divgenf{t_k}. && \text{(cancel } 1 - w_K \text{)}
+\ea
+$$ {#eq-jensen-divergence-generator-proof}
+
+:::

@@ -1,0 +1,8 @@
+:::{#rem-f-divergences-source}
+#### Sources
+
+@duchi2026information [section 2.2] defines [f-divergences](#def-f-divergence),
+and gives the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) processing [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) for them as [Proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) 2.2.13.
+The [Wikipedia article on f-divergences](https://en.wikipedia.org/wiki/F-divergence) [@wikipedia_f_divergence] says which [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) keep every f-divergence.
+
+:::

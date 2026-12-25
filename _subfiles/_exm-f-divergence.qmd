@@ -1,0 +1,22 @@
+:::{#exm-f-divergence}
+#### An f-divergence between two coins
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example is one short calculation -->
+
+Let $p = (0.5, 0.5)$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a fair coin,
+and let $q = (0.9, 0.1)$ be the mass function of a coin that usually lands heads.
+The [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) are $p_1 / q_1 = \tfrac{5}{9}$ and $p_2 / q_2 = 5$.
+With the generator $\divgenf{t} = \tfrac{1}{2} \abs{t - 1}$,
+
+$$
+\ba
+\fdivf{\divgen}{p}{q}
+&= 0.9 \cd \tfrac{1}{2} \abs{\tfrac{5}{9} - 1} + 0.1 \cd \tfrac{1}{2} \abs{5 - 1} && \text{(definition)} \\
+&= 0.2 + 0.2 && \text{(multiply)} \\
+&= 0.4. && \text{(add)}
+\ea
+$$ {#eq-exm-f-divergence}
+
+:::
