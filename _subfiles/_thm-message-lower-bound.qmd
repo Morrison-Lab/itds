@@ -37,7 +37,7 @@ and use the two [lemmas](https://morrison-lab.github.io/mcs/chapters/direct-proo
 $$
 \ba
 \sumto{\compidx}{\ncomp} \kldivf{\truepmf_{\flipbit{\bitlist}{\compidx}}}{\truepmf_{\bitlist}}
-&\le \paren{\tfrac{16}{3}}^2 \change^2 \sumto{\iobs}{\nobs} \sumto{\compidx}{\ncomp} \E{\powf{\Prf{\Predvar_{\iobs \compidx} = 1 \given \Msg_{\iobs}} - \param_{\compidx}}{2}} \\
+&\le \powf{\tfrac{16}{3}}{2} \change^2 \sumto{\iobs}{\nobs} \sumto{\compidx}{\ncomp} \E{\powf{\Prf{\Predvar_{\iobs \compidx} = 1 \given \Msg_{\iobs}} - \param_{\compidx}}{2}} \\
 &\le \tfrac{256}{9} \change^2 \cd \nobs \cd \tfrac{1}{2} \infobudget \\
 &\le \tfrac{1}{2} \ncomp.
 \ea
@@ -49,9 +49,8 @@ and the last step is @eq-message-separation.
 So the average divergence over the lists and the entries is at most $\tfrac{1}{2}$ [nat](entropy.qmd#def-nat).
 
 *The error.*
-The [corollary for lists that differ in one entry](assouad-method.qmd#cor-assouad-neighbors) has a different $\infobudget$,
-which is an average divergence.
-Here that average is at most $\tfrac{1}{2}$ nat.
+The [corollary for lists that differ in one entry](assouad-method.qmd#cor-assouad-neighbors) uses this average divergence,
+which is at most $\tfrac{1}{2}$ nat here.
 So the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) is at least
 
 $$

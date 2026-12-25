@@ -1,5 +1,5 @@
 :::{#exr-private-estimator}
-#### The cost of stronger privacy for randomized response
+#### Randomized response with stronger privacy
 
 A survey uses [randomized response](differential-privacy.qmd#def-randomized-response) with one question for each person.
 The investigators change the privacy parameter from $1$ to $0.1$,
