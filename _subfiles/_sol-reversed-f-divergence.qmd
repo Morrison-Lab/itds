@@ -1,0 +1,20 @@
+:::{#sol-reversed-f-divergence}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- restated-ok: the exercise states the result -->
+
+$$
+\ba
+\fdivf{h}{p}{q}
+&= \sumto{k}{K} q_k \, h\paren{\frac{p_k}{q_k}} && \text{(definition of the f-divergence)} \\
+&= \sumto{k}{K} q_k \cd \frac{p_k}{q_k} \divgenf{\frac{q_k}{p_k}} && \text{(definition of } h \text{)} \\
+&= \sumto{k}{K} p_k \divgenf{\frac{q_k}{p_k}} && \text{(cancel } q_k \text{)} \\
+&= \fdivf{\divgen}{q}{p}. && \text{(definition of the f-divergence)}
+\ea
+$$ {#eq-sol-reversed-f-divergence}
+
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is an example.
+With $\divgenf{t} = t \ln t$, the reversed [generator](#def-divergence-generator) is $h(t) = - \ln t$.
+
+:::

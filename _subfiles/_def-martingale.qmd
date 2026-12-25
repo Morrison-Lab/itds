@@ -1,0 +1,18 @@
+:::{#def-martingale}
+#### Martingale
+
+<!-- no-graph: the figure in the example after this definition shows paths of a martingale -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable).
+Let $\martingale{0}$ be a constant,
+and for each $\iobs \ge 1$ let $\martingale{\iobs}$ be a function of $\Rvar_1, \ldots, \Rvar_{\iobs}$ with a finite [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+The sequence $\martingale{0}, \martingale{1}, \ldots$ is a **martingale**
+if for every $\iobs \ge 1$,
+
+$$
+\condE{\martingale{\iobs}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}} = \martingale{\iobs - 1}.
+$$ {#eq-martingale}
+
+For $\iobs = 1$, the left side is the mean of $\martingale{1}$.
+
+:::

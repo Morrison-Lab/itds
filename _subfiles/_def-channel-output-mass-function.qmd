@@ -1,0 +1,17 @@
+:::{#def-channel-output-mass-function}
+#### Output mass function of a channel
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ be a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+Consider a [channel](channel-capacity.qmd#def-channel) with [inputs](channel-capacity.qmd#def-channel) $1, \ldots, K$ and outputs $1, \ldots, M$,
+and let $w(j \given k)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of output $j$
+when the input is $k$.
+The **output mass function** for $p$ gives output $j$ the probability
+
+$$
+a_j \eqdef \sumto{k}{K} p_k \, w(j \given k).
+$$ {#eq-channel-output-mass-function}
+
+:::

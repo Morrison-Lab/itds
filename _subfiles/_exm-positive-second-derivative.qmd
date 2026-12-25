@@ -1,0 +1,15 @@
+:::{#exm-positive-second-derivative}
+#### The generator that is minus the logarithm
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- s and t are positive numbers that a generator takes, and lambda is a weight between 0 and 1 -->
+<!-- no-figure: the example compares two numbers -->
+
+The function $\divgenf{t} = - \ln t$ has [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $1 / t^2$,
+which is positive.
+Take the numbers $1$ and $3$ with $\lambda = \tfrac{1}{2}$.
+The left side of @eq-positive-second-derivative is $- \ln 2 \approx -0.693$.
+The right side is $- \tfrac{1}{2} \ln 3 \approx -0.549$,
+which is larger.
+
+:::
