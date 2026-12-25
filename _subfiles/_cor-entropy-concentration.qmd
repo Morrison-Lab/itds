@@ -1,0 +1,50 @@
+:::{#cor-entropy-concentration}
+#### The entropy of the sample fractions is close to its mean
+
+Let $\Rvar_1, \ldots, \Rvar_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from one [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) on a [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set).
+Let $\est{\entropy}$ be the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), in [nats](entropy.qmd#def-nat), of the [sample fractions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of the values.
+Let $\tol$ be a positive number.
+By @thm-bounded-differences, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the entropy of the sample fractions differs from its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) by at least $\tol$ is small:
+
+$$
+\Prf{\abs{\est{\entropy} - \E{\est{\entropy}}} \ge \tol} \le 2 \, \expf{-\frac{2 \nobs \tol^2}{\paren{1 + \lnf{\nobs}}^2}}.
+$$ {#eq-entropy-concentration}
+
+:::
+
+<!-- check-index-parens: allow: the function takes an integer as its input -->
+::: proof
+
+In this proof, $\genfn$ is a function of one count.
+A value with count $\sumidx$ adds $\genfnf{\sumidx} = -\frac{\sumidx}{\nobs} \lnf{\frac{\sumidx}{\nobs}}$ to the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+where $\genfnf{0} = 0$.
+Suppose that one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) changes from one value to another.
+One count goes from $\sumidx$ to $\sumidx - 1$,
+and another count goes from $\sumidxalt$ to $\sumidxalt + 1$.
+So the entropy changes by
+
+$$
+\paren{\genfnf{\sumidxalt + 1} - \genfnf{\sumidxalt}} - \paren{\genfnf{\sumidx} - \genfnf{\sumidx - 1}}.
+$$ {#eq-entropy-one-change}
+
+The function $\genfn$ is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave),
+so its steps $\genfnf{\sumidx} - \genfnf{\sumidx - 1}$ get smaller
+as $\sumidx$ grows.
+The first step is $\genfnf{1} - \genfnf{0} = \frac{\lnf{\nobs}}{\nobs}$.
+The last step, for $\nobs \ge 2$, is
+
+$$
+\genfnf{\nobs} - \genfnf{\nobs - 1}
+= -\frac{\nobs - 1}{\nobs} \lnf{\frac{\nobs}{\nobs - 1}}
+\ge -\frac{\nobs - 1}{\nobs} \mult \frac{1}{\nobs - 1}
+= -\frac{1}{\nobs},
+$$ {#eq-entropy-last-step}
+
+by the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) $\lnf{1 + \rvar} \le \rvar$ for positive numbers.
+So two steps differ by at most $\frac{1 + \lnf{\nobs}}{\nobs}$.
+The entropy has [bounded differences](#def-bounded-differences) with this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) for each observation.
+The sum of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the $\nobs$ bounds is $\paren{1 + \lnf{\nobs}}^2 / \nobs$.
+We apply @thm-bounded-differences and add the [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) for the two sides.
+For $\nobs = 1$ the entropy is always $0$.
+
+:::

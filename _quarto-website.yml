@@ -81,6 +81,7 @@ website:
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
           - concentration-inequalities.qmd
+          - bounded-differences.qmd
           - differential-privacy.qmd
           - constrained-lower-bounds.qmd
           - proper-scoring-rules.qmd

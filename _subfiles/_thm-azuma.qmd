@@ -1,0 +1,53 @@
+:::{#thm-azuma}
+#### The Azuma--Hoeffding inequality: a martingale with steps of limited size is sub-Gaussian
+
+Let $\martingale{0}, \martingale{1}, \ldots$ be a [martingale](#def-martingale) with differences $\martdiff{\iobs} = \martingale{\iobs} - \martingale{\iobs - 1}$.
+Suppose that given $\Rvar_1, \ldots, \Rvar_{\iobs - 1}$,
+every value of $\martdiff{\iobs}$ is in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of positive width $\intwidth_{\iobs}$.
+The width is a constant,
+and the ends of the interval may depend on $\Rvar_1, \ldots, \Rvar_{\iobs - 1}$.
+
+Let $\tol$ be a positive number.
+Then $\frac{1}{4} \sumin \intwidth_{\iobs}^2$ is a [variance proxy](concentration-inequalities.qmd#def-variance-proxy) of $\martingale{\nobs}$,
+and the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the martingale rises by at least $\tol$ is small:
+
+$$
+\Prf{\martingale{\nobs} - \martingale{0} \ge \tol} \le \expf{-\frac{2 \tol^2}{\sumin \intwidth_{\iobs}^2}}.
+$$ {#eq-azuma}
+
+:::
+
+::: proof
+
+By @eq-martingale,
+the [conditional expectation of $\martdiff{\iobs}$ given $\Rvar_1, \ldots, \Rvar_{\iobs - 1}$](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) is $0$.
+We apply [the variance proxy of a bounded variable](concentration-inequalities.qmd#thm-bounded-variance-proxy) to the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $\martdiff{\iobs}$:
+
+$$
+\condE{\expf{\mgfarg \martdiff{\iobs}}}{\Rvar_1, \ldots, \Rvar_{\iobs - 1}} \le \expf{\frac{\mgfarg^2 \intwidth_{\iobs}^2}{8}}.
+$$ {#eq-azuma-one-step}
+
+By @eq-martingale and the [law of iterated expectations](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie),
+the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\martingale{\nobs}$ is the constant $\martingale{0}$.
+We can subtract the constant $\martingale{0}$ from every term,
+so let $\martingale{0} = 0$.
+Given $\Rvar_1, \ldots, \Rvar_{\nobs - 1}$,
+the number $\martingale{\nobs - 1}$ is a constant.
+We use the law of iterated expectations,
+then move this constant out of the inner mean, then use @eq-azuma-one-step:
+
+$$
+\ba
+\E{\expf{\mgfarg \martingale{\nobs}}}
+&= \E{\condE{\expf{\mgfarg \martingale{\nobs - 1}} \, \expf{\mgfarg \martdiff{\nobs}}}{\Rvar_1, \ldots, \Rvar_{\nobs - 1}}} \\
+&= \E{\expf{\mgfarg \martingale{\nobs - 1}} \, \condE{\expf{\mgfarg \martdiff{\nobs}}}{\Rvar_1, \ldots, \Rvar_{\nobs - 1}}} \\
+&\le \expf{\frac{\mgfarg^2 \intwidth_{\nobs}^2}{8}} \, \E{\expf{\mgfarg \martingale{\nobs - 1}}}.
+\ea
+$$ {#eq-azuma-proof}
+
+We repeat this step for $\nobs - 1, \ldots, 1$.
+The result is $\expf{\frac{\mgfarg^2}{8} \sumin \intwidth_{\iobs}^2}$,
+so $\frac{1}{4} \sumin \intwidth_{\iobs}^2$ is a [variance proxy](concentration-inequalities.qmd#def-variance-proxy).
+Then [the tail bound for a sub-Gaussian variable](concentration-inequalities.qmd#thm-sub-gaussian-tail) gives @eq-azuma.
+
+:::
