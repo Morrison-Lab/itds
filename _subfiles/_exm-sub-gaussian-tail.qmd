@@ -1,0 +1,13 @@
+:::{#exm-sub-gaussian-tail}
+#### The upper tail of a Gaussian variable
+
+<!-- no-figure: the example compares two numbers -->
+
+Let $\Stdgauss$ be [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
+The number $1$ is a [variance proxy](#def-variance-proxy) of $\Stdgauss$,
+so $\Prf{\Stdgauss \ge 2} \le \e{-2} \approx 0.135$.
+The actual [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is about $0.0228$.
+The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is about six times too large,
+but it holds for every variable with variance proxy $1$ and [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$.
+
+:::

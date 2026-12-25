@@ -1,0 +1,32 @@
+:::{#cor-sub-gaussian-mean}
+#### A sample mean of sub-Gaussian observations is close to the true mean
+
+Let $\Rvar_1, \ldots, \Rvar_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$ and the same [variance proxy](#def-variance-proxy) $\varproxy$.
+Let $\tol$ be a positive number.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) differs from $\mean$ by at least $\tol$ is exponentially small in $\nobs$:
+
+$$
+\Prf{\abs{\samplemean{\Rvar}{\nobs} - \mean} \ge \tol} \le 2 \, \expf{-\frac{\nobs \tol^2}{2 \varproxy}}.
+$$ {#eq-sub-gaussian-mean}
+
+Let $\failprob$ be a number between $0$ and $1$.
+With probability at least $1 - \failprob$,
+the sample mean is close to $\mean$:
+
+<!-- check-ball-neighborhoods: allow: an error bound, not a neighborhood -->
+$$\abs{\samplemean{\Rvar}{\nobs} - \mean} < \sqrt{\frac{2 \varproxy}{\nobs} \lnf{\frac{2}{\failprob}}}.$$ {#eq-sub-gaussian-mean-width}
+
+:::
+
+::: proof
+
+By @thm-variance-proxy-sum,
+the sum $\nobs \samplemean{\Rvar}{\nobs}$ has [variance proxy](#def-variance-proxy) $\nobs \varproxy$.
+Its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $\nobs \mean$.
+We apply @eq-sub-gaussian-tail-two-sided to the sum with $\nobs \tol$ in place of $\tol$.
+The [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) is $-(\nobs \tol)^2 / (2 \nobs \varproxy) = -\nobs \tol^2 / (2 \varproxy)$.
+
+The right side of @eq-sub-gaussian-mean equals $\failprob$
+when $\tol$ is the right side of @eq-sub-gaussian-mean-width.
+
+:::

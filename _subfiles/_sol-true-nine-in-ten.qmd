@@ -1,0 +1,10 @@
+:::{#sol-true-nine-in-ten}
+
+@exr-true-nine-in-ten describes [randomized response](#def-randomized-response) with $\privparam = \lnf{9} \approx 2.20$.
+In @eq-randomized-response, the true reply has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\e{\privparam} / (1 + \e{\privparam})$
+and the opposite reply has probability $1 / (1 + \e{\privparam})$.
+The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two probabilities is $\e{\privparam}$.
+In this survey the ratio is $0.9 / 0.1 = 9$,
+so $\e{\privparam} = 9$.
+
+:::
