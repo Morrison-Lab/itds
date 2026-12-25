@@ -8,6 +8,6 @@ $$
 $$ {#eq-infinitely-many-experts}
 
 The [mixture](#def-mixture-forecaster) loses at most $\lnf{\expertidx} + \lnf{\expertidx + 1}$ to [expert](#def-expert) $\expertidx$,
-so it loses little to the experts early in the list.
+so it loses little to the experts early in the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list).
 
 :::
