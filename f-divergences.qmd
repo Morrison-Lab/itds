@@ -142,6 +142,10 @@ and proves those properties once.
 
 {{< include ids/_subfiles/_rem-f-divergences-source.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-f-divergences.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

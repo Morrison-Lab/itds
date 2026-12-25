@@ -123,6 +123,10 @@ so divergences are in [nats](entropy.qmd#def-nat).
 
 {{< include ids/_subfiles/_rem-assouad-sources.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-assouad-method.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

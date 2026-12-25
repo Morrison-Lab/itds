@@ -86,6 +86,10 @@ so entropies are in [nats](entropy.qmd#def-nat).
 
 {{< include ids/_subfiles/_sol-distinct-values-width.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-bounded-differences.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

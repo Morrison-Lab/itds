@@ -69,6 +69,34 @@ resources:
         locator: chapter 17
         covers: >-
           sequential methods for [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), and their use on a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+      f-divergences:
+        locator: section 2.2
+        covers: >-
+          [f-divergences](f-divergences.qmd#def-f-divergence) and the [data processing inequality](f-divergences.qmd#thm-f-divergence-data-processing) for them.
+      divergence-inequalities:
+        locator: section 2.2.4
+        covers: >-
+          [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) between [divergences](f-divergences.qmd#def-f-divergence).
+      assouad-method:
+        locator: section 9.5
+        covers: >-
+          Assouad's method, with examples.
+      strong-data-processing:
+        locator: sections 10.1 and 10.2
+        covers: >-
+          strong [data processing inequalities](chain-rules.qmd#thm-data-processing-inequality) and their use for private [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+      divergence-lower-bounds:
+        locator: section 6.1
+        covers: >-
+          the variational form of the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+      concentration-inequalities:
+        locator: section 4.1
+        covers: >-
+          [sub-Gaussian](concentration-inequalities.qmd#def-sub-gaussian) and [sub-exponential](concentration-inequalities.qmd#def-sub-exponential) variables.
+      bounded-differences:
+        locator: section 4.2
+        covers: >-
+          [martingales](bounded-differences.qmd#def-martingale) and [bounded differences](bounded-differences.qmd#def-bounded-differences).
 
   - cite: cover2006elements
     pages:
@@ -92,6 +120,10 @@ resources:
         locator: sections 12.1 and 12.2
         covers: >-
           [maximum entropy distributions](maximum-entropy.qmd#def-maximum-entropy-distribution), with examples.
+      online-learning:
+        locator: sections 13.1 and 13.2
+        covers: >-
+          the [redundancy](online-learning.qmd#def-redundancy) of [codes](source-coding.qmd#def-code), and a [mixture](online-learning.qmd#def-mixture-forecaster) for binary [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
 
   - cite: mackay2003information
     pages:
@@ -121,6 +153,10 @@ resources:
         locator: section 6.3
         covers: >-
           [mutual information](mutual-information.qmd#def-mutual-information), and the use of [Fano's inequality](fano-inequality.qmd#thm-fano) to justify choosing variables by it.
+      surrogate-losses:
+        locator: section 4.3.2
+        covers: >-
+          a short introduction to [surrogate losses](surrogate-losses.qmd#def-surrogate-loss).
 
   - cite: blei2017variational
     pages:
@@ -149,3 +185,15 @@ resources:
         locator: chapter 2
         covers: >-
           [exponential weights](exponential-weights.qmd#def-exponential-weights) and their [regret](online-learning.qmd#def-regret).
+
+  - cite: boucheron2013concentration
+    pages:
+      concentration-inequalities:
+        covers: >-
+          a textbook on concentration [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+
+  - cite: mcdiarmid1989method
+    pages:
+      bounded-differences:
+        covers: >-
+          a survey of the uses of [bounded differences](bounded-differences.qmd#def-bounded-differences).

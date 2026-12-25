@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [{sections 10.1 and 10.2}]: strong [data processing inequalities](chain-rules.qmd#thm-data-processing-inequality) and their use for private [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+:::

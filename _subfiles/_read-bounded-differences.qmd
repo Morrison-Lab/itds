@@ -1,0 +1,7 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [section 4.2]: [martingales](bounded-differences.qmd#def-martingale) and [bounded differences](bounded-differences.qmd#def-bounded-differences).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @mcdiarmid1989method: a survey of the uses of [bounded differences](bounded-differences.qmd#def-bounded-differences).
+:::

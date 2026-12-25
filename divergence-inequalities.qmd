@@ -134,6 +134,10 @@ so that a value of one of them gives a [bound](https://morrison-lab.github.io/mc
 
 {{< include ids/_subfiles/_rem-divergence-inequalities-source.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-divergence-inequalities.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}
