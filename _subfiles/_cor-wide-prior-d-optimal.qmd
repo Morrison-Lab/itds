@@ -1,0 +1,40 @@
+:::{#cor-wide-prior-d-optimal}
+#### With a wide enough prior, every most informative design is D-optimal
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: W is a fixed covariance matrix; G the expected information gain. No macro names them. -->
+
+Let the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) be as in @thm-wide-prior-gain-difference.
+Suppose that we choose the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) from a [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) of [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix),
+and that at least one of them has $\detf{\stprod{\design}} > 0$.
+Then for every large enough $\sdprior$,
+each [design](#def-experimental-design) in the set with the largest [expected information gain](#def-expected-information-gain) is [D-optimal](#def-d-optimal-design):
+
+$$
+G(\design) = \max_{\design'} G(\design')
+\implies
+\detf{\stprod{\design}} = \max_{\design'} \detf{\stprod{\design'}},
+$$ {#eq-wide-prior-d-optimal}
+
+where each [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) is over the designs $\design'$ in the set.
+
+:::
+
+::: proof
+
+Let $\design_1$ be a [D-optimal design](#def-d-optimal-design) in the set,
+and let $\design_2$ be a [design](#def-experimental-design) in the set that is not [D-optimal](#def-d-optimal-design).
+Then $\detf{\stprod{\design_1}}$ is positive and larger than $\detf{\stprod{\design_2}}$.
+
+If $\detf{\stprod{\design_2}}$ is positive,
+the right side of @eq-wide-prior-gain-difference is positive.
+If it is zero,
+the second factor in @eq-wide-prior-factor tends to zero for $\design_2$ and to a positive number for $\design_1$,
+so $G(\design_1) - G(\design_2)$ tends to infinity.
+Either way, $G(\design_1) > G(\design_2)$ for every large enough $\sdprior$.
+
+The set has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) designs that are not D-optimal,
+so one value of $\sdprior$ is large enough for each of them.
+From that value on, none of them has the largest gain.
+
+:::

@@ -1,0 +1,47 @@
+:::{#thm-wide-prior-gain-difference}
+#### As the prior becomes wider, the difference between two expected information gains tends to half the logarithm of a ratio of determinants
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: p is the number of coefficients; W a fixed covariance matrix; G the expected information gain. No macro names them. -->
+
+Let the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) in a [linear model with a Gaussian prior](#def-bayesian-linear-model) be $\sdprior^2 \matr{W}$,
+where $\matr{W}$ is a fixed [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
+Let $\design_1$ and $\design_2$ be two [design matrices](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix)
+for which $\detf{\stprod{\design_1}}$ and $\detf{\stprod{\design_2}}$ are positive.
+As $\sdprior$ tends to infinity,
+
+$$
+G(\design_1) - G(\design_2) \to \frac{1}{2} \log \frac{\detf{\stprod{\design_1}}}{\detf{\stprod{\design_2}}}.
+$$ {#eq-wide-prior-gain-difference}
+
+:::
+
+::: proof
+
+By @thm-linear-information-gain,
+the gain of a [design](#def-experimental-design) $\design$ is half the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of
+
+$$
+\ba
+\detf{\idmat + \frac{\sdprior^2}{\varpar} \matr{W} \stprod{\design}}
+&= \detf{\sdprior^2 \matr{W} \paren{\frac{1}{\sdprior^2} \invn{\matr{W}} + \frac{1}{\varpar} \stprod{\design}}} && \text{(factor)} \\
+&= \detf{\sdprior^2 \matr{W}} \detf{\frac{1}{\sdprior^2} \invn{\matr{W}} + \frac{1}{\varpar} \stprod{\design}}. && \text{(product)}
+\ea
+$$ {#eq-wide-prior-factor}
+
+The first factor is the same for both designs,
+so it cancels in the difference of the [gains](#def-expected-information-gain).
+A [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) is a sum of products of the entries of the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix),
+so it changes [continuously](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) with the entries.
+As $\sdprior$ tends to infinity, the second factor therefore tends to
+
+$$
+\detf{\frac{1}{\varpar} \stprod{\design}} = \frac{1}{\sdpar^{2p}} \detf{\stprod{\design}},
+$$ {#eq-wide-prior-limit}
+
+which is positive for both designs.
+The factor $1 / \sdpar^{2p}$ is also the same for both designs,
+and the logarithm is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous),
+so the difference tends to the right side of @eq-wide-prior-gain-difference.
+
+:::

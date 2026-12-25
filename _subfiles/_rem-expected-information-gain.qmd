@@ -1,0 +1,13 @@
+:::{#rem-expected-information-gain}
+#### Two related terms
+
+The [information gain](mutual-information.qmd#def-information-gain) of a split in a decision tree is also [a mutual information](mutual-information.qmd#rem-information-gain).
+There, the [class](https://morrison-lab.github.io/sds/classification.html#def-class) is the unknown parameter,
+the branch is the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+and the split is the [design](#def-experimental-design).
+
+The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) of a model, or [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), is a different quantity.
+It is a mean [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the negative [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik),
+not a mean [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+
+:::

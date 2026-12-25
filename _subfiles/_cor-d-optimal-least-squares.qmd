@@ -1,0 +1,27 @@
+:::{#cor-d-optimal-least-squares}
+#### A D-optimal design minimizes the determinant of the covariance matrix of the least squares estimate
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: p is the number of coefficients. No macro names it. -->
+
+Let $\vY = \design \vcoef + \vnoise$ with fixed [coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) $\vcoef$,
+where the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) has mean $\vzero$ and [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) $\varpar \idmat$.
+Among the [design matrices](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\design$ with a positive [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) $\detf{\stprod{\design}}$,
+a [D-optimal design](#def-d-optimal-design) gives the smallest determinant of the covariance matrix of the [least squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) $\hvcoef$:
+
+$$
+\detf{\Cov{\hvcoef}} = \frac{\sdpar^{2p}}{\detf{\stprod{\design}}}.
+$$ {#eq-least-squares-determinant}
+
+:::
+
+::: proof
+
+The [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of $\hvcoef$ is [$\varpar \inv{\stprod{\design}}$](https://morrison-lab.github.io/sds/linear-regression-inference.html#thm-coef-covariance).
+It has $p$ [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row),
+so the factor $\varpar$ multiplies the [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) by $\sdpar^{2p}$.
+The determinant of an [inverse](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the determinant.
+The right side of @eq-least-squares-determinant is smallest
+when $\detf{\stprod{\design}}$ is largest.
+
+:::

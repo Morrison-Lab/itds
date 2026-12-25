@@ -1,0 +1,19 @@
+:::{#exr-curve-design}
+#### Three measurements of a parabola
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: a is the place of a measurement. No macro names it. -->
+
+We measure the height of a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) at three places: $-1$, $a$, and $1$.
+The [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for a place $x$ is $\paren{1, x, x^2}$,
+so the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) is
+
+$$
+\design = \sbmat{1 & -1 & 1 \\ 1 & a & a^2 \\ 1 & 1 & 1}.
+$$ {#eq-curve-design}
+
+We may choose any $a$ from $-1$ to $1$.
+
+Which $a$ gives a [D-optimal design](#def-d-optimal-design)?
+
+:::

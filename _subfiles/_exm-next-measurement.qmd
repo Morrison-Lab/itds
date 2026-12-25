@@ -1,0 +1,40 @@
+:::{#exm-next-measurement}
+#### The best second weighing
+
+<!-- no-figure: the example compares four numbers -->
+
+We use the balance in @exm-weighing-designs again.
+The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is $\varpar = 1$.
+The [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) is $\covmat = \idmat$.
+First we weigh both objects together,
+so $\vx = \tp{(1, 1)}$ and $\qform{\covmat}{\vx} = 2$.
+By @thm-next-measurement, the first weighing gives $\frac{1}{2} \log_2 3 \approx 0.79$ [bits](entropy.qmd#def-bit).
+By @lem-linear-posterior-covariance, the covariance matrix after this weighing is
+
+$$
+\ba
+\covmat_{\tp{\vx}}
+&= \inv{\idmat + \soprod{\vx}} && \text{(posterior covariance)} \\
+&= \inv{\sbmat{2 & 1 \\ 1 & 2}} && \text{(add)} \\
+&= \frac{1}{3} \sbmat{2 & -1 \\ -1 & 2}. && \text{(invert)}
+\ea
+$$ {#eq-covariance-after-sum}
+
+The [posterior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) after the first weighing is the [prior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) for the second one.
+It is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) by the same [lemma](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma),
+so we can use @thm-next-measurement again with this covariance matrix.
+We compare three choices for the second weighing:
+
+- Weigh the first object alone: the variance without noise is $2/3$,
+  so the gain is $\frac{1}{2} \log_2 \frac{5}{3} \approx 0.37$ bits.
+- Weigh both objects together again: this variance is also $2/3$,
+  so the gain is the same.
+- Weigh one object against the other: this variance is $2$,
+  so the gain is $\frac{1}{2} \log_2 3 \approx 0.79$ bits.
+
+The last choice is the best one.
+The two weighings together give $\log_2 3 \approx 1.58$ bits,
+which is the gain of the third [design](#def-experimental-design) in @eq-weighing-gains
+when the prior variance and the noise variance are equal.
+
+:::

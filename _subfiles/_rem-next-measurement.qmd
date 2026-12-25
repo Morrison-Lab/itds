@@ -1,0 +1,12 @@
+:::{#rem-next-measurement}
+#### Earlier results can change the best next measurement in other models
+
+By @cor-next-measurement, we can choose all the measurements at the start in a [linear model with a Gaussian prior](#def-bayesian-linear-model).
+In other models the result can matter.
+If the first pool in @exm-experimental-design is positive,
+it can help to look at some of the same people again in a smaller pool.
+If the first pool is negative,
+none of these people has the infection,
+so a second look at them tells us nothing.
+
+:::

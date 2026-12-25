@@ -1,0 +1,38 @@
+:::{#thm-expected-information-gain}
+#### The expected information gain is the mutual information between the parameter and the data
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: T is the unknown parameter; Y the data; d a design; p a mass function; G the expected information gain. No macro names them. -->
+
+Let the parameter $T$ and the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $Y$ be [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+For each [design](#def-experimental-design) $d$,
+
+$$
+G(d) = \mutinfof{T}{Y} = \entropyf{Y} - \entropyf{Y \given T},
+$$ {#eq-expected-information-gain-mutual}
+
+where the [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) of $T$ and $Y$ is the one that the design gives.
+
+:::
+
+::: proof
+
+Let $p_d(y)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $y$.
+The [joint probability](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pmf) of $\param$ and $y$ is $p_d(y) \, p_d(\param \given y)$,
+so
+
+$$
+\ba
+G(d)
+&= \sum_{y} p_d(y) \sum_{\param} p_d(\param \given y) \log \frac{p_d(\param \given y)}{p(\param)} && \text{(definition)} \\
+&= \sum_{\param, y} p_d(\param, y) \log \frac{p_d(\param \given y)}{p(\param)} && \text{(joint probability)} \\
+&= \sum_{\param, y} p_d(\param, y) \log \frac{p_d(\param, y)}{p(\param) \, p_d(y)} && \text{(multiply and divide by } p_d(y) \text{)} \\
+&= \mutinfof{T}{Y}. && \text{(mutual information as a divergence)}
+\ea
+$$ {#eq-expected-information-gain-proof}
+
+Every sum is over the [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) with positive joint probability.
+The last step is [a theorem on another page](mutual-information.qmd#thm-mutual-information-kl).
+The second formula in @eq-expected-information-gain-mutual is [the reduction in the entropy of the data](mutual-information.qmd#thm-mutual-information-reduction).
+
+:::

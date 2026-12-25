@@ -1,0 +1,53 @@
+:::{#lem-linear-posterior-covariance}
+#### The posterior covariance matrix does not depend on the data
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: m is the prior mean; c the posterior mean; Q a quadratic function. No macro names them. -->
+
+In a [linear model with a Gaussian prior](#def-bayesian-linear-model),
+the [posterior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of the [coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) $\vcoef$ is [Gaussian](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn).
+For every [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vy$, its [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) is
+
+$$
+\covmat_{\design} \eqdef \inv{\invn{\covmat} + \frac{1}{\varpar} \stprod{\design}}.
+$$ {#eq-linear-posterior-covariance}
+
+:::
+
+::: proof
+
+The [posterior density](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of $\vcoef$ is the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) times the density of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) given $\vcoef$,
+times a factor that does not depend on $\vcoef$.
+So it is such a factor times $\expf{-Q(\vcoef) / 2}$,
+where
+
+$$
+Q(\vcoef) = \qform{\invn{\covmat}}{\devof{\vcoef}{\vecf{m}}} + \frac{1}{\varpar} \normsq{\vy - \design \vcoef}.
+$$ {#eq-linear-posterior-exponent}
+
+The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\stprod{\design}$ is [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-gram-properties),
+and $\invn{\covmat}$ [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
+At every nonzero [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), the [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) of $\invn{\covmat} + \stprod{\design} / \varpar$ is therefore a positive number plus a number that is not negative.
+So this matrix [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
+and [it has an inverse](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-pd-invertible) $\covmat_{\design}$.
+Let
+
+$$
+\vecf{c} = \covmat_{\design} \paren{\invn{\covmat} \vecf{m} + \frac{1}{\varpar} \tprod{\design}{\vy}}.
+$$ {#eq-linear-posterior-mean}
+
+Now expand $Q$ and write it as a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\devof{\vcoef}{\vecf{c}}$ plus a constant:
+
+$$
+\ba
+Q(\vcoef)
+&= \qform{\invn{\covmat_{\design}}}{\vcoef} - 2 \tp{\vcoef} \paren{\invn{\covmat} \vecf{m} + \frac{1}{\varpar} \tprod{\design}{\vy}} + \text{constant} && \text{(expand)} \\
+&= \qform{\invn{\covmat_{\design}}}{\vcoef} - 2 \bform{\invn{\covmat_{\design}}}{\vcoef}{\vecf{c}} + \text{constant} && \text{(definition of } \vecf{c} \text{)} \\
+&= \qform{\invn{\covmat_{\design}}}{\devof{\vcoef}{\vecf{c}}} + \text{constant}. && \text{(complete the square)}
+\ea
+$$ {#eq-linear-posterior-square}
+
+The constants do not depend on $\vcoef$.
+So the posterior density is the density of $\ndist{\vecf{c}, \covmat_{\design}}$.
+
+:::

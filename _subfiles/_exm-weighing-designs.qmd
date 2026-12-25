@@ -1,0 +1,28 @@
+:::{#exm-weighing-designs}
+#### Three ways to weigh two objects
+
+<!-- no-figure: the example lists three matrices -->
+
+A balance shows the mass in its left pan minus the mass in its right pan,
+plus [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise).
+We can use it twice to find the masses of two objects.
+The [coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) in @def-bayesian-linear-model are the two masses.
+Each [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) is one weighing.
+An entry is $1$ for an object in the left pan, $-1$ for an object in the right pan,
+and $0$ for an object that is not on the balance.
+We compare three [designs](#def-experimental-design):
+
+$$
+\design_1 = \sbmat{1 & 0 \\ 0 & 1},
+\quad
+\design_2 = \sbmat{1 & 1 \\ 1 & 1},
+\quad
+\design_3 = \sbmat{1 & 1 \\ 1 & -1}.
+$$ {#eq-weighing-designs}
+
+- In $\design_1$ we weigh each object alone.
+- In $\design_2$ we weigh both objects together two times.
+- In $\design_3$ we first weigh both objects together,
+  and then we weigh one against the other.
+
+:::
