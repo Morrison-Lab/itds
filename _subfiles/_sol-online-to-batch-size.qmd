@@ -1,0 +1,15 @@
+:::{#sol-online-to-batch-size}
+
+By @eq-online-to-batch, it is enough
+that $\lnf{1000} / \nobs \le 0.01$.
+This [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is the same as
+
+$$
+\nobs \ge \frac{\lnf{1000}}{0.01}.
+$$ {#eq-sol-online-to-batch-size}
+
+The right side is about $690.8$,
+so $691$ tosses are enough.
+Ten times as many coins would need only $\lnf{10} / 0.01 \approx 230$ more tosses.
+
+:::

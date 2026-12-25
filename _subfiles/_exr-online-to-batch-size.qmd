@@ -1,0 +1,10 @@
+:::{#exr-online-to-batch-size}
+#### Enough tosses to learn a coin
+
+Let the [experts](online-learning.qmd#def-expert) be $1000$ coins,
+and let one of them make the tosses.
+
+Find a number of tosses
+that makes the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in @thm-online-to-batch at most $0.01$ [nats](entropy.qmd#def-nat).
+
+:::
