@@ -28,7 +28,8 @@ positive_result <- function(rate, sensitivity = 0.9, specificity = 0.8) {
 }
 # an even number of rates, so that none is equal to the rate 0.3
 other_rate <- seq(0.001, 0.999, length.out = 500)
-fraction <- binary_divergence(positive_result(other_rate), positive_result(0.3)) /
+fraction <-
+  binary_divergence(positive_result(other_rate), positive_result(0.3)) /
   binary_divergence(other_rate, 0.3)
 old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
 plot(

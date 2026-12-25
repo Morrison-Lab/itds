@@ -9,7 +9,7 @@ The proof here uses the same idea,
 because it compares the two distributions at one level at a time.
 Section 10.6 of the book names Dobrushin as the first author who proved the result for the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance).
 
-The [data processing inequality](mutual-information.qmd#thm-data-processing-inequality) is the weaker form of @cor-information-contraction with the factor $1$.
+The [data processing inequality](chain-rules.qmd#thm-data-processing-inequality) is the weaker form of @cor-information-contraction with the factor $1$.
 It holds for every [channel](channel-capacity.qmd#def-channel),
 and does not say how much [information](mutual-information.qmd#def-mutual-information) is lost.
 
