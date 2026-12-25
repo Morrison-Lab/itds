@@ -42,7 +42,14 @@ matplot(
   ylab = ""
 )
 axis(side = 1, at = 10^(0:3))
-axis(side = 2, at = 10^(-6:1), labels = c("0.000001", "0.00001", "0.0001", "0.001", "0.01", "0.1", "1", "10"))
+axis(
+  side = 2,
+  at = 10^(-6:1),
+  labels = c(
+    "0.000001", "0.00001", "0.0001", "0.001",
+    "0.01", "0.1", "1", "10"
+  )
+)
 title(ylab = "Worst-case mean squared error", line = 5.3)
 legend(
   x = "top",

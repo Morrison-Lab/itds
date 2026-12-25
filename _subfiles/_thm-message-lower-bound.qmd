@@ -8,7 +8,7 @@ Suppose that for every $\param$ and every person, the message $\Msg_{\iobs}$ has
 Then the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ is at least the smaller of two numbers:
 
 $$
-\maxMSE{\eparam} \ge \min\paren{\frac{9 \ncomp^2}{4096 \, \nobs \infobudget}, \; \frac{\ncomp}{256}}.
+\maxMSE{\eparam} \ge \minf{\frac{9 \ncomp^2}{4096 \, \nobs \infobudget}, \; \frac{\ncomp}{256}}.
 $$ {#eq-message-lower-bound}
 
 :::
@@ -20,7 +20,7 @@ We use a [hypercube family](assouad-method.qmd#def-hypercube-family) with one en
 The two values of each entry are $\tfrac{1}{2}$ and $\tfrac{1}{2} + \change$, where
 
 $$
-\change^2 = \min\paren{\frac{9 \ncomp}{256 \, \nobs \infobudget}, \; \frac{1}{16}}.
+\change^2 = \minf{\frac{9 \ncomp}{256 \, \nobs \infobudget}, \; \frac{1}{16}}.
 $$ {#eq-message-separation}
 
 The separation $\change$ is at most $\tfrac{1}{4}$,
