@@ -1,0 +1,141 @@
+---
+title: "Choosing between models by their divergence"
+home-summary: |
+  why a fitted model looks better on its own sample than on new data,
+  and how AIC corrects this to compare models by their Kullback--Leibler divergence
+format:
+  html: default
+  revealjs:
+    output-file: model-selection-divergence-slides.html
+  pdf:
+    output-file: model-selection-divergence-handout.pdf
+    number-sections: true
+  docx:
+    output-file: model-selection-divergence.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Fit a small model and a [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) that contains it by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+The larger model always fits the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) at least as well.
+The larger model can still be worse for new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+This page compares models by their [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the data,
+and shows how much too good a [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) looks on its own sample.
+The correction gives the [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
+
+# Loss on a sample and loss on new data {#sec-expected-log-loss}
+
+<!-- No slidebreak here: the heading shares its slide with the def-sample-log-loss div. -->
+
+{{< include ids/_subfiles/_def-sample-log-loss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-sample-log-loss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-expected-log-loss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-expected-log-loss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-expected-log-loss-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-expected-log-loss-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-optimism-two-parts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-optimism-two-parts.qmd >}}
+
+# Estimated means {#sec-optimism-means}
+
+<!-- No slidebreak here: the heading shares its slide with the def-first-means-model div. -->
+
+{{< include ids/_subfiles/_def-first-means-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-first-means-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-expected-log-loss-means.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-expected-log-loss-means.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-optimism-means.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-optimism-means.qmd >}}
+
+# Akaike information criterion {#sec-aic-divergence}
+
+<!-- No slidebreak here: the heading shares its slide with the cor-aic-unbiased div. -->
+
+{{< include ids/_subfiles/_cor-aic-unbiased.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-aic-unbiased.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-aic-differences.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-aic-after-selection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_prp-aic-last-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-aic-last-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-aic-other-models.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-aic-description-length.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-aic-goal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-model-selection-sources.qmd >}}
+
+# Exercise {#sec-model-selection-exercise}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-bic-last-mean div. -->
+
+{{< include ids/_subfiles/_exr-bic-last-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-bic-last-mean.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

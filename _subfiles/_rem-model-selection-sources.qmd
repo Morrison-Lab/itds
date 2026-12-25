@@ -1,0 +1,8 @@
+:::{#rem-model-selection-sources}
+#### Sources
+
+@akaike1974new describes the criterion and its connection with the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+@hastie2009elements [sections 7.4 to 7.7] study a closely related gap, which the book calls the optimism of the [training error](https://morrison-lab.github.io/sds/model-validation.html#def-training-mse),
+and compare [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) with the [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic).
+
+:::

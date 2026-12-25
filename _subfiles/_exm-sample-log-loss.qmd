@@ -1,0 +1,14 @@
+:::{#exm-sample-log-loss}
+#### Ten flips under two models
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+<!-- no-figure: the example compares two numbers -->
+
+Suppose that a coin shows heads in $6$ of $10$ flips.
+Under a model of a fair coin, every flip has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$,
+so the [average log loss](#def-sample-log-loss) is $\ln 2 \approx 0.693$ [nats](entropy.qmd#def-nat).
+The [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) from these flips is $0.6$.
+Under a model with this heads probability, the average log loss is $- 0.6 \lnf{0.6} - 0.4 \lnf{0.4} \approx 0.673$ nats.
+
+:::

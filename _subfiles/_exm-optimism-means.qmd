@@ -1,0 +1,75 @@
+:::{#exm-optimism-means}
+#### Too few means and too many
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+In the study in @exm-first-means-model,
+suppose that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $1$ and the true mean changes are $\mean_j = 1 / j$.
+@fig-optimism-means shows the mean of each [loss](https://morrison-lab.github.io/sds/model-validation.html#def-observation-loss) over many studies of $20$ patients.
+The mean of the [average log loss](#def-sample-log-loss) on the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) falls with every added mean.
+The mean of the [expected log loss](#def-expected-log-loss) falls at first and then rises,
+and the model with $4$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) has the smallest one.
+The means that this model leaves out are smaller than the typical error of an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean.
+
+::: {#fig-optimism-means}
+
+```{r}
+#| label: optimism-means
+#| fig-alt: >-
+#|   Two sets of connected points show mean losses against the number of
+#|   estimated means, from 0 to 10. Both start at the same height, about 0.77
+#|   nats, at 0 means and fall steeply at first. The solid line for new
+#|   observations is lowest at 4 means, at about 0.16 nats, and rises slowly to
+#|   0.25 at 10. The dashed line for the sample keeps falling, to about minus
+#|   0.25 at 10.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# mean of each loss for the model with the first d means, less a constant
+n_patients <- 20
+true_means <- 1 / (1:10)
+n_means <- 0:10
+left_out <- rev(cumsum(c(0, rev(true_means^2)))) / 2
+loss_new <- left_out + n_means / (2 * n_patients)
+loss_sample <- left_out - n_means / (2 * n_patients)
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = n_means,
+  y = loss_new,
+  type = "b",
+  pch = 19,
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(-0.3, 0.8),
+  xlab = "Number of estimated means",
+  ylab = "Mean loss above the minimum (nats)"
+)
+lines(
+  x = n_means,
+  y = loss_sample,
+  type = "b",
+  pch = 17,
+  lwd = 2,
+  lty = 2,
+  col = "#D55E00"
+)
+legend(
+  x = "topright",
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  pch = c(19, 17),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("new observation", "sample of 20 patients")
+)
+par(old_par)
+```
+
+[Means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), over many [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of $20$ patients, of the [expected log loss](#def-expected-log-loss) and the [average log loss](#def-sample-log-loss) of [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) of ten blood measurements.
+Each model [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the means of the first few measurements and sets the others to $0$.
+The smallest possible expected log loss is subtracted from both.
+:::
+
+:::

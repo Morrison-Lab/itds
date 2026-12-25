@@ -1,0 +1,49 @@
+:::{#thm-optimism-means}
+#### On average, each estimated mean makes the average log loss too small by one over the number of observations
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+Let $\dsn{X}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) of $J$ independent [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) numbers with [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean_1, \ldots, \mean_J$ and known [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$.
+Fit the [leading-means model](#def-first-means-model) with $d$ means by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle),
+and call the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) $\est{q}$.
+Its [expected log loss](#def-expected-log-loss) minus its [average log loss](#def-sample-log-loss) on the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) has a mean of $d / \nobs$ [nats](entropy.qmd#def-nat):
+
+$$
+\E{\popriskf{\est{q}} - \hpoprisk(\est{q})} = \frac{d}{\nobs}.
+$$ {#eq-optimism-means}
+
+:::
+
+::: proof
+
+Let $X_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) number $j$ of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$,
+and let $\bar{X}_j$ denote the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of number $j$.
+The constants $\tfrac{J}{2} \lnf{2 \circconst \varpar}$ in the two [losses](https://morrison-lab.github.io/sds/model-validation.html#def-observation-loss) cancel.
+
+For $j > d$, the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) mean is $0$,
+which does not depend on the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+A [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation) and an observation in the sample then have the same mean [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) difference from it,
+so number $j$ adds nothing to the left side.
+
+For $j \le d$, the fitted mean is $\bar{X}_j$.
+Its mean is $\mean_j$ and its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $\varpar / \nobs$.
+Let $X_{*j}$ be number $j$ of a new observation,
+which is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the sample.
+Then
+
+$$
+\ba
+\E{\devof{X_{*j}}{\bar{X}_j}^2} &= \varpar + \frac{\varpar}{\nobs}, \\
+\E{\avgto{i}{\nobs} \devof{X_{ij}}{\bar{X}_j}^2} &= \varpar - \frac{\varpar}{\nobs}.
+\ea
+$$ {#eq-optimism-means-squares}
+
+The first line adds the variances of two independent terms.
+The second line is the mean of the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) with $\nobs$ in the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator).
+The difference of the two lines is $2 \varpar / \nobs$.
+In the losses, that difference is divided by $2 \varpar$,
+so number $j$ adds $1 / \nobs$ to the left side.
+There are $d$ such numbers.
+
+:::

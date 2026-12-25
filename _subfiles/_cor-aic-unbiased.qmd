@@ -1,0 +1,34 @@
+:::{#cor-aic-unbiased}
+#### AIC divided by twice the number of observations is an unbiased estimate of the mean expected log loss
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+Fit the [leading-means model](#def-first-means-model) with $d$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) to $\nobs$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) as in @thm-optimism-means,
+and call the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) $\est{q}$.
+Let $\mathrm{AIC}$ be its [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic),
+which is minus twice the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) plus twice the number $d$ of [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) parameters.
+The mean of $\mathrm{AIC} / (2 \nobs)$ is the mean of the [expected log loss](#def-expected-log-loss):
+
+$$
+\E{\frac{\mathrm{AIC}}{2 \nobs}} = \E{\popriskf{\est{q}}}.
+$$ {#eq-aic-unbiased}
+
+:::
+
+::: proof
+
+The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) is $- \nobs \, \hpoprisk(\est{q})$.
+So [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) gives
+
+$$
+\ba
+\frac{\mathrm{AIC}}{2 \nobs}
+&= \frac{2 \nobs \, \hpoprisk(\est{q}) + 2 d}{2 \nobs} && \text{(formula for AIC)} \\
+&= \hpoprisk(\est{q}) + \frac{d}{\nobs}. && \text{(divide)}
+\ea
+$$ {#eq-aic-unbiased-proof}
+
+By @thm-optimism-means, the mean of the last line is the mean of $\popriskf{\est{q}}$.
+
+:::

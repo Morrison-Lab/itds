@@ -1,0 +1,45 @@
+:::{#thm-optimism-two-parts}
+#### The average log loss of a fitted model is too small on average, for two reasons
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+Let each parameter value $\param$ give a model $q_{\param}$.
+Let $\dsn{X}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+and let $\eparam$ be the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) from them.
+Let $\param_0$ be a parameter value with the smallest [expected log loss](#def-expected-log-loss).
+Suppose that all the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) below are finite.
+The expected log loss of the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) minus its [average log loss](#def-sample-log-loss) on the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) has a mean that is the sum of two terms:
+
+$$
+\E{\popriskf{q_{\eparam}} - \hpoprisk(q_{\eparam})}
+= \E{\popriskf{q_{\eparam}} - \popriskf{q_{\param_0}}}
++ \E{\hpoprisk(q_{\param_0}) - \hpoprisk(q_{\eparam})}.
+$$ {#eq-optimism-two-parts}
+
+Neither term is negative.
+
+:::
+
+::: proof
+
+The parameter value $\param_0$ does not depend on the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample),
+so the [average log loss](#def-sample-log-loss) of $q_{\param_0}$ is an [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of its [expected log loss](#def-expected-log-loss):
+
+$$
+\ba
+\E{\hpoprisk(q_{\param_0})}
+&= - \avgto{i}{\nobs} \E{\lnf{q_{\param_0}(X_i)}} && \text{(linearity of expectation)} \\
+&= \popriskf{q_{\param_0}}. && \text{(each } X_i \text{ has the distribution of the data)}
+\ea
+$$ {#eq-optimism-two-parts-unbiased}
+
+So $\E{\hpoprisk(q_{\param_0}) - \popriskf{q_{\param_0}}}$ is zero,
+and adding it to the left side of @eq-optimism-two-parts gives the right side.
+
+The first term is not negative,
+because $\param_0$ has the smallest expected log loss.
+The second term is not negative,
+because the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) has the smallest average log loss on the sample.
+
+:::
