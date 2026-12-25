@@ -2,7 +2,6 @@
 #### Telling a smoking rate of 20% from a rate of 25%
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- no-figure: the example compares four numbers -->
 
 In one [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) $20\%$ of the people smoke,
 and in another $25\%$ do.
@@ -16,5 +15,80 @@ We want a [test](testing-two-distributions.qmd#def-two-distribution-test) with [
 - For the same $\privparam$, [randomized response](#def-randomized-response) from $100{,}000$ people has total error about $0.43$.
 
 So strong privacy for each person can multiply the necessary number of people by more than one hundred.
+@fig-local-privacy-sample-size shows the numbers of people for other privacy parameters.
+
+::: {#fig-local-privacy-sample-size fig-alt="Number of people against the privacy parameter from 0.1 to 3, with a logarithmic vertical axis.
+A solid curve falls from about 73000 to 170, toward a dotted horizontal line at 127.
+A dashed curve is below the solid curve, falls from about 36000, and crosses the dotted line near 1."}
+
+```{r}
+#| label: local-privacy-sample-size
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.6
+# people needed to tell a smoking rate of 0.2 from 0.25 with total error 0.5
+privacy_levels <- seq(0.1, 3, by = 0.01)
+report_yes <- function(privacy, rate) {
+  (1 + (exp(privacy) - 1) * rate) / (1 + exp(privacy))
+}
+# by the normal approximation, each kind of error is 1/4
+# if the threshold is this many standard deviations from both means
+quarter <- qnorm(0.75)
+people_needed <- function(low, high) {
+  spread <- sqrt(low * (1 - low)) + sqrt(high * (1 - high))
+  (quarter * spread / (high - low))^2
+}
+needed <- cbind(
+  people_needed(
+    low = report_yes(privacy_levels, 0.2),
+    high = report_yes(privacy_levels, 0.25)
+  ),
+  1 / ((exp(privacy_levels) - 1)^2 * 0.05^2)
+)
+needed_colors <- c("#0072B2", "#D55E00", "black")
+old_par <- par(mar = c(6.5, 6, 1, 1), las = 1)
+matplot(
+  x = privacy_levels,
+  y = needed,
+  type = "l",
+  log = "y",
+  lty = 1:2,
+  lwd = 2,
+  col = needed_colors[1:2],
+  xlim = c(0, 3),
+  ylim = c(10, 100000),
+  yaxt = "n",
+  xlab = "Privacy parameter",
+  ylab = ""
+)
+people_ticks <- 10^(1:5)
+axis(
+  side = 2,
+  at = people_ticks,
+  labels = format(people_ticks, big.mark = ",", scientific = FALSE, trim = TRUE)
+)
+title(ylab = "Number of people", line = 4.5)
+abline(h = people_needed(low = 0.2, high = 0.25), lty = 3, lwd = 2)
+legend(
+  "bottom",
+  legend = c("randomized response", "lower bound", "true replies"),
+  col = needed_colors,
+  lty = 1:3,
+  lwd = 2,
+  horiz = TRUE,
+  text.width = NA,
+  bty = "n",
+  inset = c(0, -0.38),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+Number of people for a [test](testing-two-distributions.qmd#def-two-distribution-test) with [total error](testing-two-distributions.qmd#def-total-testing-error) $0.5$ between [populations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) where $20\%$ and $25\%$ of the people smoke.
+The numbers for [randomized response](#def-randomized-response) and for true replies use a [normal](https://morrison-lab.github.io/pds/distributions.html#def-gaussian) approximation.
+The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is the one in @eq-local-privacy-sample-size.
+
+:::
 
 :::

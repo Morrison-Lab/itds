@@ -2,7 +2,6 @@
 #### Learning about one student from a private output
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- no-figure: the example compares two numbers -->
 
 A person knows the replies of $235$ of the students in @exm-exact-count,
 and wants to know whether the last student smokes.
@@ -15,5 +14,43 @@ The person sees only the output of an [$\privparam$-differentially private](#def
   so the total error is $1/4 + 1/4 = 0.5$.
 
 A person who ignores the output and always says yes has total error $1$.
+
+Randomized response attains the lower bound for every $\privparam$,
+because its test is wrong with probability $1 / (1 + \e{\privparam})$ for each kind of student.
+@fig-private-testing shows this least total error.
+
+::: {#fig-private-testing fig-alt="One falling curve against the privacy parameter from 0 to 6, with a vertical axis from 0 to 1.
+A dot marks 1.1, where the height is 0.5.
+At the left edge the height is 1, and at the right edge it is almost 0."}
+
+```{r}
+#| label: private-testing
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# least total error of a test of one private output
+privacy_levels <- seq(0, 6, by = 0.02)
+least_total_error <- function(privacy) 2 / (1 + exp(privacy))
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = privacy_levels,
+  y = least_total_error(privacy_levels),
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 1),
+  xlab = "Privacy parameter",
+  ylab = "Least total error"
+)
+# the example's survey, with two coin flips per person
+points(x = log(3), y = least_total_error(log(3)), pch = 19, col = "#0072B2")
+par(old_par)
+```
+
+Least [total error of a test](testing-two-distributions.qmd#def-total-testing-error) that learns about one student from a [differentially private](#def-differential-privacy) output.
+The dot marks the privacy parameter $\lnf{3}$.
+
+:::
 
 :::

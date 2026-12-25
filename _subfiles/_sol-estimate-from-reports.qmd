@@ -1,0 +1,18 @@
+:::{#sol-estimate-from-reports}
+
+The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is $0.2$.
+The [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of yes among the reports is $260 / 1000 = 0.26$,
+and $\e{\privparam} = 9$ by @exr-true-nine-in-ten.
+So @eq-randomized-response-estimate gives
+
+$$
+\frac{(1 + 9) \times 0.26 - 1}{9 - 1} = \frac{1.6}{8} = 0.2.
+$$ {#eq-sol-estimate-from-reports}
+
+The estimate agrees with a direct count.
+If $200$ of the $1000$ true replies are yes,
+then about $0.9 \times 200 = 180$ of them are reported as yes,
+and about $0.1 \times 800 = 80$ of the others are too.
+These two numbers add to $260$.
+
+:::
