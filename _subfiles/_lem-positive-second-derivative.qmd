@@ -6,14 +6,13 @@
 
 Let $\divgen$ be a function of a positive number
 whose [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $\divgen''$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and positive.
+Then $\divgen$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) on the positive numbers.
 For any two different positive numbers $s \ne t$ and every $\lambda$ in $\paren{0, 1}$,
 the value of $\divgen$ at the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is less than the weighted average of its values:
 
 $$
 \divgenf{\lambda s + (1 - \lambda) t} < \lambda \divgenf{s} + (1 - \lambda) \divgenf{t}.
 $$ {#eq-positive-second-derivative}
-
-So $\divgen$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) on the positive numbers.
 
 :::
 
