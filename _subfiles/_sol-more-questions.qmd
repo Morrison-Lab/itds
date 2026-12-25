@@ -1,5 +1,6 @@
 :::{#sol-more-questions}
 
+Let $\nobs$ be the number of people.
 By @cor-short-messages,
 the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) for each question is
 
@@ -8,12 +9,5 @@ $$
 $$ {#eq-sol-more-questions}
 
 So the number of people must double too.
-
-Other messages can change the constant,
-and they cannot change the growth.
-Divide @eq-short-messages by $\ncomp$:
-the error for each question is at least $\ncomp / (316 \nobs \nmsgbits)$,
-unless it is already at least $1 / 256$.
-So an error below $1 / 256$ needs a number of people that grows at least in [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) to $\ncomp$.
 
 :::

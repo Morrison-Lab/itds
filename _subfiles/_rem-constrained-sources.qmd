@@ -4,9 +4,9 @@
 Section 10.4 of @duchi2026information proves such [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for more general studies,
 where people send several messages
 and can see the earlier messages of other people.
-Its [Proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) 10.4.6 corresponds to @cor-short-messages,
-and its [Corollary](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-corollary) 10.4.11 corresponds to @cor-private-messages.
-The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in that corollary is stronger for a large privacy parameter,
+@cor-short-messages corresponds to result 10.4.6 there,
+and @cor-private-messages corresponds to result 10.4.11.
+The book's [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) for private messages is stronger for a large privacy parameter,
 because it decreases like $1 / \privparam$ there.
 The proofs there use a strong [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) processing [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) for the whole conversation.
 The proofs here need [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) messages,

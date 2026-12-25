@@ -7,6 +7,5 @@ They want the same [mean squared error](https://morrison-lab.github.io/sds/estim
 and each person still replies to $\nmsgbits$ questions.
 
 By what factor must the number of people grow?
-Could a better choice of messages with $\nmsgbits$ [bits](entropy.qmd#def-bit) avoid this growth?
 
 :::

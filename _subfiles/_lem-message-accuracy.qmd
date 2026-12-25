@@ -18,7 +18,8 @@ The [mutual information is a mean of divergences](mutual-information.qmd#thm-mut
 For each message $\msgval$ there is the divergence between the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $\vPredvar$ given $\msgval$ and the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $\vPredvar$.
 
 Fix $\msgval$.
-Let $\altpmf$ be the [conditional mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf) of $\vPredvar$ given $\msgval$, and let $\altpmf_{\compidx}$ be its [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) for entry $\compidx$.
+Let $\altpmf$ be the [conditional mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf) of $\vPredvar$ given $\msgval$,
+and let $\altpmf_{\compidx}$ be its [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) for entry $\compidx$.
 The mass function of $\vPredvar$ is a product of mass functions $\truepmf_1, \ldots, \truepmf_{\ncomp}$,
 because its entries are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 We multiply and divide by the product of the marginal mass functions:

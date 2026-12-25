@@ -8,7 +8,8 @@ Entry $\compidx$ of the [vector](https://morrison-lab.github.io/lads/linear-alge
 and $\Prf{\Predvar_{\iobs \compidx} = 1} = \param_{\compidx}$ is the same for every person.
 In a **message study**,
 the investigator does not see the vectors.
-Person $\iobs$ puts $\vPredvar_{\iobs}$ into a [channel](channel-capacity.qmd#def-channel) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) outputs, and sends the output $\Msg_{\iobs}$.
+Person $\iobs$ puts $\vPredvar_{\iobs}$ into a [channel](channel-capacity.qmd#def-channel) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) outputs,
+and sends the output $\Msg_{\iobs}$.
 The vectors of different people are independent,
 and the people do not see each other's messages,
 so the messages are independent too.

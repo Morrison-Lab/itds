@@ -2,11 +2,9 @@
 #### Stronger privacy
 
 In the setting of @cor-private-messages,
-the investigators change the privacy parameter from $1$ to $0.1$.
+a team of investigators changes the privacy parameter from $1$ to $0.1$.
 
 By what factor does the number of people grow
 if they keep the first number in the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) @eq-private-messages the same?
-By what factor does it grow
-if they keep the error in @eq-private-messages-estimator the same?
 
 :::

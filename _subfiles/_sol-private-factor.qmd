@@ -4,14 +4,4 @@ The first number in the [lower bound](https://morrison-lab.github.io/mds/algebra
 The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $\privparam$ falls by the factor $100$,
 so the number of people must grow by the factor $100$.
 
-For the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator),
-the number of people is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to $1 / \privparam^2 + 1/4$:
-
-$$
-\frac{1 / 0.1^2 + 1/4}{1 / 1^2 + 1/4} = \frac{100.25}{1.25} = 80.2.
-$$ {#eq-sol-private-factor}
-
-The factor is smaller than $100$
-because the sampling error of the true replies does not depend on the privacy.
-
 :::

@@ -59,6 +59,10 @@ so information and [divergences](https://morrison-lab.github.io/pds/entropy.html
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-message-lower-bound.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_rem-message-lower-bound.qmd >}}
 
 # Short messages {#sec-short-messages}
@@ -97,11 +101,27 @@ so information and [divergences](https://morrison-lab.github.io/pds/entropy.html
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exr-better-messages.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-better-messages.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_exr-private-factor.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_sol-private-factor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-private-estimator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-private-estimator.qmd >}}
 
 {{< slidebreak >}}
 

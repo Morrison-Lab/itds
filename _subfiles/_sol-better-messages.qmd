@@ -1,0 +1,14 @@
+:::{#sol-better-messages}
+
+No.
+Let $\nobs$ be the number of people and $\ncomp$ the number of questions.
+We divide @eq-short-messages by $\ncomp$.
+The error for each question is at least the smaller of $\ncomp / (316 \nobs \nmsgbits)$ and $1 / 256$.
+The first number grows with $\ncomp$,
+and it reaches $1 / 256$ at $\ncomp = 316 \nobs \nmsgbits / 256$.
+For more questions than that,
+the error for each question is at least $1 / 256$ in the worst case.
+Other messages can change the constant $316$,
+but they cannot stop this growth.
+
+:::

@@ -1,0 +1,13 @@
+:::{#sol-private-estimator}
+
+For the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator),
+the number of people is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to $1 / \privparam^2 + 1/4$:
+
+$$
+\frac{1 / 0.1^2 + 1/4}{1 / 1^2 + 1/4} = \frac{100.25}{1.25} = 80.2.
+$$ {#eq-sol-private-estimator}
+
+The factor is smaller than the $100$ of @exr-private-factor,
+because the sampling error of the true replies does not depend on the privacy.
+
+:::

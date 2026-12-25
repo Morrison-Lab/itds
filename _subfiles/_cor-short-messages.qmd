@@ -10,7 +10,8 @@ $$
 \maxMSE{\eparam} \ge \minf{\frac{\ncomp^2}{316 \, \nobs \nmsgbits}, \; \frac{\ncomp}{256}}.
 $$ {#eq-short-messages}
 
-If $\nmsgbits$ is at most $\ncomp$ and $\nobs \nmsgbits$ is a multiple of $\ncomp$,
+If $\nmsgbits$ is at most $\ncomp$
+and $\nobs \nmsgbits$ is a multiple of $\ncomp$,
 then a split questionnaire with $\nmsgbits$ questions for each person has worst-case mean squared error $\ncomp^2 / (4 \nobs \nmsgbits)$.
 
 :::

@@ -1,0 +1,9 @@
+:::{#exr-better-messages}
+#### Better messages for more questions
+
+The investigators in @exr-more-questions want to add more and more questions without more people.
+They may choose any messages with $\nmsgbits$ [bits](entropy.qmd#def-bit) in place of the split questionnaire.
+
+Can they keep the [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) for each question below $1 / 256$ for every number of questions?
+
+:::

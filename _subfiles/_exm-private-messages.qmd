@@ -10,6 +10,7 @@ for full replies and for private messages with $\privparam = 1$.
 
 ```{r}
 #| label: private-messages
+#| code-fold: false
 #| collapse: false
 n_people <- 10000
 n_questions <- 100

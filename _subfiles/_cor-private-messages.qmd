@@ -17,7 +17,8 @@ $$
 \frac{\ncomp^2}{\nobs} \paren{\frac{1}{\privparam^2} + \frac{1}{4}}.
 $$ {#eq-private-messages-estimator}
 
-If $\privparam$ is at most $1$ and there are enough people for the first number in @eq-private-messages to be the smaller one,
+If $\privparam$ is at most $1$
+and there are enough people for the first number in @eq-private-messages to be the smaller one,
 then the two [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) differ by a factor of at most $285$.
 
 :::
