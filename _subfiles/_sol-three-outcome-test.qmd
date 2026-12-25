@@ -4,13 +4,13 @@
 
 The least [total error](#def-total-testing-error) is $0.7$.
 By @thm-least-testing-error it is one minus the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance),
-which is half of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the differences:
+which is half of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [absolute](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) differences:
 
 $$
 \tfrac{1}{2} \paren{\abs{0.5 - 0.2} + \abs{0.3 - 0.3} + \abs{0.2 - 0.5}} = 0.3.
 $$ {#eq-sol-three-outcome-test}
 
-The [test](#def-two-distribution-test) that chooses $q$ only for the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $3$ has this total error.
+The [test](#def-two-distribution-test) that chooses $q$ only for the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $3$ has total error $0.7$.
 It is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$ under $p$ and with probability $0.2 + 0.3 = 0.5$ under $q$.
 The choice for the outcome $2$ does not matter,
 because this outcome has the same probability under $p$ and $q$.
