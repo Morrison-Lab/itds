@@ -58,7 +58,7 @@ par(old_par)
 ```
 
 [Sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the reports of a smoker and a nonsmoker in [randomized response](#def-randomized-response),
-and the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) for every two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) whose [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) are at most $\e{\privparam}$.
+and the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in @thm-private-divergence.
 
 :::
 

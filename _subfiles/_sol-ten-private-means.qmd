@@ -1,9 +1,10 @@
 :::{#sol-ten-private-means}
 
-The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is about $2.8$,
+The smallest [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is about $2.8$,
 ten times as large as for one [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
-By @thm-composition, the privacy parameters of the ten outputs add,
-so each output can have the parameter $0.5 / 10 = 0.05$.
+We apply @thm-composition nine times and add one output each time.
+So the privacy parameters of the ten outputs add,
+and each output can have a parameter of at most $0.5 / 10 = 0.05$.
 The [global sensitivity](#def-global-sensitivity) of each mean is $0.1$,
 as in @exr-private-mean-age.
 The scale of each added number is $0.1 / 0.05 = 2$,

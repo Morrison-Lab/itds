@@ -16,10 +16,12 @@ We want a [test](testing-two-distributions.qmd#def-two-distribution-test) with [
 
 So strong privacy for each person can multiply the necessary number of people by more than one hundred.
 @fig-local-privacy-sample-size shows the numbers of people for other privacy parameters.
+For parameters above about $1$, the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is smaller than the number of people that a test needs with true replies,
+so there it says little about the cost of privacy.
 
 ::: {#fig-local-privacy-sample-size fig-alt="Number of people against the privacy parameter from 0.1 to 3, with a logarithmic vertical axis.
 A solid curve falls from about 73000 to 170, toward a dotted horizontal line at 127.
-A dashed curve is below the solid curve, falls from about 36000, and crosses the dotted line near 1."}
+A dashed curve is below the solid curve, falls from about 36000, crosses the dotted line near 1, and leaves the bottom of the plot near 2."}
 
 ```{r}
 #| label: local-privacy-sample-size
@@ -88,6 +90,7 @@ par(old_par)
 Number of people for a [test](testing-two-distributions.qmd#def-two-distribution-test) with [total error](testing-two-distributions.qmd#def-total-testing-error) $0.5$ between [populations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) where $20\%$ and $25\%$ of the people smoke.
 The numbers for [randomized response](#def-randomized-response) and for true replies use a [normal](https://morrison-lab.github.io/pds/distributions.html#def-gaussian) approximation.
 The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is the one in @eq-local-privacy-sample-size.
+It continues below the plot.
 
 :::
 

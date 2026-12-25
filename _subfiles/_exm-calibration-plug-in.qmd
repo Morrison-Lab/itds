@@ -53,7 +53,9 @@ abline(h = 0, lty = 2, lwd = 2)
 par(old_par)
 ```
 
-[Mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [calibration error](#def-calibration-error) for the [Brier score](#def-brier-score), when $1000$ people are in equal groups and every [forecast](#def-probability-forecast) is [calibrated](#def-calibrated-forecast).
+[Mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [calibration error](#def-calibration-error) for the [Brier score](#def-brier-score) of a [calibrated forecast](#def-calibrated-forecast) for $1000$ people.
+The people are in equal groups,
+and the [forecasts](#def-probability-forecast) of the groups are evenly spaced between $0$ and $1$.
 The dashed line marks the true calibration error, which is zero.
 
 :::

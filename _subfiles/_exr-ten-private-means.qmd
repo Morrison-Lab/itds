@@ -1,5 +1,5 @@
 :::{#exr-ten-private-means}
-#### Ten numbers for the price of one
+#### The price of ten means
 
 The researcher of @exr-private-mean-age wants to publish the [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of ten measurements on the same people,
 each measured on a scale from $0$ to $100$.
@@ -8,6 +8,6 @@ all with the same privacy parameter,
 and the ten added numbers are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 The researcher wants @thm-composition to show that the ten outputs together are [$0.5$-differentially private](#def-differential-privacy).
 
-How large is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) that is added to each mean?
+What is the smallest [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) that the number added to each mean can have?
 
 :::

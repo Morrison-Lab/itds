@@ -91,9 +91,10 @@ legend(
 par(old_par)
 ```
 
-[Divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from $70$ heads in $100$ flips, and average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), for each model of the coin.
+[Divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of each coin model from the [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution) of $70$ heads in $100$ flips,
+and average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the model.
 The dotted line marks the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion).
-Both curves continue outside the plot.
+The dashed curve continues below the plot.
 
 :::
 

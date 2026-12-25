@@ -48,7 +48,8 @@ points(x = log(3), y = least_total_error(log(3)), pch = 19, col = "#0072B2")
 par(old_par)
 ```
 
-Least [total error of a test](testing-two-distributions.qmd#def-total-testing-error) that learns about one student from a [differentially private](#def-differential-privacy) output.
+Least [total error of a test](testing-two-distributions.qmd#def-total-testing-error) that learns about one student,
+over every [differentially private](#def-differential-privacy) [mechanism](#def-mechanism) with the given parameter.
 The dot marks the privacy parameter $\lnf{3}$.
 
 :::
