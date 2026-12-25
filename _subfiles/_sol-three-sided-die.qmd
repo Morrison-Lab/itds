@@ -1,0 +1,26 @@
+:::{#sol-three-sided-die}
+
+<!-- check-literal-math-letters: ignore-file -->
+
+The faces $1$, $2$, and $3$ have the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{4}{7}$, $\tfrac{2}{7}$, and $\tfrac{1}{7}$.
+By @cor-maximum-entropy, the answer is the member of the [exponential family of](#def-statistic-family) $\statf{x} = x$ with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\tfrac{11}{7}$.
+In each member, the probability of a face is the probability of the face before it times $r = \e{\natparam}$.
+So the probabilities are [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to $1$, $r$, and $r^2$,
+and the mean is
+
+$$
+\frac{1 + 2r + 3r^2}{1 + r + r^2} = \frac{11}{7}.
+$$ {#eq-sol-three-sided-die-mean}
+
+We multiply by both [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator)
+and move every term to one side:
+
+$$
+10 r^2 + 3 r - 4 = (2r - 1)(5r + 4) = 0.
+$$ {#eq-sol-three-sided-die}
+
+The only positive solution is $r = \tfrac{1}{2}$.
+The probabilities are then proportional to $4$, $2$, and $1$,
+which add to $7$.
+
+:::

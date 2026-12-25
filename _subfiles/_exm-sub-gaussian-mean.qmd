@@ -1,0 +1,25 @@
+:::{#exm-sub-gaussian-mean}
+#### A poll of 1000 voters
+
+<!-- no-figure: the example compares two numbers -->
+
+We ask $\nobs = 1000$ voters whether they support a law.
+Each voter is [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population),
+[independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others.
+Each reply is $1$ or $0$,
+so $\tfrac{1}{4}$ is a [variance proxy](#def-variance-proxy) of each reply by @thm-bounded-variance-proxy.
+By @eq-sub-gaussian-mean-width with $\failprob = 0.05$,
+the fraction of supporters in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) is within
+
+$$
+\sqrt{\frac{2 \mult 0.25}{1000} \lnf{40}} \approx 0.043
+$$ {#eq-poll-width}
+
+of the fraction in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $0.95$.
+
+The [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) approximation gives at most $1.96 \sqrt{0.25 / 1000} \approx 0.031$.
+That number is smaller,
+but it is only approximately correct for a finite sample.
+@eq-sub-gaussian-mean-width is correct for every sample size and every population fraction.
+
+:::

@@ -121,6 +121,14 @@ the more observations a [test](#def-two-distribution-test) needs to tell them ap
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exr-three-outcome-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-three-outcome-test.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_exr-kl-divergence-small-bias.qmd >}}
 
 {{< slidebreak >}}

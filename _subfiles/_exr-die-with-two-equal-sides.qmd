@@ -1,0 +1,10 @@
+:::{#exr-die-with-two-equal-sides}
+#### A die with two equally probable sides
+
+A three-sided die shows side $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\param$ and side $2$ with the same probability $\param$.
+It shows side $3$ with probability $1 - 2 \param$.
+These dice are a [smooth family](#def-smooth-family) on $\sb{0, \tfrac{1}{2}}$.
+
+What is the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in one roll of the fair die, where $\param = \tfrac{1}{3}$?
+
+:::

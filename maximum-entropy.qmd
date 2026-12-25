@@ -131,6 +131,14 @@ so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are 
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exr-three-sided-die.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-three-sided-die.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_exr-entropy-log-partition.qmd >}}
 
 {{< slidebreak >}}
