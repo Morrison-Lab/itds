@@ -8,16 +8,14 @@ The [costs of the wrong sign](#def-wrong-sign-cost) under the [margin losses](#d
 - $\probgap^2 / 2$ for the [squared loss](#exm-margin-losses),
 - the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in @eq-logistic-excess-error-cost for the logistic loss.
 
-@fig-wrong-sign-costs draws them [@duchi2026information, table 16.1].
+@exm-wrong-sign-cost derives the first,
+and @exr-exponential-loss-cost and @exr-squared-margin-loss derive the next two.
+@fig-wrong-sign-costs draws all four [@duchi2026information, table 16.1].
 The cost under the [hinge loss](#exm-margin-losses) is a straight line,
 so @eq-exm-surrogate-bound has no [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root).
 The other three costs are close to $\probgap^2 / 2$ for small $\probgap$.
 
-::: {#fig-wrong-sign-costs fig-alt="Four increasing curves on the interval from 0 to 1, all starting at 0.
-One, for the hinge [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), is a straight line to height 1.
-The [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) curve starts level and ends steeply at height 1.
-The logistic curve ends at 0.69 and the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) curve ends at 0.5.
-The last three curves nearly coincide up to 0.4."}
+::: {#fig-wrong-sign-costs fig-alt="Four increasing curves on the interval from 0 to 1, all starting at 0. One, for the hinge loss, is a straight line to height 1. The exponential curve starts level and ends steeply at height 1. The logistic curve ends at 0.69 and the squared curve ends at 0.5. The last three curves nearly coincide up to 0.4."}
 
 ```{r}
 #| label: wrong-sign-costs

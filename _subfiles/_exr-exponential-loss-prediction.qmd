@@ -3,6 +3,6 @@
 
 Let $\marginlossf{\marginval} = \e{-\marginval}$, and let $\prob \in \paren{0, 1}$.
 
-Find the [prediction](#def-real-valued-prediction) with the least [conditional margin risk](#def-conditional-margin-risk), and find that least [risk](#def-margin-risk).
+Find the [prediction](#def-real-valued-prediction) with the least [conditional margin risk](#def-conditional-margin-risk), and find its [risk](#def-conditional-margin-risk).
 
 :::

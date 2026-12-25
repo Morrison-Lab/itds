@@ -20,7 +20,7 @@ It is $\marginlossf{0} = \lnf{2}$.
 The least conditional margin risk over all [predictions](#def-real-valued-prediction) is the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [label](https://morrison-lab.github.io/sds/classification.html#def-class).
 For $\probgap < 1$, @exm-conjugate-loss says so.
 For $\probgap = 1$, both are $0$,
-because $\lnf{1 + \e{-\rawpred}}$ has the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) $0$.
+because a large prediction $\rawpred$ makes $\lnf{1 + \e{-\rawpred}}$ as close to $0$ as we like.
 
 The [cost of the wrong sign](#def-wrong-sign-cost) is therefore a [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from two equal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 

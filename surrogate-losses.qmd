@@ -2,7 +2,7 @@
 title: "Surrogate losses for classification"
 home-summary: |
   why minimizing a convex [margin loss](surrogate-losses.qmd#def-margin-loss), such as the logistic loss, also makes few classification errors,
-  and how [Pinsker's inequality](fano-inequality.qmd#thm-pinsker) says how few
+  and how [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker) says how few
 format:
   html: default
   revealjs:
@@ -19,8 +19,9 @@ format:
 A classifier should make few wrong [guesses](fano-inequality.qmd#def-guess).
 The number of wrong guesses is hard to minimize,
 so most methods minimize a [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [margin loss](#def-margin-loss) instead, such as the logistic [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function).
+The replacement is called a surrogate loss.
 This page asks
-when such a surrogate also makes few errors.
+when minimizing a surrogate loss also gives few wrong guesses.
 The [entropy of a loss](loss-functions-and-entropy.qmd#def-loss-entropy) gives one part of the reason,
 and [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker) gives another.
 All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
@@ -60,6 +61,14 @@ All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#de
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_exm-convex-conjugate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-convex-tangent-line.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-convex-tangent-line.qmd >}}
 
 {{< slidebreak >}}
 

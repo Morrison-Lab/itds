@@ -10,7 +10,7 @@ $$
 \prob \paren{1 - \rawpred} + \paren{1 - \prob} \paren{1 + \rawpred} = 1 - \probgap \rawpred.
 $$ {#eq-exm-wrong-sign-cost}
 
-It rises
+It never falls
 as $\rawpred$ moves away from this [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) on either side.
 So its least value is $1 - \probgap$, at $\rawpred = 1$.
 Its least value over $\rawpred \le 0$ is $1$, at $\rawpred = 0$.

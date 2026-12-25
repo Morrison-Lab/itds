@@ -5,7 +5,7 @@ Let the [features](https://morrison-lab.github.io/sds/model-validation.html#def-
 and let $\leastmarginrisk$ be the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the [margin risk](#def-margin-risk) $\marginriskf{\predfn}$ over all [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\predfn$.
 Let $\comparefn$ be a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) on $\sb{0, 1}$ with $\comparefnf{0} = 0$ that is never above the [cost of the wrong sign](#def-wrong-sign-cost).
 Define $\popriskf{\predfn}$ and $\leastrisk$ as in @lem-excess-error.
-The excess margin risk is at least $\comparefn$ of the excess error:
+The excess margin risk $\marginriskf{\predfn} - \leastmarginrisk$ is at least $\comparefn$ of the excess error $\popriskf{\predfn} - \leastrisk$:
 
 $$
 \comparefnf{\popriskf{\predfn} - \leastrisk} \le \marginriskf{\predfn} - \leastmarginrisk.

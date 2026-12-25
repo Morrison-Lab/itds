@@ -10,7 +10,7 @@ $$
 $$ {#eq-exponential-loss-prediction}
 
 At this prediction, both terms are $\sqrt{\prob \paren{1 - \prob}}$.
-The least [risk](#def-margin-risk) is their sum:
+The least [conditional margin risk](#def-conditional-margin-risk) is their sum:
 
 $$
 \inf_{\rawpred} \condmarginriskf{\rawpred}{\prob} = 2 \sqrt{\prob \paren{1 - \prob}}.

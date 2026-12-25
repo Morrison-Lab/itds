@@ -24,7 +24,7 @@ $$ {#eq-convex-calibrated-slope}
 
 <!-- no-figure: @fig-conditional-margin-risk draws these risks -->
 
-A [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [is never below its tangent line](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-first-order),
+A [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [is never below its tangent line](#lem-convex-tangent-line),
 so every $\rawpred$ has
 
 $$

@@ -9,16 +9,12 @@ Four [margin losses](#def-margin-loss) are common [@duchi2026information, exampl
 - the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) loss $\marginlossf{\marginval} = \frac{1}{2} \powf{1 - \marginval}{2}$.
 
 @fig-margin-losses draws them against the [margin](#def-margin).
-The number of wrong [guesses](fano-inequality.qmd#def-guess) is a step, which is not [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on),
-so it is hard to minimize.
-The four losses are convex.
+The number of wrong [guesses](fano-inequality.qmd#def-guess) is a step.
+Its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is $0$ everywhere except at the jump,
+so the slope does not show which way to move a [prediction](#def-real-valued-prediction).
+The four losses are [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on), and their slopes do.
 
-::: {#fig-margin-losses fig-alt="Five curves against the margin from -2 to 3.
-A gray step is 1 for negative [margins](#def-margin) and 0 for positive margins.
-The logistic curve falls smoothly from 2.1 toward 0.
-The [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) curve falls steeply, crosses height 1 at margin 0, and approaches 0.
-The hinge is a straight line that falls from 3 to 0 at margin 1 and then stays at 0.
-The [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) that is 0 at margin 1 and rises again after it."}
+::: {#fig-margin-losses fig-alt="Five curves against the margin from -2 to 3. A gray step is 1 for negative margins and 0 for positive margins. The logistic curve falls smoothly from 2.1 toward 0. The exponential curve falls steeply, crosses height 1 at margin 0, and approaches 0. The hinge is a straight line that falls from 3 to 0 at margin 1 and then stays at 0. The squared loss is a parabola that is 0 at margin 1 and rises again after it."}
 
 ```{r}
 #| label: margin-losses

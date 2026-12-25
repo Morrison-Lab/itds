@@ -7,7 +7,7 @@ $$
 \frac{1}{2} \powf{1 - \outvar \rawpred}{2} = \frac{\outvar^2}{2} \powf{1 - \outvar \rawpred}{2} = \frac{1}{2} \powf{\outvar - \rawpred}{2}.
 $$ {#eq-squared-margin-loss-error}
 
-The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [squared error](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-squared-error) is least at the mean of the label, which is $2 \prob - 1$.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of this [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is least at the mean of the label, which is $2 \prob - 1$.
 The least [conditional margin risk](#def-conditional-margin-risk) is half the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the label:
 
 $$
@@ -17,7 +17,7 @@ $$ {#eq-squared-margin-loss-risk}
 This number is also [the entropy of the Brier score](loss-functions-and-entropy.qmd#thm-loss-entropies).
 
 The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\marginloss$ at $0$ is $-1$,
-so @eq-convex-calibrated-wrong gives the least [risk](#def-margin-risk) $\marginlossf{0} = \frac{1}{2}$ over the [predictions](#def-real-valued-prediction) that are not positive.
+so @eq-convex-calibrated-wrong gives the least conditional margin risk $\marginlossf{0} = \frac{1}{2}$ over the [predictions](#def-real-valued-prediction) that are not positive.
 For $\prob = \paren{1 + \probgap} / 2$, the mean of the label is $\probgap$,
 so
 

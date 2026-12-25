@@ -8,7 +8,7 @@ $$
 \lossf{\rawpred, \outvar} = \convconjf{\negentropy}{\rawpred} - \rawpred \indicp{\outvar = 1}.
 $$ {#eq-conjugate-loss}
 
-This loss is a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) of $\rawpred$.
+This loss may be negative, and it is a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) of $\rawpred$.
 When the label $\Outvar$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\prob \in \paren{0, 1}$, its least [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $-\negentropyf{\prob}$:
 
 $$
@@ -35,7 +35,7 @@ It remains to find a [prediction](#def-real-valued-prediction) that gives equali
 Take $\rawpred = \negentropy'\paren{\prob}$.
 <!-- no-figure: @fig-bregman-divergence on the page before draws a tangent line of this function -->
 
-A [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [is never below its tangent line](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-first-order),
+A [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [is never below its tangent line](#lem-convex-tangent-line),
 so every $r$ in $\sb{0, 1}$ has
 
 $$
