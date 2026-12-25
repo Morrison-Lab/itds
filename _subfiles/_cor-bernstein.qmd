@@ -1,0 +1,22 @@
+:::{#cor-bernstein}
+#### Bernstein's inequality: a small variance gives a smaller upper bound
+
+Let $\Rvar_1, \ldots, \Rvar_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$ and the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$.
+Let every value be in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of positive width $\intwidth$.
+Let $\tol$ be a positive number.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is at least $\tol$ above $\mean$ has an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) that uses the variance:
+
+$$
+\Prf{\samplemean{\Rvar}{\nobs} - \mean \ge \tol}
+\le \expf{-\nobs \, \minf{\frac{5 \tol^2}{12 \varpar}, \frac{\tol}{4 \intwidth}}}.
+$$ {#eq-bernstein}
+
+:::
+
+::: proof
+
+By @thm-small-variance-sub-exponential,
+each $\Rvar_{\iobs}$ is [sub-exponential](#def-sub-exponential) with parameters $\frac{6}{5} \varpar$ and $2 \intwidth$.
+We put these parameters into @cor-sub-exponential-mean.
+
+:::

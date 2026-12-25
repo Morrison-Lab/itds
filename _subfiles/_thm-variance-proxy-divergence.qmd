@@ -1,0 +1,65 @@
+:::{#thm-variance-proxy-divergence}
+#### A variance proxy limits how far a mean can move for a given divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of thm-change-of-distribution for two mass functions and their outcomes -->
+
+Let $q$ be a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that is positive for every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome),
+and let $\genfn$ be a function that gives a number to each outcome.
+Let $\mean = \sumto{k}{K} q(k) \genfnf{k}$,
+the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\genfn$ under $q$.
+Let $\varproxy$ be a positive number.
+The following two [statements](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) are equivalent.
+
+1. The number $\varproxy$ is a [variance proxy](#def-variance-proxy) of $\genfn$ under $q$.
+2. For every mass function $p$ on $\set{1, \ldots, K}$,
+
+<!-- check-ball-neighborhoods: allow: an error bound, not a neighborhood -->
+$$\abs{\sumto{k}{K} p(k) \genfnf{k} - \mean} \le \sqrt{2 \varproxy \, \kldivf{p}{q}}.$$ {#eq-variance-proxy-divergence}
+
+:::
+
+::: proof
+
+Subtracting a constant from $\genfn$ changes neither [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition),
+so we can take $\mean = 0$.
+Let $\mean_p = \sumto{k}{K} p(k) \genfnf{k}$.
+
+**From statement 1 to statement 2.**
+Let $\mgfarg > 0$.
+We apply the [theorem on changing the distribution of a mean](pac-bayes-bounds.qmd#thm-change-of-distribution) to the function $\mgfarg \genfn$:
+
+$$
+\ba
+\mgfarg \mean_p
+&\le \kldivf{p}{q} + \lnf{\sumto{k}{K} q(k) \, \expf{\mgfarg \genfnf{k}}} && \text{(theorem)} \\
+&\le \kldivf{p}{q} + \frac{\mgfarg^2 \varproxy}{2}. && \text{(statement 1)}
+\ea
+$$ {#eq-variance-proxy-divergence-forward}
+
+If the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is zero,
+then the two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) are equal and both sides of @eq-variance-proxy-divergence are zero.
+Otherwise let $\mgfarg = \sqrt{2 \kldivf{p}{q} / \varproxy}$.
+We multiply both sides by $1 / \mgfarg$.
+Then $\mean_p \le \sqrt{2 \varproxy \, \kldivf{p}{q}}$.
+The same steps for the function $-\genfn$ give the same [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on $-\mean_p$.
+
+**From statement 2 to statement 1.**
+Let $\mgfarg$ be any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
+Let $p(k)$ be [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to $q(k) \, \expf{\mgfarg \genfnf{k}}$.
+For this $p$, the first step of @eq-variance-proxy-divergence-forward is an equality.
+We use it, then statement 2, then the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) $\paren{\abs{\mgfarg} \sqrt{\varproxy} - \sqrt{2 \kldivf{p}{q}}}^2 \ge 0$:
+
+$$
+\ba
+\lnf{\sumto{k}{K} q(k) \, \expf{\mgfarg \genfnf{k}}}
+&= \mgfarg \mean_p - \kldivf{p}{q} \\
+&\le \abs{\mgfarg} \sqrt{2 \varproxy \, \kldivf{p}{q}} - \kldivf{p}{q} \\
+&\le \frac{\mgfarg^2 \varproxy}{2}.
+\ea
+$$ {#eq-variance-proxy-divergence-backward}
+
+The last step holds
+because the right side minus the left side is half of this square.
+
+:::
