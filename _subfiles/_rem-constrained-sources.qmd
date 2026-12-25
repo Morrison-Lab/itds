@@ -1,0 +1,18 @@
+:::{#rem-constrained-sources}
+#### Sources, and messages that depend on earlier messages
+
+Section 10.4 of @duchi2026information proves such [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for more general studies,
+where people send several messages
+and can see the earlier messages of other people.
+@cor-short-messages corresponds to result 10.4.6 there,
+and @cor-private-messages corresponds to result 10.4.11.
+The book's [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) for private messages is stronger for a large privacy parameter,
+because it decreases like $1 / \privparam$ there.
+The proofs there use a strong [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) processing [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) for the whole conversation.
+The proofs here need [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) messages,
+which makes them shorter and gives explicit constants.
+
+Section 10.2 of that book has more lower bounds for one parameter with private reports,
+and @duchi2018minimax study private reports for many other problems.
+
+:::

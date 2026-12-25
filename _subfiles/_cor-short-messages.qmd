@@ -1,0 +1,39 @@
+:::{#cor-short-messages}
+#### With short messages, the error grows with the square of the number of questions
+
+Take a [message study](#def-message-study) with $\nobs$ people and $\ncomp$ questions,
+where every [channel](channel-capacity.qmd#def-channel) has at most $2^{\nmsgbits}$ outputs for a [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $\nmsgbits$,
+and $\param$ can be any [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $\ncomp$ [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Then the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ satisfies
+
+$$
+\maxMSE{\eparam} \ge \minf{\frac{\ncomp^2}{316 \, \nobs \nmsgbits}, \; \frac{\ncomp}{256}}.
+$$ {#eq-short-messages}
+
+If $\nmsgbits$ is at most $\ncomp$
+and $\nobs \nmsgbits$ is a multiple of $\ncomp$,
+then a split questionnaire with $\nmsgbits$ questions for each person has worst-case mean squared error $\ncomp^2 / (4 \nobs \nmsgbits)$.
+
+:::
+
+::: proof
+
+*The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).*
+A message is one of at most $2^{\nmsgbits}$ outputs,
+so $\nmsgbits$ [bits](entropy.qmd#def-bit) can encode it.
+The [mutual information is at most the entropy of the message](mutual-information.qmd#thm-mutual-information-reduction),
+and [this entropy is at most the logarithm of the number of values](mutual-information.qmd#thm-entropy-at-most-log-values).
+So the message has at most $\nmsgbits \lnf{2}$ [nats](entropy.qmd#def-nat) of [information](mutual-information.qmd#def-mutual-information).
+We use @thm-message-lower-bound with $\infobudget = \nmsgbits \lnf{2}$,
+and $4096 \lnf{2} / 9 \approx 315.5$ is less than $316$.
+
+*The split questionnaire.*
+We divide the questions among the people in turn,
+so that every question goes to $\nobs \nmsgbits / \ncomp$ people,
+and nobody gets the same question twice.
+The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for each question is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of yes replies.
+Its [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) is $\param_{\compidx} (1 - \param_{\compidx})$ divided by the number of replies,
+which is at most $\ncomp / (4 \nobs \nmsgbits)$, with equality at $\param_{\compidx} = \tfrac{1}{2}$.
+We add over the $\ncomp$ questions.
+
+:::

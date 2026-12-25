@@ -1,0 +1,47 @@
+:::{#lem-message-accuracy}
+#### The mean squared changes in the probabilities are at most half of the information
+
+Let $\vPredvar$ have $\ncomp$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) entries,
+where entry $\compidx$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\param_{\compidx}$ and $0$ otherwise.
+Let $\Msg$ be the output of a [channel](channel-capacity.qmd#def-channel) with [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vPredvar$.
+Over all entries, the mean [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) changes that the message causes in the probabilities of a yes add to at most half of the [mutual information](mutual-information.qmd#def-mutual-information) in [nats](entropy.qmd#def-nat):
+
+$$
+\sumto{\compidx}{\ncomp} \E{\powf{\Prf{\Predvar_{\compidx} = 1 \given \Msg} - \param_{\compidx}}{2}} \le \frac{1}{2} \mutinfof{\vPredvar}{\Msg}.
+$$ {#eq-message-accuracy}
+
+:::
+
+::: proof
+
+The [mutual information is a mean of divergences](mutual-information.qmd#thm-mutual-information-kl).
+For each message $\msgval$ there is the divergence between the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $\vPredvar$ given $\msgval$ and the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $\vPredvar$.
+
+Fix $\msgval$.
+Let $\altpmf$ be the [conditional mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf) of $\vPredvar$ given $\msgval$,
+and let $\altpmf_{\compidx}$ be its [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) for entry $\compidx$.
+The mass function of $\vPredvar$ is a product of mass functions $\truepmf_1, \ldots, \truepmf_{\ncomp}$,
+because its entries are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+We multiply and divide by the product of the marginal mass functions:
+
+$$
+\ba
+\sumover{\vpredvar} \altpmff{\vpredvar} \lnf{\frac{\altpmff{\vpredvar}}{\truepmf_1(\predvar_1) \cds \truepmf_{\ncomp}(\predvar_{\ncomp})}}
+&= \sumover{\vpredvar} \altpmff{\vpredvar} \lnf{\frac{\altpmff{\vpredvar}}{\altpmf_1(\predvar_1) \cds \altpmf_{\ncomp}(\predvar_{\ncomp})}} \\
+&\quad + \sumto{\compidx}{\ncomp} \kldivf{\altpmf_{\compidx}}{\truepmf_{\compidx}}.
+\ea
+$$ {#eq-message-accuracy-split}
+
+The first sum on the right side is a divergence too,
+so it is [at least zero](mutual-information.qmd#thm-kl-divergence-nonnegative).
+The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between $\altpmf_{\compidx}$ and $\truepmf_{\compidx}$ is the difference between their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $1$.
+So [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker) gives
+
+$$
+\kldivf{\altpmf_{\compidx}}{\truepmf_{\compidx}} \ge 2 \powf{\Prf{\Predvar_{\compidx} = 1 \given \Msg = \msgval} - \param_{\compidx}}{2}.
+$$ {#eq-message-accuracy-pinsker}
+
+We add over the entries,
+and take the mean over the messages.
+
+:::

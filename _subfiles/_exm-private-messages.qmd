@@ -1,0 +1,33 @@
+:::{#exm-private-messages}
+#### Privacy for a survey with one hundred questions
+
+<!-- no-figure: the example compares three numbers -->
+
+A survey has $100$ questions and $10{,}000$ people.
+We compare the error for one question,
+which is the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) divided by $100$,
+for full replies and for private messages with $\privparam = 1$.
+
+```{r}
+#| label: private-messages
+#| code-fold: show
+#| collapse: false
+n_people <- 10000
+n_questions <- 100
+privacy <- 1
+error_per_question <- c(
+  full_replies = 1 / (4 * n_people),
+  private_bound =
+    min(9 * n_questions / (2048 * n_people * privacy^2), 1 / 256),
+  randomized_response = n_questions / n_people * (1 / privacy^2 + 1 / 4)
+)
+signif(sqrt(error_per_question), 2)
+```
+
+The chunk prints [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root),
+so the numbers have the scale of a [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion).
+Full replies have an error of about $0.005$ for each proportion.
+[Randomized response](differential-privacy.qmd#def-randomized-response) has an error of about $0.11$,
+and in the [worst case](minimax-lower-bounds.qmd#def-worst-case-mse), every private method in this [message study](#def-message-study) has an error of at least about $0.0066$.
+
+:::

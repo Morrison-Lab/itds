@@ -83,6 +83,7 @@ website:
           - concentration-inequalities.qmd
           - bounded-differences.qmd
           - differential-privacy.qmd
+          - constrained-lower-bounds.qmd
           - proper-scoring-rules.qmd
           - feature-selection.qmd
     right:
