@@ -30,7 +30,8 @@ n_people <- 0:20
 word_probabilities <- diag(2)
 distance <- numeric(length(n_people))
 for (person in seq_along(n_people)) {
-  distance[person] <- sum(abs(word_probabilities[1, ] - word_probabilities[2, ])) / 2
+  difference <- word_probabilities[1, ] - word_probabilities[2, ]
+  distance[person] <- sum(abs(difference)) / 2
   word_probabilities <- word_probabilities %*% one_person
 }
 old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
