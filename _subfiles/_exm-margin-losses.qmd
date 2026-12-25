@@ -13,12 +13,12 @@ The number of wrong [guesses](fano-inequality.qmd#def-guess) is a step.
 Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $0$ everywhere except at the jump,
 so the derivative does not show
 which way to move a [prediction](#def-real-valued-prediction).
-The four losses are [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
+The four [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) are [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
 Their derivatives are negative at every negative margin,
 so they show
 which way to move a wrong prediction.
 
-::: {#fig-margin-losses fig-alt="Five curves against the margin from -2 to 3: a gray step is 1 for negative margins and 0 for positive margins, the logistic curve falls smoothly from 2.1 toward 0, the exponential curve starts above the plot, falls steeply, crosses height 1 at margin 0, and approaches 0, the hinge is a straight line that falls from 3 to 0 at margin 1 and then stays at 0, the squared loss also starts above the plot, and is a parabola that is 0 at margin 1 and rises again after it."}
+::: {#fig-margin-losses fig-alt="Five curves against the margin from -2 to 3, a gray step is 1 for negative margins and 0 for positive margins, the logistic curve falls smoothly from 2.1 toward 0, the exponential curve starts above the plot, falls steeply, crosses height 1 at margin 0, and approaches 0, the hinge is a straight line that falls from 3 to 0 at margin 1 and then stays at 0, the squared loss also starts above the plot, and is a parabola that is 0 at margin 1 and rises again after it."}
 
 ```{r}
 #| label: margin-losses

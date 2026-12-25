@@ -1,0 +1,10 @@
+:::{#exm-surrogate-loss}
+#### Logistic regression as a classifier
+
+<!-- no-figure: the example says which loss a method uses, and it has no numbers -->
+
+[Logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) chooses the [coefficients](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-coefficient) with the smallest [total](https://morrison-lab.github.io/sds/classification.html#def-agreement-table) logistic [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) on the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+It does not count wrong [guesses](fano-inequality.qmd#def-guess).
+A classifier that guesses with the sign of its [prediction](#def-real-valued-prediction) therefore uses the logistic loss as a [surrogate loss](#def-surrogate-loss).
+
+:::

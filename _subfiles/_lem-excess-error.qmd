@@ -21,8 +21,10 @@ $$ {#eq-excess-error}
 Fix the [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) $\predvar$.
 A [guess](fano-inequality.qmd#def-guess) of $1$ is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \prob\paren{\predvar}$,
 and a guess of $-1$ is wrong with probability $\prob\paren{\predvar}$.
-If the two [guesses](fano-inequality.qmd#def-guess) agree, their probabilities of an error are equal.
-If they differ, the probabilities differ by $\abs{2 \prob\paren{\predvar} - 1}$,
+If the two [guesses](fano-inequality.qmd#def-guess) agree,
+their probabilities of an error are equal.
+If they differ,
+the probabilities differ by $\abs{2 \prob\paren{\predvar} - 1}$,
 and the best guess has the smaller one.
 So no function has a smaller probability of an error than the best guess,
 and that probability is $\leastrisk$.

@@ -3,7 +3,8 @@
 
 <!-- no-figure: the example is a short calculation -->
 
-For the people on the Titanic, let $\Predvar$ be the sex, and use the hinge [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function).
+For the people on the Titanic, let $\Predvar$ be the sex,
+and use the hinge [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function).
 Its [cost of the wrong sign](#def-wrong-sign-cost) is $\probgap$ by @exm-wrong-sign-cost.
 The two numbers in the proof of @cor-calibrated-best-guess are
 

@@ -10,7 +10,8 @@ $$
 $$ {#eq-conjugate-loss}
 
 This loss is a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) of $\rawpred$ that may have negative values.
-When the label $\Outvar$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\prob \in \paren{0, 1}$, its least [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $-\negentropyf{\prob}$:
+When the label $\Outvar$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\prob \in \paren{0, 1}$,
+its least [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $-\negentropyf{\prob}$:
 
 $$
 \inf_{\rawpred} \E{\lossf{\rawpred, \Outvar}} = -\negentropyf{\prob}.

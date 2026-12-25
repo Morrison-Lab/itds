@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example is a short calculation -->
 
-The hinge [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is [classification-calibrated](#def-classification-calibrated),
+The [hinge loss](#exm-margin-losses) is [classification-calibrated](#def-classification-calibrated),
 because its [cost of the wrong sign](#def-wrong-sign-cost) is $\probgap$ by @exm-wrong-sign-cost.
 
 Move its corner from $1$ to $0$, to get $\marginlossf{\marginval} = \maxf{0, -\marginval}$.

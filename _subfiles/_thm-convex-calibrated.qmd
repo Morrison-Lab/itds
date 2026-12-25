@@ -14,7 +14,8 @@ $$ {#eq-convex-calibrated}
 
 ::: proof
 
-Fix a [number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\probgap$ in $\sb{0, 1}$, and let $\prob = \paren{1 + \probgap} / 2$.
+Fix a [number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\probgap$ in $\sb{0, 1}$,
+and let $\prob = \paren{1 + \probgap} / 2$.
 As a function of $\rawpred$, the [conditional margin risk](#def-conditional-margin-risk) $\condmarginriskf{\rawpred}{\prob}$ is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
 Its value at $\rawpred = 0$ is $\marginlossf{0}$,
 and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) there is

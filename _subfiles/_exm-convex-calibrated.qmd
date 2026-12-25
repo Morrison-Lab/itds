@@ -7,6 +7,6 @@ The [margin losses](#def-margin-loss) of @exm-margin-losses are [convex](https:/
 Their [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $0$ are $-\frac{1}{2}$ for the logistic [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function),
 and $-1$ for the hinge loss, the [exponential loss](#exm-margin-losses), and the [squared loss](#exm-margin-losses).
 All four are negative,
-so all four losses are [classification-calibrated](#def-classification-calibrated) by @thm-convex-calibrated.
+so all four [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) are [classification-calibrated](#def-classification-calibrated) by @thm-convex-calibrated.
 
 :::
