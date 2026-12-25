@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:18:46 (PST)
+Last modified: 2026-12-24 18:45:56 (PST)
 
 Suppose we have some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), such as the results of ten flips of one coin. One of two known [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) produced all of them, and we must decide which one. For the coin, we might know that it is either fair or lands heads 90% of the time. If the two distributions are similar, every method of deciding is often wrong unless we have many observations. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) describes how different they are: the smaller it is, the more observations a [test](#def-two-distribution-test) needs to tell them apart.
 
@@ -535,7 +535,26 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 
 > **NOTE:**
 >
-> **Exercise 1 (The divergence between two coins is at most proportional to the squared difference)**  
+> **Exercise 1 (Testing from one observation with three outcomes)**  
+>
+> Under $p$, the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $1$, $2$, and $3$ have [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$, $0.3$, and $0.2$. Under $q$, they have probabilities $0.2$, $0.3$, and $0.5$.
+>
+> What is the least [total error of a test](#def-total-testing-error) between $p$ and $q$ from one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)?
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> The least [total error](#def-total-testing-error) is $0.7$. By [Theorem 1](#thm-least-testing-error) it is one minus the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance), which is half of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [absolute differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value):
+>
+> $$\tfrac{1}{2} \mathopen{}\left(\mathopen{}\left|0.5 - 0.2\right|\mathclose{} + \mathopen{}\left|0.3 - 0.3\right|\mathclose{} + \mathopen{}\left|0.2 - 0.5\right|\mathclose{}\right)\mathclose{} = 0.3.
+> \tag{26}$$
+>
+> The [test](#def-two-distribution-test) that chooses $q$ only for the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $3$ has total error $0.7$. It is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$ under $p$ and with probability $0.2 + 0.3 = 0.5$ under $q$. The choice for the outcome $2$ does not matter, because this outcome has the same probability under $p$ and $q$.
+
+> **NOTE:**
+>
+> **Exercise 2 (The divergence between two coins is at most proportional to the squared difference)**  
 >
 > Let $p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a fair coin, and let $q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}$ be the mass function of a coin that is biased toward heads, which is [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $1$. The difference $\Delta$ is a positive number, at most $\tfrac{1}{4}$.
 >
@@ -543,7 +562,7 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 2*.
 >
 > By [the divergence of two mass functions](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-discrete),
 >
@@ -558,21 +577,21 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > &\le \tfrac{4}{3} \cdot 2 \Delta^2 && \text{(} 1 - 4 \Delta^2 \ge \tfrac{3}{4} \text{)} \\
 > &= \tfrac{8}{3} \Delta^2. && \text{(multiply)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{27}$$
 >
 > The first [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is [a property of the logarithm](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent). The second holds because the difference is at most one quarter.
 
 > **NOTE:**
 >
-> **Exercise 2 (A slightly biased coin needs many flips)**  
+> **Exercise 3 (A slightly biased coin needs many flips)**  
 >
 > Let $p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a fair coin, and let $q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}$ be the mass function of a coin that is biased toward heads, which is [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $1$. The difference $\Delta$ is a positive number, at most $\tfrac{1}{4}$. Let $\delta$ be in $\mathopen{}\left(0, 1\right)\mathclose{}$.
 >
-> Show from [Exercise 1](#exr-kl-divergence-small-bias) that a [test between](#def-two-distribution-test) ${p^{\otimes n}}$ and ${q^{\otimes n}}$ with [total error](#def-total-testing-error) at most $\delta$ needs at least $\tfrac{3}{4} (1 - \delta)^2 / \Delta^2$ flips.
+> Show from [Exercise 2](#exr-kl-divergence-small-bias) that a [test between](#def-two-distribution-test) ${p^{\otimes n}}$ and ${q^{\otimes n}}$ with [total error](#def-total-testing-error) at most $\delta$ needs at least $\tfrac{3}{4} (1 - \delta)^2 / \Delta^2$ flips.
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 3*.
 >
 > $$\begin{aligned}
 > n
@@ -580,13 +599,13 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > &\ge \frac{2 (1 - \delta)^2}{\tfrac{8}{3} \Delta^2} && \text{(the divergence is at most } \tfrac{8}{3} \Delta^2 \text{)} \\
 > &= \frac{3 (1 - \delta)^2}{4 \Delta^2}. && \text{(simplify)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{28}$$
 >
-> The first step is [Corollary 1](#cor-testing-sample-size), and the second is [Exercise 1](#exr-kl-divergence-small-bias).
+> The first step is [Corollary 1](#cor-testing-sample-size), and the second is [Exercise 2](#exr-kl-divergence-small-bias).
 
 > **NOTE:**
 >
-> **Exercise 3 (Counting heads detects a slightly biased coin)**  
+> **Exercise 4 (Counting heads detects a slightly biased coin)**  
 >
 > Let $p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a fair coin, and let $q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}$ be the mass function of a coin that is biased toward heads, which is [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $1$. The difference $\Delta$ is a positive number, at most $\tfrac{1}{4}$. Let $\delta$ be in $\mathopen{}\left(0, 1\right)\mathclose{}$. Consider the [test between](#def-two-distribution-test) ${p^{\otimes n}}$ and ${q^{\otimes n}}$ that chooses ${q^{\otimes n}}$ exactly when the fraction of heads is more than $\tfrac{1}{2} + \tfrac{\Delta}{2}$.
 >
@@ -594,7 +613,7 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 4*.
 >
 > Let $X_i$ be $1$ if flip $i$ is heads and $0$ if it is tails, and let ${{\bar{X}}_{n}}$ be the fraction of heads.
 >
@@ -610,7 +629,7 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > &\le 2 \text{e}^{-{\ln\mathopen{}\left(2 / \delta\right)\mathclose{}}} && \text{(} n\Delta^2 / 2 \ge {\ln\mathopen{}\left(2 / \delta\right)\mathclose{}} \text{)} \\
 > &= \delta. && \text{(simplify)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
@@ -621,11 +640,11 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 > $$\frac{3 (1 - \delta)^2}{4} \cdot\frac{1}{\Delta^2}
 > \le n^* \le
 > {\mathopen{}\left\lceil 2 {\ln\mathopen{}\left(\frac{2}{\delta}\right)\mathclose{}} \cdot\frac{1}{\Delta^2}\right\rceil\mathclose{}}.
-> \tag{29}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
-> *Proof*. The left [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) follows from [Corollary 1](#cor-testing-sample-size), as [Exercise 2](#exr-flips-needed-small-bias) shows. The right inequality follows from [Exercise 3](#exr-flips-enough-small-bias), because the [test](#def-two-distribution-test) there has [total error](#def-total-testing-error) at most $\delta$ at that number of flips.
+> *Proof*. The left [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) follows from [Corollary 1](#cor-testing-sample-size), as [Exercise 3](#exr-flips-needed-small-bias) shows. The right inequality follows from [Exercise 4](#exr-flips-enough-small-bias), because the [test](#def-two-distribution-test) there has [total error](#def-total-testing-error) at most $\delta$ at that number of flips.
 
 > **NOTE:**
 >
@@ -633,7 +652,7 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 >
 > One coin is fair, and another lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.55$, so $\Delta= 0.05$ and $1/\Delta^2 = 400$. Suppose that the [total error](#def-total-testing-error) must be at most $\delta= 0.1$. [Corollary 2](#cor-flips-small-bias) puts the number of flips needed between
 >
-> $$\frac{3 \cdot 0.9^2}{4} \cdot 400 = 243 \quad \text{and} \quad {\mathopen{}\left\lceil 2 \ln 20 \cdot 400\right\rceil\mathclose{}} = 2397. \tag{30}$$
+> $$\frac{3 \cdot 0.9^2}{4} \cdot 400 = 243 \quad \text{and} \quad {\mathopen{}\left\lceil 2 \ln 20 \cdot 400\right\rceil\mathclose{}} = 2397. \tag{31}$$
 >
 > If $\Delta$ is half as large, both numbers are about four times as large.
 

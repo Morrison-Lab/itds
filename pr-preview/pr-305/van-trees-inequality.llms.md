@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:18:46 (PST)
+Last modified: 2026-12-24 18:45:56 (PST)
 
 The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), also called the [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), shows how fast a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) changes with its parameter. It is a local form of the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence): for two nearby values of the parameter, the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is about half of the expected information times the squared difference. So it also shows how accurately the parameter can be [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate). The [Cramér–Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao) uses it for [unbiased estimators](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) only. The [Van Trees inequality](#thm-van-trees) uses it for every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), on average over a [prior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior). For many coin flips, the Van Trees inequality gives a better [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) than the methods in [Minimax lower bounds](minimax-lower-bounds.llms.md).
 
@@ -251,7 +251,7 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 > $$\mathbb{f}(\theta) = 30 \theta^2 (1 - \theta)^2.
 > \tag{15}$$
 >
-> It is largest for a fair coin, and it is zero at $0$ and at $1$. Let $H$ be the number of heads in $n$ flips. The [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\theta}= (H + 3) / (n+ 6)$ adds $6$ imaginary flips, of which half are heads. [Exercise 2](#exr-average-mse) shows that its [average mean squared error](#def-average-mse) is
+> It is largest for a fair coin, and it is zero at $0$ and at $1$. Let $H$ be the number of heads in $n$ flips. The [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\theta}= (H + 3) / (n+ 6)$ adds $6$ imaginary flips, of which half are heads. [Exercise 3](#exr-average-mse) shows that its [average mean squared error](#def-average-mse) is
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\hat{\theta} - T\right)\mathclose{}}^2\right]\mathclose{}} = \frac{3}{14 (n+ 6)}.
 > \tag{16}$$
@@ -281,7 +281,7 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 > \end{aligned}
 > \tag{18}$$
 >
-> [Figure 3](#fig-prior-information) shows this [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) and a density that is positive only between $0.3$ and $0.7$. [Exercise 1](#exr-cosine-prior) gives a formula for the second density, and shows that its information is $\pi^2 / 0.2^2 \approx 247$.
+> [Figure 3](#fig-prior-information) shows this [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) and a density that is positive only between $0.3$ and $0.7$. [Exercise 2](#exr-cosine-prior) gives a formula for the second density, and shows that its information is $\pi^2 / 0.2^2 \approx 247$.
 >
 > Show code
 >
@@ -470,7 +470,7 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 
 > **NOTE:**
 >
-> *Proof*. The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) is a [continuous function](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) of $\theta$ on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) by [Lemma 1](#lem-information-sum), so it has a largest value $M$ there. We apply [Theorem 2](#thm-van-trees) on this interval with the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Exercise 1](#exr-cosine-prior), which has [information](#def-prior-information) $\pi^2 / w^2$. The average information ${\mathbb{E}\mathopen{}\left[{\mathcal{I}\mathopen{}\left(T\right)\mathclose{}}\right]\mathclose{}}$ is at most $M$, so every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has [average mean squared error](#def-average-mse) at least the right side of [Equation 27](#eq-van-trees-minimax). The [worst-case mean squared error](minimax-lower-bounds.llms.md#def-worst-case-mse) over the interval is at least the average. The right side does not depend on the estimator, so it is also a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) over estimators.
+> *Proof*. The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) is a [continuous function](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) of $\theta$ on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) by [Lemma 1](#lem-information-sum), so it has a largest value $M$ there. We apply [Theorem 2](#thm-van-trees) on this interval with the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Exercise 2](#exr-cosine-prior), which has [information](#def-prior-information) $\pi^2 / w^2$. The average information ${\mathbb{E}\mathopen{}\left[{\mathcal{I}\mathopen{}\left(T\right)\mathclose{}}\right]\mathclose{}}$ is at most $M$, so every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has [average mean squared error](#def-average-mse) at least the right side of [Equation 27](#eq-van-trees-minimax). The [worst-case mean squared error](minimax-lower-bounds.llms.md#def-worst-case-mse) over the interval is at least the average. The right side does not depend on the estimator, so it is also a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) over estimators.
 
 > **NOTE:**
 >
@@ -569,12 +569,30 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 
 > **NOTE:**
 >
-> **Exercise 1 (The information of a prior density made from a cosine)**  
+> **Exercise 1 (A die with two equally probable sides)** A three-sided die shows side $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\theta$ and side $2$ with the same probability $\theta$. It shows side $3$ with probability $1 - 2 \theta$. These dice are a [smooth family](#def-smooth-family) on $\mathopen{}\left[0, \tfrac{1}{2}\right]\mathclose{}$.
+>
+> What is the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in one roll of the fair die, where $\theta= \tfrac{1}{3}$?
+
+> **NOTE:**
+>
+> *Solution 1*. The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in one roll of the fair die is $18$. The [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the three [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) are $1$, $1$, and $-2$. By [Lemma 1](#lem-information-sum),
+>
+> $$\begin{aligned}
+> {\mathcal{I}\mathopen{}\left(\theta\right)\mathclose{}}
+> &= \frac{1^2}{\theta} + \frac{1^2}{\theta} + \frac{(-2)^2}{1 - 2 \theta} && \text{(one term for each side)} \\
+> &= 3 + 3 + \frac{4}{1/3} && \text{(} \theta= \tfrac{1}{3} \text{)} \\
+> &= 18. && \text{(add)}
+> \end{aligned}
+> \tag{31}$$
+
+> **NOTE:**
+>
+> **Exercise 2 (The information of a prior density made from a cosine)**  
 >
 > Let $\theta_0$ be a number, and let $w$ be a positive number. For $\theta$ in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\mathopen{}\left[\theta_0 - w, \theta_0 + w\right]\mathclose{}$, let
 >
 > $$\mathbb{f}(\theta) = \frac{1}{w} {\mathopen{}\left({\cos\mathopen{}\left(\frac{\pi{\mathopen{}\left(\theta - \theta_0\right)\mathclose{}}}{2 w}\right)\mathclose{}}\right)\mathclose{}}^{2}.
-> \tag{31}$$
+> \tag{32}$$
 >
 > This function is a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), because it is never negative and its [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) is $1$.
 >
@@ -582,7 +600,7 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 2*.
 >
 > Let $u = \pi{\mathopen{}\left(\theta - \theta_0\right)\mathclose{}} / (2 w)$, so $\mathbb{f}(\theta) = \tfrac{1}{w} {\mathopen{}\left({\cos\mathopen{}\left(u\right)\mathclose{}}\right)\mathclose{}}^{2}$. The [cosine](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-cosine-sine) is zero when $u = \pm \pi/ 2$, so $\mathbb{f}$ is zero at both ends of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), and it is positive between them. By the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule),
 >
@@ -591,7 +609,7 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 > &= \frac{1}{w} \cdot 2 {\cos\mathopen{}\left(u\right)\mathclose{}} \cdot\mathopen{}\left(- {\sin\mathopen{}\left(u\right)\mathclose{}}\right)\mathclose{} \cdot\frac{\pi}{2 w} && \text{(chain rule)} \\
 > &= - \frac{\pi}{w^2} {\cos\mathopen{}\left(u\right)\mathclose{}} {\sin\mathopen{}\left(u\right)\mathclose{}}. && \text{(multiply)}
 > \end{aligned}
-> \tag{32}$$
+> \tag{33}$$
 >
 > So
 >
@@ -602,16 +620,16 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 > &= \frac{\pi^2}{w^3} \mathopen{}\left(1 - {\mathopen{}\left({\cos\mathopen{}\left(u\right)\mathclose{}}\right)\mathclose{}}^{2}\right)\mathclose{} && \text{(sine and cosine)} \\
 > &= \frac{\pi^2}{w^3} - \frac{\pi^2}{w^2} \mathbb{f}(\theta). && \text{(definition of } \mathbb{f}\text{)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{34}$$
 >
 > The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) has length $2 w$, and the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of $\mathbb{f}$ is $1$:
 >
 > $${\mathcal{I}\mathopen{}\left(\mathbb{f}\right)\mathclose{}} = \frac{\pi^2}{w^3} \cdot 2 w - \frac{\pi^2}{w^2} = \frac{\pi^2}{w^2}.
-> \tag{34}$$
+> \tag{35}$$
 
 > **NOTE:**
 >
-> **Exercise 2 (The average error with six imaginary flips)**  
+> **Exercise 3 (The average error with six imaginary flips)**  
 >
 > Let the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $T$ have the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}(\theta) = 30 \theta^2 (1 - \theta)^2$ on $\mathopen{}\left[0, 1\right]\mathclose{}$. Then ${\mathbb{E}\mathopen{}\left[T (1 - T)\right]\mathclose{}} = \tfrac{3}{14}$. Let $H$ be the number of heads in $n$ flips.
 >
@@ -619,14 +637,14 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 3*.
 >
 > Given $T = \theta$, the number of heads $H$ is [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $n\theta$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $n\theta(1 - \theta)$. The error is
 >
 > $$\hat{\theta}- \theta
 > = \frac{H + 3 - (n+ 6) \theta}{n+ 6}
 > = \frac{{\mathopen{}\left(H - n\theta\right)\mathclose{}} + 3 (1 - 2 \theta)}{n+ 6}.
-> \tag{35}$$
+> \tag{36}$$
 >
 > The first part of the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) has mean zero and the second part is a constant, so
 >
@@ -635,7 +653,7 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 > &= \frac{n\theta(1 - \theta) + 9 (1 - 2 \theta)^2}{(n+ 6)^2} && \text{(square, and take the mean)} \\
 > &= \frac{n\theta(1 - \theta) + 9 - 36 \theta(1 - \theta)}{(n+ 6)^2}. && \text{(} (1 - 2 \theta)^2 = 1 - 4 \theta(1 - \theta) \text{)}
 > \end{aligned}
-> \tag{36}$$
+> \tag{37}$$
 >
 > Now we average over the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior):
 >
@@ -646,17 +664,17 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 > &= \frac{\tfrac{3}{14} (n+ 6)}{(n+ 6)^2} && \text{(factor)} \\
 > &= \frac{3}{14 (n+ 6)}. && \text{(cancel)}
 > \end{aligned}
-> \tag{37}$$
+> \tag{38}$$
 
 > **NOTE:**
 >
-> **Exercise 3 (The number of flips that every estimator needs)** Let the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads have the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Example 8](#exm-van-trees). We want an [average mean squared error](#def-average-mse) of at most $0.0001$, which is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $0.01$.
+> **Exercise 4 (The number of flips that every estimator needs)** Let the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads have the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Example 8](#exm-van-trees). We want an [average mean squared error](#def-average-mse) of at most $0.0001$, which is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $0.01$.
 >
 > Show that every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) needs at least $1992$ flips.
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 4*.
 >
 > By [Example 8](#exm-van-trees), the [average mean squared error](#def-average-mse) of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) from $n$ flips is at least $1 / (5 n+ 40)$. If it is at most $0.0001$, then
 >
@@ -665,7 +683,22 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 > 5 n+ 40 &\ge 10000 && \text{(take reciprocals)} \\
 > n&\ge \frac{9960}{5} = 1992. && \text{(solve for } n\text{)}
 > \end{aligned}
-> \tag{38}$$
+> \tag{39}$$
+
+> **NOTE:**
+>
+> **Exercise 5 (Coins that are not far from fair)** A coin lands heads with a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) between $0.3$ and $0.7$, and we flip it $100$ times.
+>
+> What [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) does [Corollary 2](#cor-van-trees-minimax) give for the [minimax risk](minimax-lower-bounds.llms.md#def-minimax-risk)?
+
+> **NOTE:**
+>
+> *Solution 5*. The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is about $0.0014$. The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from $0.3$ to $0.7$ are those within $0.2$ of $0.5$. By [Example 2](#exm-coin-information) the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in one flip is $1 / (\theta(1 - \theta))$, where $\theta$ is the probability of heads. For the coins in this exercise it is largest at the probabilities $0.3$ and $0.7$, where it is $1 / 0.21 \approx 4.76$. So [Corollary 2](#cor-van-trees-minimax) gives
+>
+> $$\frac{1}{100 \cdot 4.76 + \pi^2 / 0.2^2} \approx \frac{1}{476 + 247} \approx 0.0014.
+> \tag{40}$$
+>
+> The [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) has [worst-case mean squared error](minimax-lower-bounds.llms.md#def-worst-case-mse) $0.25 / 100 = 0.0025$, so this error of an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) can be at most about $45\%$ smaller.
 
 # Further reading
 

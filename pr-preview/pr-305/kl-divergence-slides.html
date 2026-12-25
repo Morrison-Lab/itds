@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 18:18:46 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 18:45:56 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of one model from another is the number of <a href="./entropy.html#def-bit">bits</a> per value that a code built for the model wastes, by the <a href="./source-coding.html#thm-cross-entropy-decomposition">cross-entropy decomposition</a>. This page applies that to data, and shows that the model a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> picks is the model with the least waste.</p>
 </section><section id="sec-maximum-likelihood-kl" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maximum likelihood</h2>
@@ -522,6 +522,27 @@ Figure&nbsp;2: <a href="./entropy.html#def-bit">Bits</a> in favor of the true mo
 <p><span class="proof-title"><em>Solution 2</em>. </span>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> number of <a href="./entropy.html#def-bit">bits</a> first reaches <span class="math inline">\(10\)</span> at <span class="math inline">\(340\)</span> flips. Each flip adds the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> on average, which is about <span class="math inline">\(0.029447\)</span> bits. The flips add up, so <span class="math inline">\(n\)</span> of them add <span class="math inline">\(0.029447 \, n\)</span> bits on average. Setting <span class="math inline">\(0.029447 \, n= 10\)</span> gives</p>
 <p><span id="eq-sol-flips-for-ten-bits"><span class="math display">\[n\approx 339.6. \tag{8}\]</span></span></p>
 <p>The next whole number is <span class="math inline">\(340\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-ten-bits-for-the-biased-coin" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Ten bits for the biased coin)</strong></span> Exchange the coin and the model of <a href="#/exm-data-favor-the-true-model" class="quarto-xref">Example&nbsp;2</a>. The coin now lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.6\)</span>, and the model says that the coin is fair.</p>
+<p>After how many flips does the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> number of <a href="./entropy.html#def-bit">bits</a> in favor of the true model first reach <span class="math inline">\(10\)</span>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-ten-bits-for-the-biased-coin" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> number of <a href="./entropy.html#def-bit">bits</a> first reaches <span class="math inline">\(10\)</span> at <span class="math inline">\(345\)</span> flips. The expected number for one flip is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> of the model from the coin:</p>
+<p><span id="eq-sol-ten-bits-for-the-biased-coin"><span class="math display">\[
+0.6 \log_2 \frac{0.6}{0.5} + 0.4 \log_2 \frac{0.4}{0.5} \approx 0.157821 - 0.128771 \approx 0.02905.
+\tag{9}\]</span></span></p>
+<p>Dividing <span class="math inline">\(10\)</span> by this number gives about <span class="math inline">\(344.2\)</span>. The next whole number is <span class="math inline">\(345\)</span>. In <a href="#/exr-flips-for-ten-bits" class="quarto-xref">Exercise&nbsp;2</a> the result is <span class="math inline">\(340\)</span> flips. The two results differ because the divergence changes a little when the coin and the model are exchanged.</p>
+</div>
+</section><section class="slide level2"><div id="exr-best-model-of-ten-rolls" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (The best model of ten rolls)</strong></span> A three-sided die is rolled ten times. It shows side <span class="math inline">\(1\)</span> five times, side <span class="math inline">\(2\)</span> three times, and side <span class="math inline">\(3\)</span> twice.</p>
+<p>What is the largest average <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a>, in <a href="./entropy.html#def-bit">bits</a> per roll, that a model of the die can have?</p>
+</div>
+</section><section class="slide level2"><div id="sol-best-model-of-ten-rolls" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>The largest average <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> is about <span class="math inline">\(-1.485\)</span> <a href="./entropy.html#def-bit">bits</a> per roll. By the proof of <a href="#/thm-maximum-likelihood-kl-divergence" class="quarto-xref">Theorem&nbsp;1</a>, the average log-likelihood of a model is minus the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of the <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution">empirical distribution</a>, minus the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> of the model from it. The divergence is never negative, and it is zero for the model that gives the sides the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(0.5\)</span>, <span class="math inline">\(0.3\)</span>, and <span class="math inline">\(0.2\)</span>. So the largest value is minus the entropy:</p>
+<p><span id="eq-sol-best-model-of-ten-rolls"><span class="math display">\[
+0.5 \log_2 0.5 + 0.3 \log_2 0.3 + 0.2 \log_2 0.2 \approx -0.500 - 0.521 - 0.464 = -1.485.
+\tag{10}\]</span></span></p>
 </div>
 </section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
 <!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
