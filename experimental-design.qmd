@@ -55,6 +55,10 @@ the most [informative](https://morrison-lab.github.io/sds/bayesian-inference.htm
 
 {{< include ids/_subfiles/_rem-expected-information-gain.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-expected-information.qmd >}}
+
 # Measurements with Gaussian noise {#sec-linear-model-information}
 
 <!-- No slidebreak here: the heading shares its slide with the def-bayesian-linear-model div. -->
@@ -97,6 +101,10 @@ the most [informative](https://morrison-lab.github.io/sds/bayesian-inference.htm
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-d-optimal-least-squares.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_rem-design-needs-model.qmd >}}
 
 {{< slidebreak >}}
@@ -131,6 +139,10 @@ the most [informative](https://morrison-lab.github.io/sds/bayesian-inference.htm
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-later-measurement.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_rem-next-measurement.qmd >}}
 
 # Sources and exercises {#sec-experimental-design-exercises}
@@ -141,11 +153,35 @@ the most [informative](https://morrison-lab.github.io/sds/bayesian-inference.htm
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exr-pool-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-pool-size.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_exr-curve-design.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_sol-curve-design.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-repeated-weighing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-repeated-weighing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-weighings-per-bit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-weighings-per-bit.qmd >}}
 
 # References {.unnumbered}
 

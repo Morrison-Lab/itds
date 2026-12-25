@@ -1,0 +1,8 @@
+:::{#rem-expected-information}
+#### Expected information is a different quantity from expected information gain
+
+The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) of a model is its [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf).
+It is a mean [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the negative [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
+The [expected information gain](#def-expected-information-gain) of a [design](#def-experimental-design) is a mean [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+
+:::

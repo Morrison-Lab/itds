@@ -1,0 +1,23 @@
+:::{#exm-d-optimal-least-squares}
+#### The estimated line from two designs
+
+<!-- no-figure: the example is two small matrices; the figure of the example before it shows the two designs -->
+
+In @exm-d-optimal-line, let the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) have [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar = 1$.
+The four places of each [design](#def-experimental-design) add up to $0$,
+so both [covariance matrices](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) are diagonal:
+
+$$
+\ba
+\Cov{\hvcoef} &= \sbmat{\frac{1}{4} & 0 \\ 0 & \frac{1}{4}} && \text{(two at each end)} \\
+\Cov{\hvcoef} &= \sbmat{\frac{1}{4} & 0 \\ 0 & \frac{9}{20}} && \text{(evenly spaced)}
+\ea
+$$ {#eq-line-covariances}
+
+Their [determinants](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) are $1/16 \approx 0.06$ and $9/80 \approx 0.11$,
+which are the [reciprocals](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the values in @exm-d-optimal-line.
+The first one is smaller, as @prp-d-optimal-least-squares says.
+The two designs give the same variance for the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept).
+The [D-optimal design](#def-d-optimal-design) gives a smaller variance for the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).
+
+:::
