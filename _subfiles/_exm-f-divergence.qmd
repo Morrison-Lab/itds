@@ -8,7 +8,7 @@
 Let $p = (0.5, 0.5)$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a fair coin,
 and let $q = (0.9, 0.1)$ be the mass function of a coin that usually lands heads.
 The [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) are $p_1 / q_1 = \tfrac{5}{9}$ and $p_2 / q_2 = 5$.
-With the generator $\divgenf{t} = \tfrac{1}{2} \abs{t - 1}$,
+With the [generator](#def-divergence-generator) $\divgenf{t} = \tfrac{1}{2} \abs{t - 1}$,
 
 $$
 \ba

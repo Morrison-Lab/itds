@@ -5,7 +5,7 @@
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 
 Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
-The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance), the [Kullback--Leibler divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in both directions in [nats](entropy.qmd#def-nat), the [chi-squared divergence](#def-chi-squared-divergence), and the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](#def-hellinger-distance) are [f-divergences](#def-f-divergence) of $p$ from $q$.
+The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance), the [Kullback--Leibler divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in both directions in [nats](entropy.qmd#def-nat), the [chi-squared divergence](#def-chi-squared-divergence), and the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](#def-hellinger-distance) are [f-divergences](#def-f-divergence) of $q$ from $p$.
 Their [divergence generators](#def-divergence-generator) are
 
 $$
@@ -35,8 +35,7 @@ $$ {#eq-f-divergence-generators-triangle}
 
 The [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the other four are $\frac{1}{t}$, $\frac{1}{t^2}$, $2$, and $\tfrac{1}{4} t^{-3/2}$.
 They are positive for every positive $t$,
-so these four [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) satisfy @eq-divergence-generator by [the second-derivative test](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-hessian),
-whose proof uses only the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) between $s$ and $t$.
+so these four [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) satisfy @eq-divergence-generator by @lem-positive-second-derivative.
 
 Put $t = p_k / q_k$ in each function and multiply by $q_k$:
 

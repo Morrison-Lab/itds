@@ -1,7 +1,7 @@
 :::{#sol-reversed-generator}
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- s and t are positive numbers that a generator takes, and lambda is a weight between 0 and 1 -->
 <!-- restated-ok: the exercise states the result -->
 
 First, $h(1) = \divgenf{1} = 0$.
@@ -21,12 +21,5 @@ h(c)
 $$ {#eq-sol-reversed-generator}
 
 So $h$ is a [divergence generator](#def-divergence-generator).
-Its [f-divergence](#def-f-divergence) of $p$ from $q$ is
-
-$$
-\sumto{k}{K} q_k \cd \frac{p_k}{q_k} \divgenf{\frac{q_k}{p_k}}
-= \sumto{k}{K} p_k \divgenf{\frac{q_k}{p_k}}
-= \fdivf{\divgen}{q}{p}.
-$$ {#eq-sol-reversed-generator-divergence}
 
 :::

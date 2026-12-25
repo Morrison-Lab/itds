@@ -6,7 +6,7 @@
 
 A [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (p_1, p_2)$ for a coin gives a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\paren{\sqrt{p_1}, \sqrt{p_2}}$ in the plane.
 The two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) add to $1$,
-so this point is on the [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) of [radius](https://morrison-lab.github.io/sds/inference.html#def-margin-error) $1$.
+so this point is on the [circle of radius $1$](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) around the origin.
 The [Hellinger distance](#def-hellinger-distance) between two coins is the length of the [line segment](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment) between their points,
 divided by $\sqrt{2}$.
 @fig-hellinger-distance shows the points of the coins $(0.5, 0.5)$ and $(0.9, 0.1)$.
@@ -62,7 +62,7 @@ text(coin_points, labels = c("fair", "biased"), pos = 2, offset = 0.8)
 par(old_par)
 ```
 
-Two coins as [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) on a [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle).
+A fair coin, and a coin that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$, as [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) on the [circle of radius](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) $1$.
 The [Hellinger distance](#def-hellinger-distance) is the length of the dashed [line segment](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment) divided by $\sqrt{2}$.
 :::
 

@@ -6,7 +6,7 @@
 
 Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
 and let $\divgen$ be a [divergence generator](#def-divergence-generator).
-The [f-divergence](#def-f-divergence) of $p$ from $q$ is never negative:
+The [f-divergence](#def-f-divergence) of $q$ from $p$ is never negative:
 
 $$
 \fdivf{\divgen}{p}{q} \ge 0.
@@ -24,7 +24,7 @@ when $p$ and $q$ are equal.
 
 First suppose that $p$ and $q$ are equal.
 Every [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is $1$,
-and the generator is $0$ at $1$,
+and the [generator](#def-divergence-generator) is $0$ at $1$,
 so the [f-divergence](#def-f-divergence) is $0$.
 
 For any $p$ and $q$,

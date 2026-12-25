@@ -6,7 +6,8 @@
 
 A **divergence generator** is a function $\divgen$ that gives a number $\divgenf{t}$ to each positive number $t$,
 where $\divgenf{1} = 0$
-and, [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) positive numbers $s$ and $t$ and every $\lambda$ in $\sb{0, 1}$,
+and $\divgen$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on the positive numbers:
+[for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) positive numbers $s$ and $t$ and every $\lambda$ in $\sb{0, 1}$,
 
 $$
 \divgenf{\lambda s + (1 - \lambda) t} \le \lambda \divgenf{s} + (1 - \lambda) \divgenf{t}.

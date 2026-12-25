@@ -1,5 +1,5 @@
 :::{#lem-jensen-divergence-generator}
-#### Jensen's inequality: a divergence generator of a weighted average is at most the weighted average of its values
+#### Jensen's inequality: a divergence generator at a weighted average is at most the weighted average of its values
 
 <!-- check-literal-math-letters: ignore-file -->
 <!-- s and t are positive numbers that a generator takes, and lambda is a weight between 0 and 1 -->
@@ -7,7 +7,7 @@
 Let $\divgen$ be a [divergence generator](#def-divergence-generator).
 Let $t_1, \ldots, t_K$ be positive numbers,
 and let $w_1, \ldots, w_K$ be numbers that are at least $0$ and add to $1$.
-The generator of the average of the $t_k$ with these $w_k$ is at most the average of the values of the generator:
+The value of $\divgen$ at the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the $t_k$ is at most the weighted average of its values:
 
 $$
 \divgenf{\sumto{k}{K} w_k t_k} \le \sumto{k}{K} w_k \divgenf{t_k}.

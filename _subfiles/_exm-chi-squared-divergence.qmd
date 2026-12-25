@@ -1,5 +1,5 @@
 :::{#exm-chi-squared-divergence}
-#### The chi-squared divergence of a sample from a model
+#### The chi-squared divergence of a model from a sample
 
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
@@ -15,8 +15,8 @@ $$
 $$ {#eq-exm-chi-squared-divergence}
 
 For $100$ flips, $100 \cd 0.04 = 4$,
-which is the [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) of the [chi-squared test](https://morrison-lab.github.io/sds/categorical-tests.html#def-chi-square-test):
-the sum, over heads and tails, of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) difference between the observed count and the [expected count](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count),
+which is the [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) of [Pearson's chi-squared test](https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test) that the coin is fair:
+the sum, over heads and tails, of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) difference between the observed count and the count that the model predicts,
 divided by the second of these counts.
 Here that sum is $\powf{60 - 50}{2} / 50 + \powf{40 - 50}{2} / 50 = 4$.
 

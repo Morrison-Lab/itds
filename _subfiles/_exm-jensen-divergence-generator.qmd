@@ -5,8 +5,8 @@
 <!-- s and t are positive numbers that a generator takes, and lambda is a weight between 0 and 1 -->
 <!-- no-figure: the example compares two numbers -->
 
-Take the generator $\divgenf{t} = \powf{t - 1}{2}$ and the numbers $1$ and $3$,
-each with [weight](error-correcting-codes.qmd#def-weight) one half.
+Take the [generator](#def-divergence-generator) $\divgenf{t} = \powf{t - 1}{2}$ and the numbers $1$ and $3$,
+and give each one $w_k = \tfrac{1}{2}$.
 The average of the numbers is $2$,
 so the left side of @eq-jensen-divergence-generator is $\divgenf{2} = 1$.
 The right side is $\tfrac{1}{2} \divgenf{1} + \tfrac{1}{2} \divgenf{3} = 2$,

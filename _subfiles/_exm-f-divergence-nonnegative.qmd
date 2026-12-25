@@ -5,9 +5,9 @@
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <!-- no-figure: the example is about formulas -->
 
-The generators $t \ln t$, $- \ln t$, $\powf{t - 1}{2}$, and $\tfrac{1}{2} \powf{\sqrt{t} - 1}{2}$ have positive [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative).
+The [generators](#def-divergence-generator) $t \ln t$, $- \ln t$, $\powf{t - 1}{2}$, and $\tfrac{1}{2} \powf{\sqrt{t} - 1}{2}$ have positive [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative).
 So the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in @eq-divergence-generator is strict for them,
-by the second part of [the same test](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-hessian).
+by @lem-positive-second-derivative.
 By @thm-f-divergence-nonnegative,
 the [f-divergence](#def-f-divergence) of each one is $0$ only for equal [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf).
 

@@ -1,0 +1,13 @@
+:::{#exr-reversed-f-divergence}
+#### An f-divergence with the two mass functions reversed
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Let $\divgen$ be a [divergence generator](#def-divergence-generator),
+and let $h(t) = t \divgenf{1/t}$ be the [generator](#def-divergence-generator) in @exr-reversed-generator.
+
+Show that the [f-divergence](#def-f-divergence) of $q$ from $p$ with generator $h$ is equal to the f-divergence of $p$ from $q$ with generator $\divgen$.
+
+:::
