@@ -23,7 +23,9 @@ tangent_line <- function(prob) {
 bregman_gap <- neg_entropy(truth_one) - tangent_line(truth_one)
 ```
 
-::: {#fig-bregman-divergence fig-alt="A solid U-shaped curve over the probabilities from 0 to 1, lowest at 0.5 with height -0.69. A dashed straight line touches the curve at 0.8 and falls steeply to the left, far below the curve. A vertical arrow at 0.323 spans the gap between the line and the curve."}
+::: {#fig-bregman-divergence fig-alt="A solid U-shaped curve over the probabilities from 0 to 1, lowest at 0.5 with height -0.69.
+A dashed straight line touches the curve at 0.8 and falls steeply to the left, far below the curve.
+A vertical arrow at 0.323 spans the gap between the line and the curve."}
 
 ```{r}
 #| label: bregman-divergence
