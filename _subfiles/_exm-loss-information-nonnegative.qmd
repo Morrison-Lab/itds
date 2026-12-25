@@ -42,7 +42,7 @@ round(male_information, 4)
 The [zero-one score](#def-zero-one-score) finds no [information](#def-loss-information) in either predictor.
 In each of the six groups, most of the people died,
 so the best [guess](fano-inequality.qmd#def-guess) is always the same.
-The other two scores find information in both,
+The other two [scores](proper-scoring-rules.qmd#def-proper-scoring-rule) find information in both,
 because the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of surviving differs between the groups.
 
 :::

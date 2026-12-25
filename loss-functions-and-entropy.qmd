@@ -22,7 +22,7 @@ This page calls that number the [entropy of the loss](#def-loss-entropy).
 The drop in this [entropy](#def-loss-entropy) says how much a [predictor](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) tells us about an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
 Every [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule) is built from a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on),
 which is minus its entropy.
-The excess loss of a wrong forecast is then a [Bregman divergence](#def-bregman-divergence).
+The excess [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of a wrong forecast is then a [Bregman divergence](#def-bregman-divergence).
 All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 
 # The entropy of a loss {#sec-loss-entropy}
