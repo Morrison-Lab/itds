@@ -1,0 +1,35 @@
+:::{#cor-chapman-robbins}
+#### Hammersley--Chapman--Robbins bound: the variance of an unbiased estimator is at least a squared difference divided by a chi-squared divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+For each value of a parameter $\param$,
+let $p_{\param}$ be a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that gives every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Let $\eparam$ be an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of $\param$,
+and let $v$ be its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) under $p_{\param}$.
+Let $\param_1$ be another value of the parameter with a different mass function $p_{\param_1} \ne p_{\param}$.
+The variance is at least the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) difference of the two values divided by the [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence):
+
+$$
+v \ge \frac{\devof{\param_1}{\param}^2}{\chisqdivf{p_{\param_1}}{p_{\param}}}.
+$$ {#eq-chapman-robbins}
+
+:::
+
+::: proof
+
+Let $g(k)$ be the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $k$.
+The [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased),
+so the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $g$ under $p_{\param_1}$ and $p_{\param}$ are $\param_1$ and $\param$.
+By @thm-chi-squared-mean-difference,
+
+$$
+\devof{\param_1}{\param}^2 \le \chisqdivf{p_{\param_1}}{p_{\param}} \, v.
+$$ {#eq-chapman-robbins-proof}
+
+The two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) are different,
+so the [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence) is positive.
+Dividing by it gives the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+
+:::

@@ -1,0 +1,73 @@
+:::{#exm-f-divergence-variational}
+#### Lower bounds on the divergence between two coins
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p = (0.5, 0.5)$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a fair coin,
+and let $q = (0.9, 0.1)$ be the mass function of a coin that usually lands heads.
+Let $\divgenf{t} = t \ln t$.
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $\divgen'(t) = 1 + \ln t$,
+and its [conjugate](#def-divergence-generator-conjugate) is $\divgenconjf{s} = \e{s - 1}$ by @exm-divergence-generator-conjugate.
+For a number $c$, try the function $g(k) = 1 + c \lnf{p_k / q_k}$.
+@fig-f-divergence-variational shows the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @eq-f-divergence-variational for each $c$.
+It is never above the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+The two are equal at $c = 1$,
+where $g(k) = \divgen'\paren{p_k / q_k}$.
+
+::: {#fig-f-divergence-variational}
+
+```{r}
+#| label: f-divergence-variational
+#| fig-alt: >-
+#|   One curve that rises from 0 at c equal to 0, touches a dashed horizontal
+#|   line at about 0.51 when c is 1, and falls to about 0.15 at c equal to 1.6.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3.6
+# lower bound from the function 1 + c * log(p / q), for each c
+fair <- c(0.5, 0.5)
+biased <- c(0.9, 0.1)
+log_ratio <- log(fair / biased)
+multipliers <- seq(0, 1.6, by = 0.01)
+lower_bounds <- vapply(
+  X = multipliers,
+  FUN = function(c) {
+    g <- 1 + c * log_ratio
+    sum(fair * g) - sum(biased * exp(g - 1))
+  },
+  FUN.VALUE = numeric(1)
+)
+kl_nats <- sum(fair * log_ratio)
+old_par <- par(mar = c(4, 4, 2.5, 1), las = 1)
+plot(
+  x = multipliers,
+  y = lower_bounds,
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 0.6),
+  xlab = "Multiplier c",
+  ylab = "Nats"
+)
+abline(h = kl_nats, lwd = 2, lty = 2, col = "#D55E00")
+legend(
+  x = "top",
+  inset = c(0, -0.17),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("lower bound", "Kullback-Leibler divergence")
+)
+par(old_par)
+```
+
+[Lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{p}{q}$ between a fair coin $p$ and a coin $q$ that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$.
+Each multiplier $c$ gives the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) from the function $1 + c \lnf{p_k / q_k}$ of the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $k$.
+:::
+
+:::
