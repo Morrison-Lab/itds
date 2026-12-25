@@ -1,8 +1,0 @@
-:::{#exr-exponential-loss-prediction}
-#### The best prediction under the exponential loss
-
-Let $\marginlossf{\marginval} = \e{-\marginval}$, and let $\prob \in \paren{0, 1}$.
-
-Find the [prediction](#def-real-valued-prediction) with the least [conditional margin risk](#def-conditional-margin-risk), and find its [risk](#def-conditional-margin-risk).
-
-:::
