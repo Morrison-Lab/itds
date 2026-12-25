@@ -66,8 +66,8 @@ legend(
 par(old_par)
 ```
 
-The four [margin losses](#def-margin-loss) of @exm-margin-losses,
-and the number of wrong [guesses](fano-inequality.qmd#def-guess), against the [margin](#def-margin).
+The colored curves are the four [margin losses](#def-margin-loss) of @exm-margin-losses, against the [margin](#def-margin).
+The gray step is the number of wrong [guesses](fano-inequality.qmd#def-guess).
 
 :::
 

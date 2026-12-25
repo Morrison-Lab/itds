@@ -61,7 +61,7 @@ legend(
 par(old_par)
 ```
 
-The [conditional margin risks](#def-conditional-margin-risk) of four [margin losses](#def-margin-loss) for a [label](https://morrison-lab.github.io/sds/classification.html#def-class) that is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.7$.
+The curves are the [conditional margin risks](#def-conditional-margin-risk) under four [margin losses](#def-margin-loss), for a [label](https://morrison-lab.github.io/sds/classification.html#def-class) that is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.7$.
 Each dot marks the lowest place of one curve.
 
 :::

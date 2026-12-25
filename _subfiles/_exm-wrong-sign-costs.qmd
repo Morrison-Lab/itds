@@ -66,7 +66,7 @@ legend(
 par(old_par)
 ```
 
-The [cost of the wrong sign](#def-wrong-sign-cost) under four [margin losses](#def-margin-loss).
+Each curve is the [cost of the wrong sign](#def-wrong-sign-cost) under one of the four [margin losses](#def-margin-loss).
 The horizontal axis is $\probgap$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the more probable [label](https://morrison-lab.github.io/sds/classification.html#def-class) minus that of the other.
 
 :::
