@@ -141,6 +141,10 @@ so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are 
 
 {{< include ids/_subfiles/_sol-best-weights.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-pac-bayes-bounds.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

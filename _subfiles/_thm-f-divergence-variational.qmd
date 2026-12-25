@@ -1,0 +1,52 @@
+:::{#thm-f-divergence-variational}
+#### Every function of the outcome with finite conjugate values gives a lower bound on an f-divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Let $\divgen$ be a [divergence generator](f-divergences.qmd#def-divergence-generator).
+Let $g$ be a function that gives a number to each outcome,
+where every $\divgenconjf{g(k)}$ is finite.
+The mean of $g$ under $p$, minus the mean of its [conjugate](#def-divergence-generator-conjugate) values under $q$, is at most the [f-divergence](f-divergences.qmd#def-f-divergence) of $q$ from $p$:
+
+$$
+\sumto{k}{K} p_k g(k) - \sumto{k}{K} q_k \divgenconjf{g(k)} \le \fdivf{\divgen}{p}{q}.
+$$ {#eq-f-divergence-variational}
+
+Suppose also that $\divgen$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at every positive number.
+Then the two sides are equal for the function $g(k) = \divgen'\paren{p_k / q_k}$.
+
+:::
+
+::: proof
+
+The [conjugate](#def-divergence-generator-conjugate) at $g(k)$ is at least the difference in @eq-divergence-generator-conjugate for $t = p_k / q_k$:
+
+$$
+\divgenconjf{g(k)} \ge g(k) \frac{p_k}{q_k} - \divgenf{\frac{p_k}{q_k}}.
+$$ {#eq-f-divergence-variational-outcome}
+
+Multiply by $q_k$ and add over the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome):
+
+$$
+\ba
+\sumto{k}{K} q_k \divgenconjf{g(k)}
+&\ge \sumto{k}{K} p_k g(k) - \sumto{k}{K} q_k \divgenf{\frac{p_k}{q_k}} && \text{(cancel } q_k \text{ in the first sum)} \\
+&= \sumto{k}{K} p_k g(k) - \fdivf{\divgen}{p}{q}. && \text{(definition of the f-divergence)}
+\ea
+$$ {#eq-f-divergence-variational-sum}
+
+Moving the [f-divergence](f-divergences.qmd#def-f-divergence) to the left side and the conjugate values to the right side gives @eq-f-divergence-variational.
+
+For the second part, let $r = p_k / q_k$ and $g(k) = \divgen'(r)$.
+By @lem-generator-above-tangent, for every positive number $t$,
+
+$$
+\divgen'(r) \, t - \divgenf{t} \le \divgen'(r) \, r - \divgenf{r}.
+$$ {#eq-f-divergence-variational-tangent}
+
+So the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) in @eq-divergence-generator-conjugate for $s = \divgen'(r)$ is the value at $t = r$.
+Then the two sides of @eq-f-divergence-variational-outcome are equal for every outcome.
+
+:::

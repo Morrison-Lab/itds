@@ -1,0 +1,17 @@
+:::{#sol-curve-sample-size}
+
+The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the curve is a constant times $\nobs^{-2/3}$.
+If $\nobs$ increases by the factor $\fnscale$,
+then the lower bound is multiplied by $\fnscale^{-2/3}$.
+We solve $\fnscale^{-2/3} = \tfrac{1}{2}$:
+
+$$
+\fnscale = 2^{3/2} \approx 2.83.
+$$ {#eq-sol-curve-sample-size}
+
+In @eq-unequal-groups,
+every term is a constant divided by a group size.
+So the lower bound for the success [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is halved
+when every group has twice as many patients.
+
+:::

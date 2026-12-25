@@ -1,0 +1,33 @@
+:::{#exm-logistic-lower-bound}
+#### Survival on the Titanic
+
+<!-- no-figure: the example compares two pairs of numbers -->
+
+We use [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) to model whether each of the $2201$ people on the Titanic survived.
+The two [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) are the constant $1$
+and an [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of whether the person was a woman or girl.
+The chunk compares the terms of @eq-logistic-lower-bound with the large-sample [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) at $\vcoef = \vzero$,
+where each [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2}$.
+
+```{r}
+#| label: logistic-lower-bound
+#| collapse: false
+people <- as.data.frame(Titanic)
+female <- as.numeric(people$Sex == "Female")
+covariates <- cbind(constant = 1, female = female)
+
+# sums of squares and products over people, not over rows of the table
+cross_products <- crossprod(covariates * sqrt(people$Freq))
+lower_bound <- 1 / (4 * diag(cross_products))
+# at zero coefficients, the information matrix is a quarter of these sums
+mle_variance <- diag(solve(cross_products / 4))
+signif(rbind(lower_bound, mle_variance), 3)
+```
+
+The [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) add to `r format(signif(sum(lower_bound), 2), scientific = FALSE)`,
+and the variances add to `r signif(sum(mle_variance), 2)`.
+The two numbers differ by a factor of `r round(sum(mle_variance) / sum(lower_bound))`.
+The indicator has the larger lower bound and the larger variance,
+because only `r cross_products["female", "female"]` of the people were women or girls.
+
+:::

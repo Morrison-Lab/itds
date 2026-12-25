@@ -1,0 +1,18 @@
+:::{#def-hypercube-family}
+#### Hypercube family
+
+Divide the entries of a parameter vector into $\ncomp$ blocks. <!-- check-term-links: allow: this definition says what a block is -->
+A block can be a single entry.
+For each block $\compidx$, choose two different values: $\param_{\compidx, 0}$ and $\param_{\compidx, 1}$.
+A [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) $\bitlist = (\bitlist_1, \ldots, \bitlist_{\ncomp})$ of zeros and ones gives the parameter
+
+$$
+\param_{\bitlist} \eqdef \paren{\param_{1, \bitlist_1}, \ldots, \param_{\ncomp, \bitlist_{\ncomp}}}.
+$$ {#eq-hypercube-family}
+
+A **hypercube family** has these $2^{\ncomp}$ parameters,
+and for each one a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf_{\bitlist}$ of the whole [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), on one [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [@duchi2026information, section 9.5.1].
+The separation of block $\compidx$ is the [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) between its two values, $\change_{\compidx} \eqdef \norm{\param_{\compidx, 1} - \param_{\compidx, 0}}$.
+The list $\flipbit{\bitlist}{\compidx}$ is $\bitlist$ with entry $\compidx$ changed.
+
+:::

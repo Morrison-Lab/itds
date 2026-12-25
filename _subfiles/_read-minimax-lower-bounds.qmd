@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [sections 9.1--9.4]: [minimax risk](minimax-lower-bounds.qmd#def-minimax-risk), Le Cam's method, and Fano's method.
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+:::

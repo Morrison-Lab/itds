@@ -1,0 +1,70 @@
+:::{#exm-bumps-lower-bound}
+#### Ten possible bumps among 1000 people
+
+Take $\nobs = 1000$ people and $\lipconst = 1$.
+The block size $\blocksize = 100$ satisfies @eq-bumps-block-size,
+because $100 \cd 10{,}002$ is less than $1{,}500{,}000$.
+There are $10$ [blocks](#def-hypercube-family),
+and each bump has height $0.05$.
+@fig-bumps-lower-bound shows the function for one [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of zeros and ones.
+By @lem-bumps-lower-bound,
+every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse), averaged over the positions, of at least $0.1^2 / 384 \approx 0.000026$ for some [$1$-Lipschitz function](#def-lipschitz-function).
+
+::: {#fig-bumps-lower-bound fig-alt="Probability of the outcome against the position, from 0 to 1, with the positions in ten equal parts.
+A solid blue line stays at 0.5 in parts 2, 5, 6, and 9.
+In each of the other parts it rises to a peak of 0.55 and falls back to 0.5.
+A dashed orange line has a peak in part 6 too."}
+
+```{r}
+#| label: bumps-lower-bound
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# a function with a bump on some of ten blocks, and one of its neighbors
+bump_list <- c(1, 0, 1, 1, 0, 0, 1, 1, 0, 1)
+n_blocks <- length(bump_list)
+corner <- seq(0, 1, by = 1 / (2 * n_blocks))
+bump_heights <- function(bumps) {
+  0.5 + c(0, rbind(bumps / (2 * n_blocks), 0))
+}
+neighbor <- replace(bump_list, 6, 1)
+# the ends and the middle of block 6
+in_block <- 11:13
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = corner,
+  y = bump_heights(bump_list),
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 0.6),
+  xlab = "Position",
+  ylab = "Probability of the outcome"
+)
+lines(
+  x = corner[in_block],
+  y = bump_heights(neighbor)[in_block],
+  lwd = 2,
+  lty = 2,
+  col = "#D55E00"
+)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("one function", "a neighbor, in block 6")
+)
+par(old_par)
+```
+
+One function from the [hypercube family](#def-hypercube-family) in the proof of @lem-bumps-lower-bound, for 1000 people and [Lipschitz](#def-lipschitz-function) constant 1,
+and the part of a neighboring function that differs from it.
+:::
+
+:::

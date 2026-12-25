@@ -1,0 +1,32 @@
+:::{#exm-component-average}
+#### A report that says only whether two treatments differ
+
+<!-- no-figure: the example is a table of four rows -->
+
+Each of two treatments has success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.6$.
+A laboratory knows both,
+and reports only whether they are different.
+The report is $\outcome = 1$ for different probabilities,
+and $\outcome = 0$ for equal ones.
+
+| $\bitlist$ | parameter | report | $\truepmf_{\bitlist}(1)$ |
+|:--|:--|:--|--:|
+| $(0, 0)$ | $(0.5, 0.5)$ | equal | $0$ |
+| $(0, 1)$ | $(0.5, 0.6)$ | different | $1$ |
+| $(1, 0)$ | $(0.6, 0.5)$ | different | $1$ |
+| $(1, 1)$ | $(0.6, 0.6)$ | equal | $0$ |
+
+: The report for each of the four parameters. {#tbl-component-average}
+
+For the first treatment, we average these probabilities over the two [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) with $\bitlist_1 = 0$, and then over the two lists with $\bitlist_1 = 1$:
+
+$$
+\compmixpmff{1}{0}{1} = \frac{0 + 1}{2} = \frac{1}{2}
+\quad \text{and} \quad
+\compmixpmff{1}{1}{1} = \frac{1 + 0}{2} = \frac{1}{2}.
+$$ {#eq-exm-component-average}
+
+The two [average mass functions](#def-component-average) are equal,
+although changing one entry of $\bitlist$ always changes the report.
+
+:::
