@@ -1,0 +1,10 @@
+:::{#exr-distinct-values}
+#### The mean number of distinct birthdays
+
+There are $100$ students in a room.
+Suppose that birthdays are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and uniform on $365$ days.
+Let $\fnRvar$ be the number of distinct birthdays in the room.
+
+Find the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\fnRvar$.
+
+:::

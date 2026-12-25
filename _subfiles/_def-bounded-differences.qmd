@@ -1,0 +1,15 @@
+:::{#def-bounded-differences}
+#### Bounded differences
+
+<!-- no-graph: the input is a list of variables, so there is no axis for it -->
+
+Let $\genfn$ be a function of $\nobs$ variables,
+and let $\bdiff{1}, \ldots, \bdiff{\nobs}$ be positive numbers.
+The function $\genfn$ has **bounded differences** with [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) $\bdiff{1}, \ldots, \bdiff{\nobs}$
+if a change in variable $\iobs$ alone changes the value of $\genfn$ by at most $\bdiff{\iobs}$.
+For each $\iobs$ and all values of the variables,
+
+<!-- check-ball-neighborhoods: allow: a bound on a change, not a neighborhood -->
+$$\abs{\genfnf{\ldots, \rvar_{\iobs - 1}, \rvar_{\iobs}, \rvar_{\iobs + 1}, \ldots} - \genfnf{\ldots, \rvar_{\iobs - 1}, \rvar'_{\iobs}, \rvar_{\iobs + 1}, \ldots}} \le \bdiff{\iobs}.$$ {#eq-bounded-differences}
+
+:::

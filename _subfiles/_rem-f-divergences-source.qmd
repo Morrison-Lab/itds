@@ -1,0 +1,8 @@
+:::{#rem-f-divergences-source}
+#### Sources
+
+@duchi2026information [section 2.2] defines [f-divergences](#def-f-divergence),
+and states the [data processing inequality](#thm-f-divergence-data-processing) for them in section 2.2.5.
+The [Wikipedia article on f-divergences](https://en.wikipedia.org/wiki/F-divergence) [@wikipedia_f_divergence] says which [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) keep every f-divergence.
+
+:::

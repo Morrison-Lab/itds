@@ -1,0 +1,52 @@
+:::{#thm-f-divergence-data-processing}
+#### Data processing inequality: sending two distributions through one channel does not increase an f-divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Send both through one [channel](channel-capacity.qmd#def-channel),
+where every output has a positive probability for at least one [input](channel-capacity.qmd#def-channel),
+and let $a$ and $b$ be the [output mass functions](#def-channel-output-mass-function) for $p$ and $q$.
+For every [divergence generator](#def-divergence-generator) $\divgen$,
+the [f-divergence](#def-f-divergence) between the outputs is at most the f-divergence between the inputs:
+
+$$
+\fdivf{\divgen}{a}{b} \le \fdivf{\divgen}{p}{q}.
+$$ {#eq-f-divergence-data-processing}
+
+:::
+
+::: proof
+
+Every $a_j$ and $b_j$ is positive,
+because some [input](channel-capacity.qmd#def-channel) that can lead to output $j$ has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under $p$ and under $q$.
+For a fixed output $j$, let $v_k = q_k \, w(j \given k) / b_j$.
+These numbers are at least $0$ and add to $1$,
+and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the output probabilities is a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the ratios of the input probabilities:
+
+$$
+\ba
+\frac{a_j}{b_j}
+&= \sumto{k}{K} \frac{p_k \, w(j \given k)}{b_j} && \text{(definition of } a_j \text{)} \\
+&= \sumto{k}{K} \frac{q_k \, w(j \given k)}{b_j} \cd \frac{p_k}{q_k} && \text{(multiply and divide by } q_k \text{)} \\
+&= \sumto{k}{K} v_k \frac{p_k}{q_k}. && \text{(definition of } v_k \text{)}
+\ea
+$$ {#eq-f-divergence-data-processing-ratio}
+
+Therefore
+
+$$
+\ba
+\fdivf{\divgen}{a}{b}
+&= \sumto{j}{M} b_j \divgenf{\sumto{k}{K} v_k \frac{p_k}{q_k}} && \text{(definition of the f-divergence)} \\
+&\le \sumto{j}{M} b_j \sumto{k}{K} v_k \divgenf{\frac{p_k}{q_k}} && \text{(Jensen's inequality)} \\
+&= \sumto{j}{M} \sumto{k}{K} q_k \, w(j \given k) \divgenf{\frac{p_k}{q_k}} && \text{(definition of } v_k \text{)} \\
+&= \sumto{k}{K} q_k \divgenf{\frac{p_k}{q_k}} \sumto{j}{M} w(j \given k) && \text{(add over } j \text{ first)} \\
+&= \fdivf{\divgen}{p}{q}. && \text{(the output probabilities add to } 1 \text{)}
+\ea
+$$ {#eq-f-divergence-data-processing-proof}
+
+The second line is @lem-jensen-divergence-generator.
+
+:::

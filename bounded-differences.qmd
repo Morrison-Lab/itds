@@ -1,0 +1,92 @@
+---
+title: "Martingales and bounded differences"
+home-summary: |
+  how likely a function of a sample, such as the entropy of the sample fractions, is to be far from its mean
+format:
+  html: default
+  revealjs:
+    output-file: bounded-differences-slides.html
+  pdf:
+    output-file: bounded-differences-handout.pdf
+    number-sections: true
+  docx:
+    output-file: bounded-differences.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [concentration inequalities](concentration-inequalities.qmd) for a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) use the [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+Two extensions use the same method.
+The first replaces the [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) terms of a sum by terms that can depend on the past.
+The second replaces the sum by any function that changes little
+when one observation changes.
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [sample fractions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) is one of these [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function).
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+so entropies are in [nats](entropy.qmd#def-nat).
+
+# Martingales {#sec-martingales}
+
+<!-- No slidebreak here: the heading shares its slide with the def-martingale div. -->
+
+{{< include ids/_subfiles/_def-martingale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-martingale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-azuma.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-azuma.qmd >}}
+
+# Functions with bounded differences {#sec-bounded-differences}
+
+<!-- No slidebreak here: the heading shares its slide with the def-bounded-differences div. -->
+
+{{< include ids/_subfiles/_def-bounded-differences.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-bounded-differences.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-bounded-differences.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-entropy-concentration.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-entropy-concentration.qmd >}}
+
+# Sources and exercises {#sec-bounded-differences-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-martingale-sources div. -->
+
+{{< include ids/_subfiles/_rem-martingale-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-distinct-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-distinct-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-distinct-values-width.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-distinct-values-width.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
