@@ -85,7 +85,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./fano-inequality.html" rel="next">
+<link href="./f-divergences.html" rel="next">
 <link href="./variational-inference.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -194,15 +194,39 @@ div.csl-indent {
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-lem.callout {
-  border-left-color: #1565C0;
+div.callout-reading.callout {
+  border-left-color: #00695C;
 }
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
 }
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -234,6 +258,16 @@ div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-prp.callout {
   border-left-color: #827717;
 }
@@ -243,16 +277,6 @@ div.callout-prp.callout-style-default .callout-header {
 div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -264,40 +288,6 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-reading.callout {
-  border-left-color: #00695C;
-}
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-proof.callout {
   border-left-color: #37474F;
 }
@@ -307,6 +297,16 @@ div.callout-proof.callout-style-default .callout-header {
 div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -620,6 +620,10 @@ window.Quarto = {
  <span class="dropdown-text">Testing between two distributions</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="./f-divergences.html">
+ <span class="dropdown-text">f-divergences</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./fano-inequality.html">
  <span class="dropdown-text">Fano’s inequality</span></a>
   </li>  
@@ -642,6 +646,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="./concentration-inequalities.html">
  <span class="dropdown-text">Concentration inequalities</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./bounded-differences.html">
+ <span class="dropdown-text">Martingales and bounded differences</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./differential-privacy.html">
@@ -832,6 +840,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./f-divergences.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">f-divergences</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./fano-inequality.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Fano’s inequality</span></a>
   </div>
@@ -864,6 +878,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./concentration-inequalities.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Concentration inequalities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bounded-differences.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Martingales and bounded differences</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -905,7 +925,7 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1"><!-- qwt-page-banners -->
 <div class="preview-changes-banner" style="background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 12px; margin: 16px 0;">
     <p style="margin: 0;">
-        <strong>📋 Changes in this PR:</strong> <a href="chain-rules.html">Chain rules and stationary sequences</a>, <a href="channel-capacity.html">Channel capacity</a>, <a href="concentration-inequalities.html">Concentration inequalities</a>, <a href="differential-privacy.html">Differential privacy</a>, <a href="entropy.html">Surprisal and conditional entropy</a>, <a href="error-correcting-codes.html">Error-correcting codes</a>, <a href="fano-inequality.html">Fano’s inequality</a>, <a href="feature-selection.html">Feature selection</a>, <a href="gaussian-channel.html">Gaussian channels</a>, <a href="huffman-codes.html">Huffman codes</a>, <a href="index.html">Information Theory for Data Science</a>, <a href="kl-divergence.html">KL divergence and maximum likelihood</a>, <a href="ldpc-codes.html">Low-density parity-check codes</a>, <a href="lossy-compression.html">Lossy compression</a>, <a href="maximum-entropy.html">Maximum entropy and exponential families</a>, <a href="min-entropy.html">Min-entropy</a>, <a href="minimax-lower-bounds.html">Minimax lower bounds</a>, <a href="minimum-description-length.html">Minimum description length</a>, <a href="mutual-information.html">Mutual information and questions</a>, <a href="pac-bayes-bounds.html">PAC-Bayes bounds and adaptive data analysis</a>, <a href="perfect-secrecy.html">Perfect secrecy</a>, <a href="proper-scoring-rules.html">Proper scoring rules and calibration</a>, <a href="random-codes.html">Random codes</a>, <a href="reed-solomon-codes.html">Reed–Solomon codes and list decoding</a>, <a href="source-coding.html">Source coding</a>, <a href="stream-codes.html">Stream codes</a>, <a href="testing-two-distributions.html">Testing between two distributions</a>, <a href="typical-sets.html">Typical sets and the asymptotic equipartition property</a>, <a href="van-trees-inequality.html">Fisher information and the Van Trees inequality</a>, <a href="variational-inference.html">Variational inference</a>
+        <strong>📋 Changes in this PR:</strong> <a href="bounded-differences.html">Martingales and bounded differences</a>, <a href="chain-rules.html">Chain rules and stationary sequences</a>, <a href="channel-capacity.html">Channel capacity</a>, <a href="concentration-inequalities.html">Concentration inequalities</a>, <a href="differential-privacy.html">Differential privacy</a>, <a href="entropy.html">Surprisal and conditional entropy</a>, <a href="error-correcting-codes.html">Error-correcting codes</a>, <a href="f-divergences.html">f-divergences</a>, <a href="fano-inequality.html">Fano’s inequality</a>, <a href="feature-selection.html">Feature selection</a>, <a href="gaussian-channel.html">Gaussian channels</a>, <a href="huffman-codes.html">Huffman codes</a>, <a href="index.html">Information Theory for Data Science</a>, <a href="kl-divergence.html">KL divergence and maximum likelihood</a>, <a href="ldpc-codes.html">Low-density parity-check codes</a>, <a href="lossy-compression.html">Lossy compression</a>, <a href="maximum-entropy.html">Maximum entropy and exponential families</a>, <a href="min-entropy.html">Min-entropy</a>, <a href="minimax-lower-bounds.html">Minimax lower bounds</a>, <a href="minimum-description-length.html">Minimum description length</a>, <a href="mutual-information.html">Mutual information and questions</a>, <a href="pac-bayes-bounds.html">PAC-Bayes bounds and adaptive data analysis</a>, <a href="perfect-secrecy.html">Perfect secrecy</a>, <a href="proper-scoring-rules.html">Proper scoring rules and calibration</a>, <a href="random-codes.html">Random codes</a>, <a href="reed-solomon-codes.html">Reed–Solomon codes and list decoding</a>, <a href="source-coding.html">Source coding</a>, <a href="stream-codes.html">Stream codes</a>, <a href="testing-two-distributions.html">Testing between two distributions</a>, <a href="typical-sets.html">Typical sets and the asymptotic equipartition property</a>, <a href="van-trees-inequality.html">Fisher information and the Van Trees inequality</a>, <a href="variational-inference.html">Variational inference</a>
         <br>
         <strong>💡 Tip:</strong> If change highlighting is glitchy, add the <code>no-preview-highlights</code> label to this PR to disable it.
     </p>
@@ -921,7 +941,7 @@ window.Quarto = {
 <!-- gha-preview-page-banner:start -->
 <div class="preview-page-changes-banner" style="background: #f8f9fa; border-left: 4px solid #0d6efd; padding: 10px 15px; margin: 15px 0; border-radius: 4px;">
     <p style="margin: 0;">
-        <strong>📝 Preview Changes:</strong> This page has been modified in this pull request (~3% of content changed).
+        <strong>📝 Preview Changes:</strong> This page has been modified in this pull request (~1% of content changed).
         <br>
         <strong>🎨 Highlighting Legend:</strong> 
         <mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 3px; border-radius: 2px;">Modified text (yellow)</mark> shows changed words/phrases, 
@@ -942,7 +962,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-24 18:45:56 (PST)</p>
+      <p class="date">Last modified: 2026-12-24 19:07:45 (PST)</p>
     </div>
   </div>
   
@@ -1798,10 +1818,10 @@ Figure&nbsp;5: Least <a href="#def-total-testing-error">total error of a test</a
 </div>
 <div class="callout-body-container">
 <div id="exr-three-outcome-test" class="theorem exercise">
-<p><mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 2px; border-radius: 2px;"><span class="theorem-title"><strong>Exercise 1 (Testing from one observation with three outcomes)</strong></span> &nbsp;</mark></p>
+<p><span class="theorem-title"><strong>Exercise 1 (Testing from one observation with three outcomes)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<p><mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 2px; border-radius: 2px;">Under <span class="math inline">\(p\)</span>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(3\)</span> have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(0.5\)</span>, <span class="math inline">\(0.3\)</span>, and <span class="math inline">\(0.2\)</span>. Under <span class="math inline">\(q\)</span>, they have probabilities <span class="math inline">\(0.2\)</span>, <span class="math inline">\(0.3\)</span>, and <span class="math inline">\(0.5\)</span>.</mark></p>
-<p><mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 2px; border-radius: 2px;">What is the least <a href="#def-total-testing-error">total error of a test</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> from one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observation</a>?</mark></p>
+<p>Under <span class="math inline">\(p\)</span>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(3\)</span> have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(0.5\)</span>, <span class="math inline">\(0.3\)</span>, and <span class="math inline">\(0.2\)</span>. Under <span class="math inline">\(q\)</span>, they have probabilities <span class="math inline">\(0.2\)</span>, <span class="math inline">\(0.3\)</span>, and <span class="math inline">\(0.5\)</span>.</p>
+<p>What is the least <a href="#def-total-testing-error">total error of a test</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> from one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observation</a>?</p>
 </div>
 </div>
 </div>
@@ -1821,11 +1841,11 @@ Figure&nbsp;5: Least <a href="#def-total-testing-error">total error of a test</a
 <div id="sol-three-outcome-test" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file -->
-<p><mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 2px; border-radius: 2px;">The least <a href="#def-total-testing-error">total error</a> is <span class="math inline">\(0.7\)</span>. By <a href="#thm-least-testing-error" class="quarto-xref">Theorem&nbsp;1</a> it is one minus the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a>, which is half of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute differences</a>:</mark></p>
-<p><mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 2px; border-radius: 2px;"><span id="eq-sol-three-outcome-test"><span class="math display">\[
+<p>The least <a href="#def-total-testing-error">total error</a> is <span class="math inline">\(0.7\)</span>. By <a href="#thm-least-testing-error" class="quarto-xref">Theorem&nbsp;1</a> it is one minus the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a>, which is half of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute differences</a>:</p>
+<p><span id="eq-sol-three-outcome-test"><span class="math display">\[
 \tfrac{1}{2} \mathopen{}\left(\mathopen{}\left|0.5 - 0.2\right|\mathclose{} + \mathopen{}\left|0.3 - 0.3\right|\mathclose{} + \mathopen{}\left|0.2 - 0.5\right|\mathclose{}\right)\mathclose{} = 0.3.
-\tag{26}\]</span></span></mark></p>
-<p><mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 2px; border-radius: 2px;">The <a href="#def-two-distribution-test">test</a> that chooses <span class="math inline">\(q\)</span> only for the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(3\)</span> has total error <span class="math inline">\(0.7\)</span>. It is wrong with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.2\)</span> under <span class="math inline">\(p\)</span> and with probability <span class="math inline">\(0.2 + 0.3 = 0.5\)</span> under <span class="math inline">\(q\)</span>. The choice for the outcome <span class="math inline">\(2\)</span> does not matter, because this outcome has the same probability under <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>.</mark></p>
+\tag{26}\]</span></span></p>
+<p>The <a href="#def-two-distribution-test">test</a> that chooses <span class="math inline">\(q\)</span> only for the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(3\)</span> has total error <span class="math inline">\(0.7\)</span>. It is wrong with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.2\)</span> under <span class="math inline">\(p\)</span> and with probability <span class="math inline">\(0.2 + 0.3 = 0.5\)</span> under <span class="math inline">\(q\)</span>. The choice for the outcome <span class="math inline">\(2\)</span> does not matter, because this outcome has the same probability under <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1837,7 +1857,7 @@ Figure&nbsp;5: Least <a href="#def-total-testing-error">total error of a test</a
 </div>
 <div class="callout-body-container">
 <div id="exr-kl-divergence-small-bias" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise <mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">2</mark> (The divergence between two coins is at most proportional to the squared difference)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 2 (The divergence between two coins is at most proportional to the squared difference)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p>Let <span class="math inline">\(p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}\)</span> be the mass function of a coin that is biased toward heads, which is <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span>. The difference <span class="math inline">\(\Delta\)</span> is a positive number, at most <span class="math inline">\(\tfrac{1}{4}\)</span>.</p>
@@ -1864,7 +1884,7 @@ Figure&nbsp;5: Least <a href="#def-total-testing-error">total error of a test</a
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <!-- restated-ok: this inequality is one step toward cor-flips-small-bias, which states the result -->
 <p>By <a href="https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-discrete">the divergence of two mass functions</a>,</p>
-<p><span id="eq-sol-kl-divergence-small-bias"><span class="math display"><mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">\[
+<p><span id="eq-sol-kl-divergence-small-bias"><span class="math display">\[
 \begin{aligned}
 {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
 &amp;= \tfrac{1}{2} {\ln\mathopen{}\left(\frac{1/2}{1/2 + \Delta}\right)\mathclose{}} + \tfrac{1}{2} {\ln\mathopen{}\left(\frac{1/2}{1/2 - \Delta}\right)\mathclose{}} &amp;&amp; \text{(sum over the two outcomes)} \\
@@ -1876,7 +1896,7 @@ Figure&nbsp;5: Least <a href="#def-total-testing-error">total error of a test</a
 &amp;\le \tfrac{4}{3} \cdot 2 \Delta^2 &amp;&amp; \text{(} 1 - 4 \Delta^2 \ge \tfrac{3}{4} \text{)} \\
 &amp;= \tfrac{8}{3} \Delta^2. &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{27}\]</mark></span></span></p>
+\tag{27}\]</span></span></p>
 <p>The first <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> is <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent">a property of the logarithm</a>. The second holds because the difference is at most one quarter.</p>
 </div>
 </div>
@@ -1889,11 +1909,11 @@ Figure&nbsp;5: Least <a href="#def-total-testing-error">total error of a test</a
 </div>
 <div class="callout-body-container">
 <div id="exr-flips-needed-small-bias" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise <mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">3</mark> (A slightly biased coin needs many flips)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 3 (A slightly biased coin needs many flips)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p>Let <span class="math inline">\(p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}\)</span> be the mass function of a coin that is biased toward heads, which is <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span>. The difference <span class="math inline">\(\Delta\)</span> is a positive number, at most <span class="math inline">\(\tfrac{1}{4}\)</span>. Let <span class="math inline">\(\delta\)</span> be in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>.</p>
-<p>Show from <a href="#exr-kl-divergence-small-bias" class="quarto-xref"><mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">Exercise&nbsp;2</mark></a> that a <a href="#def-two-distribution-test">test between</a> <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span> with <a href="#def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> needs at least <span class="math inline">\(\tfrac{3}{4} (1 - \delta)^2 / \Delta^2\)</span> flips.</p>
+<p>Show from <a href="#exr-kl-divergence-small-bias" class="quarto-xref">Exercise&nbsp;2</a> that a <a href="#def-two-distribution-test">test between</a> <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span> with <a href="#def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> needs at least <span class="math inline">\(\tfrac{3}{4} (1 - \delta)^2 / \Delta^2\)</span> flips.</p>
 </div>
 </div>
 </div>
@@ -1915,15 +1935,15 @@ Figure&nbsp;5: Least <a href="#def-total-testing-error">total error of a test</a
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <!-- restated-ok: cor-flips-small-bias restates this inequality as its left side -->
-<p><span id="eq-sol-flips-needed-small-bias"><span class="math display"><mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">\[
+<p><span id="eq-sol-flips-needed-small-bias"><span class="math display">\[
 \begin{aligned}
 n
 &amp;\ge \frac{2 (1 - \delta)^2}{{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}} &amp;&amp; \text{(number of observations a test needs)} \\
 &amp;\ge \frac{2 (1 - \delta)^2}{\tfrac{8}{3} \Delta^2} &amp;&amp; \text{(the divergence is at most } \tfrac{8}{3} \Delta^2 \text{)} \\
 &amp;= \frac{3 (1 - \delta)^2}{4 \Delta^2}. &amp;&amp; \text{(simplify)}
 \end{aligned}
-\tag{28}\]</mark></span></span></p>
-<p>The first step is <a href="#cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a>, and the second is <a href="#exr-kl-divergence-small-bias" class="quarto-xref"><mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">Exercise&nbsp;2</mark></a><mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">.</mark></p>
+\tag{28}\]</span></span></p>
+<p>The first step is <a href="#cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a>, and the second is <a href="#exr-kl-divergence-small-bias" class="quarto-xref">Exercise&nbsp;2</a>.</p>
 </div>
 </div>
 </div>
@@ -1935,7 +1955,7 @@ n
 </div>
 <div class="callout-body-container">
 <div id="exr-flips-enough-small-bias" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise <mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">4</mark> (Counting heads detects a slightly biased coin)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Counting heads detects a slightly biased coin)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p>Let <span class="math inline">\(p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}\)</span> be the mass function of a coin that is biased toward heads, which is <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span>. The difference <span class="math inline">\(\Delta\)</span> is a positive number, at most <span class="math inline">\(\tfrac{1}{4}\)</span>. Let <span class="math inline">\(\delta\)</span> be in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>. Consider the <a href="#def-two-distribution-test">test between</a> <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span> that chooses <span class="math inline">\({q^{\otimes n}}\)</span> exactly when the fraction of heads is more than <span class="math inline">\(\tfrac{1}{2} + \tfrac{\Delta}{2}\)</span>.</p>
@@ -1957,21 +1977,21 @@ n
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-flips-enough-small-bias" class="proof solution">
-<p><mark class="preview-element-added" style="background-color: #cff4fc; color: inherit; padding: 1px 2px; border-radius: 2px;"><span class="proof-title"><em>Solution 4</em>. </span></mark></p>
+<p><span class="proof-title"><em>Solution 4</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p>Let <span class="math inline">\(X_i\)</span> be <span class="math inline">\(1\)</span> if flip <span class="math inline">\(i\)</span> is heads and <span class="math inline">\(0\)</span> if it is tails, and let <span class="math inline">\({{\bar{X}}_{n}}\)</span> be the fraction of heads.</p>
 <p>Under <span class="math inline">\(p\)</span> the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of <span class="math inline">\(X_i\)</span> is <span class="math inline">\(\tfrac{1}{2}\)</span>, and the <a href="#def-two-distribution-test">test</a> is wrong when <span class="math inline">\({{\bar{X}}_{n}} - \tfrac{1}{2} &gt; \tfrac{\Delta}{2}\)</span>. Hoeffding’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> says that the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of this <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a> is at most <span class="math inline">\(\text{e}^{-2 n(\Delta/ 2)^2} = \text{e}^{-n\Delta^2 / 2}\)</span>. <!-- inline-ok --></p>
 <p>Under <span class="math inline">\(q\)</span> the mean of <span class="math inline">\(X_i\)</span> is <span class="math inline">\(\tfrac{1}{2} + \Delta\)</span>, and the test is wrong when <span class="math inline">\(\mathopen{}\left(\tfrac{1}{2} + \Delta\right)\mathclose{} - {{\bar{X}}_{n}} \ge \tfrac{\Delta}{2}\)</span>. Hoeffding’s inequality for the variables <span class="math inline">\(1 - X_i\)</span> says that the probability of this event is also at most <span class="math inline">\(\text{e}^{-n\Delta^2 / 2}\)</span>. <!-- inline-ok --></p>
 <p>The <a href="#def-total-testing-error">total error</a> is the sum of the two probabilities:</p>
-<p><span id="eq-sol-flips-enough-small-bias"><span class="math display"><mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">\[
+<p><span id="eq-sol-flips-enough-small-bias"><span class="math display">\[
 \begin{aligned}
 {{\operatorname{err}_{{p^{\otimes n}}, {q^{\otimes n}}}}\mathopen{}\left(\Psi\right)\mathclose{}}
 &amp;\le 2 \text{e}^{-n\Delta^2 / 2} &amp;&amp; \text{(add the two probabilities)} \\
 &amp;\le 2 \text{e}^{-{\ln\mathopen{}\left(2 / \delta\right)\mathclose{}}} &amp;&amp; \text{(} n\Delta^2 / 2 \ge {\ln\mathopen{}\left(2 / \delta\right)\mathclose{}} \text{)} \\
 &amp;= \delta. &amp;&amp; \text{(simplify)}
 \end{aligned}
-\tag{29}\]</mark></span></span></p>
+\tag{29}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1987,11 +2007,11 @@ n
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p>Let <span class="math inline">\(p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}\)</span> be the mass function of a coin that is biased toward heads, which is <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span>. The difference <span class="math inline">\(\Delta\)</span> is a positive number, at most <span class="math inline">\(\tfrac{1}{4}\)</span>. Let <span class="math inline">\(\delta\)</span> be in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>, and let <span class="math inline">\(n^*\)</span> be the least number of flips for which some <a href="#def-two-distribution-test">test between</a> <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span> has <a href="#def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span>. For a fixed <span class="math inline">\(\delta\)</span>, the number <span class="math inline">\(n^*\)</span> is between two multiples of <span class="math inline">\(1 / \Delta^2\)</span>, up to rounding:</p>
-<p><span id="eq-flips-small-bias"><span class="math display"><mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">\[
+<p><span id="eq-flips-small-bias"><span class="math display">\[
 \frac{3 (1 - \delta)^2}{4} \cdot\frac{1}{\Delta^2}
 \le n^* \le
 {\mathopen{}\left\lceil 2 {\ln\mathopen{}\left(\frac{2}{\delta}\right)\mathclose{}} \cdot\frac{1}{\Delta^2}\right\rceil\mathclose{}}.
-\tag{30}\]</mark></span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2009,7 +2029,7 @@ n
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The left <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> follows from <a href="#cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a>, as <a href="#exr-flips-needed-small-bias" class="quarto-xref"><mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">Exercise&nbsp;3</mark></a> shows. The right inequality follows from <a href="#exr-flips-enough-small-bias" class="quarto-xref"><mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">Exercise&nbsp;4</mark></a><mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">,</mark> because the <a href="#def-two-distribution-test">test</a> there has <a href="#def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> at that number of flips.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The left <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> follows from <a href="#cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a>, as <a href="#exr-flips-needed-small-bias" class="quarto-xref">Exercise&nbsp;3</a> shows. The right inequality follows from <a href="#exr-flips-enough-small-bias" class="quarto-xref">Exercise&nbsp;4</a>, because the <a href="#def-two-distribution-test">test</a> there has <a href="#def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> at that number of flips.</p>
 </div>
 </div>
 </div>
@@ -2024,7 +2044,7 @@ n
 <p><span class="theorem-title"><strong>Example 11 (A coin with 55 heads in 100)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two numbers -->
 <p>One coin is fair, and another lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.55\)</span>, so <span class="math inline">\(\Delta= 0.05\)</span> and <span class="math inline">\(1/\Delta^2 = 400\)</span>. Suppose that the <a href="#def-total-testing-error">total error</a> must be at most <span class="math inline">\(\delta= 0.1\)</span>. <a href="#cor-flips-small-bias" class="quarto-xref">Corollary&nbsp;2</a> puts the number of flips needed between</p>
-<p><span id="eq-exm-flips-small-bias"><span class="math display"><mark class="preview-text-changed" style="background-color: #fff3cd; color: inherit; padding: 1px 2px; border-radius: 2px;">\[\frac{3 \cdot 0.9^2}{4} \cdot 400 = 243 \quad \text{and} \quad {\mathopen{}\left\lceil 2 \ln 20 \cdot 400\right\rceil\mathclose{}} = 2397. \tag{31}\]</mark></span></span></p>
+<p><span id="eq-exm-flips-small-bias"><span class="math display">\[\frac{3 \cdot 0.9^2}{4} \cdot 400 = 243 \quad \text{and} \quad {\mathopen{}\left\lceil 2 \ln 20 \cdot 400\right\rceil\mathclose{}} = 2397. \tag{31}\]</span></span></p>
 <p>If <span class="math inline">\(\Delta\)</span> is half as large, both numbers are about four times as large.</p>
 </div>
 </div>
@@ -3312,8 +3332,8 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./fano-inequality.html" class="pagination-link" aria-label="Fano's inequality">
-        <span class="nav-page-text">Fano’s inequality</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./f-divergences.html" class="pagination-link" aria-label="f-divergences">
+        <span class="nav-page-text">f-divergences</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
