@@ -98,6 +98,10 @@
      "title": "Testing between two distributions"
     },
     {
+     "page": "f-divergences",
+     "title": "f-divergences"
+    },
+    {
      "page": "fano-inequality",
      "title": "Fano's inequality"
     },
@@ -124,6 +128,10 @@
     {
      "page": "pac-bayes-bounds",
      "title": "PAC-Bayes bounds and adaptive data analysis"
+    },
+    {
+     "page": "concentration-inequalities",
+     "title": "Concentration inequalities"
     },
     {
      "page": "differential-privacy",
@@ -444,6 +452,136 @@
    "title": "Noisy-channel coding theorem",
    "external": false,
    "position": 9
+  },
+  {
+   "id": "ids/concentration-inequalities#cor-bernstein",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "cor-bernstein",
+   "kind": "cor",
+   "title": "Bernstein's inequality: a small variance gives a smaller upper bound",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "ids/concentration-inequalities#cor-pinsker-hoeffding",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "cor-pinsker-hoeffding",
+   "kind": "cor",
+   "title": "Pinsker's inequality gives Hoeffding's lemma",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "cor-sub-exponential-mean",
+   "kind": "cor",
+   "title": "A sample mean of sub-exponential observations is close to the true mean",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "cor-sub-gaussian-mean",
+   "kind": "cor",
+   "title": "A sample mean of sub-Gaussian observations is close to the true mean",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/concentration-inequalities#def-sub-exponential",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "def-sub-exponential",
+   "kind": "def",
+   "title": "Sub-exponential random variable",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/concentration-inequalities#def-sub-gaussian",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "def-sub-gaussian",
+   "kind": "def",
+   "title": "Sub-Gaussian random variable",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/concentration-inequalities#def-variance-proxy",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "def-variance-proxy",
+   "kind": "def",
+   "title": "Variance proxy",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/concentration-inequalities#thm-bounded-variance-proxy",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "thm-bounded-variance-proxy",
+   "kind": "thm",
+   "title": "A variable with bounded values is sub-Gaussian",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "thm-small-variance-sub-exponential",
+   "kind": "thm",
+   "title": "A bounded variable is sub-exponential with a parameter that uses its variance",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "thm-sub-exponential-tail",
+   "kind": "thm",
+   "title": "Large deviations of a sub-exponential variable have small probability",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "thm-sub-gaussian-tail",
+   "kind": "thm",
+   "title": "Large deviations of a sub-Gaussian variable have small probability",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "thm-variance-proxy-divergence",
+   "kind": "thm",
+   "title": "A variance proxy limits how far a mean can move for a given divergence",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/concentration-inequalities#thm-variance-proxy-sum",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "thm-variance-proxy-sum",
+   "kind": "thm",
+   "title": "Variance proxies of independent variables add",
+   "external": false,
+   "position": 4
   },
   {
    "id": "ids/constrained-lower-bounds#cor-private-messages",
@@ -1084,6 +1222,116 @@
    "title": "Singleton bound",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "ids/f-divergences#def-channel-output-mass-function",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "def-channel-output-mass-function",
+   "kind": "def",
+   "title": "Output mass function of a channel",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/f-divergences#def-chi-squared-divergence",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "def-chi-squared-divergence",
+   "kind": "def",
+   "title": "Chi-squared divergence",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/f-divergences#def-divergence-generator",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "def-divergence-generator",
+   "kind": "def",
+   "title": "Divergence generator",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/f-divergences#def-f-divergence",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "def-f-divergence",
+   "kind": "def",
+   "title": "f-divergence",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/f-divergences#def-hellinger-distance",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "def-hellinger-distance",
+   "kind": "def",
+   "title": "Hellinger distance",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/f-divergences#lem-jensen-divergence-generator",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "lem-jensen-divergence-generator",
+   "kind": "lem",
+   "title": "Jensen's inequality: a divergence generator at a weighted average is at most the weighted average of its values",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/f-divergences#lem-positive-second-derivative",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "lem-positive-second-derivative",
+   "kind": "lem",
+   "title": "A function with a positive second derivative is strictly convex on the positive numbers",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/f-divergences#thm-f-divergence-data-processing",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "thm-f-divergence-data-processing",
+   "kind": "thm",
+   "title": "Data processing inequality: sending two distributions through one channel does not increase an f-divergence",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/f-divergences#thm-f-divergence-generators",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "thm-f-divergence-generators",
+   "kind": "thm",
+   "title": "Five distances and divergences are f-divergences",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/f-divergences#thm-f-divergence-nonnegative",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "thm-f-divergence-nonnegative",
+   "kind": "thm",
+   "title": "An f-divergence is never negative",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/f-divergences#thm-f-divergence-same-ratio",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "thm-f-divergence-same-ratio",
+   "kind": "thm",
+   "title": "Merging outcomes with equal ratios keeps every f-divergence",
+   "external": false,
+   "position": 10
   },
   {
    "id": "ids/fano-inequality#cor-fano-sample-size",
@@ -2483,7 +2731,7 @@
    "kind": "cor",
    "title": "Contraction coefficients multiply when channels follow each other",
    "external": false,
-   "position": 3
+   "position": 2
   },
   {
    "id": "ids/strong-data-processing#cor-information-contraction",
@@ -2493,7 +2741,7 @@
    "kind": "cor",
    "title": "A noisy copy of the data keeps at most a fraction of the information about a parameter",
    "external": false,
-   "position": 8
+   "position": 7
   },
   {
    "id": "ids/strong-data-processing#cor-noisy-sample-size",
@@ -2503,17 +2751,7 @@
    "kind": "cor",
    "title": "Noisy observations increase the necessary sample size",
    "external": false,
-   "position": 9
-  },
-  {
-   "id": "ids/strong-data-processing#def-channel-output",
-   "site": "ids",
-   "page": "strong-data-processing",
-   "div": "def-channel-output",
-   "kind": "def",
-   "title": "Mass function of a channel output",
-   "external": false,
-   "position": 0
+   "position": 8
   },
   {
    "id": "ids/strong-data-processing#def-contraction-coefficient",
@@ -2523,7 +2761,7 @@
    "kind": "def",
    "title": "Contraction coefficient",
    "external": false,
-   "position": 1
+   "position": 0
   },
   {
    "id": "ids/strong-data-processing#def-excess-divergence",
@@ -2533,7 +2771,7 @@
    "kind": "def",
    "title": "Excess of one mass function over a multiple of another",
    "external": false,
-   "position": 4
+   "position": 3
   },
   {
    "id": "ids/strong-data-processing#lem-divergence-from-excess",
@@ -2543,7 +2781,7 @@
    "kind": "lem",
    "title": "The Kullback--Leibler divergence is an integral of the excesses",
    "external": false,
-   "position": 6
+   "position": 5
   },
   {
    "id": "ids/strong-data-processing#lem-excess-contraction",
@@ -2553,7 +2791,7 @@
    "kind": "lem",
    "title": "A channel multiplies every excess by at most its contraction coefficient",
    "external": false,
-   "position": 5
+   "position": 4
   },
   {
    "id": "ids/strong-data-processing#thm-binary-noise-contraction",
@@ -2563,7 +2801,7 @@
    "kind": "thm",
    "title": "Binary noise multiplies the divergence by at most the square of the contraction coefficient",
    "external": false,
-   "position": 10
+   "position": 9
   },
   {
    "id": "ids/strong-data-processing#thm-kl-contraction",
@@ -2573,7 +2811,7 @@
    "kind": "thm",
    "title": "A channel multiplies the Kullback--Leibler divergence by at most its contraction coefficient",
    "external": false,
-   "position": 7
+   "position": 6
   },
   {
    "id": "ids/strong-data-processing#thm-tv-contraction",
@@ -2583,7 +2821,7 @@
    "kind": "thm",
    "title": "A channel multiplies the total variation distance by at most its contraction coefficient",
    "external": false,
-   "position": 2
+   "position": 1
   },
   {
    "id": "ids/testing-two-distributions#cor-flips-small-bias",
@@ -3196,6 +3434,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound"
   },
   {
+   "id": "mds/algebra-convexity#def-strictly-convex",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-strictly-convex",
+   "kind": "def",
+   "title": "strictly convex",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex"
+  },
+  {
    "id": "mds/algebra-convexity#def-supremum",
    "site": "mds",
    "page": "algebra-convexity",
@@ -3254,6 +3502,16 @@
    "title": "natural log",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-infinite-sum",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-infinite-sum",
+   "kind": "def",
+   "title": "infinite sum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum"
   },
   {
    "id": "mds/algebra-polynomials#def-polynomial",
@@ -3736,6 +3994,16 @@
    "url": "https://morrison-lab.github.io/pds/independence.html#def-indpt"
   },
   {
+   "id": "pds/independence#thm-indpt-functions",
+   "site": "pds",
+   "page": "independence",
+   "div": "thm-indpt-functions",
+   "kind": "thm",
+   "title": "indpt functions",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/independence.html#thm-indpt-functions"
+  },
+  {
    "id": "pds/joint-conditional#def-cond-distribution",
    "site": "pds",
    "page": "joint-conditional",
@@ -4136,6 +4404,16 @@
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-sum-indpt"
   },
   {
+   "id": "pds/variance-covariance#def-deviation",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-deviation",
+   "kind": "def",
+   "title": "deviation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation"
+  },
+  {
    "id": "pds/variance-covariance#def-variance",
    "site": "pds",
    "page": "variance-covariance",
@@ -4194,6 +4472,16 @@
    "title": "prior",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior"
+  },
+  {
+   "id": "sds/categorical-tests#def-case",
+   "site": "sds",
+   "page": "categorical-tests",
+   "div": "def-case",
+   "kind": "def",
+   "title": "case",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-case"
   },
   {
    "id": "sds/estimation#def-bias",
@@ -5214,6 +5502,302 @@
   [
    "ids/channel-capacity#thm-channel-coding",
    "ids/channel-capacity#def-maximal-probability-of-error"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "ids/concentration-inequalities#cor-sub-exponential-mean"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "ids/concentration-inequalities#def-sub-exponential"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/concentration-inequalities#cor-pinsker-hoeffding",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#cor-pinsker-hoeffding",
+   "ids/concentration-inequalities#thm-variance-proxy-divergence"
+  ],
+  [
+   "ids/concentration-inequalities#cor-pinsker-hoeffding",
+   "ids/testing-two-distributions#thm-pinsker"
+  ],
+  [
+   "ids/concentration-inequalities#cor-pinsker-hoeffding",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "ids/concentration-inequalities#def-sub-exponential"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "ids/concentration-inequalities#thm-sub-exponential-tail"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "mds/algebra-basics#def-minimum"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "ids/concentration-inequalities#thm-variance-proxy-sum"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/concentration-inequalities#def-sub-exponential",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#def-sub-exponential",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/concentration-inequalities#def-sub-gaussian",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#def-sub-gaussian",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#def-sub-gaussian",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/concentration-inequalities#def-variance-proxy",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#def-variance-proxy",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/concentration-inequalities#thm-bounded-variance-proxy",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#thm-bounded-variance-proxy",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-bounded-variance-proxy",
+   "pds/limit-theorems#lem-hoeffding"
+  ],
+  [
+   "ids/concentration-inequalities#thm-bounded-variance-proxy",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "ids/concentration-inequalities#def-sub-exponential"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "ids/concentration-inequalities#def-sub-exponential"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "pds/limit-theorems#thm-markov"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "pds/variance-covariance#def-deviation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "ids/pac-bayes-bounds#thm-change-of-distribution"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "mds/algebra-sums#def-proportional"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-sum",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-sum",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-sum",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-sum",
+   "pds/independence#thm-indpt-functions"
   ],
   [
    "ids/constrained-lower-bounds#cor-private-messages",
@@ -6798,6 +7382,258 @@
   [
    "ids/error-correcting-codes#thm-singleton-bound",
    "ids/error-correcting-codes#def-hamming-distance"
+  ],
+  [
+   "ids/f-divergences#def-channel-output-mass-function",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/f-divergences#def-channel-output-mass-function",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#def-channel-output-mass-function",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#def-chi-squared-divergence",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/f-divergences#def-chi-squared-divergence",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#def-chi-squared-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#def-divergence-generator",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "ids/f-divergences#def-f-divergence",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#def-f-divergence",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/f-divergences#def-f-divergence",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/f-divergences#def-f-divergence",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/f-divergences#def-f-divergence",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#def-f-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#def-hellinger-distance",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#lem-jensen-divergence-generator",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#lem-jensen-divergence-generator",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "ids/f-divergences#lem-jensen-divergence-generator",
+   "mds/algebra-convexity#thm-jensen"
+  ],
+  [
+   "ids/f-divergences#lem-positive-second-derivative",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "ids/f-divergences#lem-positive-second-derivative",
+   "mds/algebra-convexity#def-strictly-convex"
+  ],
+  [
+   "ids/f-divergences#lem-positive-second-derivative",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "ids/f-divergences#lem-positive-second-derivative",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "ids/f-divergences#lem-positive-second-derivative",
+   "vcods/optimization-optimality#thm-taylor-1d"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "ids/f-divergences#def-channel-output-mass-function"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "ids/f-divergences#def-f-divergence"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "ids/f-divergences#lem-jensen-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "ids/f-divergences#def-chi-squared-divergence"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "ids/f-divergences#def-f-divergence"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "ids/f-divergences#def-hellinger-distance"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "ids/f-divergences#lem-positive-second-derivative"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "lads/linear-algebra-inner-products#thm-triangle-inequality"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/entropy#thm-kl-divergence-discrete"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/entropy#thm-tv-distance-half-sum"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "sds/categorical-tests#def-case"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "ids/f-divergences#def-f-divergence"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "ids/f-divergences#lem-jensen-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-same-ratio",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-same-ratio",
+   "ids/f-divergences#def-f-divergence"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-same-ratio",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-same-ratio",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-same-ratio",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-same-ratio",
+   "pds/random-variables#def-pmf"
   ],
   [
    "ids/fano-inequality#cor-fano-sample-size",
@@ -10814,26 +11650,6 @@
   [
    "ids/strong-data-processing#cor-noisy-sample-size",
    "sds/exploratory-descriptive#def-sample"
-  ],
-  [
-   "ids/strong-data-processing#def-channel-output",
-   "ids/channel-capacity#def-channel"
-  ],
-  [
-   "ids/strong-data-processing#def-channel-output",
-   "pds/loss-risk#def-input"
-  ],
-  [
-   "ids/strong-data-processing#def-channel-output",
-   "pds/notation#def-random"
-  ],
-  [
-   "ids/strong-data-processing#def-channel-output",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "ids/strong-data-processing#def-channel-output",
-   "pds/random-variables#def-pmf"
   ],
   [
    "ids/strong-data-processing#def-contraction-coefficient",

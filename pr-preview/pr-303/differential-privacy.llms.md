@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:27:13 (PST)
+Last modified: 2026-12-24 19:19:50 (PST)
 
 A published number can reveal something about one person in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). [Differential privacy](#def-differential-privacy) requires that the published output has nearly the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) when one person’s reply changes. So an output that depends on the sample must be partly [random](https://morrison-lab.github.io/pds/notation.html#def-random). For the two [mechanisms](#def-mechanism) on this page, more privacy gives a less accurate result. Privacy also gives an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the outputs for two similar samples, and on the [information](mutual-information.llms.md#def-mutual-information) that the output contains about the sample. So a [test](testing-two-distributions.llms.md#def-two-distribution-test) that uses private replies needs more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so divergences are in [nats](entropy.llms.md#def-nat).
 
@@ -352,6 +352,34 @@ A published number can reveal something about one person in the [sample](https:/
 > - [Randomized response](#def-randomized-response) attains this [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound). The [test](testing-two-distributions.llms.md#def-two-distribution-test) says that the student smokes when the report is yes. It is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/4$ for a smoker and for a nonsmoker, so the total error is $1/4 + 1/4 = 0.5$.
 >
 > A person who ignores the output and always says yes has total error $1$.
+>
+> Randomized response attains the lower bound for every $\varepsilon$, because its test is wrong with probability $1 / (1 + \text{e}^{\varepsilon})$ for each kind of student. [Figure 2](#fig-private-testing) shows this least total error.
+>
+> Show code
+>
+> ``` downlit
+> # least total error of a test of one private output
+> privacy_levels <- seq(0, 6, by = 0.02)
+> least_total_error <- function(privacy) 2 / (1 + exp(privacy))
+> old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+> plot(
+>   x = privacy_levels,
+>   y = least_total_error(privacy_levels),
+>   type = "l",
+>   lwd = 2,
+>   col = "#0072B2",
+>   ylim = c(0, 1),
+>   xlab = "Privacy parameter",
+>   ylab = "Least total error"
+> )
+> # the example's survey, with two coin flips per person
+> points(x = log(3), y = least_total_error(log(3)), pch = 19, col = "#0072B2")
+> par(old_par)
+> ```
+>
+> [![](differential-privacy_files/figure-html/private-testing-1.svg)](differential-privacy_files/figure-html/private-testing-1.svg "Figure 2: Least total error of a test that learns about one student, over every differentially private mechanism with the given parameter. The dot marks the privacy parameter {\ln\mathopen{}\left(3\right)\mathclose{}}.")
+>
+> Figure 2: Least [total error of a test](testing-two-distributions.llms.md#def-total-testing-error) that learns about one student, over every [differentially private](#def-differential-privacy) [mechanism](#def-mechanism) with the given parameter. The dot marks the privacy parameter ${\ln\mathopen{}\left(3\right)\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -403,6 +431,45 @@ A published number can reveal something about one person in the [sample](https:/
 > \tag{26}$$
 >
 > Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is about $1.10$, and the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in [Equation 21](#eq-private-divergence) is ${\ln\mathopen{}\left(3\right)\mathclose{}}^2 \approx 1.21$.
+>
+> [Figure 3](#fig-private-divergence) compares the two for other privacy parameters.
+>
+> Show code
+>
+> ``` downlit
+> # sum of the two divergences between reports, and its upper bound
+> privacy_levels <- seq(0, 4, by = 0.02)
+> truth_gap <- (exp(privacy_levels) - 1) / (exp(privacy_levels) + 1)
+> divergence_colors <- c("#0072B2", "#D55E00")
+> old_par <- par(mar = c(6.5, 4, 1, 1), las = 1)
+> matplot(
+>   x = privacy_levels,
+>   y = cbind(2 * privacy_levels * truth_gap, privacy_levels^2),
+>   type = "l",
+>   lty = 1:2,
+>   lwd = 2,
+>   col = divergence_colors,
+>   xlab = "Privacy parameter",
+>   ylab = "Sum of the two divergences"
+> )
+> legend(
+>   "bottom",
+>   legend = c("randomized response", "upper bound"),
+>   col = divergence_colors,
+>   lty = 1:2,
+>   lwd = 2,
+>   horiz = TRUE,
+>   text.width = NA,
+>   bty = "n",
+>   inset = c(0, -0.4),
+>   xpd = TRUE
+> )
+> par(old_par)
+> ```
+>
+> [![](differential-privacy_files/figure-html/private-divergence-1.svg)](differential-privacy_files/figure-html/private-divergence-1.svg "Figure 3: Sum of the two divergences between the reports of a smoker and a nonsmoker in randomized response, and the upper bound in Theorem 7.")
+>
+> Figure 3: [Sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the reports of a smoker and a nonsmoker in [randomized response](#def-randomized-response), and the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in [Theorem 7](#thm-private-divergence).
 
 > **NOTE:**
 >
@@ -544,7 +611,72 @@ A published number can reveal something about one person in the [sample](https:/
 > - With $\varepsilon$-differentially private reports for $\varepsilon= 0.1$, [Equation 36](#eq-local-privacy-sample-size) says that at least $36{,}164$ people are necessary.
 > - For the same $\varepsilon$, [randomized response](#def-randomized-response) from $100{,}000$ people has total error about $0.43$.
 >
-> So strong privacy for each person can multiply the necessary number of people by more than one hundred.
+> So strong privacy for each person can multiply the necessary number of people by more than one hundred. [Figure 4](#fig-local-privacy-sample-size) shows the numbers of people for other privacy parameters. For parameters above about $1$, the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is smaller than the number of people that a test needs with true replies, so there it does not show how many extra people privacy requires.
+>
+> Show code
+>
+> ``` downlit
+> # people needed to tell a smoking rate of 0.2 from 0.25 with total error 0.5
+> privacy_levels <- seq(0.1, 3, by = 0.01)
+> report_yes <- function(privacy, rate) {
+>   (1 + (exp(privacy) - 1) * rate) / (1 + exp(privacy))
+> }
+> # by the normal approximation, each kind of error is 1/4
+> # if the threshold is this many standard deviations from both means
+> quarter <- qnorm(0.75)
+> people_needed <- function(low, high) {
+>   spread <- sqrt(low * (1 - low)) + sqrt(high * (1 - high))
+>   (quarter * spread / (high - low))^2
+> }
+> needed <- cbind(
+>   people_needed(
+>     low = report_yes(privacy_levels, 0.2),
+>     high = report_yes(privacy_levels, 0.25)
+>   ),
+>   1 / ((exp(privacy_levels) - 1)^2 * 0.05^2)
+> )
+> needed_colors <- c("#0072B2", "#D55E00", "black")
+> old_par <- par(mar = c(6.5, 6, 1, 1), las = 1)
+> matplot(
+>   x = privacy_levels,
+>   y = needed,
+>   type = "l",
+>   log = "y",
+>   lty = 1:2,
+>   lwd = 2,
+>   col = needed_colors[1:2],
+>   xlim = c(0, 3),
+>   ylim = c(10, 100000),
+>   yaxt = "n",
+>   xlab = "Privacy parameter",
+>   ylab = ""
+> )
+> people_ticks <- 10^(1:5)
+> axis(
+>   side = 2,
+>   at = people_ticks,
+>   labels = format(people_ticks, big.mark = ",", scientific = FALSE, trim = TRUE)
+> )
+> title(ylab = "Number of people", line = 4.5)
+> abline(h = people_needed(low = 0.2, high = 0.25), lty = 3, lwd = 2)
+> legend(
+>   "bottom",
+>   legend = c("randomized response", "lower bound", "true replies"),
+>   col = needed_colors,
+>   lty = 1:3,
+>   lwd = 2,
+>   horiz = TRUE,
+>   text.width = NA,
+>   bty = "n",
+>   inset = c(0, -0.38),
+>   xpd = TRUE
+> )
+> par(old_par)
+> ```
+>
+> [![](differential-privacy_files/figure-html/local-privacy-sample-size-1.svg)](differential-privacy_files/figure-html/local-privacy-sample-size-1.svg "Figure 4: Number of people for a test with total error 0.5 between populations where 20\% and 25\% of the people smoke. The numbers for randomized response and for true replies use a normal approximation. The lower bound is the one in Equation 36. It continues below the plot.")
+>
+> Figure 4: Number of people for a [test](testing-two-distributions.llms.md#def-two-distribution-test) with [total error](testing-two-distributions.llms.md#def-total-testing-error) $0.5$ between [populations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) where $20\%$ and $25\%$ of the people smoke. The numbers for [randomized response](#def-randomized-response) and for true replies use a [normal](https://morrison-lab.github.io/pds/distributions.html#def-gaussian) approximation. The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is the one in [Equation 36](#eq-local-privacy-sample-size). It continues below the plot.
 
 # 7 Sources and exercises
 
@@ -558,7 +690,55 @@ A published number can reveal something about one person in the [sample](https:/
 
 > **NOTE:**
 >
-> **Exercise 1 (A private output changes the odds by a bounded factor)**  
+> **Exercise 1 (A survey with one false report in ten)** In a survey, each person [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) reports the true reply with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$ and the opposite reply with probability $0.1$.
+>
+> For which number $\varepsilon$ is this survey [randomized response](#def-randomized-response)?
+
+> **NOTE:**
+>
+> *Solution 1*. [Exercise 1](#exr-true-nine-in-ten) describes [randomized response](#def-randomized-response) with $\varepsilon= {\ln\mathopen{}\left(9\right)\mathclose{}} \approx 2.20$. In [Equation 3](#eq-randomized-response), the true reply has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\text{e}^{\varepsilon} / (1 + \text{e}^{\varepsilon})$ and the opposite reply has probability $1 / (1 + \text{e}^{\varepsilon})$. The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two probabilities is $\text{e}^{\varepsilon}$. In this survey the ratio is $0.9 / 0.1 = 9$, so $\text{e}^{\varepsilon} = 9$.
+
+> **NOTE:**
+>
+> **Exercise 2 (The number behind the reports)** In the survey of [Exercise 1](#exr-true-nine-in-ten), $1000$ people give reports, and $260$ of the reports are yes.
+>
+> What is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Theorem 2](#thm-randomized-response-estimate) for the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of true replies that are yes?
+
+> **NOTE:**
+>
+> *Solution 2*. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is $0.2$. The [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of yes among the reports is $260 / 1000 = 0.26$, and $\text{e}^{\varepsilon} = 9$ by [Exercise 1](#exr-true-nine-in-ten). So [Equation 5](#eq-randomized-response-estimate) gives
+>
+> $$\frac{(1 + 9) \times 0.26 - 1}{9 - 1} = \frac{1.6}{8} = 0.2.
+> \tag{38}$$
+>
+> The estimate agrees with a direct count. If $200$ of the $1000$ true replies are yes, then about $0.9 \times 200 = 180$ of them are reported as yes, and about $0.1 \times 800 = 80$ of the others are too. These two numbers add to $260$.
+
+> **NOTE:**
+>
+> **Exercise 3 (Publishing a mean age)** A researcher has the ages of $1000$ people, and treats every age as a number from $0$ to $100$. The researcher publishes the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) age through the [Laplace mechanism](#def-laplace-mechanism) with $\varepsilon= 0.5$.
+>
+> What is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the number that the [mechanism](#def-mechanism) adds?
+
+> **NOTE:**
+>
+> *Solution 3*. The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is about $0.28$ years. One changed age moves the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) by at most $100 / 1000 = 0.1$, so the [global sensitivity](#def-global-sensitivity) is $0.1$. The added number has the [Laplace distribution](https://morrison-lab.github.io/pds/distributions.html#def-laplace) with scale $0.1 / 0.5 = 0.2$. Its standard deviation is $\sqrt{2}$ times the scale:
+>
+> $$\sqrt{2} \times 0.2 \approx 0.283.
+> \tag{39}$$
+
+> **NOTE:**
+>
+> **Exercise 4 (Ten private means of the same people)** The researcher of [Exercise 3](#exr-private-mean-age) wants to publish the [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of ten measurements on the same people, each measured on a scale from $0$ to $100$. Each mean goes through its own [Laplace mechanism](#def-laplace-mechanism), all with the same privacy parameter, and the ten added numbers are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). The researcher wants [Theorem 5](#thm-composition) to show that the ten outputs together are $0.5$-differentially private.
+>
+> What is the smallest [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) that the number added to each mean can have?
+
+> **NOTE:**
+>
+> *Solution 4*. The smallest [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is about $2.8$, ten times as large as for one [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean). We apply [Theorem 5](#thm-composition) nine times and add one output each time. So the privacy parameters of the ten outputs add, and each output can have a parameter of at most $0.5 / 10 = 0.05$. The [global sensitivity](#def-global-sensitivity) of each mean is $0.1$, as in [Exercise 3](#exr-private-mean-age). The scale of each added number is $0.1 / 0.05 = 2$, and its standard deviation is $2 \sqrt{2} \approx 2.83$.
+
+> **NOTE:**
+>
+> **Exercise 5 (A private output changes the odds by a bounded factor)**  
 >
 > A person knows that the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) is one of two [neighboring samples](#def-neighboring-samples) $s$ and $s'$, and gives them positive [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $w$ and $1 - w$. The person then sees the output $y$ of an $\varepsilon$-differentially private [mechanism](#def-mechanism) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) possible outputs.
 >
@@ -566,12 +746,12 @@ A published number can reveal something about one person in the [sample](https:/
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 5*.
 >
 > Let $p_s(y)$ and $p_{s'}(y)$ be the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the output $y$ for the two [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). The output $y$ is possible for one of the samples, so by [Lemma 1](#lem-private-values) it is possible for both. By [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes), the [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of $s$ after seeing $y$ are
 >
 > $$\frac{w \, p_s(y)}{(1 - w) \, p_{s'}(y)}.
-> \tag{38}$$
+> \tag{40}$$
 >
 > The odds before are $w / (1 - w)$. By [Lemma 1](#lem-private-values), the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_s(y) / p_{s'}(y)$ is at most $\text{e}^{\varepsilon}$ ([Duchi 2026](#ref-duchi2026information), proposition 8.1.6).
 

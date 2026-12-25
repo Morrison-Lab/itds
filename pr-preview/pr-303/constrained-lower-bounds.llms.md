@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:27:13 (PST)
+Last modified: 2026-12-24 19:19:50 (PST)
 
 Many studies do not see the full [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of each person. A long questionnaire is split, so that each person gets only a few of the questions. A sensor sends a short summary to save its battery. A person gives a [randomized response](differential-privacy.llms.md#def-randomized-response) in place of the true reply. In each case the investigator sees one message from each person, and the message contains a limited amount of [information](mutual-information.llms.md#def-mutual-information). This page turns the largest possible amount of information into a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the error of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), and compares it with simple designs. With enough people and a small privacy parameter, these designs reach the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) up to a constant factor. It uses [Assouad’s method](assouad-method.llms.md#cor-assouad-neighbors). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so information and [divergences](https://morrison-lab.github.io/pds/entropy.html#def-divergence) are in [nats](entropy.llms.md#def-nat).
 
@@ -162,7 +162,7 @@ Many studies do not see the full [data](https://morrison-lab.github.io/sds/model
 >
 > When every person sends the full [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) have [worst-case mean squared error](minimax-lower-bounds.llms.md#def-worst-case-mse) $k/ (4 n)$. That error grows in proportion to the number of entries. With enough people, the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Equation 8](#eq-message-lower-bound) is its first number, which grows with the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the number of entries, because a message has a limited amount of [information](mutual-information.llms.md#def-mutual-information) and the $k$ entries divide it among them.
 >
-> The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) does not depend on how the people choose their messages. No function of the replies gives messages that do better than the bound.
+> The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) does not depend on how the people choose their messages. The bound still holds if every message is a clever summary of all the replies of one person.
 
 # 2 Short messages
 
@@ -376,13 +376,13 @@ Many studies do not see the full [data](https://morrison-lab.github.io/sds/model
 
 > **NOTE:**
 >
-> **Exercise 2 (Better messages for more questions)** The investigators in [Exercise 1](#exr-more-questions) want to add more and more questions without more people. They may choose any messages with $b$ [bits](entropy.llms.md#def-bit) in place of the split questionnaire.
+> **Exercise 2 (Better messages for more questions)** A survey has $n$ people and $k$ questions. Each person sends a message with $b$ [bits](entropy.llms.md#def-bit), and the investigators may choose what the message says. They want to add more and more questions without more people.
 >
 > Can they keep the [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) for each question below $1 / 256$ for every number of questions?
 
 > **NOTE:**
 >
-> *Solution 2*. No, the error for each question reaches $1 / 256$ when there are enough questions. Let $n$ be the number of people and $k$ the number of questions. We divide [Equation 13](#eq-short-messages) by $k$. The error for each question is at least the smaller of $k/ (316 nb)$ and $1 / 256$. The first number grows with $k$, and it reaches $1 / 256$ at $k= 316 nb/ 256$. For more questions than that, the [worst-case mean squared error](minimax-lower-bounds.llms.md#def-worst-case-mse) for each question is at least $1 / 256$. Other messages can change the constant $316$, but they cannot stop this growth.
+> *Solution 2*. No, the error for each question reaches $1 / 256$ when there are enough questions. We divide [Equation 13](#eq-short-messages) by $k$. The error for each question is at least the smaller of $k/ (316 nb)$ and $1 / 256$. The first number grows with $k$, and it reaches $1 / 256$ at $k= 316 nb/ 256$. For more questions than that, the [worst-case mean squared error](minimax-lower-bounds.llms.md#def-worst-case-mse) for each question is at least $1 / 256$. Other messages can change the constant $316$, but they cannot stop this growth.
 
 > **NOTE:**
 >
@@ -396,7 +396,7 @@ Many studies do not see the full [data](https://morrison-lab.github.io/sds/model
 
 > **NOTE:**
 >
-> **Exercise 4 (The cost of stronger privacy for randomized response)** The investigators in [Exercise 3](#exr-private-factor) use [randomized response](differential-privacy.llms.md#def-randomized-response) with one question for each person.
+> **Exercise 4 (The cost of stronger privacy for randomized response)** A survey uses [randomized response](differential-privacy.llms.md#def-randomized-response) with one question for each person. The investigators change the privacy parameter from $1$ to $0.1$, as in [Exercise 3](#exr-private-factor).
 >
 > By what factor does the number of people grow if they keep the error in [Equation 15](#eq-private-messages-estimator) the same?
 

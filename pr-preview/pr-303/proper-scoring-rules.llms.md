@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:27:13 (PST)
+Last modified: 2026-12-24 19:19:50 (PST)
 
 A weather forecaster says that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of rain is $0.7$, and it rains. A score says how good such a [forecast](#def-probability-forecast) was. A [proper scoring rule](#def-proper-scoring-rule) gives the best average score to a forecaster who reports the true probabilities. For the [logarithmic score](#def-logarithmic-score), the average score of a wrong forecast is larger than the best average score by a [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). With extra knowledge, the best average score is smaller by a [mutual information](mutual-information.llms.md#def-mutual-information). The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score is a sum of parts, and one part is zero exactly when the forecast is [calibrated](#def-calibrated-forecast). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 
@@ -238,14 +238,63 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 
 > **NOTE:**
 >
-> **Example 8 (An exaggerated forecast of a coin toss)**  
->
-> Suppose that $Y$ is $1$ or $2$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ each, and that a [forecast](#def-probability-forecast) has ${q\mathopen{}\left(1\right)\mathclose{}} = 0.9$ and ${q\mathopen{}\left(2\right)\mathclose{}} = 0.1$.
+> **Example 8 (An exaggerated forecast of a coin toss)** Suppose that $Y$ is $1$ or $2$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ each, and that a [forecast](#def-probability-forecast) has ${q\mathopen{}\left(1\right)\mathclose{}} = 0.9$ and ${q\mathopen{}\left(2\right)\mathclose{}} = 0.1$.
 >
 > - Its excess [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) is $0.4^2 + 0.4^2 = 0.32$.
 > - Its excess expected [logarithmic score](#def-logarithmic-score) is $0.5 {\ln\mathopen{}\left(0.5 / 0.9\right)\mathclose{}} + 0.5 {\ln\mathopen{}\left(0.5 / 0.1\right)\mathclose{}} \approx 0.511$.
 >
-> The first number is at most the second, as [Corollary 1](#cor-brier-logarithmic) says.
+> The first number is at most the second, as [Corollary 1](#cor-brier-logarithmic) says. [Figure 2](#fig-brier-logarithmic) compares these two numbers for every [forecast](#def-probability-forecast) of this coin, where the value $1$ is heads.
+>
+> Show code
+>
+> ``` downlit
+> # excess expected scores of each forecast of a fair coin
+> excess_scores <- function(forecast) {
+>   cbind(
+>     logarithmic = -0.5 * log(4 * forecast * (1 - forecast)),
+>     brier = 2 * (forecast - 0.5)^2
+>   )
+> }
+> coin_forecast <- seq(0.001, 0.999, by = 0.001)
+> excess_colors <- c("#D55E00", "#0072B2")
+> old_par <- par(mar = c(6.5, 4, 1, 1), las = 1)
+> matplot(
+>   x = coin_forecast,
+>   y = excess_scores(coin_forecast),
+>   type = "l",
+>   lty = 1:2,
+>   lwd = 2,
+>   col = excess_colors,
+>   xlim = c(0, 1),
+>   ylim = c(0, 1),
+>   xlab = "Forecast probability of heads",
+>   ylab = "Excess expected score"
+> )
+> # the forecast 0.9 of the example
+> points(
+>   x = c(0.9, 0.9),
+>   y = excess_scores(0.9),
+>   pch = 19,
+>   col = excess_colors
+> )
+> legend(
+>   "bottom",
+>   legend = c("logarithmic score", "Brier score"),
+>   col = excess_colors,
+>   lty = 1:2,
+>   lwd = 2,
+>   horiz = TRUE,
+>   text.width = NA,
+>   bty = "n",
+>   inset = c(0, -0.4),
+>   xpd = TRUE
+> )
+> par(old_par)
+> ```
+>
+> [![](proper-scoring-rules_files/figure-html/brier-logarithmic-1.svg)](proper-scoring-rules_files/figure-html/brier-logarithmic-1.svg "Figure 2: Excess expected logarithmic score and Brier score of each forecast of a fair coin. The dots show the forecast that gives heads the probability 0.9. The solid curve continues above the plot.")
+>
+> Figure 2: Excess [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) and [Brier score](#def-brier-score) of each [forecast](#def-probability-forecast) of a fair coin. The dots show the forecast that gives heads the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$. The solid curve continues above the plot.
 
 # 3 The effect of extra information
 
@@ -346,6 +395,53 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 > - Suppose that a third forecaster says ${q\mathopen{}\left(1\right)\mathclose{}} = 0.9$ for a woman or girl and ${q\mathopen{}\left(1\right)\mathclose{}} = 0.1$ for a man or boy. Of the people with the forecast $0.9$, the proportion who survived is $0.732$. So the third forecast is not calibrated.
 >
 > A [calibrated forecast](#def-calibrated-forecast) can still be of little use: the first forecast is the same for everyone.
+>
+> [Figure 3](#fig-calibrated-forecast) shows all three forecasts. A [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is on the diagonal line if the [forecast](#def-probability-forecast) is equal to the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) who survived.
+>
+> Show code
+>
+> ``` downlit
+> # forecast and proportion who survived, for each group with one forecast
+> survived <- apply(Titanic, c("Sex", "Survived"), sum)
+> proportion_by_sex <- survived[, "Yes"] / rowSums(survived)
+> proportion_overall <- sum(survived[, "Yes"]) / sum(survived)
+> calibration_points <- data.frame(
+>   forecast = c(proportion_overall, proportion_by_sex, 0.1, 0.9),
+>   proportion = c(proportion_overall, proportion_by_sex, proportion_by_sex),
+>   forecaster = c(1, 2, 2, 3, 3)
+> )
+> forecaster_colors <- c("black", "#0072B2", "#D55E00")
+> forecaster_shapes <- c(15, 19, 17)
+> old_par <- par(mar = c(6.5, 4, 1, 1), las = 1, pty = "s")
+> plot(
+>   x = calibration_points$forecast,
+>   y = calibration_points$proportion,
+>   pch = forecaster_shapes[calibration_points$forecaster],
+>   col = forecaster_colors[calibration_points$forecaster],
+>   cex = 1.4,
+>   xlim = c(0, 1),
+>   ylim = c(0, 1),
+>   xlab = "Forecast probability of survival",
+>   ylab = "Proportion who survived"
+> )
+> abline(a = 0, b = 1, lty = 3, lwd = 2)
+> legend(
+>   "bottom",
+>   legend = c("same for everyone", "by sex", "exaggerated"),
+>   col = forecaster_colors,
+>   pch = forecaster_shapes,
+>   horiz = TRUE,
+>   text.width = NA,
+>   bty = "n",
+>   inset = c(0, -0.3),
+>   xpd = TRUE
+> )
+> par(old_par)
+> ```
+>
+> [![](proper-scoring-rules_files/figure-html/calibrated-forecast-1.svg)](proper-scoring-rules_files/figure-html/calibrated-forecast-1.svg "Figure 3: Proportion who survived the Titanic among the people with each forecast probability, for three forecasters. The marks of a calibrated forecast are on the dotted diagonal line.")
+>
+> Figure 3: [Proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) who survived the Titanic among the people with each [forecast](#def-probability-forecast) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), for three forecasters. The marks of a [calibrated forecast](#def-calibrated-forecast) are on the dotted diagonal line.
 
 > **NOTE:**
 >
@@ -501,14 +597,48 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 
 > **NOTE:**
 >
-> **Example 14 (The mean estimated calibration error depends on the number of groups)**  
->
-> Suppose that $n= 1000$ people satisfy the assumptions of [Theorem 7](#thm-calibration-plug-in).
+> **Example 14 (The mean estimated calibration error depends on the number of groups)** Suppose that $n= 1000$ people satisfy the assumptions of [Theorem 7](#thm-calibration-plug-in).
 >
 > - Suppose that there are ten groups of $100$, with the [forecasts](#def-probability-forecast) $0.05, 0.15, \ldots, 0.95$. Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [calibration error](#def-calibration-error) is $0.00335$.
 > - Suppose that each person is a group of one, and that the forecasts are evenly spaced from $0.0005$ to $0.9995$. Then the mean of the estimated calibration error is $0.333$.
 >
-> The true calibration error is zero for both sets of forecasts. So an estimated calibration error is hard to interpret unless each forecast is shared by many people.
+> The true calibration error is zero for both sets of forecasts. So an estimated calibration error is hard to interpret unless each forecast is shared by many people. [Figure 4](#fig-calibration-plug-in) shows the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for other numbers of groups.
+>
+> Show code
+>
+> ``` downlit
+> # mean estimated calibration error of calibrated forecasts for 1000 people,
+> # in equal groups whose forecasts are evenly spaced between 0 and 1
+> n_people <- 1000
+> n_groups <- c(1, 2, 4, 5, 8, 10, 20, 25, 40, 50, 100, 125, 200, 250, 500, 1000)
+> mean_estimate <- vapply(
+>   n_groups,
+>   function(groups) {
+>     group_forecast <- (seq_len(groups) - 0.5) / groups
+>     2 / n_people * sum(group_forecast * (1 - group_forecast))
+>   },
+>   numeric(1)
+> )
+> old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+> plot(
+>   x = n_groups,
+>   y = mean_estimate,
+>   log = "x",
+>   xaxt = "n",
+>   pch = 19,
+>   col = "#0072B2",
+>   ylim = c(0, 0.35),
+>   xlab = "Number of groups",
+>   ylab = "Mean estimated calibration error"
+> )
+> axis(side = 1, at = c(1, 10, 100, 1000))
+> abline(h = 0, lty = 2, lwd = 2)
+> par(old_par)
+> ```
+>
+> [![](proper-scoring-rules_files/figure-html/calibration-plug-in-1.svg)](proper-scoring-rules_files/figure-html/calibration-plug-in-1.svg "Figure 4: Mean of the estimated calibration error for the Brier score of a calibrated forecast for 1000 people. The people are in equal groups, and the forecasts of the groups are evenly spaced between 0 and 1. The dashed line marks the true calibration error, which is zero.")
+>
+> Figure 4: [Mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [calibration error](#def-calibration-error) for the [Brier score](#def-brier-score) of a [calibrated forecast](#def-calibrated-forecast) for $1000$ people. The people are in equal groups, and the [forecasts](#def-probability-forecast) of the groups are evenly spaced between $0$ and $1$. The dashed line marks the true calibration error, which is zero.
 
 # 6 Sources and exercises
 
@@ -522,35 +652,112 @@ A weather forecaster says that the [probability](https://morrison-lab.github.io/
 
 > **NOTE:**
 >
-> **Exercise 1 (The spherical score is proper)** The spherical score of a [forecast](#def-probability-forecast) $q$ for the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $y$ is
+> **Exercise 1 (The excess expected score of a wrong forecast of rain)** Rain comes with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$. A forecaster says $0.4$.
+>
+> How much larger is the forecaster’s [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) than the smallest possible one, in [nats](entropy.llms.md#def-nat)?
+
+> **NOTE:**
+>
+> *Solution 1*. The forecaster’s score is larger by about $0.0915$ [nats](entropy.llms.md#def-nat). Let $p$ give rain the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$, and let $q$ give it the probability $0.4$. By [Theorem 2](#thm-logarithmic-excess), the smallest [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score belongs to $p$, and the difference is the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence)
+>
+> $$\begin{aligned}
+> {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+> &= 0.2 {\ln\mathopen{}\left(\frac{0.2}{0.4}\right)\mathclose{}} + 0.8 {\ln\mathopen{}\left(\frac{0.8}{0.6}\right)\mathclose{}} \\
+> &\approx -0.1386 + 0.2301 \\
+> &= 0.0915.
+> \end{aligned}
+> \tag{23}$$
+
+> **NOTE:**
+>
+> **Exercise 2 (The calibration error of a rain forecast)** A forecaster gives rain the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$ on $40\%$ of days, and it rains on $60\%$ of those days. On the other days the forecaster gives rain the probability $0.2$, and it rains on $30\%$ of those days.
+>
+> What is the [calibration error](#def-calibration-error) for the [Brier score](#def-brier-score) on a day [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice)?
+
+> **NOTE:**
+>
+> *Solution 2*. The [calibration error](#def-calibration-error) is $0.044$. By [Theorem 6](#thm-brier-decomposition) it is the average of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) differences between the [forecast](#def-probability-forecast) and the true [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). The two [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) “rain” and “no rain” have equal squared differences, which gives the factor $2$:
+>
+> $$\begin{aligned}
+> 2 \mathopen{}\left(0.4 \, (0.8 - 0.6)^2 + 0.6 \, (0.2 - 0.3)^2\right)\mathclose{}
+> &= 2 \, (0.016 + 0.006) \\
+> &= 0.044.
+> \end{aligned}
+> \tag{24}$$
+
+> **NOTE:**
+>
+> **Exercise 3 (The same forecast every day)** A second forecaster knows only how often it rains on all the days of [Exercise 2](#exr-rain-calibration-error) together, and gives rain that [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) every day.
+>
+> Which of the two forecasters has the smaller [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score)?
+
+> **NOTE:**
+>
+> *Solution 3*. The second forecaster has the smaller [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score), by $0.0008$. It rains with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.4 \times 0.6 + 0.6 \times 0.3 = 0.42$, so the second forecaster says $0.42$ every day. The expected score of that [forecast](#def-probability-forecast) is $2 \times 0.42 \times 0.58 = 0.4872$.
+>
+> By [Theorem 6](#thm-brier-decomposition), the expected score of the first forecaster is $0.4872$ minus the gain from telling the two kinds of days apart, plus the [calibration error](#def-calibration-error). The gain is
+>
+> $$2 \mathopen{}\left(0.4 \, (0.6 - 0.42)^2 + 0.6 \, (0.3 - 0.42)^2\right)\mathclose{} = 0.0432.
+> \tag{25}$$
+>
+> The calibration error is $0.044$ by [Exercise 2](#exr-rain-calibration-error). So the first forecaster has the expected score $0.4872 - 0.0432 + 0.044 = 0.488$.
+>
+> The first forecaster does know something about each day. But the calibration error is slightly larger than the gain. If the first forecaster said $0.6$ and $0.3$ instead, then the expected score would be $0.4872 - 0.0432 = 0.444$, the smallest of the three.
+
+> **NOTE:**
+>
+> **Exercise 4 (The sum of two proper scoring rules)** Let $L_1$ and $L_2$ be [proper scoring rules](#def-proper-scoring-rule) whose values are all finite, and let $L_1$ be [strictly proper](#def-strictly-proper).
+>
+> Show that the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) ${L\mathopen{}\left(q, y\right)\mathclose{}} = L_1(q, y) + L_2(q, y)$ is also [strictly proper](#def-strictly-proper).
+
+> **NOTE:**
+>
+> *Solution 4*.
+>
+> Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$, and let $q$ be a different mass function. The [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the sum of the expected losses. These expected losses are finite, because $Y$ has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values. In [Equation 26](#eq-sol-sum-of-scores), the first [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) holds because $L_2$ is [proper](#def-proper-scoring-rule), and the second one holds because $L_1$ is [strictly proper](#def-strictly-proper):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(p, Y\right)\mathclose{}}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[L_1(p, Y)\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[L_2(p, Y)\right]\mathclose{}} \\
+> &\le {\mathbb{E}\mathopen{}\left[L_1(p, Y)\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[L_2(q, Y)\right]\mathclose{}} \\
+> &< {\mathbb{E}\mathopen{}\left[L_1(q, Y)\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[L_2(q, Y)\right]\mathclose{}} \\
+> &= {\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(q, Y\right)\mathclose{}}\right]\mathclose{}}.
+> \end{aligned}
+> \tag{26}$$
+>
+> So only the true mass function has the smallest expected loss under $L$.
+
+> **NOTE:**
+>
+> **Exercise 5 (The spherical score is proper)** The spherical score of a [forecast](#def-probability-forecast) $q$ for the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $y$ is
 >
 > $${L\mathopen{}\left(q, y\right)\mathclose{}} = -\frac{{q\mathopen{}\left(y\right)\mathclose{}}}{\sqrt{\sum_{k=1}^{K} {q\mathopen{}\left(k\right)\mathclose{}}^2}}.
-> \tag{23}$$
+> \tag{27}$$
 >
 > Show that the spherical score is a [proper scoring rule](#def-proper-scoring-rule).
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 5*.
 >
 > Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$. The [Cauchy–Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz) says that
 >
 > $$\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}} {q\mathopen{}\left(k\right)\mathclose{}} \le \sqrt{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2} \, \sqrt{\sum_{k=1}^{K} {q\mathopen{}\left(k\right)\mathclose{}}^2}.
-> \tag{24}$$
+> \tag{28}$$
 >
 > We divide by the last [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) and change the sign:
 >
 > $${\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(q, Y\right)\mathclose{}}\right]\mathclose{}}
 > = -\frac{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}} {q\mathopen{}\left(k\right)\mathclose{}}}{\sqrt{\sum_{k=1}^{K} {q\mathopen{}\left(k\right)\mathclose{}}^2}}
 > \ge -\sqrt{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2}.
-> \tag{25}$$
+> \tag{29}$$
 >
 > The choice $q= p$ gives
 >
 > $${\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(p, Y\right)\mathclose{}}\right]\mathclose{}}
 > = -\frac{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2}{\sqrt{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2}}
 > = -\sqrt{\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2},
-> \tag{26}$$
+> \tag{30}$$
 >
 > so no [forecast](#def-probability-forecast) has a smaller [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) than $p$ ([Duchi 2026](#ref-duchi2026information), example 14.2.4).
 
