@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:06:48 (PST)
+Last modified: 2026-12-24 19:20:31 (PST)
 
 Flip a coin $100$ times. There are $2^{100}$ possible [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of heads and tails. If the coin is biased, almost all of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is on a tiny fraction of them. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of one flip tells us roughly how many are in this fraction, so it also tells us how many [bits](entropy.llms.md#def-bit) we need to store each flip of a long sequence. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page have base $2$, so entropies and [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) are in bits.
 
