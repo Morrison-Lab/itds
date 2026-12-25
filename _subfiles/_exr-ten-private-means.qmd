@@ -1,5 +1,5 @@
 :::{#exr-ten-private-means}
-#### The price of ten means
+#### Ten private means of the same people
 
 The researcher of @exr-private-mean-age wants to publish the [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of ten measurements on the same people,
 each measured on a scale from $0$ to $100$.

@@ -1,5 +1,5 @@
 :::{#exr-wrong-rain-forecast}
-#### The cost of a wrong forecast of rain
+#### The excess expected score of a wrong forecast of rain
 
 Rain comes with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$.
 A forecaster says $0.4$.
