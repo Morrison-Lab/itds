@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 21:47:00 (PST)
+Last modified: 2026-12-24 23:16:41 (PST)
 
 A forecaster sees [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) one at a time, and gives a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) before each one. Most of this page assumes nothing about how the outcomes arise. It only compares the forecaster with a set of [experts](#def-expert), and asks how much worse than the best expert it can do. For the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score), a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the experts does almost as well as the best of them, on every [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence). Only the [redundancy](#def-redundancy) lets one of the experts make the outcomes. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), except where another base is given.
 
@@ -444,9 +444,9 @@ A forecaster sees [outcomes](https://morrison-lab.github.io/pds/probability-basi
 > par(old_par)
 > ```
 >
-> [![](online-learning_files/figure-html/shtarkov-regret-1.svg)](online-learning_files/figure-html/shtarkov-regret-1.svg "Figure 2: The solid and dashed curves are the largest regret against all coins, for the add-one rule and for the forecaster of Theorem 5. The dotted curve is the logarithm of the approximation in Equation 30.")
+> [![](online-learning_files/figure-html/shtarkov-regret-1.svg)](online-learning_files/figure-html/shtarkov-regret-1.svg "Figure 2: The dashed and solid curves are the largest regret against all coins, for the add-one rule and for the forecaster of Theorem 5. The dotted curve is the logarithm of the approximation in Equation 30.")
 >
-> Figure 2: The solid and dashed curves are the largest [regret](#def-regret) against all coins, for the [add-one rule](#def-add-one-rule) and for the forecaster of [Theorem 5](#thm-shtarkov-regret). The dotted curve is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the approximation in [Equation 30](#eq-exm-shtarkov-regret-large).
+> Figure 2: The dashed and solid curves are the largest [regret](#def-regret) against all coins, for the [add-one rule](#def-add-one-rule) and for the forecaster of [Theorem 5](#thm-shtarkov-regret). The dotted curve is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the approximation in [Equation 30](#eq-exm-shtarkov-regret-large).
 
 > **NOTE:**
 >
@@ -548,9 +548,9 @@ A forecaster sees [outcomes](https://morrison-lab.github.io/pds/probability-basi
 
 > **NOTE:**
 >
-> - Duchi ([2026, secs. 19.2–19.5](#ref-duchi2026information)): [regret](online-learning.llms.md#def-regret), [redundancy](online-learning.llms.md#def-redundancy), and [mixtures](online-learning.llms.md#def-mixture-forecaster). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Duchi ([2026, secs. 19.2–19.5](#ref-duchi2026information)): [regret](online-learning.llms.md#def-regret), [redundancy](online-learning.llms.md#def-redundancy), and [mixtures](online-learning.llms.md#def-mixture-forecaster) for the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
 > - Cover and Thomas ([2006, secs. 13.1 and 13.2](#ref-cover2006elements)): the [redundancy](online-learning.llms.md#def-redundancy) of [codes](source-coding.llms.md#def-code), and a [mixture](online-learning.llms.md#def-mixture-forecaster) for binary [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
-> - Cesa-Bianchi and Lugosi ([2006](#ref-cesabianchi2006prediction)): a textbook on [forecasts](proper-scoring-rules.llms.md#def-probability-forecast) that use the advice of [experts](online-learning.llms.md#def-expert).
+> - Cesa-Bianchi and Lugosi ([2006](#ref-cesabianchi2006prediction)): [sequential forecasts](online-learning.llms.md#def-sequential-forecaster) with the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score).
 
 # References
 

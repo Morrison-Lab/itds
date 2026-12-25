@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 21:47:00 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 23:16:41 (PST)</p>
 </section><section id="welcome" class="slide level2 unnumbered"><h2>Welcome</h2>
 <p>Information theory quantifies uncertainty and information: how many <a href="./entropy.html#def-bit">bits</a> a message needs, how much one <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> tells us about another, and how fast data can cross a noisy channel. Data science uses its quantities directly: <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a> is the quantity that <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression">logistic regression</a> and neural networks minimize, <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> links the fit of a model to the data it describes, and <a href="./mutual-information.html#def-mutual-information">mutual information</a> drives the <a href="./mutual-information.html#def-information-gain">information gain</a> of decision trees.</p>
 <p>These notes gather the information theory that data science courses use. They are new.</p>
@@ -296,6 +296,8 @@
 </li>
 <li>
 <a href="./minimum-description-length.html">Minimum description length</a>: how to choose a model by counting the <a href="./entropy.html#def-bit">bits</a> that describe the model and the bits that describe the data under it</li>
+<li>
+<a href="./model-selection-divergence.html">Choosing between models by their divergence</a>: why a fitted model looks better on its own sample than on new data, and how AIC corrects this to compare models by their Kullback–Leibler divergence</li>
 <li>
 <a href="./channel-capacity.html">Channel capacity</a>: <a href="./channel-capacity.html#def-channel">discrete memoryless channels</a>, the <a href="./channel-capacity.html#def-channel-capacity">capacity</a> of the <a href="./channel-capacity.html#def-binary-symmetric-channel">binary symmetric channel</a> and the <a href="./channel-capacity.html#def-binary-erasure-channel">binary erasure channel</a>, and the noisy-channel coding theorem</li>
 <li>
@@ -337,6 +339,8 @@
 <li>
 <a href="./van-trees-inequality.html">Fisher information and the Van Trees inequality</a>: a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the average error of every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a>, from the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">expected information</a> in the data</li>
 <li>
+<a href="./experimental-design.html">Designing informative experiments</a>: how to choose an experiment by the information that it is expected to give, and how this choice leads to D-optimal designs for measurements with Gaussian noise</li>
+<li>
 <a href="./maximum-entropy.html">Maximum entropy and exponential families</a>: the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> with the largest <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> for a given <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a>, and its link to <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a>
 </li>
 <li>
@@ -348,6 +352,8 @@
 <li>
 <a href="./bounded-differences.html">Martingales and bounded differences</a>: how likely a function of a sample, such as the entropy of the sample fractions, is to be far from its mean</li>
 <li>
+<a href="./uniform-laws.html">Uniform laws and M-estimation</a>: how far a whole set of sample means can be from their true values at once, and what this says about an estimator that minimizes an average loss</li>
+<li>
 <a href="./differential-privacy.html">Differential privacy</a>: how to publish a result without revealing much about one person, and how many more <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> this needs</li>
 <li>
 <a href="./proper-scoring-rules.html">Proper scoring rules and calibration</a>: how to score a <a href="./proper-scoring-rules.html#def-probability-forecast">forecast</a> that is a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, and what the score shows about the forecaster’s information</li>
@@ -358,6 +364,8 @@
 <li>
 <a href="./online-learning.html">Online learning with the logarithmic loss</a>: how a <a href="./online-learning.html#def-mixture-forecaster">mixture</a> of forecasters does almost as well as the best of them on every sequence, why the least worst <a href="./online-learning.html#def-regret">regret</a> is the logarithm of the <a href="./online-learning.html#def-shtarkov-sum">Shtarkov sum</a>, and why the least average <a href="./online-learning.html#def-redundancy">redundancy</a> is a <a href="./mutual-information.html#def-mutual-information">mutual information</a>
 </li>
+<li>
+<a href="./exponential-weights.html">Exponential weights, and learning from a sample</a>: how <a href="./exponential-weights.html#def-exponential-weights">exponential weights</a> do almost as well as the best expert for every bounded loss, and why the average of <a href="./online-learning.html#def-sequential-forecaster">sequential forecasts</a> learns a distribution from a sample</li>
 <li>
 <a href="./feature-selection.html">Feature selection</a>: choosing <a href="https://morrison-lab.github.io/sds/model-validation.html#def-feature">features</a> by their <a href="./mutual-information.html#def-mutual-information">mutual information</a> with an outcome, and why its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> is too high</li>
 </ul></section><section id="where-to-read-about-the-planned-topics" class="slide level2 unnumbered"><h2>University courses on these topics</h2>
