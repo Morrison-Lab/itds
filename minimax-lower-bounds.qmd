@@ -151,6 +151,10 @@ and [Fano's inequality](fano-inequality.qmd). <!-- check-title-references: allow
 
 {{< include ids/_subfiles/_rem-minimax-source.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-minimax-lower-bounds.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

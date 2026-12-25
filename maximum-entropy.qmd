@@ -153,6 +153,10 @@ so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are 
 
 {{< include ids/_subfiles/_sol-exponential-maximum-entropy.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-maximum-entropy.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

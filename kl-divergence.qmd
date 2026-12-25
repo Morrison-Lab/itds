@@ -59,6 +59,10 @@ and shows that the model a [maximum likelihood estimate](https://morrison-lab.gi
 
 {{< include ids/_subfiles/_sol-flips-for-ten-bits.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-kl-divergence.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

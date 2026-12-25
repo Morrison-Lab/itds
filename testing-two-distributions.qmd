@@ -155,6 +155,10 @@ the more observations a [test](#def-two-distribution-test) needs to tell them ap
 
 {{< include ids/_subfiles/_rem-testing-two-distributions-source.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-testing-two-distributions.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

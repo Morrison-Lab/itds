@@ -1,0 +1,7 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [section 2.3.1]: the least error of a [test between two distributions](testing-two-distributions.qmd#def-two-distribution-test).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @cover2006elements [sections 11.7--11.9]: [tests](testing-two-distributions.qmd#def-two-distribution-test) from many [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+:::

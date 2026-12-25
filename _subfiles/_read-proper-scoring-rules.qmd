@@ -1,0 +1,7 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [chapters 14--15]: [proper scoring rules](proper-scoring-rules.qmd#def-proper-scoring-rule) and calibration.
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @gneiting2007strictly: [proper scoring rules](proper-scoring-rules.qmd#def-proper-scoring-rule) and their use in [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+:::

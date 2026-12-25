@@ -1,0 +1,8 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [section 14.4]: [exponential families](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family) and [maximum entropy distributions](maximum-entropy.qmd#def-maximum-entropy-distribution).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @cover2006elements [{sections 12.1 and 12.2}]: [maximum entropy distributions](maximum-entropy.qmd#def-maximum-entropy-distribution), with examples.
+- @mackay2003information [exercise 22.13]: an exercise on [maximum entropy distributions](maximum-entropy.qmd#def-maximum-entropy-distribution) and [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in [exponential families](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family), with warnings about some uses of the first.
+:::
