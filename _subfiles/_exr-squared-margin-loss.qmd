@@ -1,8 +1,0 @@
-:::{#exr-squared-margin-loss}
-#### The cost of the wrong sign under the squared loss
-
-Let $\marginlossf{\marginval} = \frac{1}{2} \powf{1 - \marginval}{2}$.
-
-Find the [cost of the wrong sign](#def-wrong-sign-cost).
-
-:::

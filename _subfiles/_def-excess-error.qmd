@@ -1,0 +1,17 @@
+:::{#def-excess-error}
+#### Excess error
+
+<!-- no-graph: the input is a function, so there is no axis for it -->
+
+Let the [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) $\Predvar$ have [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+and let the [label](https://morrison-lab.github.io/sds/classification.html#def-class) $\Outvar$ be $1$ or $-1$.
+Let $\popriskf{\predfn}$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [guess](fano-inequality.qmd#def-guess) of $\predfn$ is wrong:
+
+$$
+\popriskf{\predfn} \eqdef \Prf{\classrulef{\predfnf{\Predvar}} \ne \Outvar}.
+$$ {#eq-classification-error}
+
+Let $\leastrisk$ be the smallest such probability, over all [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the features.
+The **excess error** of $\predfn$ is the difference $\popriskf{\predfn} - \leastrisk$.
+
+:::

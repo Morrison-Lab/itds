@@ -3,7 +3,8 @@
 
 <!-- no-figure: the example is two numbers -->
 
-Let the [label](https://morrison-lab.github.io/sds/classification.html#def-class) be $1$ for a person on the Titanic who survived, and $-1$ for a person who died.
+Let the [label](https://morrison-lab.github.io/sds/classification.html#def-class) be $1$ for a person on the Titanic who survived,
+and $-1$ for a person who died.
 Take the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) of surviving in the person's group as the [prediction](#def-real-valued-prediction) [@dawson1995unusual]:
 
 - For women and girls, the [prediction](#def-real-valued-prediction) is $\lnf{344 / 126} \approx 1.004$.

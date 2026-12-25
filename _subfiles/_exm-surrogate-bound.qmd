@@ -11,6 +11,6 @@ $$
 \popriskf{\predfn} - \leastrisk \le \marginriskf{\predfn} - \leastmarginrisk.
 $$ {#eq-exm-surrogate-bound}
 
-The excess error is at most the excess hinge [risk](#def-margin-risk).
+The [excess error](#def-excess-error) is at most the excess hinge [risk](#def-margin-risk).
 
 :::

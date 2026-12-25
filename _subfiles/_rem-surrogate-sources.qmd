@@ -7,7 +7,8 @@ and they use the largest [convex function](https://morrison-lab.github.io/vcods/
 They also show that a [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [margin loss](#def-margin-loss) without a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $0$ is never [classification-calibrated](#def-classification-calibrated).
 This page follows section 16.1 of @duchi2026information.
 The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) $\leastmarginrisk$ is over all [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the features.
-If only some functions are allowed, such as the linear ones in [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression), @thm-surrogate-bound does not compare $\predfn$ with the best allowed function.
+If only some functions are allowed,
+such as the linear ones in [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression), @thm-surrogate-bound does not compare $\predfn$ with the best allowed function.
 @duchi2026information [section 16.6] calls this a well-known limitation.
 Section 14.3 there has a general form of @thm-conjugate-loss,
 and section 16.2 treats more than two [labels](https://morrison-lab.github.io/sds/classification.html#def-class).

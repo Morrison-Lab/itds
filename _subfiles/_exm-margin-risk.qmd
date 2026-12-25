@@ -13,7 +13,9 @@ Compare two choices of $\predfn$ under the logistic [margin loss](#def-margin-lo
 - The [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) of the two groups, from @exm-real-valued-prediction, have the margin risk $0.530$.
 
 All these predictions are [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds).
-By @exm-conjugate-loss, the first number is therefore the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the label, and the second is its [conditional entropy](entropy.qmd#def-conditional-entropy) given the sex.
-Their difference is the [mutual information](mutual-information.qmd#def-mutual-information), which is $0.0987$ [nats](entropy.qmd#def-nat).
+By @exm-conjugate-loss, the first number is therefore the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the label,
+and the second is its [conditional entropy](entropy.qmd#def-conditional-entropy) given the sex.
+Their difference is the [mutual information](mutual-information.qmd#def-mutual-information),
+which is $0.0987$ [nats](entropy.qmd#def-nat).
 
 :::

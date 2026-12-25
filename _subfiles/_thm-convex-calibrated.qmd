@@ -1,7 +1,8 @@
 :::{#thm-convex-calibrated}
 #### A convex margin loss is classification-calibrated exactly when it falls at zero
 
-Let $\marginloss$ be [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on), and let it be [differentiable at](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $0$.
+Let $\marginloss$ be [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on),
+and let it be [differentiable at](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $0$.
 Its [margin loss](#def-margin-loss) is [classification-calibrated](#def-classification-calibrated)
 [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $0$ is negative:
 
@@ -38,7 +39,7 @@ $$
 $$ {#eq-convex-calibrated-wrong}
 
 Now let $\probgap$ be positive.
-The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) in @eq-convex-calibrated-slope is then negative,
+The derivative in @eq-convex-calibrated-slope is then negative,
 so some small positive $\rawpred$ has a smaller value than $\marginlossf{0}$.
 The [cost of the wrong sign](#def-wrong-sign-cost) is therefore positive.
 
