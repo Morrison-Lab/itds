@@ -1,0 +1,16 @@
+:::{#exm-exponential-weights}
+#### Exponential weights of two experts
+
+<!-- no-figure: the example is two numbers -->
+
+Let two experts have [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) that add to $1$ and $3$ so far, and let $\learnrate = 0.5$.
+The [exponential weight](#def-exponential-weights) of the first expert is
+
+$$
+\frac{\e{-0.5}}{\e{-0.5} + \e{-1.5}} \approx 0.731.
+$$ {#eq-exm-exponential-weights}
+
+Take the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score) as the loss, and set $\learnrate$ to $1$.
+Then the exponential [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) are the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of a [mixture forecaster](#def-mixture-forecaster) in @thm-mixture-weights that starts with equal weights.
+
+:::

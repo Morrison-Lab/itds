@@ -1,0 +1,10 @@
+:::{#exm-online-to-batch}
+#### Learning a coin from one hundred candidates
+
+<!-- no-figure: the example is one number -->
+
+Let the experts be $100$ coins, and let one of them make $1000$ tosses.
+The averaged [forecast](proper-scoring-rules.qmd#def-probability-forecast) of @thm-online-to-batch has an [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of at most $\lnf{100} / 1000 \approx 0.0046$ [nats](entropy.qmd#def-nat) from the coin.
+[Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker) then says that the two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $1$ typically differ by less than $0.05$.
+
+:::

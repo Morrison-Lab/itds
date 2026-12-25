@@ -1,0 +1,40 @@
+:::{#thm-online-to-batch}
+#### The average of the sequential forecasts is close to the true distribution
+
+Let each expert give the same [forecast](proper-scoring-rules.qmd#def-probability-forecast) $\expertpmf{\expertidx}$ in every round.
+Let the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $\Outvar_1, \ldots, \Outvar_{\nobs}$ be [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) with the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\expertpmf{k}$ of one of the $\nexperts$ experts.
+Let $\forecast$ be the [mixture forecaster](#def-mixture-forecaster) with equal [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average),
+and average its forecasts over the rounds:
+
+$$
+\bar{\forecast}\paren{\outvar} \eqdef \frac{1}{\nobs} \sumto{\roundidx}{\nobs} \forecastf{\outvar \given \pastof{\Outvar}{\roundidx}}.
+$$ {#eq-online-to-batch-average}
+
+The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of this average from the true mass function is at most $\lnf{\nexperts} / \nobs$:
+
+$$
+\E{\kldivf{\expertpmf{k}}{\bar{\forecast}}} \le \frac{\lnf{\nexperts}}{\nobs}.
+$$ {#eq-online-to-batch}
+
+:::
+
+::: proof
+
+Minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on),
+so [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of an average by the average divergence:
+
+$$
+\kldivf{\expertpmf{k}}{\bar{\forecast}} \le \frac{1}{\nobs} \sumto{\roundidx}{\nobs} \kldivf{\expertpmf{k}}{\forecastf{\cdot \given \pastof{\Outvar}{\roundidx}}}.
+$$ {#eq-online-to-batch-jensen}
+
+The [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $\Outvar_{\roundidx}$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the past,
+so
+
+$$
+\E{\kldivf{\expertpmf{k}}{\forecastf{\cdot \given \pastof{\Outvar}{\roundidx}}}} = \E{\lnf{\frac{\expertpmff{k}{\Outvar_{\roundidx}}}{\forecastf{\Outvar_{\roundidx} \given \pastof{\Outvar}{\roundidx}}}}}.
+$$ {#eq-online-to-batch-round}
+
+By @thm-total-logarithmic-score, the sum of the right sides over the rounds is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [total](#thm-total-logarithmic-score) score of $\forecast$ minus that of expert $k$.
+This difference is at most the expected [regret](#def-regret), and so at most $\lnf{\nexperts}$ by @thm-mixture-regret.
+
+:::

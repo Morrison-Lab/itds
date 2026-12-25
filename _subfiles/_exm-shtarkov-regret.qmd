@@ -1,0 +1,67 @@
+:::{#exm-shtarkov-regret}
+#### The least worst regret against all coins
+
+For coins, the [Shtarkov sum](#def-shtarkov-sum) groups the [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) by their number $k$ of ones:
+
+$$
+\shtarkov{\nobs} = \sum_{k = 0}^{\nobs} \binomial{\nobs}{k} \powf{\frac{k}{\nobs}}{k} \powf{1 - \frac{k}{\nobs}}{\nobs - k}.
+$$ {#eq-exm-shtarkov-regret}
+
+For large $\nobs$, its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is close to $\frac{1}{2} \lnf{\nobs} + \frac{1}{2} \lnf{\frac{\circconst}{2}}$ [@duchi2026information, example 19.4.2].
+@fig-shtarkov-regret compares it with the largest [regret](#def-regret) of the [add-one rule](#exm-sequential-forecaster), which is $\lnf{\nobs + 1}$.
+The add-one rule pays about twice as much as necessary on its worst sequences, which hold only ones or only zeros.
+Both regrets grow slowly,
+so the regret per round goes to $0$.
+
+::: {#fig-shtarkov-regret fig-alt="Two increasing curves against the number of rounds from 1 to 272. The upper curve, for the add-one rule, reaches 5.6. The lower curve, for the least worst regret, reaches 3.1. A dotted curve for the approximation lies almost on the lower curve."}
+
+```{r}
+#| label: shtarkov-regret
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# worst regret against all coins, for the add-one rule and for the best forecaster
+shtarkov_sum <- function(rounds) {
+  ones <- 0:rounds
+  sum(dbinom(ones, size = rounds, prob = ones / rounds))
+}
+round_counts <- 1:272
+worst_regret <- cbind(
+  log(round_counts + 1),
+  log(vapply(round_counts, shtarkov_sum, numeric(1))),
+  log(round_counts) / 2 + log(pi / 2) / 2
+)
+line_colors <- c("#D55E00", "#0072B2", "black")
+line_types <- c(2, 1, 3)
+old_par <- par(mar = c(4, 4, 2.5, 1), las = 1)
+matplot(
+  x = round_counts,
+  y = worst_regret,
+  type = "l",
+  lty = line_types,
+  lwd = 2,
+  col = line_colors,
+  ylim = c(0, 6),
+  xlab = "Number of rounds",
+  ylab = "Worst regret (nats)"
+)
+legend(
+  "top",
+  legend = c("add-one rule", "best possible", "approximation"),
+  col = line_colors,
+  lty = line_types,
+  lwd = 2,
+  horiz = TRUE,
+  bty = "n",
+  inset = c(0, -0.14),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+The largest [regret](#def-regret) against all coins, for the [add-one rule](#exm-sequential-forecaster) and for the forecaster of @thm-shtarkov-regret.
+
+:::
+
+:::

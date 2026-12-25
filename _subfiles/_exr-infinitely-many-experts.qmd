@@ -1,0 +1,8 @@
+:::{#exr-infinitely-many-experts}
+#### An endless list of experts
+
+Let there be an expert for every [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $\expertidx$, and give it the [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) $\expertwtf{1}{\expertidx} = \frac{1}{\expertidx \paren{\expertidx + 1}}$.
+
+Show that the weights add to $1$, and [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) how much the [mixture forecaster](#def-mixture-forecaster) can lose to expert $\expertidx$.
+
+:::

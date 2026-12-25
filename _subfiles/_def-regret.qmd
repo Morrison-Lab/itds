@@ -1,0 +1,16 @@
+:::{#def-regret}
+#### Regret
+
+<!-- no-graph: the inputs are a forecaster and a sequence, so there is no axis for them -->
+
+Compare a [sequential forecaster](#def-sequential-forecaster) $\forecast$ with a set of other sequential forecasters $\expertpmf{\expertidx}$, which are called experts.
+Let the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $\vec{\outvar}$ have a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under at least one expert.
+The **regret** of $\forecast$ on this sequence is its [total](#thm-total-logarithmic-score) [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score) minus the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the experts' total [logarithmic scores](proper-scoring-rules.qmd#def-logarithmic-score):
+
+$$
+\regretf{\forecast}{\vec{\outvar}} \eqdef -\lnf{\forecastf{\vec{\outvar}}} - \inf_{\expertidx} \cb{-\lnf{\expertpmff{\expertidx}{\vec{\outvar}}}}
+$$ {#eq-regret}
+
+[@duchi2026information, equation 19.2.1].
+
+:::

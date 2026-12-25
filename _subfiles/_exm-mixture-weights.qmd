@@ -1,0 +1,55 @@
+:::{#exm-mixture-weights}
+#### The weights of the three geyser experts
+
+The [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) in @eq-mixture-weights-update are [posterior probabilities](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of the experts,
+as in [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes).
+By @thm-total-logarithmic-score, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the past under an expert is $\euler$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of minus its [total](#thm-total-logarithmic-score) [score](proper-scoring-rules.qmd#def-logarithmic-score).
+@fig-mixture-weights draws the weights of the experts in @exm-mixture-regret.
+The second and the third expert take turns in the lead for the first $101$ rounds.
+After round $119$, the weight of the third expert stays above $0.9$.
+
+::: {#fig-mixture-weights fig-alt="Three curves against the round from 1 to 272, all starting at one third. The curve of the expert that expects a change rises to 0.9 by round 30, swaps places several times with the curve of the expert that always says 0.65 until round 101, and stays above 0.9 after round 119. The other two curves end near 0."}
+
+```{r}
+#| label: mixture-weights
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# weight of each expert before every round, from the probabilities of the past
+log_past <- apply(rbind(0, log(expert_prob)), 2, cumsum)[seq_len(rounds), ]
+past <- exp(log_past - apply(log_past, 1, max))
+expert_weight <- past / rowSums(past)
+line_colors <- c("#D55E00", "#0072B2", "#009E73")
+line_types <- c(2, 4, 1)
+old_par <- par(mar = c(4, 4, 2.5, 1), las = 1)
+matplot(
+  x = seq_len(rounds),
+  y = expert_weight,
+  type = "l",
+  lty = line_types,
+  lwd = 2,
+  col = line_colors,
+  ylim = c(0, 1),
+  xlab = "Round",
+  ylab = "Weight"
+)
+legend(
+  "top",
+  legend = c("always 1/2", "always 0.65", "expects a change"),
+  col = line_colors,
+  lty = line_types,
+  lwd = 2,
+  horiz = TRUE,
+  bty = "n",
+  inset = c(0, -0.14),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+The [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of three experts that [forecast](proper-scoring-rules.qmd#def-probability-forecast) long and short eruptions of Old Faithful.
+
+:::
+
+:::

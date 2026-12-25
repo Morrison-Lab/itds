@@ -1,0 +1,15 @@
+:::{#exm-regret}
+#### Regret against three coins
+
+<!-- no-figure: the example compares three numbers -->
+
+Let the experts be three coins, which give $1$ the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$, $0.5$, and $0.8$ in every round.
+They give the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $1, 1, 0, 1$ the probabilities $0.0064$, $0.0625$, and $0.1024$.
+The third coin has the best [total](#thm-total-logarithmic-score) [score](proper-scoring-rules.qmd#def-logarithmic-score).
+The [regret](#def-regret) of the [add-one rule](#exm-sequential-forecaster) is
+
+$$
+\lnf{20} - \lnf{\frac{1}{0.1024}} \approx 3.00 - 2.28 = 0.72.
+$$ {#eq-exm-regret}
+
+:::

@@ -1,0 +1,8 @@
+:::{#exr-shtarkov-three-tosses}
+#### Three tosses of a coin
+
+Let the experts be all coins, and let $\nobs = 3$.
+
+Find the least worst [regret](#def-regret), and compare it with the worst regret of the [add-one rule](#exm-sequential-forecaster).
+
+:::

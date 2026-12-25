@@ -1,0 +1,164 @@
+---
+title: "Online learning with the logarithmic loss"
+home-summary: |
+  how a [mixture](online-learning.qmd#def-mixture-forecaster) of forecasters does almost as well as the best of them on every sequence,
+  and how the least possible [regret](online-learning.qmd#def-regret) is a [mutual information](mutual-information.qmd#def-mutual-information)
+format:
+  html: default
+  revealjs:
+    output-file: online-learning-slides.html
+  pdf:
+    output-file: online-learning-handout.pdf
+    number-sections: true
+  docx:
+    output-file: online-learning.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+A forecaster sees [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) one at a time, and gives a [forecast](proper-scoring-rules.qmd#def-probability-forecast) before each one.
+We assume nothing about how the outcomes arise.
+We only compare the forecaster with a set of experts,
+and ask
+how much worse than the best expert it can do.
+For the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score), a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the experts does almost as well as the best of them, on every [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence).
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), except where a base is written.
+
+# Forecasts one at a time {#sec-sequential-forecasts}
+
+<!-- No slidebreak here: the heading shares its slide with the def-sequential-forecaster div. -->
+
+{{< include ids/_subfiles/_def-sequential-forecaster.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-sequential-forecaster.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-total-logarithmic-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-total-logarithmic-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-regret.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-regret.qmd >}}
+
+# Mixtures of experts {#sec-mixture-forecasters}
+
+<!-- No slidebreak here: the heading shares its slide with the def-mixture-forecaster div. -->
+
+{{< include ids/_subfiles/_def-mixture-forecaster.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mixture-forecaster.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-mixture-regret.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mixture-regret.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-mixture-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mixture-weights.qmd >}}
+
+# The least possible regret {#sec-least-regret}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-laplace-regret div. -->
+
+{{< include ids/_subfiles/_thm-laplace-regret.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-laplace-regret.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-shtarkov-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-shtarkov-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-shtarkov-regret.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-shtarkov-regret.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-average-regret.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-average-regret.qmd >}}
+
+# Other losses, and learning from a sample {#sec-exponential-weights}
+
+<!-- No slidebreak here: the heading shares its slide with the def-exponential-weights div. -->
+
+{{< include ids/_subfiles/_def-exponential-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-exponential-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-exponential-weights-regret.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-exponential-weights-regret.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-online-to-batch.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-online-to-batch.qmd >}}
+
+# Sources and exercises {#sec-online-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-online-sources div. -->
+
+{{< include ids/_subfiles/_rem-online-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-infinitely-many-experts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-infinitely-many-experts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-shtarkov-three-tosses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-shtarkov-three-tosses.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

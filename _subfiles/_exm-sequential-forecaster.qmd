@@ -1,0 +1,15 @@
+:::{#exm-sequential-forecaster}
+#### The add-one rule
+
+<!-- no-figure: the example is four fractions -->
+
+Let each [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) be $0$ or $1$.
+After $k$ ones in $\roundidx - 1$ rounds, the add-one rule gives the next one the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\paren{k + 1} / \paren{\roundidx + 1}$.
+This rule is a [sequential forecaster](#def-sequential-forecaster).
+For the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $1, 1, 0, 1$, its four probabilities have the product
+
+$$
+\frac{1}{2} \cdot \frac{2}{3} \cdot \frac{1}{4} \cdot \frac{3}{5} = \frac{1}{20}.
+$$ {#eq-exm-sequential-forecaster}
+
+:::

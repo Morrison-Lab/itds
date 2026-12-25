@@ -1,0 +1,34 @@
+:::{#thm-shtarkov-regret}
+#### The least worst regret is the logarithm of the Shtarkov sum
+
+Let every [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) have a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under at least one expert.
+Consider the forecaster that makes the probability of each sequence [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its largest probability under an expert:
+
+$$
+\forecast^{*}\paren{\vec{\outvar}} = \frac{1}{\shtarkov{\nobs}} \sup_{\expertidx} \expertpmff{\expertidx}{\vec{\outvar}}.
+$$ {#eq-shtarkov-forecaster}
+
+Its [regret](#def-regret) is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [Shtarkov sum](#def-shtarkov-sum) on every sequence.
+Every other forecaster has a larger regret on some sequence:
+
+$$
+\inf_{\forecast} \max_{\vec{\outvar}} \regretf{\forecast}{\vec{\outvar}} = \lnf{\shtarkov{\nobs}}.
+$$ {#eq-shtarkov-regret}
+
+:::
+
+::: proof
+
+By @eq-regret, the [regret](#def-regret) of a forecaster $\forecast$ is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
+
+$$
+\regretf{\forecast}{\vec{\outvar}} = \lnf{\frac{\sup_{\expertidx} \expertpmff{\expertidx}{\vec{\outvar}}}{\forecastf{\vec{\outvar}}}} = \lnf{\shtarkov{\nobs}} + \lnf{\frac{\forecast^{*}\paren{\vec{\outvar}}}{\forecastf{\vec{\outvar}}}}.
+$$ {#eq-shtarkov-regret-ratio}
+
+For $\forecast = \forecast^{*}$, the last term is $0$.
+Let $\forecast$ be a different forecaster.
+The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of all [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) add to $1$ under both,
+so some sequence has $\forecastf{\vec{\outvar}} < \forecast^{*}\paren{\vec{\outvar}}$.
+On that sequence, the last term is positive.
+
+:::

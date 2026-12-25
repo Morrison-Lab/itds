@@ -81,6 +81,7 @@ website:
           - proper-scoring-rules.qmd
           - loss-functions-and-entropy.qmd
           - surrogate-losses.qmd
+          - online-learning.qmd
           - feature-selection.qmd
     right:
       - icon: github

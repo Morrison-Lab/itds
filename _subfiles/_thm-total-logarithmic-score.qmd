@@ -1,0 +1,18 @@
+:::{#thm-total-logarithmic-score}
+#### The total logarithmic score is the surprisal of the whole sequence
+
+Let $\forecast$ be a [sequential forecaster](#def-sequential-forecaster).
+The sum of its [logarithmic scores](proper-scoring-rules.qmd#def-logarithmic-score) over the rounds is the [surprisal](entropy.qmd#def-surprisal) of the whole [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence):
+
+$$
+\sumto{\roundidx}{\nobs} -\lnf{\forecastf{\outvar_{\roundidx} \given \pastof{\outvar}{\roundidx}}} = -\lnf{\forecastf{\vec{\outvar}}}.
+$$ {#eq-total-logarithmic-score}
+
+:::
+
+::: proof
+
+Take minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of @eq-sequential-forecaster.
+The logarithm of a product is the sum of the logarithms.
+
+:::

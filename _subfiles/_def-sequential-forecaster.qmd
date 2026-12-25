@@ -1,0 +1,16 @@
+:::{#def-sequential-forecaster}
+#### Sequential forecaster
+
+<!-- no-graph: the input is a sequence of outcomes, so there is no axis for it -->
+
+Let $\outvar_1, \ldots, \outvar_{\nobs}$ be a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) from the set $\set{1, \ldots, \nclasses}$.
+A **sequential forecaster** $\forecast$ gives a [forecast](proper-scoring-rules.qmd#def-probability-forecast) of each outcome
+after it sees the earlier ones.
+Let $\pastof{\outvar}{\roundidx}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the outcomes before round $\roundidx$, and let $\forecastf{\outvar_{\roundidx} \given \pastof{\outvar}{\roundidx}}$ denote the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the forecaster gave to the outcome of round $\roundidx$.
+The product of these probabilities is the probability of the whole sequence $\vec{\outvar}$:
+
+$$
+\forecastf{\vec{\outvar}} \eqdef \prodto{\roundidx}{\nobs} \forecastf{\outvar_{\roundidx} \given \pastof{\outvar}{\roundidx}}.
+$$ {#eq-sequential-forecaster}
+
+:::

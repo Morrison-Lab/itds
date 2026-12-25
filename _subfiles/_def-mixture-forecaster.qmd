@@ -1,0 +1,13 @@
+:::{#def-mixture-forecaster}
+#### Mixture forecaster
+
+<!-- no-graph: the input is a sequence of outcomes, so there is no axis for it -->
+
+Let $\expertpmf{1}, \ldots, \expertpmf{\nexperts}$ be [sequential forecasters](#def-sequential-forecaster), and let $\expertwtf{1}{1}, \ldots, \expertwtf{1}{\nexperts}$ be positive [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) with the sum $1$.
+The **mixture forecaster** gives each [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the experts give it:
+
+$$
+\forecastf{\vec{\outvar}} \eqdef \sumto{\expertidx}{\nexperts} \expertwtf{1}{\expertidx} \expertpmff{\expertidx}{\vec{\outvar}}.
+$$ {#eq-mixture-forecaster}
+
+:::

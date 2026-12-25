@@ -1,0 +1,13 @@
+:::{#def-shtarkov-sum}
+#### Shtarkov sum
+
+<!-- no-graph: @fig-shtarkov-regret draws the logarithm of this sum for coins -->
+
+Let $\expertpmf{\expertidx}$ be a set of experts for [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of $\nobs$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) from $\set{1, \ldots, \nclasses}$.
+The **Shtarkov sum** of the experts adds the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each sequence, over all sequences:
+
+$$
+\shtarkov{\nobs} \eqdef \sum_{\vec{\outvar}} \sup_{\expertidx} \expertpmff{\expertidx}{\vec{\outvar}}.
+$$ {#eq-shtarkov-sum}
+
+:::

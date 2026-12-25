@@ -1,0 +1,30 @@
+:::{#thm-average-regret}
+#### The least average regret is a mutual information
+
+Choose an expert $J$ [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) with the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) $\expertwtf{1}{1}, \ldots, \expertwtf{1}{\nexperts}$,
+and then let the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $\vec{\Outvar}$ have the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) $\expertpmf{J}$.
+Let $\forecast$ be the [mixture forecaster](#def-mixture-forecaster) with these weights.
+Every forecaster $r$ has an [average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) extra score over the chosen expert of at least the [mutual information](mutual-information.qmd#def-mutual-information) of $J$ and $\vec{\Outvar}$:
+
+$$
+\E{\lnf{\frac{\expertpmff{J}{\vec{\Outvar}}}{r\paren{\vec{\Outvar}}}}} = \mutinfof{J}{\vec{\Outvar}} + \kldivf{\forecast}{r}.
+$$ {#eq-average-regret}
+
+Only the mixture forecaster attains it.
+
+:::
+
+::: proof
+
+Split the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) at the [mixture forecaster](#def-mixture-forecaster):
+
+$$
+\E{\lnf{\frac{\expertpmff{J}{\vec{\Outvar}}}{r\paren{\vec{\Outvar}}}}} = \E{\lnf{\frac{\expertpmff{J}{\vec{\Outvar}}}{\forecastf{\vec{\Outvar}}}}} + \E{\lnf{\frac{\forecastf{\vec{\Outvar}}}{r\paren{\vec{\Outvar}}}}}.
+$$ {#eq-average-regret-split}
+
+The [marginal distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) of $\vec{\Outvar}$ is $\forecast$.
+So the first term is the [mutual information](mutual-information.qmd#thm-mutual-information-kl),
+and the second is the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{\forecast}{r}$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) [is never negative](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative), and it is $0$ only for $r = \forecast$.
+
+:::

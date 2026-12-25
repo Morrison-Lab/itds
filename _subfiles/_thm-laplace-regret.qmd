@@ -1,0 +1,37 @@
+:::{#thm-laplace-regret}
+#### The add-one rule has a small regret against every coin
+
+Let the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) be $0$ or $1$,
+and let the experts be all the coins:
+the coin $\prob \in \sb{0, 1}$ gives $1$ the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\prob$ in every round.
+On every [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence), the [regret](#def-regret) of the [add-one rule](#exm-sequential-forecaster) is at most the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of $\nobs + 1$:
+
+$$
+\regretf{\forecast}{\vec{\outvar}} \le \lnf{\nobs + 1}.
+$$ {#eq-laplace-regret}
+
+:::
+
+::: proof
+
+Let the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) have $k$ ones.
+The [numerators](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) that the add-one rule uses for the ones are $1, 2, \ldots, k$,
+and those for the zeros are $1, 2, \ldots, \nobs - k$.
+The [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) are $2, 3, \ldots, \nobs + 1$,
+so
+
+$$
+\forecastf{\vec{\outvar}} = \frac{\factorial{k} \factorial{\paren{\nobs - k}}}{\factorial{\paren{\nobs + 1}}} = \frac{1}{\paren{\nobs + 1} \binomial{\nobs}{k}}.
+$$ {#eq-laplace-regret-probability}
+
+The coin $\prob$ gives [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\prob^k \paren{1 - \prob}^{\nobs - k}$ to each of the $\binomial{\nobs}{k}$ sequences with $k$ ones.
+Together they have at most the probability $1$,
+so
+
+$$
+\prob^k \paren{1 - \prob}^{\nobs - k} \le \frac{1}{\binomial{\nobs}{k}} = \paren{\nobs + 1} \forecastf{\vec{\outvar}}.
+$$ {#eq-laplace-regret-coin}
+
+Take [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), and then the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) over $\prob$.
+
+:::
