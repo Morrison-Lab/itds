@@ -4,7 +4,7 @@
 <!-- no-figure: the example compares two numbers -->
 
 Wolf threw a die $20{,}000$ times.
-The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [fractions of the six faces](testing-two-distributions.qmd#exm-wolf-die) is $1.785$ [nats](entropy.qmd#def-nat).
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [fractions of the six faces](maximum-entropy.qmd#exm-wolf-die) is $1.785$ [nats](entropy.qmd#def-nat).
 By @cor-entropy-concentration with the right side equal to $0.05$,
 an entropy from $20{,}000$ throws is within
 
@@ -16,8 +16,9 @@ of its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectatio
 
 This number does not use the number of faces or their probabilities.
 It is large for a die.
-In simulations with the fractions of Wolf's die as the probabilities,
-$95\%$ of the entropies were within $0.0016$ of their mean.
+We simulated $10{,}000$ sets of $20{,}000$ throws,
+with the fractions of Wolf's die as the probabilities.
+Of the $10{,}000$ entropies, $95\%$ were within $0.0016$ of their mean.
 The [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is more useful
 when we do not know how many values the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can take.
 

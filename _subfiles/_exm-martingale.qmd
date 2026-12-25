@@ -10,7 +10,8 @@ Let $\martingale{\iobs}$ be the winnings after $\iobs$ flips,
 with $\martingale{0} = 0$.
 
 Given the earlier flips,
-the stake is a constant and the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\randsign{\iobs}$ is $0$.
+the stake is a constant,
+and the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\randsign{\iobs}$ is $0$.
 So the winnings are a [martingale](#def-martingale) for every way to choose the stakes.
 
 For example, let the first stake be $1$,
