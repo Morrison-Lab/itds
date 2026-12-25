@@ -1,0 +1,73 @@
+:::{#exm-hypercube-family}
+#### Three treatments, each with one of two success probabilities
+
+Each of three treatments works with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.6$.
+Every treatment is a block with one entry.
+The two values are $\param_{\compidx, 0} = 0.5$ and $\param_{\compidx, 1} = 0.6$,
+so every separation is $0.1$.
+The $2^3 = 8$ [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) are the corners of the cube in @fig-hypercube-family.
+The list $\bitlist = (0, 1, 1)$ gives the parameter $(0.5, 0.6, 0.6)$,
+and $\flipbit{\bitlist}{1} = (1, 1, 1)$ is the other end of an edge.
+
+::: {#fig-hypercube-family fig-alt="A cube with its eight corners labeled by lists of three zeros and ones.
+Four thick solid edges join the corners that differ only in the first entry, such as 011 and 111.
+The other eight edges are thin and dashed."}
+
+```{r}
+#| label: hypercube-family
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# the corners of a cube, drawn in two dimensions
+corners <- expand.grid(first = 0:1, second = 0:1, third = 0:1)
+across <- 2.4 * corners$first + 0.9 * corners$third
+up <- 1.6 * corners$second + 0.6 * corners$third
+old_par <- par(mar = c(0, 0, 2, 0))
+plot(
+  x = across,
+  y = up,
+  type = "n",
+  axes = FALSE,
+  ann = FALSE,
+  xlim = c(-0.5, 3.8),
+  ylim = c(-0.3, 2.5)
+)
+for (start in 1:8) {
+  for (end in 1:8) {
+    changed <- which(corners[start, ] != corners[end, ])
+    if (start < end && length(changed) == 1) {
+      in_first <- changed == 1
+      segments(
+        x0 = across[start],
+        y0 = up[start],
+        x1 = across[end],
+        y1 = up[end],
+        lwd = if (in_first) 4 else 1.5,
+        lty = if (in_first) 1 else 2,
+        col = if (in_first) "#0072B2" else "gray40"
+      )
+    }
+  }
+}
+points(x = across, y = up, pch = 21, bg = "white", cex = 5)
+text(x = across, y = up, labels = do.call(paste0, corners))
+legend(
+  x = "top",
+  inset = c(0, -0.08),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = c(4, 1.5),
+  lty = c(1, 2),
+  col = c("#0072B2", "gray40"),
+  legend = c("first entry changes", "another entry changes")
+)
+par(old_par)
+```
+
+The eight [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of a [hypercube family](#def-hypercube-family) with three [blocks](#def-hypercube-family).
+Each edge joins two lists that differ in one entry.
+:::
+
+:::

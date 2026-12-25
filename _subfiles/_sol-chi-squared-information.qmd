@@ -1,0 +1,29 @@
+:::{#sol-chi-squared-information}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- restated-ok: the exercise states the result -->
+
+Divide each term of the [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence) by $\change^2$:
+
+$$
+\frac{\chisqdivf{p_{\param + \change}}{p_{\param}}}{\change^2}
+= \sumto{x}{K} \frac{1}{p_{\param}(x)} \powf{\frac{p_{\param + \change}(x) - p_{\param}(x)}{\change}}{2}.
+$$ {#eq-sol-chi-squared-information}
+
+As $\change$ tends to zero,
+each fraction inside the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) tends to the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $p'_{\param}(x)$.
+The sum has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) terms,
+so it tends to
+
+$$
+\sumto{x}{K} \frac{p'_{\param}(x)^2}{p_{\param}(x)}
+= \sumto{x}{K} p_{\param}(x) \powf{\frac{p'_{\param}(x)}{p_{\param}(x)}}{2}.
+$$ {#eq-sol-chi-squared-information-limit}
+
+The fraction $p'_{\param}(x) / p_{\param}(x)$ is the derivative of $\lnf{p_{\param}(x)}$ with respect to $\param$,
+which is the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score).
+By the [information equality](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-information-equality),
+the mean of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) score is the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) $\einff{\param}$.
+
+:::

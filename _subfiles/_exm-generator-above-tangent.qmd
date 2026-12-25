@@ -1,0 +1,56 @@
+:::{#exm-generator-above-tangent}
+#### A tangent line of the chi-squared generator
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- s and t are positive numbers that a generator takes, and lambda is a weight between 0 and 1 -->
+
+Let $\divgenf{t} = \powf{t - 1}{2}$ and $r = 2$.
+Then $\divgenf{2} = 1$ and $\divgen'(2) = 2$.
+The [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at $2$ is $1 + 2 \devof{t}{2} = 2 t - 3$.
+The [generator](f-divergences.qmd#def-divergence-generator) minus this line is $\powf{t - 1}{2} - \paren{2 t - 3} = \powf{t - 2}{2}$,
+which is never negative.
+@fig-generator-above-tangent shows both.
+
+::: {#fig-generator-above-tangent}
+
+```{r}
+#| label: generator-above-tangent
+#| fig-alt: >-
+#|   A parabola with its lowest point at 0 when t is 1, for t from 0 to 3. A
+#|   dashed straight line with slope 2 touches it at the point where t is 2 and
+#|   the height is 1, and is below it everywhere else.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3.6
+# the squared difference and its tangent line at 2
+ratio <- seq(0, 3, by = 0.01)
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = ratio,
+  y = (ratio - 1)^2,
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(-3, 4),
+  xlab = "t",
+  ylab = "Value"
+)
+lines(x = ratio, y = 2 * ratio - 3, lwd = 2, lty = 2, col = "#D55E00")
+points(x = 2, y = 1, pch = 19)
+legend(
+  x = "bottomright",
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("generator", "tangent line at 2")
+)
+par(old_par)
+```
+
+The [divergence generator](f-divergences.qmd#def-divergence-generator) $\powf{t - 1}{2}$ and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at $2$.
+The line touches the curve at one [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) and is below it everywhere else.
+:::
+
+:::

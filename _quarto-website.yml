@@ -75,9 +75,11 @@ website:
           - f-divergences.qmd
           - fano-inequality.qmd
           - minimax-lower-bounds.qmd
+          - assouad-method.qmd
           - van-trees-inequality.qmd
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
+          - divergence-lower-bounds.qmd
           - concentration-inequalities.qmd
           - bounded-differences.qmd
           - differential-privacy.qmd
@@ -193,6 +195,12 @@ custom-callout:
     color: "#4E342E"  # dark cocoa
   remark:
     color: "#AD1457"  # dark magenta
+  # The "Read" box near the end of a topic page (itds#188), written by
+  # tools/reading_list.py; title, icon and color as in acc, mcs and lds.
+  reading:
+    title: "Read"
+    icon-symbol: "fa-book-open"
+    color: "#00695C"  # dark teal
 
 format:
   html:

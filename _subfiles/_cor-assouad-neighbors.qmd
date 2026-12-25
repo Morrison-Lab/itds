@@ -1,0 +1,64 @@
+:::{#cor-assouad-neighbors}
+#### It is enough to compare lists that differ in one entry
+
+Take a [hypercube family](#def-hypercube-family) with $\ncomp$ [blocks](#def-hypercube-family).
+For each block $\compidx$,
+the [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the two [average mass functions](#def-component-average) is at most the average distance between neighboring [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list):
+
+$$
+\tvdistf{\compmixpmf{\compidx}{0}}{\compmixpmf{\compidx}{1}}
+\le \frac{1}{2^{\ncomp}} \sumover{\bitlist} \tvdistf{\truepmf_{\bitlist}}{\truepmf_{\flipbit{\bitlist}{\compidx}}}.
+$$ {#eq-assouad-neighbors-distance}
+
+Suppose also that every block has the same separation $\change$.
+Let $\infobudget$ be the average, over the lists $\bitlist$ and the blocks $\compidx$, of the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{\truepmf_{\flipbit{\bitlist}{\compidx}}}{\truepmf_{\bitlist}}$ in [nats](entropy.qmd#def-nat).
+Then @thm-assouad-averages gives, for every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+
+$$
+\frac{1}{2^{\ncomp}} \sumover{\bitlist} \MSEat{\param_{\bitlist}}{\eparam}
+\ge \frac{\ncomp \change^2}{8} \paren{1 - \sqrt{\frac{\infobudget}{2}}}.
+$$ {#eq-assouad-neighbors}
+
+:::
+
+::: proof
+
+The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is [half the sum of the absolute differences](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum).
+A [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) $\bitlist$ with $\bitlist_{\compidx} = 0$ has the neighbor $\flipbit{\bitlist}{\compidx}$,
+and these neighbors are all the lists with entry $1$ at position $\compidx$.
+So
+
+$$
+\ba
+\tvdistf{\compmixpmf{\compidx}{0}}{\compmixpmf{\compidx}{1}}
+&= \frac{1}{2} \sumover{\outcome} \abs{\frac{1}{2^{\ncomp - 1}} \sumover{\bitlist : \bitlist_{\compidx} = 0} \paren{\truepmf_{\bitlist}(\outcome) - \truepmf_{\flipbit{\bitlist}{\compidx}}(\outcome)}} \\
+&\le \frac{1}{2^{\ncomp - 1}} \sumover{\bitlist : \bitlist_{\compidx} = 0} \frac{1}{2} \sumover{\outcome} \abs{\truepmf_{\bitlist}(\outcome) - \truepmf_{\flipbit{\bitlist}{\compidx}}(\outcome)} \\
+&= \frac{1}{2^{\ncomp - 1}} \sumover{\bitlist : \bitlist_{\compidx} = 0} \tvdistf{\truepmf_{\bitlist}}{\truepmf_{\flipbit{\bitlist}{\compidx}}}.
+\ea
+$$ {#eq-assouad-neighbors-proof}
+
+The last sum does not change
+if we take the lists with $\bitlist_{\compidx} = 1$ instead,
+because the [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) stays the same
+when its two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) change places.
+So it is half of the sum over all lists,
+which gives @eq-assouad-neighbors-distance.
+
+For the second claim,
+we average @eq-assouad-neighbors-distance over the [blocks](#def-hypercube-family):
+
+$$
+\ba
+\frac{1}{\ncomp} \sumto{\compidx}{\ncomp} \tvdistf{\compmixpmf{\compidx}{0}}{\compmixpmf{\compidx}{1}}
+&\le \frac{1}{\ncomp 2^{\ncomp}} \sumto{\compidx}{\ncomp} \sumover{\bitlist} \tvdistf{\truepmf_{\bitlist}}{\truepmf_{\flipbit{\bitlist}{\compidx}}} \\
+&\le \frac{1}{\ncomp 2^{\ncomp}} \sumto{\compidx}{\ncomp} \sumover{\bitlist} \sqrt{\tfrac{1}{2} \kldivf{\truepmf_{\flipbit{\bitlist}{\compidx}}}{\truepmf_{\bitlist}}} \\
+&\le \sqrt{\tfrac{1}{2} \infobudget}.
+\ea
+$$ {#eq-assouad-neighbors-root}
+
+The second step is [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker).
+The third step is [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen),
+because the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) is a [concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave).
+We insert this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) into @eq-assouad-averages with $\change_{\compidx} = \change$.
+
+:::

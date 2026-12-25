@@ -1,0 +1,23 @@
+# Fails when a committed file that a script writes from a data file is stale:
+# each topic page's Read box (_subfiles/_read-*.qmd) is written
+# from data/resources.yml by tools/reading_list.py (itds#188).
+# Fix: edit the YAML, then run `python3 tools/reading_list.py`.
+name: Check generated files
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-generated-files.yml@v3
+    with:
+      setup: python3 -m pip install pyyaml
+      command: python3 tools/reading_list.py

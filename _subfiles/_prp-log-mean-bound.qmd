@@ -1,0 +1,41 @@
+:::{#prp-log-mean-bound}
+#### For the Kullback--Leibler divergence, the lower bound with the logarithm of a mean is at least the lower bound from the convex conjugate
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Let $g$ be a function that gives a number to each outcome.
+[Another lower bound](pac-bayes-bounds.qmd#thm-change-of-distribution) on $\kldivf{p}{q}$ subtracts the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a mean from the mean of $g$ under $p$.
+It is at least the lower bound in @eq-f-divergence-variational for the [generator](f-divergences.qmd#def-divergence-generator) $\divgenf{t} = t \ln t$:
+
+$$
+\sumto{k}{K} p_k g(k) - \lnf{\sumto{k}{K} q_k \e{g(k)}}
+\ge \sumto{k}{K} p_k g(k) - \sumto{k}{K} q_k \e{g(k) - 1}.
+$$ {#eq-log-mean-bound}
+
+:::
+
+::: proof
+
+The function $- \ln t$ is a [divergence generator](f-divergences.qmd#def-divergence-generator),
+and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $\euler$ is $- 1 / \euler$.
+By @lem-generator-above-tangent with $r = \euler$, for every positive number $t$,
+
+$$
+\ba
+- \ln t
+&\ge - \lnf{\euler} - \frac{1}{\euler} \devof{t}{\euler} && \text{(tangent line at } \euler \text{)} \\
+&= - \frac{t}{\euler}. && \text{(cancel)}
+\ea
+$$ {#eq-log-mean-bound-tangent}
+
+Put $t = \sumto{k}{K} q_k \e{g(k)}$ in this [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality):
+
+$$
+- \lnf{\sumto{k}{K} q_k \e{g(k)}} \ge - \sumto{k}{K} q_k \e{g(k) - 1}.
+$$ {#eq-log-mean-bound-sum}
+
+Adding the mean of $g$ under $p$ to both sides gives @eq-log-mean-bound.
+
+:::

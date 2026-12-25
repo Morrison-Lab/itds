@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @murphy2022probabilistic [section 6.3]: [mutual information](mutual-information.qmd#def-mutual-information), and the use of [Fano's inequality](fano-inequality.qmd#thm-fano) to justify choosing variables by it.
+  A free copy is on [the author's book page](https://probml.github.io/pml-book/book1.html).
+:::

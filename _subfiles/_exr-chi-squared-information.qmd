@@ -1,0 +1,14 @@
+:::{#exr-chi-squared-information}
+#### Nearby parameter values
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p_{\param}$ be a [smooth family of mass functions](van-trees-inequality.qmd#def-smooth-family) on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
+and let $\param$ be a parameter value strictly inside this interval.
+Let $\einff{\param}$ be the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+The nearby value $\param + \change$ gives the [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence) $\chisqdivf{p_{\param + \change}}{p_{\param}}$.
+
+Show that this [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence), divided by $\change^2$, tends to $\einff{\param}$ as $\change$ tends to zero.
+
+:::

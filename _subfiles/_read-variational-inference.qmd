@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @mackay2003information [sections 33.1--33.5]: variational methods in physics and in Bayesian inference.
+- @blei2017variational: a review of variational inference for statisticians.
+:::

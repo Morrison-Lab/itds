@@ -1,0 +1,19 @@
+:::{#exm-curve-rate}
+#### An unknown curve needs more people than an unknown number
+
+<!-- no-figure: the example compares two powers -->
+
+For one unknown [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+[the minimax risk is between two multiples](minimax-lower-bounds.qmd#cor-coin-minimax-risk) of $1 / \nobs$.
+So $10$ times as many people divide these multiples by $10$.
+For a [Lipschitz](#def-lipschitz-function) curve,
+the error is between two multiples of $\nobs^{-2/3}$.
+There, $10$ times as many people divide these multiples only by $10^{2/3} \approx 4.6$.
+
+The block size in the proof of @thm-curve-rate grows with the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size.
+It is about $\powf{\nobs / \lipconst}{2/3}$,
+so for $\lipconst = 1$ it is $100$ people out of $1000$ and $10{,}000$ people out of $1{,}000{,}000$.
+A much smaller block has too few [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) to average,
+and in a much larger block the curve can change too much.
+
+:::
