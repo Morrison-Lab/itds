@@ -1,0 +1,43 @@
+:::{#lem-logistic-divergence}
+#### The divergence between two logistic outcomes is at most one eighth of the squared difference in log-odds
+
+Let $\lincomp_0$ and $\lincomp_1$ be [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers),
+and let $\sigmoidf{\lincomp} = \e{\lincomp} / (1 + \e{\lincomp})$ be the logistic function.
+Let $\truepmf_0$ and $\truepmf_1$ be the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a binary [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) that is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\sigmoidf{\lincomp_0}$ and with probability $\sigmoidf{\lincomp_1}$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between $\truepmf_0$ and $\truepmf_1$, in [nats](entropy.qmd#def-nat), is at most one eighth of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) difference in [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds):
+
+$$
+\kldivf{\truepmf_0}{\truepmf_1} \le \frac{\devof{\lincomp_1}{\lincomp_0}^2}{8}.
+$$ {#eq-logistic-divergence}
+
+:::
+
+::: proof
+
+Let $\logpartition(\lincomp) = \lnf{1 + \e{\lincomp}}$.
+An [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\outvar$ in $\set{0, 1}$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\e{\outvar \lincomp - \logpartition(\lincomp)}$
+when the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) are $\lincomp$.
+So the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) is
+
+$$
+\ba
+\kldivf{\truepmf_0}{\truepmf_1}
+&= \Expfc{0}{\paren{\Outvar \lincomp_0 - \logpartition(\lincomp_0)} - \paren{\Outvar \lincomp_1 - \logpartition(\lincomp_1)}} \\
+&= \logpartition(\lincomp_1) - \logpartition(\lincomp_0) - \devof{\lincomp_1}{\lincomp_0} \, \sigmoidf{\lincomp_0}.
+\ea
+$$ {#eq-logistic-divergence-exact}
+
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\logpartition$ is the logistic function,
+so the right side is the difference between $\logpartition(\lincomp_1)$ and the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) of $\logpartition$ at $\lincomp_0$.
+<!-- no-figure: the proof uses only the formula for the difference -->
+By [Taylor's theorem](https://morrison-lab.github.io/vcods/optimization-optimality.html#thm-taylor-1d),
+this difference is $\tfrac{1}{2} \logpartition''(\lincomp) \devof{\lincomp_1}{\lincomp_0}^2$ for a number $\lincomp$ between $\lincomp_0$ and $\lincomp_1$.
+The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is
+
+$$
+\logpartition''(\lincomp) = \sigmoidf{\lincomp} \paren{1 - \sigmoidf{\lincomp}} \le \frac{1}{4},
+$$ {#eq-logistic-divergence-curvature}
+
+because the product of a number and one minus the number is at most $\tfrac{1}{4}$.
+
+:::

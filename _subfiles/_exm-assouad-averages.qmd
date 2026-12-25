@@ -1,0 +1,22 @@
+:::{#exm-assouad-averages}
+#### Data that determine a comparison and neither parameter
+
+<!-- no-figure: the example is one sum with two equal terms -->
+
+In @exm-component-average,
+the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the two [average mass functions](#def-component-average) is $0$ for each treatment,
+and the separations are $0.1$.
+By @thm-assouad-averages,
+every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) whose average over the four [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) is at least
+
+$$
+2 \cd \frac{0.1^2}{8} \paren{1 - 0} = 0.0025.
+$$ {#eq-exm-assouad-averages}
+
+The estimator that always says $(0.55, 0.55)$ has mean squared error $2 \cd 0.05^2 = 0.005$.
+
+A [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) that looks only at [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of neighboring lists says nothing here.
+The reports for $\bitlist$ and $\flipbit{\bitlist}{\compidx}$ are always different,
+so the total variation distance between $\truepmf_{\bitlist}$ and $\truepmf_{\flipbit{\bitlist}{\compidx}}$ is $1$.
+
+:::

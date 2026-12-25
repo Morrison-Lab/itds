@@ -74,6 +74,7 @@ website:
           - testing-two-distributions.qmd
           - fano-inequality.qmd
           - minimax-lower-bounds.qmd
+          - assouad-method.qmd
           - van-trees-inequality.qmd
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd

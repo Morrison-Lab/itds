@@ -1,0 +1,19 @@
+:::{#def-component-average}
+#### Average mass functions of a block
+
+Take a [hypercube family](#def-hypercube-family) with $\ncomp$ [blocks](#def-hypercube-family).
+Half of the $2^{\ncomp}$ [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) have $\bitlist_{\compidx} = 0$,
+and the other half have $\bitlist_{\compidx} = 1$.
+The two **average mass functions of block $\compidx$** average $\truepmf_{\bitlist}$ over these two halves [@duchi2026information, section 9.5.2]:
+
+$$
+\ba
+\compmixpmff{\compidx}{0}{\outcome} &\eqdef \frac{1}{2^{\ncomp - 1}} \sumover{\bitlist : \bitlist_{\compidx} = 0} \truepmf_{\bitlist}(\outcome), \\
+\compmixpmff{\compidx}{1}{\outcome} &\eqdef \frac{1}{2^{\ncomp - 1}} \sumover{\bitlist : \bitlist_{\compidx} = 1} \truepmf_{\bitlist}(\outcome).
+\ea
+$$ {#eq-component-average}
+
+They are the [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+when fair coin flips choose the entries [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) the other blocks.
+
+:::

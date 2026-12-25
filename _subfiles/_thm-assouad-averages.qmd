@@ -1,0 +1,64 @@
+:::{#thm-assouad-averages}
+#### Assouad's method: each block adds the error of one test
+
+Let $\eparam$ be an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of the parameter of a [hypercube family](#def-hypercube-family), computed from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+Its [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse), averaged over the $2^{\ncomp}$ [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list),
+is at least a sum with one term for each block.
+The term contains the separation $\change_{\compidx}$ and the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the two [average mass functions of the block](#def-component-average):
+
+$$
+\frac{1}{2^{\ncomp}} \sumover{\bitlist} \MSEat{\param_{\bitlist}}{\eparam}
+\ge \sumto{\compidx}{\ncomp} \frac{\change_{\compidx}^2}{8} \paren{1 - \tvdistf{\compmixpmf{\compidx}{0}}{\compmixpmf{\compidx}{1}}}.
+$$ {#eq-assouad-averages}
+
+If a [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) contains the $2^{\ncomp}$ parameters,
+then the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) $\maxMSE{\eparam}$ over the parameter space is at least the right side too.
+
+:::
+
+::: proof
+
+Let $\eparam_{\compidx}$ be block $\compidx$ of $\eparam$.
+The [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) between $\eparam$ and $\param_{\bitlist}$ is the sum of the squared distances for the [blocks](#def-hypercube-family),
+so
+
+$$
+\frac{1}{2^{\ncomp}} \sumover{\bitlist} \MSEat{\param_{\bitlist}}{\eparam}
+= \sumto{\compidx}{\ncomp} \frac{1}{2^{\ncomp}} \sumover{\bitlist} \Expfc{\bitlist}{\normsq{\eparam_{\compidx} - \param_{\compidx, \bitlist_{\compidx}}}}.
+$$ {#eq-assouad-averages-blocks}
+
+Fix a block $\compidx$.
+The value $\param_{\compidx, \bitlist_{\compidx}}$ depends only on the entry $\bitlist_{\compidx}$.
+So we divide the sum over the [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) into the lists with $\bitlist_{\compidx} = 0$ and the lists with $\bitlist_{\compidx} = 1$.
+In each half,
+the average of the [expectations](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is one expectation under the average [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf):
+
+$$
+\ba
+\frac{1}{2^{\ncomp}} \sumover{\bitlist} \Expfc{\bitlist}{\normsq{\eparam_{\compidx} - \param_{\compidx, \bitlist_{\compidx}}}}
+&= \frac{1}{2} \sumover{\outcome} \compmixpmff{\compidx}{0}{\outcome} \normsq{\eparam_{\compidx}(\outcome) - \param_{\compidx, 0}} \\
+&\quad + \frac{1}{2} \sumover{\outcome} \compmixpmff{\compidx}{1}{\outcome} \normsq{\eparam_{\compidx}(\outcome) - \param_{\compidx, 1}}.
+\ea
+$$ {#eq-assouad-averages-halves}
+
+The right side is the average error of an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) for a problem with the two parameter values $\param_{\compidx, 0}$ and $\param_{\compidx, 1}$.
+Their distance is $\change_{\compidx}$,
+and the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) come from $\compmixpmf{\compidx}{0}$ or from $\compmixpmf{\compidx}{1}$.
+We treat the whole [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) as one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+By [the lemma about estimators and guesses](minimax-lower-bounds.qmd#lem-estimate-to-guess),
+the average error is at least $\change_{\compidx}^2 / 4$ times the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a guess of the value is wrong.
+The guess is a [test between](testing-two-distributions.qmd#def-two-distribution-test) the two [average mass functions](#def-component-average),
+and each of them is the true one with probability $\tfrac{1}{2}$.
+So the probability of a wrong guess is half of the [total error](testing-two-distributions.qmd#def-total-testing-error) of the [test](testing-two-distributions.qmd#def-two-distribution-test),
+which is [at least one minus the total variation distance](testing-two-distributions.qmd#thm-least-testing-error).
+Therefore the average error is at least
+
+$$
+\frac{\change_{\compidx}^2}{4} \cd \frac{1}{2} \paren{1 - \tvdistf{\compmixpmf{\compidx}{0}}{\compmixpmf{\compidx}{1}}}.
+$$ {#eq-assouad-averages-one-block}
+
+We add these [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) over the blocks.
+The largest of the $2^{\ncomp}$ [mean squared errors](https://morrison-lab.github.io/sds/estimation.html#def-mse) is at least their average,
+which proves the last claim.
+
+:::
