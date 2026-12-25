@@ -16,7 +16,7 @@ $$ {#eq-exm-chi-squared-divergence}
 
 For $100$ flips, $100 \cd 0.04 = 4$,
 which is the [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) of the [chi-squared test](https://morrison-lab.github.io/sds/categorical-tests.html#def-chi-square-test):
-the sum of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) differences between the observed and [expected counts](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count),
+the sum of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) differences between the observed counts and the [expected counts](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count),
 each divided by its expected count.
 Here that sum is $\powf{60 - 50}{2} / 50 + \powf{40 - 50}{2} / 50 = 4$.
 
