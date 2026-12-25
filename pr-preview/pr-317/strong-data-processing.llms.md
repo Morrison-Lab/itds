@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 21:21:33 (PST)
+Last modified: 2026-12-24 22:38:07 (PST)
 
 [Data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) often reach us with errors. A [diagnostic test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test) gives some wrong results, people misremember, and a survey has missing replies. The [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality) says that such errors never add [information](mutual-information.llms.md#def-mutual-information). It does not say how much information is lost. A *strong data processing inequality* does: a noisy [channel](channel-capacity.llms.md#def-channel) multiplies the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) by at most a number that is often less than one. This page finds such a number for every channel, and turns it into a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so divergences are in [nats](entropy.llms.md#def-nat).
 

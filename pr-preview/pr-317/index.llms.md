@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 21:21:33 (PST)
+Last modified: 2026-12-24 22:38:07 (PST)
 
 ## Welcome
 
@@ -53,6 +53,7 @@ A planned topic still to come is [channel codes](channel-capacity.llms.md#def-ch
 - [Assouad’s method](assouad-method.llms.md): lower bounds for many unknown numbers at once, with groups of different sizes, logistic regression, and an unknown curve
 - [Strong data processing inequalities](strong-data-processing.llms.md): how much a noisy channel shrinks distances and divergences, and how many more observations noisy data need
 - [Fisher information and the Van Trees inequality](van-trees-inequality.llms.md): a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the average error of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), from the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in the data
+- [Designing informative experiments](experimental-design.llms.md): how to choose an experiment by the information that it is expected to give, and how this choice leads to D-optimal designs for measurements with Gaussian noise
 - [Maximum entropy and exponential families](maximum-entropy.llms.md): the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) for a given [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), and its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
 - [PAC-Bayes bounds and adaptive data analysis](pac-bayes-bounds.llms.md): how far a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) can be from its target when we choose it after seeing the data
 - [Lower bounds from f-divergences](divergence-lower-bounds.llms.md): how the mean of any function of the data gives a lower bound on an f-divergence, and how the chi-squared divergence limits the variance of an unbiased estimator
