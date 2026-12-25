@@ -49,6 +49,10 @@
      "title": "Minimum description length"
     },
     {
+     "page": "model-selection-divergence",
+     "title": "Choosing between models by their divergence"
+    },
+    {
      "page": "channel-capacity",
      "title": "Channel capacity"
     },
@@ -150,6 +154,10 @@
      "title": "Martingales and bounded differences"
     },
     {
+     "page": "uniform-laws",
+     "title": "Uniform laws and M-estimation"
+    },
+    {
      "page": "differential-privacy",
      "title": "Differential privacy"
     },
@@ -168,6 +176,10 @@
     {
      "page": "online-learning",
      "title": "Online learning with the logarithmic loss"
+    },
+    {
+     "page": "exponential-weights",
+     "title": "Exponential weights, and learning from a sample"
     },
     {
      "page": "feature-selection",
@@ -1538,6 +1550,46 @@
    "position": 8
   },
   {
+   "id": "ids/exponential-weights#def-exponential-weights",
+   "site": "ids",
+   "page": "exponential-weights",
+   "div": "def-exponential-weights",
+   "kind": "def",
+   "title": "Exponential weights",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/exponential-weights#thm-exponential-weights-regret",
+   "site": "ids",
+   "page": "exponential-weights",
+   "div": "thm-exponential-weights-regret",
+   "kind": "thm",
+   "title": "The expected loss of exponential weights is close to the loss of the best expert",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/exponential-weights#thm-mixture-exponential-weights",
+   "site": "ids",
+   "page": "exponential-weights",
+   "div": "thm-mixture-exponential-weights",
+   "kind": "thm",
+   "title": "The weights of a mixture forecaster are exponential weights with learning rate one",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/exponential-weights#thm-online-to-batch",
+   "site": "ids",
+   "page": "exponential-weights",
+   "div": "thm-online-to-batch",
+   "kind": "thm",
+   "title": "The average of the sequential forecasts is close to the true distribution",
+   "external": false,
+   "position": 3
+  },
+  {
    "id": "ids/f-divergences#def-channel-output-mass-function",
    "site": "ids",
    "page": "f-divergences",
@@ -2446,6 +2498,96 @@
    "title": "Minimum description length and maximum likelihood",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "ids/model-selection-divergence#cor-aic-unbiased",
+   "site": "ids",
+   "page": "model-selection-divergence",
+   "div": "cor-aic-unbiased",
+   "kind": "cor",
+   "title": "AIC divided by twice the number of observations is an unbiased estimate of the mean expected log loss",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/model-selection-divergence#def-expected-log-loss",
+   "site": "ids",
+   "page": "model-selection-divergence",
+   "div": "def-expected-log-loss",
+   "kind": "def",
+   "title": "Expected log loss of a model",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/model-selection-divergence#def-first-means-model",
+   "site": "ids",
+   "page": "model-selection-divergence",
+   "div": "def-first-means-model",
+   "kind": "def",
+   "title": "Leading-means model",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/model-selection-divergence#def-sample-log-loss",
+   "site": "ids",
+   "page": "model-selection-divergence",
+   "div": "def-sample-log-loss",
+   "kind": "def",
+   "title": "Average log loss of a model on a sample",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/model-selection-divergence#prp-aic-last-mean",
+   "site": "ids",
+   "page": "model-selection-divergence",
+   "div": "prp-aic-last-mean",
+   "kind": "prp",
+   "title": "AIC keeps the last mean when its squared standardized estimate is more than two",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/model-selection-divergence#prp-expected-log-loss-divergence",
+   "site": "ids",
+   "page": "model-selection-divergence",
+   "div": "prp-expected-log-loss-divergence",
+   "kind": "prp",
+   "title": "Expected log losses differ by the difference of the divergences",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/model-selection-divergence#prp-expected-log-loss-means",
+   "site": "ids",
+   "page": "model-selection-divergence",
+   "div": "prp-expected-log-loss-means",
+   "kind": "prp",
+   "title": "The expected log loss grows with the squared errors of the means",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/model-selection-divergence#thm-optimism-means",
+   "site": "ids",
+   "page": "model-selection-divergence",
+   "div": "thm-optimism-means",
+   "kind": "thm",
+   "title": "On average, each estimated mean makes the average log loss too small by one over the number of observations",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/model-selection-divergence#thm-optimism-two-parts",
+   "site": "ids",
+   "page": "model-selection-divergence",
+   "div": "thm-optimism-two-parts",
+   "kind": "thm",
+   "title": "The average log loss of a fitted model is too small on average, for two reasons",
+   "external": false,
+   "position": 3
   },
   {
    "id": "ids/mutual-information#cor-conditioning-reduces-entropy",
@@ -3778,6 +3920,186 @@
    "position": 6
   },
   {
+   "id": "ids/uniform-laws#cor-empirical-cdf-uniform",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "cor-empirical-cdf-uniform",
+   "kind": "cor",
+   "title": "The empirical CDF is close to the CDF everywhere",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/uniform-laws#cor-excess-divergence",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "cor-excess-divergence",
+   "kind": "cor",
+   "title": "The divergence of a fitted model from the true one is at most twice the uniform deviation",
+   "external": false,
+   "position": 16
+  },
+  {
+   "id": "ids/uniform-laws#def-covering-number",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "def-covering-number",
+   "kind": "def",
+   "title": "Covering number",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "ids/uniform-laws#def-excess-risk",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "def-excess-risk",
+   "kind": "def",
+   "title": "Excess risk",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "ids/uniform-laws#def-finite-cover",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "def-finite-cover",
+   "kind": "def",
+   "title": "Finite cover",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/uniform-laws#def-m-estimator",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "def-m-estimator",
+   "kind": "def",
+   "title": "M-estimator",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "ids/uniform-laws#def-metric-entropy",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "def-metric-entropy",
+   "kind": "def",
+   "title": "Metric entropy",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "ids/uniform-laws#def-rademacher-complexity",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "def-rademacher-complexity",
+   "kind": "def",
+   "title": "Rademacher complexity",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/uniform-laws#def-uniform-deviation",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "def-uniform-deviation",
+   "kind": "def",
+   "title": "Uniform deviation",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/uniform-laws#def-value-pattern",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "def-value-pattern",
+   "kind": "def",
+   "title": "Value pattern",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/uniform-laws#lem-maximum-sub-gaussian",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "lem-maximum-sub-gaussian",
+   "kind": "lem",
+   "title": "The largest of several sub-Gaussian variables is small on average",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/uniform-laws#thm-covering-uniform-deviation",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "thm-covering-uniform-deviation",
+   "kind": "thm",
+   "title": "With a finite cover, the uniform deviation is small for a large sample",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "ids/uniform-laws#thm-excess-risk",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "thm-excess-risk",
+   "kind": "thm",
+   "title": "The excess risk is at most twice the uniform deviation",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "ids/uniform-laws#thm-few-patterns",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "thm-few-patterns",
+   "kind": "thm",
+   "title": "A set with few patterns has a small Rademacher complexity",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/uniform-laws#thm-finite-uniform-deviation",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "thm-finite-uniform-deviation",
+   "kind": "thm",
+   "title": "A uniform deviation over finitely many functions is small with high probability",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/uniform-laws#thm-m-estimator-rate",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "thm-m-estimator-rate",
+   "kind": "thm",
+   "title": "If the loss function curves enough, an M-estimator is close to the best parameter value",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "ids/uniform-laws#thm-symmetrization",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "thm-symmetrization",
+   "kind": "thm",
+   "title": "The mean uniform deviation is at most twice the Rademacher complexity",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/uniform-laws#thm-uniform-deviation-concentration",
+   "site": "ids",
+   "page": "uniform-laws",
+   "div": "thm-uniform-deviation-concentration",
+   "kind": "thm",
+   "title": "The uniform deviation is close to its mean",
+   "external": false,
+   "position": 2
+  },
+  {
    "id": "ids/van-trees-inequality#cor-coin-minimax-limit",
    "site": "ids",
    "page": "van-trees-inequality",
@@ -4208,6 +4530,26 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value"
   },
   {
+   "id": "mds/algebra-basics#def-argmin",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-argmin",
+   "kind": "def",
+   "title": "argmin",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin"
+  },
+  {
+   "id": "mds/algebra-basics#def-global-minimizer",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-global-minimizer",
+   "kind": "def",
+   "title": "global minimizer",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer"
+  },
+  {
    "id": "mds/algebra-basics#def-maximum",
    "site": "mds",
    "page": "algebra-basics",
@@ -4608,6 +4950,16 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule"
   },
   {
+   "id": "mds/calculus-ftc#thm-ftc",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-ftc",
+   "kind": "thm",
+   "title": "ftc",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc"
+  },
+  {
    "id": "mds/calculus-ftc#thm-ftc-part2",
    "site": "mds",
    "page": "calculus-ftc",
@@ -4898,6 +5250,16 @@
    "url": "https://morrison-lab.github.io/pds/expectation.html#thm-lie"
   },
   {
+   "id": "pds/expectation#thm-linearity-expectation",
+   "site": "pds",
+   "page": "expectation",
+   "div": "thm-linearity-expectation",
+   "kind": "thm",
+   "title": "linearity expectation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation"
+  },
+  {
    "id": "pds/fubini-tonelli#thm-conditional-lie",
    "site": "pds",
    "page": "fubini-tonelli",
@@ -5088,6 +5450,16 @@
    "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function"
   },
   {
+   "id": "pds/loss-risk#def-new-observation",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-new-observation",
+   "kind": "def",
+   "title": "new observation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation"
+  },
+  {
    "id": "pds/loss-risk#def-outcome",
    "site": "pds",
    "page": "loss-risk",
@@ -5256,6 +5628,16 @@
    "title": "continuous rv",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv"
+  },
+  {
+   "id": "pds/random-variables#def-density-measure",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-density-measure",
+   "kind": "def",
+   "title": "density measure",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-density-measure"
   },
   {
    "id": "pds/random-variables#def-discrete-rv",
@@ -5608,6 +5990,16 @@
    "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion"
   },
   {
+   "id": "sds/exploratory-descriptive#def-sample-variance",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "def-sample-variance",
+   "kind": "def",
+   "title": "sample variance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance"
+  },
+  {
    "id": "sds/exponential-families#def-exponential-family",
    "site": "sds",
    "page": "exponential-families",
@@ -5718,6 +6110,16 @@
    "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression"
   },
   {
+   "id": "sds/model-validation#def-aic",
+   "site": "sds",
+   "page": "model-validation",
+   "div": "def-aic",
+   "kind": "def",
+   "title": "aic",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-aic"
+  },
+  {
    "id": "sds/model-validation#def-data-set",
    "site": "sds",
    "page": "model-validation",
@@ -5726,6 +6128,16 @@
    "title": "data set",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/model-validation.html#def-data-set"
+  },
+  {
+   "id": "sds/model-validation#def-empirical-risk",
+   "site": "sds",
+   "page": "model-validation",
+   "div": "def-empirical-risk",
+   "kind": "def",
+   "title": "empirical risk",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-empirical-risk"
   },
   {
    "id": "sds/model-validation#def-feature",
@@ -5738,6 +6150,16 @@
    "url": "https://morrison-lab.github.io/sds/model-validation.html#def-feature"
   },
   {
+   "id": "sds/model-validation#def-fitted-model",
+   "site": "sds",
+   "page": "model-validation",
+   "div": "def-fitted-model",
+   "kind": "def",
+   "title": "fitted model",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model"
+  },
+  {
    "id": "sds/model-validation#def-noise",
    "site": "sds",
    "page": "model-validation",
@@ -5746,6 +6168,26 @@
    "title": "noise",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/model-validation.html#def-noise"
+  },
+  {
+   "id": "sds/model-validation#def-observation-loss",
+   "site": "sds",
+   "page": "model-validation",
+   "div": "def-observation-loss",
+   "kind": "def",
+   "title": "observation loss",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-observation-loss"
+  },
+  {
+   "id": "sds/multiple-testing#thm-union-bound",
+   "site": "sds",
+   "page": "multiple-testing",
+   "div": "thm-union-bound",
+   "kind": "thm",
+   "title": "union bound",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/multiple-testing.html#thm-union-bound"
   },
   {
    "id": "sds/nonparametric-models#def-empirical-distribution",
@@ -8169,6 +8611,14 @@
   ],
   [
    "ids/entropy#cor-rarity-discrete-at-least-one",
+   "ids/entropy#thm-surprisal-log-rarity"
+  ],
+  [
+   "ids/entropy#cor-rarity-discrete-at-least-one",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/entropy#cor-rarity-discrete-at-least-one",
    "pds/entropy#cor-surprisal-discrete-nonnegative"
   ],
   [
@@ -9358,6 +9808,170 @@
   [
    "ids/experimental-design#thm-wide-prior-gain-difference",
    "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "ids/exponential-weights#def-exponential-weights",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/exponential-weights#def-exponential-weights",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "ids/exponential-weights#thm-exponential-weights-regret",
+   "ids/exponential-weights#def-exponential-weights"
+  ],
+  [
+   "ids/exponential-weights#thm-exponential-weights-regret",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/exponential-weights#thm-exponential-weights-regret",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "ids/exponential-weights#thm-exponential-weights-regret",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/exponential-weights#thm-exponential-weights-regret",
+   "mds/algebra-sums#def-denominator"
+  ],
+  [
+   "ids/exponential-weights#thm-exponential-weights-regret",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/exponential-weights#thm-exponential-weights-regret",
+   "pds/limit-theorems#lem-hoeffding"
+  ],
+  [
+   "ids/exponential-weights#thm-exponential-weights-regret",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "ids/exponential-weights#thm-exponential-weights-regret",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/exponential-weights#thm-exponential-weights-regret",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "ids/exponential-weights#def-exponential-weights"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "ids/online-learning#def-mixture-forecaster"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "ids/online-learning#def-total-logarithmic-score"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "ids/online-learning#thm-mixture-weights"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "ids/online-learning#thm-total-logarithmic-score"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "ids/proper-scoring-rules#def-logarithmic-score"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "mds/algebra-sums#def-fraction"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "mds/algebra-sums#def-numerator"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "ids/exponential-weights#thm-mixture-exponential-weights",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "ids/online-learning#def-mixture-forecaster"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "ids/online-learning#def-regret"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "ids/online-learning#def-total-logarithmic-score"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "ids/online-learning#thm-mixture-regret"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "mds/algebra-convexity#thm-jensen"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "pds/independence#def-iid"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/exponential-weights#thm-online-to-batch",
+   "vcods/optimization-convex-sets#def-convex-on"
   ],
   [
    "ids/f-divergences#def-channel-output-mass-function",
@@ -12082,6 +12696,334 @@
   [
    "ids/minimum-description-length#thm-minimum-description-length-maximum-likelihood",
    "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "ids/model-selection-divergence#cor-aic-unbiased",
+   "ids/model-selection-divergence#def-expected-log-loss"
+  ],
+  [
+   "ids/model-selection-divergence#cor-aic-unbiased",
+   "ids/model-selection-divergence#def-first-means-model"
+  ],
+  [
+   "ids/model-selection-divergence#cor-aic-unbiased",
+   "ids/model-selection-divergence#thm-optimism-means"
+  ],
+  [
+   "ids/model-selection-divergence#cor-aic-unbiased",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/model-selection-divergence#cor-aic-unbiased",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/model-selection-divergence#cor-aic-unbiased",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/model-selection-divergence#cor-aic-unbiased",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/model-selection-divergence#cor-aic-unbiased",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "ids/model-selection-divergence#cor-aic-unbiased",
+   "sds/model-validation#def-aic"
+  ],
+  [
+   "ids/model-selection-divergence#cor-aic-unbiased",
+   "sds/model-validation#def-fitted-model"
+  ],
+  [
+   "ids/model-selection-divergence#def-expected-log-loss",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/model-selection-divergence#def-expected-log-loss",
+   "pds/entropy#def-cross-entropy"
+  ],
+  [
+   "ids/model-selection-divergence#def-expected-log-loss",
+   "pds/loss-risk#def-new-observation"
+  ],
+  [
+   "ids/model-selection-divergence#def-expected-log-loss",
+   "pds/random-variables#def-density-measure"
+  ],
+  [
+   "ids/model-selection-divergence#def-expected-log-loss",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/model-selection-divergence#def-expected-log-loss",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/model-selection-divergence#def-expected-log-loss",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/model-selection-divergence#def-expected-log-loss",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/model-selection-divergence#def-expected-log-loss",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/model-selection-divergence#def-expected-log-loss",
+   "sds/model-validation#def-fitted-model"
+  ],
+  [
+   "ids/model-selection-divergence#def-first-means-model",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/model-selection-divergence#def-first-means-model",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/model-selection-divergence#def-first-means-model",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "ids/model-selection-divergence#def-first-means-model",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/model-selection-divergence#def-first-means-model",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/model-selection-divergence#def-sample-log-loss",
+   "ids/proper-scoring-rules#def-logarithmic-score"
+  ],
+  [
+   "ids/model-selection-divergence#def-sample-log-loss",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/model-selection-divergence#def-sample-log-loss",
+   "pds/random-variables#def-density-measure"
+  ],
+  [
+   "ids/model-selection-divergence#def-sample-log-loss",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/model-selection-divergence#def-sample-log-loss",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/model-selection-divergence#prp-aic-last-mean",
+   "ids/model-selection-divergence#def-first-means-model"
+  ],
+  [
+   "ids/model-selection-divergence#prp-aic-last-mean",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/model-selection-divergence#prp-aic-last-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/model-selection-divergence#prp-aic-last-mean",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/model-selection-divergence#prp-aic-last-mean",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/model-selection-divergence#prp-aic-last-mean",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/model-selection-divergence#prp-aic-last-mean",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "ids/model-selection-divergence#prp-aic-last-mean",
+   "sds/model-validation#def-aic"
+  ],
+  [
+   "ids/model-selection-divergence#prp-aic-last-mean",
+   "sds/model-validation#def-fitted-model"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-divergence",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-divergence",
+   "ids/model-selection-divergence#def-expected-log-loss"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-divergence",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-divergence",
+   "pds/random-variables#def-density-measure"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-divergence",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-means",
+   "ids/model-selection-divergence#def-expected-log-loss"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-means",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-means",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-means",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-means",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-means",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/model-selection-divergence#prp-expected-log-loss-means",
+   "vcods/vector-calculus-derivative-rules#def-squared-error"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "ids/model-selection-divergence#def-expected-log-loss"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "ids/model-selection-divergence#def-first-means-model"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "ids/model-selection-divergence#def-sample-log-loss"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "mds/algebra-sums#def-denominator"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "pds/loss-risk#def-new-observation"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "sds/exploratory-descriptive#def-sample-variance"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "sds/model-validation#def-fitted-model"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-means",
+   "sds/model-validation#def-observation-loss"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-two-parts",
+   "ids/model-selection-divergence#def-expected-log-loss"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-two-parts",
+   "ids/model-selection-divergence#def-sample-log-loss"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-two-parts",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-two-parts",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-two-parts",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-two-parts",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-two-parts",
+   "sds/estimation#def-unbiased"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-two-parts",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-two-parts",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-two-parts",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-two-parts",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/model-selection-divergence#thm-optimism-two-parts",
+   "sds/model-validation#def-fitted-model"
   ],
   [
    "ids/mutual-information#cor-conditioning-reduces-entropy",
@@ -15582,6 +16524,494 @@
   [
    "ids/typical-sets#thm-typical-set-size",
    "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/uniform-laws#cor-empirical-cdf-uniform",
+   "ids/uniform-laws#def-uniform-deviation"
+  ],
+  [
+   "ids/uniform-laws#cor-empirical-cdf-uniform",
+   "ids/uniform-laws#def-value-pattern"
+  ],
+  [
+   "ids/uniform-laws#cor-empirical-cdf-uniform",
+   "ids/uniform-laws#thm-few-patterns"
+  ],
+  [
+   "ids/uniform-laws#cor-empirical-cdf-uniform",
+   "ids/uniform-laws#thm-symmetrization"
+  ],
+  [
+   "ids/uniform-laws#cor-empirical-cdf-uniform",
+   "ids/uniform-laws#thm-uniform-deviation-concentration"
+  ],
+  [
+   "ids/uniform-laws#cor-empirical-cdf-uniform",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/uniform-laws#cor-empirical-cdf-uniform",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/uniform-laws#cor-empirical-cdf-uniform",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "ids/uniform-laws#thm-excess-risk"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "pds/entropy#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/uniform-laws#cor-excess-divergence",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "ids/uniform-laws#def-covering-number",
+   "ids/uniform-laws#def-finite-cover"
+  ],
+  [
+   "ids/uniform-laws#def-excess-risk",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "ids/uniform-laws#def-excess-risk",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "ids/uniform-laws#def-m-estimator",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "ids/uniform-laws#def-m-estimator",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/uniform-laws#def-m-estimator",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "ids/uniform-laws#def-m-estimator",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "ids/uniform-laws#def-m-estimator",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/uniform-laws#def-m-estimator",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/uniform-laws#def-m-estimator",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/uniform-laws#def-m-estimator",
+   "sds/model-validation#def-empirical-risk"
+  ],
+  [
+   "ids/uniform-laws#def-metric-entropy",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/uniform-laws#def-metric-entropy",
+   "ids/uniform-laws#def-covering-number"
+  ],
+  [
+   "ids/uniform-laws#def-metric-entropy",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/uniform-laws#def-rademacher-complexity",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/uniform-laws#def-rademacher-complexity",
+   "pds/notation#def-random"
+  ],
+  [
+   "ids/uniform-laws#def-rademacher-complexity",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/uniform-laws#def-rademacher-complexity",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/uniform-laws#def-uniform-deviation",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/uniform-laws#def-uniform-deviation",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/uniform-laws#def-uniform-deviation",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/uniform-laws#def-uniform-deviation",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/uniform-laws#def-uniform-deviation",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/uniform-laws#def-uniform-deviation",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/uniform-laws#def-uniform-deviation",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/uniform-laws#def-uniform-deviation",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/uniform-laws#lem-maximum-sub-gaussian",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/uniform-laws#lem-maximum-sub-gaussian",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "ids/uniform-laws#lem-maximum-sub-gaussian",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "ids/uniform-laws#lem-maximum-sub-gaussian",
+   "mds/algebra-convexity#thm-jensen"
+  ],
+  [
+   "ids/uniform-laws#lem-maximum-sub-gaussian",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/uniform-laws#lem-maximum-sub-gaussian",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/uniform-laws#lem-maximum-sub-gaussian",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/uniform-laws#thm-covering-uniform-deviation",
+   "ids/uniform-laws#def-covering-number"
+  ],
+  [
+   "ids/uniform-laws#thm-covering-uniform-deviation",
+   "ids/uniform-laws#def-uniform-deviation"
+  ],
+  [
+   "ids/uniform-laws#thm-covering-uniform-deviation",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/uniform-laws#thm-covering-uniform-deviation",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/uniform-laws#thm-excess-risk",
+   "ids/uniform-laws#def-excess-risk"
+  ],
+  [
+   "ids/uniform-laws#thm-excess-risk",
+   "ids/uniform-laws#def-m-estimator"
+  ],
+  [
+   "ids/uniform-laws#thm-excess-risk",
+   "ids/uniform-laws#def-uniform-deviation"
+  ],
+  [
+   "ids/uniform-laws#thm-excess-risk",
+   "mds/algebra-basics#def-argmin"
+  ],
+  [
+   "ids/uniform-laws#thm-excess-risk",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "ids/uniform-laws#thm-excess-risk",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "ids/uniform-laws#thm-excess-risk",
+   "sds/model-validation#def-empirical-risk"
+  ],
+  [
+   "ids/uniform-laws#thm-few-patterns",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/uniform-laws#thm-few-patterns",
+   "ids/concentration-inequalities#thm-bounded-variance-proxy"
+  ],
+  [
+   "ids/uniform-laws#thm-few-patterns",
+   "ids/concentration-inequalities#thm-variance-proxy-sum"
+  ],
+  [
+   "ids/uniform-laws#thm-few-patterns",
+   "ids/uniform-laws#def-rademacher-complexity"
+  ],
+  [
+   "ids/uniform-laws#thm-few-patterns",
+   "ids/uniform-laws#def-value-pattern"
+  ],
+  [
+   "ids/uniform-laws#thm-few-patterns",
+   "ids/uniform-laws#lem-maximum-sub-gaussian"
+  ],
+  [
+   "ids/uniform-laws#thm-few-patterns",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/uniform-laws#thm-few-patterns",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/uniform-laws#thm-few-patterns",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/uniform-laws#thm-few-patterns",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/uniform-laws#thm-finite-uniform-deviation",
+   "ids/concentration-inequalities#cor-sub-gaussian-mean"
+  ],
+  [
+   "ids/uniform-laws#thm-finite-uniform-deviation",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/uniform-laws#thm-finite-uniform-deviation",
+   "ids/concentration-inequalities#thm-bounded-variance-proxy"
+  ],
+  [
+   "ids/uniform-laws#thm-finite-uniform-deviation",
+   "ids/uniform-laws#def-uniform-deviation"
+  ],
+  [
+   "ids/uniform-laws#thm-finite-uniform-deviation",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/uniform-laws#thm-finite-uniform-deviation",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/uniform-laws#thm-finite-uniform-deviation",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/uniform-laws#thm-finite-uniform-deviation",
+   "sds/multiple-testing#thm-union-bound"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "ids/concentration-inequalities#cor-sub-gaussian-mean"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "ids/concentration-inequalities#thm-bounded-variance-proxy"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "ids/uniform-laws#def-m-estimator"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "mds/calculus-ftc#thm-ftc"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/uniform-laws#thm-m-estimator-rate",
+   "sds/model-validation#def-empirical-risk"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "ids/uniform-laws#def-rademacher-complexity"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "ids/uniform-laws#def-uniform-deviation"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "pds/expectation#def-cond-expectation"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "pds/expectation#thm-linearity-expectation"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "pds/fubini-tonelli#thm-lie"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "pds/joint-conditional#def-joint-distribution"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "pds/notation#def-random"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/uniform-laws#thm-symmetrization",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/uniform-laws#thm-uniform-deviation-concentration",
+   "ids/bounded-differences#def-bounded-differences"
+  ],
+  [
+   "ids/uniform-laws#thm-uniform-deviation-concentration",
+   "ids/bounded-differences#thm-bounded-differences"
+  ],
+  [
+   "ids/uniform-laws#thm-uniform-deviation-concentration",
+   "ids/uniform-laws#def-uniform-deviation"
+  ],
+  [
+   "ids/uniform-laws#thm-uniform-deviation-concentration",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/uniform-laws#thm-uniform-deviation-concentration",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/uniform-laws#thm-uniform-deviation-concentration",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/uniform-laws#thm-uniform-deviation-concentration",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/uniform-laws#thm-uniform-deviation-concentration",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/uniform-laws#thm-uniform-deviation-concentration",
+   "sds/exploratory-descriptive#def-sample-mean"
   ],
   [
    "ids/van-trees-inequality#cor-coin-minimax-limit",

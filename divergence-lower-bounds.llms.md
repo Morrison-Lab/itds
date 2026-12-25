@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 21:53:37 (PST)
+Last modified: 2026-12-25 11:09:45 (PST)
 
 An [f-divergence](f-divergences.llms.md#def-f-divergence) compares two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) by the [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). This page compares them by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of one function of the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) instead. Every such function gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the f-divergence, and for a [generator](f-divergences.llms.md#def-divergence-generator) with a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), the best function gives the f-divergence itself. For the [chi-squared divergence](f-divergences.llms.md#def-chi-squared-divergence), this idea leads to a lower bound on the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased).
 
@@ -443,6 +443,12 @@ An [f-divergence](f-divergences.llms.md#def-f-divergence) compares two [distribu
 > **NOTE:**
 >
 > *Remark 3* (Sources). The [Wikipedia article on f-divergences](https://en.wikipedia.org/wiki/F-divergence) ([Wikipedia contributors 2026](#ref-wikipedia_f_divergence)) gives the variational form and its version for the [chi-squared divergence](f-divergences.llms.md#def-chi-squared-divergence). Duchi ([2026](#ref-duchi2026information), [Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 6.1.1) proves the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) with the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a mean, which is called the Donsker–Varadhan representation. The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Corollary 1](#cor-chapman-robbins) comes from Hammersley ([1950](#ref-hammersley1950estimating)) and Chapman and Robbins ([1951](#ref-chapman1951minimum)).
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 6.1](#ref-duchi2026information)): the variational form of the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
 
 # References
 

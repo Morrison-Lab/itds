@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 21:53:37 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 11:09:45 (PST)</p>
 </section><section class="slide level2"><p>A forecaster sees <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> one at a time, and gives a <a href="./proper-scoring-rules.html#def-probability-forecast">forecast</a> before each one. Most of this page assumes nothing about how the outcomes arise. It only compares the forecaster with a set of <a href="#/def-expert">experts</a>, and asks how much worse than the best expert it can do. For the <a href="./proper-scoring-rules.html#def-logarithmic-score">logarithmic score</a>, a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average">weighted average</a> of the experts does almost as well as the best of them, on every <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence">finite sequence</a>. Only the <a href="#/def-redundancy">redundancy</a> lets one of the experts make the outcomes. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, except where another base is given.</p>
 </section><section><section id="sec-sequential-forecasts" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Forecasts one at a time</h1>
@@ -712,12 +712,12 @@ q^{*}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 <span id="cb4-37"><a aria-label="37"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-shtarkov-regret" class="quarto-float quarto-figure quarto-figure-center" alt="Two increasing curves against the number of rounds from 1 to 272, an upper curve, for the add-one rule, reaches 5.6, a lower curve, for the least worst regret, reaches 3.1, a dotted curve for the approximation starts below the lower curve and comes close to it as the rounds increase.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-shtarkov-regret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: The solid and dashed curves are the largest <a href="#/def-regret">regret</a> against all coins, for the <a href="#/def-add-one-rule">add-one rule</a> and for the forecaster of <a href="#/thm-shtarkov-regret" class="quarto-xref">Theorem&nbsp;5</a>. The dotted curve is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the approximation in <a href="#/eq-exm-shtarkov-regret-large" class="quarto-xref">Equation&nbsp;30</a>.
+Figure&nbsp;2: The dashed and solid curves are the largest <a href="#/def-regret">regret</a> against all coins, for the <a href="#/def-add-one-rule">add-one rule</a> and for the forecaster of <a href="#/thm-shtarkov-regret" class="quarto-xref">Theorem&nbsp;5</a>. The dotted curve is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the approximation in <a href="#/eq-exm-shtarkov-regret-large" class="quarto-xref">Equation&nbsp;30</a>.
 </figcaption><div aria-describedby="fig-shtarkov-regret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="online-learning_files/figure-html/shtarkov-regret-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The solid and dashed curves are the largest regret against all coins, for the add-one rule and for the forecaster of Theorem&nbsp;5. The dotted curve is the logarithm of the approximation in Equation&nbsp;30."><img data-src="online-learning_files/figure-html/shtarkov-regret-1.svg" width="672"></a></p>
+<figure><p><a href="online-learning_files/figure-html/shtarkov-regret-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The dashed and solid curves are the largest regret against all coins, for the add-one rule and for the forecaster of Theorem&nbsp;5. The dotted curve is the logarithm of the approximation in Equation&nbsp;30."><img data-src="online-learning_files/figure-html/shtarkov-regret-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -805,6 +805,18 @@ Figure&nbsp;2: The solid and dashed curves are the largest <a href="#/def-regret
 <p>By <a href="#/thm-shtarkov-regret" class="quarto-xref">Theorem&nbsp;5</a>, the least worst <a href="#/def-regret">regret</a> is <span class="math inline">\({\ln\mathopen{}\left(26 / 9\right)\mathclose{}} \approx 1.06\)</span>.</p>
 <p>For comparison, the <a href="#/def-add-one-rule">add-one rule</a> gives the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence">finite sequence</a> <span class="math inline">\(1, 1, 1\)</span> the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\frac{1}{4}\)</span> by <a href="#/eq-laplace-regret-probability" class="quarto-xref">Equation&nbsp;22</a>, and the coin <span class="math inline">\(\theta= 1\)</span> gives it the probability <span class="math inline">\(1\)</span>. Its regret there is <span class="math inline">\({\ln\mathopen{}\left(4\right)\mathclose{}} \approx 1.39\)</span>, which is the largest value that <a href="#/thm-laplace-regret" class="quarto-xref">Theorem&nbsp;4</a> allows.</p>
 </div>
+</section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
+
+</section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026, secs. 19.2–19.5</a>)</span>: <a href="./online-learning.html#def-regret">regret</a>, <a href="./online-learning.html#def-redundancy">redundancy</a>, and <a href="./online-learning.html#def-mixture-forecaster">mixtures</a> for the <a href="./proper-scoring-rules.html#def-logarithmic-score">logarithmic score</a>. A free copy is on <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">the author’s website</a>.</li>
+<li>
+<span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, secs. 13.1 and 13.2</a>)</span>: the <a href="./online-learning.html#def-redundancy">redundancy</a> of <a href="./source-coding.html#def-code">codes</a>, and a <a href="./online-learning.html#def-mixture-forecaster">mixture</a> for binary <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence">sequences</a>.</li>
+<li>
+<span class="citation" data-cites="cesabianchi2006prediction">Cesa-Bianchi and Lugosi (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span>: <a href="./online-learning.html#def-sequential-forecaster">sequential forecasts</a> with the <a href="./proper-scoring-rules.html#def-logarithmic-score">logarithmic score</a>.</li>
+</ul>
+</div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
@@ -813,6 +825,9 @@ Azzalini, Adelchi, and Adrian W. Bowman. 1990. <span>“A Look at Some Data on t
 </div>
 <div id="ref-cesabianchi2006prediction" class="csl-entry" role="listitem">
 Cesa-Bianchi, Nicolò, and Gábor Lugosi. 2006. <em>Prediction, Learning, and Games</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511546921">https://doi.org/10.1017/CBO9780511546921</a>.
+</div>
+<div id="ref-cover2006elements" class="csl-entry" role="listitem">
+Cover, Thomas M., and Joy A. Thomas. 2006. <em>Elements of Information Theory</em>. 2nd ed. Wiley-Interscience. <a href="https://doi.org/10.1002/047174882X">https://doi.org/10.1002/047174882X</a>.
 </div>
 <div id="ref-duchi2026information" class="csl-entry" role="listitem">
 Duchi, John. 2026. <em>Information Theory, Learning, and Statistics</em>. <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">https://web.stanford.edu/~jduchi/projects/Duchi27.pdf</a>.

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 21:53:37 (PST)
+Last modified: 2026-12-25 11:09:45 (PST)
 
 A classifier should make few wrong [guesses](fano-inequality.llms.md#def-guess). The number of wrong guesses is hard to minimize, so most methods minimize a [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [margin loss](#def-margin-loss) instead, such as the logistic [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function). Such a replacement is a [surrogate loss](#def-surrogate-loss). This page asks when minimizing a surrogate loss also brings the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong guess close to its smallest possible value. This probability is the [classification](https://morrison-lab.github.io/sds/classification.html#def-classification) error. The answer depends on [the cost of the wrong sign](#def-wrong-sign-cost). For the logistic loss, the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker) [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) this cost. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 
@@ -156,7 +156,7 @@ A classifier should make few wrong [guesses](fano-inequality.llms.md#def-guess).
 >
 > **Lemma 1 (A convex function is never below its tangent line)** Let the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$ be [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), and let $a$ be a [number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) inside the interval, not an end of it. Let $g$ be [differentiable at](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $a$. Then $g$ is never below its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at $a$: every $r$ in the interval satisfies
 >
-> $$g\mathopen{}\left(r\right)\mathclose{} \ge g\mathopen{}\left(a\right)\mathclose{} + g'\mathopen{}\left(a\right)\mathclose{} \mathopen{}\left(r - a\right)\mathclose{}.
+> $${g\mathopen{}\left(r\right)\mathclose{}} \ge {g\mathopen{}\left(a\right)\mathclose{}} + g'\mathopen{}\left(a\right)\mathclose{} \mathopen{}\left(r - a\right)\mathclose{}.
 > \tag{7}$$
 
 > **NOTE:**
@@ -165,12 +165,12 @@ A classifier should make few wrong [guesses](fano-inequality.llms.md#def-guess).
 >
 > Let $\alpha\in \mathopen{}\left(0, 1\right)\mathclose{}$. The [number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $a + \alpha\mathopen{}\left(r - a\right)\mathclose{}$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) $\mathopen{}\left(1 - \alpha\right)\mathclose{} a + \alpha r$, so [convexity](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) gives
 >
-> $$g\mathopen{}\left(a + \alpha\mathopen{}\left(r - a\right)\mathclose{}\right)\mathclose{} \le \mathopen{}\left(1 - \alpha\right)\mathclose{} g\mathopen{}\left(a\right)\mathclose{} + \alpha g\mathopen{}\left(r\right)\mathclose{}.
+> $${g\mathopen{}\left(a + \alpha\mathopen{}\left(r - a\right)\mathclose{}\right)\mathclose{}} \le \mathopen{}\left(1 - \alpha\right)\mathclose{} {g\mathopen{}\left(a\right)\mathclose{}} + \alpha{g\mathopen{}\left(r\right)\mathclose{}}.
 > \tag{8}$$
 >
-> Subtract $g\mathopen{}\left(a\right)\mathclose{}$ from both sides, and divide by $\alpha$:
+> Subtract ${g\mathopen{}\left(a\right)\mathclose{}}$ from both sides, and divide by $\alpha$:
 >
-> $$\frac{g\mathopen{}\left(a + \alpha\mathopen{}\left(r - a\right)\mathclose{}\right)\mathclose{} - g\mathopen{}\left(a\right)\mathclose{}}{\alpha} \le g\mathopen{}\left(r\right)\mathclose{} - g\mathopen{}\left(a\right)\mathclose{}.
+> $$\frac{{g\mathopen{}\left(a + \alpha\mathopen{}\left(r - a\right)\mathclose{}\right)\mathclose{}} - {g\mathopen{}\left(a\right)\mathclose{}}}{\alpha} \le {g\mathopen{}\left(r\right)\mathclose{}} - {g\mathopen{}\left(a\right)\mathclose{}}.
 > \tag{9}$$
 >
 > The [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the left side as $\alpha$ goes to $0$ is $g'\mathopen{}\left(a\right)\mathclose{} \mathopen{}\left(r - a\right)\mathclose{}$.
@@ -599,11 +599,48 @@ A classifier should make few wrong [guesses](fano-inequality.llms.md#def-guess).
 >
 > Figure 3: Each curve is the [cost of the wrong sign](#def-wrong-sign-cost) under one of the four [margin losses](#def-margin-loss). The horizontal axis is $\delta$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the more probable [label](https://morrison-lab.github.io/sds/classification.html#def-class) minus that of the other.
 
-# 5 Sources
+# 5 Sources and an exercise
 
 > **NOTE:**
 >
 > *Remark 1* (Sources, and what this page leaves out). Bartlett et al. ([2006](#ref-bartlett2006convexity)) proved [Theorem 2](#thm-convex-calibrated) and [Theorem 3](#thm-surrogate-bound). Their versions allow [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) with any [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), and they use the largest [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) below the [cost of the wrong sign](#def-wrong-sign-cost). They also show that a [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [margin loss](#def-margin-loss) without a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $0$ is never [classification-calibrated](#def-classification-calibrated). This page follows section 16.1 of Duchi ([2026](#ref-duchi2026information)). The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) ${R^{*}_{\varphi}}$ is over all [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the features. If only some functions are allowed, such as the linear ones in [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression), [Theorem 3](#thm-surrogate-bound) does not compare $m$ with the best allowed function. Duchi ([2026, sec. 16.6](#ref-duchi2026information)) calls this a well-known limitation. Section 14.3 there has a general form of [Theorem 1](#thm-conjugate-loss), and section 16.2 treats more than two [labels](https://morrison-lab.github.io/sds/classification.html#def-class).
+
+> **NOTE:**
+>
+> **Exercise 1 (The cost of the wrong sign under the exponential loss)** Let ${\varphi\mathopen{}\left(t\right)\mathclose{}} = \text{e}^{-t}$.
+>
+> Find the [cost of the wrong sign](#def-wrong-sign-cost).
+
+> **NOTE:**
+>
+> *Solution 1*. Let $\pi= \mathopen{}\left(1 + \delta\right)\mathclose{} / 2$. First, let $\delta< 1$. The [conditional margin risk](#def-conditional-margin-risk) is $\pi\text{e}^{-s} + \mathopen{}\left(1 - \pi\right)\mathclose{} \text{e}^{s}$, which is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) in $s$. Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $0$ when $\text{e}^{2 s} = \pi/ \mathopen{}\left(1 - \pi\right)\mathclose{}$, so the best [prediction](#def-real-valued-prediction) is half the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds):
+>
+> $$s= \frac{1}{2} {\ln\mathopen{}\left(\frac{\pi}{1 - \pi}\right)\mathclose{}}.
+> \tag{36}$$
+>
+> At this prediction, both terms are $\sqrt{\pi\mathopen{}\left(1 - \pi\right)\mathclose{}}$. The least conditional margin risk is their sum:
+>
+> $$\inf_{s} {{C_{\varphi}}\mathopen{}\left(s, \pi\right)\mathclose{}} = 2 \sqrt{\pi\mathopen{}\left(1 - \pi\right)\mathclose{}}.
+> \tag{37}$$
+>
+> The derivative of $\text{e}^{-t}$ at $0$ is $-1$, so [Equation 23](#eq-convex-calibrated-wrong) gives the least conditional margin risk ${\varphi\mathopen{}\left(0\right)\mathclose{}} = 1$ over the predictions that are not positive. The [cost](#def-wrong-sign-cost) is the difference:
+>
+> $$\begin{aligned}
+> {{\Delta_{\varphi}}\mathopen{}\left(\delta\right)\mathclose{}}
+> &= 1 - 2 \sqrt{\frac{1 + \delta}{2} \cdot \frac{1 - \delta}{2}} \\
+> &= 1 - \sqrt{1 - \delta^2}.
+> \end{aligned}
+> \tag{38}$$
+>
+> Now let $\delta= 1$. A large prediction $s$ makes the conditional margin risk $\text{e}^{-s}$ as close to $0$ as we like, so the formula also holds here.
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 16.1](#ref-duchi2026information)): [surrogate losses](surrogate-losses.llms.md#def-surrogate-loss) for two [labels](https://morrison-lab.github.io/sds/classification.html#def-class). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Murphy ([2022, sec. 4.3.2](#ref-murphy2022probabilistic)): a short introduction to [surrogate losses](surrogate-losses.llms.md#def-surrogate-loss). A free copy is on [the author’s book page](https://probml.github.io/pml-book/book1.html).
+> - Bartlett et al. ([2006](#ref-bartlett2006convexity)): the [theorems](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) on [classification-calibrated losses](surrogate-losses.llms.md#def-classification-calibrated), for general [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature).
 
 # References
 
@@ -612,5 +649,7 @@ Bartlett, Peter L., Michael I. Jordan, and Jon D. McAuliffe. 2006. “Convexity,
 Dawson, Robert J. MacG. 1995. “The ‘Unusual Episode’ Data Revisited.” *Journal of Statistics Education* 3 (3). <https://doi.org/10.1080/10691898.1995.11910499>.
 
 Duchi, John. 2026. *Information Theory, Learning, and Statistics*. <https://web.stanford.edu/~jduchi/projects/Duchi27.pdf>.
+
+Murphy, Kevin P. 2022. *Probabilistic Machine Learning: An Introduction*. MIT Press. <https://probml.github.io/pml-book/book1.html>.
 
 Back to top

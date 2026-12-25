@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 21:53:37 (PST)
+Last modified: 2026-12-25 11:09:45 (PST)
 
 An experiment costs time and money, so we want to choose one that will tell us much. We must choose before we see the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [mutual information](mutual-information.llms.md#def-mutual-information) between the unknown quantity and the data is the amount that an experiment tells us [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation). For [linear models](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) it is half the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant). When we know little before the experiment, the most [informative](https://morrison-lab.github.io/sds/bayesian-inference.html#def-informative-prior) [design](#def-experimental-design) is a [D-optimal design](#def-d-optimal-design).
 
@@ -127,9 +127,11 @@ An experiment costs time and money, so we want to choose one that will tell us m
 
 > **NOTE:**
 >
-> *Remark 1* (Two related terms). The [information gain](mutual-information.llms.md#def-information-gain) of a split in a decision tree is also [a mutual information](mutual-information.llms.md#rem-information-gain). There, the [class](https://morrison-lab.github.io/sds/classification.html#def-class) is the unknown parameter, the branch is the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and the split is the [design](#def-experimental-design).
+> *Remark 1* (The information gain of a decision tree). The [information gain](mutual-information.llms.md#def-information-gain) of a split in a decision tree is also [a mutual information](mutual-information.llms.md#rem-information-gain). There, the [class](https://morrison-lab.github.io/sds/classification.html#def-class) is the unknown parameter, the branch is the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and the split is the [design](#def-experimental-design).
+
+> **NOTE:**
 >
-> The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) of a model, or [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), is a different quantity. It is a mean [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the negative [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), not a mean [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+> *Remark 2* (Expected information is a different quantity from expected information gain). The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) of a model is its [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf). It is a mean [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the negative [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik). The [expected information gain](#def-expected-information-gain) of a [design](#def-experimental-design) is a mean [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
 
 # 2 Measurements with Gaussian noise
 
@@ -434,7 +436,21 @@ An experiment costs time and money, so we want to choose one that will tell us m
 
 > **NOTE:**
 >
-> *Remark 2* (An informative design depends on the model). All these criteria assume that the model is correct ([MacKay 1992](#ref-mackay1992information)). In [Example 7](#exm-d-optimal-line), the [D-optimal design](#def-d-optimal-design) has measurements only at $-1$ and at $1$. If the true relation is a curve, these measurements cannot show it, because some straight line passes through any two heights. Some measurements between the ends would let us check the model.
+> **Example 8 (The estimated line from two designs)**  
+>
+> In [Example 7](#exm-d-optimal-line), let the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) have [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2= 1$. The four places of each [design](#def-experimental-design) add up to $0$, so both [covariance matrices](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) are diagonal:
+>
+> $$\begin{aligned}
+> {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} &= \begin{bmatrix}\frac{1}{4} & 0 \\ 0 & \frac{1}{4}\end{bmatrix} && \text{(two at each end)} \\
+> {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} &= \begin{bmatrix}\frac{1}{4} & 0 \\ 0 & \frac{9}{20}\end{bmatrix} && \text{(evenly spaced)}
+> \end{aligned}
+> \tag{22}$$
+>
+> Their [determinants](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) are $1/16 \approx 0.06$ and $9/80 \approx 0.11$, which are the [reciprocals](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the values in [Example 7](#exm-d-optimal-line). The first one is smaller, as [Proposition 1](#prp-d-optimal-least-squares) says. The two designs give the same variance for the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept). The [D-optimal design](#def-d-optimal-design) gives a smaller variance for the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).
+
+> **NOTE:**
+>
+> *Remark 3* (An informative design depends on the model). All these criteria assume that the model is correct ([MacKay 1992](#ref-mackay1992information)). In [Example 7](#exm-d-optimal-line), the [D-optimal design](#def-d-optimal-design) has measurements only at $-1$ and at $1$. If the true relation is a curve, these measurements cannot show it, because some straight line passes through any two heights. Some measurements between the ends would let us check the model.
 
 > **NOTE:**
 >
@@ -443,7 +459,7 @@ An experiment costs time and money, so we want to choose one that will tell us m
 > Let the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) in a [linear model with a Gaussian prior](#def-bayesian-linear-model) be $\tau^2 \mathbf{W}$, where $\mathbf{W}$ is a fixed [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). Let $\mathbf{D}_1$ and $\mathbf{D}_2$ be two [design matrices](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) for which ${\det\mathopen{}\left({\mathbf{D}_1}^{\top} \mathbf{D}_1\right)\mathclose{}}$ and ${\det\mathopen{}\left({\mathbf{D}_2}^{\top} \mathbf{D}_2\right)\mathclose{}}$ are positive. As $\tau$ tends to infinity,
 >
 > $$G(\mathbf{D}_1) - G(\mathbf{D}_2) \to \frac{1}{2} \log \frac{{\det\mathopen{}\left({\mathbf{D}_1}^{\top} \mathbf{D}_1\right)\mathclose{}}}{{\det\mathopen{}\left({\mathbf{D}_2}^{\top} \mathbf{D}_2\right)\mathclose{}}}.
-> \tag{22}$$
+> \tag{23}$$
 
 > **NOTE:**
 >
@@ -454,23 +470,23 @@ An experiment costs time and money, so we want to choose one that will tell us m
 > &= {\det\mathopen{}\left(\tau^2 \mathbf{W} \mathopen{}\left(\frac{1}{\tau^2} {\mathbf{W}^{-1}} + \frac{1}{\sigma^2} {\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}\right)\mathclose{}} && \text{(factor)} \\
 > &= {\det\mathopen{}\left(\tau^2 \mathbf{W}\right)\mathclose{}} {\det\mathopen{}\left(\frac{1}{\tau^2} {\mathbf{W}^{-1}} + \frac{1}{\sigma^2} {\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}. && \text{(product)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{24}$$
 >
 > The first factor is the same for both designs, so it cancels in the difference of the [gains](#def-expected-information-gain). A [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) is a sum of products of the entries of the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), so it changes [continuously](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) with the entries. As $\tau$ tends to infinity, the second factor therefore tends to
 >
 > $${\det\mathopen{}\left(\frac{1}{\sigma^2} {\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}} = \frac{1}{\sigma^{2p}} {\det\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}},
-> \tag{24}$$
+> \tag{25}$$
 >
-> which is positive for both designs. The factor $1 / \sigma^{2p}$ is also the same for both designs, and the logarithm is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), so the difference tends to the right side of [Equation 22](#eq-wide-prior-gain-difference).
+> which is positive for both designs. The factor $1 / \sigma^{2p}$ is also the same for both designs, and the logarithm is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), so the difference tends to the right side of [Equation 23](#eq-wide-prior-gain-difference).
 
 > **NOTE:**
 >
-> **Example 8 (The gains approach the comparison of determinants)**  
+> **Example 9 (The gains approach the comparison of determinants)**  
 >
 > For the balance in [Example 4](#exm-weighing-designs), the values of ${\det\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}$ are $1$, $0$, and $4$, so the third [design](#def-experimental-design) is [D-optimal](#def-d-optimal-design) among the three. By [Theorem 3](#thm-wide-prior-gain-difference), its advantage over the first design tends to $\frac{1}{2} \log_2 4 = 1$ [bit](entropy.llms.md#def-bit). [Equation 18](#eq-weighing-gains) gives the difference for every $r$:
 >
 > $$G(\mathbf{D}_3) - G(\mathbf{D}_1) = \log_2 \frac{1 + 2 r}{1 + r} \text{ bits}.
-> \tag{25}$$
+> \tag{26}$$
 >
 > The difference is $0.585$ bits at $r = 1$, and $0.993$ bits at $r = 100$. [Figure 4](#fig-wide-prior-gain-difference) shows it for [priors](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) of different widths.
 >
@@ -516,7 +532,7 @@ An experiment costs time and money, so we want to choose one that will tell us m
 > $$G(\mathbf{D}) = \max_{\mathbf{D}'} G(\mathbf{D}')
 > \implies
 > {\det\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}} = \max_{\mathbf{D}'} {\det\mathopen{}\left({\mathbf{D}'}^{\top} \mathbf{D}'\right)\mathclose{}},
-> \tag{26}$$
+> \tag{27}$$
 >
 > where each [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) is over the designs $\mathbf{D}'$ in the set.
 
@@ -524,13 +540,13 @@ An experiment costs time and money, so we want to choose one that will tell us m
 >
 > *Proof*. Let $\mathbf{D}_1$ be a [D-optimal design](#def-d-optimal-design) in the set, and let $\mathbf{D}_2$ be a [design](#def-experimental-design) in the set that is not [D-optimal](#def-d-optimal-design). Then ${\det\mathopen{}\left({\mathbf{D}_1}^{\top} \mathbf{D}_1\right)\mathclose{}}$ is positive and larger than ${\det\mathopen{}\left({\mathbf{D}_2}^{\top} \mathbf{D}_2\right)\mathclose{}}$.
 >
-> If ${\det\mathopen{}\left({\mathbf{D}_2}^{\top} \mathbf{D}_2\right)\mathclose{}}$ is positive, the right side of [Equation 22](#eq-wide-prior-gain-difference) is positive. If it is zero, the second factor in [Equation 23](#eq-wide-prior-factor) tends to zero for $\mathbf{D}_2$ and to a positive number for $\mathbf{D}_1$, so $G(\mathbf{D}_1) - G(\mathbf{D}_2)$ tends to infinity. Either way, $G(\mathbf{D}_1) > G(\mathbf{D}_2)$ for every large enough $\tau$.
+> If ${\det\mathopen{}\left({\mathbf{D}_2}^{\top} \mathbf{D}_2\right)\mathclose{}}$ is positive, the right side of [Equation 23](#eq-wide-prior-gain-difference) is positive. If it is zero, the second factor in [Equation 24](#eq-wide-prior-factor) tends to zero for $\mathbf{D}_2$ and to a positive number for $\mathbf{D}_1$, so $G(\mathbf{D}_1) - G(\mathbf{D}_2)$ tends to infinity. Either way, $G(\mathbf{D}_1) > G(\mathbf{D}_2)$ for every large enough $\tau$.
 >
 > The set has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) designs that are not D-optimal, so one value of $\tau$ is large enough for each of them. From that value on, none of them has the largest gain.
 
 > **NOTE:**
 >
-> **Example 9 (A design for what we do not know yet)**  
+> **Example 10 (A design for what we do not know yet)**  
 >
 > A scale can weigh only one object at a time. We can use it twice, and its [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2= 1$ in [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) grams. We already know the mass of object A well, with [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) variance $0.2$. We know the mass of object B badly, with prior variance $4$. The two masses are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) in the prior.
 >
@@ -551,7 +567,7 @@ An experiment costs time and money, so we want to choose one that will tell us m
 > Let $\Sigma$ be the [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the [coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ in a [linear model with a Gaussian prior](#def-bayesian-linear-model). Let the [design](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) be a single [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}$, for a nonzero [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. Its [expected information gain](#def-expected-information-gain) is
 >
 > $$G({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}) = \frac{1}{2} \log \mathopen{}\left(1 + \frac{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}{\sigma^2}\right)\mathclose{}.
-> \tag{27}$$
+> \tag{28}$$
 >
 > The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the result of this measurement is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + \sigma^2$. Among several possible measurements, the one whose result has the largest variance has the largest gain.
 
@@ -568,7 +584,7 @@ An experiment costs time and money, so we want to choose one that will tell us m
 
 > **NOTE:**
 >
-> **Example 10 (The best second weighing)**  
+> **Example 11 (The best second weighing)**  
 >
 > We use the balance in [Example 4](#exm-weighing-designs) again. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is $\sigma^2= 1$. The [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) is $\Sigma= \mathbb{I}$. First we weigh both objects together, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1)}^{\top}$ and ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = 2$. By [Theorem 4](#thm-next-measurement), the first weighing gives $\frac{1}{2} \log_2 3 \approx 0.79$ [bits](entropy.llms.md#def-bit). By [Lemma 1](#lem-linear-posterior-covariance), the covariance matrix after this weighing is
 >
@@ -578,7 +594,7 @@ An experiment costs time and money, so we want to choose one that will tell us m
 > &= {\mathopen{}\left(\begin{bmatrix}2 & 1 \\ 1 & 2\end{bmatrix}\right)\mathclose{}}^{-1} && \text{(add)} \\
 > &= \frac{1}{3} \begin{bmatrix}2 & -1 \\ -1 & 2\end{bmatrix}. && \text{(invert)}
 > \end{aligned}
-> \tag{28}$$
+> \tag{29}$$
 >
 > The [posterior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) after the first weighing is the [prior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) for the second one. It is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) by the same [lemma](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma), so we can use [Theorem 4](#thm-next-measurement) again with this covariance matrix. We compare three choices for the second weighing:
 >
@@ -595,7 +611,7 @@ An experiment costs time and money, so we want to choose one that will tell us m
 > In a [linear model with a Gaussian prior](#def-bayesian-linear-model), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be the results of earlier measurements with the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{D}$. Let $G({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [expected information gain](#def-expected-information-gain) of a next measurement with the nonzero [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}$ after these results. This gain does not depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$:
 >
 > $$G({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \frac{1}{2} \log \mathopen{}\left(1 + \frac{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \Sigma_{\mathbf{D}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}{\sigma^2}\right)\mathclose{}.
-> \tag{29}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
@@ -603,22 +619,52 @@ An experiment costs time and money, so we want to choose one that will tell us m
 
 > **NOTE:**
 >
-> *Remark 3* (Earlier results can change the best next measurement in other models). By [Proposition 2](#prp-next-measurement), we can choose all the measurements at the start in a [linear model with a Gaussian prior](#def-bayesian-linear-model). In other models the result can matter. If the first pool in [Example 1](#exm-experimental-design) is positive, it can help to look at some of the same people again in a smaller pool. If the first pool is negative, none of these people has the infection, so a second look at them tells us nothing.
+> **Example 12 (Two possible results of the first weighing)**  
+>
+> We weigh two objects twice on a balance, as in [Example 11](#exm-next-measurement). Let both masses have [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) mean $10$ grams. The first weighing has both objects together in the left pan, and its result is $y$. By [Equation 10](#eq-linear-posterior-mean), the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) mean of each mass is $\frac{10 + y}{3}$ grams:
+>
+> - For $y= 23$ grams, each mass has posterior mean $11$ grams.
+> - For $y= 17$ grams, each mass has posterior mean $9$ grams.
+>
+> The [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) in [Equation 29](#eq-covariance-after-sum) is the same for both results. So for both results, the best second weighing is one object against the other, and it gives $0.79$ [bits](entropy.llms.md#def-bit).
+
+> **NOTE:**
+>
+> *Remark 4* (Earlier results can change the best next measurement in other models). By [Proposition 2](#prp-next-measurement), we can choose all the measurements at the start in a [linear model with a Gaussian prior](#def-bayesian-linear-model). In other models the result can matter. If the first pool in [Example 1](#exm-experimental-design) is positive, it can help to look at some of the same people again in a smaller pool. If the first pool is negative, none of these people has the infection, so a second look at them tells us nothing.
 
 # 5 Sources and exercises
 
 > **NOTE:**
 >
-> *Remark 4* (Sources). Lindley proposed to compare experiments by the mean decrease in the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the parameter ([Lindley 1956](#ref-lindley1956measure)). The mean decrease is [the mutual information](mutual-information.llms.md#thm-mutual-information-reduction) of the parameter and the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so it equals the [expected information gain](#def-expected-information-gain) by [Theorem 1](#thm-expected-information-gain). Chaloner and Verdinelli review the use of [prior distributions](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) in the choice of a [design](#def-experimental-design) ([Chaloner and Verdinelli 1995](#ref-chaloner1995bayesian)). Hotelling studied how to combine objects in weighings ([Hotelling 1944](#ref-hotelling1944some)). MacKay applies criteria of this kind to the choice of the next measurement ([MacKay 1992](#ref-mackay1992information)).
+> *Remark 5* (Sources). Lindley proposed to compare experiments by the mean decrease in the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the parameter ([Lindley 1956](#ref-lindley1956measure)). The mean decrease is [the mutual information](mutual-information.llms.md#thm-mutual-information-reduction) of the parameter and the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so it equals the [expected information gain](#def-expected-information-gain) by [Theorem 1](#thm-expected-information-gain). Chaloner and Verdinelli review the use of [prior distributions](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) in the choice of a [design](#def-experimental-design) ([Chaloner and Verdinelli 1995](#ref-chaloner1995bayesian)). Hotelling studied how to combine objects in weighings ([Hotelling 1944](#ref-hotelling1944some)). MacKay applies criteria of this kind to the choice of the next measurement ([MacKay 1992](#ref-mackay1992information)).
 
 > **NOTE:**
 >
-> **Exercise 1 (Three measurements of a parabola)**  
+> **Exercise 1 (A more common infection)**  
+>
+> In [Example 1](#exm-experimental-design), suppose that each person has the infection with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$ instead of $0.1$.
+>
+> Which number $k$ of people in the pool has the largest [expected information gain](#def-expected-information-gain)?
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> A pool of $k$ people gives a negative result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8^k$. As in [Example 3](#exm-expected-information-gain), the [gain](#def-expected-information-gain) is $h\mathopen{}\left(0.8^k\right)\mathclose{}$ [bits](entropy.llms.md#def-bit), where $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). This function increases up to $1/2$ and decreases after it, so the best $k$ is one of the two values with $0.8^k$ next to $1/2$ on either side:
+>
+> - For $k = 3$ the probability is $0.512$, and the gain is $h(0.512) \approx 0.9996$ bits.
+> - For $k = 4$ the probability is $0.4096$, and the gain is $h(0.4096) \approx 0.976$ bits.
+>
+> So the best pool has $3$ people.
+
+> **NOTE:**
+>
+> **Exercise 2 (Three measurements of a parabola)**  
 >
 > We measure the height of a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) at three places: $-1$, $a$, and $1$. The [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for a place $x$ is $\mathopen{}\left(1, x, x^2\right)\mathclose{}$, so the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) is
 >
 > $$\mathbf{D}= \begin{bmatrix}1 & -1 & 1 \\ 1 & a & a^2 \\ 1 & 1 & 1\end{bmatrix}.
-> \tag{30}$$
+> \tag{31}$$
 >
 > We may choose any $a$ from $-1$ to $1$.
 >
@@ -626,7 +672,7 @@ An experiment costs time and money, so we want to choose one that will tell us m
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 2*.
 >
 > The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mathbf{D}$ is [square](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-square-matrix), and a matrix and its [transpose](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-transpose) have the same [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant), so [the determinant of a product](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-product) gives ${\det\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}} = {\det\mathopen{}\left(\mathbf{D}\right)\mathclose{}}^2$. Expand ${\det\mathopen{}\left(\mathbf{D}\right)\mathclose{}}$ along the first [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row):
 >
@@ -635,9 +681,38 @@ An experiment costs time and money, so we want to choose one that will tell us m
 > &= {\mathopen{}\left(a - a^2\right)\mathclose{}} + {\mathopen{}\left(1 - a^2\right)\mathclose{}} + {\mathopen{}\left(1 - a\right)\mathclose{}} && \text{(expand)} \\
 > &= 2 {\mathopen{}\left(1 - a^2\right)\mathclose{}}. && \text{(add)}
 > \end{aligned}
-> \tag{31}$$
+> \tag{32}$$
 >
 > So ${\det\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}} = 4 {\mathopen{}\left(1 - a^2\right)\mathclose{}}^{2}$. For $a$ from $-1$ to $1$, this determinant is largest at $a = 0$, where its value is $4$. So the [D-optimal design](#def-d-optimal-design) has measurements at the two ends and in the middle.
+
+> **NOTE:**
+>
+> **Exercise 3 (The information from repeated weighings)**  
+>
+> We weigh one object $n$ times on the same scale. The weighings follow a [linear model with a Gaussian prior](#def-bayesian-linear-model). The [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of its mass is $r$ times the variance of the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise).
+>
+> Find the [expected information gain](#def-expected-information-gain) in [bits](entropy.llms.md#def-bit).
+
+> **NOTE:**
+>
+> *Solution 3*.
+>
+> The [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) is one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of $n$ ones, so ${\mathbf{D}}^{\top} \mathbf{D} = n$. The [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) has one entry, $r \sigma^2$. By [Theorem 2](#thm-linear-information-gain), the [gain](#def-expected-information-gain) is
+>
+> $$\frac{1}{2} \log_2 \mathopen{}\left(1 + nr\right)\mathclose{} \text{ bits}.
+> \tag{33}$$
+
+> **NOTE:**
+>
+> **Exercise 4 (The number of weighings for one more bit)** In [Exercise 3](#exr-repeated-weighing), let the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) be equal to the variance of the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise).
+>
+> How many weighings give an [expected information gain](#def-expected-information-gain) of $1$, $2$, and $3$ [bits](entropy.llms.md#def-bit)?
+
+> **NOTE:**
+>
+> *Solution 4*.
+>
+> By [Equation 33](#eq-sol-repeated-weighing) with $r = 1$, the [gain](#def-expected-information-gain) is $b$ [bits](entropy.llms.md#def-bit) when $1 + n= 4^b$, so we need $n= 4^b - 1$ weighings. We need $3$ weighings for $1$ bit, $15$ for $2$ bits, and $63$ for $3$ bits. Each further bit multiplies $1 + n$ by $4$.
 
 # References
 

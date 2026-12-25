@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 21:53:37 (PST)
+Last modified: 2026-12-25 11:09:45 (PST)
 
 There are many ways to say how different two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) are. Four of them are the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance), the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), the [chi-squared divergence](#def-chi-squared-divergence), and the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](#def-hellinger-distance). The proofs of their basic properties repeat the same steps. This page gives one definition that covers all four, and proves those properties once.
 
@@ -586,6 +586,12 @@ There are many ways to say how different two [distributions](https://morrison-la
 > **NOTE:**
 >
 > *Remark 2* (Sources). Duchi ([2026, sec. 2.2](#ref-duchi2026information)) defines [f-divergences](#def-f-divergence), and states the [data processing inequality](#thm-f-divergence-data-processing) for them in section 2.2.5. The [Wikipedia article on f-divergences](https://en.wikipedia.org/wiki/F-divergence) ([Wikipedia contributors 2026](#ref-wikipedia_f_divergence)) says which [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) keep every f-divergence.
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 2.2](#ref-duchi2026information)): [f-divergences](f-divergences.llms.md#def-f-divergence) and the [data processing inequality](f-divergences.llms.md#thm-f-divergence-data-processing) for them. A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
 
 # References
 

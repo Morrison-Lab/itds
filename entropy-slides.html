@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 21:53:37 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 11:09:45 (PST)</p>
 </section><section class="slide level2"><p>This page builds on the definitions of <a href="https://morrison-lab.github.io/pds/entropy.html#sec-entropy">entropy, cross-entropy and Kullback–Leibler divergence</a> in <em><a href="https://morrison-lab.github.io/pds/">Probability for Data Science</a></em>.</p>
 </section><section id="sec-surprisal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Surprisal</h2>
@@ -514,15 +514,17 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/entropy.html#def-surp
 &amp;&amp;
 \end{aligned}
 \tag{9}\]</span></span></p>
-<p>Since <span class="math inline">\(1/p\)</span> is strictly decreasing for <span class="math inline">\(p &gt; 0\)</span>, the middle step is an equality exactly when <span class="math inline">\(\mathbb{P}(X=x) = 1\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of such a value is likewise <a href="https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative">never negative</a>, which follows from the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">definition of the surprisal</a>.</p>
+<p>Since <span class="math inline">\(1/p\)</span> is strictly decreasing for <span class="math inline">\(p &gt; 0\)</span>, the middle step is an equality exactly when <span class="math inline">\(\mathbb{P}(X=x) = 1\)</span>. By <a href="#/thm-surprisal-log-rarity" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of <span class="math inline">\(x\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of its <a href="#/def-rarity">rarity</a>. When the base of that logarithm is greater than 1, such as 2 or <span class="math inline">\(\text{e}\)</span>, the logarithm function with that base is increasing and equals 0 at 1, so the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">lower bound</a> of 1 on the rarity in <a href="#/eq-rarity-discrete-at-least-one" class="quarto-xref">Equation&nbsp;8</a> gives</p>
+<p><span id="eq-rarity-discrete-at-least-one-surprisal"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \ge 0. \tag{10}\]</span></span></p>
+<p><a href="https://morrison-lab.github.io/pds/"><em>Probability for Data Science</em></a> proves this <a href="https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative">nonnegativity of surprisal</a> directly from the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">definition of the surprisal</a>.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X is the outcome of one coin toss --><div id="exm-rarity-discrete-at-least-one" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Rarities of a loaded coin)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes three rarities from given probabilities -->
 <p>Let <span class="math inline">\(X\)</span> record one toss of a coin that lands heads (<span class="math inline">\(X = 1\)</span>) with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\mathbb{P}(X=1) = 3/4\)</span> and tails (<span class="math inline">\(X = 0\)</span>) with probability <span class="math inline">\(\mathbb{P}(X=0) = 1/4\)</span>. By <a href="#/def-rarity" class="quarto-xref">Definition&nbsp;1</a>, the <a href="#/def-rarity">rarity</a> of heads is</p>
-<p><span id="eq-rarity-discrete-at-least-one-heads"><span class="math display">\[{\mathbb{r}\mathopen{}\left(1\right)\mathclose{}} = \frac{1}{3/4} = \frac{4}{3}, \tag{10}\]</span></span></p>
+<p><span id="eq-rarity-discrete-at-least-one-heads"><span class="math display">\[{\mathbb{r}\mathopen{}\left(1\right)\mathclose{}} = \frac{1}{3/4} = \frac{4}{3}, \tag{11}\]</span></span></p>
 <p>and the rarity of tails is</p>
-<p><span id="eq-rarity-discrete-at-least-one-tails"><span class="math display">\[{\mathbb{r}\mathopen{}\left(0\right)\mathclose{}} = \frac{1}{1/4} = 4. \tag{11}\]</span></span></p>
+<p><span id="eq-rarity-discrete-at-least-one-tails"><span class="math display">\[{\mathbb{r}\mathopen{}\left(0\right)\mathclose{}} = \frac{1}{1/4} = 4. \tag{12}\]</span></span></p>
 <p>Both rarities are greater than <span class="math inline">\(1\)</span>, as <a href="#/cor-rarity-discrete-at-least-one" class="quarto-xref">Corollary&nbsp;1</a> says, since neither value has probability <span class="math inline">\(1\)</span>.</p>
 <p>If the coin instead always lands heads, then <span class="math inline">\(\mathbb{P}(X=1) = 1\)</span>, and the rarity of heads is <span class="math inline">\({\mathbb{r}\mathopen{}\left(1\right)\mathclose{}} = 1\)</span>, the case of equality.</p>
 </div>
@@ -536,7 +538,7 @@ k
 &amp;= \log_2 \frac{1}{p} \\
 &amp;= -\log_2 p,
 \end{aligned}
-\tag{12}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>which, by the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">definition of surprisal</a>, is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of any one of them, in <a href="#/def-bit">bits</a>.</p>
 <p>Ten tosses that all land heads have probability <span class="math inline">\(2^{-10}\)</span>, so</p>
 <p><span id="eq-surprisal-coins-2"><span class="math display">\[
@@ -545,15 +547,15 @@ k
 &amp;= -\log_2 2^{-10} \\
 &amp;= 10 \text{ bits}.
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{14}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-surprisal-log-half" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Surprisal as a logarithm to base one half)</strong></span> For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">value</a> <span class="math inline">\(x\)</span> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> with <span class="math inline">\(\mathbb{P}(X=x) &gt; 0\)</span>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> in <a href="#/def-bit">bits</a> is</p>
-<p><span id="eq-thm-surprisal-log-half"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = \log_{1/2} \mathbb{P}(X=x). \tag{14}\]</span></span></p>
+<p><span id="eq-thm-surprisal-log-half"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = \log_{1/2} \mathbb{P}(X=x). \tag{15}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(p = \mathbb{P}(X=x)\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#rem-logarithm-formula">change of base formula</a> gives</p>
-<p><span id="eq-thm-surprisal-log-half-2"><span class="math display">\[\log_b y = \frac{{\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}}}{{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}} \tag{15}\]</span></span></p>
+<p><span id="eq-thm-surprisal-log-half-2"><span class="math display">\[\log_b y = \frac{{\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}}}{{\operatorname{log}\mathopen{}\left\{b\right\}\mathclose{}}} \tag{16}\]</span></span></p>
 <p>for <span class="math inline">\(y &gt; 0\)</span> and <span class="math inline">\(b &gt; 0\)</span> with <span class="math inline">\(b \ne 1\)</span>. With <span class="math inline">\(b = 1/2\)</span> and <span class="math inline">\(y = p\)</span>,</p>
 <p><span id="eq-thm-surprisal-log-half-3"><span class="math display">\[
 \begin{aligned}
@@ -564,7 +566,7 @@ k
 &amp;= -\log_2 p \\
 &amp;= {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}.
 \end{aligned}
-\tag{16}\]</span></span></p>
+\tag{17}\]</span></span></p>
 <p>The step from the third to the fourth line is the change of base formula with <span class="math inline">\(b = 2\)</span>, and the last step is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">definition of surprisal</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-surprisal-log-half" class="theorem example">
@@ -587,7 +589,7 @@ k
 </section><section class="slide level2"><div id="def-nat" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Nat)</strong></span> A <strong>nat</strong> is the unit of information when the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> in <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a>, and in every quantity built from it, is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural logarithm</a>.</p>
 <p>For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">value</a> <span class="math inline">\(x\)</span> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span>, with positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\mathbb{P}(X= x)\)</span>, the surprisal in nats is</p>
-<p><span id="eq-nat"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\ln \mathbb{P}(X= x). \tag{17}\]</span></span></p>
+<p><span id="eq-nat"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\ln \mathbb{P}(X= x). \tag{18}\]</span></span></p>
 <p>By <a href="#/prp-surprisal-one-unit" class="quarto-xref">Proposition&nbsp;1</a>, one nat is the surprisal of a value with probability <span class="math inline">\(1/\text{e}\)</span>, about <span class="math inline">\(0.368\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-coin-nats" class="theorem example">
@@ -599,12 +601,12 @@ k
 &amp;= \ln 2 \\
 &amp;\approx 0.693 \text{ nats}.
 \end{aligned}
-\tag{18}\]</span></span></p>
+\tag{19}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-hartley" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Hartley (ban, dit))</strong></span> A <strong>hartley</strong> (symbol Hart) <span class="citation" data-cites="iec80000132008">(<a href="#/references" role="doc-biblioref" onclick="">International Electrotechnical Commission 2008</a>)</span>, also called a <strong>ban</strong> or a <strong>dit</strong> (decimal digit), is the unit of information when the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> in <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a>, and in every quantity built from it, has base <span class="math inline">\(10\)</span>.</p>
 <p>For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">value</a> <span class="math inline">\(x\)</span> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span>, with positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\mathbb{P}(X= x)\)</span>, the surprisal in hartleys is</p>
-<p><span id="eq-hartley"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log_{10} \mathbb{P}(X= x). \tag{19}\]</span></span></p>
+<p><span id="eq-hartley"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = -\log_{10} \mathbb{P}(X= x). \tag{20}\]</span></span></p>
 <p>By <a href="#/prp-surprisal-one-unit" class="quarto-xref">Proposition&nbsp;1</a>, one hartley is the surprisal of a value with probability <span class="math inline">\(1/10\)</span>.</p>
 <p>In words, a hartley is the surprisal of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> of one trial whose ten <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> are equally likely, such as one decimal digit drawn <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniformly at random</a>.</p>
 </div>
@@ -616,7 +618,7 @@ k
 -\log_2 \tfrac{1}{10} &amp;= \log_2 10 \approx 3.322 \text{ bits},\\
 -\ln \tfrac{1}{10} &amp;= \ln 10 \approx 2.303 \text{ nats}.
 \end{aligned}
-\tag{20}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <!-- no-figure: three values of one surprisal -->
 </div>
 </section><section class="slide level2"><div id="rem-bits-nats" class="proof remark">
@@ -627,7 +629,7 @@ k
 &amp;= \frac{-\ln p}{\ln 2}\\
 &amp;\approx 1.443 \times (-\ln p).
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{22}\]</span></span></p>
 <p>So a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">value</a> with a <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of <span class="math inline">\(1\)</span> <a href="#/def-nat">nat</a> has a surprisal of <span class="math inline">\(1 / \ln 2 \approx 1.443\)</span> <a href="#/def-bit">bits</a>, and the <span class="math inline">\(\ln 2 \approx 0.693\)</span> <a href="#/def-nat">nats</a> of <a href="#/exm-coin-nats" class="quarto-xref">Example&nbsp;7</a> are exactly <span class="math inline">\(\ln 2 / \ln 2 = 1\)</span> <a href="#/def-bit">bit</a>.</p>
 <p>The same rule converts to and from <a href="#/def-hartley">hartleys</a>: a surprisal of <span class="math inline">\(s\)</span> nats is <span class="math inline">\(s / \ln 10\)</span> hartleys, and a surprisal of <span class="math inline">\(s\)</span> bits is <span class="math inline">\(s \cdot\log_{10} 2\)</span> hartleys. So</p>
 <ul>
@@ -646,7 +648,7 @@ k
 </div>
 </section><section class="slide level2"><div id="thm-surprisal-log-rarity-continuous" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Surprisal of a continuous value is the logarithm of the rarity)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> <span class="math inline">\(\mathbb{p}\)</span>, and let <span class="math inline">\(x\)</span> be a value with <span class="math inline">\(\mathbb{p}(x) &gt; 0\)</span>. Then the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of <span class="math inline">\(x\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of its <a href="#/def-rarity">rarity</a>:</p>
-<p><span id="eq-surprisal-log-rarity-continuous"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. \tag{22}\]</span></span></p>
+<p><span id="eq-surprisal-log-rarity-continuous"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. \tag{23}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-surprisal-log-rarity-continuous-2"><span class="math display">\[
@@ -656,7 +658,7 @@ k
 &amp;= {\operatorname{log}\mathopen{}\left\{\frac{1}{\mathbb{p}(x)}\right\}\mathclose{}} &amp;&amp; \text{(logarithm of a reciprocal)} \\
 &amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}. &amp;&amp; \text{(definition of rarity)}
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{24}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-surprisal-log-rarity" class="proof remark">
 <p><span class="proof-title"><em>Remark 6</em> (Reading the rarity of a value). </span>A <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> can exceed <span class="math inline">\(1\)</span>, so for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv">continuous random variable</a> the <a href="#/def-rarity">rarity</a> can be below <span class="math inline">\(1\)</span>, and then the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> is negative (<a href="#/thm-surprisal-log-rarity-continuous" class="quarto-xref">Theorem&nbsp;3</a>). For a mass, a rarity of <span class="math inline">\(r\)</span> reads “one in <span class="math inline">\(r\)</span>”, and the surprisal is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of <span class="math inline">\(r\)</span> (<a href="#/thm-surprisal-log-rarity" class="quarto-xref">Theorem&nbsp;1</a>).</p>
@@ -711,18 +713,18 @@ k
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \\
 &amp;= {\mathbb{E}\mathopen{}\left[{\operatorname{log}\mathopen{}\left\{{\mathbb{r}\mathopen{}\left(X\right)\mathclose{}}\right\}\mathclose{}}\right]\mathclose{}}.
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{25}\]</span></span></p>
 <p>The second line is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">definition of surprisal</a>, and the third is <a href="#/thm-surprisal-log-rarity" class="quarto-xref">Theorem&nbsp;1</a>, so the entropy is also the expectation of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the <a href="#/def-rarity">rarity</a>.</p>
 <p>So <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> is the average number of <a href="./entropy.html#def-bit">bits</a> (with base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>) needed to record a value of <span class="math inline">\(X\)</span> when each value <span class="math inline">\(x\)</span> costs <span class="math inline">\({\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}\)</span> bits. The <a href="./source-coding.html#thm-source-coding">source coding theorem</a>, on a later page of these notes, makes that average precise: no <a href="./source-coding.html#def-uniquely-decodable">uniquely decodable code</a> does better.</p>
 </div>
 </section><section class="slide level2"><div id="def-perplexity" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Perplexity)</strong></span> The <strong>perplexity</strong> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function">exponential</a> of its <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, with the same base as the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> in the entropy:</p>
-<p><span id="eq-perplexity"><span class="math display">\[{\mathrm{PP}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}b^{{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}}. \tag{25}\]</span></span></p>
+<p><span id="eq-perplexity"><span class="math display">\[{\mathrm{PP}\mathopen{}\left(X\right)\mathclose{}} \stackrel{\text{def}}{=}b^{{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}}. \tag{26}\]</span></span></p>
 <p>With base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>, <span class="math inline">\({\mathrm{PP}\mathopen{}\left(X\right)\mathclose{}} = 2^{{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}}\)</span> with <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> in <a href="#/def-bit">bits</a>. With <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural logarithms</a>, <span class="math inline">\({\mathrm{PP}\mathopen{}\left(X\right)\mathclose{}} = \text{e}^{{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}}\)</span> with <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> in <a href="#/def-nat">nats</a>. The two give the same value.</p>
 </div>
 </section><section class="slide level2"><div id="thm-perplexity-geometric-mean" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Perplexity is the probability-weighted geometric mean of the rarities)</strong></span> For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span>, the <a href="#/def-perplexity">perplexity</a> is a weighted geometric mean <!-- check-term-links: allow --> of the <a href="#/def-rarity">rarities</a>, each raised to its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>. Take <span class="math inline">\(x\)</span> over the values with <span class="math inline">\(\mathbb{P}(X=x) &gt; 0\)</span>. Then</p>
-<p><span id="eq-perplexity-geometric-mean"><span class="math display">\[{\mathrm{PP}\mathopen{}\left(X\right)\mathclose{}} = \prod_x {\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}^{\mathbb{P}(X=x)}. \tag{26}\]</span></span></p>
+<p><span id="eq-perplexity-geometric-mean"><span class="math display">\[{\mathrm{PP}\mathopen{}\left(X\right)\mathclose{}} = \prod_x {\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}^{\mathbb{P}(X=x)}. \tag{27}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-perplexity-geometric-mean-2"><span class="math display">\[
@@ -739,7 +741,7 @@ k
 &amp;= \prod_x {\mathbb{r}\mathopen{}\left(x\right)\mathclose{}}^{\mathbb{P}(X=x)}
 &amp;&amp; \text{(} b^{\log_b y} = y \text{)}
 \end{aligned}
-\tag{27}\]</span></span></p>
+\tag{28}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-perplexity-uniform" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Perplexity of a uniform distribution)</strong></span> &nbsp;</p>
@@ -780,16 +782,16 @@ k
 </div>
 </section><section class="slide level2"><div id="def-collision-probability" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Collision probability)</strong></span> The <strong>collision probability</strong> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> is the chance that <span class="math inline">\(X\)</span> and a second variable <span class="math inline">\(X'\)</span> take the same value, where <span class="math inline">\(X\)</span> and <span class="math inline">\(X'\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-iid">IID</a>:</p>
-<p><span id="eq-collision-probability"><span class="math display">\[\mathbb{P}(X = X'). \tag{28}\]</span></span></p>
+<p><span id="eq-collision-probability"><span class="math display">\[\mathbb{P}(X = X'). \tag{29}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-renyi-entropy" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Rényi entropy of order 2 (collision entropy))</strong></span> The <strong>Rényi entropy of order 2</strong>, also called the <strong>collision entropy</strong> <span class="citation" data-cites="wikipedia_renyi_entropy">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026</a>)</span>, of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> is the negative <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, <!-- check-term-links: allow --> where <span class="math inline">\({\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> evaluated at the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> itself:</p>
-<p><span id="eq-renyi-entropy"><span class="math display">\[{\mathbb{H}_{2}\mathopen{}\left(X\right)\mathclose{}} = -\log {\mathbb{E}\mathopen{}\left[{\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}. \tag{29}\]</span></span></p>
+<p><span id="eq-renyi-entropy"><span class="math display">\[{\mathbb{H}_{2}\mathopen{}\left(X\right)\mathclose{}} = -\log {\mathbb{E}\mathopen{}\left[{\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}. \tag{30}\]</span></span></p>
 <p>Rényi introduced this case of a family of <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> <span class="citation" data-cites="renyi1961measures">(<a href="#/references" role="doc-biblioref" onclick="">Rényi 1961</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-expected-probability-collision" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (The expected probability is the collision probability)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a>, and let <span class="math inline">\(X'\)</span> be a variable such that <span class="math inline">\(X\)</span> and <span class="math inline">\(X'\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-iid">IID</a>. Then</p>
-<p><span id="eq-expected-probability-collision"><span class="math display">\[{\mathbb{E}\mathopen{}\left[\mathbb{P}(X)\right]\mathclose{}} = \sum_x \mathbb{P}(X=x)^2 = \mathbb{P}(X = X'). \tag{30}\]</span></span></p>
+<p><span id="eq-expected-probability-collision"><span class="math display">\[{\mathbb{E}\mathopen{}\left[\mathbb{P}(X)\right]\mathclose{}} = \sum_x \mathbb{P}(X=x)^2 = \mathbb{P}(X = X'). \tag{31}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of <span class="math inline">\(\mathbb{P}(X)\)</span> adds, over the values <span class="math inline">\(x\)</span>, the value <span class="math inline">\(\mathbb{P}(X=x)\)</span> times its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\mathbb{P}(X=x)\)</span>:</p>
@@ -799,7 +801,7 @@ k
 &amp;= \sum_x \mathbb{P}(X=x) \, \mathbb{P}(X=x) \\
 &amp;= \sum_x \mathbb{P}(X=x)^2.
 \end{aligned}
-\tag{31}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>The variables <span class="math inline">\(X\)</span> and <span class="math inline">\(X'\)</span> take the same value exactly when both equal some value <span class="math inline">\(x\)</span>. Because <span class="math inline">\(X\)</span> and <span class="math inline">\(X'\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-iid">IID</a>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that both equal <span class="math inline">\(x\)</span> is <span class="math inline">\(\mathbb{P}(X=x) \, \mathbb{P}(X'=x) = \mathbb{P}(X=x)^2\)</span>. Adding over the values <span class="math inline">\(x\)</span> gives</p>
 <p><span id="eq-expected-probability-collision-3"><span class="math display">\[
 \begin{aligned}
@@ -807,17 +809,17 @@ k
 &amp;= \sum_x \mathbb{P}(X=x, X'=x) \\
 &amp;= \sum_x \mathbb{P}(X=x)^2.
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p>The expectation <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathbb{P}(X)\right]\mathclose{}}\)</span> and the <a href="#/def-collision-probability">collision probability</a> <span class="math inline">\(\mathbb{P}(X = X')\)</span> both equal <span class="math inline">\(\sum_x \mathbb{P}(X=x)^2\)</span>, so they are equal.</p>
 </div>
 </section><section class="slide level2"><div id="thm-collision-entropy-at-most-entropy" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (The collision entropy is at most the Shannon entropy)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> with values <span class="math inline">\(x_1, \ldots, x_n\)</span>. Then the <a href="#/def-renyi-entropy">collision entropy</a> is at most the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>:</p>
-<p><span id="eq-collision-entropy-at-most-entropy"><span class="math display">\[{\mathbb{H}_{2}\mathopen{}\left(X\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{33}\]</span></span></p>
+<p><span id="eq-collision-entropy-at-most-entropy"><span class="math display">\[{\mathbb{H}_{2}\mathopen{}\left(X\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{34}\]</span></span></p>
 <p>The two coincide exactly when each value that <span class="math inline">\(X\)</span> takes with positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> has the same probability.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\({\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\)</span> for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> evaluated at <span class="math inline">\(X\)</span>. The function <span class="math inline">\(-\log\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function">strictly convex</a>, so <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen">Jensen’s inequality</a> gives</p>
-<p><span id="eq-collision-entropy-at-most-entropy-2"><span class="math display">\[{\mathbb{E}\mathopen{}\left[-\log {\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \ge -\log {\mathbb{E}\mathopen{}\left[{\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}, \tag{34}\]</span></span></p>
+<p><span id="eq-collision-entropy-at-most-entropy-2"><span class="math display">\[{\mathbb{E}\mathopen{}\left[-\log {\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \ge -\log {\mathbb{E}\mathopen{}\left[{\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}, \tag{35}\]</span></span></p>
 <p>with equality exactly when <span class="math inline">\({\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\)</span> is constant. The left side is <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span>. The right side is <span class="math inline">\({\mathbb{H}_{2}\mathopen{}\left(X\right)\mathclose{}}\)</span> by its definition. The function <span class="math inline">\({\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\)</span> is constant exactly when every value that <span class="math inline">\(X\)</span> takes with positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> has that same probability. <!-- check-term-links: allow --></p>
 </div>
 </section><section class="slide level2"><div id="exm-collision-entropy-three-values" class="theorem example">
@@ -847,28 +849,28 @@ k
 </div>
 </section><section class="slide level2"><div id="rem-surprisal-fisher-information" class="proof remark">
 <p><span class="proof-title"><em>Remark 12</em> (Surprisal and the Fisher information). </span>When the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> depend on a parameter <span class="math inline">\(\theta\)</span>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">value</a> <span class="math inline">\(x\)</span> is <span class="math inline">\(-\log \mathbb{p}(x \mid \theta)\)</span>, which is minus the log-likelihood:</p>
-<p><span id="eq-surprisal-fisher-information"><span class="math display">\[\mathbb{s}_{\theta}(x) = -\log \mathbb{p}(x \mid \theta) = -\ell(\theta). \tag{35}\]</span></span></p>
+<p><span id="eq-surprisal-fisher-information"><span class="math display">\[\mathbb{s}_{\theta}(x) = -\log \mathbb{p}(x \mid \theta) = -\ell(\theta). \tag{36}\]</span></span></p>
 <p>Its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative with respect to</a> <span class="math inline">\(\theta\)</span> is minus the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score">score</a>:</p>
-<p><span id="eq-surprisal-fisher-information-2"><span class="math display">\[\frac{\partial}{\partial \theta} \mathbb{s}_{\theta}(x) = -{\ell'\mathopen{}\left(\theta\right)\mathclose{}}. \tag{36}\]</span></span></p>
+<p><span id="eq-surprisal-fisher-information-2"><span class="math display">\[\frac{\partial}{\partial \theta} \mathbb{s}_{\theta}(x) = -{\ell'\mathopen{}\left(\theta\right)\mathclose{}}. \tag{37}\]</span></span></p>
 <p>The expected squared score is the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">expected information</a>, also called the Fisher information. It is also the expected <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative">second derivative</a> of the surprisal, when <span class="math inline">\(X\)</span> is drawn from the model at the true parameter value <span class="math inline">\(\theta_0\)</span>, and the score is evaluated at that same <span class="math inline">\(X\)</span>:</p>
 <p><span id="eq-surprisal-fisher-information-3"><span class="math display">\[
 \mathcal{I}(\theta_0)
 = \mathbb{E}_{\theta_0}\mathopen{}\left[{\ell'\mathopen{}\left(\theta_0\right)\mathclose{}}^2\right]\mathclose{}
 = \mathbb{E}_{\theta_0}\mathopen{}\left[\left.{\frac{\partial^2}{\partial \theta^2} \mathbb{s}_{\theta}(X)}\right|_{\theta= \theta_0}\right]\mathclose{}.
-\tag{37}\]</span></span></p>
+\tag{38}\]</span></span></p>
 <p>It is also the second derivative, at the true parameter value, of the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> between the model at that value and the model at the varying value (<a href="https://morrison-lab.github.io/sds/intro-MLEs.html#thm-fisher-kl-curvature">proved in the sds notes</a>):</p>
-<p><span id="eq-surprisal-fisher-information-4"><span class="math display">\[\left.{\frac{\partial^2}{\partial \theta^2} {{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}}\right|_{\theta= \theta_0} = \mathcal{I}(\theta_0). \tag{38}\]</span></span></p>
+<p><span id="eq-surprisal-fisher-information-4"><span class="math display">\[\left.{\frac{\partial^2}{\partial \theta^2} {{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}}\right|_{\theta= \theta_0} = \mathcal{I}(\theta_0). \tag{39}\]</span></span></p>
 </div>
 </section><section id="sec-conditional-entropy" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Joint and conditional surprisal and entropy</h2>
 <!-- No slidebreak here: the heading shares its slide with the def-joint-surprisal div. -->
 <div id="def-joint-surprisal" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Joint surprisal)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf">joint probability mass function</a> <span class="math inline">\(p(x, y) \stackrel{\text{def}}{=}\mathbb{P}(X=x, Y=y)\)</span>. The <strong>joint surprisal</strong> of a pair of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">values</a> <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(p(x, y) &gt; 0\)</span> is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of that pair:</p>
-<p><span id="eq-joint-surprisal"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} \stackrel{\text{def}}{=}-\log p(x, y). \tag{39}\]</span></span></p>
+<p><span id="eq-joint-surprisal"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} \stackrel{\text{def}}{=}-\log p(x, y). \tag{40}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-conditional-surprisal" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Conditional surprisal)</strong></span> For <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> as in <a href="#/def-joint-surprisal" class="quarto-xref">Definition&nbsp;8</a>, the <strong>conditional surprisal</strong> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">value</a> <span class="math inline">\(y\)</span> given a value <span class="math inline">\(x\)</span> with <span class="math inline">\(\mathbb{P}(X=x) &gt; 0\)</span> and <span class="math inline">\(\mathbb{P}(Y=y \mid X=x) &gt; 0\)</span> is</p>
-<p><span id="eq-conditional-surprisal"><span class="math display">\[{\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}} \stackrel{\text{def}}{=}-\log \mathbb{P}(Y=y \mid X=x). \tag{40}\]</span></span></p>
+<p><span id="eq-conditional-surprisal"><span class="math display">\[{\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}} \stackrel{\text{def}}{=}-\log \mathbb{P}(Y=y \mid X=x). \tag{41}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-joint-conditional-surprisal" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Joint and conditional surprisal of a noisy copy)</strong></span> &nbsp;</p>
@@ -887,7 +889,7 @@ k
 </div>
 </section><section class="slide level2"><div id="thm-surprisal-chain-rule" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Chain rule for surprisal)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> and <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">values</a> <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> with <span class="math inline">\(\mathbb{P}(X=x, Y=y) &gt; 0\)</span>,</p>
-<p><span id="eq-surprisal-chain-rule"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}}. \tag{41}\]</span></span></p>
+<p><span id="eq-surprisal-chain-rule"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}}. \tag{42}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Since <span class="math inline">\(\mathbb{P}(X=x, Y=y) = \mathbb{P}(X=x) \, \mathbb{P}(Y=y \mid X=x)\)</span>,</p>
@@ -899,11 +901,11 @@ k
 &amp;= -\log \mathbb{P}(X=x) - \log \mathbb{P}(Y=y \mid X=x) \\
 &amp;= {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}}.
 \end{aligned}
-\tag{42}\]</span></span></p>
+\tag{43}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-conditional-surprisal-difference" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 2 (Conditional surprisal as a difference)</strong></span> For <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>, <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> as in <a href="#/thm-surprisal-chain-rule" class="quarto-xref">Theorem&nbsp;7</a>,</p>
-<p><span id="eq-conditional-surprisal-difference"><span class="math display">\[{\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} - {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}. \tag{43}\]</span></span></p>
+<p><span id="eq-conditional-surprisal-difference"><span class="math display">\[{\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} - {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}. \tag{44}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Subtract <span class="math inline">\({\mathbb{s}\mathopen{}\left(x\right)\mathclose{}}\)</span> from both sides of <a href="#/thm-surprisal-chain-rule" class="quarto-xref">Theorem&nbsp;7</a>:</p>
@@ -913,7 +915,7 @@ k
 &amp;= {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}} - {\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \\
 &amp;= {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}}.
 \end{aligned}
-\tag{44}\]</span></span></p>
+\tag{45}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-surprisal-chain-rule-noisy-copy" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (Chain rule for surprisal with a noisy copy)</strong></span> &nbsp;</p>
@@ -932,12 +934,12 @@ k
 </div>
 </section><section class="slide level2"><div id="lem-surprisal-chain-rule-reversed" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 1 (Chain rule for surprisal with the conditioning reversed)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> and <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> with <span class="math inline">\(\mathbb{P}(X=x, Y=y) &gt; 0\)</span>,</p>
-<p><span id="eq-surprisal-chain-rule-reversed"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x \mid y\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(y\right)\mathclose{}}. \tag{45}\]</span></span></p>
+<p><span id="eq-surprisal-chain-rule-reversed"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x \mid y\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(y\right)\mathclose{}}. \tag{46}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Applying <a href="#/thm-surprisal-chain-rule" class="quarto-xref">Theorem&nbsp;7</a> with the roles of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> swapped gives</p>
-<p><span id="eq-surprisal-chain-rule-reversed-2"><span class="math display">\[{\mathbb{s}\mathopen{}\left(y, x\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(y\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(x \mid y\right)\mathclose{}}. \tag{46}\]</span></span></p>
-<p>Both <span class="math inline">\(\mathbb{P}(Y=y, X=x)\)</span> and <span class="math inline">\(\mathbb{P}(X=x, Y=y)\)</span> are the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of the same pair of values, so <span class="math inline">\({\mathbb{s}\mathopen{}\left(y, x\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}}\)</span>. Substituting <span class="math inline">\({\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}}\)</span> for <span class="math inline">\({\mathbb{s}\mathopen{}\left(y, x\right)\mathclose{}}\)</span> in <a href="#/eq-surprisal-chain-rule-reversed-2" class="quarto-xref">Equation&nbsp;46</a>, and swapping the two summands, gives the claim.</p>
+<p><span id="eq-surprisal-chain-rule-reversed-2"><span class="math display">\[{\mathbb{s}\mathopen{}\left(y, x\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(y\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(x \mid y\right)\mathclose{}}. \tag{47}\]</span></span></p>
+<p>Both <span class="math inline">\(\mathbb{P}(Y=y, X=x)\)</span> and <span class="math inline">\(\mathbb{P}(X=x, Y=y)\)</span> are the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of the same pair of values, so <span class="math inline">\({\mathbb{s}\mathopen{}\left(y, x\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}}\)</span>. Substituting <span class="math inline">\({\mathbb{s}\mathopen{}\left(x, y\right)\mathclose{}}\)</span> for <span class="math inline">\({\mathbb{s}\mathopen{}\left(y, x\right)\mathclose{}}\)</span> in <a href="#/eq-surprisal-chain-rule-reversed-2" class="quarto-xref">Equation&nbsp;47</a>, and swapping the two summands, gives the claim.</p>
 </div>
 </section><section class="slide level2"><div id="exm-surprisal-chain-rule-reversed-noisy-copy" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (Chain rule for surprisal with the conditioning reversed, for a noisy copy)</strong></span> &nbsp;</p>
@@ -956,19 +958,19 @@ k
 </div>
 </section><section class="slide level2"><div id="def-joint-entropy" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Joint entropy)</strong></span> For <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> as in <a href="#/def-joint-surprisal" class="quarto-xref">Definition&nbsp;8</a>, their <strong>joint entropy</strong> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of their <a href="#/def-joint-surprisal">joint surprisal</a>:</p>
-<p><span id="eq-joint-entropy"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X, Y\right)\mathclose{}}\right]\mathclose{}}. \tag{47}\]</span></span></p>
+<p><span id="eq-joint-entropy"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X, Y\right)\mathclose{}}\right]\mathclose{}}. \tag{48}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-entropy-given-value" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Entropy given one value)</strong></span> For <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> as in <a href="#/def-joint-surprisal" class="quarto-xref">Definition&nbsp;8</a>, the <strong>entropy of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X=x\)</span></strong>, for a value <span class="math inline">\(x\)</span> with <span class="math inline">\(\mathbb{P}(X=x) &gt; 0\)</span>, is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> given <span class="math inline">\(X=x\)</span> of <span class="math inline">\({\mathbb{s}\mathopen{}\left(Y \mid x\right)\mathclose{}}\)</span>, the <a href="#/def-conditional-surprisal">conditional surprisal</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(x\)</span>:</p>
-<p><span id="eq-entropy-given-value"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid X=x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{Y \mid X=x}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid x\right)\mathclose{}} \mid X=x\right]\mathclose{}}. \tag{48}\]</span></span></p>
+<p><span id="eq-entropy-given-value"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid X=x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{Y \mid X=x}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid x\right)\mathclose{}} \mid X=x\right]\mathclose{}}. \tag{49}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-conditional-entropy" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 12 (Conditional entropy)</strong></span> For <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> as in <a href="#/def-joint-surprisal" class="quarto-xref">Definition&nbsp;8</a>, the <strong>conditional entropy</strong> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a>, over the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution">joint distribution</a> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, of the <a href="#/def-conditional-surprisal">conditional surprisal</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span>:</p>
-<p><span id="eq-conditional-entropy"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}. \tag{49}\]</span></span></p>
+<p><span id="eq-conditional-entropy"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}. \tag{50}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-conditional-entropy-iterated" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (Conditional entropy as an iterated expectation)</strong></span> For <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> as in <a href="#/def-joint-surprisal" class="quarto-xref">Definition&nbsp;8</a>, the <a href="#/def-conditional-entropy">conditional entropy</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> over <span class="math inline">\(X\)</span> of the <a href="https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation">conditional expectation</a> of the <a href="#/def-conditional-surprisal">conditional surprisal</a> given <span class="math inline">\(X\)</span>:</p>
-<p><span id="eq-conditional-entropy-iterated"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = {\mathbb{E}_{X}\mathopen{}\left[{\mathbb{E}_{Y \mid X}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}} \mid X\right]\mathclose{}}\right]\mathclose{}}. \tag{50}\]</span></span></p>
+<p><span id="eq-conditional-entropy-iterated"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = {\mathbb{E}_{X}\mathopen{}\left[{\mathbb{E}_{Y \mid X}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}} \mid X\right]\mathclose{}}\right]\mathclose{}}. \tag{51}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-conditional-entropy-iterated-2"><span class="math display">\[
@@ -977,18 +979,18 @@ k
 &amp;= {\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} \\
 &amp;= {\mathbb{E}_{X}\mathopen{}\left[{\mathbb{E}_{Y \mid X}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}} \mid X\right]\mathclose{}}\right]\mathclose{}}.
 \end{aligned}
-\tag{51}\]</span></span></p>
+\tag{52}\]</span></span></p>
 <p>The first line is <a href="#/def-conditional-entropy" class="quarto-xref">Definition&nbsp;12</a>, and the second is the <a href="https://morrison-lab.github.io/pds/expectation.html#thm-lie">law of iterated expectations</a>.</p>
 <p>For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, the second line regroups a double sum over the pairs <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(\mathbb{P}(X=x, Y=y) &gt; 0\)</span>:</p>
 <p><span id="eq-conditional-entropy-iterated-3"><span class="math display">\[
 \sum_{x, y} \mathbb{P}(X=x, Y=y) \, {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}}
 = \sum_{x} \mathbb{P}(X=x) \sum_{y} \mathbb{P}(Y=y \mid X=x) \, {\mathbb{s}\mathopen{}\left(y \mid x\right)\mathclose{}}.
-\tag{52}\]</span></span></p>
+\tag{53}\]</span></span></p>
 <p>Each <a href="#/def-conditional-surprisal">conditional surprisal</a> is nonnegative, because a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob">conditional probability</a> is at most <span class="math inline">\(1\)</span>. So <a href="https://morrison-lab.github.io/pds/expectation.html#thm-fubini-tonelli-measure">Tonelli’s theorem</a> allows the regrouping with no <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable">integrability</a> condition, and the two sides are equal even when the <a href="#/def-conditional-entropy">conditional entropy</a> is infinite.</p>
 </div>
 </section><section class="slide level2"><div id="thm-conditional-entropy-average" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (Conditional entropy as an average of entropies given a value)</strong></span> For <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> as in <a href="#/def-joint-surprisal" class="quarto-xref">Definition&nbsp;8</a>,</p>
-<p><span id="eq-conditional-entropy-average"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = \sum_{x} p(x) \, {\mathbb{H}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}, \tag{53}\]</span></span></p>
+<p><span id="eq-conditional-entropy-average"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = \sum_{x} p(x) \, {\mathbb{H}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}, \tag{54}\]</span></span></p>
 <p>where <span class="math inline">\(p(x) \stackrel{\text{def}}{=}\mathbb{P}(X=x)\)</span>, and the sum runs over the values <span class="math inline">\(x\)</span> with <span class="math inline">\(p(x) &gt; 0\)</span>.</p>
 </div>
 <div class="proof">
@@ -999,16 +1001,16 @@ k
 &amp;= \sum_{x} p(x) \, {\mathbb{E}_{Y \mid X=x}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid x\right)\mathclose{}} \mid X=x\right]\mathclose{}} \\
 &amp;= \sum_{x} p(x) \, {\mathbb{H}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}.
 \end{aligned}
-\tag{54}\]</span></span></p>
+\tag{55}\]</span></span></p>
 <p>The first line is <a href="#/thm-conditional-entropy-iterated" class="quarto-xref">Theorem&nbsp;8</a>, the second line is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">definition of expectation</a> over the values <span class="math inline">\(x\)</span> of <span class="math inline">\(X\)</span>, and the last line is <a href="#/def-entropy-given-value" class="quarto-xref">Definition&nbsp;11</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-entropy-chain-rule" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 10 (Chain rule for entropy)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>,</p>
-<p><span id="eq-entropy-chain-rule"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{55}\]</span></span></p>
+<p><span id="eq-entropy-chain-rule"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{56}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>With <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span>, the pair <span class="math inline">\((X, Y)\)</span> takes a value <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(\mathbb{P}(X=x, Y=y) &gt; 0\)</span>, so <a href="#/thm-surprisal-chain-rule" class="quarto-xref">Theorem&nbsp;7</a> applies at <span class="math inline">\((x, y) = (X, Y)\)</span>:</p>
-<p><span id="eq-entropy-chain-rule-2"><span class="math display">\[{\mathbb{s}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{56}\]</span></span></p>
+<p><span id="eq-entropy-chain-rule-2"><span class="math display">\[{\mathbb{s}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{s}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{57}\]</span></span></p>
 <p>Both terms on the right are nonnegative, since <a href="https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative">no surprisal of a discrete value is negative</a>, <!-- check-term-links: allow: no lab site defines nonnegative, and itds#313 tracks the broken link that made it a term --> so the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of the sum is the sum of the expectation of each term:</p>
 <p><span id="eq-entropy-chain-rule-3"><span class="math display">\[
 \begin{aligned}
@@ -1017,7 +1019,7 @@ k
 &amp;= {\mathbb{E}_{X}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} + {\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}} \\
 &amp;= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}.
 \end{aligned}
-\tag{57}\]</span></span></p>
+\tag{58}\]</span></span></p>
 <p>The first line is <a href="#/def-joint-entropy" class="quarto-xref">Definition&nbsp;10</a>, and the last line is <a href="#/rem-entropy-expected-surprisal" class="quarto-xref">Remark&nbsp;8</a> and <a href="#/def-conditional-entropy" class="quarto-xref">Definition&nbsp;12</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-entropy-chain-rule-from-surprisal" class="proof remark">
@@ -1028,23 +1030,23 @@ k
 {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} &amp;= {\mathbb{E}_{X}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \\
 {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} &amp;= {\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}}.
 \end{aligned}
-\tag{58}\]</span></span></p>
+\tag{59}\]</span></span></p>
 <p>So the chain rule for entropy is the chain rule for surprisal, averaged over the pair <span class="math inline">\((X, Y)\)</span>. The <a href="#/def-joint-surprisal">joint surprisal</a> is the surprisal of the pair <span class="math inline">\((X, Y)\)</span>, so the <a href="#/def-joint-entropy">joint entropy</a> is also the entropy of that pair.</p>
 </div>
 </section><section class="slide level2"><div id="cor-entropy-chain-rule-reversed" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 3 (Chain rule for entropy, other order)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>,</p>
-<p><span id="eq-entropy-chain-rule-reversed"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{59}\]</span></span></p>
+<p><span id="eq-entropy-chain-rule-reversed"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{60}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The pair <span class="math inline">\((Y, X)\)</span> takes each value <span class="math inline">\((y, x)\)</span> with the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that <span class="math inline">\((X, Y)\)</span> takes <span class="math inline">\((x, y)\)</span>, so</p>
-<p><span id="eq-entropy-chain-rule-reversed-2"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y, X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}}. \tag{60}\]</span></span></p>
+<p><span id="eq-entropy-chain-rule-reversed-2"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y, X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}}. \tag{61}\]</span></span></p>
 <p>The <a href="#/thm-entropy-chain-rule">chain rule</a>, applied with the roles of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> exchanged, gives</p>
-<p><span id="eq-entropy-chain-rule-reversed-3"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y, X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}. \tag{61}\]</span></span></p>
+<p><span id="eq-entropy-chain-rule-reversed-3"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y, X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}. \tag{62}\]</span></span></p>
 <p>Combining the two displays gives the claim.</p>
 </div>
 </section><section class="slide level2"><div id="cor-conditional-entropy-difference" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 4 (Conditional entropy as a difference)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a>,</p>
-<p><span id="eq-conditional-entropy-difference"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{62}\]</span></span></p>
+<p><span id="eq-conditional-entropy-difference"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{63}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Subtract <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}\)</span> from both sides of <a href="#/cor-entropy-chain-rule-reversed" class="quarto-xref">Corollary&nbsp;3</a>:</p>
@@ -1054,7 +1056,7 @@ k
 &amp;= {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} \\
 &amp;= {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}.
 \end{aligned}
-\tag{63}\]</span></span></p>
+\tag{64}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-entropy-chain-rule-noisy-copy" class="theorem example">
 <p><span class="theorem-title"><strong>Example 15 (Chain rule for entropy with a noisy copy)</strong></span> &nbsp;</p>
@@ -1088,11 +1090,11 @@ k
 </div>
 </section><section class="slide level2"><div id="sol-surprisal-ace-of-hearts" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>One heart in thirteen is the ace. So in <a href="#/def-bit">bits</a> the second report carries the <a href="#/def-conditional-surprisal">conditional surprisal</a></p>
-<p><span id="eq-sol-surprisal-ace-of-hearts-2"><span class="math display">\[{\mathbb{s}\mathopen{}\left(\text{ace} \mid\text{heart}\right)\mathclose{}} = \log_2 13 \approx 3.70. \tag{64}\]</span></span></p>
+<p><span id="eq-sol-surprisal-ace-of-hearts-2"><span class="math display">\[{\mathbb{s}\mathopen{}\left(\text{ace} \mid\text{heart}\right)\mathclose{}} = \log_2 13 \approx 3.70. \tag{65}\]</span></span></p>
 <p>One card in four is a heart, so the first report carries the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a></p>
-<p><span id="eq-sol-surprisal-ace-of-hearts"><span class="math display">\[{\mathbb{s}\mathopen{}\left(\text{heart}\right)\mathclose{}} = \log_2 4 = 2. \tag{65}\]</span></span></p>
+<p><span id="eq-sol-surprisal-ace-of-hearts"><span class="math display">\[{\mathbb{s}\mathopen{}\left(\text{heart}\right)\mathclose{}} = \log_2 4 = 2. \tag{66}\]</span></span></p>
 <p>By <a href="#/thm-surprisal-chain-rule" class="quarto-xref">Theorem&nbsp;7</a> the two add up to the surprisal of the whole card:</p>
-<p><span id="eq-sol-surprisal-ace-of-hearts-3"><span class="math display">\[{\mathbb{s}\mathopen{}\left(\text{heart}, \text{ace}\right)\mathclose{}} = \log_2 4 + \log_2 13 = \log_2 52 \approx 5.70. \tag{66}\]</span></span></p>
+<p><span id="eq-sol-surprisal-ace-of-hearts-3"><span class="math display">\[{\mathbb{s}\mathopen{}\left(\text{heart}, \text{ace}\right)\mathclose{}} = \log_2 4 + \log_2 13 = \log_2 52 \approx 5.70. \tag{67}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-perplexity-three-values" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Perplexity of a three-valued variable)</strong></span> A <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> takes three <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">values</a>, with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(1/2\)</span>, <span class="math inline">\(1/4\)</span>, and <span class="math inline">\(1/4\)</span>.</p>
@@ -1107,7 +1109,7 @@ k
 &amp;= \tfrac{1}{2} + \tfrac{1}{2} + \tfrac{1}{2} \\
 &amp;= 1.5,
 \end{aligned}
-\tag{67}\]</span></span></p>
+\tag{68}\]</span></span></p>
 <p>so the <a href="#/def-perplexity">perplexity</a> is <span class="math inline">\(2^{1.5} \approx 2.83\)</span>. It is a little under <span class="math inline">\(3\)</span>, the perplexity of three equally likely <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">values</a> (<a href="#/exm-perplexity-uniform" class="quarto-xref">Example&nbsp;9</a>).</p>
 </div>
 </section><section class="slide level2"><div id="exr-conditional-entropy-parity" class="theorem exercise">
@@ -1116,14 +1118,14 @@ k
 </div>
 </section><section class="slide level2"><div id="sol-conditional-entropy-parity" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>Given <span class="math inline">\(Y\)</span>, two values of <span class="math inline">\(X\)</span> are left, and they are equally likely. So <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\mid Y= y\right)\mathclose{}} = \log_2 2 = 1\)</span> for both values <span class="math inline">\(y\)</span>, and by <a href="#/thm-conditional-entropy-average" class="quarto-xref">Theorem&nbsp;9</a> the <a href="#/def-conditional-entropy">conditional entropy</a> is their average:</p>
-<p><span id="eq-sol-conditional-entropy-parity"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}} = 1 \text{ bit}. \tag{68}\]</span></span></p>
+<p><span id="eq-sol-conditional-entropy-parity"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}} = 1 \text{ bit}. \tag{69}\]</span></span></p>
 <p>The chain rule checks this number. Given <span class="math inline">\(X\)</span>, the parity <span class="math inline">\(Y\)</span> is certain, so <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\mid X\right)\mathclose{}} = 0\)</span>. Then the two orders of the chain rule (<a href="#/thm-entropy-chain-rule" class="quarto-xref">Theorem&nbsp;10</a> and <a href="#/cor-entropy-chain-rule-reversed" class="quarto-xref">Corollary&nbsp;3</a>) agree on the <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pair</a>:</p>
 <p><span id="eq-sol-conditional-entropy-parity-2"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\mid X\right)\mathclose{}} &amp;= 2 + 0 = 2, \\
 {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}} &amp;= 1 + 1 = 2.
 \end{aligned}
-\tag{69}\]</span></span></p>
+\tag{70}\]</span></span></p>
 </div>
 </section><section id="sec-entropy-further-pages" class="slide level2" data-number="4"><h2>
 <span class="header-section-number">4</span> Further pages</h2>

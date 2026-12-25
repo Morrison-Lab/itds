@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 21:53:37 (PST)
+Last modified: 2026-12-25 11:09:45 (PST)
 
 The [concentration inequalities](concentration-inequalities.llms.md) for a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) use the [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Two extensions use the same method. The first replaces the [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) terms of a sum by terms that can depend on the past. The second replaces the sum by any function that changes little when one observation changes. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [sample fractions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) is one of these [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so entropies are in [nats](entropy.llms.md#def-nat).
 
@@ -279,6 +279,13 @@ The [concentration inequalities](concentration-inequalities.llms.md) for a [samp
 >
 > $$t= \sqrt{50 {\ln\mathopen{}\left(40\right)\mathclose{}}} \approx 13.6.
 > \tag{14}$$
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 4.2](#ref-duchi2026information)): [martingales](bounded-differences.llms.md#def-martingale) and [bounded differences](bounded-differences.llms.md#def-bounded-differences). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - McDiarmid ([1989](#ref-mcdiarmid1989method)): a survey of the uses of [bounded differences](bounded-differences.llms.md#def-bounded-differences).
 
 # References
 
