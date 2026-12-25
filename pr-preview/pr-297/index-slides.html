@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 18:56:35 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 19:20:44 (PST)</p>
 </section><section id="welcome" class="slide level2 unnumbered"><h2>Welcome</h2>
 <p>Information theory quantifies uncertainty and information: how many <a href="./entropy.html#def-bit">bits</a> a message needs, how much one <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> tells us about another, and how fast data can cross a noisy channel. Data science uses its quantities directly: <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a> is the quantity that <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression">logistic regression</a> and neural networks minimize, <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> links the fit of a model to the data it describes, and <a href="./mutual-information.html#def-mutual-information">mutual information</a> drives the <a href="./mutual-information.html#def-information-gain">information gain</a> of decision trees.</p>
 <p>These notes gather the information theory that data science courses use. They are new.</p>
@@ -323,9 +323,13 @@
 <li>
 <a href="./testing-two-distributions.html">Testing between two distributions</a>: the least <a href="./testing-two-distributions.html#def-total-testing-error">total error of a test</a>, Pinsker’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a>, and the number of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> that a <a href="./testing-two-distributions.html#def-two-distribution-test">test</a> needs</li>
 <li>
+<a href="./f-divergences.html">f-divergences</a>: one definition that covers the total variation distance, the Kullback–Leibler divergence, the chi-squared divergence, and the squared Hellinger distance, and why processing data cannot increase any of them</li>
+<li>
 <a href="./fano-inequality.html">Fano’s inequality</a>: how often a <a href="./fano-inequality.html#def-guess">guess</a> among many possibilities must be wrong, and how the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> needed grow with their number</li>
 <li>
 <a href="./minimax-lower-bounds.html">Minimax lower bounds</a>: an error that every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> must have for some value of the parameter, by the methods of Le Cam, Fano, and Assouad</li>
+<li>
+<a href="./assouad-method.html">Assouad’s method</a>: lower bounds for many unknown numbers at once, with groups of different sizes, logistic regression, and an unknown curve</li>
 <li>
 <a href="./van-trees-inequality.html">Fisher information and the Van Trees inequality</a>: a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the average error of every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a>, from the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">expected information</a> in the data</li>
 <li>
@@ -335,6 +339,8 @@
 <a href="./pac-bayes-bounds.html">PAC-Bayes bounds and adaptive data analysis</a>: how far a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> can be from its target when we choose it after seeing the data</li>
 <li>
 <a href="./concentration-inequalities.html">Concentration inequalities</a>: how likely a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> is to be far from the mean that it estimates</li>
+<li>
+<a href="./bounded-differences.html">Martingales and bounded differences</a>: how likely a function of a sample, such as the entropy of the sample fractions, is to be far from its mean</li>
 <li>
 <a href="./differential-privacy.html">Differential privacy</a>: how to publish a result without revealing much about one person, and how many more <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> this needs</li>
 <li>
