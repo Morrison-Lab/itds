@@ -1,0 +1,42 @@
+:::{#lem-excess-contraction}
+#### A channel multiplies every excess by at most its contraction coefficient
+
+<!-- check-example-placement: allow: the example follows the theorem that uses this lemma -->
+
+Let $\truepmf$ and $\altpmf$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) of [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of a [channel](channel-capacity.qmd#def-channel) $\chankernel$,
+and let $\excesslevel$ be a number that is at least $1$.
+The [excess](#def-excess-divergence) between the output [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is at most the [contraction coefficient](#def-contraction-coefficient) times the excess between the input distributions:
+
+$$
+\excessdivf{\excesslevel}{\chanoutpmf{\truepmf}{\chankernel}}{\chanoutpmf{\altpmf}{\chankernel}}
+\le \dobrushinf{\chankernel} \, \excessdivf{\excesslevel}{\truepmf}{\altpmf}.
+$$ {#eq-excess-contraction}
+
+:::
+
+::: proof
+
+Both [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) add to $1$,
+so the numbers $\truepmff{\predvar} - \excesslevel \altpmff{\predvar}$ add to $1 - \excesslevel$,
+which is at most $0$.
+The positive numbers among them add to $\excessdivf{\excesslevel}{\truepmf}{\altpmf}$.
+So the negative ones add to $1 - \excesslevel - \excessdivf{\excesslevel}{\truepmf}{\altpmf}$,
+which is at most $-\excessdivf{\excesslevel}{\truepmf}{\altpmf}$.
+
+Let $\rvset$ be the set of outputs $\outvar$ with $\chanoutpmff{\truepmf}{\chankernel}{\outvar} > \excesslevel \chanoutpmff{\altpmf}{\chankernel}{\outvar}$.
+The [excess](#def-excess-divergence) between the output [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) adds the differences over $\rvset$, so
+
+$$
+\ba
+\excessdivf{\excesslevel}{\chanoutpmf{\truepmf}{\chankernel}}{\chanoutpmf{\altpmf}{\chankernel}}
+&= \sumover{\predvar} \paren{\truepmff{\predvar} - \excesslevel \altpmff{\predvar}} \chankernelf{\rvset}{\predvar} \\
+&\le \excessdivf{\excesslevel}{\truepmf}{\altpmf} \paren{\max_{\predvar} \chankernelf{\rvset}{\predvar} - \min_{\predvar} \chankernelf{\rvset}{\predvar}} \\
+&\le \excessdivf{\excesslevel}{\truepmf}{\altpmf} \, \dobrushinf{\chankernel}.
+\ea
+$$ {#eq-excess-contraction-proof}
+
+The second line replaces each [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\chankernelf{\rvset}{\predvar}$ by the largest one in a positive term,
+and by the smallest one in a negative term.
+The third line is the same step as in @eq-tv-contraction-range.
+
+:::

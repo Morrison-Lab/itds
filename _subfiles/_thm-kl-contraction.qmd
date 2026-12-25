@@ -1,0 +1,23 @@
+:::{#thm-kl-contraction}
+#### A channel multiplies the Kullback--Leibler divergence by at most its contraction coefficient
+
+Let $\truepmf$ and $\altpmf$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) of [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of a [channel](channel-capacity.qmd#def-channel) $\chankernel$.
+Let $\altpmff{\predvar}$ be positive for every $\predvar$ with positive $\truepmff{\predvar}$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between the output [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is at most the [contraction coefficient](#def-contraction-coefficient) times the divergence between the input distributions:
+
+$$
+\kldivf{\chanoutpmf{\truepmf}{\chankernel}}{\chanoutpmf{\altpmf}{\chankernel}}
+\le \dobrushinf{\chankernel} \, \kldivf{\truepmf}{\altpmf}.
+$$ {#eq-kl-contraction}
+
+:::
+
+::: proof
+
+An output that is possible for $\truepmf$ is also possible for $\altpmf$.
+So we can write both [divergences](https://morrison-lab.github.io/pds/entropy.html#def-divergence) as in @lem-divergence-from-excess.
+By @lem-excess-contraction,
+the [channel](channel-capacity.qmd#def-channel) multiplies both [excesses](#def-excess-divergence) at every level by at most $\dobrushinf{\chankernel}$.
+Therefore it multiplies the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) by at most $\dobrushinf{\chankernel}$.
+
+:::

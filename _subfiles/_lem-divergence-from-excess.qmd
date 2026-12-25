@@ -1,0 +1,59 @@
+:::{#lem-divergence-from-excess}
+#### The Kullback--Leibler divergence is an integral of the excesses
+
+<!-- check-example-placement: allow: the example follows the theorem that uses this lemma -->
+
+Let $\truepmf$ and $\altpmf$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the same [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set),
+and let $\altpmff{\predvar}$ be positive for every $\predvar$ with positive $\truepmff{\predvar}$.
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [nats](entropy.qmd#def-nat) is an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over the level $\excesslevel$ of the [excesses](#def-excess-divergence) in both directions:
+
+$$
+\kldivf{\truepmf}{\altpmf}
+= \int_1^\infty \paren{\frac{\excessdivf{\excesslevel}{\truepmf}{\altpmf}}{\excesslevel} + \frac{\excessdivf{\excesslevel}{\altpmf}{\truepmf}}{\excesslevel^2}} \diffl\excesslevel.
+$$ {#eq-divergence-from-excess}
+
+:::
+
+::: proof
+
+Each [excess](#def-excess-divergence) is a sum over the values $\predvar$.
+We show that the term for each value $\predvar$ has the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral)
+
+$$
+\truepmff{\predvar} \lnf{\frac{\truepmff{\predvar}}{\altpmff{\predvar}}} - \truepmff{\predvar} + \altpmff{\predvar}.
+$$ {#eq-divergence-from-excess-term}
+
+The sum of these integrals is the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence),
+because the numbers $\truepmff{\predvar}$ and the numbers $\altpmff{\predvar}$ both add to $1$.
+
+*The first number is larger.*
+Let $\truepmff{\predvar} > \altpmff{\predvar}$.
+Then $\pospart{\altpmff{\predvar} - \excesslevel \truepmff{\predvar}}$ is $0$ for every level.
+The other [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) is $\truepmff{\predvar} - \excesslevel \altpmff{\predvar}$ up to the level $\truepmff{\predvar} / \altpmff{\predvar}$,
+and $0$ above it, so the integral is
+
+$$
+\int_1^{\truepmff{\predvar} / \altpmff{\predvar}} \paren{\frac{\truepmff{\predvar}}{\excesslevel} - \altpmff{\predvar}} \diffl\excesslevel
+= \truepmff{\predvar} \lnf{\frac{\truepmff{\predvar}}{\altpmff{\predvar}}} - \altpmff{\predvar} \paren{\frac{\truepmff{\predvar}}{\altpmff{\predvar}} - 1}.
+$$ {#eq-divergence-from-excess-larger}
+
+*The first number is smaller and positive.*
+Let $\truepmff{\predvar} < \altpmff{\predvar}$.
+Now only $\pospart{\altpmff{\predvar} - \excesslevel \truepmff{\predvar}}$ is positive,
+up to the level $\altpmff{\predvar} / \truepmff{\predvar}$,
+so the integral is
+
+$$
+\int_1^{\altpmff{\predvar} / \truepmff{\predvar}} \paren{\frac{\altpmff{\predvar}}{\excesslevel^2} - \frac{\truepmff{\predvar}}{\excesslevel}} \diffl\excesslevel
+= \altpmff{\predvar} \paren{1 - \frac{\truepmff{\predvar}}{\altpmff{\predvar}}} - \truepmff{\predvar} \lnf{\frac{\altpmff{\predvar}}{\truepmff{\predvar}}}.
+$$ {#eq-divergence-from-excess-smaller}
+
+*The first number is zero.*
+The integral is $\int_1^\infty \altpmff{\predvar} / \excesslevel^2 \, \diffl\excesslevel = \altpmff{\predvar}$.
+The term $\truepmff{\predvar} \lnf{\truepmff{\predvar} / \altpmff{\predvar}}$ of the divergence is $0$ here.
+
+*The two numbers are equal.*
+Both positive parts are $0$ for every level,
+and @eq-divergence-from-excess-term is $0$ too.
+
+:::

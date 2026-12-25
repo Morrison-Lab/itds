@@ -1,0 +1,65 @@
+:::{#exm-excess-divergence}
+#### The excess for two coins
+
+Let $\truepmf$ be a fair coin,
+and let $\altpmf$ be a coin with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$ of heads.
+At the level $\excesslevel = 1$ the [excess](#def-excess-divergence) is $0.5 - 0.1 = 0.4$,
+which is the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance).
+At $\excesslevel = 2$ it is $0.5 - 2 \cd 0.1 = 0.3$.
+For every $\excesslevel$ that is at least $0.5 / 0.1 = 5$ it is zero,
+because $\truepmf$ is never more than $5$ times $\altpmf$.
+@fig-excess-divergence shows the excess in both directions.
+
+::: {#fig-excess-divergence fig-alt="Excess against the level, from 1 to 6.
+Both curves start at 0.4.
+A solid blue line for the fair coin over the biased coin falls in a straight line to 0 at level 5 and stays there.
+A dashed orange line for the biased coin over the fair coin falls faster, to 0 at level 1.8."}
+
+```{r}
+#| label: excess-divergence
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+fair_coin <- c(0.5, 0.5)
+biased_coin <- c(0.1, 0.9)
+excess <- function(first, second, level) {
+  sum(pmax(first - level * second, 0))
+}
+level <- seq(1, 6, by = 0.02)
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = level,
+  y = sapply(level, function(g) excess(fair_coin, biased_coin, g)),
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 0.5),
+  xlab = "Level",
+  ylab = "Excess"
+)
+lines(
+  x = level,
+  y = sapply(level, function(g) excess(biased_coin, fair_coin, g)),
+  lwd = 2,
+  lty = 2,
+  col = "#D55E00"
+)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("fair over biased", "biased over fair")
+)
+par(old_par)
+```
+
+The [excess](#def-excess-divergence) of each coin over a multiple of the other.
+:::
+
+:::

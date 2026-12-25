@@ -1,0 +1,53 @@
+:::{#thm-tv-contraction}
+#### A channel multiplies the total variation distance by at most its contraction coefficient
+
+Let $\truepmf$ and $\altpmf$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) of [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of a [channel](channel-capacity.qmd#def-channel) $\chankernel$.
+The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the two output [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is at most the [contraction coefficient](#def-contraction-coefficient) times the [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the input distributions:
+
+$$
+\tvdistf{\chanoutpmf{\truepmf}{\chankernel}}{\chanoutpmf{\altpmf}{\chankernel}}
+\le \dobrushinf{\chankernel} \, \tvdistf{\truepmf}{\altpmf}.
+$$ {#eq-tv-contraction}
+
+If the channel has at least two inputs,
+then no smaller factor works for every [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of different mass functions.
+
+:::
+
+::: proof
+
+Let $\rvset$ be a set of outputs,
+and let $\chankernelf{\rvset}{\predvar}$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the output is in $\rvset$
+when the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) is $\predvar$.
+Then
+
+$$
+\sumover{\outvar \in \rvset} \paren{\chanoutpmff{\truepmf}{\chankernel}{\outvar} - \chanoutpmff{\altpmf}{\chankernel}{\outvar}}
+= \sumover{\predvar} \paren{\truepmff{\predvar} - \altpmff{\predvar}} \chankernelf{\rvset}{\predvar}.
+$$ {#eq-tv-contraction-event}
+
+The differences $\truepmff{\predvar} - \altpmff{\predvar}$ add to zero,
+and [their absolute values add to](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum) $2 \tvdistf{\truepmf}{\altpmf}$.
+So the positive differences add to $\tvdistf{\truepmf}{\altpmf}$,
+and the negative ones add to $-\tvdistf{\truepmf}{\altpmf}$.
+Therefore the sum in @eq-tv-contraction-event is at most
+
+$$
+\tvdistf{\truepmf}{\altpmf} \paren{\max_{\predvar} \chankernelf{\rvset}{\predvar} - \min_{\predvar} \chankernelf{\rvset}{\predvar}}
+\le \tvdistf{\truepmf}{\altpmf} \, \dobrushinf{\chankernel}.
+$$ {#eq-tv-contraction-range}
+
+The last step holds
+because the difference between the probabilities of $\rvset$ for two inputs is at most the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between their output [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+The same [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) holds after we exchange $\truepmf$ and $\altpmf$,
+so it holds for the absolute value of the sum.
+The total variation distance on the left side of @eq-tv-contraction is the largest of these absolute values over all sets $\rvset$.
+
+For the last claim,
+let $\predvar$ and $\predvar'$ be two different inputs with the largest [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) in @eq-contraction-coefficient.
+Let $\truepmf$ always give $\predvar$,
+and let $\altpmf$ always give $\predvar'$.
+The distance between $\truepmf$ and $\altpmf$ is $1$.
+The distance between the output distributions is $\dobrushinf{\chankernel}$.
+
+:::

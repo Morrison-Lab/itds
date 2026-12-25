@@ -1,0 +1,15 @@
+:::{#def-contraction-coefficient}
+#### Contraction coefficient
+
+The **contraction coefficient** of a [channel](channel-capacity.qmd#def-channel) $\chankernel$, also called its *Dobrushin [coefficient](#def-contraction-coefficient)*,
+is the largest [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between its output [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) for two [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [@duchi2026information, definition 10.2]:
+
+$$
+\dobrushinf{\chankernel} \eqdef \max_{\predvar, \predvar'} \tvdistf{\chankernelf{\cd}{\predvar}}{\chankernelf{\cd}{\predvar'}}.
+$$ {#eq-contraction-coefficient}
+
+It is a number from $0$ to $1$.
+If the largest [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is $0$,
+then the channel has the same output distribution for every input.
+
+:::

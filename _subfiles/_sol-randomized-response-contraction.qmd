@@ -1,0 +1,13 @@
+:::{#sol-randomized-response-contraction}
+
+The reply passes through a [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel) with $\flipprob = 1 / (1 + \e{\privparam})$, so
+
+$$
+\powf{1 - 2 \flipprob}{2} = \powf{\frac{1 + \e{\privparam} - 2}{1 + \e{\privparam}}}{2} = \powf{\frac{\e{\privparam} - 1}{\e{\privparam} + 1}}{2}.
+$$ {#eq-sol-randomized-response-contraction}
+
+For $\privparam = \lnf{3}$ the factor is $\powf{2 / 4}{2} = \tfrac{1}{4}$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) for each person is at most a quarter of the divergence without privacy,
+so the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the number of people is at least four times as large.
+
+:::

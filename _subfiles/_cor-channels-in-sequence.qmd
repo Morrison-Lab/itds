@@ -1,0 +1,19 @@
+:::{#cor-channels-in-sequence}
+#### Contraction coefficients multiply when channels follow each other
+
+Let the output of a [channel](channel-capacity.qmd#def-channel) $\chankernel_1$ be the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of a second channel $\chankernel_2$.
+The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) after both channels is at most the product of their [contraction coefficients](#def-contraction-coefficient) times the [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the inputs:
+
+$$
+\tvdistf{\chanoutpmf{\paren{\chanoutpmf{\truepmf}{\chankernel_1}}}{\chankernel_2}}{\chanoutpmf{\paren{\chanoutpmf{\altpmf}{\chankernel_1}}}{\chankernel_2}}
+\le \dobrushinf{\chankernel_2} \, \dobrushinf{\chankernel_1} \, \tvdistf{\truepmf}{\altpmf}.
+$$ {#eq-channels-in-sequence}
+
+:::
+
+::: proof
+
+We apply @thm-tv-contraction to the [channel](channel-capacity.qmd#def-channel) $\chankernel_2$ with the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\chanoutpmf{\truepmf}{\chankernel_1}$ and $\chanoutpmf{\altpmf}{\chankernel_1}$,
+and then to the channel $\chankernel_1$.
+
+:::

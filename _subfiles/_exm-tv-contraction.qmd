@@ -1,0 +1,13 @@
+:::{#exm-tv-contraction}
+#### The diagnostic test in two cities
+
+<!-- no-figure: the example is one product -->
+
+In @exm-channel-output,
+the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the two cities is $0.2$ for the disease,
+and the [diagnostic test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test) has the [contraction coefficient](#def-contraction-coefficient) $0.7$.
+@thm-tv-contraction says that the [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) for the results is at most $0.7 \cd 0.2 = 0.14$.
+The distance is equal to this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+With two [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input), the [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) is always an equality.
+
+:::

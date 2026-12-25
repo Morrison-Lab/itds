@@ -1,0 +1,66 @@
+:::{#exm-channels-in-sequence}
+#### A message that passes through many people
+
+A person hears "yes" or "no" and tells it to the next person.
+Each person says the wrong word with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others.
+Each person is a [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel) with [contraction coefficient](#def-contraction-coefficient) $1 - 2 \cd 0.1 = 0.8$.
+By @cor-channels-in-sequence,
+every person multiplies the [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) for "yes" and for "no" by at most $0.8$.
+
+@fig-channels-in-sequence shows this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound),
+and the distance from a direct calculation is equal to it.
+After ten people the distance is $0.8^{10} \approx 0.11$.
+If both first words are equally likely,
+then the best [guess](fano-inequality.qmd#def-guess) of the first word from the last one is wrong with probability $(1 - 0.11) / 2 \approx 0.45$,
+which is [half of the least total error of a test](testing-two-distributions.qmd#thm-least-testing-error).
+
+::: {#fig-channels-in-sequence fig-alt="Total variation distance against the number of people who passed the message on, from 0 to 20.
+Blue dots start at 1 for no people and fall quickly, to 0.33 after 5 people, 0.11 after 10, and 0.01 after 20.
+A dashed orange line goes through every dot."}
+
+```{r}
+#| label: channels-in-sequence
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# each row is an input word, and each column is the word that is said
+one_person <- matrix(c(0.9, 0.1, 0.1, 0.9), nrow = 2)
+n_people <- 0:20
+word_probabilities <- diag(2)
+distance <- numeric(length(n_people))
+for (person in seq_along(n_people)) {
+  difference <- word_probabilities[1, ] - word_probabilities[2, ]
+  distance[person] <- sum(abs(difference)) / 2
+  word_probabilities <- word_probabilities %*% one_person
+}
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = n_people,
+  y = distance,
+  pch = 19,
+  col = "#0072B2",
+  ylim = c(0, 1),
+  xlab = "Number of people who passed the message on",
+  ylab = "Total variation distance"
+)
+lines(x = n_people, y = 0.8^n_people, lty = 2, col = "#D55E00")
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  pch = c(19, NA),
+  lty = c(NA, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("direct calculation", "bound: a power of 0.8")
+)
+par(old_par)
+```
+
+The [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the last word for the two possible first words,
+when each person says the wrong word with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.1.
+:::
+
+:::

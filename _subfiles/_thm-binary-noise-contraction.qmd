@@ -1,0 +1,61 @@
+:::{#thm-binary-noise-contraction}
+#### Binary noise multiplies the divergence by at most the square of the contraction coefficient
+
+Let $\chankernel$ be a [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\flipprob$.
+Let $\truepmf$ and $\altpmf$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{0, 1}$,
+where $\altpmff{1}$ is strictly between $0$ and $1$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between the output [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is at most $\powf{1 - 2 \flipprob}{2}$ times the divergence between the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) distributions:
+
+$$
+\kldivf{\chanoutpmf{\truepmf}{\chankernel}}{\chanoutpmf{\altpmf}{\chankernel}}
+\le \powf{1 - 2 \flipprob}{2} \, \kldivf{\truepmf}{\altpmf}.
+$$ {#eq-binary-noise-contraction}
+
+:::
+
+::: proof
+
+We keep $\altpmf$ fixed and change $\truepmf$.
+Let $\prob = \truepmff{1}$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input), as a function of $\prob$, is
+
+$$
+\kldivf{\truepmf}{\altpmf} = \prob \lnf{\frac{\prob}{\altpmff{1}}} + (1 - \prob) \lnf{\frac{1 - \prob}{\altpmff{0}}}.
+$$ {#eq-binary-noise-input}
+
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is zero at $\prob = \altpmff{1}$,
+and its [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is
+
+$$
+\frac{1}{\prob} + \frac{1}{1 - \prob} = \frac{1}{\prob (1 - \prob)}.
+$$ {#eq-binary-noise-second-derivative}
+
+The output is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\chanoutpmff{\truepmf}{\chankernel}{1} = \flipprob + (1 - 2 \flipprob) \prob$.
+Its [derivative with respect to](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\prob$ is $1 - 2 \flipprob$.
+So the divergence between the outputs has the second derivative
+
+$$
+\frac{\powf{1 - 2 \flipprob}{2}}{\chanoutpmff{\truepmf}{\chankernel}{1} \, \chanoutpmff{\truepmf}{\chankernel}{0}}.
+$$ {#eq-binary-noise-output}
+
+The [channel](channel-capacity.qmd#def-channel) does not move the probability of $1$ further from $\tfrac{1}{2}$:
+
+$$
+\ba
+\chanoutpmff{\truepmf}{\chankernel}{1} \, \chanoutpmff{\truepmf}{\chankernel}{0}
+&= \tfrac{1}{4} - \powf{\chanoutpmff{\truepmf}{\chankernel}{1} - \tfrac{1}{2}}{2} \\
+&= \tfrac{1}{4} - \powf{1 - 2 \flipprob}{2} \powf{\prob - \tfrac{1}{2}}{2} \\
+&\ge \tfrac{1}{4} - \powf{\prob - \tfrac{1}{2}}{2} \\
+&= \prob (1 - \prob).
+\ea
+$$ {#eq-binary-noise-variance}
+
+Therefore the right side of @eq-binary-noise-contraction minus the left side has a second derivative that is at least $0$,
+so this difference is a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) of $\prob$.
+At $\prob = \altpmff{1}$ both divergences are $0$ and have derivative $0$.
+A convex function has its smallest value where its derivative is $0$,
+so the difference is at least $0$ for every $\prob$ strictly between $0$ and $1$.
+Both sides are [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) $\prob = 0$ and at $\prob = 1$,
+so the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) holds there too.
+
+:::

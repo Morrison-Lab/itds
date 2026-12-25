@@ -1,0 +1,13 @@
+:::{#rem-channel-output-notation}
+#### Notation for the output of a channel
+
+A [discrete channel](channel-capacity.qmd#def-channel) $\chankernel$ replaces an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\predvar$ by a [random](https://morrison-lab.github.io/pds/notation.html#def-random) output.
+The output is $\outvar$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\chankernelf{\outvar}{\predvar}$.
+When the input has the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$,
+the [output mass function](f-divergences.qmd#def-channel-output-mass-function) is $\chanoutpmf{\truepmf}{\chankernel}$:
+
+$$
+\chanoutpmff{\truepmf}{\chankernel}{\outvar} = \sumover{\predvar} \truepmff{\predvar} \, \chankernelf{\outvar}{\predvar}.
+$$ {#eq-channel-output}
+
+:::
