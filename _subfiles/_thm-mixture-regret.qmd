@@ -1,8 +1,8 @@
 :::{#thm-mixture-regret}
 #### The regret of a mixture is at most the logarithm of the number of experts
 
-Let $\forecast$ be the [mixture forecaster](#def-mixture-forecaster) of $\nexperts$ experts with equal [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average).
-On every [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence)
+Let $\forecast$ be the [mixture forecaster](#def-mixture-forecaster) of $\nexperts$ [experts](#def-expert) with equal [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average).
+On every [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence)
 that has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under some expert, its [regret](#def-regret) is at most $\lnf{\nexperts}$:
 
 $$
@@ -13,7 +13,7 @@ $$ {#eq-mixture-regret}
 
 ::: proof
 
-Let $\expertidx$ be the expert with the best [total](#thm-total-logarithmic-score) [score](proper-scoring-rules.qmd#def-logarithmic-score).
+Let $\expertidx$ be the [expert](#def-expert) with the best [total](#thm-total-logarithmic-score) [score](proper-scoring-rules.qmd#def-logarithmic-score).
 Every term of the sum in @eq-mixture-forecaster is at least $0$,
 so the sum is at least its term for this expert:
 
@@ -26,5 +26,8 @@ Take minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentia
 $$
 -\lnf{\forecastf{\vec{\outvar}}} \le -\lnf{\expertpmff{\expertidx}{\vec{\outvar}}} + \lnf{\nexperts}.
 $$ {#eq-mixture-regret-logarithm}
+
+Subtract the total score of this expert from both sides.
+The left side is then the [regret](#def-regret), by @eq-regret.
 
 :::

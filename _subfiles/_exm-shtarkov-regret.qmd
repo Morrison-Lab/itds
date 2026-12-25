@@ -1,19 +1,35 @@
 :::{#exm-shtarkov-regret}
 #### The least worst regret against all coins
 
-For coins, the [Shtarkov sum](#def-shtarkov-sum) groups the [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) by their number $k$ of ones:
+For coins, the [Shtarkov sum](#def-shtarkov-sum) groups the [finite sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) by their number $k$ of ones:
 
 $$
 \shtarkov{\nobs} = \sum_{k = 0}^{\nobs} \binomial{\nobs}{k} \powf{\frac{k}{\nobs}}{k} \powf{1 - \frac{k}{\nobs}}{\nobs - k}.
 $$ {#eq-exm-shtarkov-regret}
 
-For large $\nobs$, its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is close to $\frac{1}{2} \lnf{\nobs} + \frac{1}{2} \lnf{\frac{\circconst}{2}}$ [@duchi2026information, example 19.4.2].
-@fig-shtarkov-regret compares it with the largest [regret](#def-regret) of the [add-one rule](#exm-sequential-forecaster), which is $\lnf{\nobs + 1}$.
-The add-one rule pays about twice as much as necessary on its worst sequences, which hold only ones or only zeros.
+Here $0^0$ counts as $1$.
+For large $\nobs$, Stirling's formula replaces the term of $k$ by $\sqrt{\nobs / \paren{2 \circconst k \paren{\nobs - k}}}$,
+and an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg) over $r = k / \nobs$ replaces the sum:
+
+$$
+\ba
+\shtarkov{\nobs}
+&\approx \sqrt{\frac{\nobs}{2 \circconst}} \int_0^1 \frac{1}{\sqrt{r \paren{1 - r}}} \, dr \\
+&= \sqrt{\frac{\nobs}{2 \circconst}} \cdot \circconst && \text{(the integral is } \circconst \text{)} \\
+&= \sqrt{\frac{\circconst \nobs}{2}}.
+\ea
+$$ {#eq-exm-shtarkov-regret-large}
+
+So the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the sum grows like $\frac{1}{2} \lnf{\nobs}$, as @duchi2026information [example 19.4.2] also finds.
+@fig-shtarkov-regret compares this logarithm with the largest [regret](#def-regret) of the [add-one rule](#def-add-one-rule), which is $\lnf{\nobs + 1}$.
+The add-one rule pays about twice as much as necessary on its worst [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence), which hold only ones or only zeros.
 Both regrets grow slowly,
 so the regret per round goes to $0$.
 
-::: {#fig-shtarkov-regret fig-alt="Two increasing curves against the number of rounds from 1 to 272. The upper curve, for the add-one rule, reaches 5.6. The lower curve, for the least worst regret, reaches 3.1. A dotted curve for the approximation lies almost on the lower curve."}
+::: {#fig-shtarkov-regret fig-alt="Two increasing curves against the number of rounds from 1 to 272.
+An upper curve, for the add-one rule, reaches 5.6.
+A lower curve, for the least worst regret, reaches 3.1.
+A dotted curve for the approximation starts below the lower curve and meets it as the rounds increase."}
 
 ```{r}
 #| label: shtarkov-regret
@@ -60,7 +76,8 @@ legend(
 par(old_par)
 ```
 
-The largest [regret](#def-regret) against all coins, for the [add-one rule](#exm-sequential-forecaster) and for the forecaster of @thm-shtarkov-regret.
+The largest [regret](#def-regret) against all coins, for the [add-one rule](#def-add-one-rule) and for the forecaster of @thm-shtarkov-regret.
+The dotted curve is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the approximation in @eq-exm-shtarkov-regret-large.
 
 :::
 

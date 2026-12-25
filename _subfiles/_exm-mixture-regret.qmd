@@ -3,15 +3,15 @@
 
 <!-- no-figure: the figure of this example comes with the weights of the experts -->
 
-The R [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) `faithful` hold the lengths of $272$ eruptions of a geyser, in time order [@azzalini1990look].
+The R [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) `faithful` hold the lengths of $272$ eruptions of a geyser, in the order of the [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [@hardle1991smoothing].
+@azzalini1990look study a fuller version of these data.
 Call an eruption long
 if it lasts more than $3$ minutes.
-Three experts [forecast](proper-scoring-rules.qmd#def-probability-forecast) whether the next eruption is long:
+Three [experts](#def-expert) [forecast](proper-scoring-rules.qmd#def-probability-forecast) whether the next eruption is long:
 
 - The first always gives the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\frac{1}{2}$.
 - The second always gives the probability $0.65$.
-- The third expects a change.
-  It gives $\frac{2}{3}$ to an eruption that is unlike the last one, and it starts with $\frac{1}{2}$.
+- The third expects a change, as in @exm-sequential-forecaster.
 
 ```{r}
 #| label: faithful-experts

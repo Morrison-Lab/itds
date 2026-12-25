@@ -1,15 +1,15 @@
 :::{#thm-shtarkov-regret}
 #### The least worst regret is the logarithm of the Shtarkov sum
 
-Let every [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) have a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under at least one expert.
-Consider the forecaster that makes the probability of each sequence [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its largest probability under an expert:
+Let every [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) have a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under at least one [expert](#def-expert).
+Consider the [sequential forecaster](#def-sequential-forecaster) that makes the probability of each [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) of its probabilities under the experts:
 
 $$
 \forecast^{*}\paren{\vec{\outvar}} = \frac{1}{\shtarkov{\nobs}} \sup_{\expertidx} \expertpmff{\expertidx}{\vec{\outvar}}.
 $$ {#eq-shtarkov-forecaster}
 
 Its [regret](#def-regret) is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [Shtarkov sum](#def-shtarkov-sum) on every sequence.
-Every other forecaster has a larger regret on some sequence:
+Every forecaster with other probabilities has a larger regret on some sequence:
 
 $$
 \inf_{\forecast} \max_{\vec{\outvar}} \regretf{\forecast}{\vec{\outvar}} = \lnf{\shtarkov{\nobs}}.
@@ -19,6 +19,9 @@ $$ {#eq-shtarkov-regret}
 
 ::: proof
 
+The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) in @eq-shtarkov-forecaster add to $1$,
+so @lem-sequence-distribution gives the [sequential forecaster](#def-sequential-forecaster) $\forecast^{*}$.
+
 By @eq-regret, the [regret](#def-regret) of a forecaster $\forecast$ is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
 
 $$
@@ -26,8 +29,8 @@ $$
 $$ {#eq-shtarkov-regret-ratio}
 
 For $\forecast = \forecast^{*}$, the last term is $0$.
-Let $\forecast$ be a different forecaster.
-The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of all [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) add to $1$ under both,
+Let $\forecast$ give some [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) a different probability.
+The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of all [finite sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) add to $1$ under both, by @lem-sequence-distribution,
 so some sequence has $\forecastf{\vec{\outvar}} < \forecast^{*}\paren{\vec{\outvar}}$.
 On that sequence, the last term is positive.
 

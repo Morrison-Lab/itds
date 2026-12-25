@@ -1,18 +1,13 @@
 :::{#sol-infinitely-many-experts}
 
-Each [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is a difference, $\frac{1}{\expertidx} - \frac{1}{\expertidx + 1}$,
-so the first $\nexperts$ weights add to $1 - \frac{1}{\nexperts + 1}$.
-This sum goes to $1$
-as $\nexperts$ grows.
-
-The [mixture forecaster](#def-mixture-forecaster) gives each [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) at least the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\expertwtf{1}{\expertidx} \expertpmff{\expertidx}{\vec{\outvar}}$.
+The [mixture forecaster](#def-mixture-forecaster) gives each [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) at least the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\expertwtf{1}{\expertidx} \expertpmff{\expertidx}{\vec{\outvar}}$.
 Take minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm):
 
 $$
 -\lnf{\forecastf{\vec{\outvar}}} \le -\lnf{\expertpmff{\expertidx}{\vec{\outvar}}} + \lnf{\expertidx} + \lnf{\expertidx + 1}.
 $$ {#eq-infinitely-many-experts}
 
-The [mixture](#def-mixture-forecaster) loses at most $\lnf{\expertidx} + \lnf{\expertidx + 1}$ to expert $\expertidx$,
+The [mixture](#def-mixture-forecaster) loses at most $\lnf{\expertidx} + \lnf{\expertidx + 1}$ to [expert](#def-expert) $\expertidx$,
 so it loses little to the experts early in the list.
 
 :::

@@ -1,14 +1,16 @@
 :::{#exm-mixture-weights}
 #### The weights of the three geyser experts
 
-The [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) in @eq-mixture-weights-update are [posterior probabilities](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of the experts,
+The [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) in @eq-mixture-weights-update are [posterior probabilities](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of the [experts](#def-expert),
 as in [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes).
 By @thm-total-logarithmic-score, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the past under an expert is $\euler$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of minus its [total](#thm-total-logarithmic-score) [score](proper-scoring-rules.qmd#def-logarithmic-score).
 @fig-mixture-weights draws the weights of the experts in @exm-mixture-regret.
 The second and the third expert take turns in the lead for the first $101$ rounds.
 After round $119$, the weight of the third expert stays above $0.9$.
 
-::: {#fig-mixture-weights fig-alt="Three curves against the round from 1 to 272, all starting at one third. The curve of the expert that expects a change rises to 0.9 by round 30, swaps places several times with the curve of the expert that always says 0.65 until round 101, and stays above 0.9 after round 119. The other two curves end near 0."}
+::: {#fig-mixture-weights fig-alt="Three curves against the round from 1 to 272, all starting at one third.
+One curve, for the expert that expects a change, rises to about 0.96 by round 22, swaps places several times with the curve of the expert that always says 0.65 until round 101, and stays above 0.9 after round 119.
+Both other curves end near 0."}
 
 ```{r}
 #| label: mixture-weights
@@ -48,7 +50,7 @@ legend(
 par(old_par)
 ```
 
-The [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of three experts that [forecast](proper-scoring-rules.qmd#def-probability-forecast) long and short eruptions of Old Faithful.
+The [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of three [experts](#def-expert) that [forecast](proper-scoring-rules.qmd#def-probability-forecast) long and short eruptions of Old Faithful.
 
 :::
 

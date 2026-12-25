@@ -8,7 +8,7 @@ $$ {#eq-shtarkov-three-tosses}
 
 By @thm-shtarkov-regret, the least worst [regret](#def-regret) is $\lnf{26 / 9} \approx 1.06$.
 
-The [add-one rule](#exm-sequential-forecaster) gives the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $1, 1, 1$ the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\frac{1}{4}$ by @eq-laplace-regret-probability,
+For comparison, the [add-one rule](#def-add-one-rule) gives the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $1, 1, 1$ the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\frac{1}{4}$ by @eq-laplace-regret-probability,
 and the coin $\prob = 1$ gives it the probability $1$.
 Its regret there is $\lnf{4} \approx 1.39$, which is the largest value that @thm-laplace-regret allows.
 

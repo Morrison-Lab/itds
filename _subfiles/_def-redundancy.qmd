@@ -1,0 +1,16 @@
+:::{#def-redundancy}
+#### Redundancy
+
+<!-- no-graph: the inputs are a forecaster and a distribution, so there is no axis for them -->
+
+Let the [random](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $\vec{\Outvar}$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\expertpmf{\expertidx}$ of an [expert](#def-expert).
+The **redundancy** of a [sequential forecaster](#def-sequential-forecaster) $\forecast$ under this expert is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [total](#thm-total-logarithmic-score) [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score) of $\forecast$ minus that of the expert.
+It is the [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence)
+
+$$
+\kldivf{\expertpmf{\expertidx}}{\forecast} = \E{\lnf{\frac{\expertpmff{\expertidx}{\vec{\Outvar}}}{\forecastf{\vec{\Outvar}}}}}
+$$ {#eq-redundancy}
+
+[@duchi2026information, equation 19.2.3].
+
+:::

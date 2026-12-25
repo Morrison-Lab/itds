@@ -6,9 +6,9 @@
 Of the $272$ eruptions in @exm-mixture-regret, $175$ are long.
 The best coin has the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $175 / 272 \approx 0.643$ of a long eruption.
 Its [total](#thm-total-logarithmic-score) [score](proper-scoring-rules.qmd#def-logarithmic-score) is $177.19$.
-The add-one rule has the total score $179.82$.
+The [add-one rule](#def-add-one-rule) has the total score $179.82$.
 Its [regret](#def-regret) against all coins is $2.62$, and the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @thm-laplace-regret is $\lnf{273} \approx 5.61$.
-The expert that expects a change is not a coin,
+The [expert](#def-expert) that expects a change is not a coin,
 and it still does better than all of them.
 
 :::

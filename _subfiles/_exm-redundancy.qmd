@@ -1,0 +1,16 @@
+:::{#exm-redundancy}
+#### One toss of a biased coin
+
+<!-- no-figure: the example is one number -->
+
+Let the [expert](#def-expert) be a coin that gives a one with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$, and let the forecaster always say $\frac{1}{2}$.
+For one toss, the [redundancy](#def-redundancy) is
+
+$$
+0.8 \lnf{\frac{0.8}{0.5}} + 0.2 \lnf{\frac{0.2}{0.5}} \approx 0.193.
+$$ {#eq-exm-redundancy}
+
+The [regret](#def-regret) compares with the best expert after the toss is known.
+The redundancy compares with the coin that makes the toss.
+
+:::
