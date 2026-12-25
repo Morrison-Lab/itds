@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:20:44 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 19:46:30 (PST)</p>
 </section><section class="slide level2"><p>Suppose that we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that a treatment works from <span class="math inline">\(100\)</span> patients. We might ask for a better <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> than the fraction of successes, and how much better any estimator could be. A <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="#/def-minimax-risk">minimax risk</a> shows how much improvement is still possible: it is a <a href="#/def-mse-parameter-value">mean squared error</a> that every estimator reaches or exceeds for some value of the true probability. The proofs turn an accurate estimator into an accurate <a href="./fano-inequality.html#def-guess">guess</a>, and use the results on wrong guesses from <a href="./testing-two-distributions.html">Testing between two distributions</a> <!-- check-title-references: allow --> and <a href="./fano-inequality.html">Fano’s inequality</a>. <!-- check-title-references: allow --></p>
 </section><section><section id="sec-worst-case-error" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The worst case of an estimator</h1>
@@ -850,6 +850,14 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 </section><section class="slide level2"><div id="rem-minimax-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Sources, and more general forms). </span>Chapter 9 of <span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span> covers the same three methods for <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> on any set and for other kinds of error. Its Proposition 9.2.1 is the source of <a href="#/lem-estimate-to-guess" class="quarto-xref">Lemma&nbsp;1</a>, and its <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> (9.3.3) and Proposition 9.4.3 correspond to <a href="#/thm-le-cam" class="quarto-xref">Theorem&nbsp;1</a> and <a href="#/thm-fano-minimax" class="quarto-xref">Theorem&nbsp;2</a>. Its <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem">Theorem</a> 9.5.2 and the simpler form (9.5.3) correspond to <a href="#/thm-assouad" class="quarto-xref">Theorem&nbsp;3</a>. Its Example 9.3.1 finds a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> for one coin.</p>
 <p>A lower bound on the <a href="#/def-minimax-risk">minimax risk</a> is about the hardest value of the parameter, not about every value. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> that is always <span class="math inline">\(\tfrac{1}{2}\)</span> has no error for a fair coin, and it has a <a href="#/def-worst-case-mse">worst-case mean squared error</a> of <span class="math inline">\(\tfrac{1}{4}\)</span> over all coins.</p>
+</div>
+</section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
+
+</section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026, secs. 9.1–9.4</a>)</span>: <a href="./minimax-lower-bounds.html#def-minimax-risk">minimax risk</a>, Le Cam’s method, and Fano’s method. A free copy is on <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">the author’s website</a>.</li>
+</ul>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

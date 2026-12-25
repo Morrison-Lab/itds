@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:20:44 (PST)
+Last modified: 2026-12-24 19:46:30 (PST)
 
 The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), also called the [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), shows how fast a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) changes with its parameter. It is a local form of the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence): for two nearby values of the parameter, the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is about half of the expected information times the squared difference. So it also shows how accurately the parameter can be [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate). The [Cramér–Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao) uses it for [unbiased estimators](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) only. The [Van Trees inequality](#thm-van-trees) uses it for every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), on average over a [prior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior). For many coin flips, the Van Trees inequality gives a better [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) than the methods in [Minimax lower bounds](minimax-lower-bounds.llms.md).
 
@@ -700,7 +700,16 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 >
 > The [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) has [worst-case mean squared error](minimax-lower-bounds.llms.md#def-worst-case-mse) $0.25 / 100 = 0.0025$, so this error of an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) can be at most about $45\%$ smaller.
 
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, secs. 11.1 and 11.2](#ref-duchi2026information)): the [Cramér–Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao) and [the Van Trees inequality](van-trees-inequality.llms.md#thm-van-trees). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Cover and Thomas ([2006, sec. 11.10](#ref-cover2006elements)): [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) and the [Cramér–Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao).
+
 # References
+
+Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
 
 Duchi, John. 2026. *Information Theory, Learning, and Statistics*. <https://web.stanford.edu/~jduchi/projects/Duchi27.pdf>.
 
