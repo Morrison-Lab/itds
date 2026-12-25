@@ -1,7 +1,7 @@
 :::{#exm-short-messages}
 #### A survey of 10,000 people with one question for each person
 
-@fig-short-messages shows the error of three designs against the number of questions in the survey.
+@fig-short-messages shows the error of three [designs](experimental-design.qmd#def-experimental-design) against the number of questions in the survey.
 Each person replies to all the questions,
 or sends only one [bit](entropy.qmd#def-bit).
 With $100$ questions,

@@ -24,7 +24,7 @@ A person gives a [randomized response](differential-privacy.qmd#def-randomized-r
 In each case the investigator sees one message from each person,
 and the message contains a limited amount of [information](mutual-information.qmd#def-mutual-information).
 This page turns the largest possible amount of information into a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the error of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator),
-and compares it with simple designs.
+and compares it with simple [designs](experimental-design.qmd#def-experimental-design).
 With enough people and a small privacy parameter,
 these designs reach the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) up to a constant factor.
 It uses [Assouad's method](assouad-method.qmd#cor-assouad-neighbors).

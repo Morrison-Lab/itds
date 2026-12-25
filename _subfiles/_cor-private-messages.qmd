@@ -26,7 +26,7 @@ then the two [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#d
 ::: proof
 
 *The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).*
-[A private output has at most $\privparam^2 / 2$ nats of information](differential-privacy.qmd#thm-private-information) about a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of one person.
+[The mutual information between a private output and the data of one person is at most $\privparam^2 / 2$ nats](differential-privacy.qmd#thm-private-information).
 We use @thm-message-lower-bound with $\infobudget = \privparam^2 / 2$.
 
 *The [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator).*
