@@ -1,0 +1,14 @@
+:::{#def-sub-gaussian}
+#### Sub-Gaussian random variable
+
+<!-- no-graph: a figure in the example after the next theorem shows a sub-Gaussian variable -->
+<!-- check-example-placement: allow: the theorem after this definition gives a class of examples, with a figure -->
+
+A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $\Rvar$ with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$ is **sub-Gaussian**
+if it has a [variance proxy](#def-variance-proxy):
+
+$$
+\text{some } \varproxy > 0 \text{ satisfies } \E{\expf{\mgfarg \devof{\Rvar}{\mean}}} \le \expf{\frac{\mgfarg^2 \varproxy}{2}} \text{ for every } \mgfarg.
+$$ {#eq-sub-gaussian}
+
+:::

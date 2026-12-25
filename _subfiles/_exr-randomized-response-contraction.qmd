@@ -4,7 +4,7 @@
 In [randomized response](differential-privacy.qmd#def-randomized-response) with the privacy parameter $\privparam$,
 each person gives the wrong reply with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 / (1 + \e{\privparam})$.
 
-The investigators use the factor of @thm-binary-noise-contraction in a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size.
+A team of investigators uses the factor of @thm-binary-noise-contraction in a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size.
 
 By what factor does that lower bound grow
 if $\privparam = \lnf{3}$?

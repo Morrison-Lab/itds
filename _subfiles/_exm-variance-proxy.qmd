@@ -1,0 +1,27 @@
+:::{#exm-variance-proxy}
+#### A Gaussian variable and a random sign
+
+<!-- no-figure: the example compares formulas -->
+
+- Let $\Rvar$ be [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$.
+  The left side of @eq-variance-proxy equals $\expf{\mgfarg^2 \varpar / 2}$.
+  So the variance $\varpar$ is a [variance proxy](#def-variance-proxy) of $\Rvar$,
+  and no smaller number is one.
+- Let $\Rvar$ equal $1$ or $-1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2}$ each.
+  Its mean is $0$.
+  For every [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) $\sumidx \ge 0$, $\factorial{(2\sumidx)} \ge 2^\sumidx \factorial{\sumidx}$,
+  so
+
+$$
+\ba
+\E{\expf{\mgfarg \Rvar}}
+&= \tfrac{1}{2} \paren{\e{\mgfarg} + \e{-\mgfarg}} && \text{(two values)} \\
+&= \sum_{\sumidx=0}^{\infty} \frac{\mgfarg^{2\sumidx}}{\factorial{(2\sumidx)}} && \text{(the odd powers cancel)} \\
+&\le \sum_{\sumidx=0}^{\infty} \frac{(\mgfarg^2 / 2)^\sumidx}{\factorial{\sumidx}} && \text{(larger terms)} \\
+&= \expf{\frac{\mgfarg^2}{2}}. && \text{(power series of the exponential)}
+\ea
+$$ {#eq-random-sign-proxy}
+
+  So $1$ is a variance proxy of a [random](https://morrison-lab.github.io/pds/notation.html#def-random) sign.
+
+:::

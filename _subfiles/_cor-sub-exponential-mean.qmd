@@ -1,0 +1,26 @@
+:::{#cor-sub-exponential-mean}
+#### A sample mean of sub-exponential observations is close to the true mean
+
+Let $\Rvar_1, \ldots, \Rvar_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$,
+and let each be [sub-exponential](#def-sub-exponential) with parameters $\varproxy$ and $\expscale$.
+Let $\tol$ be a positive number.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is at least $\tol$ above $\mean$ is exponentially small in $\nobs$:
+
+$$
+\Prf{\samplemean{\Rvar}{\nobs} - \mean \ge \tol}
+\le \expf{-\frac{\nobs}{2} \, \minf{\frac{\tol^2}{\varproxy}, \frac{\tol}{\expscale}}}.
+$$ {#eq-sub-exponential-mean}
+
+The probability that $\samplemean{\Rvar}{\nobs} - \mean \le -\tol$ has the same [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound).
+
+:::
+
+::: proof
+
+The calculation in @eq-variance-proxy-sum-proof uses the [variance proxies](#def-variance-proxy) at the number $\mgfarg$ only.
+The same calculation holds here for every $\mgfarg$ with $\abs{\mgfarg} \le 1 / \expscale$. <!-- inline-ok -->
+So the sum $\nobs \samplemean{\Rvar}{\nobs}$ is [sub-exponential](#def-sub-exponential) with parameters $\nobs \varproxy$ and $\expscale$.
+We apply @thm-sub-exponential-tail to the sum with $\nobs \tol$ in place of $\tol$.
+The two numbers in the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) are $(\nobs \tol)^2 / (\nobs \varproxy) = \nobs \tol^2 / \varproxy$ and $\nobs \tol / \expscale$.
+
+:::
