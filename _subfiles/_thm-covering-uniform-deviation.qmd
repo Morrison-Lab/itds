@@ -19,7 +19,8 @@ $$ {#eq-covering-uniform-deviation}
 Let $\genfn$ be in $\fnset$,
 and let $\genfn_j$ be a function of the cover within $\tol / 3$ of $\genfn$.
 If we replace $\genfn$ by $\genfn_j$,
-the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) changes by at most $\tol / 3$ and the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) changes by at most $\tol / 3$.
+the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) changes by at most $\tol / 3$
+and the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) changes by at most $\tol / 3$.
 The absolute difference between the sample mean and the mean then changes by at most $2 \tol / 3$.
 So the [uniform deviation](#def-uniform-deviation) over $\fnset$ is at most $2 \tol / 3$ more than the uniform deviation over the cover.
 

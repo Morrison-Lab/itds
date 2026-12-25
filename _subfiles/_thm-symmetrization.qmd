@@ -29,7 +29,8 @@ $$
 $$ {#eq-symmetrization-second-sample}
 
 If $\Rvar_{\iobs}$ and $\Rvar'_{\iobs}$ trade places,
-their [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) does not change and the difference changes its sign.
+their [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) does not change
+and the difference changes its sign.
 So we can multiply each difference by a [random](https://morrison-lab.github.io/pds/notation.html#def-random) sign:
 
 $$

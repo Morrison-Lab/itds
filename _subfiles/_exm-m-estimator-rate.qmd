@@ -21,7 +21,7 @@ $$
 $$ {#eq-log-odds-rate}
 
 The usual large-sample [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) for a fair coin has [half-width](https://morrison-lab.github.io/sds/inference.html#def-margin-error) $1.96 / \sqrt{1000 \mult 0.25} \approx 0.124$.
-Our number is less than twice as large,
+The half-width $0.218$ is less than twice as large,
 and @eq-m-estimator-rate holds for every [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size.
 
 :::

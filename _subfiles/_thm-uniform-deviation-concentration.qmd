@@ -1,5 +1,3 @@
-<!-- check-example-placement: allow: the corollary on the empirical CDF uses this theorem -->
-
 :::{#thm-uniform-deviation-concentration}
 #### The uniform deviation is close to its mean
 

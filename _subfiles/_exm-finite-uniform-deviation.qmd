@@ -12,7 +12,8 @@ $$
 $$ {#eq-finite-uniform-deviation-size}
 
 For $\tol = 0.05$,
-one function needs $738$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and a million functions need $3501$.
+one function needs $738$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+and a million functions need $3501$.
 The [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size grows with $\lnf{K}$,
 the number of [nats](entropy.qmd#def-nat) that name one function out of $K$.
 

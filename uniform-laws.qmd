@@ -47,6 +47,10 @@ so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are 
 
 {{< include ids/_subfiles/_thm-uniform-deviation-concentration.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-uniform-deviation-concentration.qmd >}}
+
 # Random signs {#sec-symmetrization}
 
 <!-- No slidebreak here: the heading shares its slide with the def-rademacher-complexity div. -->

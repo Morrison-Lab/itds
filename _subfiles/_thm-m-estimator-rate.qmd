@@ -34,7 +34,8 @@ $$ {#eq-m-estimator-curvature}
 The empirical risk does not fall
 as we move from its [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) $\hparam$ toward $\bestparam$,
 so the number $\epoprisk'(\hparam) \devof{\bestparam}{\hparam}$ is not negative.
-Without it, the left side is not smaller:
+If we add this number to the left side of @eq-m-estimator-curvature,
+the left side does not get smaller:
 
 $$
 \epoprisk'(\bestparam) \devof{\bestparam}{\hparam} \ge \mincurv \devof{\bestparam}{\hparam}^2.
@@ -51,7 +52,8 @@ So the error of the [M-estimator](#def-m-estimator) is at most a multiple of the
 $$\abs{\hparam - \bestparam} \le \frac{\abs{\epoprisk'(\bestparam)}}{\mincurv}.$$ {#eq-m-estimator-error}
 
 By @eq-m-estimator-error,
-the error is at least $\tol$ only if $\abs{\epoprisk'(\bestparam)} \ge \mincurv \tol$.
+the error is at least $\tol$
+only if $\abs{\epoprisk'(\bestparam)} \ge \mincurv \tol$.
 
 The number $\epoprisk'(\bestparam)$ is a sample mean of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) variables with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$.
 By [the theorem on bounded variables](concentration-inequalities.qmd#thm-bounded-variance-proxy),

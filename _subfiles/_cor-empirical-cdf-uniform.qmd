@@ -24,7 +24,8 @@ There are at most $\nobs + 1$ patterns.
 @thm-few-patterns with $\nobs + 1$ patterns and @thm-symmetrization give @eq-empirical-cdf-uniform.
 
 For large $\nobs$ the right side is at most $\tol / 2$.
-Then $\unifdev{\nobs} \ge \tol$ only if $\unifdev{\nobs}$ is at least $\tol / 2$ above its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+Then $\unifdev{\nobs} \ge \tol$
+only if $\unifdev{\nobs}$ is at least $\tol / 2$ above its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 By @thm-uniform-deviation-concentration with $\intwidth = 1$,
 this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is at most $\expf{-\nobs \tol^2 / 2}$,
 which tends to $0$.
