@@ -1,0 +1,16 @@
+:::{#sol-uncertainty-left-by-a-weather-app}
+
+The largest [conditional entropy](entropy.qmd#def-conditional-entropy) is about $1.21$ [bits](entropy.qmd#def-bit).
+What the app says is a [guess](#def-guess) of the weather with [error probability](#def-guess-error) $0.25$.
+@thm-fano for four kinds of weather gives the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound)
+
+$$
+-0.25 \log_2 0.25 - 0.75 \log_2 0.75 + 0.25 \log_2 3 \approx 0.500 + 0.311 + 0.396 = 1.207.
+$$ {#eq-sol-uncertainty-left-by-a-weather-app}
+
+The weather can reach this bound.
+Whatever the app says,
+let the kind that it names have [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.75$,
+and let each of the other three kinds have probability $0.25 / 3$.
+
+:::

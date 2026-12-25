@@ -1,0 +1,17 @@
+:::{#sol-ten-bits-for-the-biased-coin}
+
+The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of [bits](entropy.qmd#def-bit) first reaches $10$ at $345$ flips.
+The expected number for one flip is the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the fair coin from the true coin:
+
+$$
+0.6 \log_2 \frac{0.6}{0.5} + 0.4 \log_2 \frac{0.4}{0.5} \approx 0.157821 - 0.128771 = 0.029050.
+$$ {#eq-sol-ten-bits-for-the-biased-coin}
+
+Dividing $10$ by this number gives about $344.2$.
+The next whole number is $345$.
+In @exr-flips-for-ten-bits the fair coin is the true one,
+and the number is $340$.
+The two numbers differ
+because the divergence changes a little when the two coins are exchanged.
+
+:::

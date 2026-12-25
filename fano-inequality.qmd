@@ -117,6 +117,22 @@ Fano's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.htm
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exr-uncertainty-left-by-a-weather-app.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-uncertainty-left-by-a-weather-app.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-rolls-for-sixteen-dice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-rolls-for-sixteen-dice.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_rem-fano-source.qmd >}}
 
 # Messages sent through a noisy channel {#sec-fano-channel}

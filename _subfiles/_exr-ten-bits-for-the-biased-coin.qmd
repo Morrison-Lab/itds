@@ -1,0 +1,10 @@
+:::{#exr-ten-bits-for-the-biased-coin}
+#### Ten bits for the biased coin
+
+Exchange the two coins of @exm-data-favor-the-true-model.
+The true coin now lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$,
+and the model says that the coin is fair.
+
+After how many flips does the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of [bits](entropy.qmd#def-bit) in favor of the true coin first reach $10$?
+
+:::
