@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:31:13 (PST)
+Last modified: 2026-12-24 18:50:05 (PST)
 
 Suppose that one of many possibilities is true, such as which one of $1024$ treatments works, and that we [guess](#def-guess) which one from some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If the observations carry little [information](mutual-information.llms.md#def-mutual-information) about it, the guess is often wrong, whatever method we use. Fano’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on how often. [Testing between two distributions](testing-two-distributions.llms.md) covers the case of two possibilities.
 
@@ -436,6 +436,36 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 
 > **NOTE:**
 >
+> **Exercise 3 (The uncertainty left by a weather app)** A weather app names one of four kinds of weather for tomorrow. The app is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.25$.
+>
+> What is the largest [conditional entropy](entropy.llms.md#def-conditional-entropy), in [bits](entropy.llms.md#def-bit), that the weather can have given what the app says?
+
+> **NOTE:**
+>
+> *Solution 3*. The largest [conditional entropy](entropy.llms.md#def-conditional-entropy) is about $1.21$ [bits](entropy.llms.md#def-bit). What the app says is a [guess](#def-guess) of the weather with [error probability](#def-guess-error) $0.25$. [Theorem 1](#thm-fano) for four kinds of weather gives the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound)
+>
+> $$-0.25 \log_2 0.25 - 0.75 \log_2 0.75 + 0.25 \log_2 3 \approx 0.500 + 0.311 + 0.396 = 1.207.
+> \tag{28}$$
+>
+> The conditional entropy can equal this bound. Whatever the app says, let the kind that it names have [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.75$, and let each of the other three kinds have probability $0.25 / 3$.
+
+> **NOTE:**
+>
+> **Exercise 4 (Rolls for sixteen dice)** Take the box of dice in [Example 7](#exm-fano-observations). We want to [guess](#def-guess) which die was drawn with [error probability](#def-guess-error) at most $0.1$.
+>
+> How many rolls does [Corollary 2](#cor-fano-sample-size) say that we need at least?
+
+> **NOTE:**
+>
+> *Solution 4*. At least $45$ rolls are needed. For $16$ dice the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is $4$. The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of each die from another is $1/17$ [bits](entropy.llms.md#def-bit). So [Corollary 2](#cor-fano-sample-size) gives
+>
+> $$n\ge \frac{(1 - 0.1) \cdot 4 - 1}{1/17} = 17 \cdot 2.6 = 44.2.
+> \tag{29}$$
+>
+> The next whole number is $45$.
+
+> **NOTE:**
+>
 > *Remark 2* (Sources, and when the lower bound says nothing). Section 2.3.2 of Duchi ([2026](#ref-duchi2026information)) states more general forms of [Theorem 1](#thm-fano) and [Corollary 1](#cor-fano-uniform), as results 2.3.3 and 2.3.4. Example 2.3.5 there covers the yes-or-no questions of [Exercise 1](#exr-fano-yes-no). Section 9.4.1 there gives [Lemma 2](#lem-mutual-information-pairwise) as [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) (9.4.5), and combines it with a [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) on every [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), as [Theorem 2](#thm-fano-observations) does.
 >
 > The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Corollary 1](#cor-fano-uniform) is positive only if the [mutual information](mutual-information.llms.md#def-mutual-information) is less than $\log_2 m - 1$ [bits](entropy.llms.md#def-bit). For $m = 2$ that never happens, because $\log_2 2 - 1 = 0$. For two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), use the [bound for a test between two distributions](testing-two-distributions.llms.md#thm-testing-sample-size) instead.
@@ -448,7 +478,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > Let $W$ be a [random](https://morrison-lab.github.io/pds/notation.html#def-random) message sent with an $(M, n)$ [channel code](channel-capacity.llms.md#def-channel-code), over a [discrete memoryless channel](channel-capacity.llms.md#def-channel) with [capacity](channel-capacity.llms.md#def-channel-capacity) $C$. The [mutual information](mutual-information.llms.md#def-mutual-information) between the message and the $n$ outputs is at most $n$ times the capacity:
 >
-> $${\mathbb{I}\mathopen{}\left(W ; (Y_1, \ldots, Y_n)\right)\mathclose{}} \le n C. \tag{28}$$
+> $${\mathbb{I}\mathopen{}\left(W ; (Y_1, \ldots, Y_n)\right)\mathclose{}} \le n C. \tag{30}$$
 
 > **NOTE:**
 >
@@ -461,7 +491,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &= \sum_{j=1}^n{\mathbb{H}\mathopen{}\left(Y_j \mid Y_1, \ldots, Y_{j-1}\right)\mathclose{}} \\
 > &\le \sum_{j=1}^n{\mathbb{H}\mathopen{}\left(Y_j\right)\mathclose{}}.
 > \end{aligned}
-> \tag{29}$$
+> \tag{31}$$
 >
 > **The outputs given the message.** Given $W = w$, the inputs are the fixed codeword of $w$, so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a list of outputs is the product of the $p(y_j \mid x_j(w))$. The [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of the list is then the sum of the surprisals, and averaging over the outputs and the messages gives
 >
@@ -470,7 +500,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &= \sum_{j=1}^n{\mathbb{E}\mathopen{}\left[-\log_2 p(Y_j \mid X_j)\right]\mathclose{}} \\
 > &= \sum_{j=1}^n{\mathbb{H}\mathopen{}\left(Y_j \mid X_j\right)\mathclose{}}.
 > \end{aligned}
-> \tag{30}$$
+> \tag{32}$$
 >
 > **The difference.** Subtract the second from the first, with the [reduction formula for mutual information](mutual-information.llms.md#thm-mutual-information-reduction) on both sides:
 >
@@ -481,7 +511,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &= \sum_{j=1}^n{\mathbb{I}\mathopen{}\left(X_j ; Y_j\right)\mathclose{}} \\
 > &\le n C,
 > \end{aligned}
-> \tag{31}$$
+> \tag{33}$$
 >
 > because the [capacity](channel-capacity.llms.md#def-channel-capacity) is the largest mutual information between one input and its output.
 
@@ -495,7 +525,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > \mathbb{P}(Y_1 = 0, Y_2 = 0) = \mathbb{P}(Y_1 = 1, Y_2 = 1) &= \frac{0.9^2 + 0.1^2}{2} = 0.41, \\
 > \mathbb{P}(Y_1 = 0, Y_2 = 1) = \mathbb{P}(Y_1 = 1, Y_2 = 0) &= 0.9 \cdot 0.1 = 0.09.
 > \end{aligned}
-> \tag{32}$$
+> \tag{34}$$
 >
 > The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the list is about $1.680$ bits. Given the digit, each output has entropy $h(0.1) \approx 0.469$ bits, so the [mutual information](mutual-information.llms.md#def-mutual-information) is about $1.680 - 2 \cdot 0.469 = 0.742$ bits.
 
@@ -505,13 +535,13 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > Let a [discrete memoryless channel](channel-capacity.llms.md#def-channel) have [capacity](channel-capacity.llms.md#def-channel-capacity) $C$, and let an $(M, n)$ [channel code](channel-capacity.llms.md#def-channel-code) for it have a positive [rate](channel-capacity.llms.md#def-code-rate) $R$. The larger the rate is, compared with the capacity, the larger the least possible [average probability of error](random-codes.llms.md#def-average-probability-of-error):
 >
-> $$\bar{\lambda} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{33}$$
+> $$\bar{\lambda} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{35}$$
 
 > **NOTE:**
 >
 > *Proof*. Let the message $W$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on the $M$ messages. Then the [average probability of error](random-codes.llms.md#def-average-probability-of-error) $\bar{\lambda}$ is the [error probability](#def-guess-error) of the decoder’s [guess](#def-guess) of $W$. The [rate](channel-capacity.llms.md#def-code-rate) of the [code](channel-capacity.llms.md#def-channel-code) is positive, so there are at least two messages. Their number comes from the rate:
 >
-> $$\log_2 M = nR. \tag{34}$$
+> $$\log_2 M = nR. \tag{36}$$
 >
 > Then
 >
@@ -521,7 +551,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &\ge 1 - \frac{nC + 1}{nR} && \text{(capacity per use)} \\
 > &= 1 - \frac{C}{R} - \frac{1}{nR}. && \text{(split the fraction)}
 > \end{aligned}
-> \tag{35}$$
+> \tag{37}$$
 >
 > The first step is [Corollary 1](#cor-fano-uniform), and the second is [Lemma 3](#lem-information-through-a-channel).
 
@@ -580,13 +610,13 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > Let $C$ be the [capacity](channel-capacity.llms.md#def-channel-capacity), and suppose that $R > C$. A [channel code](channel-capacity.llms.md#def-channel-code) with ${\mathopen{}\left\lceil 2^{nR}\right\rceil\mathclose{}}$ messages has a [rate](channel-capacity.llms.md#def-code-rate) of at least $R$, and the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) of [Theorem 3](#thm-codes-above-capacity) grows with the rate. The [maximal probability of error](channel-capacity.llms.md#def-maximal-probability-of-error) is at least the [average probability of error](random-codes.llms.md#def-average-probability-of-error), so
 >
-> $$\lambda^{(n)} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{36}$$
+> $$\lambda^{(n)} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{38}$$
 >
 > As $n$ grows, the right side tends to $1 - C / R$, which is positive. So $\lambda^{(n)}$ does not tend to $0$. [Codes](channel-capacity.llms.md#def-channel-code) whose maximal probability of error does tend to $0$ therefore have $R \le C$.
 
 > **NOTE:**
 >
-> **Exercise 3 (A code at twice the capacity)**  
+> **Exercise 5 (A code at twice the capacity)**  
 >
 > A [channel code](channel-capacity.llms.md#def-channel-code) has a [rate](channel-capacity.llms.md#def-code-rate) of twice the [capacity](channel-capacity.llms.md#def-channel-capacity) $C$ of its channel, where $C > 0$.
 >
@@ -594,7 +624,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 5*.
 >
 > Put $R = 2C$ in the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) of [Theorem 3](#thm-codes-above-capacity):
 >
@@ -603,7 +633,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &\ge 1 - \frac{C}{2C} - \frac{1}{2nC} \\
 > &= \frac{1}{2} - \frac{1}{2nC}.
 > \end{aligned}
-> \tag{37}$$
+> \tag{39}$$
 >
 > As $n$ grows, the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) tends to $1/2$. A long [code](channel-capacity.llms.md#def-channel-code) at twice the [capacity](channel-capacity.llms.md#def-channel-capacity) is wrong at least about half of the time.
 
