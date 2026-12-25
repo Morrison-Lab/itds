@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:28:46 (PST)
+Last modified: 2026-12-24 19:40:35 (PST)
 
 A forecaster sees [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) one at a time, and gives a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) before each one. Most of this page assumes nothing about how the outcomes arise. It only compares the forecaster with a set of [experts](#def-expert), and asks how much worse than the best expert it can do. For the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score), a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the experts does almost as well as the best of them, on every [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence). Only the [redundancy](#def-redundancy) lets one of the experts make the outcomes. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), except where another base is given.
 
@@ -405,7 +405,7 @@ A forecaster sees [outcomes](https://morrison-lab.github.io/pds/probability-basi
 > Show code
 >
 > ``` downlit
-> # worst regret against all coins, for the add-one rule and for the best forecaster
+> # worst regret against all coins: add-one rule and best forecaster
 > shtarkov_sum <- function(rounds) {
 >   ones <- 0:rounds
 >   sum(dbinom(ones, size = rounds, prob = ones / rounds))
