@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 23:16:08 (PST)
+Last modified: 2026-12-24 23:50:38 (PST)
 
 A classifier should make few wrong [guesses](fano-inequality.llms.md#def-guess). The number of wrong guesses is hard to minimize, so most methods minimize a [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [margin loss](#def-margin-loss) instead, such as the logistic [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function). Such a replacement is a [surrogate loss](#def-surrogate-loss). This page asks when minimizing a surrogate loss also brings the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong guess close to its smallest possible value. This probability is the [classification](https://morrison-lab.github.io/sds/classification.html#def-classification) error. The answer depends on [the cost of the wrong sign](#def-wrong-sign-cost). For the logistic loss, the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker) [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) this cost. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 
@@ -639,6 +639,7 @@ A classifier should make few wrong [guesses](fano-inequality.llms.md#def-guess).
 > **NOTE:**
 >
 > - Duchi ([2026, sec. 16.1](#ref-duchi2026information)): [surrogate losses](surrogate-losses.llms.md#def-surrogate-loss) for two [labels](https://morrison-lab.github.io/sds/classification.html#def-class). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Murphy ([2022, sec. 4.3.2](#ref-murphy2022probabilistic)): a short introduction to [surrogate losses](surrogate-losses.llms.md#def-surrogate-loss). A free copy is on [the author’s book page](https://probml.github.io/pml-book/book1.html).
 > - Bartlett et al. ([2006](#ref-bartlett2006convexity)): the [theorems](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) on [classification-calibrated losses](surrogate-losses.llms.md#def-classification-calibrated), for general [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature).
 
 # References
@@ -648,5 +649,7 @@ Bartlett, Peter L., Michael I. Jordan, and Jon D. McAuliffe. 2006. “Convexity,
 Dawson, Robert J. MacG. 1995. “The ‘Unusual Episode’ Data Revisited.” *Journal of Statistics Education* 3 (3). <https://doi.org/10.1080/10691898.1995.11910499>.
 
 Duchi, John. 2026. *Information Theory, Learning, and Statistics*. <https://web.stanford.edu/~jduchi/projects/Duchi27.pdf>.
+
+Murphy, Kevin P. 2022. *Probabilistic Machine Learning: An Introduction*. MIT Press. <https://probml.github.io/pml-book/book1.html>.
 
 Back to top

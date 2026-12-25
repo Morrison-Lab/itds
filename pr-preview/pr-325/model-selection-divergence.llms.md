@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 23:16:08 (PST)
+Last modified: 2026-12-24 23:50:38 (PST)
 
 Fit a small model and a [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) that contains it by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle). The larger model always fits the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) at least as well. The larger model can still be worse for new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). This page compares models by their [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the data, and shows how much too good a [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) looks on its own sample. The correction gives the [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 

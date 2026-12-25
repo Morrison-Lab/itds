@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 23:16:08 (PST)
+Last modified: 2026-12-24 23:50:38 (PST)
 
 The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) gives the [least total error of a test](testing-two-distributions.llms.md#thm-least-testing-error), but it is hard to compute for many [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). The [Hellinger distance](f-divergences.llms.md#def-hellinger-distance), the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), and the [chi-squared divergence](f-divergences.llms.md#def-chi-squared-divergence) have simple formulas for independent observations. This page compares these four quantities, so that a value of one of them gives a [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) on another.
 
@@ -579,6 +579,12 @@ The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#d
 > **NOTE:**
 >
 > *Remark 1* (Sources). Duchi ([2026](#ref-duchi2026information)) proves most of these [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) for general [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). Section 2.2.4 there has the two [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) from the [Hellinger distance](f-divergences.llms.md#def-hellinger-distance), the Bretagnolle–Huber inequality, and the bounds on the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). Section 9.2.2 there gives the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) Hellinger distance between products.
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 2.2.4](#ref-duchi2026information)): [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) between [divergences](f-divergences.llms.md#def-f-divergence). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
 
 # References
 

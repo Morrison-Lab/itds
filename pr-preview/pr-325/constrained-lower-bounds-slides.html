@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 23:16:08 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 23:50:38 (PST)</p>
 </section><section class="slide level2"><p>Many studies do not see the full <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> of each person. A long questionnaire is split, so that each person gets only a few of the questions. A sensor sends a short summary to save its battery. A person gives a <a href="./differential-privacy.html#def-randomized-response">randomized response</a> in place of the true reply. In each case the investigator sees one message from each person, and the message contains a limited amount of <a href="./mutual-information.html#def-mutual-information">information</a>. This page turns the largest possible amount of information into a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> for the error of every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a>, and compares it with simple <a href="./experimental-design.html#def-experimental-design">designs</a>. With enough people and a small privacy parameter, these designs reach the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> up to a constant factor. It uses <a href="./assouad-method.html#cor-assouad-neighbors">Assouad’s method</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so information and <a href="https://morrison-lab.github.io/pds/entropy.html#def-divergence">divergences</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-message-studies" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Estimates from messages</h1>
@@ -441,13 +441,13 @@
 <p><span id="eq-message-divergence"><span class="math display">\[
 \begin{aligned}
 \sum_{j=1}^{k} {{D_{\mathrm{KL}}}\mathopen{}\left(p_{{{v}^{(j)}}} \,\Vert\, p_{v}\right)\mathclose{}}
-&amp;\le \mathopen{}\left(\tfrac{16}{3}\right)\mathclose{}^2 \Delta^2 \sum_{i=1}^{n} \sum_{j=1}^{k} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\Pr\mathopen{}\left(X_{ij} = 1 \mid M_{i}\right)\mathclose{}} - \theta_{j}\right)\mathclose{}}^{2}\right]\mathclose{}} \\
+&amp;\le {\mathopen{}\left(\tfrac{16}{3}\right)\mathclose{}}^{2} \Delta^2 \sum_{i=1}^{n} \sum_{j=1}^{k} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\Pr\mathopen{}\left(X_{ij} = 1 \mid M_{i}\right)\mathclose{}} - \theta_{j}\right)\mathclose{}}^{2}\right]\mathclose{}} \\
 &amp;\le \tfrac{256}{9} \Delta^2 \cdot n\cdot\tfrac{1}{2} B\\
 &amp;\le \tfrac{1}{2} k.
 \end{aligned}
 \tag{10}\]</span></span></p>
 <p>The first step is <a href="#/lem-one-component-divergence" class="quarto-xref">Lemma&nbsp;1</a>, the second step is <a href="#/lem-message-accuracy" class="quarto-xref">Lemma&nbsp;2</a>, and the last step is <a href="#/eq-message-separation" class="quarto-xref">Equation&nbsp;9</a>. So the average divergence over the lists and the entries is at most <span class="math inline">\(\tfrac{1}{2}\)</span> <a href="./entropy.html#def-nat">nat</a>.</p>
-<p><em>The error.</em> The <a href="./assouad-method.html#cor-assouad-neighbors">corollary for lists that differ in one entry</a> has a different <span class="math inline">\(B\)</span>, which is an average divergence. Here that average is at most <span class="math inline">\(\tfrac{1}{2}\)</span> nat. So the <a href="./minimax-lower-bounds.html#def-worst-case-mse">worst-case mean squared error</a> is at least</p>
+<p><em>The error.</em> The <a href="./assouad-method.html#cor-assouad-neighbors">corollary for lists that differ in one entry</a> uses this average divergence, which is at most <span class="math inline">\(\tfrac{1}{2}\)</span> nat here. So the <a href="./minimax-lower-bounds.html#def-worst-case-mse">worst-case mean squared error</a> is at least</p>
 <p><span id="eq-message-error"><span class="math display">\[
 \frac{k\Delta^2}{8} \mathopen{}\left(1 - \sqrt{\frac{1}{4}}\right)\mathclose{} = \frac{k\Delta^2}{16}.
 \tag{11}\]</span></span></p>
@@ -466,7 +466,7 @@
 <p><span class="proof-title"><em>Remark 1</em> (The square of the number of entries). </span></p>
 <!-- no-figure: the remark compares two formulas -->
 <p>When every person sends the full <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector">vector</a>, the observed <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion">proportions</a> have <a href="./minimax-lower-bounds.html#def-worst-case-mse">worst-case mean squared error</a> <span class="math inline">\(k/ (4 n)\)</span>. That error grows in proportion to the number of entries. With enough people, the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> in <a href="#/eq-message-lower-bound" class="quarto-xref">Equation&nbsp;8</a> is its first number, which grows with the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> of the number of entries, because a message has a limited amount of <a href="./mutual-information.html#def-mutual-information">information</a> and the <span class="math inline">\(k\)</span> entries divide it among them.</p>
-<p>The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> does not depend on how the people choose their messages. The bound still holds if every message is a clever summary of all the replies of one person.</p>
+<p>The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> does not depend on how the people choose their messages. The bound still holds if every message depends on all the replies of one person.</p>
 </div>
 </section></section><section><section id="sec-short-messages" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Short messages</h1>
@@ -683,7 +683,7 @@ Figure&nbsp;2: The number of people for a <a href="./testing-two-distributions.h
 <p><span class="proof-title"><em>Solution 3</em>. </span>The first number in the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> depends on <span class="math inline">\(n\varepsilon^2\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> of <span class="math inline">\(\varepsilon\)</span> falls by the factor <span class="math inline">\(100\)</span>, so the number of people must grow by the factor <span class="math inline">\(100\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-private-estimator" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (The cost of stronger privacy for randomized response)</strong></span> A survey uses <a href="./differential-privacy.html#def-randomized-response">randomized response</a> with one question for each person. The investigators change the privacy parameter from <span class="math inline">\(1\)</span> to <span class="math inline">\(0.1\)</span>, as in <a href="#/exr-private-factor" class="quarto-xref">Exercise&nbsp;3</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Randomized response with stronger privacy)</strong></span> A survey uses <a href="./differential-privacy.html#def-randomized-response">randomized response</a> with one question for each person. The investigators change the privacy parameter from <span class="math inline">\(1\)</span> to <span class="math inline">\(0.1\)</span>, as in <a href="#/exr-private-factor" class="quarto-xref">Exercise&nbsp;3</a>.</p>
 <p>By what factor does the number of people grow if they keep the error in <a href="#/eq-private-messages-estimator" class="quarto-xref">Equation&nbsp;15</a> the same?</p>
 </div>
 </section><section class="slide level2"><div id="sol-private-estimator" class="proof solution">

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 23:16:08 (PST)
+Last modified: 2026-12-24 23:50:38 (PST)
 
 Many studies do not see the full [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of each person. A long questionnaire is split, so that each person gets only a few of the questions. A sensor sends a short summary to save its battery. A person gives a [randomized response](differential-privacy.llms.md#def-randomized-response) in place of the true reply. In each case the investigator sees one message from each person, and the message contains a limited amount of [information](mutual-information.llms.md#def-mutual-information). This page turns the largest possible amount of information into a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the error of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), and compares it with simple [designs](experimental-design.llms.md#def-experimental-design). With enough people and a small privacy parameter, these designs reach the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) up to a constant factor. It uses [Assouad’s method](assouad-method.llms.md#cor-assouad-neighbors). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so information and [divergences](https://morrison-lab.github.io/pds/entropy.html#def-divergence) are in [nats](entropy.llms.md#def-nat).
 
@@ -130,7 +130,7 @@ Many studies do not see the full [data](https://morrison-lab.github.io/sds/model
 >
 > $$\begin{aligned}
 > \sum_{j=1}^{k} {{D_{\mathrm{KL}}}\mathopen{}\left(p_{{{v}^{(j)}}} \,\Vert\, p_{v}\right)\mathclose{}}
-> &\le \mathopen{}\left(\tfrac{16}{3}\right)\mathclose{}^2 \Delta^2 \sum_{i=1}^{n} \sum_{j=1}^{k} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\Pr\mathopen{}\left(X_{ij} = 1 \mid M_{i}\right)\mathclose{}} - \theta_{j}\right)\mathclose{}}^{2}\right]\mathclose{}} \\
+> &\le {\mathopen{}\left(\tfrac{16}{3}\right)\mathclose{}}^{2} \Delta^2 \sum_{i=1}^{n} \sum_{j=1}^{k} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\Pr\mathopen{}\left(X_{ij} = 1 \mid M_{i}\right)\mathclose{}} - \theta_{j}\right)\mathclose{}}^{2}\right]\mathclose{}} \\
 > &\le \tfrac{256}{9} \Delta^2 \cdot n\cdot\tfrac{1}{2} B\\
 > &\le \tfrac{1}{2} k.
 > \end{aligned}
@@ -138,7 +138,7 @@ Many studies do not see the full [data](https://morrison-lab.github.io/sds/model
 >
 > The first step is [Lemma 1](#lem-one-component-divergence), the second step is [Lemma 2](#lem-message-accuracy), and the last step is [Equation 9](#eq-message-separation). So the average divergence over the lists and the entries is at most $\tfrac{1}{2}$ [nat](entropy.llms.md#def-nat).
 >
-> *The error.* The [corollary for lists that differ in one entry](assouad-method.llms.md#cor-assouad-neighbors) has a different $B$, which is an average divergence. Here that average is at most $\tfrac{1}{2}$ nat. So the [worst-case mean squared error](minimax-lower-bounds.llms.md#def-worst-case-mse) is at least
+> *The error.* The [corollary for lists that differ in one entry](assouad-method.llms.md#cor-assouad-neighbors) uses this average divergence, which is at most $\tfrac{1}{2}$ nat here. So the [worst-case mean squared error](minimax-lower-bounds.llms.md#def-worst-case-mse) is at least
 >
 > $$\frac{k\Delta^2}{8} \mathopen{}\left(1 - \sqrt{\frac{1}{4}}\right)\mathclose{} = \frac{k\Delta^2}{16}.
 > \tag{11}$$
@@ -162,7 +162,7 @@ Many studies do not see the full [data](https://morrison-lab.github.io/sds/model
 >
 > When every person sends the full [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) have [worst-case mean squared error](minimax-lower-bounds.llms.md#def-worst-case-mse) $k/ (4 n)$. That error grows in proportion to the number of entries. With enough people, the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Equation 8](#eq-message-lower-bound) is its first number, which grows with the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the number of entries, because a message has a limited amount of [information](mutual-information.llms.md#def-mutual-information) and the $k$ entries divide it among them.
 >
-> The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) does not depend on how the people choose their messages. The bound still holds if every message is a clever summary of all the replies of one person.
+> The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) does not depend on how the people choose their messages. The bound still holds if every message depends on all the replies of one person.
 
 # 2 Short messages
 
@@ -396,7 +396,7 @@ Many studies do not see the full [data](https://morrison-lab.github.io/sds/model
 
 > **NOTE:**
 >
-> **Exercise 4 (The cost of stronger privacy for randomized response)** A survey uses [randomized response](differential-privacy.llms.md#def-randomized-response) with one question for each person. The investigators change the privacy parameter from $1$ to $0.1$, as in [Exercise 3](#exr-private-factor).
+> **Exercise 4 (Randomized response with stronger privacy)** A survey uses [randomized response](differential-privacy.llms.md#def-randomized-response) with one question for each person. The investigators change the privacy parameter from $1$ to $0.1$, as in [Exercise 3](#exr-private-factor).
 >
 > By what factor does the number of people grow if they keep the error in [Equation 15](#eq-private-messages-estimator) the same?
 

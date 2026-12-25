@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 23:16:08 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 23:50:38 (PST)</p>
 </section><section class="slide level2"><p>An <a href="./f-divergences.html#def-f-divergence">f-divergence</a> compares two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratios</a> of their <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>. This page compares them by the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> of one function of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> instead. Every such function gives a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the f-divergence, and for a <a href="./f-divergences.html#def-divergence-generator">generator</a> with a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a>, the best function gives the f-divergence itself. For the <a href="./f-divergences.html#def-chi-squared-divergence">chi-squared divergence</a>, this idea leads to a lower bound on the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of an <a href="https://morrison-lab.github.io/sds/estimation.html#def-unbiased">unbiased estimator</a>.</p>
 </section><section><section id="sec-divergence-conjugates" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Convex conjugates</h1>
@@ -776,6 +776,14 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/mds/algebra-convexity.htm
 </div>
 </section><section class="slide level2"><div id="rem-divergence-variational-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Sources). </span>The <a href="https://en.wikipedia.org/wiki/F-divergence">Wikipedia article on f-divergences</a> <span class="citation" data-cites="wikipedia_f_divergence">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026</a>)</span> gives the variational form and its version for the <a href="./f-divergences.html#def-chi-squared-divergence">chi-squared divergence</a>. <span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026</a>, <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem">Theorem</a> 6.1.1)</span> proves the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> with the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of a mean, which is called the Donsker–Varadhan representation. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> in <a href="#/cor-chapman-robbins" class="quarto-xref">Corollary&nbsp;1</a> comes from <span class="citation" data-cites="hammersley1950estimating">Hammersley (<a href="#/references" role="doc-biblioref" onclick="">1950</a>)</span> and <span class="citation" data-cites="chapman1951minimum">Chapman and Robbins (<a href="#/references" role="doc-biblioref" onclick="">1951</a>)</span>.</p>
+</div>
+</section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
+
+</section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026, sec. 6.1</a>)</span>: the variational form of the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>. A free copy is on <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">the author’s website</a>.</li>
+</ul>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 23:16:08 (PST)
+Last modified: 2026-12-24 23:50:38 (PST)
 
 [Data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) often reach us with errors. A [diagnostic test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test) gives some wrong results, people misremember, and a survey has missing replies. The [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality) says that such errors never add [information](mutual-information.llms.md#def-mutual-information). It does not say how much information is lost. A *strong data processing inequality* does: a noisy [channel](channel-capacity.llms.md#def-channel) multiplies the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) by at most a number that is often less than one. This page finds such a number for every channel, and turns it into a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so divergences are in [nats](entropy.llms.md#def-nat).
 
@@ -520,6 +520,12 @@ Last modified: 2026-12-24 23:16:08 (PST)
 > *Remark 3* (Sources). Section 10.1 of Duchi ([2026](#ref-duchi2026information)) states the strong [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) processing [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality). Its [Proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) 10.1.1 is [Theorem 1](#thm-tv-contraction), and its [Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 10.1.2 extends [Theorem 2](#thm-kl-contraction) to other [divergences](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). Its Exercise 10.3 outlines a proof of that theorem. The proof here uses the same idea, because it compares the two distributions at one level at a time. Section 10.6 of the book names Dobrushin as the first author who proved the result for the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance).
 >
 > The [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality) is the weaker form of [Corollary 2](#cor-information-contraction) with the factor $1$. It holds for every [channel](channel-capacity.llms.md#def-channel), and does not say how much [information](mutual-information.llms.md#def-mutual-information) is lost.
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, secs. 10.1 and 10.2](#ref-duchi2026information)): strong [data processing inequalities](chain-rules.llms.md#thm-data-processing-inequality) and their use for private [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
 
 # References
 
