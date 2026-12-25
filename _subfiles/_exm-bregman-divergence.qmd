@@ -1,0 +1,78 @@
+:::{#exm-bregman-divergence}
+#### The gap between a convex function and its tangent line
+
+Let the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) have two [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization),
+and let $\negentropy$ be minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+Then $\negentropyf{\forecast}$ depends only on $\forecastf{1}$.
+@fig-bregman-divergence draws it with its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at $\forecastf{1} = 0.8$.
+The [Bregman divergence](#def-bregman-divergence) of $\forecast$ from $\truepmf$ is the height of the curve above this line at $\truepmff{1}$.
+It is not negative,
+because the curve is never below the line.
+
+```{r}
+#| label: bregman-numbers
+#| include: false
+neg_entropy <- function(prob) prob * log(prob) + (1 - prob) * log(1 - prob)
+truth_one <- 711 / 2201
+forecast_one <- 0.8
+tangent_line <- function(prob) {
+  slope <- log(forecast_one / (1 - forecast_one))
+  neg_entropy(forecast_one) + slope * (prob - forecast_one)
+}
+bregman_gap <- neg_entropy(truth_one) - tangent_line(truth_one)
+```
+
+::: {#fig-bregman-divergence fig-alt="A solid U-shaped curve over the probabilities from 0 to 1, lowest at 0.5 with height -0.69.
+A dashed straight line touches the curve at 0.8 and falls steeply to the left, far below the curve.
+A vertical arrow at 0.323 spans the gap between the line and the curve."}
+
+```{r}
+#| label: bregman-divergence
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# minus the entropy of a two-valued outcome, and its tangent line at 0.8
+prob_grid <- seq(0.001, 0.999, length.out = 999)
+old_par <- par(mar = c(4, 4, 2.5, 1), las = 1)
+plot(
+  x = prob_grid,
+  y = neg_entropy(prob_grid),
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  xlim = c(0, 1),
+  ylim = c(-1.7, 0),
+  xlab = "Probability of the first value",
+  ylab = "Minus the entropy (nats)"
+)
+lines(prob_grid, tangent_line(prob_grid), lwd = 2, lty = 2, col = "#D55E00")
+points(forecast_one, neg_entropy(forecast_one), pch = 19)
+arrows(
+  x0 = truth_one,
+  y0 = tangent_line(truth_one),
+  y1 = neg_entropy(truth_one),
+  code = 3,
+  length = 0.08,
+  lwd = 2
+)
+text(truth_one, -0.95, "Bregman divergence", pos = 4)
+legend(
+  "top",
+  legend = c("minus the entropy", "tangent line at 0.8"),
+  col = c("#0072B2", "#D55E00"),
+  lty = c(1, 2),
+  lwd = 2,
+  horiz = TRUE,
+  bty = "n",
+  inset = c(0, -0.14),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+The [Bregman divergence](#def-bregman-divergence) of the [forecast](proper-scoring-rules.qmd#def-probability-forecast) $0.8$ from the true [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.323$ is `r round(bregman_gap, 3)`, the length of the arrow.
+
+:::
+
+:::

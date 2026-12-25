@@ -1,0 +1,18 @@
+:::{#def-zero-one-score}
+#### Zero-one score
+
+<!-- no-graph: the first input is a mass function, so there is no axis for it -->
+
+Let $\classrulef{\forecast}$ be the most probable [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) under a [forecast](proper-scoring-rules.qmd#def-probability-forecast) $\forecast$,
+or the smallest such value
+if there are several.
+The **zero-one score** of $\forecast$ for the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $\outvar$ is
+
+$$
+\lossf{\forecast, \outvar} \eqdef \indicp{\outvar \ne \classrulef{\forecast}}
+$$ {#eq-zero-one-score}
+
+[@duchi2026information, example 14.1.3].
+It is $1$ for a wrong guess and $0$ for a correct one.
+
+:::

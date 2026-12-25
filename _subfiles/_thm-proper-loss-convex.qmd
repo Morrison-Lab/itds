@@ -1,0 +1,61 @@
+:::{#thm-proper-loss-convex}
+#### Every proper loss comes from a convex function
+
+
+Consider only [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, \nclasses}$ that are positive everywhere,
+and only [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) with finite values.
+
+1. Let $\negentropy$ be a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) with a [subgradient](#def-subgradient) $\subgradat{\forecast}$ at every $\forecast$.
+   Then the loss
+
+   $$
+   \lossf{\forecast, \outvar} = \sumto{\classlabel}{\nclasses} \forecastf{\classlabel} \subgradatf{\forecast}{\classlabel} - \negentropyf{\forecast} - \subgradatf{\forecast}{\outvar}
+   $$ {#eq-proper-loss-convex}
+
+   is a [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule), and its [entropy](#def-loss-entropy) is $-\negentropy$.
+
+2. Let $\loss$ be a proper scoring rule.
+   Then $\loss$ has the form of @eq-proper-loss-convex, with $\negentropy = -\lossentropy$ and $\subgradatf{\forecast}{\classlabel} = -\lossf{\forecast, \classlabel}$.
+
+:::
+
+::: proof
+
+*Part 1.*
+Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$.
+The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) value of $\subgradatf{\forecast}{\Outvar}$ is $\sumto{\classlabel}{\nclasses} \truepmff{\classlabel} \subgradatf{\forecast}{\classlabel}$, so
+
+$$
+\ba
+\E{\lossf{\forecast, \Outvar}}
+&= -\negentropyf{\forecast} - \sumto{\classlabel}{\nclasses} \subgradatf{\forecast}{\classlabel} \paren{\truepmff{\classlabel} - \forecastf{\classlabel}} \\
+&\ge -\negentropyf{\truepmf}. && \text{(subgradient)}
+\ea
+$$ {#eq-proper-loss-convex-proof}
+
+The two sides are equal for $\forecast = \truepmf$.
+So $\truepmf$ has the smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk), and that loss is $-\negentropyf{\truepmf}$.
+
+*Part 2.*
+Let $\negentropy = -\lossentropy$ and $\subgradatf{\forecast}{\classlabel} = -\lossf{\forecast, \classlabel}$.
+By @thm-loss-entropy-concave, $\negentropy$ is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
+The loss is [proper](proper-scoring-rules.qmd#def-proper-scoring-rule),
+so its [entropy](#def-loss-entropy) at $\forecast$ is the expected loss of $\forecast$ when the outcome has the mass function $\forecast$:
+
+$$
+\negentropyf{\forecast} = \sumto{\classlabel}{\nclasses} \forecastf{\classlabel} \subgradatf{\forecast}{\classlabel}.
+$$ {#eq-proper-loss-convex-entropy}
+
+This makes the right side of @eq-proper-loss-convex equal to $-\subgradatf{\forecast}{\outvar}$, which is $\lossf{\forecast, \outvar}$.
+It remains to check that $\subgradat{\forecast}$ is a [subgradient](#def-subgradient).
+The entropy at $\truepmf$ is at most the expected loss of $\forecast$ under $\truepmf$, so
+
+$$
+\ba
+\negentropyf{\truepmf}
+&\ge \sumto{\classlabel}{\nclasses} \truepmff{\classlabel} \subgradatf{\forecast}{\classlabel} \\
+&= \negentropyf{\forecast} + \sumto{\classlabel}{\nclasses} \subgradatf{\forecast}{\classlabel} \paren{\truepmff{\classlabel} - \forecastf{\classlabel}}. && \text{(value at } \forecast \text{)}
+\ea
+$$ {#eq-proper-loss-convex-subgradient}
+
+:::

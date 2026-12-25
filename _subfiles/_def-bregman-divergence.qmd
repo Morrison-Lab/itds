@@ -1,0 +1,16 @@
+:::{#def-bregman-divergence}
+#### Bregman divergence
+
+<!-- no-graph: the inputs are mass functions, so there is no axis for them -->
+
+Let $\negentropy$ be a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) of the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, \nclasses}$ that are positive everywhere,
+with a [subgradient](#def-subgradient) $\subgradat{\forecast}$ at every $\forecast$.
+The **Bregman divergence** of $\forecast$ from $\truepmf$ that $\negentropy$ generates is
+
+$$
+\bregdivf{\negentropy}{\truepmf}{\forecast} \eqdef \negentropyf{\truepmf} - \negentropyf{\forecast} - \sumto{\classlabel}{\nclasses} \subgradatf{\forecast}{\classlabel} \paren{\truepmff{\classlabel} - \forecastf{\classlabel}}
+$$ {#eq-bregman-divergence}
+
+[@duchi2026information, section 14.2.1].
+
+:::

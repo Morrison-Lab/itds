@@ -79,6 +79,7 @@ website:
           - pac-bayes-bounds.qmd
           - differential-privacy.qmd
           - proper-scoring-rules.qmd
+          - loss-functions-and-entropy.qmd
           - feature-selection.qmd
     right:
       - icon: github

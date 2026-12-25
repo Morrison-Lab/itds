@@ -1,0 +1,16 @@
+:::{#rem-loss-entropy-sources}
+#### Sources, and other names
+
+
+The convex form of a [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule) goes back to McCarthy and to Savage,
+as @duchi2026information [section 14.6] explains.
+@gneiting2007strictly give a version for general [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+Theorem 14.2.1 of @duchi2026information also covers [forecasts](proper-scoring-rules.qmd#def-probability-forecast) with zero [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and infinite losses,
+which @thm-proper-loss-convex leaves out.
+
+Decision trees use the three [entropies](#def-loss-entropy) of @thm-loss-entropies to choose a split.
+There, the entropy of the [Brier score](proper-scoring-rules.qmd#def-brier-score) is called the Gini index,
+and the entropy of the [zero-one score](#def-zero-one-score) is called the misclassification error [@hastie2009elements, section 9.2.3].
+The [information gain](mutual-information.qmd#def-information-gain) of a split is the information measured by the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score).
+
+:::

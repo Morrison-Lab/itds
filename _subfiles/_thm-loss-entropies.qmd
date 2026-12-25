@@ -1,0 +1,43 @@
+:::{#thm-loss-entropies}
+#### The entropies of three scores
+
+
+Let $\truepmf$ be a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, \nclasses}$.
+
+- The [entropy](#def-loss-entropy) of the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score) is the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{\truepmf}$ in [nats](entropy.qmd#def-nat).
+- The entropy of the [Brier score](proper-scoring-rules.qmd#def-brier-score) is $1 - \sumto{\classlabel}{\nclasses} \truepmff{\classlabel}^2$.
+- The entropy of the [zero-one score](#def-zero-one-score) is $1 - \max_{\classlabel} \truepmff{\classlabel}$.
+
+:::
+
+::: proof
+
+Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$.
+The [logarithmic score](proper-scoring-rules.qmd#thm-logarithmic-excess) and the [Brier score](proper-scoring-rules.qmd#thm-brier-excess) are strictly proper,
+so for both of them the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score of $\truepmf$.
+For the logarithmic score,
+the expected score of $\truepmf$ is $\entropyf{\truepmf}$ by the definition of [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+
+For the [Brier score](proper-scoring-rules.qmd#def-brier-score),
+the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\indicp{\Outvar = \classlabel}$ is $\truepmff{\classlabel}$,
+so each term of the expected score is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of an [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator):
+
+$$
+\ba
+\E{\brierscoref{\truepmf}{\Outvar}}
+&= \sumto{\classlabel}{\nclasses} \E{\powf{\truepmff{\classlabel} - \indicp{\Outvar = \classlabel}}{2}} && \text{(definition of the score)} \\
+&= \sumto{\classlabel}{\nclasses} \truepmff{\classlabel} \paren{1 - \truepmff{\classlabel}} && \text{(variance of an indicator)} \\
+&= 1 - \sumto{\classlabel}{\nclasses} \truepmff{\classlabel}^2. && \text{(the probabilities add to } 1 \text{)}
+\ea
+$$ {#eq-loss-entropies-brier}
+
+For the [zero-one score](#def-zero-one-score),
+the expected score of a [forecast](proper-scoring-rules.qmd#def-probability-forecast) $\forecast$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong guess:
+
+$$
+\E{\lossf{\forecast, \Outvar}} = 1 - \truepmff{\classrulef{\forecast}} \ge 1 - \max_{\classlabel} \truepmff{\classlabel}.
+$$ {#eq-loss-entropies-zero-one}
+
+The two sides are equal for the forecast $\forecast = \truepmf$.
+
+:::

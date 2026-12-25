@@ -1,0 +1,21 @@
+:::{#sol-entropy-order}
+
+<!-- restated-ok: the exercise already states the result -->
+
+For the first inequality, replace one factor of each square by the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+
+$$
+\sumto{\classlabel}{\nclasses} \truepmff{\classlabel}^2 \le \max_{\classlabel} \truepmff{\classlabel} \sumto{\classlabel}{\nclasses} \truepmff{\classlabel} = \max_{\classlabel} \truepmff{\classlabel}.
+$$ {#eq-entropy-order-first}
+
+For the second, [the natural logarithm is never above its tangent line at $1$](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent),
+so $1 - \truepmff{\classlabel} \le -\lnf{\truepmff{\classlabel}}$ for each positive $\truepmff{\classlabel}$.
+Multiply by $\truepmff{\classlabel}$, and add over $\classlabel$:
+
+$$
+1 - \sumto{\classlabel}{\nclasses} \truepmff{\classlabel}^2
+= \sumto{\classlabel}{\nclasses} \truepmff{\classlabel} \paren{1 - \truepmff{\classlabel}}
+\le \entropyf{\truepmf}.
+$$ {#eq-entropy-order-second}
+
+:::

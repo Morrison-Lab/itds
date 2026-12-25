@@ -1,0 +1,21 @@
+:::{#exm-proper-loss-convex}
+#### The logarithmic score comes from minus the Shannon entropy
+
+<!-- no-figure: the example is a short calculation -->
+
+Let $\negentropyf{\forecast} = \sumto{\classlabel}{\nclasses} \forecastf{\classlabel} \lnf{\forecastf{\classlabel}}$,
+which is minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+Its [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) in $\forecastf{\classlabel}$ is $\subgradatf{\forecast}{\classlabel} = 1 + \lnf{\forecastf{\classlabel}}$.
+With these numbers, the loss in @eq-proper-loss-convex is
+
+$$
+\ba
+\lossf{\forecast, \outvar}
+&= \sumto{\classlabel}{\nclasses} \forecastf{\classlabel} \paren{1 + \lnf{\forecastf{\classlabel}}} - \sumto{\classlabel}{\nclasses} \forecastf{\classlabel} \lnf{\forecastf{\classlabel}} - 1 - \lnf{\forecastf{\outvar}} \\
+&= -\lnf{\forecastf{\outvar}},
+\ea
+$$ {#eq-exm-proper-loss-convex}
+
+which is the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score).
+
+:::

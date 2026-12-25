@@ -1,0 +1,46 @@
+:::{#exm-loss-information-nonnegative}
+#### Information that the zero-one score misses
+
+<!-- no-figure: the example is a table of six numbers -->
+
+Consider only the $1731$ men and boys on the Titanic.
+The chunk measures the [information](#def-loss-information) about survival in two predictors with three scores.
+The first predictor is the ticket class, with the crew as a fourth class.
+The second is whether the person was a child or an adult.
+
+```{r}
+#| label: loss-information-males
+#| collapse: false
+least_expected_scores <- function(survival) {
+  death <- 1 - survival
+  c(
+    logarithmic = -survival * log(survival) - death * log(death),
+    brier = 1 - survival^2 - death^2,
+    zero_one = min(survival, death)
+  )
+}
+information <- function(predictor) {
+  counts <- apply(Titanic[, "Male", , ], c(predictor, "Survived"), sum)
+  weight <- rowSums(counts) / sum(counts)
+  within <- vapply(
+    counts[, "Yes"] / rowSums(counts),
+    least_expected_scores,
+    numeric(3)
+  )
+  overall <- least_expected_scores(sum(counts[, "Yes"]) / sum(counts))
+  overall - drop(within %*% weight)
+}
+male_information <- rbind(
+  class = information("Class"),
+  age = information("Age")
+)
+round(male_information, 4)
+```
+
+The [zero-one score](#def-zero-one-score) finds no information in either predictor.
+In every class and at both ages, most of the men and boys died,
+so the best guess is always the same.
+The other two scores find information in both,
+because the survival [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) differ between the groups.
+
+:::
