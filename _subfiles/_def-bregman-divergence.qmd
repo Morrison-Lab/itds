@@ -12,6 +12,6 @@ $$
 $$ {#eq-bregman-divergence}
 
 [@duchi2026information, section 14.2.1].
-Where $\negentropy$ has more than one subgradient, the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) depends on the one that is fixed.
+Where $\negentropy$ has more than one subgradient, the Bregman divergence depends on the one that is fixed.
 
 :::
