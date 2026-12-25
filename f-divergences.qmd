@@ -1,0 +1,148 @@
+---
+title: "f-divergences"
+home-summary: |
+  one definition that covers the total variation distance, the Kullback--Leibler divergence, the chi-squared divergence, and the squared Hellinger distance,
+  and why processing data cannot increase any of them
+format:
+  html: default
+  revealjs:
+    output-file: f-divergences-slides.html
+  pdf:
+    output-file: f-divergences-handout.pdf
+    number-sections: true
+  docx:
+    output-file: f-divergences.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+There are many ways to say how different two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) are.
+Four of them are the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance), the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), the [chi-squared divergence](#def-chi-squared-divergence), and the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](#def-hellinger-distance).
+The proofs of their basic properties repeat the same steps.
+This page gives one definition that covers all four,
+and proves those properties once.
+
+# Convex functions of a ratio {#sec-f-divergences}
+
+<!-- No slidebreak here: the heading shares its slide with the def-divergence-generator div. -->
+
+{{< include ids/_subfiles/_def-divergence-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-divergence-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-positive-second-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-positive-second-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-f-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-f-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-chi-squared-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-chi-squared-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-hellinger-distance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-hellinger-distance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-f-divergence-generators.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-f-divergence-generators.qmd >}}
+
+# An f-divergence is never negative {#sec-f-divergence-nonnegative}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-jensen-divergence-generator div. -->
+
+{{< include ids/_subfiles/_lem-jensen-divergence-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-jensen-divergence-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-f-divergence-nonnegative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-f-divergence-nonnegative.qmd >}}
+
+# Processing data {#sec-f-divergence-data-processing}
+
+<!-- No slidebreak here: the heading shares its slide with the def-channel-output-mass-function div. -->
+
+{{< include ids/_subfiles/_def-channel-output-mass-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-channel-output-mass-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-f-divergence-data-processing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-f-divergence-data-processing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-f-divergence-same-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-f-divergence-same-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-f-divergence-sufficient.qmd >}}
+
+# Exercises {#sec-f-divergences-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-reversed-generator div. -->
+
+{{< include ids/_subfiles/_exr-reversed-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-reversed-generator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-reversed-f-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-reversed-f-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-f-divergences-source.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

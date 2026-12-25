@@ -1,0 +1,19 @@
+:::{#sol-independent-stand-in}
+
+<!-- check-literal-math-letters: ignore-file -->
+
+The gap is about $0.223$ [nats](entropy.qmd#def-nat).
+By @thm-evidence-lower-bound-decomposition the gap is the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior).
+The stand-in gives each of the four [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.25$.
+The posterior gives $0.4$ to two of the pairs and $0.1$ to the other two.
+So the divergence is
+
+$$
+\begin{aligned}
+2 \times 0.25 \ln \frac{0.25}{0.4} + 2 \times 0.25 \ln \frac{0.25}{0.1}
+&\approx -0.235 + 0.458 \\
+&= 0.223.
+\end{aligned}
+$$ {#eq-sol-independent-stand-in}
+
+:::

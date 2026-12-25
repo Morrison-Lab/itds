@@ -1,0 +1,9 @@
+:::{#exr-uncertainty-left-by-a-weather-app}
+#### The uncertainty left by a weather app
+
+A weather app names one of four kinds of weather for tomorrow.
+The app is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.25$.
+
+What is the largest [conditional entropy](entropy.qmd#def-conditional-entropy), in [bits](entropy.qmd#def-bit), that the weather can have given what the app says?
+
+:::

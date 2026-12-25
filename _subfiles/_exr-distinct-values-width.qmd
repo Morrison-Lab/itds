@@ -1,0 +1,8 @@
+:::{#exr-distinct-values-width}
+#### An interval for the number of distinct birthdays
+
+Let $\fnRvar$ be the number of distinct birthdays in the room of @exr-distinct-values.
+
+Find a number $\tol$ for which @thm-bounded-differences guarantees that $\fnRvar$ is within $\tol$ of its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $0.95$.
+
+:::

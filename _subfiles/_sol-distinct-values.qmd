@@ -1,0 +1,13 @@
+:::{#sol-distinct-values}
+
+Birthdays are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so a given day is the birthday of nobody with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\paren{364 / 365}^{100} \approx 0.760$.
+The number $\fnRvar$ is a sum of $365$ [indicators](https://morrison-lab.github.io/pds/random-variables.html#def-indicator),
+one for each day that is the birthday of somebody.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the sum is the sum of their probabilities:
+
+$$
+\E{\fnRvar} = 365 \mult \paren{1 - \paren{364 / 365}^{100}} \approx 87.6.
+$$ {#eq-sol-distinct-values}
+
+:::
