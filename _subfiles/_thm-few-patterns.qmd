@@ -1,0 +1,34 @@
+:::{#thm-few-patterns}
+#### A set with few patterns has a small Rademacher complexity
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- check-example-placement: allow: the corollary after this theorem is the example -->
+
+Let the values of the [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in $\fnset$ be between $-1$ and $1$.
+Suppose that for every [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) $\rvar_1, \ldots, \rvar_{\nobs}$,
+the functions in $\fnset$ have at most $K$ different [value patterns](#def-value-pattern).
+The [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) can be infinite.
+Its [Rademacher complexity](#def-rademacher-complexity) is at most the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) for $K$ functions:
+
+$$
+\radcomp{\nobs} \le \sqrt{\frac{2 \lnf{2 K}}{\nobs}}.
+$$ {#eq-few-patterns}
+
+:::
+
+::: proof
+
+Fix the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+Each pattern gives one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $\avgto{\iobs}{\nobs} \randsign{\iobs} \genfnf{\Rvar_{\iobs}}$,
+so the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) is over at most $K$ variables.
+Each term $\randsign{\iobs} \genfnf{\Rvar_{\iobs}} / \nobs$ has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and is in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of width $2 / \nobs$.
+By [the theorem on bounded variables](concentration-inequalities.qmd#thm-bounded-variance-proxy),
+its [variance proxy](concentration-inequalities.qmd#def-variance-proxy) is $\paren{2 / \nobs}^2 / 4 = 1 / \nobs^2$.
+[Variance proxies add](concentration-inequalities.qmd#thm-variance-proxy-sum),
+so the variance proxy of the average is $1 / \nobs$.
+By @lem-maximum-sub-gaussian,
+the mean of the supremum over the signs is at most $\sqrt{2 \lnf{2 K} / \nobs}$.
+This [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is the same [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) observations,
+so it holds for the mean over the observations too.
+
+:::

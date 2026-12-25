@@ -1,0 +1,21 @@
+:::{#def-covering-number}
+#### Covering number
+
+<!-- no-graph: the figure in the example after the next definition has a graph of it -->
+<!-- check-example-placement: allow: the example after the next definition uses both definitions -->
+
+Let $\tolin$ be a positive number,
+and let $\fnset$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function).
+The **covering number** $\covnumf{\tolin}$ is the smallest size of a [finite cover](#def-finite-cover) of $\fnset$ at tolerance $\tolin$:
+
+$$
+\covnumf{\tolin} \eqdef \min \set{m : \text{some } m \text{ functions are a finite cover at tolerance } \tolin}.
+$$ {#eq-covering-number}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- m counts the functions of a cover -->
+
+It is infinite
+if $\fnset$ has no finite cover at this tolerance.
+
+:::

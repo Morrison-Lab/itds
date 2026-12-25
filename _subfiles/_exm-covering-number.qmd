@@ -1,0 +1,42 @@
+:::{#exm-covering-number}
+#### Lines through the origin
+
+Take all the lines of @exm-finite-cover.
+Two of these [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) differ most at $\rvar = 1$,
+where they differ by the absolute difference of their [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).
+So a function with slope $\param_1$ covers the slopes within $\tolin$ of $\param_1$,
+which are an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of width $2 \tolin$.
+No other function covers a wider interval of slopes,
+because its value at $\rvar = 1$ is within $\tolin$ of every slope that it covers.
+The slopes fill an interval of width $1$,
+so the [covering number](#def-covering-number) is $1 / (2 \tolin)$ rounded up to an [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers).
+@fig-covering-number shows its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm),
+the [metric entropy](#def-metric-entropy).
+
+::: {#fig-covering-number fig-alt="A step curve that falls from about 3.9 at tolerance 0.01 to 0 at tolerance 0.5, steeply at first and then in longer steps."}
+
+```{r}
+#| label: covering-number
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3.6
+# logarithm of the number of intervals of width 2 * tolerance that cover [0, 1]
+tolerance <- seq(from = 0.01, to = 0.6, by = 0.0005)
+covering_number <- ceiling(1 / (2 * tolerance))
+old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+plot(
+  x = tolerance,
+  y = log(covering_number),
+  type = "s",
+  lwd = 2,
+  xlab = "Tolerance",
+  ylab = "Metric entropy (nats)"
+)
+par(old_par)
+```
+
+The [metric entropy](#def-metric-entropy) of the lines through the origin with [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) between $0$ and $1$.
+:::
+
+:::

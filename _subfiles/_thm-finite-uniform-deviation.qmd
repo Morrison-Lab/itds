@@ -1,0 +1,26 @@
+:::{#thm-finite-uniform-deviation}
+#### A uniform deviation over finitely many functions is small with high probability
+
+Let $\fnset$ hold $K$ [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with values in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of positive width $\intwidth$.
+Let $\tol$ be a positive number.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [uniform deviation](#def-uniform-deviation) is at least $\tol$ is at most $K$ times the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) for one function:
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- K is the number of functions in a finite set -->
+
+$$
+\Prf{\unifdev{\nobs} \ge \tol} \le 2 K \, \expf{-\frac{2 \nobs \tol^2}{\intwidth^2}}.
+$$ {#eq-finite-uniform-deviation}
+
+:::
+
+::: proof
+
+If $\unifdev{\nobs} \ge \tol$,
+then at least one of the $K$ [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) has a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) at least $\tol$ from its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+For one function,
+the [variance proxy](concentration-inequalities.qmd#def-variance-proxy) of each term is $\intwidth^2 / 4$ by [the theorem on bounded variables](concentration-inequalities.qmd#thm-bounded-variance-proxy).
+Then [the corollary for a sample mean](concentration-inequalities.qmd#cor-sub-gaussian-mean) [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) by $2 \, \expf{-2 \nobs \tol^2 / \intwidth^2}$.
+The [union bound](https://morrison-lab.github.io/sds/multiple-testing.html#thm-union-bound) adds these $K$ probabilities.
+
+:::

@@ -1,0 +1,69 @@
+:::{#exm-uniform-deviation-cdf}
+#### The empirical CDF
+
+For each number $s$,
+let $\genfn_s$ be the function that is $1$ for values that are at most $s$ and $0$ for larger values.
+We say that $\genfn_s$ switches at $s$.
+Let $\fnset$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of all of these [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function).
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- s is a cut point on the axis of a CDF -->
+
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\genfn_s(\Rvar)$ is the [CDF](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) of $\Rvar$ at $s$.
+The [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of $\genfn_s(\Rvar_1), \ldots, \genfn_s(\Rvar_{\nobs})$ is the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) at $s$.
+So $\unifdev{\nobs}$ is the largest vertical gap between the two curves in @fig-uniform-deviation-cdf.
+
+::: {#fig-uniform-deviation-cdf fig-alt="A black step curve that stays near a dashed blue straight line, both from 0 to 1, against a value from 0 to 1.
+An orange vertical segment marks the widest gap between them, near 0.11 long."}
+
+```{r}
+#| label: uniform-deviation-cdf
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# largest gap between an empirical CDF and the CDF of the uniform distribution
+set.seed(20261225)
+n_obs <- 40
+values <- sort(runif(n = n_obs))
+gap_above <- seq_len(n_obs) / n_obs - values
+gap_below <- values - (seq_len(n_obs) - 1) / n_obs
+is_above <- max(gap_above) >= max(gap_below)
+widest <- if (is_above) which.max(gap_above) else which.max(gap_below)
+step_height <- if (is_above) widest / n_obs else (widest - 1) / n_obs
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = c(0, values, 1),
+  y = c(0, seq_len(n_obs), n_obs) / n_obs,
+  type = "s",
+  lwd = 2,
+  xlab = "Value",
+  ylab = "Cumulative probability"
+)
+abline(a = 0, b = 1, lwd = 2, lty = 2, col = "#0072B2")
+segments(
+  x0 = values[widest],
+  y0 = values[widest],
+  y1 = step_height,
+  lwd = 4,
+  col = "#D55E00"
+)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = c(2, 2, 4),
+  lty = c(1, 2, 1),
+  col = c("black", "#0072B2", "#D55E00"),
+  legend = c("empirical CDF", "CDF", "largest gap")
+)
+par(old_par)
+```
+
+The [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) of $40$ simulated [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from the [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $0$ to $1$, and the [CDF](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf).
+The [uniform deviation](#def-uniform-deviation) is the length of the vertical segment.
+:::
+
+:::

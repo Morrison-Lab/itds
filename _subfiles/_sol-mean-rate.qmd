@@ -1,0 +1,20 @@
+:::{#sol-mean-rate}
+
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) is $2 \devof{\param}{\E{\Rvar}}$.
+It is negative below the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\Rvar$ and positive above it,
+so $\bestparam = \E{\Rvar}$.
+This number is strictly between $0$ and $1$.
+
+The derivative of the [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) at $\bestparam$ is $2 \devof{\bestparam}{\rvar}$.
+Its mean is $2 \devof{\bestparam}{\E{\Rvar}} = 0$,
+and it is in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of width $\intwidth = 2$.
+The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is $\mincurv = 2$.
+So the right side of @eq-m-estimator-rate is
+
+$$
+2 \, \expf{-\frac{2 \nobs \mult 2^2 \mult \tol^2}{2^2}} = 2 \, \expf{-2 \nobs \tol^2}.
+$$ {#eq-sol-mean-rate}
+
+It is the same as the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in the two-sided Hoeffding's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+
+:::

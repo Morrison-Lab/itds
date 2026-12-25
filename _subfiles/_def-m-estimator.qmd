@@ -1,0 +1,19 @@
+:::{#def-m-estimator}
+#### M-estimator
+
+<!-- no-graph: the figure in the example after this definition shows an M-estimate -->
+
+Let $\lossf{\rvar, \param}$ be the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of the parameter value $\param$ for the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $\rvar$,
+a number that is small
+if $\param$ fits $\rvar$ well.
+Let $\Rvar_1, \ldots, \Rvar_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) observations with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $\Rvar$.
+An **M-estimator** $\hparam$ is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the average loss of the observations,
+the [empirical risk](https://morrison-lab.github.io/sds/model-validation.html#def-empirical-risk):
+
+$$
+\epopriskf{\hparam} \le \epopriskf{\param} \text{ for every } \param, \text{ where } \epopriskf{\param} = \avgto{\iobs}{\nobs} \lossf{\Rvar_{\iobs}, \param}.
+$$ {#eq-m-estimator}
+
+It [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) a minimizer $\bestparam$ of the [risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) $\popriskf{\param} = \E{\lossf{\Rvar, \param}}$.
+
+:::
