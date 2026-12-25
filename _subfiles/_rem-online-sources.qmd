@@ -1,14 +1,20 @@
 :::{#rem-online-sources}
-#### Sources, and other names
+#### Sources
 
-@duchi2026information covers sequential [prediction](#def-sequential-forecaster) with the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score) in sections 19.2 to 19.5.
-@thm-shtarkov-regret is [proposition](#thm-shtarkov-regret) 19.4.1 there.
-[Corollary](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-corollary) 19.3.2 there says that the largest [mutual information](mutual-information.qmd#def-mutual-information) in @thm-average-redundancy, over all [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average), is also the least worst [redundancy](#def-redundancy).
-@cesabianchi2006prediction give a full account of prediction with [experts](#def-expert).
+Chapter 19 of @duchi2026information is the source of these definitions and [theorems](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem):
 
-The [add-one rule](#def-add-one-rule) is also called the rule of succession.
+- @def-regret takes the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum), over the [experts](#def-expert), of the [regret](#def-regret) in equation 19.2.1.
+- @thm-shtarkov-regret is [proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) 19.4.1.
+- The [weights](error-correcting-codes.qmd#def-weight) in @thm-mixture-weights are equation 19.5.3.
+- @thm-average-redundancy gives equation 19.3.6.
+  [Corollary](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-corollary) 19.3.2 says that the largest [mutual information](mutual-information.qmd#def-mutual-information) there, over all weights, is also the least worst [redundancy](#def-redundancy).
+- The [add-one rule](#def-add-one-rule) is the rule in example 19.5.2 with $1$ for both of its constants.
+  There, the [experts](#def-expert) are all coins,
+  and the coin has a [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform).
+
 @krichevsky1981performance add $\frac{1}{2}$ instead of $1$ to each count.
-With this change, the worst [regret](#def-regret) against all coins grows like $\frac{1}{2} \lnf{\nobs}$,
+They show that the worst regret against all coins then grows like $\frac{1}{2} \lnf{\nobs}$,
 as the least worst regret does.
+@cesabianchi2006prediction give a full account of [prediction](#def-sequential-forecaster) with experts.
 
 :::

@@ -4,12 +4,12 @@
 <!-- no-graph: the inputs are a forecaster and a sequence, so there is no axis for them -->
 
 Let the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $\vec{\outvar}$ have a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under at least one [expert](#def-expert).
-The **regret** of a [sequential forecaster](#def-sequential-forecaster) $\forecast$ on this [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is its [total](#thm-total-logarithmic-score) [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score) minus the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the experts' total [logarithmic scores](proper-scoring-rules.qmd#def-logarithmic-score):
+The **regret** of a [sequential forecaster](#def-sequential-forecaster) $\forecast$ on this [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) is its [total logarithmic score](#def-total-logarithmic-score) minus the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the experts' [total logarithmic scores](#def-total-logarithmic-score):
 
 $$
 \regretf{\forecast}{\vec{\outvar}} \eqdef -\lnf{\forecastf{\vec{\outvar}}} - \inf_{\expertidx} \cb{-\lnf{\expertpmff{\expertidx}{\vec{\outvar}}}}.
 $$ {#eq-regret}
 
-It is the largest value, over the experts, of the regret in @duchi2026information [equation 19.2.1], which compares with one expert.
+An expert that gives the sequence the probability $0$ has an infinite score and does not change the infimum.
 
 :::

@@ -4,7 +4,8 @@
 <!-- no-figure: the example is one fraction -->
 
 Choose one of two coins, each with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\frac{1}{2}$.
-One gives a one with probability $0.2$, and the other with probability $0.8$.
+One gives a one with probability $0.2$,
+and the other with probability $0.8$.
 Toss the chosen coin twice.
 The first toss is a one with probability $\paren{0.2 + 0.8} / 2 = 0.5$.
 Both tosses are ones with probability $\paren{0.04 + 0.64} / 2 = 0.34$.

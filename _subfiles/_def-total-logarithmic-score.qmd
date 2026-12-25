@@ -1,0 +1,13 @@
+:::{#def-total-logarithmic-score}
+#### Total logarithmic score
+
+<!-- no-graph: the input is a sequence of outcomes, so there is no axis for it -->
+
+Let $\forecast$ be a [sequential forecaster](#def-sequential-forecaster).
+Its **total logarithmic score** on a [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of $\nobs$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is the sum of its [logarithmic scores](proper-scoring-rules.qmd#def-logarithmic-score) over the rounds:
+
+$$
+\sumto{\roundidx}{\nobs} \lossf{\forecast, \outvar_{\roundidx}} \eqdef \sumto{\roundidx}{\nobs} -\lnf{\forecastf{\outvar_{\roundidx} \given \pastof{\outvar}{\roundidx}}}.
+$$ {#eq-total-logarithmic-score-definition}
+
+:::

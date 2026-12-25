@@ -3,9 +3,11 @@
 
 <!-- no-figure: the example is three numbers -->
 
-Let the [experts](#def-expert) be three coins, which give a one the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$, $0.5$, and $0.8$ in every round.
+Let the [experts](#def-expert) be three coins,
+which give a one the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$, $0.5$, and $0.8$ in every round.
 They ignore the past.
 The third coin gives the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $1, 1, 0, 1$ the probability $0.8^3 \cdot 0.2 = 0.1024$.
-The first gives it $0.0064$, and the second gives it $0.0625$.
+The first gives it $0.0064$,
+and the second gives it $0.0625$.
 
 :::

@@ -1,31 +1,37 @@
 :::{#thm-average-redundancy}
 #### The least average redundancy is a mutual information
 
-Choose one of $\nexperts$ [experts](#def-expert) [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice), so that expert $\expertidx$ has the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\expertwtf{1}{\expertidx}$, and let $J$ be its index.
+Let there be $\nexperts$ [experts](#def-expert).
+Let $J$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that equals $\expertidx$ with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\expertwtf{1}{\expertidx}$.
 Given $J = \expertidx$, let the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $\vec{\Outvar}$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\expertpmf{\expertidx}$.
-Let $\forecast$ be the [mixture forecaster](#def-mixture-forecaster) with these [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average).
-The average [redundancy](#def-redundancy) of a [sequential forecaster](#def-sequential-forecaster) $r$ is the [mutual information](mutual-information.qmd#def-mutual-information) of $J$ and $\vec{\Outvar}$ plus a [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence):
+Let $\forecast$ be the [mixture forecaster](#def-mixture-forecaster) with these [weights](error-correcting-codes.qmd#def-weight).
+The average [redundancy](#def-redundancy) of a [sequential forecaster](#def-sequential-forecaster) $\forecast'$ is the [mutual information](mutual-information.qmd#def-mutual-information) of $J$ and $\vec{\Outvar}$ plus a [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence):
 
 $$
-\sumto{\expertidx}{\nexperts} \expertwtf{1}{\expertidx} \kldivf{\expertpmf{\expertidx}}{r} = \mutinfof{J}{\vec{\Outvar}} + \kldivf{\forecast}{r}.
+\sumto{\expertidx}{\nexperts} \expertwtf{1}{\expertidx} \kldivf{\expertpmf{\expertidx}}{\forecast'} = \mutinfof{J}{\vec{\Outvar}} + \kldivf{\forecast}{\forecast'}.
 $$ {#eq-average-redundancy}
 
-It is least when $r$ gives every sequence the same probability as the [mixture](#def-mixture-forecaster).
+It is least
+when $\forecast'$ gives every sequence the same probability as the [mixture](#def-mixture-forecaster).
 
 :::
 
 ::: proof
 
-If the [mixture](#def-mixture-forecaster) gives a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) to which $r$ gives $0$, both sides of @eq-average-redundancy are infinite.
-Otherwise, the average [redundancy](#def-redundancy) is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), which splits at the [mixture forecaster](#def-mixture-forecaster):
+If the [mixture](#def-mixture-forecaster) gives a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence)
+to which $\forecast'$ gives $0$, both sides of @eq-average-redundancy are infinite.
+Otherwise, the average [redundancy](#def-redundancy) is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm),
+which splits at the [mixture forecaster](#def-mixture-forecaster):
 
 $$
-\E{\lnf{\frac{\expertpmff{J}{\vec{\Outvar}}}{r\paren{\vec{\Outvar}}}}} = \E{\lnf{\frac{\expertpmff{J}{\vec{\Outvar}}}{\forecastf{\vec{\Outvar}}}}} + \E{\lnf{\frac{\forecastf{\vec{\Outvar}}}{r\paren{\vec{\Outvar}}}}}.
+\E{\lnf{\frac{\expertpmff{J}{\vec{\Outvar}}}{\forecast'\paren{\vec{\Outvar}}}}} = \E{\lnf{\frac{\expertpmff{J}{\vec{\Outvar}}}{\forecastf{\vec{\Outvar}}}}} + \E{\lnf{\frac{\forecastf{\vec{\Outvar}}}{\forecast'\paren{\vec{\Outvar}}}}}.
 $$ {#eq-average-redundancy-split}
 
 The [marginal distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) of $\vec{\Outvar}$ is $\forecast$.
 So the first term is the [mutual information](mutual-information.qmd#thm-mutual-information-kl),
-and the second is the [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{\forecast}{r}$.
-The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) [is never negative](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative), and it is $0$ only when the two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) are equal.
+and the second is the [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{\forecast}{\forecast'}$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) [is never negative](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative),
+and it is $0$ only
+when the two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) are equal.
 
 :::

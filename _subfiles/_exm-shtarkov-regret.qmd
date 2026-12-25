@@ -8,28 +8,32 @@ $$
 $$ {#eq-exm-shtarkov-regret}
 
 Here $0^0$ counts as $1$.
-For large $\nobs$, Stirling's formula replaces the term of $k$ by $\sqrt{\nobs / \paren{2 \circconst k \paren{\nobs - k}}}$,
-and an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg) over $r = k / \nobs$ replaces the sum:
+Stirling's formula $\factorial{m} \approx \sqrt{2 \circconst m} \powf{m / \euler}{m}$ approximates the term of $k$ by $\sqrt{\nobs / \paren{2 \circconst k \paren{\nobs - k}}}$,
+when $k$ and $\nobs - k$ are large.
+The two terms for $k = 0$ and $k = \nobs$ are $1$,
+which is small beside $\sqrt{\nobs}$.
+For large $\nobs$, an [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral-nonneg) over $r = k / \nobs$ replaces the sum:
 
 $$
 \ba
 \shtarkov{\nobs}
 &\approx \sqrt{\frac{\nobs}{2 \circconst}} \int_0^1 \frac{1}{\sqrt{r \paren{1 - r}}} \, dr \\
-&= \sqrt{\frac{\nobs}{2 \circconst}} \cdot \circconst && \text{(the integral is } \circconst \text{)} \\
+&= \sqrt{\frac{\nobs}{2 \circconst}} \cdot \circconst && \text{(substitute } r = \sin^2 u \text{)} \\
 &= \sqrt{\frac{\circconst \nobs}{2}}.
 \ea
 $$ {#eq-exm-shtarkov-regret-large}
 
-So the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the sum grows like $\frac{1}{2} \lnf{\nobs}$, as @duchi2026information [example 19.4.2] also finds.
-@fig-shtarkov-regret compares this logarithm with the largest [regret](#def-regret) of the [add-one rule](#def-add-one-rule), which is $\lnf{\nobs + 1}$.
-The add-one rule pays about twice as much as necessary on its worst [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence), which hold only ones or only zeros.
+So the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the sum grows like $\frac{1}{2} \lnf{\nobs}$,
+as @duchi2026information [example 19.4.2] also finds.
+@fig-shtarkov-regret compares this logarithm with the largest [regret](#def-regret) of the [add-one rule](#def-add-one-rule).
+That regret is $\lnf{\nobs + 1}$:
+by @eq-laplace-regret-probability, the rule gives a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of ones the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 / \paren{\nobs + 1}$,
+and the coin that always gives a one gives it $1$.
+It is about twice as large as necessary.
 Both regrets grow slowly,
 so the regret per round goes to $0$.
 
-::: {#fig-shtarkov-regret fig-alt="Two increasing curves against the number of rounds from 1 to 272.
-An upper curve, for the add-one rule, reaches 5.6.
-A lower curve, for the least worst regret, reaches 3.1.
-A dotted curve for the approximation starts below the lower curve and meets it as the rounds increase."}
+::: {#fig-shtarkov-regret fig-alt="Two increasing curves against the number of rounds from 1 to 272, an upper curve, for the add-one rule, reaches 5.6, a lower curve, for the least worst regret, reaches 3.1, a dotted curve for the approximation starts below the lower curve and comes close to it as the rounds increase."}
 
 ```{r}
 #| label: shtarkov-regret
@@ -76,7 +80,7 @@ legend(
 par(old_par)
 ```
 
-The largest [regret](#def-regret) against all coins, for the [add-one rule](#def-add-one-rule) and for the forecaster of @thm-shtarkov-regret.
+The solid and dashed curves are the largest [regret](#def-regret) against all coins, for the [add-one rule](#def-add-one-rule) and for the forecaster of @thm-shtarkov-regret.
 The dotted curve is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the approximation in @eq-exm-shtarkov-regret-large.
 
 :::

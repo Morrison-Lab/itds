@@ -3,8 +3,12 @@
 
 <!-- no-figure: the example is one number -->
 
-By @exm-forecaster-probability, the [add-one rule](#def-add-one-rule) gives the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $1, 1, 0, 1$ the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 / 20$.
-By @thm-total-logarithmic-score, its [total](#thm-total-logarithmic-score) [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score) is $\lnf{20} \approx 3.00$ [nats](entropy.qmd#def-nat).
-A [code](source-coding.qmd#def-code) built from this forecaster would use about $\log_2 20 \approx 4.32$ [bits](entropy.qmd#def-bit) for the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
+By @exm-add-one-rule, the [add-one rule](#def-add-one-rule) has this [total logarithmic score](#def-total-logarithmic-score) on the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $1, 1, 0, 1$:
+
+$$
+\lnf{2} + \lnf{\frac{3}{2}} + \lnf{4} + \lnf{\frac{5}{3}} = \lnf{20}.
+$$ {#eq-exm-total-logarithmic-score}
+
+It is about $3.00$ [nats](entropy.qmd#def-nat).
 
 :::

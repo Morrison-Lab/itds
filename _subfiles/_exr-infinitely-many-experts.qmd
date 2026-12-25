@@ -1,10 +1,13 @@
 :::{#exr-infinitely-many-experts}
 #### An endless list of experts
 
-Let there be an [expert](#def-expert) for every [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $\expertidx$, and give it the [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) $\expertwtf{1}{\expertidx} = \frac{1}{\expertidx \paren{\expertidx + 1}}$.
+Let there be an [expert](#def-expert) for every [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $\expertidx$,
+and give it the [weight](error-correcting-codes.qmd#def-weight) $\expertwtf{1}{\expertidx} = \frac{1}{\expertidx \paren{\expertidx + 1}}$.
 These weights add to $1$,
 because each one is the difference $\frac{1}{\expertidx} - \frac{1}{\expertidx + 1}$.
 
-Find a [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) for the [total](#thm-total-logarithmic-score) [score](proper-scoring-rules.qmd#def-logarithmic-score) of the [mixture forecaster](#def-mixture-forecaster) minus that of expert $\expertidx$.
+Let a [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) have a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under expert $\expertidx$.
+
+Find an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) that depends only on $\expertidx$ for the [total score](#def-total-logarithmic-score) of the [mixture forecaster](#def-mixture-forecaster) minus that of expert $\expertidx$.
 
 :::

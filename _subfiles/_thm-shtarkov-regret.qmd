@@ -32,6 +32,8 @@ For $\forecast = \forecast^{*}$, the last term is $0$.
 Let $\forecast$ give some [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) a different probability.
 The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of all [finite sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) add to $1$ under both, by @lem-sequence-distribution,
 so some sequence has $\forecastf{\vec{\outvar}} < \forecast^{*}\paren{\vec{\outvar}}$.
-On that sequence, the last term is positive.
+On that sequence, the last term is positive,
+or infinite
+if $\forecastf{\vec{\outvar}} = 0$.
 
 :::

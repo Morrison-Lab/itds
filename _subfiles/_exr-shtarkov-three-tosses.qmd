@@ -1,7 +1,8 @@
 :::{#exr-shtarkov-three-tosses}
 #### Three tosses of a coin
 
-Let the [experts](#def-expert) be all coins, and let $\nobs = 3$.
+Let the [experts](#def-expert) be all coins,
+and let $\nobs = 3$.
 
 Find the least worst [regret](#def-regret).
 

@@ -4,7 +4,7 @@
 <!-- no-graph: the input is a sequence of outcomes, so there is no axis for it -->
 
 Let $\outvar_1, \ldots, \outvar_{\nobs}$ be a [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) from a [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set).
-Let $\pastof{\outvar}{\roundidx}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the outcomes before round $\roundidx$.
+The outcomes before round $\roundidx$ are $\pastof{\outvar}{\roundidx}$.
 A **sequential forecaster** $\forecast$ is a rule that turns every possible past into a [forecast](proper-scoring-rules.qmd#def-probability-forecast) of the next outcome.
 The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that it gives to the value $\outvar$ in round $\roundidx$ is $\forecastf{\outvar \given \pastof{\outvar}{\roundidx}}$,
 and these probabilities add to $1$:

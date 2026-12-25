@@ -3,7 +3,8 @@
 
 <!-- no-figure: the example is one number -->
 
-Let the [expert](#def-expert) be a coin that gives a one with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$, and let the forecaster always say $\frac{1}{2}$.
+Let the [expert](#def-expert) be a coin that gives a one with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$,
+and let the forecaster always say $\frac{1}{2}$.
 For one toss, the [redundancy](#def-redundancy) is
 
 $$

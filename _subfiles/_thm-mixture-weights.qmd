@@ -1,14 +1,15 @@
 :::{#thm-mixture-weights}
-#### A mixture forecaster follows the experts with the smallest total scores
+#### The forecast of a mixture is a weighted average of the experts' forecasts
 
-Let $\forecast$ be a [mixture forecaster](#def-mixture-forecaster) of $\nexperts$ [experts](#def-expert), and let $\pastof{\outvar}{\roundidx}$ be a past with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under $\forecast$.
+Let $\forecast$ be a [mixture forecaster](#def-mixture-forecaster) of $\nexperts$ [experts](#def-expert),
+and let $\pastof{\outvar}{\roundidx}$ be a past with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under $\forecast$.
 The [forecast](proper-scoring-rules.qmd#def-probability-forecast) of round $\roundidx$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the experts' forecasts:
 
 $$
 \forecastf{\outvar_{\roundidx} \given \pastof{\outvar}{\roundidx}} = \sumto{\expertidx}{\nexperts} \expertwtf{\roundidx}{\expertidx} \expertpmff{\expertidx}{\outvar_{\roundidx} \given \pastof{\outvar}{\roundidx}}.
 $$ {#eq-mixture-weights}
 
-The [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of an expert is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its first weight times its probability of the past:
+The [weight](error-correcting-codes.qmd#def-weight) of an expert is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its first weight times its probability of the past:
 
 $$
 \expertwtf{\roundidx}{\expertidx} = \frac{\expertwtf{1}{\expertidx} \expertpmff{\expertidx}{\pastof{\outvar}{\roundidx}}}{\sumto{i}{\nexperts} \expertwtf{1}{i} \expertpmff{i}{\pastof{\outvar}{\roundidx}}}.
@@ -18,9 +19,13 @@ $$ {#eq-mixture-weights-update}
 
 ::: proof
 
+Add @eq-mixture-forecaster over all [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) after some round.
+Each [expert](#def-expert)'s later factors add to $1$ by @eq-sequential-forecaster,
+so the [mixture](#def-mixture-forecaster)'s [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of every past is the same [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the experts' probabilities of it.
+
 The [forecast](proper-scoring-rules.qmd#def-probability-forecast) of round $\roundidx$ is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of $\outvar_{\roundidx}$ given the past.
-It is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the first $\roundidx$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) divided by the probability of the past.
-By @eq-forecaster-probability, each [expert](#def-expert)'s probability of the first $\roundidx$ outcomes is its probability of the past times its probability of $\outvar_{\roundidx}$:
+It is the probability of the first $\roundidx$ outcomes divided by the probability of the past.
+By @eq-forecaster-probability, each expert's probability of the first $\roundidx$ outcomes is its probability of the past times its probability of $\outvar_{\roundidx}$:
 
 $$
 \ba

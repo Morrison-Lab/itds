@@ -1,0 +1,10 @@
+:::{#exm-total-score-code}
+#### A code from a sequential forecaster
+
+<!-- no-figure: the example is one number -->
+
+By @exm-forecaster-probability, the [add-one rule](#def-add-one-rule) gives the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $1, 1, 0, 1$ the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 / 20$.
+A [code](source-coding.qmd#def-code) built from this forecaster would use about $\log_2 20 \approx 4.32$ [bits](entropy.qmd#def-bit) for the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
+By @thm-total-logarithmic-score, this length is the [total logarithmic score](#def-total-logarithmic-score) in bits.
+
+:::

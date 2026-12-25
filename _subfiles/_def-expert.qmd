@@ -4,7 +4,8 @@
 <!-- no-graph: the definition names a member of a set, not a function -->
 <!-- multi-term-ok: one term -->
 
-Choose a set of [sequential forecasters](#def-sequential-forecaster) to compare with, and give each one an index $\expertidx$.
+Choose a set of [sequential forecasters](#def-sequential-forecaster) to compare with,
+and give each one an index $\expertidx$.
 Each forecaster in this set is an **expert**.
 The [probability that expert $\expertidx$ gives](#def-forecaster-probability) to the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $\vec{\outvar}$ is
 
