@@ -1,0 +1,43 @@
+:::{#cor-pinsker-hoeffding}
+#### Pinsker's inequality gives Hoeffding's lemma
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of thm-change-of-distribution for two mass functions and their outcomes -->
+<!-- check-example-placement: allow: the example before this corollary uses the same bound for a die -->
+
+In the setting of @thm-variance-proxy-divergence,
+let every value of $\genfn$ be in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of positive width $\intwidth$.
+Then [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker) [implies](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-implies)
+that $\intwidth^2 / 4$ is a [variance proxy](#def-variance-proxy) of $\genfn$ under $q$.
+For every [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on $\set{1, \ldots, K}$,
+
+<!-- check-ball-neighborhoods: allow: an error bound, not a neighborhood -->
+$$\abs{\sumto{k}{K} \devof{p(k)}{q(k)} \genfnf{k}} \le \sqrt{2 \mult \frac{\intwidth^2}{4} \mult \kldivf{p}{q}}.$$ {#eq-pinsker-hoeffding-statement}
+
+:::
+
+::: proof
+
+Let $p$ be a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$,
+and let $\rvar_0$ be the left end of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval).
+The numbers $p(k) - q(k)$ add to $0$,
+so we can subtract $\rvar_0$ from $\genfn$ without a change to the left side of @eq-pinsker-hoeffding-statement.
+No value of $\genfn - \rvar_0$ is negative or more than $\intwidth$,
+so
+
+$$
+\ba
+\sumto{k}{K} \devof{p(k)}{q(k)} \genfnf{k}
+&= \sumto{k}{K} \devof{p(k)}{q(k)} \paren{\genfnf{k} - \rvar_0} && \text{(sum is } 0 \text{)} \\
+&\le \intwidth \sum_{k : \, p(k) > q(k)} \devof{p(k)}{q(k)} && \text{(width)} \\
+&= \intwidth \, \tvdistf{p}{q} && \text{(distance)} \\
+&\le \intwidth \sqrt{\tfrac{1}{2} \kldivf{p}{q}}. && \text{(Pinsker)}
+\ea
+$$ {#eq-pinsker-hoeffding}
+
+The last number equals $\sqrt{2 \mult \frac{\intwidth^2}{4} \mult \kldivf{p}{q}}$.
+The same steps with $q(k) - p(k)$ in place of $p(k) - q(k)$ give the other sign.
+So [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) 2 of @thm-variance-proxy-divergence holds with $\varproxy = \intwidth^2 / 4$,
+and statement 1 follows.
+
+:::

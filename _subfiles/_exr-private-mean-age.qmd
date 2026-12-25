@@ -1,0 +1,10 @@
+:::{#exr-private-mean-age}
+#### Publishing a mean age
+
+A researcher has the ages of $1000$ people,
+and treats every age as a number from $0$ to $100$.
+The researcher publishes the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) age through the [Laplace mechanism](#def-laplace-mechanism) with $\privparam = 0.5$.
+
+What is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the number that the [mechanism](#def-mechanism) adds?
+
+:::

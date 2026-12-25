@@ -119,6 +119,22 @@ so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are 
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exr-best-of-fifty.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-best-of-fifty.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-one-decimal-replies.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-one-decimal-replies.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_exr-best-weights.qmd >}}
 
 {{< slidebreak >}}

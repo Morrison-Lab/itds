@@ -1,0 +1,87 @@
+:::{#exm-bernstein}
+#### A rare side effect
+
+A side effect of a drug affects $1\%$ of patients.
+In a trial with $\nobs = 2000$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) patients,
+what is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that at least $2\%$ of them have the side effect?
+
+Each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is $1$ or $0$,
+so $\intwidth = 1$.
+The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $\varpar = 0.01 \mult 0.99 = 0.0099$,
+and $\tol = 0.01$.
+
+- [Hoeffding's inequality](https://morrison-lab.github.io/pds/limit-theorems.html#thm-hoeffding) does not use the variance.
+  It gives $\expf{-2 \mult 2000 \mult 0.01^2} = \e{-0.4} \approx 0.67$.
+- @cor-bernstein gives $\expf{-2000 \mult 0.0025} = \e{-5} \approx 0.0067$.
+- The actual probability, from the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial), is about $0.00005$.
+
+@fig-bernstein shows the three numbers for other values of $\tol$.
+
+::: {#fig-bernstein fig-alt="Three curves on a logarithmic scale, from 1 down to one in a million, against the excess fraction, from 0 to 0.015.
+A dotted curve labeled Hoeffding stays above 0.4.
+A dashed curve labeled Bernstein falls to about 0.0006 at 0.015.
+A solid curve labeled actual falls fastest and leaves the plot near 0.012."}
+
+```{r}
+#| label: bernstein
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# actual upper tail of a rare event, and two upper bounds on it
+n_patients <- 2000
+effect_prob <- 0.01
+effect_var <- effect_prob * (1 - effect_prob)
+excess_count <- 0:30
+excess <- excess_count / n_patients
+actual_tail <- pbinom(
+  q = n_patients * effect_prob + excess_count - 1,
+  size = n_patients,
+  prob = effect_prob,
+  lower.tail = FALSE
+)
+hoeffding <- exp(-2 * n_patients * excess^2)
+bernstein <- exp(
+  -n_patients * pmin(5 * excess^2 / (12 * effect_var), excess / 4)
+)
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = excess,
+  y = cbind(actual_tail, bernstein, hoeffding),
+  type = "l",
+  log = "y",
+  ylim = c(1e-6, 1),
+  yaxt = "n",
+  lwd = 2,
+  lty = c(1, 2, 3),
+  col = c("black", "#0072B2", "#D55E00"),
+  xlab = "Excess of the sample fraction over 0.01",
+  ylab = ""
+)
+axis(
+  side = 2,
+  at = 10^(-6:0),
+  labels = parse(text = paste0("10^", -6:0))
+)
+title(ylab = "Probability", line = 4)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2, 3),
+  col = c("black", "#0072B2", "#D55E00"),
+  legend = c("actual", "Bernstein", "Hoeffding")
+)
+par(old_par)
+```
+
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the fraction with a side effect among $2000$ patients is too large by at least the number on the horizontal axis,
+when the true probability is $0.01$.
+Bernstein's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) uses the small [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance),
+so it is much closer to the actual probability than Hoeffding's inequality.
+:::
+
+:::

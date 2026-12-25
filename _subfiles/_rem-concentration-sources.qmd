@@ -1,0 +1,14 @@
+:::{#rem-concentration-sources}
+#### Sources
+
+Section 4.1 of @duchi2026information contains most of these results.
+There a [variance proxy](#def-variance-proxy) is called a [sub-Gaussian](#def-sub-gaussian) parameter,
+@thm-sub-gaussian-tail is [proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) 4.1.8,
+@thm-variance-proxy-sum is proposition 4.1.9,
+and @thm-sub-exponential-tail is proposition 4.1.17.
+@thm-small-variance-sub-exponential is a version of example 4.1.15 for an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of width $\intwidth$,
+with a different proof.
+@boucheron2013concentration is a textbook on concentration [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+@bobkov1999exponential prove an equivalence like @thm-variance-proxy-divergence for more general [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) and [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+
+:::

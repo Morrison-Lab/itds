@@ -1,0 +1,17 @@
+:::{#sol-rain-calibration-error}
+
+The [calibration error](#def-calibration-error) is $0.044$.
+By @thm-brier-decomposition it is the average of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) differences
+between the [forecast](#def-probability-forecast) and the true [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+The two [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) "rain" and "no rain" have equal squared differences,
+which gives the factor $2$:
+
+$$
+\begin{aligned}
+2 \paren{0.4 \, (0.8 - 0.6)^2 + 0.6 \, (0.2 - 0.3)^2}
+&= 2 \, (0.016 + 0.006) \\
+&= 0.044.
+\end{aligned}
+$$ {#eq-sol-rain-calibration-error}
+
+:::
