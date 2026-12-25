@@ -1,0 +1,17 @@
+:::{#sol-unique-code}
+
+The [plug-in estimate](#def-plug-in-information) is about $0.881$ [bits](entropy.qmd#def-bit).
+In the [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), each customer number belongs to one person,
+so the number determines whether the person has the disease.
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the disease given the customer number is therefore zero,
+and the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the whole entropy of the disease in the data set:
+
+$$
+0.3 \log_2 \frac{1}{0.3} + 0.7 \log_2 \frac{1}{0.7} \approx 0.521 + 0.360 = 0.881.
+$$ {#eq-sol-unique-code}
+
+No [feature](https://morrison-lab.github.io/sds/model-validation.html#def-feature) can have a larger estimate for this disease.
+But the customer number says nothing about a new person,
+whose number is not in the data set.
+
+:::

@@ -1,0 +1,11 @@
+:::{#exr-three-outcome-test}
+#### A test with three outcomes
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Under $p$, the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $1$, $2$, and $3$ have [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$, $0.3$, and $0.2$.
+Under $q$, they have probabilities $0.2$, $0.3$, and $0.5$.
+
+What is the least [total error of a test](#def-total-testing-error) between $p$ and $q$ from one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)?
+
+:::

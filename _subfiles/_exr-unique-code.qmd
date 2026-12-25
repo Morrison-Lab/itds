@@ -1,0 +1,9 @@
+:::{#exr-unique-code}
+#### A different code for every person
+
+Every person in a [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) has a different customer number.
+Of the people, $30\%$ have a certain disease.
+
+What is the [plug-in estimate](#def-plug-in-information) of the [mutual information](mutual-information.qmd#def-mutual-information) between the customer number and the disease, in [bits](entropy.qmd#def-bit)?
+
+:::
