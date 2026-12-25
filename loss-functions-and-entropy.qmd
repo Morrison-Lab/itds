@@ -119,6 +119,10 @@ All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#de
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_rem-split-entropies.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_exr-tree-split.qmd >}}
 
 {{< slidebreak >}}
@@ -132,6 +136,10 @@ All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#de
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_sol-entropy-order.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-loss-functions-and-entropy.qmd >}}
 
 # References {.unnumbered}
 

@@ -1,0 +1,15 @@
+:::{#def-exponential-weights}
+#### Exponential weights
+
+<!-- no-graph: the inputs are lists of losses, so there is no axis for them -->
+
+Let $\nexperts$ [experts](online-learning.qmd#def-expert) have [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) in every round,
+and let $\expertlossf{\roundidx}{\expertidx}$ be the loss of expert $\expertidx$ in round $\roundidx$.
+Let the learning rate $\learnrate$ be a positive number.
+The **exponential weights** in round $\roundidx$ are
+
+$$
+\expertwtf{\roundidx}{\expertidx} \eqdef \frac{\expf{-\learnrate \sum_{s < \roundidx} \expertlossf{s}{\expertidx}}}{\sumto{i}{\nexperts} \expf{-\learnrate \sum_{s < \roundidx} \expertlossf{s}{i}}}.
+$$ {#eq-exponential-weights}
+
+:::

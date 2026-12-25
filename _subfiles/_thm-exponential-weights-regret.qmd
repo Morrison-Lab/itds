@@ -1,0 +1,51 @@
+:::{#thm-exponential-weights-regret}
+#### The expected loss of exponential weights is close to the loss of the best expert
+
+Fix the [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of $\nexperts$ [experts](online-learning.qmd#def-expert) for $\nobs$ rounds,
+and let them all be in $\sb{0, 1}$.
+In every round, let a learner draw one expert with the [exponential weights](#def-exponential-weights) as [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+and let the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $J_{\roundidx}$ be the index of this expert.
+The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) sum of the losses of the learner is at most the sum of the losses of the best expert plus two terms:
+
+$$
+\E{\sumto{\roundidx}{\nobs} \expertlossf{\roundidx}{J_{\roundidx}}} \le \min_{\expertidx} \sumto{\roundidx}{\nobs} \expertlossf{\roundidx}{\expertidx} + \frac{\lnf{\nexperts}}{\learnrate} + \frac{\learnrate \nobs}{8}.
+$$ {#eq-exponential-weights-regret}
+
+:::
+
+::: proof
+
+Let $\logpartitionf{\roundidx}$ be the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) in @eq-exponential-weights.
+From one round to the next, each term of the denominator is multiplied by $\euler$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $-\learnrate$ times a [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function).
+Divide by the old denominator:
+
+$$
+\logpartitionf{\roundidx + 1} - \logpartitionf{\roundidx} = \lnf{\sumto{\expertidx}{\nexperts} \expertwtf{\roundidx}{\expertidx} \expf{-\learnrate \expertlossf{\roundidx}{\expertidx}}}.
+$$ {#eq-exponential-weights-ratio}
+
+The sum is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\expf{-\learnrate \expertlossf{\roundidx}{J_{\roundidx}}}$.
+[Hoeffding's lemma](https://morrison-lab.github.io/pds/limit-theorems.html#lem-hoeffding) [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) it,
+because the loss is in $\sb{0, 1}$:
+
+$$
+\logpartitionf{\roundidx + 1} - \logpartitionf{\roundidx} \le -\learnrate \E{\expertlossf{\roundidx}{J_{\roundidx}}} + \frac{\learnrate^2}{8}.
+$$ {#eq-exponential-weights-hoeffding}
+
+Add these [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) over the rounds.
+The first denominator is $\nexperts$,
+so
+
+$$
+\logpartitionf{\nobs + 1} - \lnf{\nexperts} \le -\learnrate \E{\sumto{\roundidx}{\nobs} \expertlossf{\roundidx}{J_{\roundidx}}} + \frac{\learnrate^2 \nobs}{8}.
+$$ {#eq-exponential-weights-sum}
+
+The last denominator is at least its term for the best [expert](online-learning.qmd#def-expert):
+
+$$
+\logpartitionf{\nobs + 1} \ge -\learnrate \min_{\expertidx} \sumto{\roundidx}{\nobs} \expertlossf{\roundidx}{\expertidx}.
+$$ {#eq-exponential-weights-best}
+
+Combine the last two inequalities,
+and divide by $\learnrate$.
+
+:::

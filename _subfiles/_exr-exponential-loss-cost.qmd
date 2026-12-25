@@ -1,0 +1,8 @@
+:::{#exr-exponential-loss-cost}
+#### The cost of the wrong sign under the exponential loss
+
+Let $\marginlossf{\marginval} = \e{-\marginval}$.
+
+Find the [cost of the wrong sign](#def-wrong-sign-cost).
+
+:::

@@ -53,6 +53,22 @@ resources:
         locator: chapters 14--15
         covers: >-
           [proper scoring rules](proper-scoring-rules.qmd#def-proper-scoring-rule) and calibration.
+      loss-functions-and-entropy:
+        locator: sections 14.1 and 14.2
+        covers: >-
+          [the entropy of a loss](loss-functions-and-entropy.qmd#def-loss-entropy), and [proper scoring rules](proper-scoring-rules.qmd#def-proper-scoring-rule) from [convex functions](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
+      surrogate-losses:
+        locator: section 16.1
+        covers: >-
+          [surrogate losses](surrogate-losses.qmd#def-surrogate-loss) for two [labels](https://morrison-lab.github.io/sds/classification.html#def-class).
+      online-learning:
+        locator: sections 19.2--19.5
+        covers: >-
+          [regret](online-learning.qmd#def-regret), [redundancy](online-learning.qmd#def-redundancy), and [mixtures](online-learning.qmd#def-mixture-forecaster) for the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score).
+      exponential-weights:
+        locator: chapter 17
+        covers: >-
+          sequential methods for [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), and their use on a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
 
   - cite: cover2006elements
     pages:
@@ -117,3 +133,19 @@ resources:
       proper-scoring-rules:
         covers: >-
           [proper scoring rules](proper-scoring-rules.qmd#def-proper-scoring-rule) and their use in [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+
+  - cite: bartlett2006convexity
+    pages:
+      surrogate-losses:
+        covers: >-
+          the [theorems](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) on [classification-calibrated losses](surrogate-losses.qmd#def-classification-calibrated), for general [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature).
+
+  - cite: cesabianchi2006prediction
+    pages:
+      online-learning:
+        covers: >-
+          [sequential forecasts](online-learning.qmd#def-sequential-forecaster) with the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score).
+      exponential-weights:
+        locator: chapter 2
+        covers: >-
+          [exponential weights](exponential-weights.qmd#def-exponential-weights) and their [regret](online-learning.qmd#def-regret).

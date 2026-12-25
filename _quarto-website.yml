@@ -90,6 +90,7 @@ website:
           - loss-functions-and-entropy.qmd
           - surrogate-losses.qmd
           - online-learning.qmd
+          - exponential-weights.qmd
           - feature-selection.qmd
     right:
       - icon: github
