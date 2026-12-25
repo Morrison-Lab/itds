@@ -1,0 +1,11 @@
+:::{#rem-design-needs-model}
+#### An informative design depends on the model
+
+All these criteria assume that the model is correct [@mackay1992information].
+In @exm-d-optimal-line, the [D-optimal design](#def-d-optimal-design) has measurements only at $-1$ and at $1$.
+If the true relation is a curve,
+these measurements cannot show it,
+because some straight line passes through any two heights.
+Some measurements between the ends would let us check the model.
+
+:::

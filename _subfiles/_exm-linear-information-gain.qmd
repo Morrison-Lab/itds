@@ -1,0 +1,92 @@
+:::{#exm-linear-information-gain}
+#### The information from two weighings
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: r is the prior variance divided by the noise variance; G the expected information gain. No macro names them. -->
+
+In @exm-weighing-designs, let the two masses be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) in the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior),
+each with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $r \varpar$.
+The prior [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) is therefore $\covmat = r \varpar \idmat$.
+The [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) in @eq-linear-information-gain becomes $\detf{\idmat + r \stprod{\design}}$.
+With the [cross products](https://morrison-lab.github.io/sds/model-validation.html#def-cross-product-matrix) in @eq-weighing-cross-products, the [gains](#def-expected-information-gain) are
+
+$$
+\ba
+G(\design_1) &= \frac{1}{2} \log_2 \powf{1 + r}{2}, \\
+G(\design_2) &= \frac{1}{2} \log_2 \paren{1 + 4 r}, \\
+G(\design_3) &= \frac{1}{2} \log_2 \powf{1 + 2 r}{2} \text{ bits}.
+\ea
+$$ {#eq-weighing-gains}
+
+The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) $\powf{1 + 2 r}{2} = 1 + 4 r + 4 r^2$ is larger than $1 + 4 r$ and larger than $\powf{1 + r}{2}$,
+so the third [design](#def-experimental-design) is the best one for every $r > 0$.
+@fig-weighing-gains shows the three gains.
+
+The other two designs change places.
+The difference $\powf{1 + r}{2} - \paren{1 + 4 r} = r \devof{r}{2}$ is negative for $r < 2$ and positive for $r > 2$.
+When the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) is large,
+it is better to weigh both objects together two times than to weigh each one alone.
+When the noise is small,
+the second weighing of the same sum adds little.
+
+::: {#fig-weighing-gains fig-alt="Expected information gain in bits against the prior variance divided by the noise variance, from 0.01 to 100 on a logarithmic scale: all three curves rise from near 0, the solid curve for a sum and a difference is always highest and reaches 7.7, the dashed curve for each object alone reaches 6.7, and the dotted curve for the sum measured two times is above the dashed one until the variance ratio is 2 and reaches only 4.3."}
+
+```{r}
+#| label: weighing-gains
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# expected information gain of three ways to weigh two objects
+var_ratio <- 10^seq(-2, 2, length.out = 301)
+designs <- list(
+  "sum and difference" = rbind(c(1, 1), c(1, -1)),
+  "each object alone" = diag(2),
+  "sum, two times" = rbind(c(1, 1), c(1, 1))
+)
+gain_curve <- function(design) {
+  vapply(
+    var_ratio,
+    function(r) log2(det(diag(2) + r * crossprod(design))) / 2,
+    numeric(1)
+  )
+}
+gains <- vapply(designs, gain_curve, numeric(length(var_ratio)))
+line_colors <- c("#D55E00", "#0072B2", "#009E73")
+line_types <- c(1, 2, 3)
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = var_ratio,
+  y = gains,
+  type = "l",
+  log = "x",
+  xaxt = "n",
+  lwd = 2,
+  lty = line_types,
+  col = line_colors,
+  xlab = "Prior variance divided by noise variance",
+  ylab = "Expected information gain (bits)"
+)
+axis(
+  side = 1,
+  at = 10^(-2:2),
+  labels = c("0.01", "0.1", "1", "10", "100")
+)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = line_types,
+  col = line_colors,
+  legend = names(designs)
+)
+par(old_par)
+```
+
+The [expected information gains](#def-expected-information-gain) of three ways to use a balance two times to find the masses of two objects.
+:::
+
+:::

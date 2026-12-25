@@ -1,0 +1,17 @@
+:::{#def-d-optimal-design}
+#### D-optimal design
+
+<!-- no-graph: the definition compares determinants of matrices -->
+
+Suppose that we may choose the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) from a given set of [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix).
+A matrix $\design$ in the set is **D-optimal**
+if every matrix $\design'$ in the set has
+
+$$
+\detf{\stprod{\design'}} \le \detf{\stprod{\design}}
+$$ {#eq-d-optimal-criterion}
+
+[@wikipedia_optimal_experimental_design].
+The letter D stands for [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant).
+
+:::

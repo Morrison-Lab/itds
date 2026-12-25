@@ -1,0 +1,26 @@
+:::{#exm-one-person-information}
+#### A pool with one person
+
+<!-- no-figure: the example has only two possible results -->
+
+In @exm-experimental-design, take the [design](#def-experimental-design) with only the first person in the pool.
+The result says exactly whether this person has the infection,
+and it says nothing about the others.
+
+- The result is positive with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$.
+  The probability that this person has the infection rises from $0.1$ to $1$,
+  so the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) from the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) is $\log_2 \frac{1}{0.1} \approx 3.32$ [bits](entropy.qmd#def-bit).
+- The result is negative with probability $0.9$.
+  The probability that this person does not have the infection rises from $0.9$ to $1$,
+  so the divergence is $\log_2 \frac{1}{0.9} \approx 0.15$ bits.
+
+The [expected information gain](#def-expected-information-gain) is the mean of the two divergences:
+
+$$
+0.1 \log_2 \frac{1}{0.1} + 0.9 \log_2 \frac{1}{0.9} \approx 0.469 \text{ bits}.
+$$ {#eq-one-person-information}
+
+A positive result tells us much,
+but it is rare.
+
+:::

@@ -1,0 +1,153 @@
+---
+title: "Designing informative experiments"
+home-summary: |
+  how to choose an experiment by the information that it is expected to give,
+  and how this choice leads to D-optimal designs for measurements with Gaussian noise
+format:
+  html: default
+  revealjs:
+    output-file: experimental-design-slides.html
+  pdf:
+    output-file: experimental-design-handout.pdf
+    number-sections: true
+  docx:
+    output-file: experimental-design.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+An experiment costs time and money,
+so we want to choose one that will tell us much.
+We must choose before we see the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+The [mutual information](mutual-information.qmd#def-mutual-information) between the unknown quantity and the data is the amount
+that an experiment tells us [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+For [linear models](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) it is half the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant).
+When we know little before the experiment,
+the most [informative](https://morrison-lab.github.io/sds/bayesian-inference.html#def-informative-prior) [design](#def-experimental-design) is a [D-optimal design](#def-d-optimal-design).
+
+# The information that an experiment gives {#sec-expected-information-gain}
+
+<!-- No slidebreak here: the heading shares its slide with the def-experimental-design div. -->
+
+{{< include ids/_subfiles/_def-experimental-design.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-experimental-design.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-expected-information-gain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-one-person-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-expected-information-gain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-expected-information-gain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-expected-information-gain.qmd >}}
+
+# Measurements with Gaussian noise {#sec-linear-model-information}
+
+<!-- No slidebreak here: the heading shares its slide with the def-bayesian-linear-model div. -->
+
+{{< include ids/_subfiles/_def-bayesian-linear-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-weighing-designs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-linear-posterior-covariance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-linear-posterior-covariance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-linear-information-gain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-linear-information-gain.qmd >}}
+
+# D-optimal designs {#sec-d-optimal-designs}
+
+<!-- No slidebreak here: the heading shares its slide with the def-d-optimal-design div. -->
+
+{{< include ids/_subfiles/_def-d-optimal-design.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-d-optimal-line.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_prp-d-optimal-least-squares.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-design-needs-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-wide-prior-gain-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-wide-prior-gain-difference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-wide-prior-d-optimal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-prior-changes-design.qmd >}}
+
+# One measurement at a time {#sec-next-measurement}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-next-measurement div. -->
+
+{{< include ids/_subfiles/_thm-next-measurement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-next-measurement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_prp-next-measurement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-next-measurement.qmd >}}
+
+# Sources and exercises {#sec-experimental-design-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-experimental-design-sources div. -->
+
+{{< include ids/_subfiles/_rem-experimental-design-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-curve-design.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-curve-design.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,62 @@
+:::{#exm-wide-prior-gain-difference}
+#### The gains approach the comparison of determinants
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: r is the prior variance divided by the noise variance; G the expected information gain. No macro names them. -->
+
+For the balance in @exm-weighing-designs, the values of $\detf{\stprod{\design}}$ are $1$, $0$, and $4$,
+so the third [design](#def-experimental-design) is [D-optimal](#def-d-optimal-design) among the three.
+By @thm-wide-prior-gain-difference, its advantage over the first design tends to $\frac{1}{2} \log_2 4 = 1$ [bit](entropy.qmd#def-bit).
+@eq-weighing-gains gives the difference for every $r$:
+
+$$
+G(\design_3) - G(\design_1) = \log_2 \frac{1 + 2 r}{1 + r} \text{ bits}.
+$$ {#eq-weighing-gain-difference}
+
+The difference is $0.585$ bits at $r = 1$,
+and $0.993$ bits at $r = 100$.
+@fig-wide-prior-gain-difference shows it for [priors](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) of different widths.
+
+For the straight line in @exm-d-optimal-line,
+the advantage of the ends over even spacing tends to $\frac{1}{2} \log_2 \frac{16}{80 / 9} \approx 0.424$ bits.
+
+::: {#fig-wide-prior-gain-difference fig-alt="Difference between two expected information gains in bits, against the prior variance divided by the noise variance, from 0.01 to 1000 on a logarithmic scale: the curve rises from near 0 through 0.58 at 1, and approaches a dotted line at 1 bit."}
+
+```{r}
+#| label: wide-prior-gain-difference
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# gain of the D-optimal weighings minus gain of weighing each object alone
+var_ratio <- 10^seq(-2, 3, length.out = 301)
+old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+plot(
+  x = var_ratio,
+  y = log2((1 + 2 * var_ratio) / (1 + var_ratio)),
+  type = "l",
+  log = "x",
+  xaxt = "n",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 1.1),
+  xlab = "Prior variance divided by noise variance",
+  ylab = "Difference in gain (bits)"
+)
+axis(
+  side = 1,
+  at = 10^(-2:3),
+  labels = c("0.01", "0.1", "1", "10", "100", "1000")
+)
+abline(h = 1, lty = 3, lwd = 2, col = "gray40")
+par(old_par)
+```
+
+The [expected information gain](#def-expected-information-gain) of the [D-optimal design](#def-d-optimal-design) for two weighings minus the gain of weighing each object alone.
+The dotted line is the value that this difference approaches as the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) becomes wider,
+which is $1$ [bit](entropy.qmd#def-bit).
+The two masses are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) in the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior),
+with the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
+:::
+
+:::

@@ -79,6 +79,7 @@ website:
           - assouad-method.qmd
           - strong-data-processing.qmd
           - van-trees-inequality.qmd
+          - experimental-design.qmd
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
           - divergence-lower-bounds.qmd
