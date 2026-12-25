@@ -9,7 +9,7 @@ The [costs of the wrong sign](#def-wrong-sign-cost) under the [margin losses](#d
 - the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in @eq-logistic-excess-error-cost for the logistic loss.
 
 @exm-wrong-sign-cost derives the first.
-@duchi2026information [table 16.1] lists all four,
+@duchi2026information [table 16.1] gives all four,
 and @fig-wrong-sign-costs draws them.
 The cost under the [hinge loss](#exm-margin-losses) is a straight line,
 so @eq-exm-surrogate-bound has no [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root).
