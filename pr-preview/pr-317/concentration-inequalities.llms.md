@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 23:42:52 (PST)
+Last modified: 2026-12-25 00:29:15 (PST)
 
 The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a large [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) is usually close to the mean of the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). A concentration [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that it is not. The [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) on this page hold for every sample size. They need a condition on the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), such as an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) that contains all of its values. One section shows that the condition for the simplest of these bounds is a [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) about [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 
@@ -502,6 +502,13 @@ The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 
 > \tag{31}$$
 >
 > So $4612$ voters are enough.
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 4.1](#ref-duchi2026information)): [sub-Gaussian](concentration-inequalities.llms.md#def-sub-gaussian) and [sub-exponential](concentration-inequalities.llms.md#def-sub-exponential) variables. A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Boucheron et al. ([2013](#ref-boucheron2013concentration)): a textbook on concentration [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
 
 # References
 

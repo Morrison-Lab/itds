@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 23:42:52 (PST)
+Last modified: 2026-12-25 00:29:15 (PST)
 
 Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) more than one number. A trial estimates the success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of every treatment, and a regression estimates one [coefficient](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) for every [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) of such an estimate shows how much any other method could improve it. [Assouad’s method](minimax-lower-bounds.llms.md#thm-assouad) finds one by asking a separate question for each component: which of two values does it have? Its simple form uses one separation and one [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) the [components](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), so the worst component [limits](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) every term. [A stronger form](#thm-assouad-averages) has a separate term for each component, and gives lower bounds for groups of different sizes, for [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression), and for a whole curve. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so divergences are in [nats](entropy.llms.md#def-nat).
 
@@ -542,6 +542,12 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 > Section 12.1.2 of that book uses the method for an unknown [Lipschitz](#def-lipschitz-function) curve with [Gaussian](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn) [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome). Its Theorem 12.1.4 corresponds to the lower bound in [Theorem 3](#thm-curve-rate). Section 12.2.3 uses Fano’s method for the largest error over the whole curve.
 >
 > [The simple form of the method](minimax-lower-bounds.llms.md#thm-assouad) has one separation and one [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) for every block. [Theorem 1](#thm-assouad-averages) is also useful when the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) depend on all the [blocks](#def-hypercube-family) together.
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 9.5](#ref-duchi2026information)): Assouad’s method, with examples. A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
 
 # References
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 23:42:52 (PST)
+Last modified: 2026-12-25 00:29:15 (PST)
 
 This page builds on the definitions of [entropy, cross-entropy and Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#sec-entropy) in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
@@ -223,7 +223,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > \end{aligned}
 > \tag{9}$$
 >
-> Since $1/p$ is strictly decreasing for $p > 0$, the middle step is an equality exactly when $\mathbb{P}(X=x) = 1$. By [Theorem 1](#thm-surprisal-log-rarity), the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $x$ is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of its [rarity](#def-rarity). A logarithm with a base greater than 1 is increasing and equals 0 at 1, so the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Equation 8](#eq-rarity-discrete-at-least-one) gives
+> Since $1/p$ is strictly decreasing for $p > 0$, the middle step is an equality exactly when $\mathbb{P}(X=x) = 1$. By [Theorem 1](#thm-surprisal-log-rarity), the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $x$ is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of its [rarity](#def-rarity). When the base of that logarithm is greater than 1, such as 2 or $\text{e}$, the logarithm function with that base is increasing and equals 0 at 1, so the [lower bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of 1 on the rarity in [Equation 8](#eq-rarity-discrete-at-least-one) gives
 >
 > $${\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \ge 0. \tag{10}$$
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 23:42:52 (PST)
+Last modified: 2026-12-25 00:29:15 (PST)
 
 A forecaster sees [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) one at a time, and gives a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) before each one. Most of this page assumes nothing about how the outcomes arise. It only compares the forecaster with a set of [experts](#def-expert), and asks how much worse than the best expert it can do. For the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score), a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the experts does almost as well as the best of them, on every [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence). Only the [redundancy](#def-redundancy) lets one of the experts make the outcomes. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), except where another base is given.
 
@@ -549,6 +549,7 @@ A forecaster sees [outcomes](https://morrison-lab.github.io/pds/probability-basi
 > **NOTE:**
 >
 > - Duchi ([2026, secs. 19.2–19.5](#ref-duchi2026information)): [regret](online-learning.llms.md#def-regret), [redundancy](online-learning.llms.md#def-redundancy), and [mixtures](online-learning.llms.md#def-mixture-forecaster) for the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Cover and Thomas ([2006, secs. 13.1 and 13.2](#ref-cover2006elements)): the [redundancy](online-learning.llms.md#def-redundancy) of [codes](source-coding.llms.md#def-code), and a [mixture](online-learning.llms.md#def-mixture-forecaster) for binary [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
 > - Cesa-Bianchi and Lugosi ([2006](#ref-cesabianchi2006prediction)): [sequential forecasts](online-learning.llms.md#def-sequential-forecaster) with the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score).
 
 # References
@@ -556,6 +557,8 @@ A forecaster sees [outcomes](https://morrison-lab.github.io/pds/probability-basi
 Azzalini, Adelchi, and Adrian W. Bowman. 1990. “A Look at Some Data on the Old Faithful Geyser.” *Applied Statistics* 39 (3): 357–65. <https://doi.org/10.2307/2347385>.
 
 Cesa-Bianchi, Nicolò, and Gábor Lugosi. 2006. *Prediction, Learning, and Games*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511546921>.
+
+Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
 
 Duchi, John. 2026. *Information Theory, Learning, and Statistics*. <https://web.stanford.edu/~jduchi/projects/Duchi27.pdf>.
 
