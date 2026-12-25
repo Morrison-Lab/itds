@@ -166,6 +166,38 @@ so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are 
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exr-wrong-rain-forecast.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-wrong-rain-forecast.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-rain-calibration-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-rain-calibration-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-rain-same-forecast.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-rain-same-forecast.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-sum-of-scores.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-sum-of-scores.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_exr-spherical-score.qmd >}}
 
 {{< slidebreak >}}

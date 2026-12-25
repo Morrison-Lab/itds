@@ -1,8 +1,6 @@
 :::{#exm-calibration-plug-in}
 #### The mean estimated calibration error depends on the number of groups
 
-<!-- no-figure: the example compares two numbers -->
-
 Suppose that $\nobs = 1000$ people satisfy the assumptions of @thm-calibration-plug-in.
 
 - Suppose that there are ten groups of $100$, with the [forecasts](#def-probability-forecast) $0.05, 0.15, \ldots, 0.95$.
@@ -14,5 +12,52 @@ Suppose that $\nobs = 1000$ people satisfy the assumptions of @thm-calibration-p
 The true calibration error is zero for both sets of forecasts.
 So an estimated calibration error is hard to interpret
 unless each forecast is shared by many people.
+@fig-calibration-plug-in shows the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for other numbers of groups.
+
+::: {#fig-calibration-plug-in fig-alt="Average against the number of groups, from 1 to 1000 on a logarithmic scale.
+One dot for each number of groups is close to 0 for up to about 20 groups, and then the dots rise faster and faster, to 0.03 at 100 groups, 0.17 at 500 groups, and 0.33 at 1000 groups.
+A dashed horizontal line at 0 marks the true value."}
+
+```{r}
+#| label: calibration-plug-in
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# mean estimated calibration error of calibrated forecasts for 1000 people,
+# in equal groups whose forecasts are evenly spaced between 0 and 1
+n_people <- 1000
+n_groups <- c(1, 2, 4, 5, 8, 10, 20, 25, 40, 50, 100, 125, 200, 250, 500, 1000)
+mean_estimate <- vapply(
+  n_groups,
+  function(groups) {
+    group_forecast <- (seq_len(groups) - 0.5) / groups
+    2 / n_people * sum(group_forecast * (1 - group_forecast))
+  },
+  numeric(1)
+)
+old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+plot(
+  x = n_groups,
+  y = mean_estimate,
+  log = "x",
+  xaxt = "n",
+  pch = 19,
+  col = "#0072B2",
+  ylim = c(0, 0.35),
+  xlab = "Number of groups",
+  ylab = "Mean estimated calibration error"
+)
+axis(side = 1, at = c(1, 10, 100, 1000))
+abline(h = 0, lty = 2, lwd = 2)
+par(old_par)
+```
+
+[Mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [calibration error](#def-calibration-error) for the [Brier score](#def-brier-score) of a [calibrated forecast](#def-calibrated-forecast) for $1000$ people.
+The people are in equal groups,
+and the [forecasts](#def-probability-forecast) of the groups are evenly spaced between $0$ and $1$.
+The dashed line marks the true calibration error, which is zero.
+
+:::
 
 :::

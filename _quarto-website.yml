@@ -77,6 +77,7 @@ website:
           - van-trees-inequality.qmd
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
+          - concentration-inequalities.qmd
           - differential-privacy.qmd
           - proper-scoring-rules.qmd
           - loss-functions-and-entropy.qmd

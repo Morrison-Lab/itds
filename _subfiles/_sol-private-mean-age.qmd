@@ -1,0 +1,13 @@
+:::{#sol-private-mean-age}
+
+The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is about $0.28$ years.
+One changed age moves the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) by at most $100 / 1000 = 0.1$,
+so the [global sensitivity](#def-global-sensitivity) is $0.1$.
+The added number has the [Laplace distribution](https://morrison-lab.github.io/pds/distributions.html#def-laplace) with scale $0.1 / 0.5 = 0.2$.
+Its standard deviation is $\sqrt{2}$ times the scale:
+
+$$
+\sqrt{2} \times 0.2 \approx 0.283.
+$$ {#eq-sol-private-mean-age}
+
+:::
