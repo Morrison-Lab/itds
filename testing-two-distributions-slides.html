@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:34:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 19:49:50 (PST)</p>
 </section><section class="slide level2"><p>Suppose we have some <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>, such as the results of ten flips of one coin. One of two known <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> produced all of them, and we must decide which one. For the coin, we might know that it is either fair or lands heads 90% of the time. If the two distributions are similar, every method of deciding is often wrong unless we have many observations. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> describes how different they are: the smaller it is, the more observations a <a href="#/def-two-distribution-test">test</a> needs to tell them apart.</p>
 </section><section><section id="sec-two-distribution-tests" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Tests and their errors</h1>
@@ -997,9 +997,22 @@ n
 <p><span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span> proves <a href="#/thm-least-testing-error" class="quarto-xref">Theorem&nbsp;1</a> and <a href="#/thm-pinsker" class="quarto-xref">Theorem&nbsp;2</a> for general <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a>. Proposition 2.3.1 there gives the least <a href="#/def-total-testing-error">total error</a>, and credits it to Le Cam. Proposition 2.2.9 gives Pinsker’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a>. Example 2.3.2 applies both to get a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the total error for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> from two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian distributions</a>. Exercise 2.22 outlines a proof of Pinsker’s inequality that also merges the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> into two groups.</p>
 <p>For distributions with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">probability density functions</a>, <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integrals</a> replace the sums on this page. Take two Gaussian distributions with the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma^2\)</span> and with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> that differ by <span class="math inline">\(\Delta\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> between them is <span class="math inline">\(\Delta^2 / (2 \sigma^2)\)</span> <a href="./entropy.html#def-nat">nats</a>. By the integral version of <a href="#/thm-testing-sample-size" class="quarto-xref">Theorem&nbsp;4</a>, every <a href="#/def-two-distribution-test">test between</a> them has a total error of at least <span class="math inline">\(\tfrac{1}{2}\)</span> when <span class="math inline">\(n\)</span> is at most <span class="math inline">\(\sigma^2/ \Delta^2\)</span>.</p>
 </div>
+</section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
+
+</section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026, sec. 2.3.1</a>)</span>: the least error of a <a href="./testing-two-distributions.html#def-two-distribution-test">test between two distributions</a>. A free copy is on <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">the author’s website</a>.</li>
+<li>
+<span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, secs. 11.7–11.9</a>)</span>: <a href="./testing-two-distributions.html#def-two-distribution-test">tests</a> from many <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>.</li>
+</ul>
+</div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-cover2006elements" class="csl-entry" role="listitem">
+Cover, Thomas M., and Joy A. Thomas. 2006. <em>Elements of Information Theory</em>. 2nd ed. Wiley-Interscience. <a href="https://doi.org/10.1002/047174882X">https://doi.org/10.1002/047174882X</a>.
+</div>
 <div id="ref-duchi2026information" class="csl-entry" role="listitem">
 Duchi, John. 2026. <em>Information Theory, Learning, and Statistics</em>. <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">https://web.stanford.edu/~jduchi/projects/Duchi27.pdf</a>.
 </div>

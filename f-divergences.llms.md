@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:34:23 (PST)
+Last modified: 2026-12-24 19:49:50 (PST)
 
 There are many ways to say how different two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) are. Four of them are the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance), the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), the [chi-squared divergence](#def-chi-squared-divergence), and the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](#def-hellinger-distance). The proofs of their basic properties repeat the same steps. This page gives one definition that covers all four, and proves those properties once.
 

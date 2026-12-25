@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:34:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 19:49:50 (PST)</p>
 </section><section class="slide level2"><p>A published number can reveal something about one person in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a>. <a href="#/def-differential-privacy">Differential privacy</a> requires that the published output has nearly the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> when one person’s reply changes. So an output that depends on the sample must be partly <a href="https://morrison-lab.github.io/pds/notation.html#def-random">random</a>. For the two <a href="#/def-mechanism">mechanisms</a> on this page, more privacy gives a less accurate result. Privacy also gives an <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> on the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between the outputs for two similar samples, and on the <a href="./mutual-information.html#def-mutual-information">information</a> that the output contains about the sample. So a <a href="./testing-two-distributions.html#def-two-distribution-test">test</a> that uses private replies needs more <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so divergences are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-privacy-definition" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Defining privacy</h1>
@@ -1036,6 +1036,14 @@ Figure&nbsp;4: Number of people for a <a href="./testing-two-distributions.html#
 \frac{w \, p_s(y)}{(1 - w) \, p_{s'}(y)}.
 \tag{40}\]</span></span></p>
 <p>The odds before are <span class="math inline">\(w / (1 - w)\)</span>. By <a href="#/lem-private-values" class="quarto-xref">Lemma&nbsp;1</a>, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> <span class="math inline">\(p_s(y) / p_{s'}(y)\)</span> is at most <span class="math inline">\(\text{e}^{\varepsilon}\)</span> <span class="citation" data-cites="duchi2026information">(<a href="#/references" role="doc-biblioref" onclick="">Duchi 2026</a>, proposition 8.1.6)</span>.</p>
+</div>
+</section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
+
+</section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026, chap. 8</a>)</span>: private <a href="./differential-privacy.html#def-mechanism">mechanisms</a> and the privacy that remains when several of them use one person’s record. A free copy is on <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">the author’s website</a>.</li>
+</ul>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

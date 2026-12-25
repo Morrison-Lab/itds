@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:34:23 (PST)
+Last modified: 2026-12-24 19:49:50 (PST)
 
 An [f-divergence](f-divergences.llms.md#def-f-divergence) compares two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) by the [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). This page compares them by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of one function of the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) instead. Every such function gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the f-divergence, and for a [generator](f-divergences.llms.md#def-divergence-generator) with a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), the best function gives the f-divergence itself. For the [chi-squared divergence](f-divergences.llms.md#def-chi-squared-divergence), this idea leads to a lower bound on the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased).
 

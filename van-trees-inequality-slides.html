@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:34:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 19:49:50 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">expected information</a>, also called the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">Fisher information</a>, shows how fast a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> changes with its parameter. It is a local form of the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>: for two nearby values of the parameter, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is about half of the expected information times the squared difference. So it also shows how accurately the parameter can be <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a>. The <a href="https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao">Cramér–Rao lower bound</a> uses it for <a href="https://morrison-lab.github.io/sds/estimation.html#def-unbiased">unbiased estimators</a> only. The <a href="#/thm-van-trees">Van Trees inequality</a> uses it for every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a>, on average over a <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior">prior distribution</a>. For many coin flips, the Van Trees inequality gives a better <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> than the methods in <a href="./minimax-lower-bounds.html">Minimax lower bounds</a>. <!-- check-title-references: allow --></p>
 </section><section><section id="sec-information-one-observation" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Information in one observation</h1>
@@ -994,9 +994,22 @@ n&amp;\ge \frac{9960}{5} = 1992. &amp;&amp; \text{(solve for } n\text{)}
 \tag{40}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a> has <a href="./minimax-lower-bounds.html#def-worst-case-mse">worst-case mean squared error</a> <span class="math inline">\(0.25 / 100 = 0.0025\)</span>, so this error of an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> can be at most about <span class="math inline">\(45\%\)</span> smaller.</p>
 </div>
+</section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
+
+</section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026, secs. 11.1 and 11.2</a>)</span>: the <a href="https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao">Cramér–Rao lower bound</a> and <a href="./van-trees-inequality.html#thm-van-trees">the Van Trees inequality</a>. A free copy is on <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">the author’s website</a>.</li>
+<li>
+<span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 11.10</a>)</span>: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">Fisher information</a> and the <a href="https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao">Cramér–Rao lower bound</a>.</li>
+</ul>
+</div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-cover2006elements" class="csl-entry" role="listitem">
+Cover, Thomas M., and Joy A. Thomas. 2006. <em>Elements of Information Theory</em>. 2nd ed. Wiley-Interscience. <a href="https://doi.org/10.1002/047174882X">https://doi.org/10.1002/047174882X</a>.
+</div>
 <div id="ref-duchi2026information" class="csl-entry" role="listitem">
 Duchi, John. 2026. <em>Information Theory, Learning, and Statistics</em>. <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">https://web.stanford.edu/~jduchi/projects/Duchi27.pdf</a>.
 </div>
