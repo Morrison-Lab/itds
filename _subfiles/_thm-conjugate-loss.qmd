@@ -28,7 +28,11 @@ The number $\prob$ is one of the choices in the supremum,
 so
 
 $$
-\convconjf{\negentropy}{\rawpred} - \rawpred \prob \ge \rawpred \prob - \negentropyf{\prob} - \rawpred \prob = -\negentropyf{\prob}.
+\ba
+\convconjf{\negentropy}{\rawpred} - \rawpred \prob
+&\ge \rawpred \prob - \negentropyf{\prob} - \rawpred \prob \\
+&= -\negentropyf{\prob}.
+\ea
 $$ {#eq-conjugate-loss-lower}
 
 It remains to find a [prediction](#def-real-valued-prediction) that gives equality.

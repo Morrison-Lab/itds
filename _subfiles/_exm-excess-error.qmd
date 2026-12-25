@@ -10,7 +10,12 @@ The two guesses differ only for the $1731$ men and boys, whose [probability](htt
 By @lem-excess-error, the extra error is
 
 $$
-\frac{1731}{2201} \abs{2 \cdot \frac{367}{1731} - 1} = \frac{1731 - 734}{2201} = \frac{997}{2201} \approx 0.453.
+\ba
+\frac{1731}{2201} \abs{2 \cdot \frac{367}{1731} - 1}
+&= \frac{1731 - 734}{2201} \\
+&= \frac{997}{2201} \\
+&\approx 0.453.
+\ea
 $$ {#eq-exm-excess-error}
 
 A direct count agrees.

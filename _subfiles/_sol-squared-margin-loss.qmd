@@ -1,13 +1,19 @@
 :::{#sol-squared-margin-loss}
 
 The [label](https://morrison-lab.github.io/sds/classification.html#def-class) is $1$ or $-1$,
-so its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is $1$:
+so its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is $1$.
+The [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is therefore half the [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) of the [prediction](#def-real-valued-prediction):
 
 $$
-\frac{1}{2} \powf{1 - \outvar \rawpred}{2} = \frac{\outvar^2}{2} \powf{1 - \outvar \rawpred}{2} = \frac{1}{2} \powf{\outvar - \rawpred}{2}.
+\ba
+\frac{1}{2} \powf{1 - \outvar \rawpred}{2}
+&= \frac{\outvar^2}{2} \powf{1 - \outvar \rawpred}{2} && \text{(} \outvar^2 = 1 \text{)} \\
+&= \frac{1}{2} \powf{\outvar - \outvar^2 \rawpred}{2} && \text{(move } \outvar \text{ inside)} \\
+&= \frac{1}{2} \powf{\outvar - \rawpred}{2}. && \text{(} \outvar^2 = 1 \text{)}
+\ea
 $$ {#eq-squared-margin-loss-error}
 
-The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of this [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is least at the mean of the label, which is $2 \prob - 1$.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of this loss is least at the mean of the label, which is $2 \prob - 1$.
 The least [conditional margin risk](#def-conditional-margin-risk) is half the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the label:
 
 $$
@@ -17,12 +23,16 @@ $$ {#eq-squared-margin-loss-risk}
 This number is also [the entropy of the Brier score](loss-functions-and-entropy.qmd#thm-loss-entropies).
 
 The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\marginloss$ at $0$ is $-1$,
-so @eq-convex-calibrated-wrong gives the least conditional margin risk $\marginlossf{0} = \frac{1}{2}$ over the [predictions](#def-real-valued-prediction) that are not positive.
+so @eq-convex-calibrated-wrong gives the least conditional margin risk $\marginlossf{0} = \frac{1}{2}$ over the predictions that are not positive.
 For $\prob = \paren{1 + \probgap} / 2$, the mean of the label is $\probgap$,
 so
 
 $$
-\signcostf{\probgap} = \frac{1}{2} - \frac{1}{2} \paren{1 - \probgap^2} = \frac{\probgap^2}{2}.
+\ba
+\signcostf{\probgap}
+&= \frac{1}{2} - \frac{1}{2} \paren{1 - \probgap^2} \\
+&= \frac{\probgap^2}{2}.
+\ea
 $$ {#eq-squared-margin-loss-cost}
 
 :::

@@ -9,7 +9,9 @@ The corner at $r = 1$ does no harm,
 because @lem-convex-tangent-line needs a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at one place only.
 @fig-convex-tangent-line draws both.
 
-::: {#fig-convex-tangent-line fig-alt="A solid line falls from 2 at -1 to 0 at 1 and then stays at 0. A dashed straight line covers it up to 1 and then continues to fall below 0. A dot at 0 marks where the two were matched."}
+::: {#fig-convex-tangent-line fig-alt="A solid line falls from 2 at -1 to 0 at 1 and then stays at 0.
+A dashed straight line covers it up to 1 and then continues to fall below 0.
+A dot at 0 marks where the two were matched."}
 
 ```{r}
 #| label: convex-tangent-line

@@ -4,13 +4,14 @@
 <!-- no-figure: the example is a short calculation -->
 
 Let $\negentropy$ be minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), with the [subgradient](#def-subgradient) of @exm-proper-loss-convex.
-The differences $\truepmff{\classlabel} - \forecastf{\classlabel}$ add to $0$,
-so
+The second line of this calculation expands the product and cancels the terms $\forecastf{\classlabel} \lnf{\forecastf{\classlabel}}$.
+The third line uses that the differences $\truepmff{\classlabel} - \forecastf{\classlabel}$ add to $0$:
 
 $$
 \ba
 \bregdivf{\negentropy}{\truepmf}{\forecast}
 &= \sumto{\classlabel}{\nclasses} \paren{\truepmff{\classlabel} \lnf{\truepmff{\classlabel}} - \forecastf{\classlabel} \lnf{\forecastf{\classlabel}} - \paren{1 + \lnf{\forecastf{\classlabel}}} \paren{\truepmff{\classlabel} - \forecastf{\classlabel}}} \\
+&= \sumto{\classlabel}{\nclasses} \paren{\truepmff{\classlabel} \lnf{\truepmff{\classlabel}} - \truepmff{\classlabel} \lnf{\forecastf{\classlabel}} - \paren{\truepmff{\classlabel} - \forecastf{\classlabel}}} \\
 &= \sumto{\classlabel}{\nclasses} \truepmff{\classlabel} \paren{\lnf{\truepmff{\classlabel}} - \lnf{\forecastf{\classlabel}}} \\
 &= \kldivf{\truepmf}{\forecast}.
 \ea

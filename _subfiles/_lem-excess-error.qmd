@@ -8,12 +8,12 @@ if this [probability](https://morrison-lab.github.io/pds/probability-basics.html
 and $-1$ otherwise.
 Let $\popriskf{\predfn}$ be the probability that the guess $\classrulef{\predfnf{\Predvar}}$ is wrong,
 and let $\leastrisk$ be the probability that the best guess is wrong.
-Let $B$ be the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator) that the two guesses differ.
+Let $\guessdiff$ be the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator) that the two guesses differ.
 The excess error $\popriskf{\predfn} - \leastrisk$ comes only from the features
 where the guesses differ:
 
 $$
-\popriskf{\predfn} - \leastrisk = \E{\abs{2 \prob\paren{\Predvar} - 1} B}.
+\popriskf{\predfn} - \leastrisk = \E{\abs{2 \prob\paren{\Predvar} - 1} \guessdiff}.
 $$ {#eq-excess-error}
 
 :::
