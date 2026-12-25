@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 22:38:07 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 23:42:52 (PST)</p>
 </section><section class="slide level2"><p>This page builds on the definitions of <a href="https://morrison-lab.github.io/pds/entropy.html#sec-entropy">entropy, cross-entropy and Kullback–Leibler divergence</a> in <em><a href="https://morrison-lab.github.io/pds/">Probability for Data Science</a></em>.</p>
 </section><section id="sec-surprisal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Surprisal</h2>
@@ -515,7 +515,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/entropy.html#def-surp
 \end{aligned}
 \tag{9}\]</span></span></p>
 <p>Since <span class="math inline">\(1/p\)</span> is strictly decreasing for <span class="math inline">\(p &gt; 0\)</span>, the middle step is an equality exactly when <span class="math inline">\(\mathbb{P}(X=x) = 1\)</span>. By <a href="#/thm-surprisal-log-rarity" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of <span class="math inline">\(x\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of its <a href="#/def-rarity">rarity</a>. A logarithm with a base greater than 1 is increasing and equals 0 at 1, so the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> in <a href="#/eq-rarity-discrete-at-least-one" class="quarto-xref">Equation&nbsp;8</a> gives</p>
-<p><span id="eq-rarity-discrete-surprisal-nonnegative"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \ge 0. \tag{10}\]</span></span></p>
+<p><span id="eq-rarity-discrete-at-least-one-surprisal"><span class="math display">\[{\mathbb{s}\mathopen{}\left(x\right)\mathclose{}} \ge 0. \tag{10}\]</span></span></p>
 <p><a href="https://morrison-lab.github.io/pds/"><em>Probability for Data Science</em></a> proves this <a href="https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative">nonnegativity of surprisal</a> directly from the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">definition of the surprisal</a>.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: X is the outcome of one coin toss --><div id="exm-rarity-discrete-at-least-one" class="theorem example">

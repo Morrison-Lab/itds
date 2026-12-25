@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 22:38:07 (PST)
+Last modified: 2026-12-24 23:42:52 (PST)
 
 ## Welcome
 
@@ -32,6 +32,7 @@ A planned topic still to come is [channel codes](channel-capacity.llms.md#def-ch
 - [Huffman codes](huffman-codes.llms.md): [prefix codes](huffman-codes.llms.md#def-prefix-code), the [Huffman code](huffman-codes.llms.md#def-huffman-code) and its optimality, and its length within one [bit](entropy.llms.md#def-bit) of the entropy
 - [Stream codes](stream-codes.llms.md): the [arithmetic code](stream-codes.llms.md#def-arithmetic-code) and the [Lempel–Ziv code](stream-codes.llms.md#def-lempel-ziv-code)
 - [Minimum description length](minimum-description-length.llms.md): how to choose a model by counting the [bits](entropy.llms.md#def-bit) that describe the model and the bits that describe the data under it
+- [Choosing between models by their divergence](model-selection-divergence.llms.md): why a fitted model looks better on its own sample than on new data, and how AIC corrects this to compare models by their Kullback–Leibler divergence
 - [Channel capacity](channel-capacity.llms.md): [discrete memoryless channels](channel-capacity.llms.md#def-channel), the [capacity](channel-capacity.llms.md#def-channel-capacity) of the [binary symmetric channel](channel-capacity.llms.md#def-binary-symmetric-channel) and the [binary erasure channel](channel-capacity.llms.md#def-binary-erasure-channel), and the noisy-channel coding theorem
 - [Random codes](random-codes.llms.md): a proof that some code sends at any [rate](channel-capacity.llms.md#def-code-rate) below [capacity](channel-capacity.llms.md#def-channel-capacity) with as few errors as we like
 - [Gaussian channels](gaussian-channel.llms.md): how many [bits](entropy.llms.md#def-bit) get through [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) noise, and how much more power each extra bit needs
@@ -59,11 +60,13 @@ A planned topic still to come is [channel codes](channel-capacity.llms.md#def-ch
 - [Lower bounds from f-divergences](divergence-lower-bounds.llms.md): how the mean of any function of the data gives a lower bound on an f-divergence, and how the chi-squared divergence limits the variance of an unbiased estimator
 - [Concentration inequalities](concentration-inequalities.llms.md): how likely a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is to be far from the mean that it estimates
 - [Martingales and bounded differences](bounded-differences.llms.md): how likely a function of a sample, such as the entropy of the sample fractions, is to be far from its mean
+- [Uniform laws and M-estimation](uniform-laws.llms.md): how far a whole set of sample means can be from their true values at once, and what this says about an estimator that minimizes an average loss
 - [Differential privacy](differential-privacy.llms.md): how to publish a result without revealing much about one person, and how many more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) this needs
 - [Proper scoring rules and calibration](proper-scoring-rules.llms.md): how to score a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) that is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and what the score shows about the forecaster’s information
 - [Loss functions and generalized entropy](loss-functions-and-entropy.llms.md): how each [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has an [entropy](loss-functions-and-entropy.llms.md#def-loss-entropy) of its own, and how every [proper scoring rule](proper-scoring-rules.llms.md#def-proper-scoring-rule) comes from a convex function
 - [Surrogate losses for classification](surrogate-losses.llms.md): why minimizing a convex [margin loss](surrogate-losses.llms.md#def-margin-loss), such as the logistic loss, also brings the classification error close to its smallest possible value, and how [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker) bounds the difference
 - [Online learning with the logarithmic loss](online-learning.llms.md): how a [mixture](online-learning.llms.md#def-mixture-forecaster) of forecasters does almost as well as the best of them on every sequence, why the least worst [regret](online-learning.llms.md#def-regret) is the logarithm of the [Shtarkov sum](online-learning.llms.md#def-shtarkov-sum), and why the least average [redundancy](online-learning.llms.md#def-redundancy) is a [mutual information](mutual-information.llms.md#def-mutual-information)
+- [Exponential weights, and learning from a sample](exponential-weights.llms.md): how [exponential weights](exponential-weights.llms.md#def-exponential-weights) do almost as well as the best expert for every bounded loss, and why the average of [sequential forecasts](online-learning.llms.md#def-sequential-forecaster) learns a distribution from a sample
 - [Feature selection](feature-selection.llms.md): choosing [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) by their [mutual information](mutual-information.llms.md#def-mutual-information) with an outcome, and why its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is too high
 
 ## University courses on these topics
