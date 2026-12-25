@@ -1,0 +1,17 @@
+:::{#def-divergence-generator-conjugate}
+#### Convex conjugate of a divergence generator
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- t is a positive number that a generator takes, and s is a slope -->
+
+Let $\divgen$ be a [divergence generator](f-divergences.qmd#def-divergence-generator).
+Its **convex conjugate** $\divgenconj$ gives to each number $s$ the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) of a difference over all positive numbers $t$:
+
+$$
+\divgenconjf{s} \eqdef \sup_{t > 0} \paren{s t - \divgenf{t}}.
+$$ {#eq-divergence-generator-conjugate}
+
+Its value is infinite
+when these differences have no [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound).
+
+:::
