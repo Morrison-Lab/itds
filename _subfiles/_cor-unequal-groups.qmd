@@ -1,0 +1,60 @@
+:::{#cor-unequal-groups}
+#### With groups of different sizes, the lower bound adds one over each size
+
+<!-- check-example-placement: allow: the example follows the proof -->
+
+A trial gives treatment $\compidx$ to $\groupsize{\compidx}$ patients, for $\compidx = 1, \ldots, \ncomp$.
+Every group has at least $3$ patients,
+and all the results are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+The success [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\param_1, \ldots, \param_{\ncomp}$ can be any numbers in $\sb{0, 1}$.
+Every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ of the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of success probabilities has [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse)
+
+$$
+\maxMSE{\eparam} \ge \frac{3}{256} \sumto{\compidx}{\ncomp} \frac{1}{\groupsize{\compidx}}.
+$$ {#eq-unequal-groups}
+
+The vector of the $\ncomp$ observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of successes has worst-case mean squared error $\tfrac{1}{4} \sumto{\compidx}{\ncomp} \tfrac{1}{\groupsize{\compidx}}$.
+
+:::
+
+::: proof
+
+We use a [hypercube family](#def-hypercube-family) with one treatment in each block,
+
+$$
+\param_{\compidx, 0} = \frac{1}{2}
+\quad \text{and} \quad
+\param_{\compidx, 1} = \frac{1}{2} + \change_{\compidx},
+\quad \text{where} \quad
+\change_{\compidx} = \sqrt{\frac{3}{16 \groupsize{\compidx}}}.
+$$ {#eq-unequal-groups-family}
+
+Let $\bitlist_{\compidx} = 0$.
+The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) for $\bitlist$ and for $\flipbit{\bitlist}{\compidx}$ differ only in the results of group $\compidx$,
+which are $\groupsize{\compidx}$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) flips of a coin.
+The separation $\change_{\compidx}$ is at most $\tfrac{1}{4}$,
+because the group has at least $3$ patients.
+So [the divergence between a fair coin and a coin with probability $\tfrac{1}{2} + \change_{\compidx}$ of heads](testing-two-distributions.qmd#exr-kl-divergence-small-bias) is at most $\tfrac{8}{3} \change_{\compidx}^2$ [nats](entropy.qmd#def-nat).
+Independent results that have the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) under both [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) do not change the divergence,
+and [the divergence grows in proportion to the number of flips](testing-two-distributions.qmd#thm-kl-divergence-n-fold), so
+
+$$
+\ba
+\tvdistf{\truepmf_{\bitlist}}{\truepmf_{\flipbit{\bitlist}{\compidx}}}
+&\le \sqrt{\tfrac{1}{2} \kldivf{\truepmf_{\bitlist}}{\truepmf_{\flipbit{\bitlist}{\compidx}}}} && \text{(Pinsker's inequality)} \\
+&\le \sqrt{\tfrac{1}{2} \groupsize{\compidx} \cd \tfrac{8}{3} \change_{\compidx}^2} && \text{(} \groupsize{\compidx} \text{ flips)} \\
+&= \tfrac{1}{2}. && \text{(value of } \change_{\compidx} \text{)}
+\ea
+$$ {#eq-unequal-groups-distance}
+
+By @eq-assouad-neighbors-distance,
+the [distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the [average mass functions](#def-component-average) of each block is at most $\tfrac{1}{2}$ too.
+So the term for treatment $\compidx$ in @eq-assouad-averages is at least $\change_{\compidx}^2 / 16 = 3 / (256 \groupsize{\compidx})$.
+
+For the last claim,
+the [mean squared error of a proportion](minimax-lower-bounds.qmd#exm-worst-case-mse) is largest
+when the true probability is $\tfrac{1}{2}$.
+There it is $1 / (4 \groupsize{\compidx})$,
+and all $\ncomp$ probabilities can be $\tfrac{1}{2}$ at the same time.
+
+:::

@@ -1,0 +1,10 @@
+:::{#exr-curve-sample-size}
+#### Halving the error for an unknown curve
+
+In @thm-curve-rate, the [Lipschitz](#def-lipschitz-function) constant $\lipconst$ stays the same.
+In @cor-unequal-groups, every group grows by the same factor.
+
+By what factor must the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size $\nobs$ increase to halve the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @eq-curve-rate?
+Compare this factor with the one that halves the lower bound in @eq-unequal-groups.
+
+:::

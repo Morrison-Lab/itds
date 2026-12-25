@@ -1,0 +1,15 @@
+:::{#def-lipschitz-function}
+#### Lipschitz function
+
+<!-- def-lhs-ok: the property has a name and no symbol -->
+
+Let $\lipconst$ be a positive number.
+A function $\targetfn$ on $\sb{0, 1}$ is **$\lipconst$-Lipschitz**
+if the change in its value is at most $\lipconst$ times the change in its [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [@wikipedia_lipschitz_continuity]:
+
+$$
+\abs{\targetfnf{\predvar} - \targetfnf{\predvar'}} \le \lipconst \abs{\predvar - \predvar'}
+\quad \text{for all } \predvar \text{ and } \predvar' \text{ in } \sb{0, 1}.
+$$ {#eq-lipschitz-function}
+
+:::
