@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 11:09:45 (PST)
+Last modified: 2026-12-25 11:20:34 (PST)
 
 ## Welcome
 
@@ -62,6 +62,7 @@ A planned topic still to come is [channel codes](channel-capacity.llms.md#def-ch
 - [Martingales and bounded differences](bounded-differences.llms.md): how likely a function of a sample, such as the entropy of the sample fractions, is to be far from its mean
 - [Uniform laws and M-estimation](uniform-laws.llms.md): how far a whole set of sample means can be from their true values at once, and what this says about an estimator that minimizes an average loss
 - [Differential privacy](differential-privacy.llms.md): how to publish a result without revealing much about one person, and how many more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) this needs
+- [Lower bounds for private and short messages](constrained-lower-bounds.llms.md): how much accuracy a study loses when each person sends only a few bits or a private report
 - [Proper scoring rules and calibration](proper-scoring-rules.llms.md): how to score a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) that is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and what the score shows about the forecaster’s information
 - [Loss functions and generalized entropy](loss-functions-and-entropy.llms.md): how each [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has an [entropy](loss-functions-and-entropy.llms.md#def-loss-entropy) of its own, and how every [proper scoring rule](proper-scoring-rules.llms.md#def-proper-scoring-rule) comes from a convex function
 - [Surrogate losses for classification](surrogate-losses.llms.md): why minimizing a convex [margin loss](surrogate-losses.llms.md#def-margin-loss), such as the logistic loss, also brings the classification error close to its smallest possible value, and how [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker) bounds the difference

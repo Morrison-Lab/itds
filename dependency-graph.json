@@ -162,6 +162,10 @@
      "title": "Differential privacy"
     },
     {
+     "page": "constrained-lower-bounds",
+     "title": "Lower bounds for private and short messages"
+    },
+    {
      "page": "proper-scoring-rules",
      "title": "Proper scoring rules and calibration"
     },
@@ -668,6 +672,66 @@
    "title": "Variance proxies of independent variables add",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "ids/constrained-lower-bounds#cor-private-messages",
+   "site": "ids",
+   "page": "constrained-lower-bounds",
+   "div": "cor-private-messages",
+   "kind": "cor",
+   "title": "With private messages, the error also grows with the square of the number of questions",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/constrained-lower-bounds#cor-short-messages",
+   "site": "ids",
+   "page": "constrained-lower-bounds",
+   "div": "cor-short-messages",
+   "kind": "cor",
+   "title": "With short messages, the error grows with the square of the number of questions",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/constrained-lower-bounds#def-message-study",
+   "site": "ids",
+   "page": "constrained-lower-bounds",
+   "div": "def-message-study",
+   "kind": "def",
+   "title": "Study in which each person sends one message",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/constrained-lower-bounds#lem-message-accuracy",
+   "site": "ids",
+   "page": "constrained-lower-bounds",
+   "div": "lem-message-accuracy",
+   "kind": "lem",
+   "title": "The mean squared changes in the probabilities are at most half of the information",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/constrained-lower-bounds#lem-one-component-divergence",
+   "site": "ids",
+   "page": "constrained-lower-bounds",
+   "div": "lem-one-component-divergence",
+   "kind": "lem",
+   "title": "A change in one probability is hard to see in a message that says little about that entry",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "site": "ids",
+   "page": "constrained-lower-bounds",
+   "div": "thm-message-lower-bound",
+   "kind": "thm",
+   "title": "Messages with little information give a large error",
+   "external": false,
+   "position": 3
   },
   {
    "id": "ids/differential-privacy#cor-local-privacy-sample-size",
@@ -5590,6 +5654,16 @@
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice"
   },
   {
+   "id": "pds/probability-basics#thm-bayes",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "thm-bayes",
+   "kind": "thm",
+   "title": "bayes",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes"
+  },
+  {
    "id": "pds/probability-basics#thm-chain-rule-events",
    "site": "pds",
    "page": "probability-basics",
@@ -5798,6 +5872,16 @@
    "title": "variance",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-variance"
+  },
+  {
+   "id": "pds/variance-covariance#thm-total-variance",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "thm-total-variance",
+   "kind": "thm",
+   "title": "total variance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance"
   },
   {
    "id": "sds/bayesian-inference#def-marginal-likelihood",
@@ -7396,6 +7480,322 @@
   [
    "ids/concentration-inequalities#thm-variance-proxy-sum",
    "pds/independence#thm-indpt-functions"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "ids/constrained-lower-bounds#def-message-study"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "ids/constrained-lower-bounds#thm-message-lower-bound"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "ids/differential-privacy#def-differential-privacy"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "ids/differential-privacy#def-mechanism"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "ids/differential-privacy#def-randomized-response"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "ids/differential-privacy#thm-private-information"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "ids/differential-privacy#thm-randomized-response-estimate"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "mds/algebra-sums#def-proportion"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "pds/variance-covariance#thm-total-variance"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "sds/estimation#def-mse"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-private-messages",
+   "sds/estimation#def-unbiased"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "ids/constrained-lower-bounds#def-message-study"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "ids/constrained-lower-bounds#thm-message-lower-bound"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "ids/entropy#def-bit"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "ids/mutual-information#thm-entropy-at-most-log-values"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "ids/mutual-information#thm-mutual-information-reduction"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "mds/algebra-sums#def-proportion"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/constrained-lower-bounds#cor-short-messages",
+   "sds/estimation#def-mse"
+  ],
+  [
+   "ids/constrained-lower-bounds#def-message-study",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/constrained-lower-bounds#def-message-study",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/constrained-lower-bounds#def-message-study",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/constrained-lower-bounds#def-message-study",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "ids/mutual-information#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "ids/mutual-information#thm-mutual-information-kl"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "ids/testing-two-distributions#thm-pinsker"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "pds/joint-conditional#def-cond-distribution"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "pds/joint-conditional#def-cond-pmf"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "pds/joint-conditional#def-marginal"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-message-accuracy",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-one-component-divergence",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-one-component-divergence",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-one-component-divergence",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-one-component-divergence",
+   "pds/entropy#def-divergence"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-one-component-divergence",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-one-component-divergence",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-one-component-divergence",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-one-component-divergence",
+   "pds/probability-basics#thm-bayes"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-one-component-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/constrained-lower-bounds#lem-one-component-divergence",
+   "vcods/optimization-convexity#cor-log-below-tangent"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "ids/assouad-method#cor-assouad-neighbors"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "ids/assouad-method#def-hypercube-family"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "ids/constrained-lower-bounds#def-message-study"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "ids/constrained-lower-bounds#lem-message-accuracy"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "ids/constrained-lower-bounds#lem-one-component-divergence"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "ids/minimax-lower-bounds#def-worst-case-mse"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "pds/entropy#def-divergence"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/constrained-lower-bounds#thm-message-lower-bound",
+   "sds/estimation#def-estimator"
   ],
   [
    "ids/differential-privacy#cor-local-privacy-sample-size",

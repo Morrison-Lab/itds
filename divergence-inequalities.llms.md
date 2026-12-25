@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 11:09:45 (PST)
+Last modified: 2026-12-25 11:20:34 (PST)
 
 The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) gives the [least total error of a test](testing-two-distributions.llms.md#thm-least-testing-error), but it is hard to compute for many [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). The [Hellinger distance](f-divergences.llms.md#def-hellinger-distance), the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), and the [chi-squared divergence](f-divergences.llms.md#def-chi-squared-divergence) have simple formulas for independent observations. This page compares these four quantities, so that a value of one of them gives a [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) on another.
 
