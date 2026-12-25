@@ -1,0 +1,11 @@
+:::{#exm-expected-log-loss-means}
+#### One wrong mean
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+<!-- no-figure: the example is one short calculation -->
+
+Let the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) be $1$.
+By @prp-expected-log-loss-means, a model that says $0$ for a mean that is really $0.5$ has an [expected log loss](#def-expected-log-loss) that is $0.5^2 / 2 = 0.125$ [nats](entropy.qmd#def-nat) more than a model with the correct mean.
+
+:::

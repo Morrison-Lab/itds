@@ -1,0 +1,12 @@
+:::{#rem-aic-goal}
+#### AIC and a description length have different goals
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) charges $1$ [nat](entropy.qmd#def-nat) for each parameter at every [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size,
+which is about $1.44$ [bits](entropy.qmd#def-bit).
+AIC [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [loss](https://morrison-lab.github.io/sds/model-validation.html#def-observation-loss) of a [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) on [new observations](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation).
+A [two-part description length](minimum-description-length.qmd#def-two-part-description-length) counts the bits that send a model and the observed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) to a reader.
+
+:::

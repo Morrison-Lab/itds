@@ -1,0 +1,22 @@
+:::{#sol-bic-last-mean}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+<!-- restated-ok: the exercise states the result -->
+
+The proof of @prp-aic-last-mean works for any penalty.
+With $\lnf{\nobs}$ in place of $2$, the condition for keeping the mean is $\nobs \, \bar{x}_d^2 / \varpar > \lnf{\nobs}$.
+
+The true mean is $0$,
+so the standardized [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $Z = \sqrt{\nobs} \, \bar{X}_d / \sdpar$ has a [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) for every $\nobs$.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of keeping the mean is
+
+$$
+\Prf{Z^2 > \lnf{\nobs}}.
+$$ {#eq-sol-bic-last-mean}
+
+The [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Z^2$ does not depend on $\nobs$,
+and $\lnf{\nobs}$ tends to infinity,
+so this probability tends to zero.
+
+:::

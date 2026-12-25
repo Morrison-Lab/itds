@@ -1,0 +1,11 @@
+:::{#rem-aic-after-selection}
+#### The smallest AIC is not unbiased
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+@cor-aic-unbiased holds for a number of [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that is chosen before the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are seen.
+The smallest [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) among several models is often the smallest by chance.
+[On average](https://morrison-lab.github.io/pds/expectation.html#def-expectation), the smallest AIC divided by $2 \nobs$ is at most the smallest mean [expected log loss](#def-expected-log-loss) among the models.
+
+:::

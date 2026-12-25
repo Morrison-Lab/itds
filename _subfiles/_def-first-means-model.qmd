@@ -1,0 +1,18 @@
+:::{#def-first-means-model}
+#### Leading-means model
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+Let each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $x = (x_1, \ldots, x_J)$ hold $J$ numbers.
+Let $d$ be a whole number from $0$ to $J$.
+The **leading-means model** with $d$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) says that the numbers are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with the same known [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$.
+The means of the first $d$ numbers can have any values $m_1, \ldots, m_d$,
+and the other means are $0$:
+
+$$
+q_m(x) \eqdef \prodto{j}{J} \frac{1}{\sqrt{2 \circconst \varpar}} \expf{- \frac{\devof{x_j}{m_j}^2}{2 \varpar}},
+\qquad m_j = 0 \text{ for } j > d.
+$$ {#eq-first-means-model}
+
+:::
