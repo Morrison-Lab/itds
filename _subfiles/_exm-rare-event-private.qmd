@@ -1,0 +1,84 @@
+:::{#exm-rare-event-private}
+#### Private reports about a rare side effect
+
+A drug may have a side effect that [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\param$,
+or it may never have this side effect.
+We want a [test](testing-two-distributions.qmd#def-two-distribution-test) with [total error](testing-two-distributions.qmd#def-total-testing-error) at most $\tfrac{1}{2}$.
+
+*Without privacy*, the test decides that the drug has the side effect
+if at least one person reports it.
+The test is wrong only
+if the drug has the side effect and nobody reports it,
+so its total error is $\powf{1 - \param}{\nobs}$.
+This error is at most $\tfrac{1}{2}$ for
+
+$$
+\nobs \ge \frac{\lnf{2}}{-\lnf{1 - \param}} \approx \frac{0.69}{\param}.
+$$ {#eq-rare-event-public}
+
+*With private reports*, [the lower bound for a test](differential-privacy.qmd#cor-local-privacy-sample-size) has the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance),
+which is $\param$ here:
+
+$$
+\nobs \ge \frac{1}{\powf{\e{\privparam} - 1}{2} \, \param^2}.
+$$ {#eq-rare-event-private}
+
+For $\param = 0.001$ and $\privparam = 1$,
+$693$ people are enough without privacy,
+and at least $338{,}697$ people are necessary with it.
+@fig-rare-event-private shows that the gap grows as the side effect becomes rarer.
+
+::: {#fig-rare-event-private fig-alt="Number of people against the probability of the side effect, from 0.0001 to 0.1, with both axes logarithmic.
+A dashed orange line for private reports falls from about 34 million to 34.
+A solid blue line for reports without privacy falls half as steeply, from about 6900 to 7."}
+
+```{r}
+#| label: rare-event-private
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+side_effect <- 10^seq(-4, -1, length.out = 100)
+without_privacy <- log(2) / -log(1 - side_effect)
+with_privacy <- 1 / ((exp(1) - 1)^2 * side_effect^2)
+old_par <- par(mar = c(4, 6, 2.5, 1), las = 1)
+matplot(
+  x = side_effect,
+  y = cbind(without_privacy, with_privacy),
+  type = "l",
+  log = "xy",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  xaxt = "n",
+  yaxt = "n",
+  ylim = c(1, 1e8),
+  xlab = "Probability of the side effect",
+  ylab = ""
+)
+axis(side = 1, at = 10^(-4:-1), labels = c("0.0001", "0.001", "0.01", "0.1"))
+axis(
+  side = 2,
+  at = 10^c(0, 2, 4, 6, 8),
+  labels = c("1", "100", "10,000", "1,000,000", "100,000,000")
+)
+title(ylab = "Number of people", line = 5)
+legend(
+  x = "top",
+  inset = c(0, -0.15),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("enough without privacy", "necessary with privacy")
+)
+par(old_par)
+```
+
+The number of people for a [test](testing-two-distributions.qmd#def-two-distribution-test) with [total error](testing-two-distributions.qmd#def-total-testing-error) at most one half.
+The private reports have the privacy parameter 1.
+:::
+
+:::

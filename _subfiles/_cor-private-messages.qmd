@@ -1,0 +1,59 @@
+:::{#cor-private-messages}
+#### With private messages, the error also grows with the square of the number of questions
+
+Take a [message study](#def-message-study) with $\nobs$ people and $\ncomp$ questions,
+where every [channel](channel-capacity.qmd#def-channel) is an [$\privparam$-differentially private](differential-privacy.qmd#def-differential-privacy) [mechanism](differential-privacy.qmd#def-mechanism) for the reply of one person,
+and $\param$ can be any [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $\ncomp$ [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Then the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ satisfies
+
+$$
+\maxMSE{\eparam} \ge \minf{\frac{9 \ncomp^2}{2048 \, \nobs \privparam^2}, \; \frac{\ncomp}{256}}.
+$$ {#eq-private-messages}
+
+If $\nobs$ is a multiple of $\ncomp$,
+then [randomized response](differential-privacy.qmd#def-randomized-response) with one question for each person gives an estimator with worst-case mean squared error at most
+
+$$
+\frac{\ncomp^2}{\nobs} \paren{\frac{1}{\privparam^2} + \frac{1}{4}}.
+$$ {#eq-private-messages-estimator}
+
+If $\privparam$ is at most $1$
+and there are enough people for the first number in @eq-private-messages to be the smaller one,
+then the two [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) differ by a factor of at most $285$.
+
+:::
+
+::: proof
+
+*The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).*
+[The mutual information between a private output and the data of one person is at most $\privparam^2 / 2$ nats](differential-privacy.qmd#thm-private-information).
+We use @thm-message-lower-bound with $\infobudget = \privparam^2 / 2$.
+
+*The [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator).*
+Every question goes to $\nobs / \ncomp$ people.
+The [estimator for randomized response](differential-privacy.qmd#thm-randomized-response-estimate) is [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) for the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of yes among the true replies to a question.
+Its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) for fixed true replies is
+
+$$
+\frac{\ncomp}{\nobs} \cd \frac{\e{\privparam}}{\powf{\e{\privparam} - 1}{2}} = \frac{\ncomp}{\nobs} \cd \frac{1}{\powf{\e{\privparam / 2} - \e{-\privparam / 2}}{2}} \le \frac{\ncomp}{\nobs \privparam^2}.
+$$ {#eq-private-messages-variance}
+
+The difference $\e{\privparam / 2} - \e{-\privparam / 2}$ starts at $0$ for $\privparam = 0$.
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is at least $1$,
+so the difference is at least $\privparam$,
+which gives the last step.
+The proportion among the true replies has a [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) of at most $\ncomp / (4 \nobs)$.
+The [law of total variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance) adds the two parts,
+and we add over the $\ncomp$ questions.
+
+*The factor.*
+The second [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) divided by the first number in the lower bound is
+
+$$
+\frac{2048}{9} \paren{1 + \frac{\privparam^2}{4}}.
+$$ {#eq-private-messages-factor}
+
+For $\privparam = 1$ it is about $284.4$,
+and it is smaller for a smaller $\privparam$.
+
+:::

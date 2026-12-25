@@ -1,0 +1,133 @@
+---
+title: "Lower bounds for private and short messages"
+home-summary: |
+  how much accuracy a study loses
+  when each person sends only a few bits or a private report
+format:
+  html: default
+  revealjs:
+    output-file: constrained-lower-bounds-slides.html
+  pdf:
+    output-file: constrained-lower-bounds-handout.pdf
+    number-sections: true
+  docx:
+    output-file: constrained-lower-bounds.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+Many studies do not see the full [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of each person.
+A long questionnaire is split,
+so that each person gets only a few of the questions.
+A sensor sends a short summary to save its battery.
+A person gives a [randomized response](differential-privacy.qmd#def-randomized-response) in place of the true reply.
+In each case the investigator sees one message from each person,
+and the message contains a limited amount of [information](mutual-information.qmd#def-mutual-information).
+This page turns the largest possible amount of information into a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the error of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator),
+and compares it with simple [designs](experimental-design.qmd#def-experimental-design).
+With enough people and a small privacy parameter,
+these designs reach the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) up to a constant factor.
+It uses [Assouad's method](assouad-method.qmd#cor-assouad-neighbors).
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+so information and [divergences](https://morrison-lab.github.io/pds/entropy.html#def-divergence) are in [nats](entropy.qmd#def-nat).
+
+# Estimates from messages {#sec-message-studies}
+
+<!-- No slidebreak here: the heading shares its slide with the def-message-study div. -->
+
+{{< include ids/_subfiles/_def-message-study.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-message-study.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-one-component-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-message-accuracy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-message-accuracy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-message-lower-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-message-lower-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-message-lower-bound.qmd >}}
+
+# Short messages {#sec-short-messages}
+
+<!-- No slidebreak here: the heading shares its slide with the cor-short-messages div. -->
+
+{{< include ids/_subfiles/_cor-short-messages.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-short-messages.qmd >}}
+
+# Private messages {#sec-private-messages}
+
+<!-- No slidebreak here: the heading shares its slide with the cor-private-messages div. -->
+
+{{< include ids/_subfiles/_cor-private-messages.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-private-messages.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-rare-event-private.qmd >}}
+
+# Exercises and sources {#sec-constrained-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-more-questions div. -->
+
+{{< include ids/_subfiles/_exr-more-questions.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-more-questions.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-better-messages.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-better-messages.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-private-factor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-private-factor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-private-estimator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-private-estimator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-constrained-sources.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

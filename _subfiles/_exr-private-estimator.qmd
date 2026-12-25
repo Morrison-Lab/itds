@@ -1,0 +1,11 @@
+:::{#exr-private-estimator}
+#### Randomized response with stronger privacy
+
+A survey uses [randomized response](differential-privacy.qmd#def-randomized-response) with one question for each person.
+The investigators change the privacy parameter from $1$ to $0.1$,
+as in @exr-private-factor.
+
+By what factor does the number of people grow
+if they keep the error in @eq-private-messages-estimator the same?
+
+:::

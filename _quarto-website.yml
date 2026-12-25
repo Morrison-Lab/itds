@@ -88,6 +88,7 @@ website:
           - bounded-differences.qmd
           - uniform-laws.qmd
           - differential-privacy.qmd
+          - constrained-lower-bounds.qmd
           - proper-scoring-rules.qmd
           - loss-functions-and-entropy.qmd
           - surrogate-losses.qmd

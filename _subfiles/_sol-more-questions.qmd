@@ -1,0 +1,13 @@
+:::{#sol-more-questions}
+
+Let $\nobs$ be the number of people.
+By @cor-short-messages,
+the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) for each question is
+
+$$
+\frac{1}{\ncomp} \cd \frac{\ncomp^2}{4 \nobs \nmsgbits} = \frac{\ncomp}{4 \nobs \nmsgbits}.
+$$ {#eq-sol-more-questions}
+
+So the number of people must double too.
+
+:::

@@ -1,0 +1,7 @@
+:::{#sol-private-factor}
+
+The first number in the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) depends on $\nobs \privparam^2$.
+The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $\privparam$ falls by the factor $100$,
+so the number of people must grow by the factor $100$.
+
+:::
