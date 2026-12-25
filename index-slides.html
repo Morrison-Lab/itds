@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:20:31 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 19:34:23 (PST)</p>
 </section><section id="welcome" class="slide level2 unnumbered"><h2>Welcome</h2>
 <p>Information theory quantifies uncertainty and information: how many <a href="./entropy.html#def-bit">bits</a> a message needs, how much one <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> tells us about another, and how fast data can cross a noisy channel. Data science uses its quantities directly: <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a> is the quantity that <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression">logistic regression</a> and neural networks minimize, <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> links the fit of a model to the data it describes, and <a href="./mutual-information.html#def-mutual-information">mutual information</a> drives the <a href="./mutual-information.html#def-information-gain">information gain</a> of decision trees.</p>
 <p>These notes gather the information theory that data science courses use. They are new.</p>
@@ -337,6 +337,8 @@
 </li>
 <li>
 <a href="./pac-bayes-bounds.html">PAC-Bayes bounds and adaptive data analysis</a>: how far a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> can be from its target when we choose it after seeing the data</li>
+<li>
+<a href="./divergence-lower-bounds.html">Lower bounds from f-divergences</a>: how the mean of any function of the data gives a lower bound on an f-divergence, and how the chi-squared divergence limits the variance of an unbiased estimator</li>
 <li>
 <a href="./concentration-inequalities.html">Concentration inequalities</a>: how likely a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> is to be far from the mean that it estimates</li>
 <li>

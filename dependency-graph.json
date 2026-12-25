@@ -126,6 +126,10 @@
      "title": "PAC-Bayes bounds and adaptive data analysis"
     },
     {
+     "page": "divergence-lower-bounds",
+     "title": "Lower bounds from f-divergences"
+    },
+    {
      "page": "concentration-inequalities",
      "title": "Concentration inequalities"
     },
@@ -808,6 +812,66 @@
    "title": "Randomized response is differentially private",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "site": "ids",
+   "page": "divergence-lower-bounds",
+   "div": "cor-chapman-robbins",
+   "kind": "cor",
+   "title": "Hammersley--Chapman--Robbins bound: the variance of an unbiased estimator is at least a squared difference divided by a chi-squared divergence",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/divergence-lower-bounds#def-divergence-generator-conjugate",
+   "site": "ids",
+   "page": "divergence-lower-bounds",
+   "div": "def-divergence-generator-conjugate",
+   "kind": "def",
+   "title": "Convex conjugate of a divergence generator",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/divergence-lower-bounds#lem-generator-above-tangent",
+   "site": "ids",
+   "page": "divergence-lower-bounds",
+   "div": "lem-generator-above-tangent",
+   "kind": "lem",
+   "title": "A divergence generator is never below its tangent lines",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "site": "ids",
+   "page": "divergence-lower-bounds",
+   "div": "prp-log-mean-bound",
+   "kind": "prp",
+   "title": "For the Kullback--Leibler divergence, the lower bound with the logarithm of a mean is at least the lower bound from the convex conjugate",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "site": "ids",
+   "page": "divergence-lower-bounds",
+   "div": "thm-chi-squared-mean-difference",
+   "kind": "thm",
+   "title": "The squared difference of two means is at most the chi-squared divergence times a variance",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "site": "ids",
+   "page": "divergence-lower-bounds",
+   "div": "thm-f-divergence-variational",
+   "kind": "thm",
+   "title": "Every function of the outcome with finite conjugate values gives a lower bound on an f-divergence",
+   "external": false,
+   "position": 2
   },
   {
    "id": "ids/entropy#cor-conditional-entropy-difference",
@@ -3068,6 +3132,16 @@
    "title": "dimension",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-cauchy-schwarz",
+   "kind": "thm",
+   "title": "cauchy schwarz",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz"
   },
   {
    "id": "lads/linear-algebra-inner-products#thm-triangle-inequality",
@@ -6331,6 +6405,182 @@
   ],
   [
    "ids/differential-privacy#thm-randomized-response-private",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "ids/f-divergences#def-chi-squared-divergence"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "ids/divergence-lower-bounds#cor-chapman-robbins",
+   "sds/estimation#def-unbiased"
+  ],
+  [
+   "ids/divergence-lower-bounds#def-divergence-generator-conjugate",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/divergence-lower-bounds#def-divergence-generator-conjugate",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/divergence-lower-bounds#def-divergence-generator-conjugate",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/divergence-lower-bounds#lem-generator-above-tangent",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/divergence-lower-bounds#lem-generator-above-tangent",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "ids/divergence-lower-bounds#lem-generator-above-tangent",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/divergence-lower-bounds#lem-generator-above-tangent",
+   "mds/calculus-derivatives#def-tangent-line"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "ids/divergence-lower-bounds#lem-generator-above-tangent"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "ids/pac-bayes-bounds#thm-change-of-distribution"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-lower-bounds#prp-log-mean-bound",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "ids/f-divergences#def-chi-squared-divergence"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-chi-squared-mean-difference",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "ids/divergence-lower-bounds#def-divergence-generator-conjugate"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "ids/divergence-lower-bounds#lem-generator-above-tangent"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "ids/f-divergences#def-f-divergence"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-lower-bounds#thm-f-divergence-variational",
    "pds/random-variables#def-pmf"
   ],
   [
