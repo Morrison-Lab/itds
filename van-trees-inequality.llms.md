@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:07:20 (PST)
+Last modified: 2026-12-24 18:31:13 (PST)
 
 The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), also called the [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), shows how fast a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) changes with its parameter. It is a local form of the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence): for two nearby values of the parameter, the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is about half of the expected information times the squared difference. So it also shows how accurately the parameter can be [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate). The [Cramér–Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao) uses it for [unbiased estimators](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) only. The [Van Trees inequality](#thm-van-trees) uses it for every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), on average over a [prior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior). For many coin flips, the Van Trees inequality gives a better [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) than the methods in [Minimax lower bounds](minimax-lower-bounds.llms.md).
 
@@ -96,11 +96,6 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 >   xlab = "Probability of heads",
 >   ylab = "Expected information in one flip"
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -180,11 +175,6 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 >   col = c("#0072B2", "#D55E00"),
 >   legend = c("divergence", "approximation")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -328,11 +318,6 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 >   col = c("#0072B2", "#D55E00"),
 >   legend = c("information 40", "information 247")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -465,11 +450,6 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 >   col = curve_colors,
 >   legend = c("fraction of heads", "6 imaginary flips", "lower bound")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -574,11 +554,6 @@ The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#de
 >   col = curve_colors,
 >   legend = c("fraction of heads", "Van Trees", "Le Cam")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >

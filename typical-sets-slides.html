@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 18:07:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 18:31:13 (PST)</p>
 </section><section class="slide level2"><p>Flip a coin <span class="math inline">\(100\)</span> times. There are <span class="math inline">\(2^{100}\)</span> possible <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence">sequences</a> of heads and tails. If the coin is biased, almost all of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> is on a tiny fraction of them. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of one flip tells us roughly how many are in this fraction, so it also tells us how many <a href="./entropy.html#def-bit">bits</a> we need to store each flip of a long sequence. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page have base <span class="math inline">\(2\)</span>, so entropies and <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisals</a> are in bits.</p>
 </section><section><section id="sec-average-surprisal" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The average surprisal of a sequence</h1>
@@ -432,8 +432,8 @@
 <span id="cb1-32"><a aria-label="32"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
 <span id="cb1-33"><a aria-label="33"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
 <span id="cb1-34"><a aria-label="34"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"one person"</span>, <span class="st">"entropy"</span>)</span>
-<span id="cb1-35"><a aria-label="35"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-35"><a aria-label="35"></a>)</span>
+<span id="cb1-36"><a aria-label="36"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-asymptotic-equipartition" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-asymptotic-equipartition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: <a href="#/def-average-surprisal">Average surprisal</a> of the first flips of a coin that shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span>, for eight simulated people.
@@ -467,55 +467,55 @@ T_{n, \varepsilon} \stackrel{\text{def}}{=}{\mathopen{}\left\{\mathopen{}\left(x
 <!-- check-literal-math-letters: ignore-file -->
 <!-- literal letters: t is a generic letter here, and no macro in macros.qmd names a generic one; see issue 15 -->
 <p>Flip the coin in <a href="#/exm-average-surprisal" class="quarto-xref">Example&nbsp;1</a> <span class="math inline">\(100\)</span> times, and let <span class="math inline">\(\varepsilon= 0.1\)</span> <a href="./entropy.html#def-bit">bits</a>. If <span class="math inline">\(t\)</span> of the flips are tails, the <a href="#/def-average-surprisal">average surprisal</a> is <span class="math inline">\(0.152 + 0.0317 t\)</span>. It is within <span class="math inline">\(0.1\)</span> of the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, <span class="math inline">\(0.469\)</span>, when <span class="math inline">\(t\)</span> is from <span class="math inline">\(7\)</span> to <span class="math inline">\(13\)</span>. So the <a href="#/def-typical-set">typical set</a> holds the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence">sequences</a> with <span class="math inline">\(7\)</span> to <span class="math inline">\(13\)</span> tails, as <a href="#/fig-typical-set" class="quarto-xref">Figure&nbsp;2</a> shows.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># average surprisal of 100 flips by the number of tails</span></span>
-<span id="cb3-2"><a aria-label="2"></a>heads_prob <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
-<span id="cb3-3"><a aria-label="3"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">100</span></span>
-<span id="cb3-4"><a aria-label="4"></a>tolerance <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb3-5"><a aria-label="5"></a>face_probs <span class="ot">&lt;-</span> <span class="fu">c</span>(heads_prob, <span class="dv">1</span> <span class="sc">-</span> heads_prob)</span>
-<span id="cb3-6"><a aria-label="6"></a>entropy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">sum</span>(face_probs <span class="sc">*</span> <span class="fu">log2</span>(face_probs))</span>
-<span id="cb3-7"><a aria-label="7"></a>n_tails <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">30</span></span>
-<span id="cb3-8"><a aria-label="8"></a>total_surprisal <span class="ot">&lt;-</span> (n_tails <span class="sc">-</span> n_flips) <span class="sc">*</span> <span class="fu">log2</span>(heads_prob) <span class="sc">-</span></span>
-<span id="cb3-9"><a aria-label="9"></a>  n_tails <span class="sc">*</span> <span class="fu">log2</span>(<span class="dv">1</span> <span class="sc">-</span> heads_prob)</span>
-<span id="cb3-10"><a aria-label="10"></a>average_surprisal <span class="ot">&lt;-</span> total_surprisal <span class="sc">/</span> n_flips</span>
-<span id="cb3-11"><a aria-label="11"></a>is_typical <span class="ot">&lt;-</span> <span class="fu">abs</span>(average_surprisal <span class="sc">-</span> entropy) <span class="sc">&lt;=</span> tolerance</span>
-<span id="cb3-12"><a aria-label="12"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb3-13"><a aria-label="13"></a><span class="fu">plot</span>(</span>
-<span id="cb3-14"><a aria-label="14"></a>  <span class="at">x =</span> n_tails,</span>
-<span id="cb3-15"><a aria-label="15"></a>  <span class="at">y =</span> average_surprisal,</span>
-<span id="cb3-16"><a aria-label="16"></a>  <span class="at">type =</span> <span class="st">"n"</span>,</span>
-<span id="cb3-17"><a aria-label="17"></a>  <span class="at">xlab =</span> <span class="st">"Number of tails in 100 flips"</span>,</span>
-<span id="cb3-18"><a aria-label="18"></a>  <span class="at">ylab =</span> <span class="st">"Average surprisal (bits)"</span></span>
-<span id="cb3-19"><a aria-label="19"></a>)</span>
-<span id="cb3-20"><a aria-label="20"></a><span class="fu">rect</span>(</span>
-<span id="cb3-21"><a aria-label="21"></a>  <span class="at">xleft =</span> <span class="sc">-</span><span class="dv">2</span>,</span>
-<span id="cb3-22"><a aria-label="22"></a>  <span class="at">ybottom =</span> entropy <span class="sc">-</span> tolerance,</span>
-<span id="cb3-23"><a aria-label="23"></a>  <span class="at">xright =</span> <span class="dv">32</span>,</span>
-<span id="cb3-24"><a aria-label="24"></a>  <span class="at">ytop =</span> entropy <span class="sc">+</span> tolerance,</span>
-<span id="cb3-25"><a aria-label="25"></a>  <span class="at">col =</span> <span class="st">"gray88"</span>,</span>
-<span id="cb3-26"><a aria-label="26"></a>  <span class="at">border =</span> <span class="cn">NA</span></span>
-<span id="cb3-27"><a aria-label="27"></a>)</span>
-<span id="cb3-28"><a aria-label="28"></a><span class="fu">abline</span>(<span class="at">h =</span> entropy, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb3-29"><a aria-label="29"></a><span class="fu">points</span>(</span>
-<span id="cb3-30"><a aria-label="30"></a>  <span class="at">x =</span> n_tails,</span>
-<span id="cb3-31"><a aria-label="31"></a>  <span class="at">y =</span> average_surprisal,</span>
-<span id="cb3-32"><a aria-label="32"></a>  <span class="at">pch =</span> <span class="fu">ifelse</span>(is_typical, <span class="dv">19</span>, <span class="dv">1</span>),</span>
-<span id="cb3-33"><a aria-label="33"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span></span>
-<span id="cb3-34"><a aria-label="34"></a>)</span>
-<span id="cb3-35"><a aria-label="35"></a><span class="fu">box</span>()</span>
-<span id="cb3-36"><a aria-label="36"></a><span class="fu">legend</span>(</span>
-<span id="cb3-37"><a aria-label="37"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb3-38"><a aria-label="38"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb3-39"><a aria-label="39"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-40"><a aria-label="40"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-41"><a aria-label="41"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb3-42"><a aria-label="42"></a>  <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="dv">1</span>, <span class="cn">NA</span>),</span>
-<span id="cb3-43"><a aria-label="43"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="dv">2</span>),</span>
-<span id="cb3-44"><a aria-label="44"></a>  <span class="at">lwd =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="dv">2</span>),</span>
-<span id="cb3-45"><a aria-label="45"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
-<span id="cb3-46"><a aria-label="46"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"in the typical set"</span>, <span class="st">"not in it"</span>, <span class="st">"entropy"</span>),</span>
-<span id="cb3-47"><a aria-label="47"></a>  <span class="at">text.width =</span> <span class="fl">1.15</span> <span class="sc">*</span> <span class="fu">strwidth</span>(<span class="st">"in the typical set"</span>)</span>
-<span id="cb3-48"><a aria-label="48"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># average surprisal of 100 flips by the number of tails</span></span>
+<span id="cb2-2"><a aria-label="2"></a>heads_prob <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
+<span id="cb2-3"><a aria-label="3"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb2-4"><a aria-label="4"></a>tolerance <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb2-5"><a aria-label="5"></a>face_probs <span class="ot">&lt;-</span> <span class="fu">c</span>(heads_prob, <span class="dv">1</span> <span class="sc">-</span> heads_prob)</span>
+<span id="cb2-6"><a aria-label="6"></a>entropy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">sum</span>(face_probs <span class="sc">*</span> <span class="fu">log2</span>(face_probs))</span>
+<span id="cb2-7"><a aria-label="7"></a>n_tails <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">30</span></span>
+<span id="cb2-8"><a aria-label="8"></a>total_surprisal <span class="ot">&lt;-</span> (n_tails <span class="sc">-</span> n_flips) <span class="sc">*</span> <span class="fu">log2</span>(heads_prob) <span class="sc">-</span></span>
+<span id="cb2-9"><a aria-label="9"></a>  n_tails <span class="sc">*</span> <span class="fu">log2</span>(<span class="dv">1</span> <span class="sc">-</span> heads_prob)</span>
+<span id="cb2-10"><a aria-label="10"></a>average_surprisal <span class="ot">&lt;-</span> total_surprisal <span class="sc">/</span> n_flips</span>
+<span id="cb2-11"><a aria-label="11"></a>is_typical <span class="ot">&lt;-</span> <span class="fu">abs</span>(average_surprisal <span class="sc">-</span> entropy) <span class="sc">&lt;=</span> tolerance</span>
+<span id="cb2-12"><a aria-label="12"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb2-13"><a aria-label="13"></a><span class="fu">plot</span>(</span>
+<span id="cb2-14"><a aria-label="14"></a>  <span class="at">x =</span> n_tails,</span>
+<span id="cb2-15"><a aria-label="15"></a>  <span class="at">y =</span> average_surprisal,</span>
+<span id="cb2-16"><a aria-label="16"></a>  <span class="at">type =</span> <span class="st">"n"</span>,</span>
+<span id="cb2-17"><a aria-label="17"></a>  <span class="at">xlab =</span> <span class="st">"Number of tails in 100 flips"</span>,</span>
+<span id="cb2-18"><a aria-label="18"></a>  <span class="at">ylab =</span> <span class="st">"Average surprisal (bits)"</span></span>
+<span id="cb2-19"><a aria-label="19"></a>)</span>
+<span id="cb2-20"><a aria-label="20"></a><span class="fu">rect</span>(</span>
+<span id="cb2-21"><a aria-label="21"></a>  <span class="at">xleft =</span> <span class="sc">-</span><span class="dv">2</span>,</span>
+<span id="cb2-22"><a aria-label="22"></a>  <span class="at">ybottom =</span> entropy <span class="sc">-</span> tolerance,</span>
+<span id="cb2-23"><a aria-label="23"></a>  <span class="at">xright =</span> <span class="dv">32</span>,</span>
+<span id="cb2-24"><a aria-label="24"></a>  <span class="at">ytop =</span> entropy <span class="sc">+</span> tolerance,</span>
+<span id="cb2-25"><a aria-label="25"></a>  <span class="at">col =</span> <span class="st">"gray88"</span>,</span>
+<span id="cb2-26"><a aria-label="26"></a>  <span class="at">border =</span> <span class="cn">NA</span></span>
+<span id="cb2-27"><a aria-label="27"></a>)</span>
+<span id="cb2-28"><a aria-label="28"></a><span class="fu">abline</span>(<span class="at">h =</span> entropy, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb2-29"><a aria-label="29"></a><span class="fu">points</span>(</span>
+<span id="cb2-30"><a aria-label="30"></a>  <span class="at">x =</span> n_tails,</span>
+<span id="cb2-31"><a aria-label="31"></a>  <span class="at">y =</span> average_surprisal,</span>
+<span id="cb2-32"><a aria-label="32"></a>  <span class="at">pch =</span> <span class="fu">ifelse</span>(is_typical, <span class="dv">19</span>, <span class="dv">1</span>),</span>
+<span id="cb2-33"><a aria-label="33"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span></span>
+<span id="cb2-34"><a aria-label="34"></a>)</span>
+<span id="cb2-35"><a aria-label="35"></a><span class="fu">box</span>()</span>
+<span id="cb2-36"><a aria-label="36"></a><span class="fu">legend</span>(</span>
+<span id="cb2-37"><a aria-label="37"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb2-38"><a aria-label="38"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb2-39"><a aria-label="39"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-40"><a aria-label="40"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-41"><a aria-label="41"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb2-42"><a aria-label="42"></a>  <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="dv">1</span>, <span class="cn">NA</span>),</span>
+<span id="cb2-43"><a aria-label="43"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="dv">2</span>),</span>
+<span id="cb2-44"><a aria-label="44"></a>  <span class="at">lwd =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="dv">2</span>),</span>
+<span id="cb2-45"><a aria-label="45"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
+<span id="cb2-46"><a aria-label="46"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"in the typical set"</span>, <span class="st">"not in it"</span>, <span class="st">"entropy"</span>),</span>
+<span id="cb2-47"><a aria-label="47"></a>  <span class="at">text.width =</span> <span class="fl">1.15</span> <span class="sc">*</span> <span class="fu">strwidth</span>(<span class="st">"in the typical set"</span>)</span>
+<span id="cb2-48"><a aria-label="48"></a>)</span>
+<span id="cb2-49"><a aria-label="49"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-typical-set" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-typical-set-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: <a href="#/def-average-surprisal">Average surprisal</a> of <span class="math inline">\(100\)</span> flips. The gray band is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> plus or minus <span class="math inline">\(0.1\)</span>.
@@ -574,49 +574,49 @@ Figure&nbsp;2: <a href="#/def-average-surprisal">Average surprisal</a> of <span 
 </div>
 </section><section class="slide level2"><div id="exm-typical-set-probability" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (True probability of typical flips)</strong></span> For the coin in <a href="#/exm-average-surprisal" class="quarto-xref">Example&nbsp;1</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of one flip is <span class="math inline">\(0.9 \times 0.1 \times (3.322 - 0.152)^2 \approx 0.904\)</span>. <a href="#/fig-typical-set-probability" class="quarto-xref">Figure&nbsp;3</a> compares the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> in <a href="#/thm-typical-set-probability" class="quarto-xref">Theorem&nbsp;2</a> with the true <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of the <a href="#/def-typical-set">typical set</a>, for <span class="math inline">\(\varepsilon= 0.1\)</span> <a href="./entropy.html#def-bit">bits</a>. With <span class="math inline">\(100\)</span> flips, the true probability is <span class="math inline">\(0.76\)</span> and the lower bound is only <span class="math inline">\(0.10\)</span>. With <span class="math inline">\(1000\)</span> flips, the true probability is <span class="math inline">\(0.999\)</span> and the lower bound is <span class="math inline">\(0.91\)</span>. Both approach <span class="math inline">\(1\)</span>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># exact probability of the typical set and its Chebyshev bound</span></span>
-<span id="cb5-2"><a aria-label="2"></a>heads_prob <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
-<span id="cb5-3"><a aria-label="3"></a>tolerance <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb5-4"><a aria-label="4"></a>surprisal_gap <span class="ot">&lt;-</span> <span class="fu">log2</span>(heads_prob <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob))</span>
-<span id="cb5-5"><a aria-label="5"></a>surprisal_variance <span class="ot">&lt;-</span> heads_prob <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob) <span class="sc">*</span> surprisal_gap<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb5-6"><a aria-label="6"></a>typical_probability <span class="ot">&lt;-</span> <span class="cf">function</span>(n_flips) {</span>
-<span id="cb5-7"><a aria-label="7"></a>  n_tails <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n_flips</span>
-<span id="cb5-8"><a aria-label="8"></a>  distance <span class="ot">&lt;-</span> <span class="fu">abs</span>(n_tails <span class="sc">/</span> n_flips <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob)) <span class="sc">*</span> surprisal_gap</span>
-<span id="cb5-9"><a aria-label="9"></a>  tail_probs <span class="ot">&lt;-</span> <span class="fu">dbinom</span>(n_tails, <span class="at">size =</span> n_flips, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">-</span> heads_prob)</span>
-<span id="cb5-10"><a aria-label="10"></a>  <span class="fu">sum</span>(tail_probs[distance <span class="sc">&lt;=</span> tolerance])</span>
-<span id="cb5-11"><a aria-label="11"></a>}</span>
-<span id="cb5-12"><a aria-label="12"></a>flip_counts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">50</span>, <span class="dv">70</span>, <span class="dv">100</span>, <span class="dv">150</span>, <span class="dv">200</span>, <span class="dv">300</span>, <span class="dv">500</span>, <span class="dv">700</span>, <span class="dv">1000</span>, <span class="dv">2000</span>, <span class="dv">5000</span>)</span>
-<span id="cb5-13"><a aria-label="13"></a>exact <span class="ot">&lt;-</span> <span class="fu">vapply</span>(flip_counts, typical_probability, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb5-14"><a aria-label="14"></a>curve_counts <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">seq</span>(<span class="fu">log</span>(<span class="dv">20</span>), <span class="fu">log</span>(<span class="dv">5000</span>), <span class="at">length.out =</span> <span class="dv">400</span>))</span>
-<span id="cb5-15"><a aria-label="15"></a>lower_bound <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="dv">1</span> <span class="sc">-</span> surprisal_variance <span class="sc">/</span> (curve_counts <span class="sc">*</span> tolerance<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb5-16"><a aria-label="16"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb5-17"><a aria-label="17"></a><span class="fu">plot</span>(</span>
-<span id="cb5-18"><a aria-label="18"></a>  <span class="at">x =</span> flip_counts,</span>
-<span id="cb5-19"><a aria-label="19"></a>  <span class="at">y =</span> exact,</span>
-<span id="cb5-20"><a aria-label="20"></a>  <span class="at">pch =</span> <span class="dv">19</span>,</span>
-<span id="cb5-21"><a aria-label="21"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
-<span id="cb5-22"><a aria-label="22"></a>  <span class="at">log =</span> <span class="st">"x"</span>,</span>
-<span id="cb5-23"><a aria-label="23"></a>  <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
-<span id="cb5-24"><a aria-label="24"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
-<span id="cb5-25"><a aria-label="25"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
-<span id="cb5-26"><a aria-label="26"></a>  <span class="at">ylab =</span> <span class="st">"Probability"</span></span>
-<span id="cb5-27"><a aria-label="27"></a>)</span>
-<span id="cb5-28"><a aria-label="28"></a><span class="fu">axis</span>(<span class="at">side =</span> <span class="dv">1</span>, <span class="at">at =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">100</span>, <span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">5000</span>))</span>
-<span id="cb5-29"><a aria-label="29"></a><span class="fu">lines</span>(<span class="at">x =</span> curve_counts, <span class="at">y =</span> lower_bound, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb5-30"><a aria-label="30"></a><span class="fu">legend</span>(</span>
-<span id="cb5-31"><a aria-label="31"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb5-32"><a aria-label="32"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb5-33"><a aria-label="33"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-34"><a aria-label="34"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-35"><a aria-label="35"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb5-36"><a aria-label="36"></a>  <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="cn">NA</span>),</span>
-<span id="cb5-37"><a aria-label="37"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="dv">2</span>),</span>
-<span id="cb5-38"><a aria-label="38"></a>  <span class="at">lwd =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="dv">2</span>),</span>
-<span id="cb5-39"><a aria-label="39"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
-<span id="cb5-40"><a aria-label="40"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"true probability"</span>, <span class="st">"lower bound"</span>),</span>
-<span id="cb5-41"><a aria-label="41"></a>  <span class="at">text.width =</span> <span class="fl">1.15</span> <span class="sc">*</span> <span class="fu">strwidth</span>(<span class="st">"true probability"</span>)</span>
-<span id="cb5-42"><a aria-label="42"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># exact probability of the typical set and its Chebyshev bound</span></span>
+<span id="cb3-2"><a aria-label="2"></a>heads_prob <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
+<span id="cb3-3"><a aria-label="3"></a>tolerance <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb3-4"><a aria-label="4"></a>surprisal_gap <span class="ot">&lt;-</span> <span class="fu">log2</span>(heads_prob <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob))</span>
+<span id="cb3-5"><a aria-label="5"></a>surprisal_variance <span class="ot">&lt;-</span> heads_prob <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob) <span class="sc">*</span> surprisal_gap<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb3-6"><a aria-label="6"></a>typical_probability <span class="ot">&lt;-</span> <span class="cf">function</span>(n_flips) {</span>
+<span id="cb3-7"><a aria-label="7"></a>  n_tails <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n_flips</span>
+<span id="cb3-8"><a aria-label="8"></a>  distance <span class="ot">&lt;-</span> <span class="fu">abs</span>(n_tails <span class="sc">/</span> n_flips <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob)) <span class="sc">*</span> surprisal_gap</span>
+<span id="cb3-9"><a aria-label="9"></a>  tail_probs <span class="ot">&lt;-</span> <span class="fu">dbinom</span>(n_tails, <span class="at">size =</span> n_flips, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">-</span> heads_prob)</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="fu">sum</span>(tail_probs[distance <span class="sc">&lt;=</span> tolerance])</span>
+<span id="cb3-11"><a aria-label="11"></a>}</span>
+<span id="cb3-12"><a aria-label="12"></a>flip_counts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">50</span>, <span class="dv">70</span>, <span class="dv">100</span>, <span class="dv">150</span>, <span class="dv">200</span>, <span class="dv">300</span>, <span class="dv">500</span>, <span class="dv">700</span>, <span class="dv">1000</span>, <span class="dv">2000</span>, <span class="dv">5000</span>)</span>
+<span id="cb3-13"><a aria-label="13"></a>exact <span class="ot">&lt;-</span> <span class="fu">vapply</span>(flip_counts, typical_probability, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb3-14"><a aria-label="14"></a>curve_counts <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="fu">seq</span>(<span class="fu">log</span>(<span class="dv">20</span>), <span class="fu">log</span>(<span class="dv">5000</span>), <span class="at">length.out =</span> <span class="dv">400</span>))</span>
+<span id="cb3-15"><a aria-label="15"></a>lower_bound <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="dv">1</span> <span class="sc">-</span> surprisal_variance <span class="sc">/</span> (curve_counts <span class="sc">*</span> tolerance<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb3-16"><a aria-label="16"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb3-17"><a aria-label="17"></a><span class="fu">plot</span>(</span>
+<span id="cb3-18"><a aria-label="18"></a>  <span class="at">x =</span> flip_counts,</span>
+<span id="cb3-19"><a aria-label="19"></a>  <span class="at">y =</span> exact,</span>
+<span id="cb3-20"><a aria-label="20"></a>  <span class="at">pch =</span> <span class="dv">19</span>,</span>
+<span id="cb3-21"><a aria-label="21"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb3-22"><a aria-label="22"></a>  <span class="at">log =</span> <span class="st">"x"</span>,</span>
+<span id="cb3-23"><a aria-label="23"></a>  <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-24"><a aria-label="24"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb3-25"><a aria-label="25"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
+<span id="cb3-26"><a aria-label="26"></a>  <span class="at">ylab =</span> <span class="st">"Probability"</span></span>
+<span id="cb3-27"><a aria-label="27"></a>)</span>
+<span id="cb3-28"><a aria-label="28"></a><span class="fu">axis</span>(<span class="at">side =</span> <span class="dv">1</span>, <span class="at">at =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">100</span>, <span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">5000</span>))</span>
+<span id="cb3-29"><a aria-label="29"></a><span class="fu">lines</span>(<span class="at">x =</span> curve_counts, <span class="at">y =</span> lower_bound, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb3-30"><a aria-label="30"></a><span class="fu">legend</span>(</span>
+<span id="cb3-31"><a aria-label="31"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb3-32"><a aria-label="32"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb3-33"><a aria-label="33"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-34"><a aria-label="34"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-35"><a aria-label="35"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-36"><a aria-label="36"></a>  <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="cn">NA</span>),</span>
+<span id="cb3-37"><a aria-label="37"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="dv">2</span>),</span>
+<span id="cb3-38"><a aria-label="38"></a>  <span class="at">lwd =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="dv">2</span>),</span>
+<span id="cb3-39"><a aria-label="39"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
+<span id="cb3-40"><a aria-label="40"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"true probability"</span>, <span class="st">"lower bound"</span>),</span>
+<span id="cb3-41"><a aria-label="41"></a>  <span class="at">text.width =</span> <span class="fl">1.15</span> <span class="sc">*</span> <span class="fu">strwidth</span>(<span class="st">"true probability"</span>)</span>
+<span id="cb3-42"><a aria-label="42"></a>)</span>
+<span id="cb3-43"><a aria-label="43"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-typical-set-probability" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-typical-set-probability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">Probability</a> that the <a href="#/def-average-surprisal">average surprisal</a> of the flips is within <span class="math inline">\(0.1\)</span> <a href="./entropy.html#def-bit">bits</a> of the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, and its <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a>.
@@ -778,57 +778,57 @@ Table&nbsp;1: Binary digits that the <a href="#/def-fixed-length-code">fixed-len
 </div>
 </section><section class="slide level2"><div id="exm-fixed-length-too-short" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (A step at the entropy)</strong></span> For the coin in <a href="#/exm-average-surprisal" class="quarto-xref">Example&nbsp;1</a>, the best <a href="#/def-fixed-length-code">fixed-length code</a> of length <span class="math inline">\(\ell\)</span> stores the <span class="math inline">\(2^{\ell}\)</span> most probable <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence">sequences</a>, which are those with the fewest tails. <a href="#/fig-fixed-length-code" class="quarto-xref">Figure&nbsp;4</a> shows the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that this <a href="#/def-fixed-length-code">code</a> works. For <span class="math inline">\(10\)</span> flips, it rises gradually with the number of binary digits per flip. For <span class="math inline">\(1000\)</span> flips, it is <span class="math inline">\(0.02\)</span> at <span class="math inline">\(0.4\)</span> digits per flip and <span class="math inline">\(0.999\)</span> at <span class="math inline">\(0.55\)</span>. As the number of flips grows, the curve approaches a step at the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, <span class="math inline">\(0.469\)</span>: <a href="#/thm-fixed-length-too-short" class="quarto-xref">Theorem&nbsp;5</a> covers the left side of the step, and <a href="#/thm-fixed-length-enough" class="quarto-xref">Theorem&nbsp;4</a> covers the right side.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># probability that the best fixed-length code can store the flips</span></span>
-<span id="cb7-2"><a aria-label="2"></a>heads_prob <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
-<span id="cb7-3"><a aria-label="3"></a>face_probs <span class="ot">&lt;-</span> <span class="fu">c</span>(heads_prob, <span class="dv">1</span> <span class="sc">-</span> heads_prob)</span>
-<span id="cb7-4"><a aria-label="4"></a>entropy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">sum</span>(face_probs <span class="sc">*</span> <span class="fu">log2</span>(face_probs))</span>
-<span id="cb7-5"><a aria-label="5"></a>success_probability <span class="ot">&lt;-</span> <span class="cf">function</span>(code_length, n_flips) {</span>
-<span id="cb7-6"><a aria-label="6"></a>  n_tails <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n_flips</span>
-<span id="cb7-7"><a aria-label="7"></a>  <span class="co"># work with the share of the 2^code_length strings that each group needs</span></span>
-<span id="cb7-8"><a aria-label="8"></a>  strings_needed <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">^</span>(<span class="fu">lchoose</span>(n_flips, n_tails) <span class="sc">/</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">-</span> code_length)</span>
-<span id="cb7-9"><a aria-label="9"></a>  strings_before <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(<span class="fu">c</span>(<span class="dv">0</span>, strings_needed[<span class="sc">-</span><span class="fu">length</span>(strings_needed)]))</span>
-<span id="cb7-10"><a aria-label="10"></a>  share_stored <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="dv">1</span>, <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="dv">1</span> <span class="sc">-</span> strings_before) <span class="sc">/</span> strings_needed)</span>
-<span id="cb7-11"><a aria-label="11"></a>  <span class="fu">sum</span>(share_stored <span class="sc">*</span> <span class="fu">dbinom</span>(n_tails, <span class="at">size =</span> n_flips, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">-</span> heads_prob))</span>
-<span id="cb7-12"><a aria-label="12"></a>}</span>
-<span id="cb7-13"><a aria-label="13"></a>flip_counts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>)</span>
-<span id="cb7-14"><a aria-label="14"></a>line_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#7FB8DA"</span>, <span class="st">"#2B83BA"</span>, <span class="st">"#08306B"</span>)</span>
-<span id="cb7-15"><a aria-label="15"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb7-16"><a aria-label="16"></a><span class="fu">plot</span>(</span>
-<span id="cb7-17"><a aria-label="17"></a>  <span class="at">x =</span> <span class="cn">NULL</span>,</span>
-<span id="cb7-18"><a aria-label="18"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
-<span id="cb7-19"><a aria-label="19"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
-<span id="cb7-20"><a aria-label="20"></a>  <span class="at">xlab =</span> <span class="st">"Binary digits per flip"</span>,</span>
-<span id="cb7-21"><a aria-label="21"></a>  <span class="at">ylab =</span> <span class="st">"Probability that the code works"</span></span>
-<span id="cb7-22"><a aria-label="22"></a>)</span>
-<span id="cb7-23"><a aria-label="23"></a><span class="fu">abline</span>(<span class="at">v =</span> entropy, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb7-24"><a aria-label="24"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(flip_counts)) {</span>
-<span id="cb7-25"><a aria-label="25"></a>  n_flips <span class="ot">&lt;-</span> flip_counts[[i]]</span>
-<span id="cb7-26"><a aria-label="26"></a>  code_lengths <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n_flips</span>
-<span id="cb7-27"><a aria-label="27"></a>  success <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
-<span id="cb7-28"><a aria-label="28"></a>    code_lengths,</span>
-<span id="cb7-29"><a aria-label="29"></a>    success_probability,</span>
-<span id="cb7-30"><a aria-label="30"></a>    <span class="fu">numeric</span>(<span class="dv">1</span>),</span>
-<span id="cb7-31"><a aria-label="31"></a>    <span class="at">n_flips =</span> n_flips</span>
-<span id="cb7-32"><a aria-label="32"></a>  )</span>
-<span id="cb7-33"><a aria-label="33"></a>  <span class="fu">lines</span>(</span>
-<span id="cb7-34"><a aria-label="34"></a>    <span class="at">x =</span> code_lengths <span class="sc">/</span> n_flips,</span>
-<span id="cb7-35"><a aria-label="35"></a>    <span class="at">y =</span> success,</span>
-<span id="cb7-36"><a aria-label="36"></a>    <span class="at">lwd =</span> <span class="fl">2.5</span>,</span>
-<span id="cb7-37"><a aria-label="37"></a>    <span class="at">col =</span> line_colors[[i]]</span>
-<span id="cb7-38"><a aria-label="38"></a>  )</span>
-<span id="cb7-39"><a aria-label="39"></a>}</span>
-<span id="cb7-40"><a aria-label="40"></a><span class="fu">legend</span>(</span>
-<span id="cb7-41"><a aria-label="41"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb7-42"><a aria-label="42"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.15</span>),</span>
-<span id="cb7-43"><a aria-label="43"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-44"><a aria-label="44"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-45"><a aria-label="45"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb7-46"><a aria-label="46"></a>  <span class="at">lwd =</span> <span class="fu">c</span>(<span class="fl">2.5</span>, <span class="fl">2.5</span>, <span class="fl">2.5</span>, <span class="dv">2</span>),</span>
-<span id="cb7-47"><a aria-label="47"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb7-48"><a aria-label="48"></a>  <span class="at">col =</span> <span class="fu">c</span>(line_colors, <span class="st">"#D55E00"</span>),</span>
-<span id="cb7-49"><a aria-label="49"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"10 flips"</span>, <span class="st">"100 flips"</span>, <span class="st">"1000 flips"</span>, <span class="st">"entropy"</span>)</span>
-<span id="cb7-50"><a aria-label="50"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># probability that the best fixed-length code can store the flips</span></span>
+<span id="cb4-2"><a aria-label="2"></a>heads_prob <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
+<span id="cb4-3"><a aria-label="3"></a>face_probs <span class="ot">&lt;-</span> <span class="fu">c</span>(heads_prob, <span class="dv">1</span> <span class="sc">-</span> heads_prob)</span>
+<span id="cb4-4"><a aria-label="4"></a>entropy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">sum</span>(face_probs <span class="sc">*</span> <span class="fu">log2</span>(face_probs))</span>
+<span id="cb4-5"><a aria-label="5"></a>success_probability <span class="ot">&lt;-</span> <span class="cf">function</span>(code_length, n_flips) {</span>
+<span id="cb4-6"><a aria-label="6"></a>  n_tails <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n_flips</span>
+<span id="cb4-7"><a aria-label="7"></a>  <span class="co"># work with the share of the 2^code_length strings that each group needs</span></span>
+<span id="cb4-8"><a aria-label="8"></a>  strings_needed <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">^</span>(<span class="fu">lchoose</span>(n_flips, n_tails) <span class="sc">/</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">-</span> code_length)</span>
+<span id="cb4-9"><a aria-label="9"></a>  strings_before <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(<span class="fu">c</span>(<span class="dv">0</span>, strings_needed[<span class="sc">-</span><span class="fu">length</span>(strings_needed)]))</span>
+<span id="cb4-10"><a aria-label="10"></a>  share_stored <span class="ot">&lt;-</span> <span class="fu">pmin</span>(<span class="dv">1</span>, <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="dv">1</span> <span class="sc">-</span> strings_before) <span class="sc">/</span> strings_needed)</span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="fu">sum</span>(share_stored <span class="sc">*</span> <span class="fu">dbinom</span>(n_tails, <span class="at">size =</span> n_flips, <span class="at">prob =</span> <span class="dv">1</span> <span class="sc">-</span> heads_prob))</span>
+<span id="cb4-12"><a aria-label="12"></a>}</span>
+<span id="cb4-13"><a aria-label="13"></a>flip_counts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>)</span>
+<span id="cb4-14"><a aria-label="14"></a>line_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#7FB8DA"</span>, <span class="st">"#2B83BA"</span>, <span class="st">"#08306B"</span>)</span>
+<span id="cb4-15"><a aria-label="15"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb4-16"><a aria-label="16"></a><span class="fu">plot</span>(</span>
+<span id="cb4-17"><a aria-label="17"></a>  <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb4-18"><a aria-label="18"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb4-19"><a aria-label="19"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb4-20"><a aria-label="20"></a>  <span class="at">xlab =</span> <span class="st">"Binary digits per flip"</span>,</span>
+<span id="cb4-21"><a aria-label="21"></a>  <span class="at">ylab =</span> <span class="st">"Probability that the code works"</span></span>
+<span id="cb4-22"><a aria-label="22"></a>)</span>
+<span id="cb4-23"><a aria-label="23"></a><span class="fu">abline</span>(<span class="at">v =</span> entropy, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb4-24"><a aria-label="24"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(flip_counts)) {</span>
+<span id="cb4-25"><a aria-label="25"></a>  n_flips <span class="ot">&lt;-</span> flip_counts[[i]]</span>
+<span id="cb4-26"><a aria-label="26"></a>  code_lengths <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n_flips</span>
+<span id="cb4-27"><a aria-label="27"></a>  success <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
+<span id="cb4-28"><a aria-label="28"></a>    code_lengths,</span>
+<span id="cb4-29"><a aria-label="29"></a>    success_probability,</span>
+<span id="cb4-30"><a aria-label="30"></a>    <span class="fu">numeric</span>(<span class="dv">1</span>),</span>
+<span id="cb4-31"><a aria-label="31"></a>    <span class="at">n_flips =</span> n_flips</span>
+<span id="cb4-32"><a aria-label="32"></a>  )</span>
+<span id="cb4-33"><a aria-label="33"></a>  <span class="fu">lines</span>(</span>
+<span id="cb4-34"><a aria-label="34"></a>    <span class="at">x =</span> code_lengths <span class="sc">/</span> n_flips,</span>
+<span id="cb4-35"><a aria-label="35"></a>    <span class="at">y =</span> success,</span>
+<span id="cb4-36"><a aria-label="36"></a>    <span class="at">lwd =</span> <span class="fl">2.5</span>,</span>
+<span id="cb4-37"><a aria-label="37"></a>    <span class="at">col =</span> line_colors[[i]]</span>
+<span id="cb4-38"><a aria-label="38"></a>  )</span>
+<span id="cb4-39"><a aria-label="39"></a>}</span>
+<span id="cb4-40"><a aria-label="40"></a><span class="fu">legend</span>(</span>
+<span id="cb4-41"><a aria-label="41"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb4-42"><a aria-label="42"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.15</span>),</span>
+<span id="cb4-43"><a aria-label="43"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-44"><a aria-label="44"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-45"><a aria-label="45"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-46"><a aria-label="46"></a>  <span class="at">lwd =</span> <span class="fu">c</span>(<span class="fl">2.5</span>, <span class="fl">2.5</span>, <span class="fl">2.5</span>, <span class="dv">2</span>),</span>
+<span id="cb4-47"><a aria-label="47"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb4-48"><a aria-label="48"></a>  <span class="at">col =</span> <span class="fu">c</span>(line_colors, <span class="st">"#D55E00"</span>),</span>
+<span id="cb4-49"><a aria-label="49"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"10 flips"</span>, <span class="st">"100 flips"</span>, <span class="st">"1000 flips"</span>, <span class="st">"entropy"</span>)</span>
+<span id="cb4-50"><a aria-label="50"></a>)</span>
+<span id="cb4-51"><a aria-label="51"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-fixed-length-code" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-fixed-length-code-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">Probability</a> that the best <a href="#/def-fixed-length-code">fixed-length code</a> can store the flips of a coin that shows heads with probability <span class="math inline">\(0.9\)</span>.

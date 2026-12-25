@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 18:07:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 18:31:13 (PST)</p>
 </section><section class="slide level2"><p>Suppose that we know only the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of a <a href="https://morrison-lab.github.io/sds/sufficiency.html#def-statistic">statistic</a>, and we want a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> that assumes nothing else. One choice is the distribution with the largest <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> among all those with that mean. Unless the mean is the least or the greatest possible value, this distribution is a member of an <a href="https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family">exponential family</a>. When the mean is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> of some <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>, <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a> in this <a href="#/def-statistic-family">family</a> picks the same distribution. Both facts follow from <a href="#/thm-divergence-decomposition">one equation</a> for the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-mean-constraint" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Many distributions with one mean</h1>
@@ -446,8 +446,8 @@ p_{\eta}(x) = {\operatorname{exp}\mathopen{}\left\{\eta{T\mathopen{}\left(x\righ
 <span id="cb1-16"><a aria-label="16"></a>  <span class="at">xlab =</span> <span class="st">"Natural parameter"</span>,</span>
 <span id="cb1-17"><a aria-label="17"></a>  <span class="at">ylab =</span> <span class="st">"Mean of the die"</span></span>
 <span id="cb1-18"><a aria-label="18"></a>)</span>
-<span id="cb1-19"><a aria-label="19"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fl">4.5</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-19"><a aria-label="19"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fl">4.5</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb1-20"><a aria-label="20"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-family-mean" class="quarto-float quarto-figure quarto-figure-center" alt="Mean of the die against the natural parameter, from minus 3 to 3. A single curve rises from about 1.05 to about 5.95, and it is steepest near 0. A dashed horizontal line at 4.5 meets the curve at about 0.371.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-family-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">Mean</a> of a die in the <a href="#/def-statistic-family">exponential family of the face value</a>, for each <a href="https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter">natural parameter</a>. The dashed line is at <span class="math inline">\(4.5\)</span>.
@@ -528,38 +528,38 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/expectation.html#def-
 <!-- check-literal-math-letters: ignore-file -->
 <p>By <a href="#/exm-family-mean" class="quarto-xref">Example&nbsp;5</a>, the member of the <a href="#/def-statistic-family">family</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> <span class="math inline">\(4.5\)</span> has <span class="math inline">\(\eta\approx 0.371\)</span>. Its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> are about <span class="math inline">\(0.054\)</span>, <span class="math inline">\(0.079\)</span>, <span class="math inline">\(0.114\)</span>, <span class="math inline">\(0.165\)</span>, <span class="math inline">\(0.240\)</span>, and <span class="math inline">\(0.347\)</span>. By <a href="#/cor-maximum-entropy" class="quarto-xref">Corollary&nbsp;1</a>, it has the largest <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of all dice with mean <span class="math inline">\(4.5\)</span>, about <span class="math inline">\(1.614\)</span> <a href="./entropy.html#def-nat">nats</a>. A fair die has entropy <span class="math inline">\({\ln\mathopen{}\left(6\right)\mathclose{}} \approx 1.792\)</span> nats.</p>
 <p><a href="#/fig-maximum-entropy-die" class="quarto-xref">Figure&nbsp;2</a> compares it with the second die in <a href="#/exm-mean-constraint" class="quarto-xref">Example&nbsp;1</a>, whose entropy is about <span class="math inline">\(1.498\)</span> nats. The difference, about <span class="math inline">\(0.116\)</span> nats, is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> in <a href="#/exm-divergence-decomposition" class="quarto-xref">Example&nbsp;6</a>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># two dice with mean 4.5</span></span>
-<span id="cb3-2"><a aria-label="2"></a>faces <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span></span>
-<span id="cb3-3"><a aria-label="3"></a>mean_gap <span class="ot">&lt;-</span> <span class="cf">function</span>(natural_parameter) {</span>
-<span id="cb3-4"><a aria-label="4"></a>  weights <span class="ot">&lt;-</span> <span class="fu">exp</span>(natural_parameter <span class="sc">*</span> faces)</span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="fu">sum</span>(faces <span class="sc">*</span> weights) <span class="sc">/</span> <span class="fu">sum</span>(weights) <span class="sc">-</span> <span class="fl">4.5</span></span>
-<span id="cb3-6"><a aria-label="6"></a>}</span>
-<span id="cb3-7"><a aria-label="7"></a>fitted_parameter <span class="ot">&lt;-</span> <span class="fu">uniroot</span>(mean_gap, <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">tol =</span> <span class="fl">1e-10</span>)<span class="sc">$</span>root</span>
-<span id="cb3-8"><a aria-label="8"></a>weights <span class="ot">&lt;-</span> <span class="fu">exp</span>(fitted_parameter <span class="sc">*</span> faces)</span>
-<span id="cb3-9"><a aria-label="9"></a>face_probs <span class="ot">&lt;-</span> <span class="fu">rbind</span>(weights <span class="sc">/</span> <span class="fu">sum</span>(weights), <span class="fu">c</span>(<span class="fu">rep</span>(<span class="fl">0.1</span>, <span class="dv">5</span>), <span class="fl">0.5</span>))</span>
-<span id="cb3-10"><a aria-label="10"></a>bar_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#E69F00"</span>)</span>
-<span id="cb3-11"><a aria-label="11"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb3-12"><a aria-label="12"></a><span class="fu">barplot</span>(</span>
-<span id="cb3-13"><a aria-label="13"></a>  <span class="at">height =</span> face_probs,</span>
-<span id="cb3-14"><a aria-label="14"></a>  <span class="at">beside =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-15"><a aria-label="15"></a>  <span class="at">names.arg =</span> faces,</span>
-<span id="cb3-16"><a aria-label="16"></a>  <span class="at">col =</span> bar_colors,</span>
-<span id="cb3-17"><a aria-label="17"></a>  <span class="at">border =</span> <span class="cn">NA</span>,</span>
-<span id="cb3-18"><a aria-label="18"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>),</span>
-<span id="cb3-19"><a aria-label="19"></a>  <span class="at">xlab =</span> <span class="st">"Face"</span>,</span>
-<span id="cb3-20"><a aria-label="20"></a>  <span class="at">ylab =</span> <span class="st">"Probability"</span></span>
-<span id="cb3-21"><a aria-label="21"></a>)</span>
-<span id="cb3-22"><a aria-label="22"></a><span class="fu">legend</span>(</span>
-<span id="cb3-23"><a aria-label="23"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb3-24"><a aria-label="24"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb3-25"><a aria-label="25"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-26"><a aria-label="26"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-27"><a aria-label="27"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb3-28"><a aria-label="28"></a>  <span class="at">border =</span> <span class="cn">NA</span>,</span>
-<span id="cb3-29"><a aria-label="29"></a>  <span class="at">fill =</span> bar_colors,</span>
-<span id="cb3-30"><a aria-label="30"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"maximum entropy die"</span>, <span class="st">"other die"</span>)</span>
-<span id="cb3-31"><a aria-label="31"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># two dice with mean 4.5</span></span>
+<span id="cb2-2"><a aria-label="2"></a>faces <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span></span>
+<span id="cb2-3"><a aria-label="3"></a>mean_gap <span class="ot">&lt;-</span> <span class="cf">function</span>(natural_parameter) {</span>
+<span id="cb2-4"><a aria-label="4"></a>  weights <span class="ot">&lt;-</span> <span class="fu">exp</span>(natural_parameter <span class="sc">*</span> faces)</span>
+<span id="cb2-5"><a aria-label="5"></a>  <span class="fu">sum</span>(faces <span class="sc">*</span> weights) <span class="sc">/</span> <span class="fu">sum</span>(weights) <span class="sc">-</span> <span class="fl">4.5</span></span>
+<span id="cb2-6"><a aria-label="6"></a>}</span>
+<span id="cb2-7"><a aria-label="7"></a>fitted_parameter <span class="ot">&lt;-</span> <span class="fu">uniroot</span>(mean_gap, <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">tol =</span> <span class="fl">1e-10</span>)<span class="sc">$</span>root</span>
+<span id="cb2-8"><a aria-label="8"></a>weights <span class="ot">&lt;-</span> <span class="fu">exp</span>(fitted_parameter <span class="sc">*</span> faces)</span>
+<span id="cb2-9"><a aria-label="9"></a>face_probs <span class="ot">&lt;-</span> <span class="fu">rbind</span>(weights <span class="sc">/</span> <span class="fu">sum</span>(weights), <span class="fu">c</span>(<span class="fu">rep</span>(<span class="fl">0.1</span>, <span class="dv">5</span>), <span class="fl">0.5</span>))</span>
+<span id="cb2-10"><a aria-label="10"></a>bar_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#E69F00"</span>)</span>
+<span id="cb2-11"><a aria-label="11"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb2-12"><a aria-label="12"></a><span class="fu">barplot</span>(</span>
+<span id="cb2-13"><a aria-label="13"></a>  <span class="at">height =</span> face_probs,</span>
+<span id="cb2-14"><a aria-label="14"></a>  <span class="at">beside =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-15"><a aria-label="15"></a>  <span class="at">names.arg =</span> faces,</span>
+<span id="cb2-16"><a aria-label="16"></a>  <span class="at">col =</span> bar_colors,</span>
+<span id="cb2-17"><a aria-label="17"></a>  <span class="at">border =</span> <span class="cn">NA</span>,</span>
+<span id="cb2-18"><a aria-label="18"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>),</span>
+<span id="cb2-19"><a aria-label="19"></a>  <span class="at">xlab =</span> <span class="st">"Face"</span>,</span>
+<span id="cb2-20"><a aria-label="20"></a>  <span class="at">ylab =</span> <span class="st">"Probability"</span></span>
+<span id="cb2-21"><a aria-label="21"></a>)</span>
+<span id="cb2-22"><a aria-label="22"></a><span class="fu">legend</span>(</span>
+<span id="cb2-23"><a aria-label="23"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb2-24"><a aria-label="24"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb2-25"><a aria-label="25"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-26"><a aria-label="26"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-27"><a aria-label="27"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb2-28"><a aria-label="28"></a>  <span class="at">border =</span> <span class="cn">NA</span>,</span>
+<span id="cb2-29"><a aria-label="29"></a>  <span class="at">fill =</span> bar_colors,</span>
+<span id="cb2-30"><a aria-label="30"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"maximum entropy die"</span>, <span class="st">"other die"</span>)</span>
+<span id="cb2-31"><a aria-label="31"></a>)</span>
+<span id="cb2-32"><a aria-label="32"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-maximum-entropy-die" class="quarto-float quarto-figure quarto-figure-center" alt="Bar chart of the probabilities of the six faces for two dice with mean 4.5. For the first die, the bars rise steadily from about 0.05 for face 1 to about 0.35 for face 6. For the other die, the bars for faces 1 to 5 are all at 0.1 and the bar for face 6 is at 0.5.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-maximum-entropy-die-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">Probabilities</a> of the six faces for two dice with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> <span class="math inline">\(4.5\)</span>.
@@ -608,52 +608,52 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 \approx 72 + 199 = 271.
 \tag{16}\]</span></span></p>
 <p>So one number, the fraction of throws that show <span class="math inline">\(3\)</span> or <span class="math inline">\(4\)</span>, accounts for <span class="math inline">\(199\)</span> of the <span class="math inline">\(271\)</span>. The second defect corresponds to the face value, <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span>. The same calculation with this <span class="math inline">\(T\)</span> accounts for only <span class="math inline">\(66\)</span> of the <span class="math inline">\(271\)</span>. Together, the two <a href="https://morrison-lab.github.io/sds/sufficiency.html#def-statistic">statistics</a> account for about <span class="math inline">\(262\)</span> <span class="citation" data-cites="rau2011inferring">(<a href="#/references" role="doc-biblioref" onclick="">Rau 2011</a>, table II)</span>. <a href="#/fig-wolf-die" class="quarto-xref">Figure&nbsp;3</a> shows how far the observed fractions and the models are from a fair die.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># Wolf's die: observed fractions and two maximum entropy models</span></span>
-<span id="cb5-2"><a aria-label="2"></a>faces <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span></span>
-<span id="cb5-3"><a aria-label="3"></a>throws <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3246</span>, <span class="dv">3449</span>, <span class="dv">2897</span>, <span class="dv">2841</span>, <span class="dv">3635</span>, <span class="dv">3932</span>)</span>
-<span id="cb5-4"><a aria-label="4"></a>observed <span class="ot">&lt;-</span> throws <span class="sc">/</span> <span class="fu">sum</span>(throws)</span>
-<span id="cb5-5"><a aria-label="5"></a>fit_family <span class="ot">&lt;-</span> <span class="cf">function</span>(statistic) {</span>
-<span id="cb5-6"><a aria-label="6"></a>  mean_gap <span class="ot">&lt;-</span> <span class="cf">function</span>(natural_parameter) {</span>
-<span id="cb5-7"><a aria-label="7"></a>    weights <span class="ot">&lt;-</span> <span class="fu">exp</span>(natural_parameter <span class="sc">*</span> statistic)</span>
-<span id="cb5-8"><a aria-label="8"></a>    <span class="fu">sum</span>(statistic <span class="sc">*</span> weights) <span class="sc">/</span> <span class="fu">sum</span>(weights) <span class="sc">-</span> <span class="fu">sum</span>(statistic <span class="sc">*</span> observed)</span>
-<span id="cb5-9"><a aria-label="9"></a>  }</span>
-<span id="cb5-10"><a aria-label="10"></a>  fitted_parameter <span class="ot">&lt;-</span> <span class="fu">uniroot</span>(mean_gap, <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">5</span>), <span class="at">tol =</span> <span class="fl">1e-10</span>)<span class="sc">$</span>root</span>
-<span id="cb5-11"><a aria-label="11"></a>  weights <span class="ot">&lt;-</span> <span class="fu">exp</span>(fitted_parameter <span class="sc">*</span> statistic)</span>
-<span id="cb5-12"><a aria-label="12"></a>  weights <span class="sc">/</span> <span class="fu">sum</span>(weights)</span>
-<span id="cb5-13"><a aria-label="13"></a>}</span>
-<span id="cb5-14"><a aria-label="14"></a>models <span class="ot">&lt;-</span> <span class="fu">cbind</span>(</span>
-<span id="cb5-15"><a aria-label="15"></a>  observed,</span>
-<span id="cb5-16"><a aria-label="16"></a>  <span class="fu">fit_family</span>(<span class="fu">as.numeric</span>(faces <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>))),</span>
-<span id="cb5-17"><a aria-label="17"></a>  <span class="fu">fit_family</span>(faces)</span>
-<span id="cb5-18"><a aria-label="18"></a>)</span>
-<span id="cb5-19"><a aria-label="19"></a>point_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
-<span id="cb5-20"><a aria-label="20"></a>point_shapes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="dv">0</span>, <span class="dv">2</span>)</span>
-<span id="cb5-21"><a aria-label="21"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb5-22"><a aria-label="22"></a><span class="fu">matplot</span>(</span>
-<span id="cb5-23"><a aria-label="23"></a>  <span class="at">x =</span> faces,</span>
-<span id="cb5-24"><a aria-label="24"></a>  <span class="at">y =</span> models <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span>,</span>
-<span id="cb5-25"><a aria-label="25"></a>  <span class="at">type =</span> <span class="st">"p"</span>,</span>
-<span id="cb5-26"><a aria-label="26"></a>  <span class="at">pch =</span> point_shapes,</span>
-<span id="cb5-27"><a aria-label="27"></a>  <span class="at">col =</span> point_colors,</span>
-<span id="cb5-28"><a aria-label="28"></a>  <span class="at">cex =</span> <span class="fl">1.5</span>,</span>
-<span id="cb5-29"><a aria-label="29"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb5-30"><a aria-label="30"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.035</span>, <span class="fl">0.035</span>),</span>
-<span id="cb5-31"><a aria-label="31"></a>  <span class="at">xlab =</span> <span class="st">"Face"</span>,</span>
-<span id="cb5-32"><a aria-label="32"></a>  <span class="at">ylab =</span> <span class="st">"Probability minus 1/6"</span></span>
-<span id="cb5-33"><a aria-label="33"></a>)</span>
-<span id="cb5-34"><a aria-label="34"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">3</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
-<span id="cb5-35"><a aria-label="35"></a><span class="fu">legend</span>(</span>
-<span id="cb5-36"><a aria-label="36"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb5-37"><a aria-label="37"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb5-38"><a aria-label="38"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-39"><a aria-label="39"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-40"><a aria-label="40"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb5-41"><a aria-label="41"></a>  <span class="at">pch =</span> <span class="fu">c</span>(point_shapes, <span class="cn">NA</span>),</span>
-<span id="cb5-42"><a aria-label="42"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="dv">3</span>),</span>
-<span id="cb5-43"><a aria-label="43"></a>  <span class="at">col =</span> <span class="fu">c</span>(point_colors, <span class="st">"black"</span>),</span>
-<span id="cb5-44"><a aria-label="44"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"observed"</span>, <span class="st">"faces 3 and 4"</span>, <span class="st">"face value"</span>, <span class="st">"fair die"</span>)</span>
-<span id="cb5-45"><a aria-label="45"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># Wolf's die: observed fractions and two maximum entropy models</span></span>
+<span id="cb3-2"><a aria-label="2"></a>faces <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span></span>
+<span id="cb3-3"><a aria-label="3"></a>throws <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3246</span>, <span class="dv">3449</span>, <span class="dv">2897</span>, <span class="dv">2841</span>, <span class="dv">3635</span>, <span class="dv">3932</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a>observed <span class="ot">&lt;-</span> throws <span class="sc">/</span> <span class="fu">sum</span>(throws)</span>
+<span id="cb3-5"><a aria-label="5"></a>fit_family <span class="ot">&lt;-</span> <span class="cf">function</span>(statistic) {</span>
+<span id="cb3-6"><a aria-label="6"></a>  mean_gap <span class="ot">&lt;-</span> <span class="cf">function</span>(natural_parameter) {</span>
+<span id="cb3-7"><a aria-label="7"></a>    weights <span class="ot">&lt;-</span> <span class="fu">exp</span>(natural_parameter <span class="sc">*</span> statistic)</span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="fu">sum</span>(statistic <span class="sc">*</span> weights) <span class="sc">/</span> <span class="fu">sum</span>(weights) <span class="sc">-</span> <span class="fu">sum</span>(statistic <span class="sc">*</span> observed)</span>
+<span id="cb3-9"><a aria-label="9"></a>  }</span>
+<span id="cb3-10"><a aria-label="10"></a>  fitted_parameter <span class="ot">&lt;-</span> <span class="fu">uniroot</span>(mean_gap, <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">5</span>), <span class="at">tol =</span> <span class="fl">1e-10</span>)<span class="sc">$</span>root</span>
+<span id="cb3-11"><a aria-label="11"></a>  weights <span class="ot">&lt;-</span> <span class="fu">exp</span>(fitted_parameter <span class="sc">*</span> statistic)</span>
+<span id="cb3-12"><a aria-label="12"></a>  weights <span class="sc">/</span> <span class="fu">sum</span>(weights)</span>
+<span id="cb3-13"><a aria-label="13"></a>}</span>
+<span id="cb3-14"><a aria-label="14"></a>models <span class="ot">&lt;-</span> <span class="fu">cbind</span>(</span>
+<span id="cb3-15"><a aria-label="15"></a>  observed,</span>
+<span id="cb3-16"><a aria-label="16"></a>  <span class="fu">fit_family</span>(<span class="fu">as.numeric</span>(faces <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>))),</span>
+<span id="cb3-17"><a aria-label="17"></a>  <span class="fu">fit_family</span>(faces)</span>
+<span id="cb3-18"><a aria-label="18"></a>)</span>
+<span id="cb3-19"><a aria-label="19"></a>point_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb3-20"><a aria-label="20"></a>point_shapes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="dv">0</span>, <span class="dv">2</span>)</span>
+<span id="cb3-21"><a aria-label="21"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb3-22"><a aria-label="22"></a><span class="fu">matplot</span>(</span>
+<span id="cb3-23"><a aria-label="23"></a>  <span class="at">x =</span> faces,</span>
+<span id="cb3-24"><a aria-label="24"></a>  <span class="at">y =</span> models <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span>,</span>
+<span id="cb3-25"><a aria-label="25"></a>  <span class="at">type =</span> <span class="st">"p"</span>,</span>
+<span id="cb3-26"><a aria-label="26"></a>  <span class="at">pch =</span> point_shapes,</span>
+<span id="cb3-27"><a aria-label="27"></a>  <span class="at">col =</span> point_colors,</span>
+<span id="cb3-28"><a aria-label="28"></a>  <span class="at">cex =</span> <span class="fl">1.5</span>,</span>
+<span id="cb3-29"><a aria-label="29"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb3-30"><a aria-label="30"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.035</span>, <span class="fl">0.035</span>),</span>
+<span id="cb3-31"><a aria-label="31"></a>  <span class="at">xlab =</span> <span class="st">"Face"</span>,</span>
+<span id="cb3-32"><a aria-label="32"></a>  <span class="at">ylab =</span> <span class="st">"Probability minus 1/6"</span></span>
+<span id="cb3-33"><a aria-label="33"></a>)</span>
+<span id="cb3-34"><a aria-label="34"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">3</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb3-35"><a aria-label="35"></a><span class="fu">legend</span>(</span>
+<span id="cb3-36"><a aria-label="36"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb3-37"><a aria-label="37"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb3-38"><a aria-label="38"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-39"><a aria-label="39"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-40"><a aria-label="40"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-41"><a aria-label="41"></a>  <span class="at">pch =</span> <span class="fu">c</span>(point_shapes, <span class="cn">NA</span>),</span>
+<span id="cb3-42"><a aria-label="42"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="dv">3</span>),</span>
+<span id="cb3-43"><a aria-label="43"></a>  <span class="at">col =</span> <span class="fu">c</span>(point_colors, <span class="st">"black"</span>),</span>
+<span id="cb3-44"><a aria-label="44"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"observed"</span>, <span class="st">"faces 3 and 4"</span>, <span class="st">"face value"</span>, <span class="st">"fair die"</span>)</span>
+<span id="cb3-45"><a aria-label="45"></a>)</span>
+<span id="cb3-46"><a aria-label="46"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-wolf-die" class="quarto-float quarto-figure quarto-figure-center" alt="Probability of each face minus one sixth, against the face, from 1 to 6. Black dots for the observed fractions are at about -0.004, 0.006, -0.022, -0.025, 0.015, and 0.030. Blue boxes, for the model of faces 3 and 4, are at about 0.012 for faces 1, 2, 5, and 6 and at about -0.023 for faces 3 and 4. Orange triangles, for the model of the face value, rise steadily from about -0.014 to 0.014. A dotted horizontal line for the fair die is at 0.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wolf-die-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Difference from a fair die, for the observed fractions of <span class="math inline">\(20{,}000\)</span> throws of Wolf’s die and for the <a href="#/def-maximum-entropy-distribution">maximum entropy distributions</a> of two choices of <span class="math inline">\(T\)</span>.
@@ -767,39 +767,39 @@ Figure&nbsp;3: Difference from a fair die, for the observed fractions of <span c
 <li>
 <span class="math inline">\(\tfrac{1}{2} {\ln\mathopen{}\left(2 \pi\text{e}\right)\mathclose{}} \approx 1.419\)</span> nats for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian distribution</a>, the largest possible by <a href="#/thm-normal-maximum-entropy" class="quarto-xref">Theorem&nbsp;2</a>.</li>
 </ul>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># three densities with mean 0 and variance 1</span></span>
-<span id="cb7-2"><a aria-label="2"></a>values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">2001</span>)</span>
-<span id="cb7-3"><a aria-label="3"></a>densities <span class="ot">&lt;-</span> <span class="fu">cbind</span>(</span>
-<span id="cb7-4"><a aria-label="4"></a>  <span class="fu">dnorm</span>(values),</span>
-<span id="cb7-5"><a aria-label="5"></a>  <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">sqrt</span>(<span class="dv">2</span>) <span class="sc">*</span> <span class="fu">abs</span>(values)) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">2</span>),</span>
-<span id="cb7-6"><a aria-label="6"></a>  <span class="fu">dunif</span>(values, <span class="at">min =</span> <span class="sc">-</span><span class="fu">sqrt</span>(<span class="dv">3</span>), <span class="at">max =</span> <span class="fu">sqrt</span>(<span class="dv">3</span>))</span>
-<span id="cb7-7"><a aria-label="7"></a>)</span>
-<span id="cb7-8"><a aria-label="8"></a>curve_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>)</span>
-<span id="cb7-9"><a aria-label="9"></a>curve_types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
-<span id="cb7-10"><a aria-label="10"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb7-11"><a aria-label="11"></a><span class="fu">matplot</span>(</span>
-<span id="cb7-12"><a aria-label="12"></a>  <span class="at">x =</span> values,</span>
-<span id="cb7-13"><a aria-label="13"></a>  <span class="at">y =</span> densities,</span>
-<span id="cb7-14"><a aria-label="14"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
-<span id="cb7-15"><a aria-label="15"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb7-16"><a aria-label="16"></a>  <span class="at">lty =</span> curve_types,</span>
-<span id="cb7-17"><a aria-label="17"></a>  <span class="at">col =</span> curve_colors,</span>
-<span id="cb7-18"><a aria-label="18"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.75</span>),</span>
-<span id="cb7-19"><a aria-label="19"></a>  <span class="at">xlab =</span> <span class="st">"Value"</span>,</span>
-<span id="cb7-20"><a aria-label="20"></a>  <span class="at">ylab =</span> <span class="st">"Density"</span></span>
-<span id="cb7-21"><a aria-label="21"></a>)</span>
-<span id="cb7-22"><a aria-label="22"></a><span class="fu">legend</span>(</span>
-<span id="cb7-23"><a aria-label="23"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb7-24"><a aria-label="24"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb7-25"><a aria-label="25"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-26"><a aria-label="26"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-27"><a aria-label="27"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb7-28"><a aria-label="28"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb7-29"><a aria-label="29"></a>  <span class="at">lty =</span> curve_types,</span>
-<span id="cb7-30"><a aria-label="30"></a>  <span class="at">col =</span> curve_colors,</span>
-<span id="cb7-31"><a aria-label="31"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Gaussian"</span>, <span class="st">"Laplace"</span>, <span class="st">"uniform"</span>)</span>
-<span id="cb7-32"><a aria-label="32"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># three densities with mean 0 and variance 1</span></span>
+<span id="cb4-2"><a aria-label="2"></a>values <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">2001</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>densities <span class="ot">&lt;-</span> <span class="fu">cbind</span>(</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="fu">dnorm</span>(values),</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">sqrt</span>(<span class="dv">2</span>) <span class="sc">*</span> <span class="fu">abs</span>(values)) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">2</span>),</span>
+<span id="cb4-6"><a aria-label="6"></a>  <span class="fu">dunif</span>(values, <span class="at">min =</span> <span class="sc">-</span><span class="fu">sqrt</span>(<span class="dv">3</span>), <span class="at">max =</span> <span class="fu">sqrt</span>(<span class="dv">3</span>))</span>
+<span id="cb4-7"><a aria-label="7"></a>)</span>
+<span id="cb4-8"><a aria-label="8"></a>curve_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>)</span>
+<span id="cb4-9"><a aria-label="9"></a>curve_types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb4-10"><a aria-label="10"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb4-11"><a aria-label="11"></a><span class="fu">matplot</span>(</span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="at">x =</span> values,</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="at">y =</span> densities,</span>
+<span id="cb4-14"><a aria-label="14"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb4-15"><a aria-label="15"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-16"><a aria-label="16"></a>  <span class="at">lty =</span> curve_types,</span>
+<span id="cb4-17"><a aria-label="17"></a>  <span class="at">col =</span> curve_colors,</span>
+<span id="cb4-18"><a aria-label="18"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.75</span>),</span>
+<span id="cb4-19"><a aria-label="19"></a>  <span class="at">xlab =</span> <span class="st">"Value"</span>,</span>
+<span id="cb4-20"><a aria-label="20"></a>  <span class="at">ylab =</span> <span class="st">"Density"</span></span>
+<span id="cb4-21"><a aria-label="21"></a>)</span>
+<span id="cb4-22"><a aria-label="22"></a><span class="fu">legend</span>(</span>
+<span id="cb4-23"><a aria-label="23"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb4-24"><a aria-label="24"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb4-25"><a aria-label="25"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-26"><a aria-label="26"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-27"><a aria-label="27"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-28"><a aria-label="28"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-29"><a aria-label="29"></a>  <span class="at">lty =</span> curve_types,</span>
+<span id="cb4-30"><a aria-label="30"></a>  <span class="at">col =</span> curve_colors,</span>
+<span id="cb4-31"><a aria-label="31"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Gaussian"</span>, <span class="st">"Laplace"</span>, <span class="st">"uniform"</span>)</span>
+<span id="cb4-32"><a aria-label="32"></a>)</span>
+<span id="cb4-33"><a aria-label="33"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-normal-maximum-entropy" class="quarto-float quarto-figure quarto-figure-center" alt="Three densities against the value, from minus 4 to 4, all symmetric about 0. A solid curve has the shape of a bell, with greatest height about 0.40. A dashed Laplace curve has a sharp peak at about 0.71 and is highest far from 0. A dotted uniform curve is at about 0.29 between minus 1.73 and 1.73 and at zero elsewhere.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-normal-maximum-entropy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">Densities</a> of three <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> <span class="math inline">\(0\)</span> and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <span class="math inline">\(1\)</span>.

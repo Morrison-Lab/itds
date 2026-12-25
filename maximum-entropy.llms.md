@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:07:20 (PST)
+Last modified: 2026-12-24 18:31:13 (PST)
 
 Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic), and we want a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that assumes nothing else. One choice is the distribution with the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) among all those with that mean. Unless the mean is the least or the greatest possible value, this distribution is a member of an [exponential family](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family). When the mean is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in this [family](#def-statistic-family) picks the same distribution. Both facts follow from [one equation](#thm-divergence-decomposition) for the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 
@@ -130,11 +130,6 @@ Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectat
 >   ylab = "Mean of the die"
 > )
 > abline(h = 4.5, lwd = 2, lty = 2, col = "#D55E00")
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -251,11 +246,6 @@ Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectat
 >   fill = bar_colors,
 >   legend = c("maximum entropy die", "other die")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -352,11 +342,6 @@ Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectat
 >   col = c(point_colors, "black"),
 >   legend = c("observed", "faces 3 and 4", "face value", "fair die")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
@@ -505,11 +490,6 @@ Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectat
 >   col = curve_colors,
 >   legend = c("Gaussian", "Laplace", "uniform")
 > )
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >

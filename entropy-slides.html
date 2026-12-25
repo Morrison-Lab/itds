@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 18:07:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 18:31:13 (PST)</p>
 </section><section class="slide level2"><p>This page builds on the definitions of <a href="https://morrison-lab.github.io/pds/entropy.html#sec-entropy">entropy, cross-entropy and Kullback–Leibler divergence</a> in <em><a href="https://morrison-lab.github.io/pds/">Probability for Data Science</a></em>.</p>
 </section><section id="sec-surprisal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Surprisal</h2>
@@ -458,8 +458,8 @@
 <span id="cb3-31"><a aria-label="31"></a>  <span class="at">lwd =</span> <span class="fl">2.5</span>,</span>
 <span id="cb3-32"><a aria-label="32"></a>  <span class="at">col =</span> base_colors,</span>
 <span id="cb3-33"><a aria-label="33"></a>  <span class="at">legend =</span> <span class="fu">paste</span>(<span class="st">"base"</span>, bases)</span>
-<span id="cb3-34"><a aria-label="34"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-34"><a aria-label="34"></a>)</span>
+<span id="cb3-35"><a aria-label="35"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surprisal-one-unit" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surprisal-one-unit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">Surprisal</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">value</a> for three bases, with a dot where each curve reaches <span class="math inline">\(1\)</span>.
@@ -486,11 +486,11 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/entropy.html#def-surp
 </section><section class="slide level2"><div id="exm-surprisal-rarity-four" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Surprisal and rarity of a value with probability one quarter)</strong></span> Take a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">value</a> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1/4\)</span>:</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>p_four <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span></span>
-<span id="cb5-2"><a aria-label="2"></a>rarity_four <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> p_four</span>
-<span id="cb5-3"><a aria-label="3"></a>surprisal_four <span class="ot">&lt;-</span> <span class="fu">log2</span>(rarity_four)</span>
-<span id="cb5-4"><a aria-label="4"></a>surprisal_four</span>
-<span id="cb5-5"><a aria-label="5"></a><span class="co">#&gt; [1] 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>p_four <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span></span>
+<span id="cb4-2"><a aria-label="2"></a>rarity_four <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> p_four</span>
+<span id="cb4-3"><a aria-label="3"></a>surprisal_four <span class="ot">&lt;-</span> <span class="fu">log2</span>(rarity_four)</span>
+<span id="cb4-4"><a aria-label="4"></a>surprisal_four</span>
+<span id="cb4-5"><a aria-label="5"></a><span class="co">#&gt; [1] 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>It has <a href="#/def-rarity">rarity</a> <span class="math inline">\(4\)</span> by definition. By <a href="#/thm-surprisal-log-rarity" class="quarto-xref">Theorem&nbsp;1</a>, its <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> is the base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of that rarity, <span class="math inline">\(2\)</span> <a href="#/def-bit">bits</a>.</p>
@@ -549,11 +549,11 @@ k
 <!-- no-figure: the example reports a handful of numbers, with nothing to plot -->
 <p>A coin lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.2\)</span>. The chunk computes the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of heads in two ways: as <span class="math inline">\(-\log_2 0.2\)</span>, and as <span class="math inline">\(\log_{1/2} 0.2\)</span>.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>p_heads <span class="ot">&lt;-</span> <span class="fl">0.2</span></span>
-<span id="cb6-2"><a aria-label="2"></a>from_base_two <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log</span>(<span class="at">x =</span> p_heads, <span class="at">base =</span> <span class="dv">2</span>)</span>
-<span id="cb6-3"><a aria-label="3"></a>from_base_half <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="at">x =</span> p_heads, <span class="at">base =</span> <span class="fl">0.5</span>)</span>
-<span id="cb6-4"><a aria-label="4"></a><span class="fu">c</span>(from_base_two, from_base_half)</span>
-<span id="cb6-5"><a aria-label="5"></a><span class="co">#&gt; [1] 2.321928 2.321928</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>p_heads <span class="ot">&lt;-</span> <span class="fl">0.2</span></span>
+<span id="cb5-2"><a aria-label="2"></a>from_base_two <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log</span>(<span class="at">x =</span> p_heads, <span class="at">base =</span> <span class="dv">2</span>)</span>
+<span id="cb5-3"><a aria-label="3"></a>from_base_half <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="at">x =</span> p_heads, <span class="at">base =</span> <span class="fl">0.5</span>)</span>
+<span id="cb5-4"><a aria-label="4"></a><span class="fu">c</span>(from_base_two, from_base_half)</span>
+<span id="cb5-5"><a aria-label="5"></a><span class="co">#&gt; [1] 2.321928 2.321928</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Both give <span class="math inline">\(2.322\)</span> <a href="#/def-bit">bits</a> (<a href="#/thm-surprisal-log-half" class="quarto-xref">Theorem&nbsp;2</a>). Halving <span class="math inline">\(1\)</span> that many times gives <span class="math inline">\(0.5^{2.322} = 0.2\)</span>, the probability of heads.</p>
@@ -728,15 +728,15 @@ k
 <!-- no-figure: the example is a single number -->
 <p>Let <span class="math inline">\(X\)</span> be the roll of the loaded die from <a href="#/exm-rarity-die" class="quarto-xref">Example&nbsp;1</a>, where a six has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1/2\)</span> and each other face has probability <span class="math inline">\(1/10\)</span>. The chunk computes the <a href="#/def-perplexity">perplexity</a> from the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> in <a href="#/def-bit">bits</a>, and then from the <a href="#/def-rarity">rarities</a> by <a href="#/thm-perplexity-geometric-mean" class="quarto-xref">Theorem&nbsp;4</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>p_other_faces <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>, <span class="dv">5</span>)</span>
-<span id="cb7-2"><a aria-label="2"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>, p_other_faces)</span>
-<span id="cb7-3"><a aria-label="3"></a>surprisal <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(p)</span>
-<span id="cb7-4"><a aria-label="4"></a>entropy <span class="ot">&lt;-</span> <span class="fu">sum</span>(p <span class="sc">*</span> surprisal)</span>
-<span id="cb7-5"><a aria-label="5"></a>perplexity_from_entropy <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">^</span>entropy</span>
-<span id="cb7-6"><a aria-label="6"></a>rarity <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> p</span>
-<span id="cb7-7"><a aria-label="7"></a>perplexity_from_rarities <span class="ot">&lt;-</span> <span class="fu">prod</span>(rarity<span class="sc">^</span>p)</span>
-<span id="cb7-8"><a aria-label="8"></a><span class="fu">c</span>(perplexity_from_entropy, perplexity_from_rarities)</span>
-<span id="cb7-9"><a aria-label="9"></a><span class="co">#&gt; [1] 4.472136 4.472136</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>p_other_faces <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>, <span class="dv">5</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>, p_other_faces)</span>
+<span id="cb6-3"><a aria-label="3"></a>surprisal <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(p)</span>
+<span id="cb6-4"><a aria-label="4"></a>entropy <span class="ot">&lt;-</span> <span class="fu">sum</span>(p <span class="sc">*</span> surprisal)</span>
+<span id="cb6-5"><a aria-label="5"></a>perplexity_from_entropy <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">^</span>entropy</span>
+<span id="cb6-6"><a aria-label="6"></a>rarity <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> p</span>
+<span id="cb6-7"><a aria-label="7"></a>perplexity_from_rarities <span class="ot">&lt;-</span> <span class="fu">prod</span>(rarity<span class="sc">^</span>p)</span>
+<span id="cb6-8"><a aria-label="8"></a><span class="fu">c</span>(perplexity_from_entropy, perplexity_from_rarities)</span>
+<span id="cb6-9"><a aria-label="9"></a><span class="co">#&gt; [1] 4.472136 4.472136</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Both routes give a perplexity of about <span class="math inline">\(4.47\)</span>. The loaded die has the same entropy as a fair die with about that many faces, fewer than the <span class="math inline">\(6\)</span> faces it has.</p>
@@ -802,17 +802,17 @@ k
 <!-- no-figure: the example is three numbers -->
 <p>Let <span class="math inline">\(X\)</span> take three values with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(1/2\)</span>, <span class="math inline">\(1/4\)</span> and <span class="math inline">\(1/4\)</span>. The code below computes the expected <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, the <a href="#/def-renyi-entropy">collision entropy</a> and the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, with base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>)</span>
-<span id="cb8-2"><a aria-label="2"></a>expected_prob <span class="ot">&lt;-</span> <span class="fu">sum</span>(p<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb8-3"><a aria-label="3"></a>collision_entropy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(expected_prob)</span>
-<span id="cb8-4"><a aria-label="4"></a>shannon_entropy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">sum</span>(p <span class="sc">*</span> <span class="fu">log2</span>(p))</span>
-<span id="cb8-5"><a aria-label="5"></a><span class="fu">c</span>(</span>
-<span id="cb8-6"><a aria-label="6"></a>  <span class="at">expected_prob =</span> expected_prob,</span>
-<span id="cb8-7"><a aria-label="7"></a>  <span class="at">collision_entropy =</span> collision_entropy,</span>
-<span id="cb8-8"><a aria-label="8"></a>  <span class="at">shannon_entropy =</span> shannon_entropy</span>
-<span id="cb8-9"><a aria-label="9"></a>)</span>
-<span id="cb8-10"><a aria-label="10"></a><span class="co">#&gt;     expected_prob collision_entropy   shannon_entropy </span></span>
-<span id="cb8-11"><a aria-label="11"></a><span class="co">#&gt;          0.375000          1.415037          1.500000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>expected_prob <span class="ot">&lt;-</span> <span class="fu">sum</span>(p<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a>collision_entropy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(expected_prob)</span>
+<span id="cb7-4"><a aria-label="4"></a>shannon_entropy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">sum</span>(p <span class="sc">*</span> <span class="fu">log2</span>(p))</span>
+<span id="cb7-5"><a aria-label="5"></a><span class="fu">c</span>(</span>
+<span id="cb7-6"><a aria-label="6"></a>  <span class="at">expected_prob =</span> expected_prob,</span>
+<span id="cb7-7"><a aria-label="7"></a>  <span class="at">collision_entropy =</span> collision_entropy,</span>
+<span id="cb7-8"><a aria-label="8"></a>  <span class="at">shannon_entropy =</span> shannon_entropy</span>
+<span id="cb7-9"><a aria-label="9"></a>)</span>
+<span id="cb7-10"><a aria-label="10"></a><span class="co">#&gt;     expected_prob collision_entropy   shannon_entropy </span></span>
+<span id="cb7-11"><a aria-label="11"></a><span class="co">#&gt;          0.375000          1.415037          1.500000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>By <a href="#/thm-expected-probability-collision" class="quarto-xref">Theorem&nbsp;5</a>, the expected probability <span class="math inline">\({\mathbb{E}\mathopen{}\left[{\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} = 0.375\)</span> is the <a href="#/def-collision-probability">collision probability</a>. The collision entropy is <span class="math inline">\({\mathbb{H}_{2}\mathopen{}\left(X\right)\mathclose{}} = 1.415\)</span> <a href="#/def-bit">bits</a>. The entropy is <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 1.5\)</span> bits. As <a href="#/thm-collision-entropy-at-most-entropy" class="quarto-xref">Theorem&nbsp;6</a> states, <span class="math inline">\({\mathbb{H}_{2}\mathopen{}\left(X\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span>, and the two differ because the three values are not equally likely.</p>
@@ -852,12 +852,12 @@ k
 <!-- no-figure: the example reports a handful of numbers, with nothing to plot -->
 <p>Let <span class="math inline">\(X\)</span> be a fair coin toss, coded <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>. Let <span class="math inline">\(Y\)</span> be a noisy copy of <span class="math inline">\(X\)</span>: it equals <span class="math inline">\(X\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.8\)</span> and the other value with probability <span class="math inline">\(0.2\)</span>. Take the pair of values <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 1\)</span>. The joint <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> is <span class="math inline">\(\mathbb{P}(X=0, Y=1) = 0.1\)</span>, the probability of <span class="math inline">\(X=0\)</span> is <span class="math inline">\(0.5\)</span>, and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob">conditional probability</a> is <span class="math inline">\(\mathbb{P}(Y=1 \mid X=0) = 0.2\)</span>. The chunk computes the three <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisals</a>, in <a href="#/def-bit">bits</a>.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>s_xy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.1</span>)</span>
-<span id="cb9-2"><a aria-label="2"></a>s_x <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.5</span>)</span>
-<span id="cb9-3"><a aria-label="3"></a>s_y_given_x <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.2</span>)</span>
-<span id="cb9-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">s_xy =</span> s_xy, <span class="at">s_x =</span> s_x, <span class="at">s_y_given_x =</span> s_y_given_x)</span>
-<span id="cb9-5"><a aria-label="5"></a><span class="co">#&gt;        s_xy         s_x s_y_given_x </span></span>
-<span id="cb9-6"><a aria-label="6"></a><span class="co">#&gt;    3.321928    1.000000    2.321928</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>s_xy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.1</span>)</span>
+<span id="cb8-2"><a aria-label="2"></a>s_x <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.5</span>)</span>
+<span id="cb8-3"><a aria-label="3"></a>s_y_given_x <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.2</span>)</span>
+<span id="cb8-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">s_xy =</span> s_xy, <span class="at">s_x =</span> s_x, <span class="at">s_y_given_x =</span> s_y_given_x)</span>
+<span id="cb8-5"><a aria-label="5"></a><span class="co">#&gt;        s_xy         s_x s_y_given_x </span></span>
+<span id="cb8-6"><a aria-label="6"></a><span class="co">#&gt;    3.321928    1.000000    2.321928</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The <a href="#/def-joint-surprisal">joint surprisal</a> is <span class="math inline">\({\mathbb{s}\mathopen{}\left(0, 1\right)\mathclose{}} = 3.322\)</span> bits, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of <span class="math inline">\(x = 0\)</span> alone is <span class="math inline">\({\mathbb{s}\mathopen{}\left(0\right)\mathclose{}} = 1\)</span> <a href="#/def-bit">bit</a>, and the <a href="#/def-conditional-surprisal">conditional surprisal</a> is <span class="math inline">\({\mathbb{s}\mathopen{}\left(1 \mid 0\right)\mathclose{}} = 2.322\)</span> bits.</p>
@@ -897,12 +897,12 @@ k
 <!-- no-figure: the example reports a handful of numbers, with nothing to plot -->
 <p>For the pair of values in <a href="#/exm-joint-conditional-surprisal" class="quarto-xref">Example&nbsp;11</a>, the chunk recomputes the three <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisals</a> in <a href="#/def-bit">bits</a>.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>s_xy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.1</span>)</span>
-<span id="cb10-2"><a aria-label="2"></a>s_x <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.5</span>)</span>
-<span id="cb10-3"><a aria-label="3"></a>s_y_given_x <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.2</span>)</span>
-<span id="cb10-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">sum =</span> s_x <span class="sc">+</span> s_y_given_x, <span class="at">joint =</span> s_xy)</span>
-<span id="cb10-5"><a aria-label="5"></a><span class="co">#&gt;      sum    joint </span></span>
-<span id="cb10-6"><a aria-label="6"></a><span class="co">#&gt; 3.321928 3.321928</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>s_xy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.1</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>s_x <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.5</span>)</span>
+<span id="cb9-3"><a aria-label="3"></a>s_y_given_x <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.2</span>)</span>
+<span id="cb9-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">sum =</span> s_x <span class="sc">+</span> s_y_given_x, <span class="at">joint =</span> s_xy)</span>
+<span id="cb9-5"><a aria-label="5"></a><span class="co">#&gt;      sum    joint </span></span>
+<span id="cb9-6"><a aria-label="6"></a><span class="co">#&gt; 3.321928 3.321928</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of <span class="math inline">\(x = 0\)</span> plus the <a href="#/def-conditional-surprisal">conditional surprisal</a> of <span class="math inline">\(y = 1\)</span> given <span class="math inline">\(x = 0\)</span> is <span class="math inline">\(3.322\)</span> <a href="#/def-bit">bits</a>. This sum is the <a href="#/def-joint-surprisal">joint surprisal</a> <span class="math inline">\({\mathbb{s}\mathopen{}\left(0, 1\right)\mathclose{}} = 3.322\)</span> bits (<a href="#/thm-surprisal-chain-rule" class="quarto-xref">Theorem&nbsp;7</a>). Subtracting <span class="math inline">\({\mathbb{s}\mathopen{}\left(0\right)\mathclose{}} = 1\)</span> <a href="#/def-bit">bit</a> from the joint surprisal recovers <span class="math inline">\({\mathbb{s}\mathopen{}\left(1 \mid 0\right)\mathclose{}} = 2.322\)</span> bits (<a href="#/cor-conditional-surprisal-difference" class="quarto-xref">Corollary&nbsp;2</a>).</p>
@@ -921,12 +921,12 @@ k
 <!-- no-figure: the example reports a handful of numbers, with nothing to plot -->
 <p>For the pair of values in <a href="#/exm-joint-conditional-surprisal" class="quarto-xref">Example&nbsp;11</a>, <span class="math inline">\(\mathbb{P}(X=0, Y=1) = 0.1\)</span>, <span class="math inline">\(\mathbb{P}(Y=1) = 0.5\)</span> and <span class="math inline">\(\mathbb{P}(X=0 \mid Y=1) = 0.2\)</span>. The chunk computes the three <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisals</a> in <a href="#/def-bit">bits</a>.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>s_xy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.1</span>)</span>
-<span id="cb11-2"><a aria-label="2"></a>s_y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.5</span>)</span>
-<span id="cb11-3"><a aria-label="3"></a>s_x_given_y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.2</span>)</span>
-<span id="cb11-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">sum =</span> s_x_given_y <span class="sc">+</span> s_y, <span class="at">joint =</span> s_xy)</span>
-<span id="cb11-5"><a aria-label="5"></a><span class="co">#&gt;      sum    joint </span></span>
-<span id="cb11-6"><a aria-label="6"></a><span class="co">#&gt; 3.321928 3.321928</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>s_xy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.1</span>)</span>
+<span id="cb10-2"><a aria-label="2"></a>s_y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.5</span>)</span>
+<span id="cb10-3"><a aria-label="3"></a>s_x_given_y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(<span class="fl">0.2</span>)</span>
+<span id="cb10-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">sum =</span> s_x_given_y <span class="sc">+</span> s_y, <span class="at">joint =</span> s_xy)</span>
+<span id="cb10-5"><a aria-label="5"></a><span class="co">#&gt;      sum    joint </span></span>
+<span id="cb10-6"><a aria-label="6"></a><span class="co">#&gt; 3.321928 3.321928</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The <a href="#/def-conditional-surprisal">conditional surprisal</a> of <span class="math inline">\(x = 0\)</span> given <span class="math inline">\(y = 1\)</span> plus the <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a> of <span class="math inline">\(y = 1\)</span> is <span class="math inline">\(3.322\)</span> bits. This sum is the <a href="#/def-joint-surprisal">joint surprisal</a> <span class="math inline">\({\mathbb{s}\mathopen{}\left(0, 1\right)\mathclose{}} = 3.322\)</span> bits (<a href="#/lem-surprisal-chain-rule-reversed" class="quarto-xref">Lemma&nbsp;1</a>).</p>
@@ -1038,21 +1038,21 @@ k
 <!-- no-figure: the example reports a handful of numbers, with nothing to plot -->
 <p>Let <span class="math inline">\(X\)</span> be a fair coin toss, coded <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>. Let <span class="math inline">\(Y\)</span> be a noisy copy of <span class="math inline">\(X\)</span>: it equals <span class="math inline">\(X\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.8\)</span> and the other value with probability <span class="math inline">\(0.2\)</span>. The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution">joint distribution</a> gives probability <span class="math inline">\(0.4\)</span> to <span class="math inline">\((0, 0)\)</span> and <span class="math inline">\((1, 1)\)</span>, and <span class="math inline">\(0.1\)</span> to <span class="math inline">\((0, 1)\)</span> and <span class="math inline">\((1, 0)\)</span>. The chunk computes each <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> from its definition, in <a href="#/def-bit">bits</a>.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>entropy <span class="ot">&lt;-</span> <span class="cf">function</span>(p) <span class="sc">-</span><span class="fu">sum</span>(p <span class="sc">*</span> <span class="fu">log2</span>(p))</span>
-<span id="cb12-2"><a aria-label="2"></a>joint <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
-<span id="cb12-3"><a aria-label="3"></a>  <span class="at">data =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.4</span>),</span>
-<span id="cb12-4"><a aria-label="4"></a>  <span class="at">nrow =</span> <span class="dv">2</span>,</span>
-<span id="cb12-5"><a aria-label="5"></a>  <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">y =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>)</span>
-<span id="cb12-6"><a aria-label="6"></a>)</span>
-<span id="cb12-7"><a aria-label="7"></a>p_y <span class="ot">&lt;-</span> <span class="fu">colSums</span>(joint)</span>
-<span id="cb12-8"><a aria-label="8"></a>cond_x_given_y <span class="ot">&lt;-</span> <span class="fu">sweep</span>(<span class="at">x =</span> joint, <span class="at">MARGIN =</span> <span class="dv">2</span>, <span class="at">STATS =</span> p_y, <span class="at">FUN =</span> <span class="st">"/"</span>)</span>
-<span id="cb12-9"><a aria-label="9"></a>h_x_given_y_values <span class="ot">&lt;-</span> <span class="fu">apply</span>(<span class="at">X =</span> cond_x_given_y, <span class="at">MARGIN =</span> <span class="dv">2</span>, <span class="at">FUN =</span> entropy)</span>
-<span id="cb12-10"><a aria-label="10"></a>h_x_given_y <span class="ot">&lt;-</span> <span class="fu">sum</span>(p_y <span class="sc">*</span> h_x_given_y_values)</span>
-<span id="cb12-11"><a aria-label="11"></a>h_xy <span class="ot">&lt;-</span> <span class="fu">entropy</span>(joint)</span>
-<span id="cb12-12"><a aria-label="12"></a>h_y <span class="ot">&lt;-</span> <span class="fu">entropy</span>(p_y)</span>
-<span id="cb12-13"><a aria-label="13"></a><span class="fu">c</span>(<span class="at">h_xy =</span> h_xy, <span class="at">h_x_given_y =</span> h_x_given_y, <span class="at">h_y =</span> h_y)</span>
-<span id="cb12-14"><a aria-label="14"></a><span class="co">#&gt;        h_xy h_x_given_y         h_y </span></span>
-<span id="cb12-15"><a aria-label="15"></a><span class="co">#&gt;   1.7219281   0.7219281   1.0000000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>entropy <span class="ot">&lt;-</span> <span class="cf">function</span>(p) <span class="sc">-</span><span class="fu">sum</span>(p <span class="sc">*</span> <span class="fu">log2</span>(p))</span>
+<span id="cb11-2"><a aria-label="2"></a>joint <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
+<span id="cb11-3"><a aria-label="3"></a>  <span class="at">data =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.4</span>),</span>
+<span id="cb11-4"><a aria-label="4"></a>  <span class="at">nrow =</span> <span class="dv">2</span>,</span>
+<span id="cb11-5"><a aria-label="5"></a>  <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">y =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>)</span>
+<span id="cb11-6"><a aria-label="6"></a>)</span>
+<span id="cb11-7"><a aria-label="7"></a>p_y <span class="ot">&lt;-</span> <span class="fu">colSums</span>(joint)</span>
+<span id="cb11-8"><a aria-label="8"></a>cond_x_given_y <span class="ot">&lt;-</span> <span class="fu">sweep</span>(<span class="at">x =</span> joint, <span class="at">MARGIN =</span> <span class="dv">2</span>, <span class="at">STATS =</span> p_y, <span class="at">FUN =</span> <span class="st">"/"</span>)</span>
+<span id="cb11-9"><a aria-label="9"></a>h_x_given_y_values <span class="ot">&lt;-</span> <span class="fu">apply</span>(<span class="at">X =</span> cond_x_given_y, <span class="at">MARGIN =</span> <span class="dv">2</span>, <span class="at">FUN =</span> entropy)</span>
+<span id="cb11-10"><a aria-label="10"></a>h_x_given_y <span class="ot">&lt;-</span> <span class="fu">sum</span>(p_y <span class="sc">*</span> h_x_given_y_values)</span>
+<span id="cb11-11"><a aria-label="11"></a>h_xy <span class="ot">&lt;-</span> <span class="fu">entropy</span>(joint)</span>
+<span id="cb11-12"><a aria-label="12"></a>h_y <span class="ot">&lt;-</span> <span class="fu">entropy</span>(p_y)</span>
+<span id="cb11-13"><a aria-label="13"></a><span class="fu">c</span>(<span class="at">h_xy =</span> h_xy, <span class="at">h_x_given_y =</span> h_x_given_y, <span class="at">h_y =</span> h_y)</span>
+<span id="cb11-14"><a aria-label="14"></a><span class="co">#&gt;        h_xy h_x_given_y         h_y </span></span>
+<span id="cb11-15"><a aria-label="15"></a><span class="co">#&gt;   1.7219281   0.7219281   1.0000000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The chunk computes <span class="math inline">\({\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}\)</span> as the average of the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> given each value of <span class="math inline">\(Y\)</span>, as in <a href="#/thm-conditional-entropy-average" class="quarto-xref">Theorem&nbsp;9</a> with <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> exchanged. Here <span class="math inline">\({\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = 1.722\)</span> bits, <span class="math inline">\({\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = 0.722\)</span> bits and <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = 1\)</span> bits. So <span class="math inline">\({\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = 1.722\)</span> bits agrees with <span class="math inline">\({\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}}\)</span> (<a href="#/cor-entropy-chain-rule-reversed" class="quarto-xref">Corollary&nbsp;3</a>), and <span class="math inline">\({\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = 0.722\)</span> bits agrees with <span class="math inline">\({\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}\)</span> (<a href="#/cor-conditional-entropy-difference" class="quarto-xref">Corollary&nbsp;4</a>).</p>

@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 18:07:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 18:31:13 (PST)</p>
 </section><section class="slide level2"><p>A model that fits the data well gives the data a short <a href="./source-coding.html#def-code">code</a>, but a model that is itself long to describe costs <a href="./entropy.html#def-bit">bits</a> of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.</p>
 </section><section id="sec-description-length" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Description length</h2>
@@ -389,8 +389,8 @@
 <span id="cb2-19"><a aria-label="19"></a>  <span class="at">border =</span> <span class="cn">NA</span>,</span>
 <span id="cb2-20"><a aria-label="20"></a>  <span class="at">fill =</span> part_colors,</span>
 <span id="cb2-21"><a aria-label="21"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"naming the model"</span>, <span class="st">"data under the model"</span>)</span>
-<span id="cb2-22"><a aria-label="22"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-22"><a aria-label="22"></a>)</span>
+<span id="cb2-23"><a aria-label="23"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-two-part-description-length" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-two-part-description-length-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: <a href="#/def-two-part-description-length">Two-part description lengths</a> of <span class="math inline">\(70\)</span> heads in <span class="math inline">\(100\)</span> flips, for nine models.
@@ -415,13 +415,13 @@ Figure&nbsp;1: <a href="#/def-two-part-description-length">Two-part description 
 <!-- no-figure: the example is one chosen model -->
 <p>The chunk below applies <a href="#/def-minimum-description-length" class="quarto-xref">Definition&nbsp;2</a> to the <a href="#/def-two-part-description-length">two-part description lengths</a> of <a href="#/exm-two-part-description-length" class="quarto-xref">Example&nbsp;1</a>. It prints the model with the smallest two-part description length, and it prints the length of writing the <span class="math inline">\(100\)</span> flips, with <span class="math inline">\(70\)</span> heads, out as plain heads and tails.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>chosen <span class="ot">&lt;-</span> <span class="fu">which.min</span>(total_bits)</span>
-<span id="cb4-2"><a aria-label="2"></a>success_prob[chosen]</span>
-<span id="cb4-3"><a aria-label="3"></a><span class="co">#&gt; [1] 0.7</span></span>
-<span id="cb4-4"><a aria-label="4"></a>total_bits[chosen]</span>
-<span id="cb4-5"><a aria-label="5"></a><span class="co">#&gt; [1] 91.29901</span></span>
-<span id="cb4-6"><a aria-label="6"></a>n_flips</span>
-<span id="cb4-7"><a aria-label="7"></a><span class="co">#&gt; [1] 100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>chosen <span class="ot">&lt;-</span> <span class="fu">which.min</span>(total_bits)</span>
+<span id="cb3-2"><a aria-label="2"></a>success_prob[chosen]</span>
+<span id="cb3-3"><a aria-label="3"></a><span class="co">#&gt; [1] 0.7</span></span>
+<span id="cb3-4"><a aria-label="4"></a>total_bits[chosen]</span>
+<span id="cb3-5"><a aria-label="5"></a><span class="co">#&gt; [1] 91.29901</span></span>
+<span id="cb3-6"><a aria-label="6"></a>n_flips</span>
+<span id="cb3-7"><a aria-label="7"></a><span class="co">#&gt; [1] 100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The principle chooses the model with the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads <span class="math inline">\(0.7\)</span>, with a two-part length of <span class="math inline">\(91.3\)</span> <a href="./entropy.html#def-bit">bits</a>. The two-part length is shorter than the <span class="math inline">\(100\)</span> bits of the flips themselves, because the flips are far from fair.</p>
@@ -437,11 +437,11 @@ Figure&nbsp;1: <a href="#/def-two-part-description-length">Two-part description 
 <!-- no-figure: the example is two chosen models -->
 <p>The <span class="math inline">\(9\)</span> models of <a href="#/exm-two-part-description-length" class="quarto-xref">Example&nbsp;1</a> have codewords of equal length, so <a href="#/thm-minimum-description-length-maximum-likelihood" class="quarto-xref">Theorem&nbsp;1</a> applies to the data of <span class="math inline">\(70\)</span> heads in <span class="math inline">\(100\)</span> flips. The chunk below compares the model with the shortest <a href="#/def-two-part-description-length">two-part description length</a> to the model that gives the flips the highest <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>likelihood <span class="ot">&lt;-</span> success_prob<span class="sc">^</span>n_heads <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> success_prob)<span class="sc">^</span>(n_flips <span class="sc">-</span> n_heads)</span>
-<span id="cb5-2"><a aria-label="2"></a>success_prob[<span class="fu">which.max</span>(likelihood)]</span>
-<span id="cb5-3"><a aria-label="3"></a><span class="co">#&gt; [1] 0.7</span></span>
-<span id="cb5-4"><a aria-label="4"></a>success_prob[<span class="fu">which.min</span>(total_bits)]</span>
-<span id="cb5-5"><a aria-label="5"></a><span class="co">#&gt; [1] 0.7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>likelihood <span class="ot">&lt;-</span> success_prob<span class="sc">^</span>n_heads <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> success_prob)<span class="sc">^</span>(n_flips <span class="sc">-</span> n_heads)</span>
+<span id="cb4-2"><a aria-label="2"></a>success_prob[<span class="fu">which.max</span>(likelihood)]</span>
+<span id="cb4-3"><a aria-label="3"></a><span class="co">#&gt; [1] 0.7</span></span>
+<span id="cb4-4"><a aria-label="4"></a>success_prob[<span class="fu">which.min</span>(total_bits)]</span>
+<span id="cb4-5"><a aria-label="5"></a><span class="co">#&gt; [1] 0.7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Both models have the probability of heads <span class="math inline">\(0.7\)</span>, as the <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem">theorem</a> says.</p>

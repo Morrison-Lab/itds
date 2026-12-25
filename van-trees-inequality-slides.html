@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 18:07:20 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 18:31:13 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">expected information</a>, also called the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">Fisher information</a>, shows how fast a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> changes with its parameter. It is a local form of the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>: for two nearby values of the parameter, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is about half of the expected information times the squared difference. So it also shows how accurately the parameter can be <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a>. The <a href="https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao">Cramér–Rao lower bound</a> uses it for <a href="https://morrison-lab.github.io/sds/estimation.html#def-unbiased">unbiased estimators</a> only. The <a href="#/thm-van-trees">Van Trees inequality</a> uses it for every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a>, on average over a <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior">prior distribution</a>. For many coin flips, the Van Trees inequality gives a better <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> than the methods in <a href="./minimax-lower-bounds.html">Minimax lower bounds</a>. <!-- check-title-references: allow --></p>
 </section><section><section id="sec-information-one-observation" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Information in one observation</h1>
@@ -410,8 +410,8 @@
 <span id="cb1-11"><a aria-label="11"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">35</span>),</span>
 <span id="cb1-12"><a aria-label="12"></a>  <span class="at">xlab =</span> <span class="st">"Probability of heads"</span>,</span>
 <span id="cb1-13"><a aria-label="13"></a>  <span class="at">ylab =</span> <span class="st">"Expected information in one flip"</span></span>
-<span id="cb1-14"><a aria-label="14"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-14"><a aria-label="14"></a>)</span>
+<span id="cb1-15"><a aria-label="15"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-coin-information" class="quarto-float quarto-figure quarto-figure-center" alt="Expected information in one flip against the probability of heads, from 0.03 to 0.97. A single curve has the shape of a U. The lowest value is 4, at 0.5. It is about 11 at 0.1 and at 0.9, and it rises steeply toward both ends.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-coin-information-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">Expected information</a> in one flip of a coin.
@@ -461,37 +461,37 @@ g(\Delta) = g(0) + g'(0) \Delta+ \tfrac{1}{2} g''(c) \Delta^2 = \tfrac{1}{2} g''
 <p><span class="theorem-title"><strong>Example 3 (The divergence from a coin with probability 0.3 of heads)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <p>A coin with <span class="math inline">\(\theta= 0.3\)</span> has <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">expected information</a> <span class="math inline">\(1 / 0.21 \approx 4.76\)</span> per flip. <a href="#/thm-local-kl-divergence" class="quarto-xref">Theorem&nbsp;1</a> says that the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> from it to a coin with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.3 + \Delta\)</span> of heads is about <span class="math inline">\(\Delta^2 / 0.42\)</span>. For <span class="math inline">\(\Delta= 0.1\)</span>, the divergence is about <span class="math inline">\(0.0216\)</span> <a href="./entropy.html#def-nat">nats</a>, and the approximation is <span class="math inline">\(0.01 / 0.42 \approx 0.0238\)</span>. <a href="#/fig-local-kl-divergence" class="quarto-xref">Figure&nbsp;2</a> compares them for other coins.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># divergence between two coins, and its approximation by the information</span></span>
-<span id="cb3-2"><a aria-label="2"></a>first_prob <span class="ot">&lt;-</span> <span class="fl">0.3</span></span>
-<span id="cb3-3"><a aria-label="3"></a>second_prob <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.05</span>, <span class="fl">0.7</span>, <span class="at">length.out =</span> <span class="dv">501</span>)</span>
-<span id="cb3-4"><a aria-label="4"></a>divergence <span class="ot">&lt;-</span> first_prob <span class="sc">*</span> <span class="fu">log</span>(first_prob <span class="sc">/</span> second_prob) <span class="sc">+</span></span>
-<span id="cb3-5"><a aria-label="5"></a>  (<span class="dv">1</span> <span class="sc">-</span> first_prob) <span class="sc">*</span> <span class="fu">log</span>((<span class="dv">1</span> <span class="sc">-</span> first_prob) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> second_prob))</span>
-<span id="cb3-6"><a aria-label="6"></a>information <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (first_prob <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> first_prob))</span>
-<span id="cb3-7"><a aria-label="7"></a>approximation <span class="ot">&lt;-</span> information <span class="sc">*</span> (second_prob <span class="sc">-</span> first_prob)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb3-8"><a aria-label="8"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb3-9"><a aria-label="9"></a><span class="fu">plot</span>(</span>
-<span id="cb3-10"><a aria-label="10"></a>  <span class="at">x =</span> second_prob,</span>
-<span id="cb3-11"><a aria-label="11"></a>  <span class="at">y =</span> divergence,</span>
-<span id="cb3-12"><a aria-label="12"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
-<span id="cb3-13"><a aria-label="13"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb3-14"><a aria-label="14"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
-<span id="cb3-15"><a aria-label="15"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.4</span>),</span>
-<span id="cb3-16"><a aria-label="16"></a>  <span class="at">xlab =</span> <span class="st">"Probability of heads of the second coin"</span>,</span>
-<span id="cb3-17"><a aria-label="17"></a>  <span class="at">ylab =</span> <span class="st">"Nats"</span></span>
-<span id="cb3-18"><a aria-label="18"></a>)</span>
-<span id="cb3-19"><a aria-label="19"></a><span class="fu">lines</span>(<span class="at">x =</span> second_prob, <span class="at">y =</span> approximation, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb3-20"><a aria-label="20"></a><span class="fu">legend</span>(</span>
-<span id="cb3-21"><a aria-label="21"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb3-22"><a aria-label="22"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb3-23"><a aria-label="23"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-24"><a aria-label="24"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-25"><a aria-label="25"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb3-26"><a aria-label="26"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb3-27"><a aria-label="27"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb3-28"><a aria-label="28"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
-<span id="cb3-29"><a aria-label="29"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"divergence"</span>, <span class="st">"approximation"</span>)</span>
-<span id="cb3-30"><a aria-label="30"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># divergence between two coins, and its approximation by the information</span></span>
+<span id="cb2-2"><a aria-label="2"></a>first_prob <span class="ot">&lt;-</span> <span class="fl">0.3</span></span>
+<span id="cb2-3"><a aria-label="3"></a>second_prob <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.05</span>, <span class="fl">0.7</span>, <span class="at">length.out =</span> <span class="dv">501</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a>divergence <span class="ot">&lt;-</span> first_prob <span class="sc">*</span> <span class="fu">log</span>(first_prob <span class="sc">/</span> second_prob) <span class="sc">+</span></span>
+<span id="cb2-5"><a aria-label="5"></a>  (<span class="dv">1</span> <span class="sc">-</span> first_prob) <span class="sc">*</span> <span class="fu">log</span>((<span class="dv">1</span> <span class="sc">-</span> first_prob) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> second_prob))</span>
+<span id="cb2-6"><a aria-label="6"></a>information <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (first_prob <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> first_prob))</span>
+<span id="cb2-7"><a aria-label="7"></a>approximation <span class="ot">&lt;-</span> information <span class="sc">*</span> (second_prob <span class="sc">-</span> first_prob)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb2-8"><a aria-label="8"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb2-9"><a aria-label="9"></a><span class="fu">plot</span>(</span>
+<span id="cb2-10"><a aria-label="10"></a>  <span class="at">x =</span> second_prob,</span>
+<span id="cb2-11"><a aria-label="11"></a>  <span class="at">y =</span> divergence,</span>
+<span id="cb2-12"><a aria-label="12"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb2-13"><a aria-label="13"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb2-14"><a aria-label="14"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb2-15"><a aria-label="15"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.4</span>),</span>
+<span id="cb2-16"><a aria-label="16"></a>  <span class="at">xlab =</span> <span class="st">"Probability of heads of the second coin"</span>,</span>
+<span id="cb2-17"><a aria-label="17"></a>  <span class="at">ylab =</span> <span class="st">"Nats"</span></span>
+<span id="cb2-18"><a aria-label="18"></a>)</span>
+<span id="cb2-19"><a aria-label="19"></a><span class="fu">lines</span>(<span class="at">x =</span> second_prob, <span class="at">y =</span> approximation, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a><span class="fu">legend</span>(</span>
+<span id="cb2-21"><a aria-label="21"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb2-22"><a aria-label="22"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb2-23"><a aria-label="23"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-24"><a aria-label="24"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-25"><a aria-label="25"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb2-26"><a aria-label="26"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb2-27"><a aria-label="27"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb2-28"><a aria-label="28"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
+<span id="cb2-29"><a aria-label="29"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"divergence"</span>, <span class="st">"approximation"</span>)</span>
+<span id="cb2-30"><a aria-label="30"></a>)</span>
+<span id="cb2-31"><a aria-label="31"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-local-kl-divergence" class="quarto-float quarto-figure quarto-figure-center" alt="Divergence in nats against the probability of heads of the second coin, from 0.05 to 0.7. A solid curve and a dashed curve are both zero at 0.3 and nearly equal from 0.2 to 0.4. At 0.05 the solid curve is at about 0.32 and the dashed curve is at about 0.15. At 0.7 the solid curve is at about 0.34 and the dashed curve is at about 0.38.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-local-kl-divergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> from a coin with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.3\)</span> of heads to a second coin, and its approximation from the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf">expected information</a>.
@@ -593,39 +593,39 @@ n{{D_{\mathrm{KL}}}\mathopen{}\left(p_{\theta} \,\Vert\, p_{\theta+ \Delta}\righ
 \end{aligned}
 \tag{18}\]</span></span></p>
 <p><a href="#/fig-prior-information" class="quarto-xref">Figure&nbsp;3</a> shows this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> and a density that is positive only between <span class="math inline">\(0.3\)</span> and <span class="math inline">\(0.7\)</span>. <a href="#/exr-cosine-prior" class="quarto-xref">Exercise&nbsp;1</a> gives a formula for the second density, and shows that its information is <span class="math inline">\(\pi^2 / 0.2^2 \approx 247\)</span>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># a wide and a narrow prior density for the probability of heads</span></span>
-<span id="cb5-2"><a aria-label="2"></a>heads_prob <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">1001</span>)</span>
-<span id="cb5-3"><a aria-label="3"></a>half_width <span class="ot">&lt;-</span> <span class="fl">0.2</span></span>
-<span id="cb5-4"><a aria-label="4"></a>wide_prior <span class="ot">&lt;-</span> <span class="dv">30</span> <span class="sc">*</span> heads_prob<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob)<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb5-5"><a aria-label="5"></a>narrow_prior <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(</span>
-<span id="cb5-6"><a aria-label="6"></a>  <span class="fu">abs</span>(heads_prob <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">&lt;</span> half_width,</span>
-<span id="cb5-7"><a aria-label="7"></a>  <span class="fu">cos</span>(pi <span class="sc">*</span> (heads_prob <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> half_width))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> half_width,</span>
-<span id="cb5-8"><a aria-label="8"></a>  <span class="dv">0</span></span>
-<span id="cb5-9"><a aria-label="9"></a>)</span>
-<span id="cb5-10"><a aria-label="10"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb5-11"><a aria-label="11"></a><span class="fu">plot</span>(</span>
-<span id="cb5-12"><a aria-label="12"></a>  <span class="at">x =</span> heads_prob,</span>
-<span id="cb5-13"><a aria-label="13"></a>  <span class="at">y =</span> wide_prior,</span>
-<span id="cb5-14"><a aria-label="14"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
-<span id="cb5-15"><a aria-label="15"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb5-16"><a aria-label="16"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
-<span id="cb5-17"><a aria-label="17"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>),</span>
-<span id="cb5-18"><a aria-label="18"></a>  <span class="at">xlab =</span> <span class="st">"Probability of heads"</span>,</span>
-<span id="cb5-19"><a aria-label="19"></a>  <span class="at">ylab =</span> <span class="st">"Prior density"</span></span>
-<span id="cb5-20"><a aria-label="20"></a>)</span>
-<span id="cb5-21"><a aria-label="21"></a><span class="fu">lines</span>(<span class="at">x =</span> heads_prob, <span class="at">y =</span> narrow_prior, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb5-22"><a aria-label="22"></a><span class="fu">legend</span>(</span>
-<span id="cb5-23"><a aria-label="23"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb5-24"><a aria-label="24"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb5-25"><a aria-label="25"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-26"><a aria-label="26"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-27"><a aria-label="27"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb5-28"><a aria-label="28"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb5-29"><a aria-label="29"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb5-30"><a aria-label="30"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
-<span id="cb5-31"><a aria-label="31"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"information 40"</span>, <span class="st">"information 247"</span>)</span>
-<span id="cb5-32"><a aria-label="32"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># a wide and a narrow prior density for the probability of heads</span></span>
+<span id="cb3-2"><a aria-label="2"></a>heads_prob <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">1001</span>)</span>
+<span id="cb3-3"><a aria-label="3"></a>half_width <span class="ot">&lt;-</span> <span class="fl">0.2</span></span>
+<span id="cb3-4"><a aria-label="4"></a>wide_prior <span class="ot">&lt;-</span> <span class="dv">30</span> <span class="sc">*</span> heads_prob<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb3-5"><a aria-label="5"></a>narrow_prior <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(</span>
+<span id="cb3-6"><a aria-label="6"></a>  <span class="fu">abs</span>(heads_prob <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">&lt;</span> half_width,</span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="fu">cos</span>(pi <span class="sc">*</span> (heads_prob <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> half_width))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> half_width,</span>
+<span id="cb3-8"><a aria-label="8"></a>  <span class="dv">0</span></span>
+<span id="cb3-9"><a aria-label="9"></a>)</span>
+<span id="cb3-10"><a aria-label="10"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb3-11"><a aria-label="11"></a><span class="fu">plot</span>(</span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="at">x =</span> heads_prob,</span>
+<span id="cb3-13"><a aria-label="13"></a>  <span class="at">y =</span> wide_prior,</span>
+<span id="cb3-14"><a aria-label="14"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb3-15"><a aria-label="15"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb3-16"><a aria-label="16"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb3-17"><a aria-label="17"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>),</span>
+<span id="cb3-18"><a aria-label="18"></a>  <span class="at">xlab =</span> <span class="st">"Probability of heads"</span>,</span>
+<span id="cb3-19"><a aria-label="19"></a>  <span class="at">ylab =</span> <span class="st">"Prior density"</span></span>
+<span id="cb3-20"><a aria-label="20"></a>)</span>
+<span id="cb3-21"><a aria-label="21"></a><span class="fu">lines</span>(<span class="at">x =</span> heads_prob, <span class="at">y =</span> narrow_prior, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb3-22"><a aria-label="22"></a><span class="fu">legend</span>(</span>
+<span id="cb3-23"><a aria-label="23"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb3-24"><a aria-label="24"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb3-25"><a aria-label="25"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-26"><a aria-label="26"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-27"><a aria-label="27"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-28"><a aria-label="28"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb3-29"><a aria-label="29"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb3-30"><a aria-label="30"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
+<span id="cb3-31"><a aria-label="31"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"information 40"</span>, <span class="st">"information 247"</span>)</span>
+<span id="cb3-32"><a aria-label="32"></a>)</span>
+<span id="cb3-33"><a aria-label="33"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-prior-information" class="quarto-float quarto-figure quarto-figure-center" alt="Two prior densities against the probability of heads, from 0 to 1. Both are highest at 0.5. The solid curve is positive from 0 to 1, and its greatest height is about 1.9. The dashed curve is positive only from 0.3 to 0.7, and its greatest height is 5.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-prior-information-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Two <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior">prior</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">densities</a> for the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads, and their <a href="#/def-prior-information">information</a>.
@@ -716,45 +716,45 @@ S = \frac{\mathbb{f}'(T)}{\mathbb{f}(T)} + \sum_{i=1}^{n} \frac{p'_T(X_i)}{p_T(X
 \end{aligned}
 \tag{26}\]</span></span></p>
 <p>So by <a href="#/thm-van-trees" class="quarto-xref">Theorem&nbsp;2</a>, every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> has <a href="#/def-average-mse">average mean squared error</a> at least <span class="math inline">\(1 / (5 n+ 40)\)</span>. For <span class="math inline">\(n= 100\)</span> flips this <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> is about <span class="math inline">\(0.00185\)</span>. The estimator with <span class="math inline">\(6\)</span> imaginary flips has <span class="math inline">\(3 / (14 \times 106) \approx 0.00202\)</span>, which is only <span class="math inline">\(9\)</span> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-percent">percent</a> larger. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a> has average mean squared error <span class="math inline">\({\mathbb{E}\mathopen{}\left[T (1 - T)\right]\mathclose{}} / n= 3 / (14 n)\)</span>. <a href="#/fig-van-trees" class="quarto-xref">Figure&nbsp;4</a> compares both estimators with the lower bound.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># average mean squared errors times the number of flips, and the lower bound</span></span>
-<span id="cb7-2"><a aria-label="2"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">301</span>)</span>
-<span id="cb7-3"><a aria-label="3"></a>scaled_fraction <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">3</span> <span class="sc">/</span> <span class="dv">14</span>, <span class="fu">length</span>(n_flips))</span>
-<span id="cb7-4"><a aria-label="4"></a>scaled_shrunken <span class="ot">&lt;-</span> n_flips <span class="sc">*</span> <span class="dv">3</span> <span class="sc">/</span> (<span class="dv">14</span> <span class="sc">*</span> (n_flips <span class="sc">+</span> <span class="dv">6</span>))</span>
-<span id="cb7-5"><a aria-label="5"></a>scaled_bound <span class="ot">&lt;-</span> n_flips <span class="sc">/</span> (<span class="dv">5</span> <span class="sc">*</span> n_flips <span class="sc">+</span> <span class="dv">40</span>)</span>
-<span id="cb7-6"><a aria-label="6"></a>curve_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#009E73"</span>, <span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
-<span id="cb7-7"><a aria-label="7"></a>curve_types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
-<span id="cb7-8"><a aria-label="8"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb7-9"><a aria-label="9"></a><span class="fu">matplot</span>(</span>
-<span id="cb7-10"><a aria-label="10"></a>  <span class="at">x =</span> n_flips,</span>
-<span id="cb7-11"><a aria-label="11"></a>  <span class="at">y =</span> <span class="fu">cbind</span>(scaled_fraction, scaled_shrunken, scaled_bound),</span>
-<span id="cb7-12"><a aria-label="12"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
-<span id="cb7-13"><a aria-label="13"></a>  <span class="at">log =</span> <span class="st">"x"</span>,</span>
-<span id="cb7-14"><a aria-label="14"></a>  <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
-<span id="cb7-15"><a aria-label="15"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb7-16"><a aria-label="16"></a>  <span class="at">lty =</span> curve_types,</span>
-<span id="cb7-17"><a aria-label="17"></a>  <span class="at">col =</span> curve_colors,</span>
-<span id="cb7-18"><a aria-label="18"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.25</span>),</span>
-<span id="cb7-19"><a aria-label="19"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
-<span id="cb7-20"><a aria-label="20"></a>  <span class="at">ylab =</span> <span class="st">"Error times number of flips"</span></span>
-<span id="cb7-21"><a aria-label="21"></a>)</span>
-<span id="cb7-22"><a aria-label="22"></a>ticks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">10000</span>)</span>
-<span id="cb7-23"><a aria-label="23"></a><span class="fu">axis</span>(</span>
-<span id="cb7-24"><a aria-label="24"></a>  <span class="at">side =</span> <span class="dv">1</span>,</span>
-<span id="cb7-25"><a aria-label="25"></a>  <span class="at">at =</span> ticks,</span>
-<span id="cb7-26"><a aria-label="26"></a>  <span class="at">labels =</span> <span class="fu">format</span>(ticks, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb7-27"><a aria-label="27"></a>)</span>
-<span id="cb7-28"><a aria-label="28"></a><span class="fu">legend</span>(</span>
-<span id="cb7-29"><a aria-label="29"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb7-30"><a aria-label="30"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb7-31"><a aria-label="31"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-32"><a aria-label="32"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-33"><a aria-label="33"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb7-34"><a aria-label="34"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb7-35"><a aria-label="35"></a>  <span class="at">lty =</span> curve_types,</span>
-<span id="cb7-36"><a aria-label="36"></a>  <span class="at">col =</span> curve_colors,</span>
-<span id="cb7-37"><a aria-label="37"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fraction of heads"</span>, <span class="st">"6 imaginary flips"</span>, <span class="st">"lower bound"</span>)</span>
-<span id="cb7-38"><a aria-label="38"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># average mean squared errors times the number of flips, and the lower bound</span></span>
+<span id="cb4-2"><a aria-label="2"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">301</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>scaled_fraction <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">3</span> <span class="sc">/</span> <span class="dv">14</span>, <span class="fu">length</span>(n_flips))</span>
+<span id="cb4-4"><a aria-label="4"></a>scaled_shrunken <span class="ot">&lt;-</span> n_flips <span class="sc">*</span> <span class="dv">3</span> <span class="sc">/</span> (<span class="dv">14</span> <span class="sc">*</span> (n_flips <span class="sc">+</span> <span class="dv">6</span>))</span>
+<span id="cb4-5"><a aria-label="5"></a>scaled_bound <span class="ot">&lt;-</span> n_flips <span class="sc">/</span> (<span class="dv">5</span> <span class="sc">*</span> n_flips <span class="sc">+</span> <span class="dv">40</span>)</span>
+<span id="cb4-6"><a aria-label="6"></a>curve_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#009E73"</span>, <span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb4-7"><a aria-label="7"></a>curve_types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb4-8"><a aria-label="8"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb4-9"><a aria-label="9"></a><span class="fu">matplot</span>(</span>
+<span id="cb4-10"><a aria-label="10"></a>  <span class="at">x =</span> n_flips,</span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="at">y =</span> <span class="fu">cbind</span>(scaled_fraction, scaled_shrunken, scaled_bound),</span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="at">log =</span> <span class="st">"x"</span>,</span>
+<span id="cb4-14"><a aria-label="14"></a>  <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-15"><a aria-label="15"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-16"><a aria-label="16"></a>  <span class="at">lty =</span> curve_types,</span>
+<span id="cb4-17"><a aria-label="17"></a>  <span class="at">col =</span> curve_colors,</span>
+<span id="cb4-18"><a aria-label="18"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.25</span>),</span>
+<span id="cb4-19"><a aria-label="19"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
+<span id="cb4-20"><a aria-label="20"></a>  <span class="at">ylab =</span> <span class="st">"Error times number of flips"</span></span>
+<span id="cb4-21"><a aria-label="21"></a>)</span>
+<span id="cb4-22"><a aria-label="22"></a>ticks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">10000</span>)</span>
+<span id="cb4-23"><a aria-label="23"></a><span class="fu">axis</span>(</span>
+<span id="cb4-24"><a aria-label="24"></a>  <span class="at">side =</span> <span class="dv">1</span>,</span>
+<span id="cb4-25"><a aria-label="25"></a>  <span class="at">at =</span> ticks,</span>
+<span id="cb4-26"><a aria-label="26"></a>  <span class="at">labels =</span> <span class="fu">format</span>(ticks, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-27"><a aria-label="27"></a>)</span>
+<span id="cb4-28"><a aria-label="28"></a><span class="fu">legend</span>(</span>
+<span id="cb4-29"><a aria-label="29"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb4-30"><a aria-label="30"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb4-31"><a aria-label="31"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-32"><a aria-label="32"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-33"><a aria-label="33"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-34"><a aria-label="34"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-35"><a aria-label="35"></a>  <span class="at">lty =</span> curve_types,</span>
+<span id="cb4-36"><a aria-label="36"></a>  <span class="at">col =</span> curve_colors,</span>
+<span id="cb4-37"><a aria-label="37"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fraction of heads"</span>, <span class="st">"6 imaginary flips"</span>, <span class="st">"lower bound"</span>)</span>
+<span id="cb4-38"><a aria-label="38"></a>)</span>
+<span id="cb4-39"><a aria-label="39"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-van-trees" class="quarto-float quarto-figure quarto-figure-center" alt="Average mean squared error times the number of flips, against the number of flips from 1 to 10000 on a logarithmic scale. A dotted horizontal line is at about 0.214. The solid curve, for 6 imaginary flips, rises from about 0.03 toward the dotted line. The dashed curve is below the solid curve, and rises from about 0.02 toward 0.2.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-van-trees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: <a href="#/def-average-mse">Average mean squared errors</a> of two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimators</a> of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads, and the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> for every estimator. All three are multiplied by the number of flips.
@@ -819,45 +819,45 @@ n\, {{R^{*}_{n}}\mathopen{}\left(\mathopen{}\left[0, 1\right]\mathclose{}\right)
 <p><span class="theorem-title"><strong>Example 9 (For many flips, the Van Trees inequality gives a much better lower bound)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <p><a href="./minimax-lower-bounds.html#cor-coin-minimax-risk">Le Cam’s method</a> shows that <span class="math inline">\(n\)</span> times the <a href="./minimax-lower-bounds.html#def-minimax-risk">minimax risk</a> of a coin is at least <span class="math inline">\(\tfrac{3}{256} \approx 0.012\)</span> for every <span class="math inline">\(n\ge 3\)</span>. With <span class="math inline">\(n= 10000\)</span> flips, the right side of <a href="#/eq-coin-minimax-limit-bound" class="quarto-xref">Equation&nbsp;30</a> is about <span class="math inline">\(0.234\)</span>, which is close to the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> <span class="math inline">\(0.25\)</span> from the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a>. <a href="#/fig-coin-minimax-limit" class="quarto-xref">Figure&nbsp;5</a> shows both <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bounds</a>. With <span class="math inline">\(17\)</span> flips, the one from Le Cam’s method is larger.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># bounds on the minimax risk of a coin, times the number of flips</span></span>
-<span id="cb9-2"><a aria-label="2"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="fu">log10</span>(<span class="dv">17</span>), <span class="dv">6</span>, <span class="at">length.out =</span> <span class="dv">301</span>)</span>
-<span id="cb9-3"><a aria-label="3"></a>upper_bound <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>, <span class="fu">length</span>(n_flips))</span>
-<span id="cb9-4"><a aria-label="4"></a>largest_information <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span> <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n_flips))</span>
-<span id="cb9-5"><a aria-label="5"></a>van_trees_bound <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (largest_information <span class="sc">+</span> pi<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n_flips))</span>
-<span id="cb9-6"><a aria-label="6"></a>le_cam_bound <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">3</span> <span class="sc">/</span> <span class="dv">256</span>, <span class="fu">length</span>(n_flips))</span>
-<span id="cb9-7"><a aria-label="7"></a>curve_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>)</span>
-<span id="cb9-8"><a aria-label="8"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb9-9"><a aria-label="9"></a><span class="fu">matplot</span>(</span>
-<span id="cb9-10"><a aria-label="10"></a>  <span class="at">x =</span> n_flips,</span>
-<span id="cb9-11"><a aria-label="11"></a>  <span class="at">y =</span> <span class="fu">cbind</span>(upper_bound, van_trees_bound, le_cam_bound),</span>
-<span id="cb9-12"><a aria-label="12"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
-<span id="cb9-13"><a aria-label="13"></a>  <span class="at">log =</span> <span class="st">"x"</span>,</span>
-<span id="cb9-14"><a aria-label="14"></a>  <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
-<span id="cb9-15"><a aria-label="15"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb9-16"><a aria-label="16"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
-<span id="cb9-17"><a aria-label="17"></a>  <span class="at">col =</span> curve_colors,</span>
-<span id="cb9-18"><a aria-label="18"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.28</span>),</span>
-<span id="cb9-19"><a aria-label="19"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
-<span id="cb9-20"><a aria-label="20"></a>  <span class="at">ylab =</span> <span class="st">"Bound times number of flips"</span></span>
-<span id="cb9-21"><a aria-label="21"></a>)</span>
-<span id="cb9-22"><a aria-label="22"></a>ticks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">10000</span>, <span class="dv">1000000</span>)</span>
-<span id="cb9-23"><a aria-label="23"></a><span class="fu">axis</span>(</span>
-<span id="cb9-24"><a aria-label="24"></a>  <span class="at">side =</span> <span class="dv">1</span>,</span>
-<span id="cb9-25"><a aria-label="25"></a>  <span class="at">at =</span> ticks,</span>
-<span id="cb9-26"><a aria-label="26"></a>  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"100"</span>, <span class="st">"10,000"</span>, <span class="st">"1,000,000"</span>)</span>
-<span id="cb9-27"><a aria-label="27"></a>)</span>
-<span id="cb9-28"><a aria-label="28"></a><span class="fu">legend</span>(</span>
-<span id="cb9-29"><a aria-label="29"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb9-30"><a aria-label="30"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb9-31"><a aria-label="31"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-32"><a aria-label="32"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-33"><a aria-label="33"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb9-34"><a aria-label="34"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb9-35"><a aria-label="35"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
-<span id="cb9-36"><a aria-label="36"></a>  <span class="at">col =</span> curve_colors,</span>
-<span id="cb9-37"><a aria-label="37"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fraction of heads"</span>, <span class="st">"Van Trees"</span>, <span class="st">"Le Cam"</span>)</span>
-<span id="cb9-38"><a aria-label="38"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># bounds on the minimax risk of a coin, times the number of flips</span></span>
+<span id="cb5-2"><a aria-label="2"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="fu">log10</span>(<span class="dv">17</span>), <span class="dv">6</span>, <span class="at">length.out =</span> <span class="dv">301</span>)</span>
+<span id="cb5-3"><a aria-label="3"></a>upper_bound <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span>, <span class="fu">length</span>(n_flips))</span>
+<span id="cb5-4"><a aria-label="4"></a>largest_information <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">/</span> <span class="dv">4</span> <span class="sc">-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n_flips))</span>
+<span id="cb5-5"><a aria-label="5"></a>van_trees_bound <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (largest_information <span class="sc">+</span> pi<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n_flips))</span>
+<span id="cb5-6"><a aria-label="6"></a>le_cam_bound <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">3</span> <span class="sc">/</span> <span class="dv">256</span>, <span class="fu">length</span>(n_flips))</span>
+<span id="cb5-7"><a aria-label="7"></a>curve_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>)</span>
+<span id="cb5-8"><a aria-label="8"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb5-9"><a aria-label="9"></a><span class="fu">matplot</span>(</span>
+<span id="cb5-10"><a aria-label="10"></a>  <span class="at">x =</span> n_flips,</span>
+<span id="cb5-11"><a aria-label="11"></a>  <span class="at">y =</span> <span class="fu">cbind</span>(upper_bound, van_trees_bound, le_cam_bound),</span>
+<span id="cb5-12"><a aria-label="12"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb5-13"><a aria-label="13"></a>  <span class="at">log =</span> <span class="st">"x"</span>,</span>
+<span id="cb5-14"><a aria-label="14"></a>  <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb5-15"><a aria-label="15"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb5-16"><a aria-label="16"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
+<span id="cb5-17"><a aria-label="17"></a>  <span class="at">col =</span> curve_colors,</span>
+<span id="cb5-18"><a aria-label="18"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.28</span>),</span>
+<span id="cb5-19"><a aria-label="19"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
+<span id="cb5-20"><a aria-label="20"></a>  <span class="at">ylab =</span> <span class="st">"Bound times number of flips"</span></span>
+<span id="cb5-21"><a aria-label="21"></a>)</span>
+<span id="cb5-22"><a aria-label="22"></a>ticks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">10000</span>, <span class="dv">1000000</span>)</span>
+<span id="cb5-23"><a aria-label="23"></a><span class="fu">axis</span>(</span>
+<span id="cb5-24"><a aria-label="24"></a>  <span class="at">side =</span> <span class="dv">1</span>,</span>
+<span id="cb5-25"><a aria-label="25"></a>  <span class="at">at =</span> ticks,</span>
+<span id="cb5-26"><a aria-label="26"></a>  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"100"</span>, <span class="st">"10,000"</span>, <span class="st">"1,000,000"</span>)</span>
+<span id="cb5-27"><a aria-label="27"></a>)</span>
+<span id="cb5-28"><a aria-label="28"></a><span class="fu">legend</span>(</span>
+<span id="cb5-29"><a aria-label="29"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb5-30"><a aria-label="30"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb5-31"><a aria-label="31"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-32"><a aria-label="32"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-33"><a aria-label="33"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb5-34"><a aria-label="34"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb5-35"><a aria-label="35"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
+<span id="cb5-36"><a aria-label="36"></a>  <span class="at">col =</span> curve_colors,</span>
+<span id="cb5-37"><a aria-label="37"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fraction of heads"</span>, <span class="st">"Van Trees"</span>, <span class="st">"Le Cam"</span>)</span>
+<span id="cb5-38"><a aria-label="38"></a>)</span>
+<span id="cb5-39"><a aria-label="39"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-coin-minimax-limit" class="quarto-float quarto-figure quarto-figure-center" alt="Bounds on the minimax risk times the number of flips, against the number of flips from 17 to one million on a logarithmic scale. A solid horizontal line is at 0.25. A dotted horizontal line is near zero, at about 0.012. The dashed curve rises from about 0.007 at 17 flips to 0.13 at 100 flips and 0.248 at one million flips.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-coin-minimax-limit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: An <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> on the <a href="./minimax-lower-bounds.html#def-minimax-risk">minimax risk</a> of a coin from the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a>, and two <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bounds</a>. All three are multiplied by the number of flips.

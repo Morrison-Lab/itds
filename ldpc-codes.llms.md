@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:07:20 (PST)
+Last modified: 2026-12-24 18:31:13 (PST)
 
 A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by a [parity-check matrix](error-correcting-codes.llms.md#def-linear-code). When it has few ones, each check involves only a few positions of the word.
 
@@ -135,11 +135,6 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 > pair_names <- paste0(pairs[, 1], ",", pairs[, 2])
 > text(x = pair_x, y = 1, labels = pair_names)
 > text(x = item_x, y = 0, labels = seq_len(n_items))
-> ```
->
-> Show code
->
-> ``` downlit
 > par(old_par)
 > ```
 >
