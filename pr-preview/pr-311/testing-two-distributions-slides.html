@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Information Theory for Data Science – Testing between two distributions</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<!--
+    Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
+    Parchment, Dark. Pulled into every slide deck via the `include-in-header`
+    entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
+    `styles-reveal.scss`, which defines the palette CSS variables; the select
+    reads those vars so it stays legible in every palette. Light is the
+    default variable set, Off-white and Parchment are a data-palette attribute
+    on <html>, and Dark is the body.qwt-dark class. The choice is saved under
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
+  --><style>
+    #qwt-theme-select {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      /* Matches reveal.js's `.slide-number` and the `#revealjs-html-link` chip
+         from `revealjs-html-links.lua`; the three elements occupy different
+         corners so they don't overlap. Keep them aligned if you bump this. */
+      z-index: 31;
+      padding: 2px 4px;
+      border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));
+      border-radius: 4px;
+      background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));
+      color: var(--qwt-fg, #000);
+      cursor: pointer;
+      font: 12px sans-serif;
+      opacity: 0.7;
+    }
+    #qwt-theme-select:hover,
+    #qwt-theme-select:focus-visible {
+      opacity: 1;
+      border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));
+    }
+    #qwt-theme-select:focus-visible {
+      outline: 2px solid var(--qwt-link, #2a76dd);
+      outline-offset: 2px;
+    }
+    @media print { #qwt-theme-select { display: none; } }
+  </style>
+<script>
+  (function () {
+    "use strict";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
+    var DARK_CLASS = "qwt-dark";
+    var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
+    var root = document.documentElement;
+
+    function valid(choice) {
+      return OPTIONS.some(function (o) { return o[0] === choice; });
+    }
+
+    function stored() {
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
+    }
+
+    function initialTheme() {
+      var saved = stored();
+      if (valid(saved)) return saved;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+      return "offwhite";
+    }
+
+    function applyTheme(choice) {
+      if (choice === "offwhite" || choice === "parchment") {
+        root.setAttribute("data-palette", choice);
+      } else {
+        root.removeAttribute("data-palette");
+      }
+      // The body can be missing when this runs from <head>; init() re-applies it.
+      if (document.body) document.body.classList.toggle(DARK_CLASS, choice === "dark");
+    }
+
+    var start = initialTheme();
+    applyTheme(start); // set the palette before first paint
+
+    function init() {
+      if (document.getElementById("qwt-theme-select")) return;
+      applyTheme(start);
+      var sel = document.createElement("select");
+      sel.id = "qwt-theme-select";
+      sel.setAttribute("aria-label", "Colour theme");
+      OPTIONS.forEach(function (o) {
+        var opt = document.createElement("option");
+        opt.value = o[0];
+        opt.textContent = o[1];
+        sel.appendChild(opt);
+      });
+      sel.value = start;
+      sel.addEventListener("change", function () {
+        applyTheme(sel.value);
+        try { localStorage.setItem(KEY, sel.value); } catch (e) { /* private mode */ }
+      });
+      document.body.appendChild(sel);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Testing between two distributions</h1>
+
+<div class="quarto-title-authors">
+</div>
+
+  <p class="date">Last modified: 2026-12-24 19:35:56 (PST)</p>
+</section><section class="slide level2"><p>Suppose we have some <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>, such as the results of ten flips of one coin. One of two known <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> produced all of them, and we must decide which one. For the coin, we might know that it is either fair or lands heads 90% of the time. If the two distributions are similar, every method of deciding is often wrong unless we have many observations. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> describes how different they are: the smaller it is, the more observations a <a href="#/def-two-distribution-test">test</a> needs to tell them apart.</p>
+</section><section><section id="sec-two-distribution-tests" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> Tests and their errors</h1>
+
+</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-two-distribution-test div. --><div id="def-two-distribution-test" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Test between two distributions)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. A <strong>test</strong> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> is a function that maps each <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> to one of two choices, <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span> <span class="citation" data-cites="wikipedia_statistical_hypothesis_test">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span>: <!-- check-serial-comma: allow --></p>
+<p><span id="eq-two-distribution-test"><span class="math display">\[
+\Psi: {\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}} \to {\mathopen{}\left\{0, 1\right\}\mathclose{}}.
+\tag{1}\]</span></span></p>
+<p>The test observes one outcome <span class="math inline">\(k\)</span>, which came from <span class="math inline">\(p\)</span> or from <span class="math inline">\(q\)</span>. It chooses <span class="math inline">\(p\)</span> if <span class="math inline">\({\Psi\mathopen{}\left(k\right)\mathclose{}} = 0\)</span>, and it chooses <span class="math inline">\(q\)</span> if <span class="math inline">\({\Psi\mathopen{}\left(k\right)\mathclose{}} = 1\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-two-distribution-test" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (The four tests between two coins)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>A coin is either fair or biased, and it is flipped once. Let <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span> be heads and outcome <span class="math inline">\(2\)</span> be tails. A fair coin has <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p = (0.5, 0.5)\)</span>, and a biased coin has mass function <span class="math inline">\(q = (0.9, 0.1)\)</span>. Each of the two outcomes gets one of two choices, so there are <span class="math inline">\(2^2 = 4\)</span> <a href="#/def-two-distribution-test">tests</a>. <a href="#/fig-two-distribution-test" class="quarto-xref">Figure&nbsp;1</a> shows them.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># each row is a test: its choices (1 = biased) for heads and for tails</span></span>
+<span id="cb1-2"><a aria-label="2"></a>choices <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb1-3"><a aria-label="3"></a>  <span class="st">"biased if tails"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="st">"always biased"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>),</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="st">"always fair"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>),</span>
+<span id="cb1-6"><a aria-label="6"></a>  <span class="st">"biased if heads"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb1-7"><a aria-label="7"></a>)</span>
+<span id="cb1-8"><a aria-label="8"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">8</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb1-9"><a aria-label="9"></a><span class="fu">image</span>(</span>
+<span id="cb1-10"><a aria-label="10"></a>  <span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,</span>
+<span id="cb1-11"><a aria-label="11"></a>  <span class="at">y =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb1-12"><a aria-label="12"></a>  <span class="at">z =</span> <span class="fu">t</span>(choices),</span>
+<span id="cb1-13"><a aria-label="13"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#E69F00"</span>),</span>
+<span id="cb1-14"><a aria-label="14"></a>  <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb1-15"><a aria-label="15"></a>  <span class="at">xlab =</span> <span class="st">""</span>,</span>
+<span id="cb1-16"><a aria-label="16"></a>  <span class="at">ylab =</span> <span class="st">""</span></span>
+<span id="cb1-17"><a aria-label="17"></a>)</span>
+<span id="cb1-18"><a aria-label="18"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span> <span class="sc">+</span> <span class="fl">0.5</span>, <span class="at">v =</span> <span class="fl">1.5</span>, <span class="at">col =</span> <span class="st">"white"</span>, <span class="at">lwd =</span> <span class="dv">4</span>)</span>
+<span id="cb1-19"><a aria-label="19"></a><span class="fu">axis</span>(<span class="at">side =</span> <span class="dv">2</span>, <span class="at">at =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">labels =</span> <span class="fu">rownames</span>(choices), <span class="at">tick =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-20"><a aria-label="20"></a><span class="fu">axis</span>(<span class="at">side =</span> <span class="dv">3</span>, <span class="at">at =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"heads"</span>, <span class="st">"tails"</span>), <span class="at">tick =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-21"><a aria-label="21"></a><span class="fu">text</span>(</span>
+<span id="cb1-22"><a aria-label="22"></a>  <span class="at">x =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">each =</span> <span class="dv">4</span>),</span>
+<span id="cb1-23"><a aria-label="23"></a>  <span class="at">y =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">times =</span> <span class="dv">2</span>),</span>
+<span id="cb1-24"><a aria-label="24"></a>  <span class="at">labels =</span> <span class="fu">ifelse</span>(choices <span class="sc">==</span> <span class="dv">1</span>, <span class="at">yes =</span> <span class="st">"biased"</span>, <span class="at">no =</span> <span class="st">"fair"</span>),</span>
+<span id="cb1-25"><a aria-label="25"></a>  <span class="at">col =</span> <span class="fu">ifelse</span>(choices <span class="sc">==</span> <span class="dv">1</span>, <span class="at">yes =</span> <span class="st">"black"</span>, <span class="at">no =</span> <span class="st">"white"</span>)</span>
+<span id="cb1-26"><a aria-label="26"></a>)</span>
+<span id="cb1-27"><a aria-label="27"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-two-distribution-test" class="quarto-float quarto-figure quarto-figure-center" alt="Grid of eight tiles, with one row for each test and one column for each side of a coin. Always fair has two fair tiles. Biased if heads has a biased tile for heads and a fair tile for tails. Biased if tails has a fair tile for heads and a biased tile for tails. Always biased has two biased tiles.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-two-distribution-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Choice of each <a href="#/def-two-distribution-test">test between</a> a fair coin and a biased coin, for a flip that shows heads and for a flip that shows tails.
+</figcaption><div aria-describedby="fig-two-distribution-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="testing-two-distributions_files/figure-html/two-distribution-test-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Choice of each test between a fair coin and a biased coin, for a flip that shows heads and for a flip that shows tails."><img data-src="testing-two-distributions_files/figure-html/two-distribution-test-1.svg" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="def-total-testing-error" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Total error of a test)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(\Psi\)</span> be a <a href="#/def-two-distribution-test">test between</a> <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>. The <strong>total error</strong> of the <a href="#/def-two-distribution-test">test</a> <span class="math inline">\(\Psi\)</span> is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of a wrong choice when the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> comes from <span class="math inline">\(p\)</span>, plus the probability of a wrong choice when the outcome comes from <span class="math inline">\(q\)</span>:</p>
+<p><span id="eq-total-testing-error"><span class="math display">\[
+{{\operatorname{err}_{p, q}}\mathopen{}\left(\Psi\right)\mathclose{}} \stackrel{\text{def}}{=}\sum_{k : {\Psi\mathopen{}\left(k\right)\mathclose{}} = 1} p_k + \sum_{k : {\Psi\mathopen{}\left(k\right)\mathclose{}} = 0} q_k.
+\tag{2}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-total-testing-error" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Total errors of the four coin tests)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p><a href="#/fig-total-testing-error" class="quarto-xref">Figure&nbsp;2</a> shows the <a href="#/def-total-testing-error">total error</a> of each <a href="#/def-two-distribution-test">test</a> in <a href="#/exm-two-distribution-test" class="quarto-xref">Example&nbsp;1</a>. The test “biased if heads” is wrong with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> when the coin is fair, and with probability <span class="math inline">\(0.1\)</span> when the coin is biased, so its total error is <span class="math inline">\(0.5 + 0.1 = 0.6\)</span>. The two tests that ignore the flip are always wrong for one of the coins, so each has total error <span class="math inline">\(1\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># each test is the vector of its choices for heads and for tails</span></span>
+<span id="cb2-2"><a aria-label="2"></a>fair <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a>biased <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.9</span>, <span class="fl">0.1</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a>tests <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb2-5"><a aria-label="5"></a>  <span class="st">"biased if tails"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb2-6"><a aria-label="6"></a>  <span class="st">"always biased"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>),</span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="st">"always fair"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>),</span>
+<span id="cb2-8"><a aria-label="8"></a>  <span class="st">"biased if heads"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb2-9"><a aria-label="9"></a>)</span>
+<span id="cb2-10"><a aria-label="10"></a>errors <span class="ot">&lt;-</span> <span class="fu">sapply</span>(</span>
+<span id="cb2-11"><a aria-label="11"></a>  <span class="at">X =</span> tests,</span>
+<span id="cb2-12"><a aria-label="12"></a>  <span class="at">FUN =</span> <span class="cf">function</span>(choice) {</span>
+<span id="cb2-13"><a aria-label="13"></a>    <span class="fu">c</span>(<span class="at">fair =</span> <span class="fu">sum</span>(fair[choice <span class="sc">==</span> <span class="dv">1</span>]), <span class="at">biased =</span> <span class="fu">sum</span>(biased[choice <span class="sc">==</span> <span class="dv">0</span>]))</span>
+<span id="cb2-14"><a aria-label="14"></a>  }</span>
+<span id="cb2-15"><a aria-label="15"></a>)</span>
+<span id="cb2-16"><a aria-label="16"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a><span class="fu">barplot</span>(</span>
+<span id="cb2-18"><a aria-label="18"></a>  errors,</span>
+<span id="cb2-19"><a aria-label="19"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-20"><a aria-label="20"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#E69F00"</span>),</span>
+<span id="cb2-21"><a aria-label="21"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.5</span>),</span>
+<span id="cb2-22"><a aria-label="22"></a>  <span class="at">xlab =</span> <span class="st">"Total error"</span></span>
+<span id="cb2-23"><a aria-label="23"></a>)</span>
+<span id="cb2-24"><a aria-label="24"></a><span class="fu">legend</span>(</span>
+<span id="cb2-25"><a aria-label="25"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb2-26"><a aria-label="26"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.18</span>),</span>
+<span id="cb2-27"><a aria-label="27"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-28"><a aria-label="28"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-29"><a aria-label="29"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb2-30"><a aria-label="30"></a>  <span class="at">fill =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#E69F00"</span>),</span>
+<span id="cb2-31"><a aria-label="31"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"wrong when the coin is fair"</span>, <span class="st">"wrong when the coin is biased"</span>)</span>
+<span id="cb2-32"><a aria-label="32"></a>)</span>
+<span id="cb2-33"><a aria-label="33"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-total-testing-error" class="quarto-float quarto-figure quarto-figure-center" alt="Stacked horizontal bars, one for each of four tests. Biased if heads has the shortest bar, at 0.6. Always fair and always biased each have a bar of length 1. Biased if tails has the longest bar, at 1.4.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-total-testing-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: <a href="#/def-total-testing-error">Total error</a> of each <a href="#/def-two-distribution-test">test between</a> a fair coin and a coin that shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span>, after one flip. Each bar adds the probability of a wrong choice for the fair coin and for the biased coin.
+</figcaption><div aria-describedby="fig-total-testing-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="testing-two-distributions_files/figure-html/total-testing-error-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Total error of each test between a fair coin and a coin that shows heads with probability 0.9, after one flip. Each bar adds the probability of a wrong choice for the fair coin and for the biased coin."><img data-src="testing-two-distributions_files/figure-html/total-testing-error-1.svg" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-total-testing-error" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (The two kinds of wrong choice). </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>If <span class="math inline">\(p\)</span> is the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis">null hypothesis</a> and <span class="math inline">\(q\)</span> is the <a href="https://morrison-lab.github.io/sds/inference.html#def-alternative-hypothesis">alternative hypothesis</a>, then the first sum in <a href="#/eq-total-testing-error" class="quarto-xref">Equation&nbsp;2</a> is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of a <a href="https://en.wikipedia.org/wiki/Type_I_and_type_II_errors">type I error</a>, and the second sum is the probability of a <a href="https://en.wikipedia.org/wiki/Type_I_and_type_II_errors">type II error</a>. The <a href="#/def-total-testing-error">total error</a> counts the two kinds equally. Half of the total error is the probability of a wrong choice when a fair coin flip chooses between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> before the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> is drawn.</p>
+</div>
+</section><section class="slide level2"><div id="thm-least-testing-error" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (The least total error is one minus the total variation distance)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. Over every <a href="#/def-two-distribution-test">test between</a> <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>, the least <a href="#/def-total-testing-error">total error</a> <span class="math inline">\({{\operatorname{err}_{p, q}}\mathopen{}\left(\Psi\right)\mathclose{}}\)</span> is one minus the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>:</p>
+<p><span id="eq-least-testing-error"><span class="math display">\[
+\min_{\Psi} {{\operatorname{err}_{p, q}}\mathopen{}\left(\Psi\right)\mathclose{}} = 1 - {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}.
+\tag{3}\]</span></span></p>
+<p>The <a href="#/def-two-distribution-test">test</a> that chooses <span class="math inline">\(q\)</span> exactly when <span class="math inline">\(q_k &gt; p_k\)</span> attains the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum">minimum</a>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\Psi\)</span> be a <a href="#/def-two-distribution-test">test</a>, and let <span class="math inline">\(A = {{\mathopen{}\left\{k : {\Psi\mathopen{}\left(k\right)\mathclose{}} = 1\right\}\mathclose{}}}\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a> that it chooses <span class="math inline">\(q\)</span>. Then</p>
+<p><span id="eq-least-testing-error-proof"><span class="math display">\[
+\begin{aligned}
+{{\operatorname{err}_{p, q}}\mathopen{}\left(\Psi\right)\mathclose{}}
+&amp;= \sum_{k \in A} p_k + \sum_{k \notin A} q_k &amp;&amp; \text{(definition of the total error)} \\
+&amp;= \sum_{k \in A} p_k + 1 - \sum_{k \in A} q_k &amp;&amp; \text{(} q \text{ sums to one)} \\
+&amp;= 1 - \mathopen{}\left(\sum_{k \in A} q_k - \sum_{k \in A} p_k\right)\mathclose{}. &amp;&amp; \text{(collect the sums over } A \text{)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> is the largest absolute difference between the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> that <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> give to one event, so the difference in parentheses is at most <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>. Therefore the <a href="#/def-total-testing-error">total error</a> of every test satisfies</p>
+<p><span id="eq-least-testing-error-bound"><span class="math display">\[
+{{\operatorname{err}_{p, q}}\mathopen{}\left(\Psi\right)\mathclose{}} \ge 1 - {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}.
+\tag{5}\]</span></span></p>
+<p>The event <span class="math inline">\({{\mathopen{}\left\{k : p_k &gt; q_k\right\}\mathclose{}}}\)</span> <a href="https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum">attains the largest absolute difference</a>. Exchanging <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> does not change the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">distance</a>, so the event <span class="math inline">\(B = {{\mathopen{}\left\{k : q_k &gt; p_k\right\}\mathclose{}}}\)</span> attains it too. Its difference <span class="math inline">\(\sum_{k \in B} q_k - \sum_{k \in B} p_k\)</span> is not negative, so that difference equals <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>. By <a href="#/eq-least-testing-error-proof" class="quarto-xref">Equation&nbsp;4</a> with <span class="math inline">\(A = B\)</span>, the test that chooses <span class="math inline">\(q\)</span> exactly on <span class="math inline">\(B\)</span> has total error <span class="math inline">\(1 - {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-least-testing-error" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Testing for a loaded die)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>A die is either fair, with <span class="math inline">\(p_k = 1/6\)</span> for every face, or loaded, with <span class="math inline">\(q_6 = 1/2\)</span> and <span class="math inline">\(q_k = 1/10\)</span> for each other face. It is rolled once. Only the face <span class="math inline">\(6\)</span> has <span class="math inline">\(q_k &gt; p_k\)</span>, so the best <a href="#/def-two-distribution-test">test</a> in <a href="#/thm-least-testing-error" class="quarto-xref">Theorem&nbsp;1</a> chooses “loaded” exactly when the roll is a six. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> is the difference at that face, <span class="math inline">\(1/2 - 1/6 = 1/3\)</span>, so the least <a href="#/def-total-testing-error">total error</a> is <span class="math inline">\(1 - 1/3 = 2/3\)</span>.</p>
+<p>At each face, the best test chooses the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> that gives the face the larger <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, so it adds the smaller of <span class="math inline">\(p_k\)</span> and <span class="math inline">\(q_k\)</span> to the total error. <a href="#/fig-least-testing-error" class="quarto-xref">Figure&nbsp;3</a> shades those smaller probabilities, and their sum is <span class="math inline">\(1/6 + 5 \times 1/10 = 2/3\)</span> again.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># fill the smaller bar at each face, and leave the larger one white</span></span>
+<span id="cb3-2"><a aria-label="2"></a>fair_die <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span>, <span class="dv">6</span>)</span>
+<span id="cb3-3"><a aria-label="3"></a>loaded_die <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>, <span class="dv">5</span>), <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a>heights <span class="ot">&lt;-</span> <span class="fu">rbind</span>(fair_die, loaded_die)</span>
+<span id="cb3-5"><a aria-label="5"></a>smaller <span class="ot">&lt;-</span> heights <span class="sc">==</span> <span class="fu">rep</span>(<span class="fu">pmin</span>(fair_die, loaded_die), <span class="at">each =</span> <span class="dv">2</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a>die_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#E69F00"</span>)</span>
+<span id="cb3-7"><a aria-label="7"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb3-8"><a aria-label="8"></a><span class="fu">barplot</span>(</span>
+<span id="cb3-9"><a aria-label="9"></a>  heights,</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="at">beside =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-11"><a aria-label="11"></a>  <span class="at">names.arg =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>,</span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>),</span>
+<span id="cb3-13"><a aria-label="13"></a>  <span class="at">col =</span> <span class="fu">ifelse</span>(smaller, <span class="at">yes =</span> die_colors, <span class="at">no =</span> <span class="st">"white"</span>),</span>
+<span id="cb3-14"><a aria-label="14"></a>  <span class="at">border =</span> <span class="fu">rep</span>(die_colors, <span class="at">times =</span> <span class="dv">6</span>),</span>
+<span id="cb3-15"><a aria-label="15"></a>  <span class="at">xlab =</span> <span class="st">"Face"</span>,</span>
+<span id="cb3-16"><a aria-label="16"></a>  <span class="at">ylab =</span> <span class="st">"Probability"</span></span>
+<span id="cb3-17"><a aria-label="17"></a>)</span>
+<span id="cb3-18"><a aria-label="18"></a><span class="fu">legend</span>(</span>
+<span id="cb3-19"><a aria-label="19"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb3-20"><a aria-label="20"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.15</span>),</span>
+<span id="cb3-21"><a aria-label="21"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-22"><a aria-label="22"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-23"><a aria-label="23"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-24"><a aria-label="24"></a>  <span class="at">fill =</span> die_colors,</span>
+<span id="cb3-25"><a aria-label="25"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fair die"</span>, <span class="st">"loaded die"</span>)</span>
+<span id="cb3-26"><a aria-label="26"></a>)</span>
+<span id="cb3-27"><a aria-label="27"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-least-testing-error" class="quarto-float quarto-figure quarto-figure-center" alt="Side-by-side bars for the six faces of a die. A fair die has bars of the same height, one sixth, at every face. A loaded die has bars of height 0.1 at faces one to five and 0.5 at face six. At each face the shorter of the two bars is filled: the loaded bar at faces one to five and the fair bar at face six.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-least-testing-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">Probabilities</a> of the six faces for a fair die and a loaded die. At each face the shorter bar is filled, and the filled heights add up to the least <a href="#/def-total-testing-error">total error</a>, <span class="math inline">\(2/3\)</span>.
+</figcaption><div aria-describedby="fig-least-testing-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="testing-two-distributions_files/figure-html/least-testing-error-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Probabilities of the six faces for a fair die and a loaded die. At each face the shorter bar is filled, and the filled heights add up to the least total error, 2/3."><img data-src="testing-two-distributions_files/figure-html/least-testing-error-1.svg" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section></section><section><section id="sec-pinsker" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Distance and divergence</h1>
+
+</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the lem-kl-divergence-two-groups div. --><div id="lem-kl-divergence-two-groups" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 1 (Merging outcomes into two groups does not increase the divergence)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, where every <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> with a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(p_k\)</span> under <span class="math inline">\(p\)</span> also has a positive probability <span class="math inline">\(q_k\)</span> under <span class="math inline">\(q\)</span>. Let <span class="math inline">\(A\)</span> be an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a>, and let <span class="math inline">\(a = \sum_{k \in A} p_k\)</span> and <span class="math inline">\(b = \sum_{k \in A} q_k\)</span> be its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>. Then the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> is at least the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between the probabilities of the two groups:</p>
+<p><span id="eq-kl-divergence-two-groups"><span class="math display">\[
+{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge {{D_{\mathrm{KL}}}\mathopen{}\left((a, 1 - a) \,\Vert\, (b, 1 - b)\right)\mathclose{}}.
+\tag{6}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Every sum of <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> below runs only over <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> with <span class="math inline">\(p_k &gt; 0\)</span>, because the other terms of <a href="https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-discrete">the divergence of two mass functions</a> are <span class="math inline">\(0\)</span>. It is enough to show that</p>
+<p><span id="eq-kl-divergence-two-groups-part"><span class="math display">\[
+\sum_{k \in A} p_k {\ln\mathopen{}\left(\frac{p_k}{q_k}\right)\mathclose{}} \ge a {\ln\mathopen{}\left(\frac{a}{b}\right)\mathclose{}},
+\tag{7}\]</span></span></p>
+<p>because the same steps for the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-complement">complement</a> of <span class="math inline">\(A\)</span> shows that the rest of the sum is at least <span class="math inline">\((1 - a) {\ln\mathopen{}\left(\frac{1 - a}{1 - b}\right)\mathclose{}}\)</span>, and adding the two <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequalities</a> gives <a href="#/eq-kl-divergence-two-groups" class="quarto-xref">Equation&nbsp;6</a>. The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural logarithm</a> loses no generality, since any other base divides both sides of <a href="#/eq-kl-divergence-two-groups" class="quarto-xref">Equation&nbsp;6</a> by the same positive number.</p>
+<p>If <span class="math inline">\(a = 0\)</span>, both sides of <a href="#/eq-kl-divergence-two-groups-part" class="quarto-xref">Equation&nbsp;7</a> are <span class="math inline">\(0\)</span>. If <span class="math inline">\(a &gt; 0\)</span>, some <span class="math inline">\(k\)</span> in <span class="math inline">\(A\)</span> has <span class="math inline">\(p_k &gt; 0\)</span>, so <span class="math inline">\(q_k &gt; 0\)</span> and <span class="math inline">\(b &gt; 0\)</span>. Since <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent"><span class="math inline">\(\ln t \le t - 1\)</span></a> for every <span class="math inline">\(t &gt; 0\)</span>,</p>
+<p><span id="eq-kl-divergence-two-groups-proof"><span class="math display">\[
+\begin{aligned}
+a {\ln\mathopen{}\left(\frac{a}{b}\right)\mathclose{}} - \sum_{k \in A} p_k {\ln\mathopen{}\left(\frac{p_k}{q_k}\right)\mathclose{}}
+&amp;= \sum_{k \in A} p_k {\ln\mathopen{}\left(\frac{a}{b}\right)\mathclose{}} - \sum_{k \in A} p_k {\ln\mathopen{}\left(\frac{p_k}{q_k}\right)\mathclose{}} &amp;&amp; \text{(definition of } a \text{)} \\
+&amp;= \sum_{k \in A} p_k \mathopen{}\left({\ln\mathopen{}\left(\frac{a}{b}\right)\mathclose{}} - {\ln\mathopen{}\left(\frac{p_k}{q_k}\right)\mathclose{}}\right)\mathclose{} &amp;&amp; \text{(combine the sums)} \\
+&amp;= \sum_{k \in A} p_k {\ln\mathopen{}\left(\frac{a \, q_k}{b \, p_k}\right)\mathclose{}} &amp;&amp; \text{(difference of logarithms)} \\
+&amp;\le \sum_{k \in A} p_k \mathopen{}\left(\frac{a \, q_k}{b \, p_k} - 1\right)\mathclose{} &amp;&amp; \text{(} \ln t \le t - 1 \text{)} \\
+&amp;= \frac{a}{b} \sum_{k \in A} q_k - \sum_{k \in A} p_k &amp;&amp; \text{(multiply out)} \\
+&amp;\le \frac{a}{b} \, b - a &amp;&amp; \text{(the first sum is at most } b \text{)} \\
+&amp;= 0,
+\end{aligned}
+\tag{8}\]</span></span></p>
+<p>which is <a href="#/eq-kl-divergence-two-groups-part" class="quarto-xref">Equation&nbsp;7</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-kl-divergence-two-groups" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Even and odd sides of a loaded die)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers -->
+<p>A loaded die shows six with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> and each other side with probability <span class="math inline">\(0.1\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of the loaded die from a fair one is</p>
+<p><span id="eq-exm-kl-divergence-two-groups"><span class="math display">\[\tfrac{5}{6} \ln \frac{1/6}{0.1} + \tfrac{1}{6} \ln \frac{1/6}{0.5} \approx 0.243 \text{ nats}. \tag{9}\]</span></span></p>
+<p>Now record only whether the side is even. The probability of an even side is <span class="math inline">\(0.5\)</span> for the fair die and <span class="math inline">\(0.7\)</span> for the loaded one, and the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> falls to</p>
+<p><span id="eq-exm-kl-divergence-two-groups-even"><span class="math display">\[0.5 \ln \frac{0.5}{0.7} + 0.5 \ln \frac{0.5}{0.3} \approx 0.087 \text{ nats}. \tag{10}\]</span></span></p>
+<p>The record no longer says which even side came up, and six is the only even side that is more likely on the loaded die.</p>
+</div>
+</section><section class="slide level2"><div id="lem-pinsker-two-outcomes" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 2 (With two outcomes, the divergence is at least twice the squared difference)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(a\)</span> be in <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span> and let <span class="math inline">\(b\)</span> be in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>. Measured in <a href="./entropy.html#def-nat">nats</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass functions</a> <span class="math inline">\((a, 1 - a)\)</span> and <span class="math inline">\((b, 1 - b)\)</span> is at least twice the squared difference of <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>:</p>
+<p><span id="eq-pinsker-two-outcomes"><span class="math display">\[
+{{D_{\mathrm{KL}}}\mathopen{}\left((a, 1 - a) \,\Vert\, (b, 1 - b)\right)\mathclose{}} \ge 2 {\mathopen{}\left(a - b\right)\mathclose{}}^2.
+\tag{11}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(g(b) \stackrel{\text{def}}{=}{{D_{\mathrm{KL}}}\mathopen{}\left((a, 1 - a) \,\Vert\, (b, 1 - b)\right)\mathclose{}} - 2 {\mathopen{}\left(a - b\right)\mathclose{}}^2\)</span> for a fixed <span class="math inline">\(a\)</span>. The part of the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> that depends on <span class="math inline">\(b\)</span> is <span class="math inline">\(-a {\ln\mathopen{}\left(b\right)\mathclose{}} - (1 - a) {\ln\mathopen{}\left(1 - b\right)\mathclose{}}\)</span>, so the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of <span class="math inline">\(g\)</span> is</p>
+<p><span id="eq-pinsker-two-outcomes-derivative"><span class="math display">\[
+\begin{aligned}
+g'(b)
+&amp;= -\frac{a}{b} + \frac{1 - a}{1 - b} + 4 {\mathopen{}\left(a - b\right)\mathclose{}} &amp;&amp; \text{(differentiate each term)} \\
+&amp;= \frac{b - a}{b (1 - b)} - 4 {\mathopen{}\left(b - a\right)\mathclose{}} &amp;&amp; \text{(common denominator)} \\
+&amp;= {\mathopen{}\left(b - a\right)\mathclose{}} \mathopen{}\left(\frac{1}{b (1 - b)} - 4\right)\mathclose{}. &amp;&amp; \text{(factor out } b - a \text{)}
+\end{aligned}
+\tag{12}\]</span></span></p>
+<p>The product <span class="math inline">\(b (1 - b) = \tfrac{1}{4} - {\mathopen{}\left(b - \tfrac{1}{2}\right)\mathclose{}}^2\)</span> is at most <span class="math inline">\(\tfrac{1}{4}\)</span>, so the last factor is never negative. Hence <span class="math inline">\(g\)</span> does not increase where <span class="math inline">\(b &lt; a\)</span>, and does not decrease where <span class="math inline">\(b &gt; a\)</span>.</p>
+<ul>
+<li>If <span class="math inline">\(a\)</span> is in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>, then <span class="math inline">\(g\)</span> is smallest at <span class="math inline">\(b = a\)</span>, where <span class="math inline">\(g(a) = 0\)</span>.</li>
+<li>If <span class="math inline">\(a = 0\)</span>, then <span class="math inline">\(g(b) = -{\ln\mathopen{}\left(1 - b\right)\mathclose{}} - 2 b^2\)</span> does not decrease on <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>, and its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit">limit</a> is <span class="math inline">\(0\)</span> as <span class="math inline">\(b \to 0\)</span>.</li>
+<li>If <span class="math inline">\(a = 1\)</span>, then <span class="math inline">\(g(b) = -{\ln\mathopen{}\left(b\right)\mathclose{}} - 2 (1 - b)^2\)</span> does not increase on <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>, and its limit is <span class="math inline">\(0\)</span> as <span class="math inline">\(b \to 1\)</span>.</li>
+</ul>
+<p>In each case <span class="math inline">\(g(b) \ge 0\)</span> for every <span class="math inline">\(b\)</span> in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>, which is the claim.</p>
+</div>
+</section><section class="slide level2"><div id="exm-pinsker-two-outcomes" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (A fair coin and a coin with 70 heads in 100)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers -->
+<p>One coin lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> and another with probability <span class="math inline">\(0.7\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of the second coin from the first is <span class="math inline">\(0.087\)</span> <a href="./entropy.html#def-nat">nats</a>, computed in <a href="#/exm-kl-divergence-two-groups" class="quarto-xref">Example&nbsp;4</a>. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> in <a href="#/lem-pinsker-two-outcomes" class="quarto-xref">Lemma&nbsp;2</a> is</p>
+<p><span id="eq-exm-pinsker-two-outcomes"><span class="math display">\[2 \, (0.5 - 0.7)^2 = 0.08 \text{ nats}. \tag{13}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is larger than the bound.</p>
+</div>
+</section><section class="slide level2"><div id="thm-pinsker" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (Pinsker’s inequality: the total variation distance is at most the square root of half the divergence)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. Their <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> <span class="math inline">\({{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}\)</span> is at most the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of half their <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span> in <a href="./entropy.html#def-nat">nats</a>:</p>
+<p><span id="eq-pinsker"><span class="math display">\[
+{{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}} \le \sqrt{\tfrac{1}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}.
+\tag{14}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>If <span class="math inline">\(p = q\)</span>, both sides are <span class="math inline">\(0\)</span>. If some <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> has a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> under <span class="math inline">\(p\)</span> and probability <span class="math inline">\(0\)</span> under <span class="math inline">\(q\)</span>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is infinite, and there is nothing to prove. In the remaining case, let <span class="math inline">\(A = {{\mathopen{}\left\{k : p_k &gt; q_k\right\}\mathclose{}}}\)</span>, and let <span class="math inline">\(a = \sum_{k \in A} p_k\)</span> and <span class="math inline">\(b = \sum_{k \in A} q_k\)</span>. The <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a> <span class="math inline">\(A\)</span> <a href="https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum">attains the largest absolute difference</a> between the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> under <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>, so</p>
+<p><span id="eq-pinsker-proof-event"><span class="math display">\[
+a - b = {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}.
+\tag{15}\]</span></span></p>
+<p>Since <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> are different, this <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">distance</a> is positive, and <span class="math inline">\(a\)</span> is larger than <span class="math inline">\(b\)</span>.</p>
+<p>The number <span class="math inline">\(b\)</span> is in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>. It is less than <span class="math inline">\(1\)</span> because it is less than <span class="math inline">\(a\)</span>, which is at most <span class="math inline">\(1\)</span>. It is positive because <span class="math inline">\(a\)</span> is positive: some outcome in <span class="math inline">\(A\)</span> has a positive probability under <span class="math inline">\(p\)</span>, and then also under <span class="math inline">\(q\)</span>. Both <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma">lemmas</a> apply:</p>
+<p><span id="eq-pinsker-proof"><span class="math display">\[
+\begin{aligned}
+{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+&amp;\ge {{D_{\mathrm{KL}}}\mathopen{}\left((a, 1 - a) \,\Vert\, (b, 1 - b)\right)\mathclose{}} &amp;&amp; \text{(merge the outcomes into two groups)} \\
+&amp;\ge 2 {\mathopen{}\left(a - b\right)\mathclose{}}^2 &amp;&amp; \text{(inequality for two outcomes)} \\
+&amp;= 2 \, {{d_{\mathrm{TV}}}\mathopen{}\left(p, q\right)\mathclose{}}^2. &amp;&amp; \text{(} a - b \text{ is the distance)}
+\end{aligned}
+\tag{16}\]</span></span></p>
+<p>The first step is <a href="#/lem-kl-divergence-two-groups" class="quarto-xref">Lemma&nbsp;1</a>, and the second is <a href="#/lem-pinsker-two-outcomes" class="quarto-xref">Lemma&nbsp;2</a>. Dividing by <span class="math inline">\(2\)</span> and taking <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square roots</a> gives <a href="#/eq-pinsker" class="quarto-xref">Equation&nbsp;14</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-pinsker" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Pinsker’s inequality for a fair coin and a second coin)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p = (0.5, 0.5)\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = (b, 1 - b)\)</span> be the mass function of a second coin that shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(b\)</span>. Their <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> is <span class="math inline">\(\mathopen{}\left|0.5 - b\right|\mathclose{}\)</span>. <a href="#/fig-pinsker" class="quarto-xref">Figure&nbsp;4</a> compares it with the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> in <a href="#/thm-pinsker" class="quarto-xref">Theorem&nbsp;2</a>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># distance and bound between a fair coin and a coin with each heads probability</span></span>
+<span id="cb4-2"><a aria-label="2"></a>heads_prob <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.001</span>, <span class="fl">0.999</span>, <span class="at">length.out =</span> <span class="dv">999</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>tv_distance <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="fl">0.5</span> <span class="sc">-</span> heads_prob)</span>
+<span id="cb4-4"><a aria-label="4"></a>kl_nats <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> heads_prob) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> heads_prob))</span>
+<span id="cb4-5"><a aria-label="5"></a>pinsker_bound <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(kl_nats <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb4-6"><a aria-label="6"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb4-7"><a aria-label="7"></a><span class="fu">plot</span>(</span>
+<span id="cb4-8"><a aria-label="8"></a>  <span class="at">x =</span> heads_prob,</span>
+<span id="cb4-9"><a aria-label="9"></a>  <span class="at">y =</span> tv_distance,</span>
+<span id="cb4-10"><a aria-label="10"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.2</span>),</span>
+<span id="cb4-14"><a aria-label="14"></a>  <span class="at">xlab =</span> <span class="st">"Probability of heads of the second coin"</span>,</span>
+<span id="cb4-15"><a aria-label="15"></a>  <span class="at">ylab =</span> <span class="st">"Distance"</span></span>
+<span id="cb4-16"><a aria-label="16"></a>)</span>
+<span id="cb4-17"><a aria-label="17"></a><span class="fu">lines</span>(<span class="at">x =</span> heads_prob, <span class="at">y =</span> pinsker_bound, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb4-18"><a aria-label="18"></a><span class="fu">legend</span>(</span>
+<span id="cb4-19"><a aria-label="19"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb4-20"><a aria-label="20"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.14</span>),</span>
+<span id="cb4-21"><a aria-label="21"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-22"><a aria-label="22"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-23"><a aria-label="23"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-24"><a aria-label="24"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-25"><a aria-label="25"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb4-26"><a aria-label="26"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
+<span id="cb4-27"><a aria-label="27"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"total variation distance"</span>, <span class="st">"Pinsker's bound"</span>)</span>
+<span id="cb4-28"><a aria-label="28"></a>)</span>
+<span id="cb4-29"><a aria-label="29"></a><span class="fu">par</span>(old_par)</span>
+<span id="cb4-30"><a aria-label="30"></a>kl_example <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.6</span>) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-pinsker" class="quarto-float quarto-figure quarto-figure-center" alt="Two curves against the probability of heads of the second coin, from 0 to 1. A solid V-shaped curve is zero at 0.5 and rises to 0.5 at each end. A dashed curve touches the solid one at 0.5, stays close to it from about 0.3 to 0.7, and rises steeply above it near 0 and 1.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pinsker-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">Total variation distance</a> between a fair coin and a second coin, and the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> on it from Pinsker’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a>.
+</figcaption><div aria-describedby="fig-pinsker-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="testing-two-distributions_files/figure-html/pinsker-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Total variation distance between a fair coin and a second coin, and the upper bound on it from Pinsker’s inequality."><img data-src="testing-two-distributions_files/figure-html/pinsker-1.svg" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> is close to the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">distance</a> when the coins are similar. At <span class="math inline">\(b = 0.6\)</span> the distance is <span class="math inline">\(0.1\)</span>, and the bound is <span class="math inline">\(0.1010\)</span>. When <span class="math inline">\(b\)</span> is near <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span> the bound is larger than <span class="math inline">\(1\)</span>, and it says nothing, because a <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> is never larger than <span class="math inline">\(1\)</span>.</p>
+</div>
+</section></section><section><section id="sec-testing-many-observations" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Many observations</h1>
+
+</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-n-fold-mass-function div. --><div id="def-n-fold-mass-function" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Mass function of independent observations)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>. The <strong><span class="math inline">\(n\)</span>-fold product</strong> of <span class="math inline">\(p\)</span> is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf">joint probability mass function</a> of <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> from <span class="math inline">\(p\)</span> <span class="citation" data-cites="wikipedia_product_measure">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>:</p>
+<p><span id="eq-n-fold-mass-function"><span class="math display">\[
+{p^{\otimes n}}(x_1, \ldots, x_n) \stackrel{\text{def}}{=}\prod_{i=1}^{n} p_{x_i}.
+\tag{17}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-n-fold-mass-function" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Two flips of a biased coin)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example is a table of four probabilities -->
+<p>Let <span class="math inline">\(q = (0.9, 0.1)\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a coin that shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span>, where <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span> is heads. Its <a href="#/def-n-fold-mass-function">2-fold product</a> gives each pair of flips a probability:</p>
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">First flip</th>
+<th style="text-align: left;">Second flip</th>
+<th style="text-align: left;">Probability under <span class="math inline">\({q^{\otimes 2}}\)</span>
+</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">heads</td>
+<td style="text-align: left;">heads</td>
+<td style="text-align: left;"><span class="math inline">\(0.9 \times 0.9 = 0.81\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">heads</td>
+<td style="text-align: left;">tails</td>
+<td style="text-align: left;"><span class="math inline">\(0.9 \times 0.1 = 0.09\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">tails</td>
+<td style="text-align: left;">heads</td>
+<td style="text-align: left;"><span class="math inline">\(0.1 \times 0.9 = 0.09\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">tails</td>
+<td style="text-align: left;">tails</td>
+<td style="text-align: left;"><span class="math inline">\(0.1 \times 0.1 = 0.01\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The four probabilities add up to <span class="math inline">\(1\)</span>. Number the four <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pairs</a> from <span class="math inline">\(1\)</span> to <span class="math inline">\(4\)</span>, and <span class="math inline">\({q^{\otimes 2}}\)</span> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, 4\right\}\mathclose{}}\)</span>. In the same way, <span class="math inline">\({q^{\otimes n}}\)</span> is a probability mass function on <span class="math inline">\(K^{n}\)</span> outcomes, so every definition and result for <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> also applies to <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-kl-divergence-n-fold" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (The divergence grows in proportion to the number of observations)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, where every <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> with a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(p_k\)</span> under <span class="math inline">\(p\)</span> also has a positive probability <span class="math inline">\(q_k\)</span> under <span class="math inline">\(q\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> between their <a href="#/def-n-fold-mass-function"><span class="math inline">\(n\)</span>-fold products</a> is <span class="math inline">\(n\)</span> times the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>:</p>
+<p><span id="eq-kl-divergence-n-fold"><span class="math display">\[
+{{D_{\mathrm{KL}}}\mathopen{}\left({p^{\otimes n}} \,\Vert\, {q^{\otimes n}}\right)\mathclose{}} = n\, {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}.
+\tag{18}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>, each with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> <span class="math inline">\(p\)</span>, so that their <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf">joint mass function</a> is <span class="math inline">\({p^{\otimes n}}\)</span>. Each <span class="math inline">\(p_{X_i}\)</span> is positive with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span>, and so is each <span class="math inline">\(q_{X_i}\)</span>, so every <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> below is finite. Then</p>
+<p><span id="eq-kl-divergence-n-fold-proof"><span class="math display">\[
+\begin{aligned}
+{{D_{\mathrm{KL}}}\mathopen{}\left({p^{\otimes n}} \,\Vert\, {q^{\otimes n}}\right)\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[\log \frac{\prod_{i=1}^{n} p_{X_i}}{\prod_{i=1}^{n} q_{X_i}}\right]\mathclose{}} &amp;&amp; \text{(definition of the divergence)} \\
+&amp;= {\mathbb{E}\mathopen{}\left[\sum_{i=1}^{n} \log \frac{p_{X_i}}{q_{X_i}}\right]\mathclose{}} &amp;&amp; \text{(logarithm of a product)} \\
+&amp;= \sum_{i=1}^{n} {\mathbb{E}\mathopen{}\left[\log \frac{p_{X_i}}{q_{X_i}}\right]\mathclose{}} &amp;&amp; \text{(linearity of expectation)} \\
+&amp;= \sum_{i=1}^{n} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} &amp;&amp; \text{(each } X_i \text{ has mass function } p \text{)} \\
+&amp;= n\, {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}. &amp;&amp; \text{(} n\text{ equal terms)}
+\end{aligned}
+\tag{19}\]</span></span></p>
+<p>The third step is <a href="https://morrison-lab.github.io/pds/expectation.html#lem-linearity-finite-sum">linearity of expectation</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-kl-divergence-n-fold" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Ten flips of each coin)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one product -->
+<p>Flip one of the two coins in <a href="#/exm-pinsker-two-outcomes" class="quarto-xref">Example&nbsp;5</a> ten times. There are <span class="math inline">\(2^{10} = 1024\)</span> possible lists of results. By <a href="#/thm-kl-divergence-n-fold" class="quarto-xref">Theorem&nbsp;3</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> between the two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass functions</a> on these lists needs no sum over them. It is <span class="math inline">\(10 \cdot 0.087 = 0.87\)</span> <a href="./entropy.html#def-nat">nats</a>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-testing-sample-size" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (A small divergence keeps the total error large)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, where every <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> with a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(p_k\)</span> under <span class="math inline">\(p\)</span> also has a positive probability <span class="math inline">\(q_k\)</span> under <span class="math inline">\(q\)</span>. Let <span class="math inline">\(\Psi\)</span> be a <a href="#/def-two-distribution-test">test between</a> the <a href="#/def-n-fold-mass-function"><span class="math inline">\(n\)</span>-fold products</a> <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span>. Its <a href="#/def-total-testing-error">total error</a> <span class="math inline">\({{\operatorname{err}_{{p^{\otimes n}}, {q^{\otimes n}}}}\mathopen{}\left(\Psi\right)\mathclose{}}\)</span> is at least one minus the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of <span class="math inline">\(n/ 2\)</span> times the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span> in <a href="./entropy.html#def-nat">nats</a>:</p>
+<p><span id="eq-testing-sample-size"><span class="math display">\[
+{{\operatorname{err}_{{p^{\otimes n}}, {q^{\otimes n}}}}\mathopen{}\left(\Psi\right)\mathclose{}} \ge 1 - \sqrt{\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}.
+\tag{20}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span id="eq-testing-sample-size-proof"><span class="math display">\[
+\begin{aligned}
+{{\operatorname{err}_{{p^{\otimes n}}, {q^{\otimes n}}}}\mathopen{}\left(\Psi\right)\mathclose{}}
+&amp;\ge 1 - {{d_{\mathrm{TV}}}\mathopen{}\left({p^{\otimes n}}, {q^{\otimes n}}\right)\mathclose{}} &amp;&amp; \text{(least total error)} \\
+&amp;\ge 1 - \sqrt{\tfrac{1}{2} {{D_{\mathrm{KL}}}\mathopen{}\left({p^{\otimes n}} \,\Vert\, {q^{\otimes n}}\right)\mathclose{}}} &amp;&amp; \text{(Pinsker's inequality)} \\
+&amp;= 1 - \sqrt{\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}. &amp;&amp; \text{(divergence of the products)}
+\end{aligned}
+\tag{21}\]</span></span></p>
+<p>The three steps are <a href="#/thm-least-testing-error" class="quarto-xref">Theorem&nbsp;1</a>, <a href="#/thm-pinsker" class="quarto-xref">Theorem&nbsp;2</a>, and <a href="#/thm-kl-divergence-n-fold" class="quarto-xref">Theorem&nbsp;3</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-four-flips" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Four flips cannot tell the coins apart)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one bound -->
+<p>Flip one of the two coins in <a href="#/exm-pinsker-two-outcomes" class="quarto-xref">Example&nbsp;5</a> four times, and <a href="./fano-inequality.html#def-guess">guess</a> which coin it was. With the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of <span class="math inline">\(0.087\)</span> <a href="./entropy.html#def-nat">nats</a> per flip, <a href="#/thm-testing-sample-size" class="quarto-xref">Theorem&nbsp;4</a> says that every <a href="#/def-two-distribution-test">test</a> has <a href="#/def-total-testing-error">total error</a> at least</p>
+<p><span id="eq-exm-four-flips"><span class="math display">\[1 - \sqrt{\tfrac{4}{2} \cdot 0.087} \approx 0.58. \tag{22}\]</span></span></p>
+<p>A test that ignores the flips has total error <span class="math inline">\(1\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="cor-testing-sample-size" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (A test with a small total error needs at least a constant over the divergence in observations)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be different <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, where every <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> with a positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(p_k\)</span> under <span class="math inline">\(p\)</span> also has a positive probability <span class="math inline">\(q_k\)</span> under <span class="math inline">\(q\)</span>. Let <span class="math inline">\(\delta\)</span> be in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>, and suppose that a <a href="#/def-two-distribution-test">test between</a> the <a href="#/def-n-fold-mass-function"><span class="math inline">\(n\)</span>-fold products</a> of <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> has <a href="#/def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span>. The number of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> <span class="math inline">\(n\)</span> is at least <span class="math inline">\(2 (1 - \delta)^2\)</span> divided by the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span> in <a href="./entropy.html#def-nat">nats</a>:</p>
+<p><span id="eq-testing-sample-size-n"><span class="math display">\[
+n\ge \frac{2 (1 - \delta)^2}{{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}.
+\tag{23}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="#/def-total-testing-error">total error</a> is at most <span class="math inline">\(\delta\)</span>, and by <a href="#/thm-testing-sample-size" class="quarto-xref">Theorem&nbsp;4</a> it is at least <span class="math inline">\(1 - \sqrt{\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}\)</span>, so</p>
+<p><span id="eq-testing-sample-size-n-root"><span class="math display">\[
+\sqrt{\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}} \ge 1 - \delta.
+\tag{24}\]</span></span></p>
+<p>Both sides are nonnegative, so squaring keeps the order:</p>
+<p><span id="eq-testing-sample-size-n-square"><span class="math display">\[
+\tfrac{n}{2} {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge (1 - \delta)^2.
+\tag{25}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is positive, <a href="https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative">because <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> are different</a>, so solving for <span class="math inline">\(n\)</span> gives <a href="#/eq-testing-sample-size-n" class="quarto-xref">Equation&nbsp;23</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-testing-sample-size" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Flips needed to notice a slightly biased coin)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>A coin shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> or <span class="math inline">\(0.6\)</span>, and it is flipped <span class="math inline">\(n\)</span> times. <a href="#/fig-testing-sample-size" class="quarto-xref">Figure&nbsp;5</a> shows the least <a href="#/def-total-testing-error">total error of a test</a>, from <a href="#/thm-least-testing-error" class="quarto-xref">Theorem&nbsp;1</a>, and the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="#/def-total-testing-error">total error</a> from <a href="#/thm-testing-sample-size" class="quarto-xref">Theorem&nbsp;4</a>. Two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence">sequences</a> of flips with the same number of heads have the same probability under each coin, so the least total error is the sum, over the possible numbers of heads, of the smaller of the two <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial">binomial</a> probabilities.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># least total error of a test between coins with heads probability 0.5 and 0.6</span></span>
+<span id="cb5-2"><a aria-label="2"></a>least_error <span class="ot">&lt;-</span> <span class="cf">function</span>(n_flips) {</span>
+<span id="cb5-3"><a aria-label="3"></a>  n_heads <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n_flips</span>
+<span id="cb5-4"><a aria-label="4"></a>  <span class="fu">sum</span>(<span class="fu">pmin</span>(</span>
+<span id="cb5-5"><a aria-label="5"></a>    <span class="fu">dbinom</span>(n_heads, <span class="at">size =</span> n_flips, <span class="at">prob =</span> <span class="fl">0.5</span>),</span>
+<span id="cb5-6"><a aria-label="6"></a>    <span class="fu">dbinom</span>(n_heads, <span class="at">size =</span> n_flips, <span class="at">prob =</span> <span class="fl">0.6</span>)</span>
+<span id="cb5-7"><a aria-label="7"></a>  ))</span>
+<span id="cb5-8"><a aria-label="8"></a>}</span>
+<span id="cb5-9"><a aria-label="9"></a>flips <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">400</span></span>
+<span id="cb5-10"><a aria-label="10"></a>exact_error <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="at">X =</span> flips, <span class="at">FUN =</span> least_error)</span>
+<span id="cb5-11"><a aria-label="11"></a>kl_coins <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.6</span>) <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.4</span>)</span>
+<span id="cb5-12"><a aria-label="12"></a>error_bound <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sqrt</span>(flips <span class="sc">*</span> kl_coins <span class="sc">/</span> <span class="dv">2</span>))</span>
+<span id="cb5-13"><a aria-label="13"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb5-14"><a aria-label="14"></a><span class="fu">plot</span>(</span>
+<span id="cb5-15"><a aria-label="15"></a>  <span class="at">x =</span> flips,</span>
+<span id="cb5-16"><a aria-label="16"></a>  <span class="at">y =</span> exact_error,</span>
+<span id="cb5-17"><a aria-label="17"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb5-18"><a aria-label="18"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb5-19"><a aria-label="19"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb5-20"><a aria-label="20"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb5-21"><a aria-label="21"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
+<span id="cb5-22"><a aria-label="22"></a>  <span class="at">ylab =</span> <span class="st">"Total error"</span></span>
+<span id="cb5-23"><a aria-label="23"></a>)</span>
+<span id="cb5-24"><a aria-label="24"></a><span class="fu">lines</span>(<span class="at">x =</span> flips, <span class="at">y =</span> error_bound, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb5-25"><a aria-label="25"></a><span class="fu">legend</span>(</span>
+<span id="cb5-26"><a aria-label="26"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb5-27"><a aria-label="27"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.14</span>),</span>
+<span id="cb5-28"><a aria-label="28"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-29"><a aria-label="29"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-30"><a aria-label="30"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb5-31"><a aria-label="31"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb5-32"><a aria-label="32"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb5-33"><a aria-label="33"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
+<span id="cb5-34"><a aria-label="34"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"least total error of any test"</span>, <span class="st">"lower bound"</span>)</span>
+<span id="cb5-35"><a aria-label="35"></a>)</span>
+<span id="cb5-36"><a aria-label="36"></a><span class="fu">par</span>(old_par)</span>
+<span id="cb5-37"><a aria-label="37"></a>max_error <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb5-38"><a aria-label="38"></a>flips_bound <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> max_error)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> kl_coins)</span>
+<span id="cb5-39"><a aria-label="39"></a>flips_needed <span class="ot">&lt;-</span> <span class="fu">min</span>(flips[exact_error <span class="sc">&lt;=</span> max_error])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-testing-sample-size" class="quarto-float quarto-figure quarto-figure-center" alt="Two falling curves against the number of flips, from 0 to 400. Both start at 1. A dashed curve falls faster and reaches 0 just before 100 flips. A solid curve falls more slowly and is about 0.04 at 400 flips. At every number of flips, the solid curve is at or above the dashed one.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-testing-sample-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Least <a href="#/def-total-testing-error">total error of a test</a> between a fair coin and a coin that shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.6\)</span>, and the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on it from the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>. Where the formula for the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> is negative, the figure shows <span class="math inline">\(0\)</span>.
+</figcaption><div aria-describedby="fig-testing-sample-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="testing-two-distributions_files/figure-html/testing-sample-size-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Least total error of a test between a fair coin and a coin that shows heads with probability 0.6, and the lower bound on it from the Kullback–Leibler divergence. Where the formula for the bound is negative, the figure shows 0."><img data-src="testing-two-distributions_files/figure-html/testing-sample-size-1.svg" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \approx 0.0204\)</span> <a href="./entropy.html#def-nat">nats</a> per flip. By <a href="#/thm-kl-divergence-n-fold" class="quarto-xref">Theorem&nbsp;3</a>, it is <span class="math inline">\(80\)</span> times as large, or about <span class="math inline">\(1.63\)</span> nats, for <span class="math inline">\(80\)</span> flips. For a <a href="#/def-total-testing-error">total error</a> of at most <span class="math inline">\(0.1\)</span>, <a href="#/cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a> says that at least <span class="math inline">\(80\)</span> flips are needed. The best <a href="#/def-two-distribution-test">test</a> first reaches that total error at <span class="math inline">\(267\)</span> flips, so the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> is correct, but it is less than the number of flips needed.</p>
+</div>
+</section><section class="slide level2"><div id="exr-three-outcome-test" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Testing from one observation with three outcomes)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<p>Under <span class="math inline">\(p\)</span>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(3\)</span> have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(0.5\)</span>, <span class="math inline">\(0.3\)</span>, and <span class="math inline">\(0.2\)</span>. Under <span class="math inline">\(q\)</span>, they have probabilities <span class="math inline">\(0.2\)</span>, <span class="math inline">\(0.3\)</span>, and <span class="math inline">\(0.5\)</span>.</p>
+<p>What is the least <a href="#/def-total-testing-error">total error of a test</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> from one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observation</a>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-three-outcome-test" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<p>The least <a href="#/def-total-testing-error">total error</a> is <span class="math inline">\(0.7\)</span>. By <a href="#/thm-least-testing-error" class="quarto-xref">Theorem&nbsp;1</a> it is one minus the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a>, which is half of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute differences</a>:</p>
+<p><span id="eq-sol-three-outcome-test"><span class="math display">\[
+\tfrac{1}{2} \mathopen{}\left(\mathopen{}\left|0.5 - 0.2\right|\mathclose{} + \mathopen{}\left|0.3 - 0.3\right|\mathclose{} + \mathopen{}\left|0.2 - 0.5\right|\mathclose{}\right)\mathclose{} = 0.3.
+\tag{26}\]</span></span></p>
+<p>The <a href="#/def-two-distribution-test">test</a> that chooses <span class="math inline">\(q\)</span> only for the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(3\)</span> has total error <span class="math inline">\(0.7\)</span>. It is wrong with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.2\)</span> under <span class="math inline">\(p\)</span> and with probability <span class="math inline">\(0.2 + 0.3 = 0.5\)</span> under <span class="math inline">\(q\)</span>. The choice for the outcome <span class="math inline">\(2\)</span> does not matter, because this outcome has the same probability under <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-kl-divergence-small-bias" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (The divergence between two coins is at most proportional to the squared difference)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}\)</span> be the mass function of a coin that is biased toward heads, which is <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span>. The difference <span class="math inline">\(\Delta\)</span> is a positive number, at most <span class="math inline">\(\tfrac{1}{4}\)</span>.</p>
+<p>Show that the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> in <a href="./entropy.html#def-nat">nats</a> satisfies <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \le \tfrac{8}{3} \Delta^2\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-kl-divergence-small-bias" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- restated-ok: this inequality is one step toward cor-flips-small-bias, which states the result -->
+<p>By <a href="https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-discrete">the divergence of two mass functions</a>,</p>
+<p><span id="eq-sol-kl-divergence-small-bias"><span class="math display">\[
+\begin{aligned}
+{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+&amp;= \tfrac{1}{2} {\ln\mathopen{}\left(\frac{1/2}{1/2 + \Delta}\right)\mathclose{}} + \tfrac{1}{2} {\ln\mathopen{}\left(\frac{1/2}{1/2 - \Delta}\right)\mathclose{}} &amp;&amp; \text{(sum over the two outcomes)} \\
+&amp;= \tfrac{1}{2} {\ln\mathopen{}\left(\frac{1}{1 + 2 \Delta}\right)\mathclose{}} + \tfrac{1}{2} {\ln\mathopen{}\left(\frac{1}{1 - 2 \Delta}\right)\mathclose{}} &amp;&amp; \text{(multiply top and bottom by } 2 \text{)} \\
+&amp;= \tfrac{1}{2} {\ln\mathopen{}\left(\frac{1}{(1 + 2 \Delta)(1 - 2 \Delta)}\right)\mathclose{}} &amp;&amp; \text{(logarithm of a product)} \\
+&amp;= \tfrac{1}{2} {\ln\mathopen{}\left(\frac{1}{1 - 4 \Delta^2}\right)\mathclose{}} &amp;&amp; \text{(difference of squares)} \\
+&amp;\le \tfrac{1}{2} \mathopen{}\left(\frac{1}{1 - 4 \Delta^2} - 1\right)\mathclose{} &amp;&amp; \text{(} \ln t \le t - 1 \text{)} \\
+&amp;= \frac{2 \Delta^2}{1 - 4 \Delta^2} &amp;&amp; \text{(common denominator)} \\
+&amp;\le \tfrac{4}{3} \cdot 2 \Delta^2 &amp;&amp; \text{(} 1 - 4 \Delta^2 \ge \tfrac{3}{4} \text{)} \\
+&amp;= \tfrac{8}{3} \Delta^2. &amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{27}\]</span></span></p>
+<p>The first <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> is <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent">a property of the logarithm</a>. The second holds because the difference is at most one quarter.</p>
+</div>
+</section><section class="slide level2"><div id="exr-flips-needed-small-bias" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (A slightly biased coin needs many flips)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}\)</span> be the mass function of a coin that is biased toward heads, which is <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span>. The difference <span class="math inline">\(\Delta\)</span> is a positive number, at most <span class="math inline">\(\tfrac{1}{4}\)</span>. Let <span class="math inline">\(\delta\)</span> be in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>.</p>
+<p>Show from <a href="#/exr-kl-divergence-small-bias" class="quarto-xref">Exercise&nbsp;2</a> that a <a href="#/def-two-distribution-test">test between</a> <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span> with <a href="#/def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> needs at least <span class="math inline">\(\tfrac{3}{4} (1 - \delta)^2 / \Delta^2\)</span> flips.</p>
+</div>
+</section><section class="slide level2"><div id="sol-flips-needed-small-bias" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- restated-ok: cor-flips-small-bias restates this inequality as its left side -->
+<p><span id="eq-sol-flips-needed-small-bias"><span class="math display">\[
+\begin{aligned}
+n
+&amp;\ge \frac{2 (1 - \delta)^2}{{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}} &amp;&amp; \text{(number of observations a test needs)} \\
+&amp;\ge \frac{2 (1 - \delta)^2}{\tfrac{8}{3} \Delta^2} &amp;&amp; \text{(the divergence is at most } \tfrac{8}{3} \Delta^2 \text{)} \\
+&amp;= \frac{3 (1 - \delta)^2}{4 \Delta^2}. &amp;&amp; \text{(simplify)}
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p>The first step is <a href="#/cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a>, and the second is <a href="#/exr-kl-divergence-small-bias" class="quarto-xref">Exercise&nbsp;2</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-flips-enough-small-bias" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Counting heads detects a slightly biased coin)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}\)</span> be the mass function of a coin that is biased toward heads, which is <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span>. The difference <span class="math inline">\(\Delta\)</span> is a positive number, at most <span class="math inline">\(\tfrac{1}{4}\)</span>. Let <span class="math inline">\(\delta\)</span> be in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>. Consider the <a href="#/def-two-distribution-test">test between</a> <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span> that chooses <span class="math inline">\({q^{\otimes n}}\)</span> exactly when the fraction of heads is more than <span class="math inline">\(\tfrac{1}{2} + \tfrac{\Delta}{2}\)</span>.</p>
+<p>Show from <a href="https://morrison-lab.github.io/pds/limit-theorems.html#thm-hoeffding">Hoeffding’s inequality</a> that this <a href="#/def-two-distribution-test">test</a> has <a href="#/def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> whenever the number of flips <span class="math inline">\(n\)</span> is at least <span class="math inline">\(\tfrac{2}{\Delta^2} {\ln\mathopen{}\left(\tfrac{2}{\delta}\right)\mathclose{}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-flips-enough-small-bias" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(X_i\)</span> be <span class="math inline">\(1\)</span> if flip <span class="math inline">\(i\)</span> is heads and <span class="math inline">\(0\)</span> if it is tails, and let <span class="math inline">\({{\bar{X}}_{n}}\)</span> be the fraction of heads.</p>
+<p>Under <span class="math inline">\(p\)</span> the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of <span class="math inline">\(X_i\)</span> is <span class="math inline">\(\tfrac{1}{2}\)</span>, and the <a href="#/def-two-distribution-test">test</a> is wrong when <span class="math inline">\({{\bar{X}}_{n}} - \tfrac{1}{2} &gt; \tfrac{\Delta}{2}\)</span>. Hoeffding’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> says that the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of this <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a> is at most <span class="math inline">\(\text{e}^{-2 n(\Delta/ 2)^2} = \text{e}^{-n\Delta^2 / 2}\)</span>. <!-- inline-ok --></p>
+<p>Under <span class="math inline">\(q\)</span> the mean of <span class="math inline">\(X_i\)</span> is <span class="math inline">\(\tfrac{1}{2} + \Delta\)</span>, and the test is wrong when <span class="math inline">\(\mathopen{}\left(\tfrac{1}{2} + \Delta\right)\mathclose{} - {{\bar{X}}_{n}} \ge \tfrac{\Delta}{2}\)</span>. Hoeffding’s inequality for the variables <span class="math inline">\(1 - X_i\)</span> says that the probability of this event is also at most <span class="math inline">\(\text{e}^{-n\Delta^2 / 2}\)</span>. <!-- inline-ok --></p>
+<p>The <a href="#/def-total-testing-error">total error</a> is the sum of the two probabilities:</p>
+<p><span id="eq-sol-flips-enough-small-bias"><span class="math display">\[
+\begin{aligned}
+{{\operatorname{err}_{{p^{\otimes n}}, {q^{\otimes n}}}}\mathopen{}\left(\Psi\right)\mathclose{}}
+&amp;\le 2 \text{e}^{-n\Delta^2 / 2} &amp;&amp; \text{(add the two probabilities)} \\
+&amp;\le 2 \text{e}^{-{\ln\mathopen{}\left(2 / \delta\right)\mathclose{}}} &amp;&amp; \text{(} n\Delta^2 / 2 \ge {\ln\mathopen{}\left(2 / \delta\right)\mathclose{}} \text{)} \\
+&amp;= \delta. &amp;&amp; \text{(simplify)}
+\end{aligned}
+\tag{29}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="cor-flips-small-bias" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 2 (The number of flips needed is between two constants over the squared difference)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p>Let <span class="math inline">\(p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}\)</span> be the mass function of a coin that is biased toward heads, which is <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span>. The difference <span class="math inline">\(\Delta\)</span> is a positive number, at most <span class="math inline">\(\tfrac{1}{4}\)</span>. Let <span class="math inline">\(\delta\)</span> be in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>, and let <span class="math inline">\(n^*\)</span> be the least number of flips for which some <a href="#/def-two-distribution-test">test between</a> <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span> has <a href="#/def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span>. For a fixed <span class="math inline">\(\delta\)</span>, the number <span class="math inline">\(n^*\)</span> is between two multiples of <span class="math inline">\(1 / \Delta^2\)</span>, up to rounding:</p>
+<p><span id="eq-flips-small-bias"><span class="math display">\[
+\frac{3 (1 - \delta)^2}{4} \cdot\frac{1}{\Delta^2}
+\le n^* \le
+{\mathopen{}\left\lceil 2 {\ln\mathopen{}\left(\frac{2}{\delta}\right)\mathclose{}} \cdot\frac{1}{\Delta^2}\right\rceil\mathclose{}}.
+\tag{30}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The left <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> follows from <a href="#/cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a>, as <a href="#/exr-flips-needed-small-bias" class="quarto-xref">Exercise&nbsp;3</a> shows. The right inequality follows from <a href="#/exr-flips-enough-small-bias" class="quarto-xref">Exercise&nbsp;4</a>, because the <a href="#/def-two-distribution-test">test</a> there has <a href="#/def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> at that number of flips.</p>
+</div>
+</section><section class="slide level2"><div id="exm-flips-small-bias" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (A coin with 55 heads in 100)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers -->
+<p>One coin is fair, and another lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.55\)</span>, so <span class="math inline">\(\Delta= 0.05\)</span> and <span class="math inline">\(1/\Delta^2 = 400\)</span>. Suppose that the <a href="#/def-total-testing-error">total error</a> must be at most <span class="math inline">\(\delta= 0.1\)</span>. <a href="#/cor-flips-small-bias" class="quarto-xref">Corollary&nbsp;2</a> puts the number of flips needed between</p>
+<p><span id="eq-exm-flips-small-bias"><span class="math display">\[\frac{3 \cdot 0.9^2}{4} \cdot 400 = 243 \quad \text{and} \quad {\mathopen{}\left\lceil 2 \ln 20 \cdot 400\right\rceil\mathclose{}} = 2397. \tag{31}\]</span></span></p>
+<p>If <span class="math inline">\(\Delta\)</span> is half as large, both numbers are about four times as large.</p>
+</div>
+</section><section class="slide level2"><div id="rem-testing-two-distributions-source" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Sources, and distributions with densities). </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<p><span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span> proves <a href="#/thm-least-testing-error" class="quarto-xref">Theorem&nbsp;1</a> and <a href="#/thm-pinsker" class="quarto-xref">Theorem&nbsp;2</a> for general <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a>. Proposition 2.3.1 there gives the least <a href="#/def-total-testing-error">total error</a>, and credits it to Le Cam. Proposition 2.2.9 gives Pinsker’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a>. Example 2.3.2 applies both to get a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the total error for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> from two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian distributions</a>. Exercise 2.22 outlines a proof of Pinsker’s inequality that also merges the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> into two groups.</p>
+<p>For distributions with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">probability density functions</a>, <a href="https://morrison-lab.github.io/mds/measures-integrals.html#def-integral">integrals</a> replace the sums on this page. Take two Gaussian distributions with the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma^2\)</span> and with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> that differ by <span class="math inline">\(\Delta\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> between them is <span class="math inline">\(\Delta^2 / (2 \sigma^2)\)</span> <a href="./entropy.html#def-nat">nats</a>. By the integral version of <a href="#/thm-testing-sample-size" class="quarto-xref">Theorem&nbsp;4</a>, every <a href="#/def-two-distribution-test">test between</a> them has a total error of at least <span class="math inline">\(\tfrac{1}{2}\)</span> when <span class="math inline">\(n\)</span> is at most <span class="math inline">\(\sigma^2/ \Delta^2\)</span>.</p>
+</div>
+</section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
+
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-duchi2026information" class="csl-entry" role="listitem">
+Duchi, John. 2026. <em>Information Theory, Learning, and Statistics</em>. <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">https://web.stanford.edu/~jduchi/projects/Duchi27.pdf</a>.
+</div>
+<div id="ref-wikipedia_product_measure" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026a. <em>Product Measure — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Product_measure">https://en.wikipedia.org/wiki/Product_measure</a>.
+</div>
+<div id="ref-wikipedia_statistical_hypothesis_test" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026b. <em>Statistical Hypothesis Test — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Statistical_hypothesis_test">https://en.wikipedia.org/wiki/Statistical_hypothesis_test</a>.
+</div>
+</div>
+
+
+<script>
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
+
+function getDefaultAnchorTemplate() {
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  if (!defaultAnchor) {
+    return null;
+  }
+
+  return {
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
+    style: defaultAnchor.getAttribute("style")
+  };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
+}
+
+function alignEquationAnchorWithDefault(anchor, template) {
+  if (!anchor) {
+    return;
+  }
+
+  anchor.classList.remove("external");
+  anchor.classList.add("no-external");
+
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = "";
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
+  }
+
+  if (template && template.style) {
+    anchor.setAttribute("style", template.style);
+  } else {
+    anchor.removeAttribute("style");
+  }
+}
+
+function alignEquationAnchorsWithDefault() {
+  const template = getDefaultAnchorTemplate();
+  document.querySelectorAll("a.equation-anchor").forEach(function (anchor) {
+    alignEquationAnchorWithDefault(anchor, template);
+  });
+}
+
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
+      return;
+    }
+
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
+      return;
+    }
+
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
+    if (!id) {
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
+    }
+
+    target.classList.add("equation-anchor-target");
+
+    const anchor = document.createElement("a");
+    anchor.className = "equation-anchor anchorjs-link";
+    anchor.href = "#" + id;
+    anchor.setAttribute("aria-label", "Permalink to this equation");
+    target.appendChild(anchor);
+  });
+
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
+</script><script>
+(function () {
+  var css = [
+    "#revealjs-html-link {",
+    "  position: fixed;",
+    "  top: 8px;",
+    "  right: 8px;",
+    "  z-index: 31;",
+    "  font-size: 0.55em;",
+    "  line-height: 1;",
+    "}",
+    "#revealjs-html-link a {",
+    "  color: var(--qwt-muted, rgba(0, 0, 0, 0.5));",
+    "  text-decoration: none;",
+    "  border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));",
+    "  padding: 4px 8px;",
+    "  border-radius: 4px;",
+    "  background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));",
+    "  transition: color 0.15s, background 0.15s, border-color 0.15s;",
+    "}",
+    "#revealjs-html-link a:hover {",
+    "  color: var(--qwt-fg, rgba(0, 0, 0, 0.9));",
+    "  background: var(--qwt-chip-bg-hover, rgba(255, 255, 255, 0.98));",
+    "  border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));",
+    "}"
+  ].join("\n");
+
+  function getHtmlBase() {
+    var url = window.location.href.split("#")[0];
+    return url.replace(/-slides\.html$/, ".html");
+  }
+
+  function getCurrentSectionId() {
+    if (typeof Reveal === "undefined" || !Reveal.getCurrentSlide) {
+      return null;
+    }
+    var slide = Reveal.getCurrentSlide();
+    if (!slide) {
+      return null;
+    }
+    // If the current slide itself has an id, use it
+    if (slide.id) {
+      return slide.id;
+    }
+    // Walk backwards through sibling sections to find the nearest one with an id
+    var sibling = slide.previousElementSibling;
+    while (sibling) {
+      if (sibling.tagName === "SECTION" && sibling.id) {
+        return sibling.id;
+      }
+      sibling = sibling.previousElementSibling;
+    }
+    // Fall back to the first section[id] inside the parent container
+    var parent = slide.parentElement;
+    if (parent && parent.tagName === "SECTION") {
+      var firstNamed = parent.querySelector("section[id]");
+      if (firstNamed) {
+        return firstNamed.id;
+      }
+    }
+    return null;
+  }
+
+  function updateHtmlLink() {
+    var anchor = document.getElementById("revealjs-html-anchor");
+    if (!anchor) {
+      return;
+    }
+    var sectionId = getCurrentSectionId();
+    anchor.href = getHtmlBase() + (sectionId ? "#" + sectionId : "");
+  }
+
+  function initRevealJsHtmlLink() {
+    var htmlBase = getHtmlBase();
+
+    // Don't add the link if the URL doesn't follow the -slides.html convention
+    if (htmlBase === window.location.href.split("#")[0]) {
+      return;
+    }
+
+    // Inject styles
+    var styleElement = document.createElement("style");
+    styleElement.textContent = css;
+    document.head.appendChild(styleElement);
+
+    // Create the link element and append it directly to body so it stays
+    // visible across all slides regardless of Reveal.js section visibility
+    var div = document.createElement("div");
+    div.id = "revealjs-html-link";
+    var anchor = document.createElement("a");
+    anchor.id = "revealjs-html-anchor";
+    anchor.href = htmlBase;
+    anchor.target = "_blank";
+    anchor.title = "View this section in the HTML notes";
+    anchor.setAttribute("aria-label", "View this section in the HTML notes");
+    anchor.innerHTML = "&#128196;&nbsp;Webpage version";
+    div.appendChild(anchor);
+    document.body.appendChild(div);
+
+    // Register Reveal.js slide-change listener to keep the link updated
+    if (typeof Reveal !== "undefined") {
+      Reveal.on("ready", updateHtmlLink);
+      Reveal.on("slidechanged", updateHtmlLink);
+    }
+
+    updateHtmlLink();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRevealJsHtmlLink);
+  } else {
+    initRevealJsHtmlLink();
+  }
+})();
+</script></section></section>
+</div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script><script>
+    // Put each folded code cell inside the tab it belongs to.
+    // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
+    // so an R and a Python tab end up with their folds stacked above the whole figure.
+    // For every language tabset, take the run of folds immediately before it (or before the figure
+    // that holds it), match each fold to a tab by language, and move it to the top of that tab.
+    // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
+    document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
+      var anchor = tabset.closest("div.quarto-float") || tabset;
+      var panes = Array.prototype.slice.call(tabset.querySelectorAll(":scope > .tab-content > div"));
+      var tabs = Array.prototype.slice.call(tabset.querySelectorAll(":scope > ul > li > a"));
+      var folds = [];
+      var node = anchor.previousElementSibling;
+      while (node && node.matches("details.code-fold")) {
+        folds.unshift(node);
+        node = node.previousElementSibling;
+      }
+      if (folds.length === 0 || folds.length !== panes.length || tabs.length !== panes.length) {
+        return;
+      }
+      var language = function (fold) {
+        var code = fold.querySelector("pre.sourceCode");
+        var found = code && Array.prototype.find.call(code.classList, function (name) {
+          return name !== "sourceCode" && name !== "downlit" && name !== "code-with-copy";
+        });
+        return found ? found.toLowerCase() : "";
+      };
+      var used = {};
+      var unused = function () {
+        return tabs.findIndex(function (tab, j) {
+          return !used[j];
+        });
+      };
+      folds.forEach(function (fold) {
+        var index = tabs.findIndex(function (tab, j) {
+          return !used[j] && tab.textContent.trim().toLowerCase() === language(fold);
+        });
+        if (index < 0) {
+          index = unused();
+        }
+        used[index] = true;
+        panes[index].insertBefore(fold, panes[index].firstChild);
+      });
+    });
+    </script><script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/morrison-lab\.github\.io\/ids\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
+
+</body></html>
