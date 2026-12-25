@@ -3,8 +3,9 @@
 
 <!-- no-graph: the input is a sequence of outcomes, so there is no axis for it -->
 
-Let $\forecast$ be a [sequential forecaster](#def-sequential-forecaster).
-The **[probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $\forecast$ gives to the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence)** $\vec{\outvar}$ is the product of its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the $\nobs$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome):
+Let $\forecast$ be a [sequential forecaster](#def-sequential-forecaster), and let $\vec{\outvar}$ be a [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of $\nobs$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+Multiply the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $\forecast$ gives to the outcomes of the $\nobs$ rounds.
+The product is the **probability that $\forecast$ gives to the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence)**:
 
 $$
 \forecastf{\vec{\outvar}} \eqdef \prodto{\roundidx}{\nobs} \forecastf{\outvar_{\roundidx} \given \pastof{\outvar}{\roundidx}}.
