@@ -23,7 +23,7 @@ $$ {#eq-f-divergence-generators}
 ::: proof
 
 Each function is $0$ at $t = 1$.
-The first one satisfies @eq-divergence-generator by the [triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-distance-metric) for [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value):
+The first one satisfies @eq-divergence-generator by the [triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-triangle-inequality) for [absolute values](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value):
 
 $$
 \ba
@@ -35,7 +35,9 @@ $$ {#eq-f-divergence-generators-triangle}
 
 The [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the other four are $\frac{1}{t}$, $\frac{1}{t^2}$, $2$, and $\tfrac{1}{4} t^{-3/2}$.
 They are positive for every positive $t$,
-so these four [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) satisfy @eq-divergence-generator by @lem-positive-second-derivative.
+so these four [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) satisfy @eq-divergence-generator by @lem-positive-second-derivative
+when $s \ne t$ and $\lambda$ is strictly between $0$ and $1$.
+In all other [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) the two sides are equal.
 
 Put $t = p_k / q_k$ in each function and multiply by $q_k$:
 

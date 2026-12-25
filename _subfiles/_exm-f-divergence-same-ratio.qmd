@@ -19,8 +19,8 @@ biased_count <- dbinom(flip_counts, size = 10, prob = 0.9)
 chisq_counts <- sum((fair_count - biased_count)^2 / biased_count)
 ```
 
-Flip a coin ten times.
-The coin is either fair, with [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ for the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of flips,
+Flip a coin ten times, with [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) flips.
+The coin is either fair, with [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ for the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of flips,
 or shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$, with mass function $q$.
 There are $2^{10} = 1024$ sequences of flips.
 A sequence with $h$ heads has probability $0.5^{10}$ for the fair coin and $0.9^h \, 0.1^{10 - h}$ for the other coin.

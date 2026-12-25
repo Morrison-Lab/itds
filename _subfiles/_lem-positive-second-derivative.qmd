@@ -13,6 +13,8 @@ $$
 \divgenf{\lambda s + (1 - \lambda) t} < \lambda \divgenf{s} + (1 - \lambda) \divgenf{t}.
 $$ {#eq-positive-second-derivative}
 
+So $\divgen$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) on the positive numbers.
+
 :::
 
 ::: proof
