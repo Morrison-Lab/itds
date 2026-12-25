@@ -34,7 +34,7 @@ By @thm-surprisal-log-rarity, the [surprisal](https://morrison-lab.github.io/pds
 A logarithm with a base greater than 1 is increasing and equals 0 at 1,
 so the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @eq-rarity-discrete-at-least-one gives
 
-$$\surprisalf{x} \ge 0.$$ {#eq-rarity-discrete-surprisal-nonnegative}
+$$\surprisalf{x} \ge 0.$$ {#eq-rarity-discrete-at-least-one-surprisal}
 
 [*Probability for Data Science*](https://morrison-lab.github.io/pds/) proves this [nonnegativity of surprisal](https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative) directly from the [definition of the surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal).
 
