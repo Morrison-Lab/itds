@@ -1,0 +1,19 @@
+:::{#sol-best-of-fifty}
+
+<!-- check-literal-math-letters: ignore-file -->
+
+[On average](https://morrison-lab.github.io/pds/expectation.html#def-expectation), the reported [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) is too high by at most about $0.031$.
+The excess is the [selection gap](#def-selection-gap) of the chosen version,
+with $K = 50$ candidates and $\nobs = 2000$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+So @eq-selection-gap-count gives the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound)
+
+$$
+\sqrt{\frac{\lnf{50}}{2 \times 2000}} \approx \sqrt{\frac{3.912}{4000}} \approx 0.031.
+$$ {#eq-sol-best-of-fifty}
+
+The company can also choose the version from these visitors
+and then report its proportion among new visitors.
+The choice is then [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the visitors in the report,
+so the selection gap is zero by @exr-independent-choice.
+
+:::

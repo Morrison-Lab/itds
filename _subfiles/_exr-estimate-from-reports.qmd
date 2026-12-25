@@ -1,0 +1,9 @@
+:::{#exr-estimate-from-reports}
+#### The number behind the reports
+
+In the survey of @exr-true-nine-in-ten, $1000$ people give reports,
+and $260$ of the reports are yes.
+
+What is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from @thm-randomized-response-estimate for the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of true replies that are yes?
+
+:::

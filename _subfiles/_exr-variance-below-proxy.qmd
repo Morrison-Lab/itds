@@ -1,0 +1,9 @@
+:::{#exr-variance-below-proxy}
+#### The variance is at most every variance proxy
+
+Let $\Rvar$ have [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$, [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$, and [variance proxy](#def-variance-proxy) $\varproxy$.
+For every number $\rvar$, $\tfrac{1}{2} \paren{\e{\rvar} + \e{-\rvar}} \ge 1 + \tfrac{1}{2} \rvar^2$. <!-- inline-ok -->
+
+Show that $\varpar \le \varproxy$ by adding @eq-variance-proxy for $\mgfarg$ and for $-\mgfarg$.
+
+:::

@@ -1,0 +1,33 @@
+<!-- check-example-placement: allow: the corollary after this theorem has the example -->
+
+:::{#thm-variance-proxy-sum}
+#### Variance proxies of independent variables add
+
+Let $\Rvar_1, \ldots, \Rvar_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+and let $\varproxyof{\iobs}$ be a [variance proxy](#def-variance-proxy) of $\Rvar_{\iobs}$.
+Then the sum of the numbers $\varproxyof{\iobs}$ is a variance proxy of the sum of the variables.
+For every $\mgfarg$,
+
+$$
+\E{\expf{\mgfarg \sumin \devof{\Rvar_{\iobs}}{\E{\Rvar_{\iobs}}}}} \le \expf{\frac{\mgfarg^2}{2} \sumin \varproxyof{\iobs}}.
+$$ {#eq-variance-proxy-sum}
+
+:::
+
+::: proof
+
+Let $\mean_{\iobs} = \E{\Rvar_{\iobs}}$.
+[Functions of independent variables are independent](https://morrison-lab.github.io/pds/independence.html#thm-indpt-functions),
+and the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a product of independent variables is the product of their [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+So for every $\mgfarg$,
+
+$$
+\ba
+\E{\expf{\mgfarg \sumin \devof{\Rvar_{\iobs}}{\mean_{\iobs}}}}
+&= \prodin \E{\expf{\mgfarg \devof{\Rvar_{\iobs}}{\mean_{\iobs}}}} && \text{(independence)} \\
+&\le \prodin \expf{\frac{\mgfarg^2 \varproxyof{\iobs}}{2}} && \text{(variance proxies)} \\
+&= \expf{\frac{\mgfarg^2}{2} \sumin \varproxyof{\iobs}}. && \text{(product)}
+\ea
+$$ {#eq-variance-proxy-sum-proof}
+
+:::

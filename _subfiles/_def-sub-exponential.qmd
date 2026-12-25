@@ -1,0 +1,14 @@
+:::{#def-sub-exponential}
+#### Sub-exponential random variable
+
+<!-- no-graph: the example after this definition gives the formula for a concrete variable -->
+
+Let $\varproxy > 0$ and $\expscale > 0$.
+A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $\Rvar$ with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$ is **sub-exponential** with parameters $\varproxy$ and $\expscale$
+if for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\mgfarg$ with $\abs{\mgfarg} \le 1 / \expscale$,
+
+$$
+\E{\expf{\mgfarg \devof{\Rvar}{\mean}}} \le \expf{\frac{\mgfarg^2 \varproxy}{2}}.
+$$ {#eq-sub-exponential}
+
+:::

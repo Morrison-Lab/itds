@@ -1,8 +1,6 @@
 :::{#exm-brier-logarithmic}
 #### An exaggerated forecast of a coin toss
 
-<!-- no-figure: the example compares two numbers -->
-
 Suppose that $\Outvar$ is $1$ or $2$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ each,
 and that a [forecast](#def-probability-forecast) has $\forecastf{1} = 0.9$ and $\forecastf{2} = 0.1$.
 
@@ -11,5 +9,69 @@ and that a [forecast](#def-probability-forecast) has $\forecastf{1} = 0.9$ and $
 
 The first number is at most the second,
 as @cor-brier-logarithmic says.
+@fig-brier-logarithmic compares these two numbers for every [forecast](#def-probability-forecast) of this coin,
+where the value $1$ is heads.
+
+::: {#fig-brier-logarithmic fig-alt="Two curves of excess expected score against the chance given to heads, from 0 to 1.
+Each is zero at 0.5 and rises on both sides.
+The solid curve is above the dashed curve everywhere else, and leaves the top of the plot near 0 and 1.
+The dashed curve reaches 0.5 at both ends.
+Dots at 0.9 are at heights of about 0.51 and 0.32."}
+
+```{r}
+#| label: brier-logarithmic
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.4
+# excess expected scores of each forecast of a fair coin
+excess_scores <- function(forecast) {
+  cbind(
+    logarithmic = -0.5 * log(4 * forecast * (1 - forecast)),
+    brier = 2 * (forecast - 0.5)^2
+  )
+}
+coin_forecast <- seq(0.001, 0.999, by = 0.001)
+excess_colors <- c("#D55E00", "#0072B2")
+old_par <- par(mar = c(6.5, 4, 1, 1), las = 1)
+matplot(
+  x = coin_forecast,
+  y = excess_scores(coin_forecast),
+  type = "l",
+  lty = 1:2,
+  lwd = 2,
+  col = excess_colors,
+  xlim = c(0, 1),
+  ylim = c(0, 1),
+  xlab = "Forecast probability of heads",
+  ylab = "Excess expected score"
+)
+# the forecast 0.9 of the example
+points(
+  x = c(0.9, 0.9),
+  y = excess_scores(0.9),
+  pch = 19,
+  col = excess_colors
+)
+legend(
+  "bottom",
+  legend = c("logarithmic score", "Brier score"),
+  col = excess_colors,
+  lty = 1:2,
+  lwd = 2,
+  horiz = TRUE,
+  text.width = NA,
+  bty = "n",
+  inset = c(0, -0.4),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+Excess [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) and [Brier score](#def-brier-score) of each [forecast](#def-probability-forecast) of a fair coin.
+The dots show the forecast that gives heads the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$.
+The solid curve continues above the plot.
+
+:::
 
 :::

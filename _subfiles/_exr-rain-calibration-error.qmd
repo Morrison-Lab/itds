@@ -1,0 +1,11 @@
+:::{#exr-rain-calibration-error}
+#### The calibration error of a rain forecast
+
+A forecaster gives rain the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$ on $40\%$ of days,
+and it rains on $60\%$ of those days.
+On the other days the forecaster gives rain the probability $0.2$,
+and it rains on $30\%$ of those days.
+
+What is the [calibration error](#def-calibration-error) for the [Brier score](#def-brier-score) on a day [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice)?
+
+:::
