@@ -1,0 +1,11 @@
+:::{#exr-poll-sample-size}
+#### The number of voters for a given error
+
+A poll records $1$ for a supporter of a law and $0$ for each other voter.
+Each voter is [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population),
+[independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others.
+
+How many voters are enough for @eq-sub-gaussian-mean-width to guarantee
+that the fraction of supporters in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) is within $0.02$ of the fraction in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $0.95$?
+
+:::

@@ -1,0 +1,52 @@
+:::{#thm-small-variance-sub-exponential}
+#### A bounded variable is sub-exponential with a parameter that uses its variance
+
+<!-- check-example-placement: allow: the corollary after this theorem applies it, and has the example -->
+
+Let every value of $\Rvar$ be in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of positive width $\intwidth$,
+and let $\varpar$ be its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance),
+which we assume is positive.
+Then $\Rvar$ is [sub-exponential](#def-sub-exponential) with parameters $\frac{6}{5} \varpar$ and $2 \intwidth$.
+Let $\mgfarg$ be a number between $-1 / (2 \intwidth)$ and $1 / (2 \intwidth)$.
+Then
+
+$$
+\E{\expf{\mgfarg \devof{\Rvar}{\mean}}} \le \expf{\tfrac{3}{5} \mgfarg^2 \varpar}.
+$$ {#eq-small-variance-statement}
+
+:::
+
+::: proof
+
+Let $\abs{\rvar} \le \tfrac{1}{2}$.
+The [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) [series](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum) of the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) gives
+
+$$
+\ba
+\e{\rvar} - 1 - \rvar
+&= \rvar^2 \sum_{\sumidx=2}^{\infty} \frac{\rvar^{\sumidx-2}}{\factorial{\sumidx}} && \text{(power series)} \\
+&\le \rvar^2 \sum_{\sumidx=2}^{\infty} \frac{(1/2)^{\sumidx-2}}{\factorial{\sumidx}} && \text{(} \abs{\rvar} \le \tfrac{1}{2} \text{)} \\
+&= 4 \rvar^2 \paren{\e{1/2} - \tfrac{3}{2}} && \text{(power series at } \tfrac{1}{2} \text{)} \\
+&\le \tfrac{3}{5} \rvar^2. && \text{(} 4 \paren{\e{1/2} - \tfrac{3}{2}} \approx 0.595 \text{)}
+\ea
+$$ {#eq-exponential-second-order}
+
+Now let $\abs{\mgfarg} \le 1 / (2 \intwidth)$.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$ is in the same [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) as the values.
+So $\Rvar$ and $\mean$ differ by at most $\intwidth$,
+and $\mgfarg \devof{\Rvar}{\mean}$ is between $-\tfrac{1}{2}$ and $\tfrac{1}{2}$.
+We put $\mgfarg \devof{\Rvar}{\mean}$ in place of $\rvar$ in @eq-exponential-second-order.
+Then we take the mean:
+
+$$
+\ba
+\E{\expf{\mgfarg \devof{\Rvar}{\mean}}}
+&\le 1 + \mgfarg \E{\Rvar - \mean} + \tfrac{3}{5} \mgfarg^2 \E{\devof{\Rvar}{\mean}^2} && \text{(inequality)} \\
+&= 1 + \tfrac{3}{5} \mgfarg^2 \varpar && \text{(moments)} \\
+&\le \expf{\tfrac{3}{5} \mgfarg^2 \varpar}. && \text{(} 1 + \rvar \le \e{\rvar} \text{)}
+\ea
+$$ {#eq-small-variance-sub-exponential}
+
+The last [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) is $\mgfarg^2 \varproxy / 2$ with $\varproxy = \frac{6}{5} \varpar$.
+
+:::

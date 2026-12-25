@@ -1,0 +1,30 @@
+:::{#exm-sub-exponential}
+#### The square of a standard Gaussian variable
+
+<!-- no-figure: the example checks a formula -->
+
+Let $\Stdgauss$ be [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\Stdgauss^2$ is $1$.
+For $\mgfarg < \tfrac{1}{2}$,
+the mean of $\expf{\mgfarg \Stdgauss^2}$ is $(1 - 2 \mgfarg)^{-1/2}$.
+For $\mgfarg \ge \tfrac{1}{2}$ it is infinite,
+so $\Stdgauss^2$ is not [sub-Gaussian](#def-sub-gaussian).
+
+It is [sub-exponential](#def-sub-exponential) with parameters $\varproxy = 4$ and $\expscale = 4$.
+Let $\abs{\mgfarg} \le \tfrac{1}{4}$.
+Then
+
+$$
+\ba
+\lnf{\E{\expf{\mgfarg \devof{\Stdgauss^2}{1}}}}
+&= -\mgfarg - \tfrac{1}{2} \lnf{1 - 2 \mgfarg} && \text{(formula above)} \\
+&= \sum_{\sumidx=2}^{\infty} \frac{(2 \mgfarg)^\sumidx}{2\sumidx} && \text{(power series)} \\
+&\le \frac{1}{4} \sum_{\sumidx=2}^{\infty} \abs{2 \mgfarg}^\sumidx && \text{(} 2\sumidx \ge 4 \text{)} \\
+&= \frac{\mgfarg^2}{1 - 2 \abs{\mgfarg}} && \text{(geometric series)} \\
+&\le 2 \mgfarg^2. && \text{(} 2 \abs{\mgfarg} \le \tfrac{1}{2} \text{)}
+\ea
+$$ {#eq-sub-exponential-normal-square}
+
+The last number is $\mgfarg^2 \varproxy / 2$ with $\varproxy = 4$.
+
+:::
