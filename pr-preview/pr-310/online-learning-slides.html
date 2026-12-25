@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:40:35 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 20:15:15 (PST)</p>
 </section><section class="slide level2"><p>A forecaster sees <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> one at a time, and gives a <a href="./proper-scoring-rules.html#def-probability-forecast">forecast</a> before each one. Most of this page assumes nothing about how the outcomes arise. It only compares the forecaster with a set of <a href="#/def-expert">experts</a>, and asks how much worse than the best expert it can do. For the <a href="./proper-scoring-rules.html#def-logarithmic-score">logarithmic score</a>, a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average">weighted average</a> of the experts does almost as well as the best of them, on every <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence">finite sequence</a>. Only the <a href="#/def-redundancy">redundancy</a> lets one of the experts make the outcomes. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, except where another base is given.</p>
 </section><section><section id="sec-sequential-forecasts" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Forecasts one at a time</h1>
@@ -799,7 +799,7 @@ Figure&nbsp;2: The solid and dashed curves are the largest <a href="#/def-regret
 <p><span id="eq-infinitely-many-experts"><span class="math display">\[
 -{\ln\mathopen{}\left({q\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}\right)\mathclose{}} \le -{\ln\mathopen{}\left({{p_{j}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}\right)\mathclose{}} + {\ln\mathopen{}\left(j\right)\mathclose{}} + {\ln\mathopen{}\left(j+ 1\right)\mathclose{}}.
 \tag{35}\]</span></span></p>
-<p>The <a href="#/def-mixture-forecaster">mixture</a> loses at most <span class="math inline">\({\ln\mathopen{}\left(j\right)\mathclose{}} + {\ln\mathopen{}\left(j+ 1\right)\mathclose{}}\)</span> to <a href="#/def-expert">expert</a> <span class="math inline">\(j\)</span>, so it loses little to the experts early in the list.</p>
+<p>The <a href="#/def-mixture-forecaster">mixture</a> loses at most <span class="math inline">\({\ln\mathopen{}\left(j\right)\mathclose{}} + {\ln\mathopen{}\left(j+ 1\right)\mathclose{}}\)</span> to <a href="#/def-expert">expert</a> <span class="math inline">\(j\)</span>, so it loses little to the experts early in the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list">list</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-shtarkov-three-tosses" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Three tosses of a coin)</strong></span> Let the <a href="#/def-expert">experts</a> be all coins, and let <span class="math inline">\(n= 3\)</span>.</p>

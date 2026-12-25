@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:40:35 (PST)
+Last modified: 2026-12-24 20:15:15 (PST)
 
 A forecaster sees [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) one at a time, and gives a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) before each one. Most of this page assumes nothing about how the outcomes arise. It only compares the forecaster with a set of [experts](#def-expert), and asks how much worse than the best expert it can do. For the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score), a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the experts does almost as well as the best of them, on every [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence). Only the [redundancy](#def-redundancy) lets one of the experts make the outcomes. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), except where another base is given.
 
@@ -525,7 +525,7 @@ A forecaster sees [outcomes](https://morrison-lab.github.io/pds/probability-basi
 > $$-{\ln\mathopen{}\left({q\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}\right)\mathclose{}} \le -{\ln\mathopen{}\left({{p_{j}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}\right)\mathclose{}} + {\ln\mathopen{}\left(j\right)\mathclose{}} + {\ln\mathopen{}\left(j+ 1\right)\mathclose{}}.
 > \tag{35}$$
 >
-> The [mixture](#def-mixture-forecaster) loses at most ${\ln\mathopen{}\left(j\right)\mathclose{}} + {\ln\mathopen{}\left(j+ 1\right)\mathclose{}}$ to [expert](#def-expert) $j$, so it loses little to the experts early in the list.
+> The [mixture](#def-mixture-forecaster) loses at most ${\ln\mathopen{}\left(j\right)\mathclose{}} + {\ln\mathopen{}\left(j+ 1\right)\mathclose{}}$ to [expert](#def-expert) $j$, so it loses little to the experts early in the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list).
 
 > **NOTE:**
 >

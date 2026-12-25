@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:40:35 (PST)
+Last modified: 2026-12-24 20:15:15 (PST)
 
 A classifier should make few wrong [guesses](fano-inequality.llms.md#def-guess). The number of wrong guesses is hard to minimize, so most methods minimize a [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [margin loss](#def-margin-loss) instead, such as the logistic [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function). Such a replacement is a [surrogate loss](#def-surrogate-loss). This page asks when minimizing a surrogate loss also brings the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong guess close to its smallest possible value. This probability is the [classification](https://morrison-lab.github.io/sds/classification.html#def-classification) error. The answer depends on [the cost of the wrong sign](#def-wrong-sign-cost). For the logistic loss, the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker) [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) this cost. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 
@@ -127,14 +127,16 @@ A classifier should make few wrong [guesses](fano-inequality.llms.md#def-guess).
 
 > **NOTE:**
 >
-> **Definition 5 (Convex conjugate)**  
+> **Definition 5 (Convex conjugate on the unit interval)**  
 >
-> Let $\Omega$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) values on $\mathopen{}\left[0, 1\right]\mathclose{}$. Its **convex conjugate** is the function of a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $s$ with the value
+> Let $\Omega$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) values on $\mathopen{}\left[0, 1\right]\mathclose{}$. Its **convex conjugate on the unit [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval)** is the function of a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $s$ with the value
 >
 > $${{{\Omega}^{*}}\mathopen{}\left(s\right)\mathclose{}} \stackrel{\text{def}}{=}\sup_{\pi\in \mathopen{}\left[0, 1\right]\mathclose{}} \mathopen{}\left\{s\pi- {\Omega\mathopen{}\left(\pi\right)\mathclose{}}\right\}\mathclose{}
 > \tag{4}$$
 >
 > ([Duchi 2026, sec. 14.1.1](#ref-duchi2026information)).
+>
+> The [convex conjugate of a divergence generator](divergence-lower-bounds.llms.md#def-divergence-generator-conjugate) is the same construction, with all positive numbers in place of the numbers in $\mathopen{}\left[0, 1\right]\mathclose{}$.
 
 > **NOTE:**
 >
@@ -550,7 +552,7 @@ A classifier should make few wrong [guesses](fano-inequality.llms.md#def-guess).
 > - $\delta^2 / 2$ for the [squared loss](#exm-margin-losses),
 > - the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [Equation 34](#eq-logistic-excess-error-cost) for the logistic loss.
 >
-> [Example 10](#exm-wrong-sign-cost) derives the first. Duchi ([2026](#ref-duchi2026information), table 16.1) lists all four, and [Figure 3](#fig-wrong-sign-costs) draws them. The cost under the [hinge loss](#exm-margin-losses) is a straight line, so [Equation 30](#eq-exm-surrogate-bound) has no [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root). The other three costs are close to $\delta^2 / 2$ for small $\delta$.
+> [Example 10](#exm-wrong-sign-cost) derives the first. Duchi ([2026](#ref-duchi2026information), table 16.1) gives all four, and [Figure 3](#fig-wrong-sign-costs) draws them. The cost under the [hinge loss](#exm-margin-losses) is a straight line, so [Equation 30](#eq-exm-surrogate-bound) has no [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root). The other three costs are close to $\delta^2 / 2$ for small $\delta$.
 >
 > Show code
 >

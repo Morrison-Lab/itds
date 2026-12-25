@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:40:35 (PST)
+Last modified: 2026-12-24 20:15:15 (PST)
 
 Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic), and we want a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that assumes nothing else. One choice is the distribution with the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) among all those with that mean. Unless the mean is the least or the greatest possible value, this distribution is a member of an [exponential family](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family). When the mean is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in this [family](#def-statistic-family) picks the same distribution. Both facts follow from [one equation](#thm-divergence-decomposition) for the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 
@@ -595,13 +595,25 @@ Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectat
 >
 > For any $X$, [Lemma 2](#lem-density-cross-entropy) says that the entropy is at most $1 - {\ln\mathopen{}\left({\lambda}\right)\mathclose{}}$, with equality only when $\mathbb{f}$ and $g$ are [equal almost everywhere](https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere). In that case $X$ has the exponential distribution.
 
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 14.4](#ref-duchi2026information)): [exponential families](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family) and [maximum entropy distributions](maximum-entropy.llms.md#def-maximum-entropy-distribution). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Cover and Thomas ([2006, secs. 12.1 and 12.2](#ref-cover2006elements)): [maximum entropy distributions](maximum-entropy.llms.md#def-maximum-entropy-distribution), with examples.
+> - MacKay ([2003](#ref-mackay2003information), exercise 22.13): an exercise on [maximum entropy distributions](maximum-entropy.llms.md#def-maximum-entropy-distribution) and [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in [exponential families](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family), with warnings about some uses of the first.
+
 # References
+
+Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
 
 Duchi, John. 2026. *Information Theory, Learning, and Statistics*. <https://web.stanford.edu/~jduchi/projects/Duchi27.pdf>.
 
 Enk, Steven J. van. 2014. “The Brandeis Dice Problem and Statistical Mechanics.” *Studies in History and Philosophy of Science Part B: Studies in History and Philosophy of Modern Physics* 48: 1–6. <https://doi.org/10.1016/j.shpsb.2014.08.007>.
 
 Jaynes, E. T. 1957. “Information Theory and Statistical Mechanics.” *Physical Review* 106 (4): 620–30. <https://doi.org/10.1103/PhysRev.106.620>.
+
+MacKay, David J. C. 2003. *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press.
 
 Rau, Jochen. 2011. “Inferring the Gibbs State of a Small Quantum System.” *Physical Review A* 84 (1): 012101. <https://doi.org/10.1103/PhysRevA.84.012101>.
 
