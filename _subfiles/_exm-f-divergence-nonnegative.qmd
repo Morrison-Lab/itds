@@ -1,0 +1,20 @@
+:::{#exm-f-divergence-nonnegative}
+#### A generator with straight pieces, and four that bend everywhere
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example is about formulas -->
+
+The [generators](#def-divergence-generator) $t \ln t$, $- \ln t$, $\powf{t - 1}{2}$, and $\tfrac{1}{2} \powf{\sqrt{t} - 1}{2}$ have positive [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative).
+So the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in @eq-divergence-generator is strict for them,
+by @lem-positive-second-derivative.
+By @thm-f-divergence-nonnegative,
+the [f-divergence](#def-f-divergence) of each one is $0$ only for equal [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf).
+
+The generator $\tfrac{1}{2} \abs{t - 1}$ is not strict:
+at the midpoint of $s = 2$ and $t = 4$,
+both sides of @eq-divergence-generator are $1$.
+Its f-divergence, the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance), is still $0$ only for equal mass functions,
+because it is half a sum of [absolute differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value).
+
+:::

@@ -1,0 +1,9 @@
+:::{#exr-best-model-of-ten-rolls}
+#### The best model of ten rolls
+
+A three-sided die is rolled ten times.
+It shows side $1$ five times, side $2$ three times, and side $3$ twice.
+
+What is the largest average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), in [bits](entropy.qmd#def-bit) per roll, that a model of the die can have?
+
+:::

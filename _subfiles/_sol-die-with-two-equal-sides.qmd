@@ -1,0 +1,16 @@
+:::{#sol-die-with-two-equal-sides}
+
+The [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in one roll of the fair die is $18$.
+The [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the three [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) are $1$, $1$, and $-2$.
+By @lem-information-sum,
+
+$$
+\ba
+\einff{\param}
+&= \frac{1^2}{\param} + \frac{1^2}{\param} + \frac{(-2)^2}{1 - 2 \param} && \text{(one term for each side)} \\
+&= 3 + 3 + \frac{4}{1/3} && \text{(} \param = \tfrac{1}{3} \text{)} \\
+&= 18. && \text{(add)}
+\ea
+$$ {#eq-sol-die-with-two-equal-sides}
+
+:::

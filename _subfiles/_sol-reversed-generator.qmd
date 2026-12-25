@@ -1,0 +1,25 @@
+:::{#sol-reversed-generator}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- s and t are positive numbers that a generator takes, and lambda is a weight between 0 and 1 -->
+<!-- restated-ok: the exercise states the result -->
+
+First, $h(1) = \divgenf{1} = 0$.
+Let $s$ and $t$ be positive numbers,
+let $\lambda$ be a number in $\sb{0, 1}$,
+and let $c = \lambda s + (1 - \lambda) t$.
+The numbers $\lambda s / c$ and $(1 - \lambda) t / c$ are at least $0$ and add to $1$, so
+
+$$
+\ba
+h(c)
+&= c \, \divgenf{\frac{1}{c}} && \text{(definition of } h \text{)} \\
+&= c \, \divgenf{\frac{\lambda s}{c} \cd \frac{1}{s} + \frac{(1 - \lambda) t}{c} \cd \frac{1}{t}} && \text{(} \lambda + (1 - \lambda) = 1 \text{)} \\
+&\le \lambda s \, \divgenf{\frac{1}{s}} + (1 - \lambda) t \, \divgenf{\frac{1}{t}} && \text{(} \divgen \text{ is a generator)} \\
+&= \lambda h(s) + (1 - \lambda) h(t). && \text{(definition of } h \text{)}
+\ea
+$$ {#eq-sol-reversed-generator}
+
+So $h$ is a [divergence generator](#def-divergence-generator).
+
+:::

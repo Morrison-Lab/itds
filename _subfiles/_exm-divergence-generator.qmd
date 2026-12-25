@@ -1,0 +1,77 @@
+:::{#exm-divergence-generator}
+#### Four divergence generators
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- s and t are positive numbers that a generator takes, and lambda is a weight between 0 and 1 -->
+
+@fig-divergence-generator shows four [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a positive number $t$:
+
+- $\tfrac{1}{2} \abs{t - 1}$,
+- $t \ln t$,
+- $\powf{t - 1}{2}$,
+- $\tfrac{1}{2} \powf{\sqrt{t} - 1}{2}$.
+
+Each one is $0$ at $t = 1$.
+In the figure, the [line segment](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment) between any two [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of a curve is never below the curve,
+which is what @eq-divergence-generator says.
+
+::: {#fig-divergence-generator}
+
+```{r}
+#| label: divergence-generator
+#| fig-alt: >-
+#|   Four curves against t, from 0 to 3, that all pass through zero at t equal
+#|   to 1. The squared curve is a parabola that ends highest, at 4 for t equal
+#|   to 3. The t ln t curve is slightly negative between 0 and 1 and rises to
+#|   about 3.3. The absolute difference is a V that falls from 0.5 to zero and
+#|   then rises to 1. The Hellinger curve falls from about 0.47 to zero and
+#|   then rises to about 0.27, and it is the flattest curve to the right of 1.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# value of each generator on a grid of positive numbers
+t_values <- seq(0.001, 3, length.out = 600)
+generators <- cbind(
+  abs(t_values - 1) / 2,
+  t_values * log(t_values),
+  (t_values - 1)^2,
+  (sqrt(t_values) - 1)^2 / 2
+)
+line_colors <- c("#0072B2", "#E69F00", "#D55E00", "#000000")
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+matplot(
+  x = t_values,
+  y = generators,
+  type = "l",
+  lty = 1:4,
+  lwd = 2,
+  col = line_colors,
+  xlab = "t",
+  ylab = "Value of the generator"
+)
+abline(h = 0, col = "gray70")
+legend(
+  x = "topleft",
+  bty = "n",
+  lty = 1:4,
+  lwd = 2,
+  col = line_colors,
+  legend = c(
+    "half the absolute difference",
+    "t ln t",
+    "squared difference",
+    "half the squared difference of roots"
+  )
+)
+par(old_par)
+```
+
+Four [divergence generators](#def-divergence-generator), as [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a positive number $t$.
+Each one compares $t$ with $1$.
+Three of the curves bend upward everywhere.
+The fourth is made of two straight pieces,
+and it bends upward where they meet.
+:::
+
+:::
