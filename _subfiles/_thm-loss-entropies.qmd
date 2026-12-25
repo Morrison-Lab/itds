@@ -36,9 +36,13 @@ For the [zero-one score](#def-zero-one-score),
 the expected score of a [forecast](proper-scoring-rules.qmd#def-probability-forecast) $\forecast$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong [guess](fano-inequality.qmd#def-guess):
 
 $$
-\E{\lossf{\forecast, \Outvar}} = 1 - \truepmff{\classrulef{\forecast}} \ge 1 - \max_{\classlabel} \truepmff{\classlabel}.
+\ba
+\E{\lossf{\forecast, \Outvar}}
+&= 1 - \truepmff{\classrulef{\forecast}} \\
+&\ge 1 - \max_{\classlabel} \truepmff{\classlabel}.
+\ea
 $$ {#eq-loss-entropies-zero-one}
 
-The two sides are equal for the forecast $\forecast = \truepmf$.
+The last two lines are equal for the forecast $\forecast = \truepmf$.
 
 :::

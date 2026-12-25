@@ -5,6 +5,7 @@
 
 Let $\loss$ be a [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) that takes a [forecast](proper-scoring-rules.qmd#def-probability-forecast) and an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
 On this page, its [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) may also be negative, and they may be $+\infty$.
+An outcome with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0$ adds $0$ to the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk), even when its [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is infinite.
 Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$ on $\set{1, \ldots, \nclasses}$.
 The **entropy of the loss** $\loss$, or **generalized entropy**, is the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) over all forecasts:
 

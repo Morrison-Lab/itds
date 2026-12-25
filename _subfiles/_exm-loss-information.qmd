@@ -10,7 +10,12 @@ Measure [information](#def-loss-information) by the [zero-one score](#def-zero-o
 @exm-loss-entropy-concave gives both terms of the [definition](#def-loss-information):
 
 $$
-\lossinfof{\Predvar}{\Outvar} = \frac{711}{2201} - \frac{493}{2201} = \frac{218}{2201} \approx 0.099.
+\ba
+\lossinfof{\Predvar}{\Outvar}
+&= \frac{711}{2201} - \frac{493}{2201} \\
+&= \frac{218}{2201} \\
+&\approx 0.099.
+\ea
 $$ {#eq-exm-loss-information}
 
 Knowing the sex of each person prevents $218$ wrong [guesses](fano-inequality.qmd#def-guess) out of $2201$.
