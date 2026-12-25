@@ -1,0 +1,16 @@
+:::{#rem-f-divergence-sufficient}
+#### Sufficient statistics
+
+A [sufficient statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-sufficient) satisfies the condition in @thm-f-divergence-same-ratio
+when there are [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) possible [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample),
+for any two values of the parameter
+at which every sample has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+By the [factorization theorem](https://morrison-lab.github.io/sds/sufficiency.html#thm-factorization),
+the probability of a sample is a function of the [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) and the parameter,
+times a number that does not depend on the parameter.
+That number cancels in the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio).
+So a summary that is [sufficient](https://morrison-lab.github.io/sds/sufficiency.html#def-sufficient) keeps every [f-divergence](#def-f-divergence) between two values of the parameter,
+and no summary can have more,
+by @thm-f-divergence-data-processing.
+
+:::

@@ -1,0 +1,66 @@
+:::{#thm-f-divergence-nonnegative}
+#### An f-divergence is never negative
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+and let $\divgen$ be a [divergence generator](#def-divergence-generator).
+The [f-divergence](#def-f-divergence) of $q$ from $p$ is never negative:
+
+$$
+\fdivf{\divgen}{p}{q} \ge 0.
+$$ {#eq-f-divergence-nonnegative}
+
+It is $0$
+when $p$ and $q$ are equal.
+Suppose also that the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in @eq-divergence-generator is strict for any two different numbers $s \ne t$ and every $\lambda$ in $\paren{0, 1}$.
+Then the f-divergence is $0$ only
+when $p$ and $q$ are equal.
+
+:::
+
+::: proof
+
+First suppose that $p$ and $q$ are equal.
+Every [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is $1$,
+and the [generator](#def-divergence-generator) is $0$ at $1$,
+so the [f-divergence](#def-f-divergence) is $0$.
+
+For any $p$ and $q$,
+
+$$
+\ba
+\fdivf{\divgen}{p}{q}
+&= \sumto{k}{K} q_k \divgenf{\frac{p_k}{q_k}} && \text{(definition)} \\
+&\ge \divgenf{\sumto{k}{K} q_k \frac{p_k}{q_k}} && \text{(Jensen's inequality)} \\
+&= \divgenf{1} && \text{(the probabilities } p_k \text{ add to } 1 \text{)} \\
+&= 0. && \text{(} \divgen \text{ is a generator)}
+\ea
+$$ {#eq-f-divergence-nonnegative-proof}
+
+The second line is @lem-jensen-divergence-generator with $w_k = q_k$ and $t_k = p_k / q_k$.
+
+Now suppose that the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in @eq-divergence-generator is strict,
+and that $p$ and $q$ are different.
+Let $r_k = \tfrac{1}{2} \paren{p_k + q_k}$,
+which is the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) halfway between $p$ and $q$.
+Its ratio to $q$ is halfway between $p_k / q_k$ and $1$,
+so for every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome)
+
+$$
+\divgenf{\frac{r_k}{q_k}} \le \tfrac{1}{2} \divgenf{\frac{p_k}{q_k}} + \tfrac{1}{2} \divgenf{1} = \tfrac{1}{2} \divgenf{\frac{p_k}{q_k}}.
+$$ {#eq-f-divergence-nonnegative-half}
+
+This inequality is strict for at least one outcome,
+because $p$ and $q$ give some outcome different [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Multiply by $q_k$ and add over the outcomes:
+
+$$
+\fdivf{\divgen}{r}{q} < \tfrac{1}{2} \fdivf{\divgen}{p}{q}.
+$$ {#eq-f-divergence-nonnegative-strict}
+
+The left side is at least $0$,
+so the right side is positive.
+
+:::
