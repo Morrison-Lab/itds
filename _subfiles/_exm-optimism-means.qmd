@@ -10,6 +10,7 @@ suppose that the [variance](https://morrison-lab.github.io/pds/variance-covarian
 The mean of the [average log loss](#def-sample-log-loss) on the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) falls with every added mean.
 The mean of the [expected log loss](#def-expected-log-loss) falls at first and then rises,
 and the model with $4$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) has the smallest one.
+By @prp-expected-log-loss-means, a mean that a model leaves out adds half of its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) to the expected log loss.
 The means that this model leaves out are smaller than the typical error of an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean.
 
 ::: {#fig-optimism-means}

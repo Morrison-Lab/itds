@@ -1,4 +1,4 @@
-:::{#lem-expected-log-loss-means}
+:::{#prp-expected-log-loss-means}
 #### The expected log loss grows with the squared errors of the means
 
 <!-- check-literal-math-letters: ignore-file -->

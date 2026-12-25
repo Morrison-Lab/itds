@@ -1,4 +1,4 @@
-:::{#lem-expected-log-loss-divergence}
+:::{#prp-expected-log-loss-divergence}
 #### Expected log losses differ by the difference of the divergences
 
 <!-- check-literal-math-letters: ignore-file -->

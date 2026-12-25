@@ -7,7 +7,8 @@
 Suppose that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $1$.
 If the true mean of number $d$ is $0$,
 the standardized [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\sqrt{\nobs} \, \bar{X}_d$ has a [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) at every [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size.
-By @prp-aic-last-mean, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) keeps the mean when the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of this estimate is more than $2$.
+By @prp-aic-last-mean, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) keeps the mean
+when the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of this estimate is more than $2$.
 This [event](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) about $0.157$.
 AIC therefore keeps an unnecessary mean about once in six studies,
 however large each study is.

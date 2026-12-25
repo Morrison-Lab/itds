@@ -43,7 +43,7 @@ The correction gives the [Akaike information criterion](https://morrison-lab.git
 
 {{< slidebreak >}}
 
-{{< include ids/_subfiles/_lem-expected-log-loss-divergence.qmd >}}
+{{< include ids/_subfiles/_prp-expected-log-loss-divergence.qmd >}}
 
 {{< slidebreak >}}
 
@@ -69,7 +69,7 @@ The correction gives the [Akaike information criterion](https://morrison-lab.git
 
 {{< slidebreak >}}
 
-{{< include ids/_subfiles/_lem-expected-log-loss-means.qmd >}}
+{{< include ids/_subfiles/_prp-expected-log-loss-means.qmd >}}
 
 {{< slidebreak >}}
 

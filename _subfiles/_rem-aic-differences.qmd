@@ -6,6 +6,6 @@
 
 The [expected log loss](#def-expected-log-loss) and the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) differ by a number that is the same for every model.
 So [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) does not [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) itself.
-By @lem-expected-log-loss-divergence, the difference in AIC between two models, divided by $2 \nobs$, is an [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) estimate of the difference of their mean divergences.
+By @prp-expected-log-loss-divergence, the difference in AIC between two models, divided by $2 \nobs$, is an [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) estimate of the difference of their mean divergences.
 
 :::
