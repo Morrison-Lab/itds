@@ -41,7 +41,7 @@ so the regret per round goes to $0$.
 #| echo: !expr (!knitr::is_latex_output())
 #| fig-width: 7
 #| fig-height: 4.2
-# worst regret against all coins, for the add-one rule and for the best forecaster
+# worst regret against all coins: add-one rule and best forecaster
 shtarkov_sum <- function(rounds) {
   ones <- 0:rounds
   sum(dbinom(ones, size = rounds, prob = ones / rounds))
