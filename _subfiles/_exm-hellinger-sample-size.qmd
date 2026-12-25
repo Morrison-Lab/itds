@@ -1,0 +1,13 @@
+:::{#exm-hellinger-sample-size}
+#### Enough flips, and too few
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, and k are the notation of pds for mass functions and their outcomes, and the other letters are local -->
+<!-- no-figure: the example compares three numbers -->
+
+For the coins in @exm-testing-hellinger, the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.qmd#def-hellinger-distance) is about $`r round(1 - coefficient, 4)`$.
+By @cor-hellinger-sample-size, $`r flips_enough`$ flips are enough for a [total error](testing-two-distributions.qmd#def-total-testing-error) of at most $`r max_error`$.
+The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @thm-testing-hellinger says that fewer than $`r flips_necessary`$ flips are too few.
+The best [test](testing-two-distributions.qmd#def-two-distribution-test) first reaches this total error at $`r flips_exact`$ flips.
+
+:::

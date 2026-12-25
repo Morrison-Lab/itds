@@ -1,0 +1,36 @@
+:::{#cor-hellinger-sample-size}
+#### Enough observations for a small total error are a logarithm divided by the squared Hellinger distance
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, and k are the notation of pds for mass functions and their outcomes, and the other letters are local -->
+
+Let $p$ and $q$ be different [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$,
+and let $\failprob$ be a number in $\paren{0, 1}$.
+Suppose that the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $\nobs$ is at least the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of $1 / \failprob$ divided by the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.qmd#def-hellinger-distance):
+
+$$
+\nobs \ge \frac{\lnf{1 / \failprob}}{\helldistf{p}{q}^2}.
+$$ {#eq-hellinger-sample-size}
+
+Then some [test between](testing-two-distributions.qmd#def-two-distribution-test) the [$\nobs$-fold products](testing-two-distributions.qmd#def-n-fold-mass-function) of $p$ and $q$ has a [total error](testing-two-distributions.qmd#def-total-testing-error) of at most $\failprob$.
+
+:::
+
+::: proof
+
+The least [total error](testing-two-distributions.qmd#def-total-testing-error) satisfies
+
+$$
+\ba
+\min_{\hyptest} \hyptesterrf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}{\hyptest}
+&\le \bhattcoeff{p}{q}^{\nobs} && \text{(upper bound on the least total error)} \\
+&= \paren{1 - \helldistf{p}{q}^2}^{\nobs} && \text{(squared distance and coefficient)} \\
+&\le \expf{- \nobs \, \helldistf{p}{q}^2} && \text{(} 1 - t \le \e{-t} \text{)} \\
+&\le \failprob. && \text{(assumption about } \nobs \text{)}
+\ea
+$$ {#eq-hellinger-sample-size-proof}
+
+The first step is @thm-testing-hellinger,
+and the second is @lem-hellinger-bhattacharyya.
+
+:::

@@ -1,0 +1,74 @@
+:::{#exm-hellinger-total-variation}
+#### Pairs of coins between the two bounds
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+
+@fig-hellinger-total-variation shows the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) and the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.qmd#def-hellinger-distance) for many [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of coins.
+Every pair is between the two curves from @thm-hellinger-total-variation.
+Some pairs reach the upper curve,
+such as two coins with heads [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that add to $1$.
+Two coins reach the curve of the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) only at its two ends:
+when they are equal,
+and when one coin always shows heads and the other always shows tails.
+With three [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome), a pair can reach any [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of that curve.
+For a probability $t$, let $p = (1 - t, t, 0)$ and $q = (1 - t, 0, t)$.
+Then both the total variation distance and the squared Hellinger distance are $t$.
+
+::: {#fig-hellinger-total-variation}
+
+```{r}
+#| label: hellinger-total-variation
+#| fig-alt: >-
+#|   A cloud of small gray points between two curves, with the squared
+#|   Hellinger distance from 0 to 1 on the horizontal axis and the total
+#|   variation distance from 0 to 1 on the vertical axis. The lower curve is
+#|   the straight diagonal line. The upper curve rises steeply from 0 and
+#|   flattens as it reaches 1. The two curves meet at 0 and at 1.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# both distances for every pair of coins on a grid of heads probabilities
+heads <- seq(0, 1, by = 0.05)
+pairs <- expand.grid(first = heads, second = heads)
+affinity <- sqrt(pairs$first * pairs$second) +
+  sqrt((1 - pairs$first) * (1 - pairs$second))
+hellinger_sq <- 1 - affinity
+variation <- abs(pairs$first - pairs$second)
+grid <- seq(0, 1, by = 0.002)
+old_par <- par(mar = c(4, 4, 2.5, 1), las = 1)
+plot(
+  x = hellinger_sq,
+  y = variation,
+  pch = 19,
+  cex = 0.5,
+  col = "gray60",
+  xlim = c(0, 1),
+  ylim = c(0, 1),
+  xlab = "Squared Hellinger distance",
+  ylab = "Total variation distance"
+)
+lines(x = grid, y = sqrt(grid * (2 - grid)), lwd = 2, col = "#0072B2")
+lines(x = grid, y = grid, lwd = 2, lty = 2, col = "#D55E00")
+legend(
+  x = "top",
+  inset = c(0, -0.14),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("upper bound", "lower bound")
+)
+par(old_par)
+```
+
+[Total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) and [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.qmd#def-hellinger-distance) between two coins.
+Each gray [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is one [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of heads [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+and the curves are the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) and the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the total variation distance.
+:::
+
+:::

@@ -73,6 +73,7 @@ website:
           - variational-inference.qmd
           - testing-two-distributions.qmd
           - f-divergences.qmd
+          - divergence-inequalities.qmd
           - fano-inequality.qmd
           - minimax-lower-bounds.qmd
           - assouad-method.qmd

@@ -1,0 +1,84 @@
+:::{#exm-testing-hellinger}
+#### Telling a slightly biased coin from a fair coin
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, and k are the notation of pds for mass functions and their outcomes, and the other letters are local -->
+
+A coin shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.6$.
+@fig-testing-hellinger shows the least [total error of a test](testing-two-distributions.qmd#def-total-testing-error) from $\nobs$ flips,
+and the two [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @thm-testing-hellinger.
+On a logarithmic scale,
+the least [total error](testing-two-distributions.qmd#def-total-testing-error) falls almost along a straight line,
+close to the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound).
+
+::: {#fig-testing-hellinger}
+
+```{r}
+#| label: testing-hellinger
+#| fig-alt: >-
+#|   Three falling curves on a logarithmic vertical axis from 0.0001 to 1,
+#|   against the number of flips from 0 to 1000. The upper bound is a straight
+#|   line from 1 to about 0.006. The least total error is a slightly curved
+#|   line just below it, down to about 0.001. The lower bound is a straight
+#|   line that starts at 0.5 and falls twice as fast, to 0.0001 before 900
+#|   flips.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# least total error between coins with heads probability 0.5 and 0.6
+least_error <- function(n_flips) {
+  n_heads <- 0:n_flips
+  sum(pmin(
+    dbinom(n_heads, size = n_flips, prob = 0.5),
+    dbinom(n_heads, size = n_flips, prob = 0.6)
+  ))
+}
+flips <- 0:1000
+exact_error <- vapply(
+  X = flips,
+  FUN = least_error,
+  FUN.VALUE = numeric(1)
+)
+coefficient <- sqrt(0.5 * 0.6) + sqrt(0.5 * 0.4)
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = flips,
+  y = coefficient^flips,
+  type = "l",
+  log = "y",
+  lwd = 2,
+  lty = 2,
+  col = "#D55E00",
+  ylim = c(1e-4, 1),
+  xlab = "Number of flips",
+  ylab = ""
+)
+title(ylab = "Total error", line = 4)
+lines(x = flips, y = exact_error, lwd = 2, col = "#0072B2")
+lines(x = flips, y = coefficient^(2 * flips) / 2, lwd = 2, lty = 3)
+legend(
+  x = "top",
+  inset = c(0, -0.14),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(2, 1, 3),
+  col = c("#D55E00", "#0072B2", "black"),
+  legend = c("upper bound", "least total error", "lower bound")
+)
+par(old_par)
+max_error <- 0.1
+flips_exact <- min(flips[exact_error <= max_error])
+flips_enough <- ceiling(log(1 / max_error) / (1 - coefficient))
+flips_necessary <- ceiling(
+  log(1 / (2 * max_error)) / (2 * log(1 / coefficient))
+)
+```
+
+Least [total error of a test](testing-two-distributions.qmd#def-total-testing-error) between a fair coin and a coin that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$,
+with an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) and a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) from the [Bhattacharyya coefficient](#def-bhattacharyya-coefficient) of one flip.
+:::
+
+:::

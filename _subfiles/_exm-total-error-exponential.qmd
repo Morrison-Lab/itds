@@ -1,0 +1,13 @@
+:::{#exm-total-error-exponential}
+#### A test with a very small total error needs a large divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example is one short calculation -->
+
+Suppose that a [test between](testing-two-distributions.qmd#def-two-distribution-test) $p$ and $q$ has a [total error](testing-two-distributions.qmd#def-total-testing-error) of $0.01$.
+By @cor-total-error-exponential, the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) $\expf{- \kldivf{p}{q}}$ is at most $0.02$.
+So the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is at least $\ln 50 \approx 3.91$ [nats](entropy.qmd#def-nat).
+Pinsker's [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) gives only $2 \cd 0.99^2 \approx 1.96$ nats.
+
+:::

@@ -1,0 +1,30 @@
+:::{#lem-kl-bhattacharyya}
+#### The Kullback--Leibler divergence is at least minus two times the logarithm of the Bhattacharyya coefficient
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Their [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{p}{q}$ in [nats](entropy.qmd#def-nat) is at least minus two times the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of their [Bhattacharyya coefficient](#def-bhattacharyya-coefficient):
+
+$$
+\kldivf{p}{q} \ge - 2 \lnf{\bhattcoeff{p}{q}}.
+$$ {#eq-kl-bhattacharyya}
+
+:::
+
+::: proof
+
+The function $- \ln t$ is a [divergence generator](f-divergences.qmd#def-divergence-generator).
+Use [Jensen's inequality](f-divergences.qmd#lem-jensen-divergence-generator) for it with the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $p_k$ and the numbers $\sqrt{q_k / p_k}$:
+
+$$
+\ba
+\kldivf{p}{q}
+&= 2 \sumto{k}{K} p_k \paren{- \lnf{\sqrt{\frac{q_k}{p_k}}}} && \text{(logarithm of a square root)} \\
+&\ge - 2 \lnf{\sumto{k}{K} p_k \sqrt{\frac{q_k}{p_k}}} && \text{(Jensen's inequality)} \\
+&= - 2 \lnf{\bhattcoeff{p}{q}}. && \text{(} p_k \sqrt{q_k / p_k} = \sqrt{p_k q_k} \text{)}
+\ea
+$$ {#eq-kl-bhattacharyya-proof}
+
+:::

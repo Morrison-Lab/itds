@@ -1,0 +1,35 @@
+:::{#thm-bretagnolle-huber}
+#### Bretagnolle--Huber inequality: the total variation distance is at most the square root of one minus an exponential of the divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Let $\kldivf{p}{q}$ be their [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [nats](entropy.qmd#def-nat).
+Their [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is at most the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of one minus the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus this [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence):
+
+$$
+\tvdistf{p}{q} \le \sqrt{1 - \expf{- \kldivf{p}{q}}}.
+$$ {#eq-bretagnolle-huber}
+
+:::
+
+::: proof
+
+$$
+\ba
+\tvdistf{p}{q}^2
+&\le \helldistf{p}{q}^2 \paren{2 - \helldistf{p}{q}^2} && \text{(upper bound from the Hellinger distance)} \\
+&= \paren{1 - \bhattcoeff{p}{q}} \paren{1 + \bhattcoeff{p}{q}} && \text{(squared distance and coefficient)} \\
+&= 1 - \bhattcoeff{p}{q}^2 && \text{(multiply)} \\
+&\le 1 - \expf{- \kldivf{p}{q}}. && \text{(lower bound on the divergence)}
+\ea
+$$ {#eq-bretagnolle-huber-proof}
+
+The first step is @thm-hellinger-total-variation,
+and the second is @lem-hellinger-bhattacharyya.
+The last step is @lem-kl-bhattacharyya,
+which says that $\bhattcoeff{p}{q}^2$ is at least $\expf{- \kldivf{p}{q}}$.
+Taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) gives the result.
+
+:::
