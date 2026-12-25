@@ -1,0 +1,9 @@
+:::{#exr-sum-of-scores}
+#### The sum of two proper scoring rules
+
+Let $\loss_1$ and $\loss_2$ be [proper scoring rules](#def-proper-scoring-rule) whose values are all finite,
+and let $\loss_1$ be [strictly proper](#def-strictly-proper).
+
+Show that the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $\lossf{\forecast, \outvar} = \loss_1(\forecast, \outvar) + \loss_2(\forecast, \outvar)$ is also [strictly proper](#def-strictly-proper).
+
+:::

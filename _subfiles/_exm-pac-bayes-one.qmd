@@ -2,7 +2,6 @@
 #### The most frequent face of Wolf's die
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- no-figure: the example compares three numbers -->
 
 Wolf's die showed the face $6$ in the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) $0.1966$ of the $20{,}000$ throws.
 Let $\siglevel = 0.05$.
@@ -21,5 +20,50 @@ For one face chosen after seeing the throws,
 the Bonferroni correction gives the smallest of the three numbers.
 For every [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the faces at once,
 @cor-pac-bayes-mean also gives an upper bound.
+@fig-pac-bayes-one shows the [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) with the uniform $q$ for the six faces.
+With [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $0.95$, these bounds hold for every face at once.
+The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of the face $6$ is above $1 / 6$,
+and the intervals of the faces $3$ and $4$ are below it.
+
+::: {#fig-pac-bayes-one fig-alt="Six dots with vertical bars, one for each face, and a dashed horizontal line at one sixth.
+All the bars have the same length.
+The bars of faces 3 and 4 are below the line, the bar of face 6 is above it, and the other three bars cross it."}
+
+```{r}
+#| label: pac-bayes-one
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.4
+# Wolf's 20,000 throws: fraction of each face, and the bound with a uniform q
+throws <- c(3246, 3449, 2897, 2841, 3635, 3932)
+face_fraction <- throws / sum(throws)
+error_bound <- sqrt((log(6) + log(3 / 0.05)) / sum(throws))
+old_par <- par(mar = c(4, 4.5, 1, 1), las = 1)
+plot(
+  x = 1:6,
+  y = face_fraction,
+  pch = 19,
+  col = "#0072B2",
+  ylim = c(0, 0.25),
+  xlab = "Face",
+  ylab = "Fraction of throws"
+)
+segments(
+  x0 = 1:6,
+  y0 = face_fraction - error_bound,
+  y1 = face_fraction + error_bound,
+  lwd = 2,
+  col = "#0072B2"
+)
+abline(h = 1 / 6, lty = 2, lwd = 2)
+par(old_par)
+```
+
+[Fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of Wolf's throws that show each face.
+The bars show the error [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of @cor-pac-bayes-one for a [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) $q$ and the level of the example.
+The dashed line is at $1 / 6$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each face of a fair die.
+
+:::
 
 :::
