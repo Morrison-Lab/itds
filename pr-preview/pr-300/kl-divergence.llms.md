@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:35:30 (PST)
+Last modified: 2026-12-24 19:04:01 (PST)
 
 The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of one model from another is the number of [bits](entropy.llms.md#def-bit) per value that a code built for the model wastes, by the [cross-entropy decomposition](source-coding.llms.md#thm-cross-entropy-decomposition). This page applies that to data, and shows that the model a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) picks is the model with the least waste.
 
@@ -217,6 +217,34 @@ The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.h
 > $$n\approx 339.6. \tag{8}$$
 >
 > The next whole number is $340$.
+
+> **NOTE:**
+>
+> **Exercise 3 (Ten bits for the biased coin)** Exchange the coin and the model of [Example 2](#exm-data-favor-the-true-model). The coin now lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$, and the model says that the coin is fair.
+>
+> After how many flips does the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of [bits](entropy.llms.md#def-bit) in favor of the true model first reach $10$?
+
+> **NOTE:**
+>
+> *Solution 3*. The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of [bits](entropy.llms.md#def-bit) first reaches $10$ at $345$ flips. The expected number for one flip is the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the model from the coin:
+>
+> $$0.6 \log_2 \frac{0.6}{0.5} + 0.4 \log_2 \frac{0.4}{0.5} \approx 0.157821 - 0.128771 \approx 0.02905.
+> \tag{9}$$
+>
+> Dividing $10$ by this number gives about $344.2$. The next whole number is $345$. In [Exercise 2](#exr-flips-for-ten-bits) the result is $340$ flips. The two results differ because the divergence changes a little when the coin and the model are exchanged.
+
+> **NOTE:**
+>
+> **Exercise 4 (The best model of ten rolls)** A three-sided die is rolled ten times. It shows side $1$ five times, side $2$ three times, and side $3$ twice.
+>
+> What is the largest average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), in [bits](entropy.llms.md#def-bit) per roll, that a model of the die can have?
+
+> **NOTE:**
+>
+> *Solution 4*. The largest average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is about $-1.485$ [bits](entropy.llms.md#def-bit) per roll. By the proof of [Theorem 1](#thm-maximum-likelihood-kl-divergence), the average log-likelihood of a model is minus the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution), minus the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the model from it. The divergence is never negative, and it is zero for the model that gives the sides the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$, $0.3$, and $0.2$. So the largest value is minus the entropy:
+>
+> $$0.5 \log_2 0.5 + 0.3 \log_2 0.3 + 0.2 \log_2 0.2 \approx -0.500 - 0.521 - 0.464 = -1.485.
+> \tag{10}$$
 
 ## References
 

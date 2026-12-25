@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:35:30 (PST)
+Last modified: 2026-12-24 19:04:01 (PST)
 
 ## Welcome
 
@@ -46,6 +46,7 @@ A planned topic still to come is [channel codes](channel-capacity.llms.md#def-ch
 - [KL divergence and maximum likelihood](kl-divergence.llms.md): why the model that a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) picks is the one that wastes the fewest [bits](entropy.llms.md#def-bit)
 - [Variational inference](variational-inference.llms.md): how to replace a [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) that is too hard to compute with a simpler stand-in
 - [Testing between two distributions](testing-two-distributions.llms.md): the least [total error of a test](testing-two-distributions.llms.md#def-total-testing-error), Pinsker’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality), and the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that a [test](testing-two-distributions.llms.md#def-two-distribution-test) needs
+- [f-divergences](f-divergences.llms.md): one definition that covers the total variation distance, the Kullback–Leibler divergence, the chi-squared divergence, and the squared Hellinger distance, and why processing data cannot increase any of them
 - [Fano’s inequality](fano-inequality.llms.md): how often a [guess](fano-inequality.llms.md#def-guess) among many possibilities must be wrong, and how the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) needed grow with their number
 - [Minimax lower bounds](minimax-lower-bounds.llms.md): an error that every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) must have for some value of the parameter, by the methods of Le Cam, Fano, and Assouad
 - [Assouad’s method](assouad-method.llms.md): lower bounds for many unknown numbers at once, with groups of different sizes, logistic regression, and an unknown curve
@@ -53,6 +54,7 @@ A planned topic still to come is [channel codes](channel-capacity.llms.md#def-ch
 - [Maximum entropy and exponential families](maximum-entropy.llms.md): the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) for a given [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), and its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
 - [PAC-Bayes bounds and adaptive data analysis](pac-bayes-bounds.llms.md): how far a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) can be from its target when we choose it after seeing the data
 - [Concentration inequalities](concentration-inequalities.llms.md): how likely a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is to be far from the mean that it estimates
+- [Martingales and bounded differences](bounded-differences.llms.md): how likely a function of a sample, such as the entropy of the sample fractions, is to be far from its mean
 - [Differential privacy](differential-privacy.llms.md): how to publish a result without revealing much about one person, and how many more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) this needs
 - [Proper scoring rules and calibration](proper-scoring-rules.llms.md): how to score a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) that is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and what the score shows about the forecaster’s information
 - [Feature selection](feature-selection.llms.md): choosing [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) by their [mutual information](mutual-information.llms.md#def-mutual-information) with an outcome, and why its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is too high

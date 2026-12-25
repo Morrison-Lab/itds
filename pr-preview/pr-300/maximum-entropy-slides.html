@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 18:35:30 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 19:04:01 (PST)</p>
 </section><section class="slide level2"><p>Suppose that we know only the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of a <a href="https://morrison-lab.github.io/sds/sufficiency.html#def-statistic">statistic</a>, and we want a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> that assumes nothing else. One choice is the distribution with the largest <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> among all those with that mean. Unless the mean is the least or the greatest possible value, this distribution is a member of an <a href="https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family">exponential family</a>. When the mean is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> of some <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>, <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a> in this <a href="#/def-statistic-family">family</a> picks the same distribution. Both facts follow from <a href="#/thm-divergence-decomposition">one equation</a> for the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-mean-constraint" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Many distributions with one mean</h1>
@@ -823,14 +823,31 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/random-variables.html
 <p><span class="proof-title"><em>Remark 1</em> (Sources, and what the method does not say). </span>Jaynes proposed <a href="#/def-maximum-entropy-distribution">maximum entropy distributions</a> as a general method of inference <span class="citation" data-cites="jaynes1957information">(<a href="#/references" role="doc-biblioref" onclick="">Jaynes 1957</a>)</span>. <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem">Theorem</a> 14.4.7 of <span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span> is <a href="#/cor-maximum-entropy" class="quarto-xref">Corollary&nbsp;1</a> for a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector">vector</a> of <a href="https://morrison-lab.github.io/sds/sufficiency.html#def-statistic">statistics</a> and for <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">densities</a>. In the same book, Proposition 14.4.11 is about <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a>, and Proposition 19.1.2 covers <a href="#/cor-worst-case-cross-entropy" class="quarto-xref">Corollary&nbsp;3</a>.</p>
 <p>The method does not say which statistic to use. The answer depends on this choice, as <a href="#/exm-wolf-die" class="quarto-xref">Example&nbsp;8</a> shows. Van Enk cites criticisms of Jaynes’s solution for the die with mean <span class="math inline">\(4.5\)</span>, and gives two other solutions <span class="citation" data-cites="vanenk2014brandeis">(<a href="#/references" role="doc-biblioref" onclick="">Enk 2014</a>)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="exr-three-sided-die" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (A die with three faces)</strong></span> A die has the faces <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(3\)</span>, and its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> is <span class="math inline">\(\tfrac{11}{7}\)</span>.</p>
+<p>Which <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> with mean <span class="math inline">\(\tfrac{11}{7}\)</span> has the largest <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-three-sided-die" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<p>The faces <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(3\)</span> have the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(\tfrac{4}{7}\)</span>, <span class="math inline">\(\tfrac{2}{7}\)</span>, and <span class="math inline">\(\tfrac{1}{7}\)</span>. By <a href="#/cor-maximum-entropy" class="quarto-xref">Corollary&nbsp;1</a>, the answer is the member of the <a href="#/def-statistic-family">exponential family of</a> <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> <span class="math inline">\(\tfrac{11}{7}\)</span>. In each member, the probability of a face is the probability of the face before it times <span class="math inline">\(r = \text{e}^{\eta}\)</span>. So the probabilities are <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional">proportional</a> to <span class="math inline">\(1\)</span>, <span class="math inline">\(r\)</span>, and <span class="math inline">\(r^2\)</span>, and the mean is</p>
+<p><span id="eq-sol-three-sided-die-mean"><span class="math display">\[
+\frac{1 + 2r + 3r^2}{1 + r + r^2} = \frac{11}{7}.
+\tag{24}\]</span></span></p>
+<p>We multiply by both <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominators</a> and move every term to one side:</p>
+<p><span id="eq-sol-three-sided-die"><span class="math display">\[
+10 r^2 + 3 r - 4 = (2r - 1)(5r + 4) = 0.
+\tag{25}\]</span></span></p>
+<p>The only positive solution is <span class="math inline">\(r = \tfrac{1}{2}\)</span>. The probabilities are then proportional to <span class="math inline">\(4\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(1\)</span>, which add to <span class="math inline">\(7\)</span>.</p>
+</div>
 </section><section class="slide level2"><div id="exr-entropy-log-partition" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Entropy from the log-partition function)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Entropy from the log-partition function)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <p>Let <span class="math inline">\(p_{\eta}\)</span> be a member of the <a href="#/def-statistic-family">exponential family of <span class="math inline">\(T\)</span></a>, and let <span class="math inline">\(m\)</span> be the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of <span class="math inline">\(T\)</span> under it.</p>
 <p>Show that its <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> is <span class="math inline">\({A\mathopen{}\left(\eta\right)\mathclose{}} - \eta m\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-entropy-log-partition" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <!-- restated-ok: the exercise states the formula -->
 <!-- check-literal-math-letters: ignore-file -->
 <p><span id="eq-sol-entropy-log-partition"><span class="math display">\[
@@ -840,11 +857,11 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/random-variables.html
 &amp;= - \sum_{x=1}^{K} p_{\eta}(x) \mathopen{}\left(\eta{T\mathopen{}\left(x\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{} &amp;&amp; \text{(definition of the family)} \\
 &amp;= {A\mathopen{}\left(\eta\right)\mathclose{}} - \eta m. &amp;&amp; \text{(the probabilities add up to 1)}
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>For the die with <span class="math inline">\(m = 4.5\)</span>, the <a href="https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter">natural parameter</a> is about <span class="math inline">\(0.3710\)</span> and the <a href="#/def-log-partition">log-partition function</a> is about <span class="math inline">\(3.2833\)</span>, so the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> is about <span class="math inline">\(3.2833 - 0.3710 \times 4.5 \approx 1.614\)</span> <a href="./entropy.html#def-nat">nats</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-two-valued-statistic" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (A statistic with two values)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 3 (A statistic with two values)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <p>A <a href="https://morrison-lab.github.io/sds/sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span> is <span class="math inline">\(1\)</span> for <span class="math inline">\(s\)</span> of the <span class="math inline">\(K\)</span> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> and <span class="math inline">\(0\)</span> for the others, where <span class="math inline">\(s\)</span> is at least <span class="math inline">\(1\)</span> and less than <span class="math inline">\(K\)</span>. Let <span class="math inline">\(m\)</span> be a number strictly between <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>.</p>
 <p>Show that the <a href="#/def-maximum-entropy-distribution">maximum entropy distribution</a> for the <a href="#/def-mean-constraint">mean constraint</a> <span class="math inline">\(m\)</span> is</p>
@@ -853,21 +870,21 @@ p(x) = \begin{cases}
 \dfrac{m}{s} &amp; \text{if } {T\mathopen{}\left(x\right)\mathclose{}} = 1, \\
 \dfrac{1 - m}{K - s} &amp; \text{if } {T\mathopen{}\left(x\right)\mathclose{}} = 0.
 \end{cases}
-\tag{25}\]</span></span></p>
+\tag{27}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="sol-two-valued-statistic" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<p><span class="proof-title"><em>Solution 3</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <p>By <a href="#/cor-maximum-entropy" class="quarto-xref">Corollary&nbsp;1</a>, the <a href="#/def-maximum-entropy-distribution">maximum entropy distribution</a> is a member <span class="math inline">\(p_{\eta}\)</span> of the <a href="#/def-statistic-family">exponential family of <span class="math inline">\(T\)</span></a>. By <a href="#/eq-statistic-family" class="quarto-xref">Equation&nbsp;4</a>, <span class="math inline">\(p_{\eta}(x)\)</span> depends on <span class="math inline">\(x\)</span> only through <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}}\)</span>. So the <span class="math inline">\(s\)</span> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> with <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = 1\)</span> have equal <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>, and the other <span class="math inline">\(K - s\)</span> outcomes have equal probabilities. The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of <span class="math inline">\(T\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the probabilities of the <span class="math inline">\(s\)</span> outcomes, so this sum is <span class="math inline">\(m\)</span>, and each of the <span class="math inline">\(s\)</span> outcomes has probability <span class="math inline">\(m / s\)</span>. The other <span class="math inline">\(K - s\)</span> outcomes share the remaining probability, <span class="math inline">\(1 - m\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-exponential-maximum-entropy" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (The largest entropy for a positive variable with a given mean)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 4 (The largest entropy for a positive variable with a given mean)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <p>Let <span class="math inline">\(X\)</span> be a positive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv">continuous random variable</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> <span class="math inline">\(1 / {\lambda}\)</span> and finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>.</p>
 <p>Show that the entropy of <span class="math inline">\(X\)</span> is at most <span class="math inline">\(1 - {\ln\mathopen{}\left({\lambda}\right)\mathclose{}}\)</span>, and that the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate">rate</a> <span class="math inline">\({\lambda}\)</span> is the only <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> that attains this <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-exponential-maximum-entropy" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<p><span class="proof-title"><em>Solution 4</em>. </span></p>
 <!-- restated-ok: the exercise states the bound -->
 <!-- check-literal-math-letters: ignore-file -->
 <p>Let <span class="math inline">\(\mathbb{f}\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> of <span class="math inline">\(X\)</span>, and let <span class="math inline">\(g(x) = {\lambda}{\operatorname{exp}\mathopen{}\left\{- {\lambda}x\right\}\mathclose{}}\)</span> be the density of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> for <span class="math inline">\(x &gt; 0\)</span>. Then</p>
@@ -878,7 +895,7 @@ p(x) = \begin{cases}
 &amp;= {\lambda}\cdot\frac{1}{{\lambda}} - {\ln\mathopen{}\left({\lambda}\right)\mathclose{}} &amp;&amp; \text{(the mean of } X \text{)} \\
 &amp;= 1 - {\ln\mathopen{}\left({\lambda}\right)\mathclose{}}. &amp;&amp; \text{(cancel)}
 \end{aligned}
-\tag{26}\]</span></span></p>
+\tag{28}\]</span></span></p>
 <p>For <span class="math inline">\(\mathbb{f}= g\)</span>, the left side is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of <span class="math inline">\(g\)</span>. So <span class="math inline">\(g\)</span> attains the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a>.</p>
 <p>For any <span class="math inline">\(X\)</span>, <a href="#/lem-density-cross-entropy" class="quarto-xref">Lemma&nbsp;2</a> says that the entropy is at most <span class="math inline">\(1 - {\ln\mathopen{}\left({\lambda}\right)\mathclose{}}\)</span>, with equality only when <span class="math inline">\(\mathbb{f}\)</span> and <span class="math inline">\(g\)</span> are <a href="https://morrison-lab.github.io/mds/measures-lp-spaces.html#def-equal-almost-everywhere">equal almost everywhere</a>. In that case <span class="math inline">\(X\)</span> has the exponential distribution.</p>
 </div>

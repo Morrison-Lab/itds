@@ -98,6 +98,10 @@
      "title": "Testing between two distributions"
     },
     {
+     "page": "f-divergences",
+     "title": "f-divergences"
+    },
+    {
      "page": "fano-inequality",
      "title": "Fano's inequality"
     },
@@ -124,6 +128,10 @@
     {
      "page": "concentration-inequalities",
      "title": "Concentration inequalities"
+    },
+    {
+     "page": "bounded-differences",
+     "title": "Martingales and bounded differences"
     },
     {
      "page": "differential-privacy",
@@ -240,6 +248,56 @@
    "title": "Every estimator of logistic regression coefficients has an error of at least a sum over the covariates",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "ids/bounded-differences#cor-entropy-concentration",
+   "site": "ids",
+   "page": "bounded-differences",
+   "div": "cor-entropy-concentration",
+   "kind": "cor",
+   "title": "The entropy of the sample fractions is close to its mean",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/bounded-differences#def-bounded-differences",
+   "site": "ids",
+   "page": "bounded-differences",
+   "div": "def-bounded-differences",
+   "kind": "def",
+   "title": "Bounded differences",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/bounded-differences#def-martingale",
+   "site": "ids",
+   "page": "bounded-differences",
+   "div": "def-martingale",
+   "kind": "def",
+   "title": "Martingale",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/bounded-differences#thm-azuma",
+   "site": "ids",
+   "page": "bounded-differences",
+   "div": "thm-azuma",
+   "kind": "thm",
+   "title": "The Azuma--Hoeffding inequality: a martingale with steps of limited size is sub-Gaussian",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/bounded-differences#thm-bounded-differences",
+   "site": "ids",
+   "page": "bounded-differences",
+   "div": "thm-bounded-differences",
+   "kind": "thm",
+   "title": "McDiarmid's inequality: a function with bounded differences is close to its mean",
+   "external": false,
+   "position": 3
   },
   {
    "id": "ids/chain-rules#def-conditional-mutual-information",
@@ -1150,6 +1208,116 @@
    "title": "Singleton bound",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "ids/f-divergences#def-channel-output-mass-function",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "def-channel-output-mass-function",
+   "kind": "def",
+   "title": "Output mass function of a channel",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/f-divergences#def-chi-squared-divergence",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "def-chi-squared-divergence",
+   "kind": "def",
+   "title": "Chi-squared divergence",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/f-divergences#def-divergence-generator",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "def-divergence-generator",
+   "kind": "def",
+   "title": "Divergence generator",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/f-divergences#def-f-divergence",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "def-f-divergence",
+   "kind": "def",
+   "title": "f-divergence",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/f-divergences#def-hellinger-distance",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "def-hellinger-distance",
+   "kind": "def",
+   "title": "Hellinger distance",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/f-divergences#lem-jensen-divergence-generator",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "lem-jensen-divergence-generator",
+   "kind": "lem",
+   "title": "Jensen's inequality: a divergence generator at a weighted average is at most the weighted average of its values",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/f-divergences#lem-positive-second-derivative",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "lem-positive-second-derivative",
+   "kind": "lem",
+   "title": "A function with a positive second derivative is strictly convex on the positive numbers",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/f-divergences#thm-f-divergence-data-processing",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "thm-f-divergence-data-processing",
+   "kind": "thm",
+   "title": "Data processing inequality: sending two distributions through one channel does not increase an f-divergence",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/f-divergences#thm-f-divergence-generators",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "thm-f-divergence-generators",
+   "kind": "thm",
+   "title": "Five distances and divergences are f-divergences",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/f-divergences#thm-f-divergence-nonnegative",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "thm-f-divergence-nonnegative",
+   "kind": "thm",
+   "title": "An f-divergence is never negative",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/f-divergences#thm-f-divergence-same-ratio",
+   "site": "ids",
+   "page": "f-divergences",
+   "div": "thm-f-divergence-same-ratio",
+   "kind": "thm",
+   "title": "Merging outcomes with equal ratios keeps every f-divergence",
+   "external": false,
+   "position": 10
   },
   {
    "id": "ids/fano-inequality#cor-fano-sample-size",
@@ -3142,6 +3310,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound"
   },
   {
+   "id": "mds/algebra-convexity#def-strictly-convex",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-strictly-convex",
+   "kind": "def",
+   "title": "strictly convex",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex"
+  },
+  {
    "id": "mds/algebra-convexity#def-supremum",
    "site": "mds",
    "page": "algebra-convexity",
@@ -3652,6 +3830,26 @@
    "url": "https://morrison-lab.github.io/pds/expectation.html#thm-lie"
   },
   {
+   "id": "pds/fubini-tonelli#thm-conditional-lie",
+   "site": "pds",
+   "page": "fubini-tonelli",
+   "div": "thm-conditional-lie",
+   "kind": "thm",
+   "title": "conditional lie",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-conditional-lie"
+  },
+  {
+   "id": "pds/fubini-tonelli#thm-lie",
+   "site": "pds",
+   "page": "fubini-tonelli",
+   "div": "thm-lie",
+   "kind": "thm",
+   "title": "lie",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie"
+  },
+  {
    "id": "pds/independence#def-cind",
    "site": "pds",
    "page": "independence",
@@ -3690,6 +3888,16 @@
    "title": "indpt functions",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/independence.html#thm-indpt-functions"
+  },
+  {
+   "id": "pds/joint-conditional#def-cond-distribution",
+   "site": "pds",
+   "page": "joint-conditional",
+   "div": "def-cond-distribution",
+   "kind": "def",
+   "title": "cond distribution",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution"
   },
   {
    "id": "pds/limit-theorems#cor-hoeffding-two-sided",
@@ -4110,6 +4318,16 @@
    "title": "prior",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior"
+  },
+  {
+   "id": "sds/categorical-tests#def-case",
+   "site": "sds",
+   "page": "categorical-tests",
+   "div": "def-case",
+   "kind": "def",
+   "title": "case",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-case"
   },
   {
    "id": "sds/estimation#def-bias",
@@ -4830,6 +5048,118 @@
   [
    "ids/assouad-method#thm-logistic-lower-bound",
    "sds/logistic-inference#def-logistic-regression"
+  ],
+  [
+   "ids/bounded-differences#cor-entropy-concentration",
+   "ids/bounded-differences#thm-bounded-differences"
+  ],
+  [
+   "ids/bounded-differences#cor-entropy-concentration",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/bounded-differences#cor-entropy-concentration",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/bounded-differences#cor-entropy-concentration",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/bounded-differences#cor-entropy-concentration",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/bounded-differences#cor-entropy-concentration",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/bounded-differences#cor-entropy-concentration",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/bounded-differences#cor-entropy-concentration",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/bounded-differences#cor-entropy-concentration",
+   "sds/exploratory-descriptive#def-sample-proportion"
+  ],
+  [
+   "ids/bounded-differences#def-martingale",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/bounded-differences#def-martingale",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/bounded-differences#thm-azuma",
+   "ids/bounded-differences#def-martingale"
+  ],
+  [
+   "ids/bounded-differences#thm-azuma",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/bounded-differences#thm-azuma",
+   "ids/concentration-inequalities#thm-bounded-variance-proxy"
+  ],
+  [
+   "ids/bounded-differences#thm-azuma",
+   "ids/concentration-inequalities#thm-sub-gaussian-tail"
+  ],
+  [
+   "ids/bounded-differences#thm-azuma",
+   "pds/expectation#def-cond-expectation"
+  ],
+  [
+   "ids/bounded-differences#thm-azuma",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/bounded-differences#thm-azuma",
+   "pds/fubini-tonelli#thm-lie"
+  ],
+  [
+   "ids/bounded-differences#thm-azuma",
+   "pds/joint-conditional#def-cond-distribution"
+  ],
+  [
+   "ids/bounded-differences#thm-azuma",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/bounded-differences#thm-bounded-differences",
+   "ids/bounded-differences#def-bounded-differences"
+  ],
+  [
+   "ids/bounded-differences#thm-bounded-differences",
+   "ids/bounded-differences#def-martingale"
+  ],
+  [
+   "ids/bounded-differences#thm-bounded-differences",
+   "ids/bounded-differences#thm-azuma"
+  ],
+  [
+   "ids/bounded-differences#thm-bounded-differences",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/bounded-differences#thm-bounded-differences",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/bounded-differences#thm-bounded-differences",
+   "pds/fubini-tonelli#thm-conditional-lie"
+  ],
+  [
+   "ids/bounded-differences#thm-bounded-differences",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/bounded-differences#thm-bounded-differences",
+   "pds/probability-basics#def-probability"
   ],
   [
    "ids/chain-rules#def-conditional-mutual-information",
@@ -6690,6 +7020,258 @@
   [
    "ids/error-correcting-codes#thm-singleton-bound",
    "ids/error-correcting-codes#def-hamming-distance"
+  ],
+  [
+   "ids/f-divergences#def-channel-output-mass-function",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/f-divergences#def-channel-output-mass-function",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#def-channel-output-mass-function",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#def-chi-squared-divergence",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/f-divergences#def-chi-squared-divergence",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#def-chi-squared-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#def-divergence-generator",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "ids/f-divergences#def-f-divergence",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#def-f-divergence",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/f-divergences#def-f-divergence",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/f-divergences#def-f-divergence",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/f-divergences#def-f-divergence",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#def-f-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#def-hellinger-distance",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#lem-jensen-divergence-generator",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#lem-jensen-divergence-generator",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "ids/f-divergences#lem-jensen-divergence-generator",
+   "mds/algebra-convexity#thm-jensen"
+  ],
+  [
+   "ids/f-divergences#lem-positive-second-derivative",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "ids/f-divergences#lem-positive-second-derivative",
+   "mds/algebra-convexity#def-strictly-convex"
+  ],
+  [
+   "ids/f-divergences#lem-positive-second-derivative",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "ids/f-divergences#lem-positive-second-derivative",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "ids/f-divergences#lem-positive-second-derivative",
+   "vcods/optimization-optimality#thm-taylor-1d"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "ids/f-divergences#def-channel-output-mass-function"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "ids/f-divergences#def-f-divergence"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "ids/f-divergences#lem-jensen-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-data-processing",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "ids/f-divergences#def-chi-squared-divergence"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "ids/f-divergences#def-f-divergence"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "ids/f-divergences#def-hellinger-distance"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "ids/f-divergences#lem-positive-second-derivative"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "lads/linear-algebra-inner-products#thm-triangle-inequality"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/entropy#thm-kl-divergence-discrete"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/entropy#thm-tv-distance-half-sum"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-generators",
+   "sds/categorical-tests#def-case"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "ids/f-divergences#def-f-divergence"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "ids/f-divergences#lem-jensen-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-nonnegative",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-same-ratio",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-same-ratio",
+   "ids/f-divergences#def-f-divergence"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-same-ratio",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-same-ratio",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-same-ratio",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/f-divergences#thm-f-divergence-same-ratio",
+   "pds/random-variables#def-pmf"
   ],
   [
    "ids/fano-inequality#cor-fano-sample-size",
