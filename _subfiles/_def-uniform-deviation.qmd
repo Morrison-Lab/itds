@@ -1,0 +1,17 @@
+:::{#def-uniform-deviation}
+#### Uniform deviation
+
+<!-- no-graph: the figure in the example after this definition shows a uniform deviation -->
+
+Let $\Rvar_1, \ldots, \Rvar_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $\Rvar$.
+Let $\fnset$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function),
+each of which gives a number to each value of $\Rvar$.
+The **uniform deviation** $\unifdev{\nobs}$ is the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) over $\fnset$ of the absolute difference between a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) and the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that it [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate):
+
+$$
+\unifdev{\nobs} \eqdef \sup_{\genfn \in \fnset} \abs{\avgto{\iobs}{\nobs} \genfnf{\Rvar_{\iobs}} - \E{\genfnf{\Rvar}}}.
+$$ {#eq-uniform-deviation}
+
+We use only sets for which $\unifdev{\nobs}$ is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable).
+
+:::

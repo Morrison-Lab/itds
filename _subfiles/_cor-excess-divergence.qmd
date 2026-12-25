@@ -1,0 +1,40 @@
+:::{#cor-excess-divergence}
+#### The divergence of a fitted model from the true one is at most twice the uniform deviation
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p with a subscript is the mass function of a model, as in def-smooth-family -->
+
+In @thm-excess-risk,
+let the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) be $-\lnf{p_{\param}(\rvar)}$ for a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p_{\param}$,
+and let the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) have the mass function $p_{\bestparam}$.
+Suppose that $p_{\param}(\rvar) > 0$ for every $\param$ and every $\rvar$,
+and that the [risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of every $\param$ is finite.
+Then the [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hparam$ satisfies
+
+$$
+\kldivf{p_{\bestparam}}{p_{\hparam}} \le 2 \unifdev{\nobs}.
+$$ {#eq-excess-divergence}
+
+:::
+
+::: proof
+
+The [mean of a difference is the difference of the means](https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation),
+and the difference of two [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is the logarithm of a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio).
+So the difference between the [risks](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of $\param$ and $\bestparam$ is the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence):
+
+$$
+\ba
+\popriskf{\param} - \popriskf{\bestparam}
+&= \E{-\lnf{p_{\param}(\Rvar)}} - \E{-\lnf{p_{\bestparam}(\Rvar)}} \\
+&= \E{\lnf{p_{\bestparam}(\Rvar)} - \lnf{p_{\param}(\Rvar)}} \\
+&= \E{\lnf{\frac{p_{\bestparam}(\Rvar)}{p_{\param}(\Rvar)}}} \\
+&= \kldivf{p_{\bestparam}}{p_{\param}}.
+\ea
+$$ {#eq-excess-divergence-proof}
+
+The divergence is [never negative](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative),
+so $\bestparam$ is a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the risk.
+@thm-excess-risk gives the result.
+
+:::

@@ -1,0 +1,32 @@
+:::{#thm-covering-uniform-deviation}
+#### With a finite cover, the uniform deviation is small for a large sample
+
+Let the values of the [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in $\fnset$ be between $0$ and $1$.
+Let $\tol$ be a positive number for which the [covering number](#def-covering-number) at tolerance $\tol / 3$ is finite,
+and suppose that the values of the functions in some cover of this size are between $0$ and $1$.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [uniform deviation](#def-uniform-deviation) is at least $\tol$ is small for a large [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample):
+
+$$
+\Prf{\unifdev{\nobs} \ge \tol} \le 2 \, \covnumf{\tfrac{\tol}{3}} \, \expf{-\frac{2 \nobs \tol^2}{9}}.
+$$ {#eq-covering-uniform-deviation}
+
+:::
+
+<!-- check-literal-math-letters: ignore-file -->
+
+::: proof
+
+Let $\genfn$ be in $\fnset$,
+and let $\genfn_j$ be a function of the cover within $\tol / 3$ of $\genfn$.
+If we replace $\genfn$ by $\genfn_j$,
+the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) changes by at most $\tol / 3$ and the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) changes by at most $\tol / 3$.
+The absolute difference between the sample mean and the mean then changes by at most $2 \tol / 3$.
+So the [uniform deviation](#def-uniform-deviation) over $\fnset$ is at most $2 \tol / 3$ more than the uniform deviation over the cover.
+
+Suppose that the uniform deviation over $\fnset$ is at least $\tol$.
+Then the uniform deviation over the cover is at least $\tol - 2 \tol / 3 = \tol / 3$.
+The cover is finite,
+so we apply @thm-finite-uniform-deviation to it at $\tol / 3$.
+The result is @eq-covering-uniform-deviation.
+
+:::

@@ -1,0 +1,32 @@
+:::{#cor-empirical-cdf-uniform}
+#### The empirical CDF is close to the CDF everywhere
+
+For the [uniform deviation](#def-uniform-deviation) in @exm-uniform-deviation-cdf,
+@thm-symmetrization and @thm-few-patterns give an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that tends to $0$:
+
+$$
+\E{\unifdev{\nobs}} \le 2 \sqrt{\frac{2 \lnf{2 \nobs + 2}}{\nobs}}.
+$$ {#eq-empirical-cdf-uniform}
+
+For every positive number $\tol$,
+the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $\unifdev{\nobs} \ge \tol$ tends to $0$
+as $\nobs$ grows.
+
+:::
+
+::: proof
+
+Put a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of $\nobs$ values in increasing order.
+A function in the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) is $1$ at the first values in this order and $0$ at the others.
+So its [value pattern](#def-value-pattern) depends only on the number of ones,
+which is between $0$ and $\nobs$.
+There are at most $\nobs + 1$ patterns.
+@thm-few-patterns with $\nobs + 1$ patterns and @thm-symmetrization give @eq-empirical-cdf-uniform.
+
+For large $\nobs$ the right side is at most $\tol / 2$.
+Then $\unifdev{\nobs} \ge \tol$ only if $\unifdev{\nobs}$ is at least $\tol / 2$ above its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+By @thm-uniform-deviation-concentration with $\intwidth = 1$,
+this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is at most $\expf{-\nobs \tol^2 / 2}$,
+which tends to $0$.
+
+:::

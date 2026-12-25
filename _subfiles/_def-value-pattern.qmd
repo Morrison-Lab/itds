@@ -1,0 +1,13 @@
+:::{#def-value-pattern}
+#### Value pattern
+
+<!-- no-graph: a value pattern is a list of numbers -->
+
+Let $\rvar_1, \ldots, \rvar_{\nobs}$ be a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of values of $\Rvar$.
+The **value pattern** of a function $\genfn$ on this list is the list of its values:
+
+$$
+\text{value pattern of } \genfn \eqdef \paren{\genfnf{\rvar_1}, \ldots, \genfnf{\rvar_{\nobs}}}.
+$$ {#eq-value-pattern}
+
+:::

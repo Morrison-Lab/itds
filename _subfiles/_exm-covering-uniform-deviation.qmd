@@ -1,0 +1,18 @@
+:::{#exm-covering-uniform-deviation}
+#### All the lines at once
+
+<!-- no-figure: the example applies a formula to one sample size -->
+
+Take the lines in @exm-covering-number.
+Let $\tol = 0.1$.
+The [covering number](#def-covering-number) at tolerance $\tol / 3$ is $15$.
+The cover can use [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) between $0$ and $1$,
+so its values are between $0$ and $1$ too.
+For $\nobs = 5000$,
+the right side of @eq-covering-uniform-deviation is
+
+$$
+2 \mult 15 \mult \expf{-\frac{2 \mult 5000 \mult 0.1^2}{9}} \approx 0.0004.
+$$ {#eq-covering-lines}
+
+:::

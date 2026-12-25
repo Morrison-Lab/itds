@@ -1,0 +1,17 @@
+:::{#def-finite-cover}
+#### Finite cover
+
+<!-- no-graph: a cover is a list of functions, and the example draws the number of functions that it needs -->
+
+Let $\tolin$ be a positive number,
+and let $\fnset$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function).
+Functions $\genfn_1, \ldots, \genfn_m$ are a **finite cover** of $\fnset$ at tolerance $\tolin$
+if every $\genfn$ in $\fnset$ is within $\tolin$ of one of them at every value of $\Rvar$:
+
+<!-- check-ball-neighborhoods: allow: an error bound, not a neighborhood -->
+$$\sup_{\rvar} \abs{\genfnf{\rvar} - \genfn_j(\rvar)} \le \tolin \text{ for some } j \le m.$$ {#eq-finite-cover}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- j and m count the functions of the cover -->
+
+:::

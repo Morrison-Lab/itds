@@ -1,0 +1,70 @@
+:::{#thm-m-estimator-rate}
+#### If the loss function curves enough, an M-estimator is close to the best parameter value
+
+Let the parameter values be an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\sb{a, b}$,
+and let $\bestparam$ be strictly between $a$ and $b$.
+Suppose that for each $\rvar$,
+the [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has a [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) in $\param$ on $\sb{a, b}$.
+Let $\mincurv$ be a positive number that is at most every value of this second derivative.
+Suppose that the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the loss function at $\bestparam$ has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and is always in an interval of positive width $\intwidth$.
+Let $\tol$ be a positive number.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [M-estimator](#def-m-estimator) $\hparam$ is at least $\tol$ from the best parameter value is small:
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- a and b are the ends of the interval of parameter values, as in def-smooth-family -->
+
+$$
+\Prf{\abs{\hparam - \bestparam} \ge \tol} \le 2 \, \expf{-\frac{2 \nobs \mincurv^2 \tol^2}{\intwidth^2}}.
+$$ {#eq-m-estimator-rate}
+
+:::
+
+::: proof
+
+Let $\epoprisk'$ be the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [empirical risk](https://morrison-lab.github.io/sds/model-validation.html#def-empirical-risk).
+The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the empirical risk is at least $\mincurv$ too,
+because it is an average.
+The change of $\epoprisk'$ between two parameter values is the [integral of the second derivative](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc) between them,
+so
+
+$$
+\paren{\epoprisk'(\bestparam) - \epoprisk'(\hparam)} \devof{\bestparam}{\hparam} \ge \mincurv \devof{\bestparam}{\hparam}^2.
+$$ {#eq-m-estimator-curvature}
+
+The empirical risk does not fall
+as we move from its [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) $\hparam$ toward $\bestparam$,
+so the number $\epoprisk'(\hparam) \devof{\bestparam}{\hparam}$ is not negative.
+Without it, the left side is not smaller:
+
+$$
+\epoprisk'(\bestparam) \devof{\bestparam}{\hparam} \ge \mincurv \devof{\bestparam}{\hparam}^2.
+$$ {#eq-m-estimator-first-order}
+
+The left side is at most $\abs{\epoprisk'(\bestparam)} \abs{\hparam - \bestparam}$.
+If $\hparam \ne \bestparam$,
+we divide both sides by $\mincurv \abs{\hparam - \bestparam}$.
+If $\hparam = \bestparam$,
+the error is $0$.
+So the error of the [M-estimator](#def-m-estimator) is at most a multiple of the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of one [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean):
+
+<!-- check-ball-neighborhoods: allow: an error bound, not a neighborhood -->
+$$\abs{\hparam - \bestparam} \le \frac{\abs{\epoprisk'(\bestparam)}}{\mincurv}.$$ {#eq-m-estimator-error}
+
+By @eq-m-estimator-error,
+the error is at least $\tol$ only if $\abs{\epoprisk'(\bestparam)} \ge \mincurv \tol$.
+
+The number $\epoprisk'(\bestparam)$ is a sample mean of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) variables with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$.
+By [the theorem on bounded variables](concentration-inequalities.qmd#thm-bounded-variance-proxy),
+each variable has the [variance proxy](concentration-inequalities.qmd#def-variance-proxy) $\intwidth^2 / 4$.
+Then [the corollary for a sample mean](concentration-inequalities.qmd#cor-sub-gaussian-mean) gives
+
+$$
+\ba
+\Prf{\abs{\hparam - \bestparam} \ge \tol}
+&\le \Prf{\abs{\epoprisk'(\bestparam)} \ge \mincurv \tol} \\
+&\le 2 \, \expf{-\frac{\nobs \paren{\mincurv \tol}^2}{2 \intwidth^2 / 4}} \\
+&= 2 \, \expf{-\frac{2 \nobs \mincurv^2 \tol^2}{\intwidth^2}}.
+\ea
+$$ {#eq-m-estimator-rate-proof}
+
+:::

@@ -1,0 +1,17 @@
+:::{#exm-excess-risk}
+#### The fitted coin
+
+<!-- no-figure: the figure of the loss functions is in the example that this one continues -->
+
+In @exm-m-estimator,
+the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the coin with [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) $0.405$ from the fair coin is $0.0204$ [nats](entropy.qmd#def-nat).
+The [risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) and the [empirical risk](https://morrison-lab.github.io/sds/model-validation.html#def-empirical-risk) differ by $\paren{0.6 - 0.5} \abs{\param}$.
+If the parameter values are the numbers from $-1$ to $1$,
+the [uniform deviation](#def-uniform-deviation) is $0.1$,
+so @cor-excess-divergence gives the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) $0.2$.
+
+The upper bound is ten times too large here.
+A uniform deviation counts all parameter values,
+also those far from the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+
+:::

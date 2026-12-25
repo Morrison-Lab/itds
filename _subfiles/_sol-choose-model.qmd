@@ -1,0 +1,16 @@
+:::{#sol-choose-model}
+
+Ten models are ten parameter values,
+and the chosen model is an [M-estimate](#def-m-estimator).
+For ten [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with values between $0$ and $1$,
+the right side of @eq-finite-uniform-deviation is $20 \, \expf{-4000 \tol^2}$.
+It is $0.05$ for
+
+$$
+\tol = \sqrt{\frac{\lnf{400}}{4000}} \approx 0.0387.
+$$ {#eq-sol-choose-model}
+
+By @thm-excess-risk,
+the [excess risk](#def-excess-risk) is at most $2 \mult 0.0387 \approx 0.077$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $0.95$.
+
+:::

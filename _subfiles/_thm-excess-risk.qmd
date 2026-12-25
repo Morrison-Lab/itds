@@ -1,0 +1,34 @@
+<!-- check-example-placement: allow: the example after the next corollary uses this theorem -->
+
+:::{#thm-excess-risk}
+#### The excess risk is at most twice the uniform deviation
+
+Let $\hparam$ be an [M-estimator](#def-m-estimator),
+and let $\bestparam$ be a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk).
+Let $\fnset$ hold the function $\rvar \mapsto \lossf{\rvar, \param}$ for every $\param$.
+The [excess risk](#def-excess-risk) of $\hparam$ is at most twice the [uniform deviation](#def-uniform-deviation) over $\fnset$:
+
+$$
+\popriskf{\hparam} - \popriskf{\bestparam} \le 2 \unifdev{\nobs}.
+$$ {#eq-excess-risk}
+
+:::
+
+::: proof
+
+The [excess risk](#def-excess-risk) is the sum of three differences:
+
+$$
+\ba
+\popriskf{\hparam} - \popriskf{\bestparam}
+&= \paren{\popriskf{\hparam} - \epopriskf{\hparam}} \\
+&\quad + \paren{\epopriskf{\hparam} - \epopriskf{\bestparam}} \\
+&\quad + \paren{\epopriskf{\bestparam} - \popriskf{\bestparam}}.
+\ea
+$$ {#eq-excess-risk-proof}
+
+The second difference is not positive,
+because $\hparam$ [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-argmin) the [empirical risk](https://morrison-lab.github.io/sds/model-validation.html#def-empirical-risk).
+The first and the third are each at most $\unifdev{\nobs}$ by @eq-uniform-deviation.
+
+:::

@@ -1,0 +1,27 @@
+:::{#exm-m-estimator-rate}
+#### An interval for the log-odds of a coin
+
+<!-- no-figure: the example compares two numbers -->
+
+In @exm-m-estimator,
+let the parameter values be the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) from $-1$ to $1$.
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is $\expitf{\param} - \rvar$.
+Its two values differ by $1$,
+so we take $\intwidth = 1$.
+Its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $0$ at the true log-odds.
+The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is $\expitf{\param} \devof{1}{\expitf{\param}}$.
+It is smallest at the two ends,
+where it is $\mincurv \approx 0.197$.
+
+For $\nobs = 1000$ flips,
+the right side of @eq-m-estimator-rate is $0.05$ for
+
+$$
+\tol = \frac{1}{\mincurv} \sqrt{\frac{\lnf{40}}{2000}} \approx 0.218.
+$$ {#eq-log-odds-rate}
+
+The usual large-sample [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) for a fair coin has [half-width](https://morrison-lab.github.io/sds/inference.html#def-margin-error) $1.96 / \sqrt{1000 \mult 0.25} \approx 0.124$.
+Our number is less than twice as large,
+and @eq-m-estimator-rate holds for every [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size.
+
+:::

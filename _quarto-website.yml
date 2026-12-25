@@ -80,6 +80,7 @@ website:
           - pac-bayes-bounds.qmd
           - concentration-inequalities.qmd
           - bounded-differences.qmd
+          - uniform-laws.qmd
           - differential-privacy.qmd
           - proper-scoring-rules.qmd
           - feature-selection.qmd

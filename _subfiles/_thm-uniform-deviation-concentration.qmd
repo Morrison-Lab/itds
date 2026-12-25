@@ -1,0 +1,28 @@
+<!-- check-example-placement: allow: the corollary on the empirical CDF uses this theorem -->
+
+:::{#thm-uniform-deviation-concentration}
+#### The uniform deviation is close to its mean
+
+Let the values of all the [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in $\fnset$ be in one [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of positive width $\intwidth$.
+Let $\tol$ be a positive number.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [uniform deviation](#def-uniform-deviation) is at least $\tol$ above its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is small:
+
+$$
+\Prf{\unifdev{\nobs} - \E{\unifdev{\nobs}} \ge \tol} \le \expf{-\frac{2 \nobs \tol^2}{\intwidth^2}}.
+$$ {#eq-uniform-deviation-concentration}
+
+:::
+
+::: proof
+
+Suppose that one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) changes.
+For each $\genfn$ in $\fnset$,
+one term of the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) changes by at most $\intwidth$,
+so the sample mean changes by at most $\intwidth / \nobs$.
+The absolute difference in @eq-uniform-deviation then changes by at most $\intwidth / \nobs$ for every $\genfn$,
+and so does its [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum).
+So $\unifdev{\nobs}$ has [bounded differences](bounded-differences.qmd#def-bounded-differences) with [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) $\intwidth / \nobs$.
+The sum of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the $\nobs$ bounds is $\intwidth^2 / \nobs$.
+[McDiarmid's inequality](bounded-differences.qmd#thm-bounded-differences) gives @eq-uniform-deviation-concentration.
+
+:::

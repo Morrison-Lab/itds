@@ -1,0 +1,13 @@
+:::{#def-excess-risk}
+#### Excess risk
+
+<!-- no-graph: the figure in the example before this definition has a graph of the risk -->
+
+Let $\bestparam$ be a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk).
+The **excess risk** of a parameter value $\param$ is the difference between its risk and the smallest risk:
+
+$$
+\text{excess risk of } \param \eqdef \popriskf{\param} - \popriskf{\bestparam}.
+$$ {#eq-excess-risk-definition}
+
+:::

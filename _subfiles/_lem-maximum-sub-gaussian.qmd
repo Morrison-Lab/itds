@@ -1,0 +1,48 @@
+<!-- check-example-placement: allow: the next theorem uses this lemma -->
+
+:::{#lem-maximum-sub-gaussian}
+#### The largest of several sub-Gaussian variables is small on average
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- k and K index a finite list of variables -->
+
+Let $\Stdgauss_1, \ldots, \Stdgauss_K$ have [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance proxy](concentration-inequalities.qmd#def-variance-proxy) $\varproxy$.
+They can depend on each other.
+The mean of their largest [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) grows slowly with $K$:
+
+$$
+\E{\max_{k} \abs{\Stdgauss_k}} \le \sqrt{2 \varproxy \lnf{2 K}}.
+$$ {#eq-maximum-sub-gaussian}
+
+:::
+
+::: proof
+
+Let $\mgfarg > 0$.
+The [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function),
+so [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) gives the first step.
+The number $\expf{\mgfarg \abs{\Stdgauss_k}}$ is the larger of $\expf{\mgfarg \Stdgauss_k}$ and $\expf{-\mgfarg \Stdgauss_k}$.
+The largest of positive numbers is at most their sum,
+which gives the second step.
+The third step uses the [variance proxy](concentration-inequalities.qmd#def-variance-proxy):
+
+$$
+\ba
+\expf{\mgfarg \E{\max_{k} \abs{\Stdgauss_k}}}
+&\le \E{\expf{\mgfarg \max_{k} \abs{\Stdgauss_k}}} \\
+&\le \sumtof{k}{K}{\E{\expf{\mgfarg \Stdgauss_k}} + \E{\expf{-\mgfarg \Stdgauss_k}}} \\
+&\le 2 K \, \expf{\frac{\mgfarg^2 \varproxy}{2}}.
+\ea
+$$ {#eq-maximum-sub-gaussian-proof}
+
+We take [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) and multiply both sides by $1 / \mgfarg$:
+
+$$
+\E{\max_{k} \abs{\Stdgauss_k}} \le \frac{\lnf{2 K}}{\mgfarg} + \frac{\mgfarg \varproxy}{2}.
+$$ {#eq-maximum-sub-gaussian-log}
+
+For $\mgfarg = \sqrt{2 \lnf{2 K} / \varproxy}$,
+each term on the right is $\sqrt{\varproxy \lnf{2 K} / 2}$,
+so their sum is $\sqrt{2 \varproxy \lnf{2 K}}$.
+
+:::
