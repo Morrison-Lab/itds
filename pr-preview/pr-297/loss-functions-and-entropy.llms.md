@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-24 17:16:18 (PST)
+Last modified: 2026-12-24 18:06:14 (PST)
 
-The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the smallest [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score) that a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) can have. Any other [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has a smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) too, and this page calls it the [entropy of the loss](#def-loss-entropy). The drop in this [entropy](#def-loss-entropy) says how much a [predictor](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) tells us about an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). Every [proper scoring rule](proper-scoring-rules.llms.md#def-proper-scoring-rule) is built from a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on), which is minus its entropy. The cost of a wrong forecast is then a [Bregman divergence](#def-bregman-divergence). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the smallest [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score) that a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) can have. For any other [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) over all forecasts plays the same role. This page calls it the [entropy of the loss](#def-loss-entropy). The drop in this [entropy](#def-loss-entropy) says how much a [predictor](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) tells us about an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). Every [proper scoring rule](proper-scoring-rules.llms.md#def-proper-scoring-rule) is built from a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on), which is minus its entropy. The cost of a wrong forecast is then a [Bregman divergence](#def-bregman-divergence). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 
 # 1 The entropy of a loss
 
@@ -41,7 +41,7 @@ The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entrop
 >
 > **Definition 2 (Entropy of a loss, generalized entropy)**  
 >
-> Let $L$ be a [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) that takes a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) and an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). On this page, its [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) may also be negative, and they may be $+\infty$. Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. The **entropy of the loss** $L$, or **generalized entropy**, is the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) over all forecasts:
+> Let $L$ be a [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) that takes a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) and an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). On this page, its [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) may also be negative, and they may be $+\infty$. An outcome with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0$ adds $0$ to the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk), even when its [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is infinite. Let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$ on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$. The **entropy of the loss** $L$, or **generalized entropy**, is the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) over all forecasts:
 >
 > $${{\mathbb{H}_{L}}\mathopen{}\left(p\right)\mathclose{}} \stackrel{\text{def}}{=}\inf_{q} {\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(q, Y\right)\mathclose{}}\right]\mathclose{}}
 > \tag{2}$$
@@ -52,12 +52,12 @@ The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entrop
 >
 > **Example 2 (The entropy of a loss that is not proper)**  
 >
-> Consider the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) ${L\mathopen{}\left(q, y\right)\mathclose{}} = 1 - {q\mathopen{}\left(y\right)\mathclose{}}$, and let ${p\mathopen{}\left(1\right)\mathclose{}} = 0.7$ and ${p\mathopen{}\left(2\right)\mathclose{}} = 0.3$. The [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) $q$ is
+> [An earlier example](proper-scoring-rules.llms.md#exm-linear-score) shows that the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) ${L\mathopen{}\left(q, y\right)\mathclose{}} = 1 - {q\mathopen{}\left(y\right)\mathclose{}}$ is not [proper](proper-scoring-rules.llms.md#def-proper-scoring-rule). Let ${p\mathopen{}\left(1\right)\mathclose{}} = 0.7$ and ${p\mathopen{}\left(2\right)\mathclose{}} = 0.3$. Then the true [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) has the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) $0.42$. A [forecast](proper-scoring-rules.llms.md#def-probability-forecast) $q$ has the expected loss
 >
 > $$1 - 0.7 {q\mathopen{}\left(1\right)\mathclose{}} - 0.3 {q\mathopen{}\left(2\right)\mathclose{}}.
 > \tag{3}$$
 >
-> It is smallest at ${q\mathopen{}\left(1\right)\mathclose{}} = 1$, so ${{\mathbb{H}_{L}}\mathopen{}\left(p\right)\mathclose{}} = 0.3$. The true [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) has the larger expected loss $0.42$, because [this loss is not proper](proper-scoring-rules.llms.md#exm-linear-score).
+> It is smallest at ${q\mathopen{}\left(1\right)\mathclose{}} = 1$. The [entropy of the loss](#def-loss-entropy) is therefore $0.3$, not $0.42$.
 
 > **NOTE:**
 >
@@ -85,10 +85,14 @@ The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entrop
 >
 > For the [zero-one score](#def-zero-one-score), the expected score of a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) $q$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong [guess](fano-inequality.llms.md#def-guess):
 >
-> $${\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(q, Y\right)\mathclose{}}\right]\mathclose{}} = 1 - {p\mathopen{}\left({c\mathopen{}\left(q\right)\mathclose{}}\right)\mathclose{}} \ge 1 - \max_{k} {p\mathopen{}\left(k\right)\mathclose{}}.
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(q, Y\right)\mathclose{}}\right]\mathclose{}}
+> &= 1 - {p\mathopen{}\left({c\mathopen{}\left(q\right)\mathclose{}}\right)\mathclose{}} \\
+> &\ge 1 - \max_{k} {p\mathopen{}\left(k\right)\mathclose{}}.
+> \end{aligned}
 > \tag{5}$$
 >
-> The two sides are equal for the forecast $q= p$.
+> The last two lines are equal for the forecast $q= p$.
 
 > **NOTE:**
 >
@@ -182,7 +186,12 @@ The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entrop
 >
 > Choose a person on the Titanic [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice). Let $X$ be the person’s sex, and let $Y$ say whether the person survived. Measure [information](#def-loss-information) by the [zero-one score](#def-zero-one-score). [Example 4](#exm-loss-entropy-concave) gives both terms of the [definition](#def-loss-information):
 >
-> $${{\mathbb{I}_{L}}\mathopen{}\left(X ; Y\right)\mathclose{}} = \frac{711}{2201} - \frac{493}{2201} = \frac{218}{2201} \approx 0.099.
+> $$\begin{aligned}
+> {{\mathbb{I}_{L}}\mathopen{}\left(X ; Y\right)\mathclose{}}
+> &= \frac{711}{2201} - \frac{493}{2201} \\
+> &= \frac{218}{2201} \\
+> &\approx 0.099.
+> \end{aligned}
 > \tag{9}$$
 >
 > Knowing the sex of each person prevents $218$ wrong [guesses](fano-inequality.llms.md#def-guess) out of $2201$.
@@ -274,7 +283,7 @@ The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entrop
 
 > **NOTE:**
 >
-> **Theorem 4 (Every proper loss is built from a convex function)** Consider only [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that are positive everywhere, and only [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) with finite values, which may be negative.
+> **Theorem 4 (Every proper loss is built from a convex function)** Consider only [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that are positive everywhere, and only [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) with finite values, which may be negative. The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) in [Definition 2](#def-loss-entropy) is then over these [forecasts](proper-scoring-rules.llms.md#def-probability-forecast) only.
 >
 > 1.  Let $\Omega$ be a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) with a [subgradient](#def-subgradient) ${g_{q}}$ at every $q$. Then the loss
 >
@@ -291,19 +300,22 @@ The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entrop
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(q, Y\right)\mathclose{}}\right]\mathclose{}}
-> &= -{\Omega\mathopen{}\left(q\right)\mathclose{}} - \sum_{k=1}^{K} {{g_{q}}\mathopen{}\left(k\right)\mathclose{}} \mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}} - {q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{} \\
+> &= \sum_{k=1}^{K} {q\mathopen{}\left(k\right)\mathclose{}} {{g_{q}}\mathopen{}\left(k\right)\mathclose{}} - {\Omega\mathopen{}\left(q\right)\mathclose{}} - \sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}} {{g_{q}}\mathopen{}\left(k\right)\mathclose{}} && \text{(expected value)} \\
+> &= -{\Omega\mathopen{}\left(q\right)\mathclose{}} - \sum_{k=1}^{K} {{g_{q}}\mathopen{}\left(k\right)\mathclose{}} \mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}} - {q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{} && \text{(combine the sums)} \\
 > &\ge -{\Omega\mathopen{}\left(p\right)\mathclose{}}. && \text{(subgradient)}
 > \end{aligned}
 > \tag{15}$$
 >
 > The two sides are equal when the [forecast](proper-scoring-rules.llms.md#def-probability-forecast) is $p$ itself. So $p$ has the smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk), which is $-{\Omega\mathopen{}\left(p\right)\mathclose{}}$.
 >
-> *Part 2.* Let $\Omega= -{\mathbb{H}_{L}}$ and ${{g_{q}}\mathopen{}\left(k\right)\mathclose{}} = -{L\mathopen{}\left(q, k\right)\mathclose{}}$. The proof of [Theorem 2](#thm-loss-entropy-concave) also works when all the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) are positive everywhere, so $\Omega$ is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on). The [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is [proper](proper-scoring-rules.llms.md#def-proper-scoring-rule), so its [entropy](#def-loss-entropy) at $q$ is the expected loss of $q$ when the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) has the mass function $q$:
+> *Part 2.* Let $\Omega= -{\mathbb{H}_{L}}$ and ${{g_{q}}\mathopen{}\left(k\right)\mathclose{}} = -{L\mathopen{}\left(q, k\right)\mathclose{}}$. The [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is [proper](proper-scoring-rules.llms.md#def-proper-scoring-rule), so its [entropy](#def-loss-entropy) at $q$ is the expected loss of $q$ when the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) has the mass function $q$:
 >
 > $${\Omega\mathopen{}\left(q\right)\mathclose{}} = \sum_{k=1}^{K} {q\mathopen{}\left(k\right)\mathclose{}} {{g_{q}}\mathopen{}\left(k\right)\mathclose{}}.
 > \tag{16}$$
 >
-> So the right side of [Equation 14](#eq-proper-loss-convex) is $-{{g_{q}}\mathopen{}\left(y\right)\mathclose{}}$, which is ${L\mathopen{}\left(q, y\right)\mathclose{}}$. It remains to check that ${g_{q}}$ is a [subgradient](#def-subgradient). The entropy at $p$ is at most the expected loss of $q$ under $p$, so
+> This sum is finite. The proof of [Theorem 2](#thm-loss-entropy-concave) also works when all the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) are positive everywhere, so $\Omega$ is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
+>
+> By [Equation 16](#eq-proper-loss-convex-entropy), the right side of [Equation 14](#eq-proper-loss-convex) is $-{{g_{q}}\mathopen{}\left(y\right)\mathclose{}}$, which is ${L\mathopen{}\left(q, y\right)\mathclose{}}$. It remains to check that ${g_{q}}$ is a [subgradient](#def-subgradient). The entropy at $p$ is at most the expected loss of $q$ under $p$, so
 >
 > $$\begin{aligned}
 > {\Omega\mathopen{}\left(p\right)\mathclose{}}
@@ -331,12 +343,12 @@ The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entrop
 >
 > **Definition 5 (Bregman divergence)**  
 >
-> Let $\Omega$ be a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) of the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that are positive everywhere, with a [subgradient](#def-subgradient) ${g_{q}}$ at every $q$. The **Bregman divergence** of $q$ from $p$ that $\Omega$ generates is
+> Let $\Omega$ be a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) of the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$ that are positive everywhere, and fix one [subgradient](#def-subgradient) ${g_{q}}$ at every $q$. The **Bregman divergence** of $q$ from $p$ that $\Omega$ generates is
 >
 > $${D_{\Omega}\mathopen{}\left(p, q\right)\mathclose{}} \stackrel{\text{def}}{=}{\Omega\mathopen{}\left(p\right)\mathclose{}} - {\Omega\mathopen{}\left(q\right)\mathclose{}} - \sum_{k=1}^{K} {{g_{q}}\mathopen{}\left(k\right)\mathclose{}} \mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}} - {q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}
 > \tag{19}$$
 >
-> ([Duchi 2026, sec. 14.2.1](#ref-duchi2026information)).
+> ([Duchi 2026, sec. 14.2.1](#ref-duchi2026information)). Where $\Omega$ has more than one subgradient, the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) depends on the one that is fixed.
 
 > **NOTE:**
 >
@@ -390,14 +402,14 @@ The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entrop
 
 > **NOTE:**
 >
-> **Corollary 1 (The excess loss of a wrong forecast is a Bregman divergence)** Let $L$ be a [proper scoring rule](proper-scoring-rules.llms.md#def-proper-scoring-rule) with the form of [Equation 14](#eq-proper-loss-convex), and let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$. Then the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) $q$ minus that of $p$ is their [Bregman divergence](#def-bregman-divergence):
+> **Corollary 1 (The excess loss of a wrong forecast is a Bregman divergence)** Consider only [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) that are positive everywhere. Let $L$ be a [proper scoring rule](proper-scoring-rules.llms.md#def-proper-scoring-rule) with the form of [Equation 14](#eq-proper-loss-convex), and let $Y$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$. Then the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) $q$ minus that of $p$ is their [Bregman divergence](#def-bregman-divergence), with the same [subgradients](#def-subgradient):
 >
 > $${\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(q, Y\right)\mathclose{}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(p, Y\right)\mathclose{}}\right]\mathclose{}} = {D_{\Omega}\mathopen{}\left(p, q\right)\mathclose{}}.
 > \tag{20}$$
 
 > **NOTE:**
 >
-> *Proof*. By the first line of [Equation 15](#eq-proper-loss-convex-proof), the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of $q$ is
+> *Proof*. By the second line of [Equation 15](#eq-proper-loss-convex-proof), the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of $q$ is
 >
 > $${\mathbb{E}\mathopen{}\left[{L\mathopen{}\left(q, Y\right)\mathclose{}}\right]\mathclose{}} = -{\Omega\mathopen{}\left(q\right)\mathclose{}} - \sum_{k=1}^{K} {{g_{q}}\mathopen{}\left(k\right)\mathclose{}} \mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}} - {q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}.
 > \tag{21}$$
@@ -413,6 +425,7 @@ The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entrop
 > $$\begin{aligned}
 > {D_{\Omega}\mathopen{}\left(p, q\right)\mathclose{}}
 > &= \sum_{k=1}^{K} \mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}} {\ln\mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}} - {q\mathopen{}\left(k\right)\mathclose{}} {\ln\mathopen{}\left({q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}} - \mathopen{}\left(1 + {\ln\mathopen{}\left({q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{} \mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}} - {q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}\right)\mathclose{} \\
+> &= \sum_{k=1}^{K} \mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}} {\ln\mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}} - {p\mathopen{}\left(k\right)\mathclose{}} {\ln\mathopen{}\left({q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}} - \mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}} - {q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}\right)\mathclose{} \\
 > &= \sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}} \mathopen{}\left({\ln\mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}} - {\ln\mathopen{}\left({q\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{} \\
 > &= {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}.
 > \end{aligned}
@@ -424,7 +437,7 @@ The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entrop
 
 > **NOTE:**
 >
-> *Remark 1* (Sources, and other names). The [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) form of a [proper scoring rule](proper-scoring-rules.llms.md#def-proper-scoring-rule) goes back to McCarthy and to Savage, as Duchi ([2026, sec. 14.6](#ref-duchi2026information)) explains. Gneiting and Raftery ([2007](#ref-gneiting2007strictly)) give a version for general [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). [Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 14.2.1 of Duchi ([2026](#ref-duchi2026information)) also covers [forecasts](proper-scoring-rules.llms.md#def-probability-forecast) with zero [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and infinite [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), which [Theorem 4](#thm-proper-loss-convex) leaves out.
+> *Remark 1* (Sources, and other names). The [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) form of a [proper scoring rule](proper-scoring-rules.llms.md#def-proper-scoring-rule) goes back to McCarthy and to Savage, as Duchi ([2026, sec. 14.6](#ref-duchi2026information)) explains. Gneiting and Raftery ([2007](#ref-gneiting2007strictly)) give a version for general [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). [Corollary 1](#cor-excess-loss-bregman) is [corollary](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-corollary) 14.2.5 of Duchi ([2026](#ref-duchi2026information)), and [Example 8](#exm-proper-loss-convex) is example 14.2.2 there. [Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 14.2.1 of Duchi ([2026](#ref-duchi2026information)) also covers [forecasts](proper-scoring-rules.llms.md#def-probability-forecast) with zero [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and infinite [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), which [Theorem 4](#thm-proper-loss-convex) leaves out.
 >
 > Decision trees use the three [entropies](#def-loss-entropy) of [Theorem 1](#thm-loss-entropies) to choose a split. There, the entropy of the [Brier score](proper-scoring-rules.llms.md#def-brier-score) is called the Gini index, and the entropy of the [zero-one score](#def-zero-one-score) is called the misclassification error ([Hastie et al. 2009, sec. 9.2.3](#ref-hastie2009elements)). The [information gain](mutual-information.llms.md#def-information-gain) of a split is its [information measured by](#def-loss-information) the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score).
 
@@ -468,7 +481,11 @@ The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entrop
 >
 > For the first [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality), replace one factor of each [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) by the largest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 >
-> $$\sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2 \le \max_{k} {p\mathopen{}\left(k\right)\mathclose{}} \sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}} = \max_{k} {p\mathopen{}\left(k\right)\mathclose{}}.
+> $$\begin{aligned}
+> \sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}}^2
+> &\le \max_{k} {p\mathopen{}\left(k\right)\mathclose{}} \sum_{k=1}^{K} {p\mathopen{}\left(k\right)\mathclose{}} \\
+> &= \max_{k} {p\mathopen{}\left(k\right)\mathclose{}}. && \text{(the probabilities add to } 1 \text{)}
+> \end{aligned}
 > \tag{24}$$
 >
 > For the second, [the natural logarithm is never above its tangent line at](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent) $1$, so $1 - {p\mathopen{}\left(k\right)\mathclose{}} \le -{\ln\mathopen{}\left({p\mathopen{}\left(k\right)\mathclose{}}\right)\mathclose{}}$ for each positive ${p\mathopen{}\left(k\right)\mathclose{}}$. Multiply by ${p\mathopen{}\left(k\right)\mathclose{}}$, and add over $k$:

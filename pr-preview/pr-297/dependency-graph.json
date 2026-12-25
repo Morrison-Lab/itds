@@ -6653,6 +6653,10 @@
   ],
   [
    "ids/loss-functions-and-entropy#cor-excess-loss-bregman",
+   "ids/loss-functions-and-entropy#def-subgradient"
+  ],
+  [
+   "ids/loss-functions-and-entropy#cor-excess-loss-bregman",
    "ids/proper-scoring-rules#def-probability-forecast"
   ],
   [
@@ -6670,6 +6674,10 @@
   [
    "ids/loss-functions-and-entropy#def-bregman-divergence",
    "ids/loss-functions-and-entropy#def-subgradient"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-bregman-divergence",
+   "pds/entropy#def-kl-divergence"
   ],
   [
    "ids/loss-functions-and-entropy#def-bregman-divergence",
@@ -6698,6 +6706,10 @@
   [
    "ids/loss-functions-and-entropy#def-loss-entropy",
    "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-loss-entropy",
+   "pds/probability-basics#def-probability"
   ],
   [
    "ids/loss-functions-and-entropy#def-loss-entropy",
@@ -6918,6 +6930,10 @@
   [
    "ids/loss-functions-and-entropy#thm-proper-loss-convex",
    "ids/proper-scoring-rules#def-proper-scoring-rule"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "mds/algebra-convexity#def-infimum"
   ],
   [
    "ids/loss-functions-and-entropy#thm-proper-loss-convex",
