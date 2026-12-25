@@ -1,6 +1,7 @@
 :::{#thm-loss-entropies}
-#### The entropies of three scores
+#### Three scores have simple entropies
 
+<!-- check-result-titles: allow-statement: the list gives one formula for each score -->
 
 Let $\truepmf$ be a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, \nclasses}$.
 
@@ -13,10 +14,10 @@ Let $\truepmf$ be a [mass function](https://morrison-lab.github.io/pds/random-va
 ::: proof
 
 Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$.
-The [logarithmic score](proper-scoring-rules.qmd#thm-logarithmic-excess) and the [Brier score](proper-scoring-rules.qmd#thm-brier-excess) are strictly proper,
+The [logarithmic score](proper-scoring-rules.qmd#thm-logarithmic-excess) and the [Brier score](proper-scoring-rules.qmd#thm-brier-excess) are [strictly proper](proper-scoring-rules.qmd#def-strictly-proper),
 so for both of them the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score of $\truepmf$.
 For the logarithmic score,
-the expected score of $\truepmf$ is $\entropyf{\truepmf}$ by the definition of [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+the expected score of $\truepmf$ is $\entropyf{\truepmf}$ by the [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
 
 For the [Brier score](proper-scoring-rules.qmd#def-brier-score),
 the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\indicp{\Outvar = \classlabel}$ is $\truepmff{\classlabel}$,
@@ -32,7 +33,7 @@ $$
 $$ {#eq-loss-entropies-brier}
 
 For the [zero-one score](#def-zero-one-score),
-the expected score of a [forecast](proper-scoring-rules.qmd#def-probability-forecast) $\forecast$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong guess:
+the expected score of a [forecast](proper-scoring-rules.qmd#def-probability-forecast) $\forecast$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong [guess](fano-inequality.qmd#def-guess):
 
 $$
 \E{\lossf{\forecast, \Outvar}} = 1 - \truepmff{\classrulef{\forecast}} \ge 1 - \max_{\classlabel} \truepmff{\classlabel}.

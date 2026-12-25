@@ -15,7 +15,7 @@ $$
 \ea
 $$ {#eq-exm-excess-loss-bregman}
 
-This is the [excess logarithmic score](proper-scoring-rules.qmd#thm-logarithmic-excess).
+This [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is the [excess logarithmic score](proper-scoring-rules.qmd#thm-logarithmic-excess).
 For the [sum of squared probabilities](#exm-subgradient), the [Bregman divergence](#def-bregman-divergence) is the sum in @eq-exm-subgradient,
 which is the [excess Brier score](proper-scoring-rules.qmd#thm-brier-excess).
 

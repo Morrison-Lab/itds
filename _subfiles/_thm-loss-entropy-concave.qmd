@@ -5,7 +5,7 @@
 Let the [entropy](#def-loss-entropy) $\lossentropy$ be finite for every [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, \nclasses}$.
 Let $\truepmf_1$ and $\truepmf_2$ be two of these mass functions,
 and let $\combwt \in \sb{0, 1}$.
-Then
+The entropy of a [mixture](https://morrison-lab.github.io/pds/distributions.html#def-mixture) is at least the same mixture of the entropies:
 
 $$
 \lossentropyf{\combwt \truepmf_1 + \paren{1 - \combwt} \truepmf_2} \ge \combwt \lossentropyf{\truepmf_1} + \paren{1 - \combwt} \lossentropyf{\truepmf_2}.

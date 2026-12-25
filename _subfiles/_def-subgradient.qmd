@@ -3,7 +3,7 @@
 
 <!-- no-graph: the input is a mass function, so there is no axis for it -->
 
-Let $\negentropy$ be a real-valued [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, \nclasses}$ that are positive everywhere.
+Let $\negentropy$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) values of the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, \nclasses}$ that are positive everywhere.
 Let $\forecast$ be one of these mass functions.
 A **subgradient** of $\negentropy$ at $\forecast$ is a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of numbers $\subgradatf{\forecast}{1}, \ldots, \subgradatf{\forecast}{\nclasses}$ such that
 

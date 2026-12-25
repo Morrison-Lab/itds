@@ -17,10 +17,10 @@ format:
 {{< include latex-macros/macros.qmd >}}
 
 The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the smallest [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score) that a [forecast](proper-scoring-rules.qmd#def-probability-forecast) can have.
-Any other [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has a smallest expected loss too,
+Any other [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has a smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) too,
 and this page calls it the [entropy of the loss](#def-loss-entropy).
-The drop in this entropy measures how much a predictor tells us about an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
-The entropy also determines the loss:
+The drop in this [entropy](#def-loss-entropy) says how much a [predictor](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) tells us about an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+The entropy also determines the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function):
 every [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule) can be rebuilt from its entropy,
 and the cost of a wrong forecast is a [Bregman divergence](#def-bregman-divergence).
 All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).

@@ -13,6 +13,6 @@ $$
 $$ {#eq-zero-one-score}
 
 [@duchi2026information, example 14.1.3].
-It is $1$ for a wrong guess and $0$ for a correct one.
+It is $1$ for a wrong [guess](fano-inequality.qmd#def-guess) and $0$ for a correct one.
 
 :::

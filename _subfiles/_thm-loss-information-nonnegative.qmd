@@ -3,7 +3,7 @@
 
 
 Let the [entropy](#def-loss-entropy) $\lossentropy$ be finite.
-Then the [information](#def-loss-information) about $\Outvar$ in $\Predvar$ is not negative:
+Then the [information about $\Outvar$ in $\Predvar$](#def-loss-information) is not negative:
 
 $$
 \lossinfof{\Predvar}{\Outvar} \ge 0.

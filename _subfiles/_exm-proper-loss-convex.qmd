@@ -6,7 +6,7 @@
 Let $\negentropyf{\forecast} = \sumto{\classlabel}{\nclasses} \forecastf{\classlabel} \lnf{\forecastf{\classlabel}}$,
 which is minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
 Its [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) in $\forecastf{\classlabel}$ is $\subgradatf{\forecast}{\classlabel} = 1 + \lnf{\forecastf{\classlabel}}$.
-With these numbers, the loss in @eq-proper-loss-convex is
+With these numbers, the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) in @eq-proper-loss-convex is
 
 $$
 \ba

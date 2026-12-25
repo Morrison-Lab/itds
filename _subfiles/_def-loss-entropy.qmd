@@ -5,10 +5,12 @@
 
 Let $\loss$ be a [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) that takes a [forecast](proper-scoring-rules.qmd#def-probability-forecast) and an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
 Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$ on $\set{1, \ldots, \nclasses}$.
-The **entropy of the loss** $\loss$, or **generalized entropy** [@duchi2026information, section 14.1.2], is the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) over all forecasts:
+The **entropy of the loss** $\loss$, or **generalized entropy**, is the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) over all forecasts:
 
 $$
-\lossentropyf{\truepmf} \eqdef \inf_{\forecast} \E{\lossf{\forecast, \Outvar}}.
+\lossentropyf{\truepmf} \eqdef \inf_{\forecast} \E{\lossf{\forecast, \Outvar}}
 $$ {#eq-loss-entropy}
+
+[@duchi2026information, section 14.1.2].
 
 :::
