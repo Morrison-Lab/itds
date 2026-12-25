@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 20:59:08 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 21:15:38 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule for entropy</a> splits the entropy of a pair of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>. The same <a href="https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument">argument</a> extends to longer lists of variables and to <a href="./mutual-information.html#def-mutual-information">mutual information</a>.</p>
 </section><section><section id="sec-chain-rules" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Chain rules</h1>
@@ -380,7 +380,7 @@
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>With <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span>, the tuple <span class="math inline">\((X_1, \ldots, X_n)\)</span> takes a value <span class="math inline">\((x_1, \ldots, x_n)\)</span> with <span class="math inline">\(\mathbb{P}(X_1=x_1, \ldots, X_n=x_n) &gt; 0\)</span>, so <a href="#/thm-surprisal-chain-rule-n" class="quarto-xref">Theorem&nbsp;1</a> applies at <span class="math inline">\((x_1, \ldots, x_n) = (X_1, \ldots, X_n)\)</span>:</p>
 <p><span id="eq-entropy-chain-rule-n-2"><span class="math display">\[{\mathbb{s}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}} = \sum_{i=1}^{n} {\mathbb{s}\mathopen{}\left(X_i \mid X_1, \ldots, X_{i-1}\right)\mathclose{}}. \tag{5}\]</span></span></p>
-<p>Every term on the right is nonnegative, since <a href="./entropy.html#cor-surprisal-discrete-nonnegative">no surprisal of a discrete value is negative</a>, so the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of the sum is the sum of the expectation of each term:</p>
+<p>Every term on the right is nonnegative, since <a href="https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative">no surprisal of a discrete value is negative</a>, so the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of the sum is the sum of the expectation of each term:</p>
 <p><span id="eq-entropy-chain-rule-n-3"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}}

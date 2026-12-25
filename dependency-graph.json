@@ -102,6 +102,10 @@
      "title": "f-divergences"
     },
     {
+     "page": "divergence-inequalities",
+     "title": "Inequalities between divergences"
+    },
+    {
      "page": "fano-inequality",
      "title": "Fano's inequality"
     },
@@ -112,6 +116,10 @@
     {
      "page": "assouad-method",
      "title": "Assouad's method"
+    },
+    {
+     "page": "strong-data-processing",
+     "title": "Strong data processing inequalities"
     },
     {
      "page": "van-trees-inequality",
@@ -826,6 +834,126 @@
    "position": 5
   },
   {
+   "id": "ids/divergence-inequalities#cor-hellinger-kl",
+   "site": "ids",
+   "page": "divergence-inequalities",
+   "div": "cor-hellinger-kl",
+   "kind": "cor",
+   "title": "The Kullback--Leibler divergence is at least twice the squared Hellinger distance",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/divergence-inequalities#cor-hellinger-sample-size",
+   "site": "ids",
+   "page": "divergence-inequalities",
+   "div": "cor-hellinger-sample-size",
+   "kind": "cor",
+   "title": "Enough observations for a small total error are a logarithm divided by the squared Hellinger distance",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "ids/divergence-inequalities#cor-kl-chi-squared",
+   "site": "ids",
+   "page": "divergence-inequalities",
+   "div": "cor-kl-chi-squared",
+   "kind": "cor",
+   "title": "The Kullback--Leibler divergence is at most the chi-squared divergence",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/divergence-inequalities#cor-total-error-exponential",
+   "site": "ids",
+   "page": "divergence-inequalities",
+   "div": "cor-total-error-exponential",
+   "kind": "cor",
+   "title": "The total error of a test is at least half of an exponential of the divergence",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/divergence-inequalities#def-bhattacharyya-coefficient",
+   "site": "ids",
+   "page": "divergence-inequalities",
+   "div": "def-bhattacharyya-coefficient",
+   "kind": "def",
+   "title": "Bhattacharyya coefficient",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/divergence-inequalities#lem-bhattacharyya-n-fold",
+   "site": "ids",
+   "page": "divergence-inequalities",
+   "div": "lem-bhattacharyya-n-fold",
+   "kind": "lem",
+   "title": "The Bhattacharyya coefficient of independent observations is a power of the coefficient for one observation",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/divergence-inequalities#lem-hellinger-bhattacharyya",
+   "site": "ids",
+   "page": "divergence-inequalities",
+   "div": "lem-hellinger-bhattacharyya",
+   "kind": "lem",
+   "title": "The squared Hellinger distance is one minus the Bhattacharyya coefficient",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/divergence-inequalities#lem-kl-bhattacharyya",
+   "site": "ids",
+   "page": "divergence-inequalities",
+   "div": "lem-kl-bhattacharyya",
+   "kind": "lem",
+   "title": "The Kullback--Leibler divergence is at least minus two times the logarithm of the Bhattacharyya coefficient",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/divergence-inequalities#thm-bretagnolle-huber",
+   "site": "ids",
+   "page": "divergence-inequalities",
+   "div": "thm-bretagnolle-huber",
+   "kind": "thm",
+   "title": "Bretagnolle--Huber inequality: the total variation distance is at most the square root of one minus an exponential of the divergence",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/divergence-inequalities#thm-hellinger-total-variation",
+   "site": "ids",
+   "page": "divergence-inequalities",
+   "div": "thm-hellinger-total-variation",
+   "kind": "thm",
+   "title": "The Hellinger distance gives a lower bound and an upper bound on the total variation distance",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/divergence-inequalities#thm-kl-chi-squared",
+   "site": "ids",
+   "page": "divergence-inequalities",
+   "div": "thm-kl-chi-squared",
+   "kind": "thm",
+   "title": "The Kullback--Leibler divergence is at most the logarithm of one plus the chi-squared divergence",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/divergence-inequalities#thm-testing-hellinger",
+   "site": "ids",
+   "page": "divergence-inequalities",
+   "div": "thm-testing-hellinger",
+   "kind": "thm",
+   "title": "The least total error for independent observations is between two powers of the Bhattacharyya coefficient",
+   "external": false,
+   "position": 10
+  },
+  {
    "id": "ids/divergence-lower-bounds#cor-chapman-robbins",
    "site": "ids",
    "page": "divergence-lower-bounds",
@@ -916,12 +1044,12 @@
    "position": 26
   },
   {
-   "id": "ids/entropy#cor-surprisal-discrete-nonnegative",
+   "id": "ids/entropy#cor-rarity-discrete-at-least-one",
    "site": "ids",
    "page": "entropy",
-   "div": "cor-surprisal-discrete-nonnegative",
+   "div": "cor-rarity-discrete-at-least-one",
    "kind": "cor",
-   "title": "Surprisal of a discrete value is nonnegative",
+   "title": "The rarity of a discrete value with positive probability is at least one",
    "external": false,
    "position": 4
   },
@@ -3046,6 +3174,106 @@
    "position": 6
   },
   {
+   "id": "ids/strong-data-processing#cor-channels-in-sequence",
+   "site": "ids",
+   "page": "strong-data-processing",
+   "div": "cor-channels-in-sequence",
+   "kind": "cor",
+   "title": "Contraction coefficients multiply when channels follow each other",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/strong-data-processing#cor-information-contraction",
+   "site": "ids",
+   "page": "strong-data-processing",
+   "div": "cor-information-contraction",
+   "kind": "cor",
+   "title": "A noisy copy of the data keeps at most a fraction of the information about a parameter",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/strong-data-processing#cor-noisy-sample-size",
+   "site": "ids",
+   "page": "strong-data-processing",
+   "div": "cor-noisy-sample-size",
+   "kind": "cor",
+   "title": "Noisy observations increase the necessary sample size",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/strong-data-processing#def-contraction-coefficient",
+   "site": "ids",
+   "page": "strong-data-processing",
+   "div": "def-contraction-coefficient",
+   "kind": "def",
+   "title": "Contraction coefficient",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/strong-data-processing#def-excess-divergence",
+   "site": "ids",
+   "page": "strong-data-processing",
+   "div": "def-excess-divergence",
+   "kind": "def",
+   "title": "Excess of one mass function over a multiple of another",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/strong-data-processing#lem-divergence-from-excess",
+   "site": "ids",
+   "page": "strong-data-processing",
+   "div": "lem-divergence-from-excess",
+   "kind": "lem",
+   "title": "The Kullback--Leibler divergence is an integral of the excesses",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/strong-data-processing#lem-excess-contraction",
+   "site": "ids",
+   "page": "strong-data-processing",
+   "div": "lem-excess-contraction",
+   "kind": "lem",
+   "title": "A channel multiplies every excess by at most its contraction coefficient",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/strong-data-processing#thm-binary-noise-contraction",
+   "site": "ids",
+   "page": "strong-data-processing",
+   "div": "thm-binary-noise-contraction",
+   "kind": "thm",
+   "title": "Binary noise multiplies the divergence by at most the square of the contraction coefficient",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/strong-data-processing#thm-kl-contraction",
+   "site": "ids",
+   "page": "strong-data-processing",
+   "div": "thm-kl-contraction",
+   "kind": "thm",
+   "title": "A channel multiplies the Kullback--Leibler divergence by at most its contraction coefficient",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/strong-data-processing#thm-tv-contraction",
+   "site": "ids",
+   "page": "strong-data-processing",
+   "div": "thm-tv-contraction",
+   "kind": "thm",
+   "title": "A channel multiplies the total variation distance by at most its contraction coefficient",
+   "external": false,
+   "position": 1
+  },
+  {
    "id": "ids/surrogate-losses#cor-calibrated-best-guess",
    "site": "ids",
    "page": "surrogate-losses",
@@ -3736,6 +3964,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum"
   },
   {
+   "id": "mds/algebra-basics#def-positive-negative-parts",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-positive-negative-parts",
+   "kind": "def",
+   "title": "positive negative parts",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts"
+  },
+  {
    "id": "mds/algebra-basics#def-power",
    "site": "mds",
    "page": "algebra-basics",
@@ -4186,6 +4424,16 @@
    "url": "https://morrison-lab.github.io/mds/measures-integrals.html#def-absolutely-integrable"
   },
   {
+   "id": "mds/measures-integrals#def-integral",
+   "site": "mds",
+   "page": "measures-integrals",
+   "div": "def-integral",
+   "kind": "def",
+   "title": "integral",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/measures-integrals.html#def-integral"
+  },
+  {
    "id": "mds/measures-lp-spaces#def-equal-almost-everywhere",
    "site": "mds",
    "page": "measures-lp-spaces",
@@ -4234,6 +4482,16 @@
    "title": "laplace moments",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/distributions.html#thm-laplace-moments"
+  },
+  {
+   "id": "pds/entropy#cor-surprisal-discrete-nonnegative",
+   "site": "pds",
+   "page": "entropy",
+   "div": "cor-surprisal-discrete-nonnegative",
+   "kind": "cor",
+   "title": "surprisal discrete nonnegative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative"
   },
   {
    "id": "pds/entropy#def-cross-entropy",
@@ -5859,15 +6117,15 @@
   ],
   [
    "ids/chain-rules#thm-entropy-chain-rule-n",
-   "ids/entropy#cor-surprisal-discrete-nonnegative"
-  ],
-  [
-   "ids/chain-rules#thm-entropy-chain-rule-n",
    "ids/entropy#def-conditional-entropy"
   ],
   [
    "ids/chain-rules#thm-entropy-chain-rule-n",
    "ids/entropy#def-joint-entropy"
+  ],
+  [
+   "ids/chain-rules#thm-entropy-chain-rule-n",
+   "pds/entropy#cor-surprisal-discrete-nonnegative"
   ],
   [
    "ids/chain-rules#thm-entropy-chain-rule-n",
@@ -6930,6 +7188,434 @@
    "pds/random-variables#def-pmf"
   ],
   [
+   "ids/divergence-inequalities#cor-hellinger-kl",
+   "ids/divergence-inequalities#lem-hellinger-bhattacharyya"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-kl",
+   "ids/divergence-inequalities#lem-kl-bhattacharyya"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-kl",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-kl",
+   "ids/f-divergences#def-hellinger-distance"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-kl",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-kl",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-kl",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-kl",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-kl",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-kl",
+   "vcods/optimization-convexity#cor-log-below-tangent"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-sample-size",
+   "ids/divergence-inequalities#lem-hellinger-bhattacharyya"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-sample-size",
+   "ids/divergence-inequalities#thm-testing-hellinger"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-sample-size",
+   "ids/f-divergences#def-hellinger-distance"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-sample-size",
+   "ids/testing-two-distributions#def-n-fold-mass-function"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-sample-size",
+   "ids/testing-two-distributions#def-total-testing-error"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-sample-size",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-sample-size",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-sample-size",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-sample-size",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-inequalities#cor-hellinger-sample-size",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "ids/divergence-inequalities#cor-kl-chi-squared",
+   "ids/divergence-inequalities#thm-kl-chi-squared"
+  ],
+  [
+   "ids/divergence-inequalities#cor-kl-chi-squared",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/divergence-inequalities#cor-kl-chi-squared",
+   "ids/f-divergences#def-chi-squared-divergence"
+  ],
+  [
+   "ids/divergence-inequalities#cor-kl-chi-squared",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/divergence-inequalities#cor-kl-chi-squared",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-inequalities#cor-kl-chi-squared",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-inequalities#cor-kl-chi-squared",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-inequalities#cor-kl-chi-squared",
+   "vcods/optimization-convexity#cor-log-below-tangent"
+  ],
+  [
+   "ids/divergence-inequalities#cor-total-error-exponential",
+   "ids/divergence-inequalities#thm-bretagnolle-huber"
+  ],
+  [
+   "ids/divergence-inequalities#cor-total-error-exponential",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/divergence-inequalities#cor-total-error-exponential",
+   "ids/testing-two-distributions#def-total-testing-error"
+  ],
+  [
+   "ids/divergence-inequalities#cor-total-error-exponential",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/divergence-inequalities#cor-total-error-exponential",
+   "ids/testing-two-distributions#thm-least-testing-error"
+  ],
+  [
+   "ids/divergence-inequalities#cor-total-error-exponential",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/divergence-inequalities#cor-total-error-exponential",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/divergence-inequalities#cor-total-error-exponential",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/divergence-inequalities#cor-total-error-exponential",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-inequalities#cor-total-error-exponential",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-inequalities#cor-total-error-exponential",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-inequalities#def-bhattacharyya-coefficient",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "ids/divergence-inequalities#def-bhattacharyya-coefficient",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-inequalities#def-bhattacharyya-coefficient",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-inequalities#lem-bhattacharyya-n-fold",
+   "ids/divergence-inequalities#def-bhattacharyya-coefficient"
+  ],
+  [
+   "ids/divergence-inequalities#lem-bhattacharyya-n-fold",
+   "ids/testing-two-distributions#def-n-fold-mass-function"
+  ],
+  [
+   "ids/divergence-inequalities#lem-bhattacharyya-n-fold",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "ids/divergence-inequalities#lem-bhattacharyya-n-fold",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "ids/divergence-inequalities#lem-bhattacharyya-n-fold",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-inequalities#lem-bhattacharyya-n-fold",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-inequalities#lem-hellinger-bhattacharyya",
+   "ids/divergence-inequalities#def-bhattacharyya-coefficient"
+  ],
+  [
+   "ids/divergence-inequalities#lem-hellinger-bhattacharyya",
+   "ids/f-divergences#def-hellinger-distance"
+  ],
+  [
+   "ids/divergence-inequalities#lem-hellinger-bhattacharyya",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/divergence-inequalities#lem-hellinger-bhattacharyya",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-inequalities#lem-kl-bhattacharyya",
+   "ids/divergence-inequalities#def-bhattacharyya-coefficient"
+  ],
+  [
+   "ids/divergence-inequalities#lem-kl-bhattacharyya",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/divergence-inequalities#lem-kl-bhattacharyya",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/divergence-inequalities#lem-kl-bhattacharyya",
+   "ids/f-divergences#lem-jensen-divergence-generator"
+  ],
+  [
+   "ids/divergence-inequalities#lem-kl-bhattacharyya",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "ids/divergence-inequalities#lem-kl-bhattacharyya",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/divergence-inequalities#lem-kl-bhattacharyya",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/divergence-inequalities#lem-kl-bhattacharyya",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-inequalities#lem-kl-bhattacharyya",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-inequalities#lem-kl-bhattacharyya",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-inequalities#thm-bretagnolle-huber",
+   "ids/divergence-inequalities#lem-hellinger-bhattacharyya"
+  ],
+  [
+   "ids/divergence-inequalities#thm-bretagnolle-huber",
+   "ids/divergence-inequalities#lem-kl-bhattacharyya"
+  ],
+  [
+   "ids/divergence-inequalities#thm-bretagnolle-huber",
+   "ids/divergence-inequalities#thm-hellinger-total-variation"
+  ],
+  [
+   "ids/divergence-inequalities#thm-bretagnolle-huber",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/divergence-inequalities#thm-bretagnolle-huber",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "ids/divergence-inequalities#thm-bretagnolle-huber",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/divergence-inequalities#thm-bretagnolle-huber",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/divergence-inequalities#thm-bretagnolle-huber",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/divergence-inequalities#thm-bretagnolle-huber",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-inequalities#thm-bretagnolle-huber",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-inequalities#thm-bretagnolle-huber",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-inequalities#thm-hellinger-total-variation",
+   "ids/divergence-inequalities#lem-hellinger-bhattacharyya"
+  ],
+  [
+   "ids/divergence-inequalities#thm-hellinger-total-variation",
+   "ids/f-divergences#def-hellinger-distance"
+  ],
+  [
+   "ids/divergence-inequalities#thm-hellinger-total-variation",
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
+  ],
+  [
+   "ids/divergence-inequalities#thm-hellinger-total-variation",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/divergence-inequalities#thm-hellinger-total-variation",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "ids/divergence-inequalities#thm-hellinger-total-variation",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/divergence-inequalities#thm-hellinger-total-variation",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/divergence-inequalities#thm-hellinger-total-variation",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/divergence-inequalities#thm-hellinger-total-variation",
+   "pds/entropy#thm-tv-distance-half-sum"
+  ],
+  [
+   "ids/divergence-inequalities#thm-hellinger-total-variation",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-inequalities#thm-hellinger-total-variation",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-inequalities#thm-kl-chi-squared",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/divergence-inequalities#thm-kl-chi-squared",
+   "ids/f-divergences#def-chi-squared-divergence"
+  ],
+  [
+   "ids/divergence-inequalities#thm-kl-chi-squared",
+   "ids/f-divergences#def-divergence-generator"
+  ],
+  [
+   "ids/divergence-inequalities#thm-kl-chi-squared",
+   "ids/f-divergences#lem-jensen-divergence-generator"
+  ],
+  [
+   "ids/divergence-inequalities#thm-kl-chi-squared",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/divergence-inequalities#thm-kl-chi-squared",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/divergence-inequalities#thm-kl-chi-squared",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/divergence-inequalities#thm-kl-chi-squared",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/divergence-inequalities#thm-kl-chi-squared",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "ids/divergence-inequalities#def-bhattacharyya-coefficient"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "ids/divergence-inequalities#lem-bhattacharyya-n-fold"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "ids/divergence-inequalities#lem-hellinger-bhattacharyya"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "ids/divergence-inequalities#thm-hellinger-total-variation"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "ids/f-divergences#def-hellinger-distance"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "ids/testing-two-distributions#def-n-fold-mass-function"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "ids/testing-two-distributions#def-total-testing-error"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "ids/testing-two-distributions#thm-least-testing-error"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/divergence-inequalities#thm-testing-hellinger",
+   "pds/random-variables#def-pmf"
+  ],
+  [
    "ids/divergence-lower-bounds#cor-chapman-robbins",
    "ids/divergence-lower-bounds#thm-chi-squared-mean-difference"
   ],
@@ -7134,27 +7820,27 @@
    "pds/random-variables#def-discrete-rv"
   ],
   [
-   "ids/entropy#cor-surprisal-discrete-nonnegative",
+   "ids/entropy#cor-rarity-discrete-at-least-one",
    "ids/entropy#def-rarity"
   ],
   [
-   "ids/entropy#cor-surprisal-discrete-nonnegative",
-   "ids/entropy#thm-surprisal-log-rarity"
+   "ids/entropy#cor-rarity-discrete-at-least-one",
+   "pds/entropy#cor-surprisal-discrete-nonnegative"
   ],
   [
-   "ids/entropy#cor-surprisal-discrete-nonnegative",
-   "mds/algebra-exponentials#def-logarithm"
-  ],
-  [
-   "ids/entropy#cor-surprisal-discrete-nonnegative",
+   "ids/entropy#cor-rarity-discrete-at-least-one",
    "pds/entropy#def-surprisal"
   ],
   [
-   "ids/entropy#cor-surprisal-discrete-nonnegative",
+   "ids/entropy#cor-rarity-discrete-at-least-one",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/entropy#cor-rarity-discrete-at-least-one",
    "pds/random-variables#def-discrete-rv"
   ],
   [
-   "ids/entropy#cor-surprisal-discrete-nonnegative",
+   "ids/entropy#cor-rarity-discrete-at-least-one",
    "pds/random-variables#def-realization"
   ],
   [
@@ -7519,10 +8205,6 @@
   ],
   [
    "ids/entropy#thm-entropy-chain-rule",
-   "ids/entropy#cor-surprisal-discrete-nonnegative"
-  ],
-  [
-   "ids/entropy#thm-entropy-chain-rule",
    "ids/entropy#def-conditional-entropy"
   ],
   [
@@ -7532,6 +8214,10 @@
   [
    "ids/entropy#thm-entropy-chain-rule",
    "ids/entropy#thm-surprisal-chain-rule"
+  ],
+  [
+   "ids/entropy#thm-entropy-chain-rule",
+   "pds/entropy#cor-surprisal-discrete-nonnegative"
   ],
   [
    "ids/entropy#thm-entropy-chain-rule",
@@ -12644,6 +13330,314 @@
   [
    "ids/stream-codes#thm-lempel-ziv-optimality",
    "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/strong-data-processing#cor-channels-in-sequence",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/strong-data-processing#cor-channels-in-sequence",
+   "ids/strong-data-processing#def-contraction-coefficient"
+  ],
+  [
+   "ids/strong-data-processing#cor-channels-in-sequence",
+   "ids/strong-data-processing#thm-tv-contraction"
+  ],
+  [
+   "ids/strong-data-processing#cor-channels-in-sequence",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/strong-data-processing#cor-channels-in-sequence",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "ids/strong-data-processing#cor-information-contraction",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/strong-data-processing#cor-information-contraction",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/strong-data-processing#cor-information-contraction",
+   "ids/mutual-information#thm-mutual-information-kl"
+  ],
+  [
+   "ids/strong-data-processing#cor-information-contraction",
+   "ids/strong-data-processing#thm-kl-contraction"
+  ],
+  [
+   "ids/strong-data-processing#cor-information-contraction",
+   "pds/joint-conditional#def-cond-pmf"
+  ],
+  [
+   "ids/strong-data-processing#cor-information-contraction",
+   "pds/joint-conditional#def-marginal"
+  ],
+  [
+   "ids/strong-data-processing#cor-information-contraction",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "ids/strong-data-processing#cor-information-contraction",
+   "pds/notation#def-random"
+  ],
+  [
+   "ids/strong-data-processing#cor-information-contraction",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/strong-data-processing#cor-information-contraction",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "ids/strong-data-processing#def-contraction-coefficient"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "ids/strong-data-processing#thm-kl-contraction"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "ids/testing-two-distributions#cor-testing-sample-size"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "ids/testing-two-distributions#def-total-testing-error"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "ids/testing-two-distributions#def-two-distribution-test"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "pds/entropy#def-divergence"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/strong-data-processing#cor-noisy-sample-size",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "ids/strong-data-processing#def-contraction-coefficient",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/strong-data-processing#def-contraction-coefficient",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/strong-data-processing#def-contraction-coefficient",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "ids/strong-data-processing#def-contraction-coefficient",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/strong-data-processing#def-excess-divergence",
+   "mds/algebra-basics#def-positive-negative-parts"
+  ],
+  [
+   "ids/strong-data-processing#def-excess-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/strong-data-processing#lem-divergence-from-excess",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/strong-data-processing#lem-divergence-from-excess",
+   "ids/strong-data-processing#def-excess-divergence"
+  ],
+  [
+   "ids/strong-data-processing#lem-divergence-from-excess",
+   "mds/algebra-basics#def-positive-negative-parts"
+  ],
+  [
+   "ids/strong-data-processing#lem-divergence-from-excess",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "ids/strong-data-processing#lem-divergence-from-excess",
+   "pds/entropy#def-divergence"
+  ],
+  [
+   "ids/strong-data-processing#lem-divergence-from-excess",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/strong-data-processing#lem-divergence-from-excess",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/strong-data-processing#lem-excess-contraction",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/strong-data-processing#lem-excess-contraction",
+   "ids/strong-data-processing#def-contraction-coefficient"
+  ],
+  [
+   "ids/strong-data-processing#lem-excess-contraction",
+   "ids/strong-data-processing#def-excess-divergence"
+  ],
+  [
+   "ids/strong-data-processing#lem-excess-contraction",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "ids/strong-data-processing#lem-excess-contraction",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/strong-data-processing#lem-excess-contraction",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/strong-data-processing#lem-excess-contraction",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/strong-data-processing#thm-binary-noise-contraction",
+   "ids/channel-capacity#def-binary-symmetric-channel"
+  ],
+  [
+   "ids/strong-data-processing#thm-binary-noise-contraction",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/strong-data-processing#thm-binary-noise-contraction",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "ids/strong-data-processing#thm-binary-noise-contraction",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "ids/strong-data-processing#thm-binary-noise-contraction",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "ids/strong-data-processing#thm-binary-noise-contraction",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "ids/strong-data-processing#thm-binary-noise-contraction",
+   "pds/entropy#def-divergence"
+  ],
+  [
+   "ids/strong-data-processing#thm-binary-noise-contraction",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "ids/strong-data-processing#thm-binary-noise-contraction",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/strong-data-processing#thm-binary-noise-contraction",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/strong-data-processing#thm-binary-noise-contraction",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/strong-data-processing#thm-kl-contraction",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/strong-data-processing#thm-kl-contraction",
+   "ids/strong-data-processing#def-contraction-coefficient"
+  ],
+  [
+   "ids/strong-data-processing#thm-kl-contraction",
+   "ids/strong-data-processing#def-excess-divergence"
+  ],
+  [
+   "ids/strong-data-processing#thm-kl-contraction",
+   "ids/strong-data-processing#lem-divergence-from-excess"
+  ],
+  [
+   "ids/strong-data-processing#thm-kl-contraction",
+   "ids/strong-data-processing#lem-excess-contraction"
+  ],
+  [
+   "ids/strong-data-processing#thm-kl-contraction",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "ids/strong-data-processing#thm-kl-contraction",
+   "pds/entropy#def-divergence"
+  ],
+  [
+   "ids/strong-data-processing#thm-kl-contraction",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "ids/strong-data-processing#thm-kl-contraction",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/strong-data-processing#thm-kl-contraction",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/strong-data-processing#thm-tv-contraction",
+   "ids/channel-capacity#def-channel"
+  ],
+  [
+   "ids/strong-data-processing#thm-tv-contraction",
+   "ids/strong-data-processing#def-contraction-coefficient"
+  ],
+  [
+   "ids/strong-data-processing#thm-tv-contraction",
+   "pds/entropy#def-tv-distance"
+  ],
+  [
+   "ids/strong-data-processing#thm-tv-contraction",
+   "pds/entropy#thm-tv-distance-half-sum"
+  ],
+  [
+   "ids/strong-data-processing#thm-tv-contraction",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "ids/strong-data-processing#thm-tv-contraction",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/strong-data-processing#thm-tv-contraction",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/strong-data-processing#thm-tv-contraction",
+   "pds/random-variables#def-pmf"
   ],
   [
    "ids/surrogate-losses#cor-calibrated-best-guess",
