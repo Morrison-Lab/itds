@@ -1,5 +1,5 @@
 :::{#exr-die-with-two-equal-sides}
-#### A die with two equal sides
+#### A die with two equally probable sides
 
 A three-sided die shows side $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\param$ and side $2$ with the same probability $\param$.
 It shows side $3$ with probability $1 - 2 \param$.

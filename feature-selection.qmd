@@ -78,14 +78,6 @@ So it compares sets of features before anyone chooses a model.
 
 {{< include ids/_subfiles/_sol-lamp-with-a-hint.qmd >}}
 
-{{< slidebreak >}}
-
-{{< include ids/_subfiles/_exr-unique-code.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ids/_subfiles/_sol-unique-code.qmd >}}
-
 # References {.unnumbered}
 
 ::: {#refs}

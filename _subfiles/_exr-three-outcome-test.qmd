@@ -1,5 +1,5 @@
 :::{#exr-three-outcome-test}
-#### A test with three outcomes
+#### Testing from one observation with three outcomes
 
 <!-- check-literal-math-letters: ignore-file -->
 

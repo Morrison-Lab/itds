@@ -8,7 +8,7 @@ $$
 -0.25 \log_2 0.25 - 0.75 \log_2 0.75 + 0.25 \log_2 3 \approx 0.500 + 0.311 + 0.396 = 1.207.
 $$ {#eq-sol-uncertainty-left-by-a-weather-app}
 
-The weather can reach this bound.
+The conditional entropy can equal this bound.
 Whatever the app says,
 let the kind that it names have [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.75$,
 and let each of the other three kinds have probability $0.25 / 3$.
