@@ -1,0 +1,14 @@
+:::{#exm-lipschitz-function}
+#### A disease probability that changes slowly with age
+
+<!-- no-figure: the example is one inequality for one line -->
+
+Let $\predvar$ be a person's age divided by $100$,
+and let $\targetfnf{\predvar}$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a person of that age has a disease.
+Suppose that this probability changes by at most $0.01$ per year of age, over parts of a year too.
+Then $\targetfn$ is $1$-[Lipschitz](#def-lipschitz-function).
+The line $\targetfnf{\predvar} = \tfrac{1}{4} + \tfrac{\predvar}{2}$ is $1$-Lipschitz,
+because its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is $\tfrac{1}{2}$.
+The function that is $0$ below age $50$ and $1$ from age $50$ on is not $\lipconst$-Lipschitz for any $\lipconst$.
+
+:::

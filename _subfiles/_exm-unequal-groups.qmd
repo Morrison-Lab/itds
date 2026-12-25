@@ -1,0 +1,19 @@
+:::{#exm-unequal-groups}
+#### The smallest group determines most of the error
+
+<!-- no-figure: the example adds three numbers -->
+
+Three treatments are given to $25$, $100$, and $400$ patients.
+The sum in @eq-unequal-groups is
+
+$$
+\frac{1}{25} + \frac{1}{100} + \frac{1}{400} = 0.0525.
+$$ {#eq-exm-unequal-groups}
+
+So the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) have [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) $0.0525 / 4 \approx 0.0131$,
+and no [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has less than $\tfrac{3}{256} \cd 0.0525 \approx 0.0006$.
+The group of $25$ patients gives $76\%$ of both numbers.
+Three groups of $175$ patients use the same number of patients,
+and the sum is only $3 / 175 \approx 0.0171$.
+
+:::

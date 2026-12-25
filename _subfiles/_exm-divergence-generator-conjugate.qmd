@@ -1,0 +1,79 @@
+:::{#exm-divergence-generator-conjugate}
+#### The conjugate of the Kullback--Leibler generator
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- t is a positive number that a generator takes, and s is a slope -->
+
+Let $\divgenf{t} = t \ln t$.
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $s t - t \ln t$ with respect to $t$ is $s - \ln t - 1$.
+This derivative is positive for $t < \e{s - 1}$ and negative for $t > \e{s - 1}$.
+So the largest value is at $t = \e{s - 1}$:
+
+$$
+\ba
+\divgenconjf{s}
+&= s \, \e{s - 1} - \e{s - 1} (s - 1) && \text{(put in } t = \e{s - 1} \text{)} \\
+&= \e{s - 1}. && \text{(subtract)}
+\ea
+$$ {#eq-exm-divergence-generator-conjugate}
+
+@fig-divergence-generator-conjugate shows this value for $s = 1.5$ as a vertical gap.
+
+::: {#fig-divergence-generator-conjugate}
+
+```{r}
+#| label: divergence-generator-conjugate
+#| fig-alt: >-
+#|   A dashed straight line through the origin with slope 1.5, and the curve t
+#|   ln t below it, for t from 0 to 3.5. A dotted vertical segment at t about
+#|   1.65 joins the curve to the line where the gap is widest, and its label is
+#|   1.65.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# the widest gap between the line s * t and the curve t * log(t)
+slope <- 1.5
+ratio <- seq(0.001, 3.5, by = 0.001)
+widest <- exp(slope - 1)
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = ratio,
+  y = ratio * log(ratio),
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(-0.5, 5.5),
+  xlab = "t",
+  ylab = "Value"
+)
+lines(x = ratio, y = slope * ratio, lwd = 2, lty = 2, col = "#D55E00")
+segments(
+  x0 = widest,
+  y0 = widest * log(widest),
+  y1 = slope * widest,
+  lwd = 2,
+  lty = 3
+)
+text(
+  x = widest,
+  y = mean(c(widest * log(widest), slope * widest)),
+  labels = format(round(exp(slope - 1), 2), nsmall = 2),
+  pos = 4
+)
+legend(
+  x = "topleft",
+  bty = "n",
+  lwd = 2,
+  lty = c(2, 1, 3),
+  col = c("#D55E00", "#0072B2", "black"),
+  legend = c("line 1.5 t", "curve t ln t", "widest gap")
+)
+par(old_par)
+```
+
+The line $1.5 \, t$ and the curve $t \ln t$, for positive numbers $t$.
+The widest vertical gap between them is the [convex conjugate](#def-divergence-generator-conjugate) of $t \ln t$ at $1.5$.
+:::
+
+:::
