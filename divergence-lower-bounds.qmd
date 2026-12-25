@@ -98,6 +98,10 @@ For the [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence), 
 
 {{< include ids/_subfiles/_rem-divergence-variational-source.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-divergence-lower-bounds.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

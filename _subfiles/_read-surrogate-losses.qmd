@@ -1,0 +1,9 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [{sections 16.1 and 16.2}]: [surrogate losses](surrogate-losses.qmd#def-surrogate-loss) for two [labels](https://morrison-lab.github.io/sds/classification.html#def-class) and for more than two.
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @murphy2022probabilistic [section 4.3.2]: a short introduction to [surrogate losses](surrogate-losses.qmd#def-surrogate-loss).
+  A free copy is on [the author's book page](https://probml.github.io/pml-book/book1.html).
+- @bartlett2006convexity: proofs of the [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) from [surrogate losses](surrogate-losses.qmd#def-surrogate-loss).
+:::

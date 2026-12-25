@@ -184,6 +184,10 @@ except where another base is given.
 
 {{< include ids/_subfiles/_sol-shtarkov-three-tosses.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-online-learning.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

@@ -136,6 +136,10 @@ so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are 
 
 {{< include ids/_subfiles/_sol-poll-sample-size.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-concentration-inequalities.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

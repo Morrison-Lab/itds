@@ -182,6 +182,10 @@ All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#de
 
 {{< include ids/_subfiles/_rem-surrogate-sources.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-surrogate-losses.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

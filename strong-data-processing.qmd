@@ -137,6 +137,10 @@ so divergences are in [nats](entropy.qmd#def-nat).
 
 {{< include ids/_subfiles/_rem-strong-data-processing-sources.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-strong-data-processing.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

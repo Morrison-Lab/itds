@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [section 2.2.4]: [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) between [divergences](f-divergences.qmd#def-f-divergence).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+:::

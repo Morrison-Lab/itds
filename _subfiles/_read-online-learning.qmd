@@ -1,0 +1,8 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [sections 19.2--19.5]: [regret](online-learning.qmd#def-regret), [redundancy](online-learning.qmd#def-redundancy), and [mixtures](online-learning.qmd#def-mixture-forecaster).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @cover2006elements [{sections 13.1 and 13.2}]: the [redundancy](online-learning.qmd#def-redundancy) of [codes](source-coding.qmd#def-code), and a [mixture](online-learning.qmd#def-mixture-forecaster) for binary [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
+- @cesabianchi2006prediction: a textbook on [forecasts](proper-scoring-rules.qmd#def-probability-forecast) that use the advice of [experts](online-learning.qmd#def-expert).
+:::

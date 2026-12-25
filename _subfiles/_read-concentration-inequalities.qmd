@@ -1,0 +1,7 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [section 4.1]: [sub-Gaussian](concentration-inequalities.qmd#def-sub-gaussian) and [sub-exponential](concentration-inequalities.qmd#def-sub-exponential) variables.
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @boucheron2013concentration: a textbook on concentration [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+:::
