@@ -1,0 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: X is the outcome of one coin toss -->
+:::{#exm-rarity-discrete-at-least-one}
+#### Rarities of a loaded coin
+
+<!-- no-figure: the example computes three rarities from given probabilities -->
+
+Let $X$ record one toss of a coin that lands heads ($X = 1$) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\P(X=1) = 3/4$
+and tails ($X = 0$) with probability $\P(X=0) = 1/4$.
+By @def-rarity, the [rarity](#def-rarity) of heads is
+
+$$\rarityf{1} = \frac{1}{3/4} = \frac{4}{3},$$ {#eq-rarity-discrete-at-least-one-heads}
+
+and the rarity of tails is
+
+$$\rarityf{0} = \frac{1}{1/4} = 4.$$ {#eq-rarity-discrete-at-least-one-tails}
+
+Both rarities are greater than $1$, as @cor-rarity-discrete-at-least-one says,
+since neither value has probability $1$.
+
+If the coin instead always lands heads,
+then $\P(X=1) = 1$,
+and the rarity of heads is $\rarityf{1} = 1$,
+the case of equality.
+
+:::
