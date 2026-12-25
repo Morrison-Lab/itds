@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:06:14 (PST)
+Last modified: 2026-12-24 18:56:35 (PST)
 
 Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic), and we want a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that assumes nothing else. One choice is the distribution with the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) among all those with that mean. Unless the mean is the least or the greatest possible value, this distribution is a member of an [exponential family](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family). When the mean is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in this [family](#def-statistic-family) picks the same distribution. Both facts follow from [one equation](#thm-divergence-decomposition) for the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 
@@ -507,7 +507,29 @@ Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectat
 
 > **NOTE:**
 >
-> **Exercise 1 (Entropy from the log-partition function)**  
+> **Exercise 1 (A die with three faces)** A die has the faces $1$, $2$, and $3$, and its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $\tfrac{11}{7}$.
+>
+> Which [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) with mean $\tfrac{11}{7}$ has the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)?
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> The faces $1$, $2$, and $3$ have the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{4}{7}$, $\tfrac{2}{7}$, and $\tfrac{1}{7}$. By [Corollary 1](#cor-maximum-entropy), the answer is the member of the [exponential family of](#def-statistic-family) ${T\mathopen{}\left(x\right)\mathclose{}} = x$ with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\tfrac{11}{7}$. In each member, the probability of a face is the probability of the face before it times $r = \text{e}^{\eta}$. So the probabilities are [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to $1$, $r$, and $r^2$, and the mean is
+>
+> $$\frac{1 + 2r + 3r^2}{1 + r + r^2} = \frac{11}{7}.
+> \tag{24}$$
+>
+> We multiply by both [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) and move every term to one side:
+>
+> $$10 r^2 + 3 r - 4 = (2r - 1)(5r + 4) = 0.
+> \tag{25}$$
+>
+> The only positive solution is $r = \tfrac{1}{2}$. The probabilities are then proportional to $4$, $2$, and $1$, which add to $7$.
+
+> **NOTE:**
+>
+> **Exercise 2 (Entropy from the log-partition function)**  
 >
 > Let $p_{\eta}$ be a member of the [exponential family of](#def-statistic-family) $T$, and let $m$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $T$ under it.
 >
@@ -515,7 +537,7 @@ Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectat
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 2*.
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(p_{\eta}\right)\mathclose{}}
@@ -523,13 +545,13 @@ Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectat
 > &= - \sum_{x=1}^{K} p_{\eta}(x) \mathopen{}\left(\eta{T\mathopen{}\left(x\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{} && \text{(definition of the family)} \\
 > &= {A\mathopen{}\left(\eta\right)\mathclose{}} - \eta m. && \text{(the probabilities add up to 1)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{26}$$
 >
 > For the die with $m = 4.5$, the [natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter) is about $0.3710$ and the [log-partition function](#def-log-partition) is about $3.2833$, so the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is about $3.2833 - 0.3710 \times 4.5 \approx 1.614$ [nats](entropy.llms.md#def-nat).
 
 > **NOTE:**
 >
-> **Exercise 2 (A statistic with two values)**  
+> **Exercise 3 (A statistic with two values)**  
 >
 > A [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) $T$ is $1$ for $s$ of the $K$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) and $0$ for the others, where $s$ is at least $1$ and less than $K$. Let $m$ be a number strictly between $0$ and $1$.
 >
@@ -539,17 +561,17 @@ Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectat
 > \dfrac{m}{s} & \text{if } {T\mathopen{}\left(x\right)\mathclose{}} = 1, \\
 > \dfrac{1 - m}{K - s} & \text{if } {T\mathopen{}\left(x\right)\mathclose{}} = 0.
 > \end{cases}
-> \tag{25}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 3*.
 >
 > By [Corollary 1](#cor-maximum-entropy), the [maximum entropy distribution](#def-maximum-entropy-distribution) is a member $p_{\eta}$ of the [exponential family of](#def-statistic-family) $T$. By [Equation 4](#eq-statistic-family), $p_{\eta}(x)$ depends on $x$ only through ${T\mathopen{}\left(x\right)\mathclose{}}$. So the $s$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with ${T\mathopen{}\left(x\right)\mathclose{}} = 1$ have equal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and the other $K - s$ outcomes have equal probabilities. The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $T$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the probabilities of the $s$ outcomes, so this sum is $m$, and each of the $s$ outcomes has probability $m / s$. The other $K - s$ outcomes share the remaining probability, $1 - m$.
 
 > **NOTE:**
 >
-> **Exercise 3 (The largest entropy for a positive variable with a given mean)**  
+> **Exercise 4 (The largest entropy for a positive variable with a given mean)**  
 >
 > Let $X$ be a positive [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $1 / {\lambda}$ and finite [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
 >
@@ -557,7 +579,7 @@ Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectat
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 4*.
 >
 > Let $\mathbb{f}$ be the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $X$, and let $g(x) = {\lambda}{\operatorname{exp}\mathopen{}\left\{- {\lambda}x\right\}\mathclose{}}$ be the density of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) for $x > 0$. Then
 >
@@ -567,7 +589,7 @@ Suppose that we know only the [mean](https://morrison-lab.github.io/pds/expectat
 > &= {\lambda}\cdot\frac{1}{{\lambda}} - {\ln\mathopen{}\left({\lambda}\right)\mathclose{}} && \text{(the mean of } X \text{)} \\
 > &= 1 - {\ln\mathopen{}\left({\lambda}\right)\mathclose{}}. && \text{(cancel)}
 > \end{aligned}
-> \tag{26}$$
+> \tag{28}$$
 >
 > For $\mathbb{f}= g$, the left side is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $g$. So $g$ attains the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
 >

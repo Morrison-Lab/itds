@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 18:06:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 18:56:35 (PST)</p>
 </section><section class="slide level2"><p>A published number can reveal something about one person in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a>. <a href="#/def-differential-privacy">Differential privacy</a> requires that the published output has nearly the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> when one person’s reply changes. So an output that depends on the sample must be partly <a href="https://morrison-lab.github.io/pds/notation.html#def-random">random</a>. For the two <a href="#/def-mechanism">mechanisms</a> on this page, more privacy gives a less accurate result. Privacy also gives an <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> on the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between the outputs for two similar samples, and on the <a href="./mutual-information.html#def-mutual-information">information</a> that the output contains about the sample. So a <a href="./testing-two-distributions.html#def-two-distribution-test">test</a> that uses private replies needs more <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so divergences are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-privacy-definition" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Defining privacy</h1>
@@ -654,7 +654,6 @@ p_s(y) q_s(z)
 </section><section class="slide level2"><div id="exm-private-testing" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Learning about one student from a private output)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- no-figure: the example compares two numbers -->
 <p>A person knows the replies of <span class="math inline">\(235\)</span> of the students in <a href="#/exm-exact-count" class="quarto-xref">Example&nbsp;2</a>, and wants to know whether the last student smokes. The person sees only the output of an <a href="#/def-differential-privacy"><span class="math inline">\(\varepsilon\)</span>-differentially private</a> <a href="#/def-mechanism">mechanism</a>.</p>
 <ul>
 <li>For <span class="math inline">\(\varepsilon= {\ln\mathopen{}\left(3\right)\mathclose{}}\)</span>, <a href="#/eq-private-testing" class="quarto-xref">Equation&nbsp;19</a> gives a <a href="./testing-two-distributions.html#def-total-testing-error">total error</a> of at least <span class="math inline">\(2 / 4 = 0.5\)</span>.</li>
@@ -662,6 +661,39 @@ p_s(y) q_s(z)
 <a href="#/def-randomized-response">Randomized response</a> attains this <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a>. The <a href="./testing-two-distributions.html#def-two-distribution-test">test</a> says that the student smokes when the report is yes. It is wrong with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1/4\)</span> for a smoker and for a nonsmoker, so the total error is <span class="math inline">\(1/4 + 1/4 = 0.5\)</span>.</li>
 </ul>
 <p>A person who ignores the output and always says yes has total error <span class="math inline">\(1\)</span>.</p>
+<p>Randomized response attains the lower bound for every <span class="math inline">\(\varepsilon\)</span>, because its test is wrong with probability <span class="math inline">\(1 / (1 + \text{e}^{\varepsilon})\)</span> for each kind of student. <a href="#/fig-private-testing" class="quarto-xref">Figure&nbsp;2</a> shows this least total error.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># least total error of a test of one private output</span></span>
+<span id="cb2-2"><a aria-label="2"></a>privacy_levels <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="at">by =</span> <span class="fl">0.02</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a>least_total_error <span class="ot">&lt;-</span> <span class="cf">function</span>(privacy) <span class="dv">2</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>(privacy))</span>
+<span id="cb2-4"><a aria-label="4"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb2-5"><a aria-label="5"></a><span class="fu">plot</span>(</span>
+<span id="cb2-6"><a aria-label="6"></a>  <span class="at">x =</span> privacy_levels,</span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="at">y =</span> <span class="fu">least_total_error</span>(privacy_levels),</span>
+<span id="cb2-8"><a aria-label="8"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb2-9"><a aria-label="9"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb2-10"><a aria-label="10"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb2-11"><a aria-label="11"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb2-12"><a aria-label="12"></a>  <span class="at">xlab =</span> <span class="st">"Privacy parameter"</span>,</span>
+<span id="cb2-13"><a aria-label="13"></a>  <span class="at">ylab =</span> <span class="st">"Least total error"</span></span>
+<span id="cb2-14"><a aria-label="14"></a>)</span>
+<span id="cb2-15"><a aria-label="15"></a><span class="co"># the example's survey, with two coin flips per person</span></span>
+<span id="cb2-16"><a aria-label="16"></a><span class="fu">points</span>(<span class="at">x =</span> <span class="fu">log</span>(<span class="dv">3</span>), <span class="at">y =</span> <span class="fu">least_total_error</span>(<span class="fu">log</span>(<span class="dv">3</span>)), <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#0072B2"</span>)</span>
+<span id="cb2-17"><a aria-label="17"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-private-testing" class="quarto-float quarto-figure quarto-figure-center" alt="One falling curve against the privacy parameter from 0 to 6, with a vertical axis from 0 to 1. A dot marks 1.1, where the height is 0.5. At the left edge the height is 1, and at the right edge it is almost 0.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-private-testing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Least <a href="./testing-two-distributions.html#def-total-testing-error">total error of a test</a> that learns about one student, over every <a href="#/def-differential-privacy">differentially private</a> <a href="#/def-mechanism">mechanism</a> with the given parameter. The dot marks the privacy parameter <span class="math inline">\({\ln\mathopen{}\left(3\right)\mathclose{}}\)</span>.
+</figcaption><div aria-describedby="fig-private-testing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="differential-privacy_files/figure-html/private-testing-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Least total error of a test that learns about one student, over every differentially private mechanism with the given parameter. The dot marks the privacy parameter {\ln\mathopen{}\left(3\right)\mathclose{}}."><img data-src="differential-privacy_files/figure-html/private-testing-1.svg" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="thm-private-divergence" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (Bounded ratios give a bounded divergence)</strong></span> &nbsp;</p>
@@ -700,12 +732,55 @@ h''(\varepsilon) = \varepsilon\text{e}^{\varepsilon}.
 </section><section class="slide level2"><div id="exm-private-divergence" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Divergence between the reports of a smoker and a nonsmoker)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- no-figure: the example compares two numbers -->
 <p>In <a href="#/exm-randomized-response-coins" class="quarto-xref">Example&nbsp;3</a>, a smoker’s report is yes with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(3/4\)</span>, and a nonsmoker’s report is yes with probability <span class="math inline">\(1/4\)</span>. Each of the two <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergences</a> is</p>
 <p><span id="eq-private-divergence-example"><span class="math display">\[
 \tfrac{3}{4} {\ln\mathopen{}\left(3\right)\mathclose{}} + \tfrac{1}{4} {\ln\mathopen{}\left(\tfrac{1}{3}\right)\mathclose{}} = \tfrac{1}{2} {\ln\mathopen{}\left(3\right)\mathclose{}} \approx 0.549.
 \tag{26}\]</span></span></p>
 <p>Their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> is about <span class="math inline">\(1.10\)</span>, and the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> in <a href="#/eq-private-divergence" class="quarto-xref">Equation&nbsp;21</a> is <span class="math inline">\({\ln\mathopen{}\left(3\right)\mathclose{}}^2 \approx 1.21\)</span>.</p>
+<p><a href="#/fig-private-divergence" class="quarto-xref">Figure&nbsp;3</a> compares the two for other privacy parameters.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># sum of the two divergences between reports, and its upper bound</span></span>
+<span id="cb3-2"><a aria-label="2"></a>privacy_levels <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="at">by =</span> <span class="fl">0.02</span>)</span>
+<span id="cb3-3"><a aria-label="3"></a>truth_gap <span class="ot">&lt;-</span> (<span class="fu">exp</span>(privacy_levels) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> (<span class="fu">exp</span>(privacy_levels) <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a>divergence_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb3-5"><a aria-label="5"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">6.5</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a><span class="fu">matplot</span>(</span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="at">x =</span> privacy_levels,</span>
+<span id="cb3-8"><a aria-label="8"></a>  <span class="at">y =</span> <span class="fu">cbind</span>(<span class="dv">2</span> <span class="sc">*</span> privacy_levels <span class="sc">*</span> truth_gap, privacy_levels<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb3-9"><a aria-label="9"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,</span>
+<span id="cb3-11"><a aria-label="11"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="at">col =</span> divergence_colors,</span>
+<span id="cb3-13"><a aria-label="13"></a>  <span class="at">xlab =</span> <span class="st">"Privacy parameter"</span>,</span>
+<span id="cb3-14"><a aria-label="14"></a>  <span class="at">ylab =</span> <span class="st">"Sum of the two divergences"</span></span>
+<span id="cb3-15"><a aria-label="15"></a>)</span>
+<span id="cb3-16"><a aria-label="16"></a><span class="fu">legend</span>(</span>
+<span id="cb3-17"><a aria-label="17"></a>  <span class="st">"bottom"</span>,</span>
+<span id="cb3-18"><a aria-label="18"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"randomized response"</span>, <span class="st">"upper bound"</span>),</span>
+<span id="cb3-19"><a aria-label="19"></a>  <span class="at">col =</span> divergence_colors,</span>
+<span id="cb3-20"><a aria-label="20"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,</span>
+<span id="cb3-21"><a aria-label="21"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb3-22"><a aria-label="22"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-23"><a aria-label="23"></a>  <span class="at">text.width =</span> <span class="cn">NA</span>,</span>
+<span id="cb3-24"><a aria-label="24"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-25"><a aria-label="25"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.4</span>),</span>
+<span id="cb3-26"><a aria-label="26"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span></span>
+<span id="cb3-27"><a aria-label="27"></a>)</span>
+<span id="cb3-28"><a aria-label="28"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-private-divergence" class="quarto-float quarto-figure quarto-figure-center" alt="Two rising curves against the privacy parameter from 0 to 4. One curve is solid and one is dashed, and up to about 1 they are almost the same. After that, the dashed curve is higher, and reaches 16 at the right edge, where the solid curve is at about 7.7.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-private-divergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">Sum</a> of the two <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergences</a> between the reports of a smoker and a nonsmoker in <a href="#/def-randomized-response">randomized response</a>, and the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> in <a href="#/thm-private-divergence" class="quarto-xref">Theorem&nbsp;7</a>.
+</figcaption><div aria-describedby="fig-private-divergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="differential-privacy_files/figure-html/private-divergence-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Sum of the two divergences between the reports of a smoker and a nonsmoker in randomized response, and the upper bound in Theorem&nbsp;7."><img data-src="differential-privacy_files/figure-html/private-divergence-1.svg" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="thm-private-information" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (A private output contains a bounded amount of information about the sample)</strong></span> &nbsp;</p>
@@ -824,14 +899,84 @@ n\ge \frac{1}{{\mathopen{}\left(\text{e}^{\varepsilon} - 1\right)\mathclose{}}^{
 </section><section class="slide level2"><div id="exm-local-privacy-sample-size" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Telling a smoking rate of 20% from a rate of 25%)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- no-figure: the example compares four numbers -->
 <p>In one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population">population</a> <span class="math inline">\(20\%\)</span> of the people smoke, and in another <span class="math inline">\(25\%\)</span> do. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> between the two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> of one reply is <span class="math inline">\(0.05\)</span>. We want a <a href="./testing-two-distributions.html#def-two-distribution-test">test</a> with <a href="./testing-two-distributions.html#def-total-testing-error">total error</a> at most <span class="math inline">\(0.5\)</span>.</p>
 <ul>
 <li>With true replies, <span class="math inline">\(200\)</span> people are enough. The test that compares the number of smokers with the best threshold has total error about <span class="math inline">\(0.40\)</span>.</li>
 <li>With <a href="#/def-differential-privacy"><span class="math inline">\(\varepsilon\)</span>-differentially private</a> reports for <span class="math inline">\(\varepsilon= 0.1\)</span>, <a href="#/eq-local-privacy-sample-size" class="quarto-xref">Equation&nbsp;36</a> says that at least <span class="math inline">\(36{,}164\)</span> people are necessary.</li>
 <li>For the same <span class="math inline">\(\varepsilon\)</span>, <a href="#/def-randomized-response">randomized response</a> from <span class="math inline">\(100{,}000\)</span> people has total error about <span class="math inline">\(0.43\)</span>.</li>
 </ul>
-<p>So strong privacy for each person can multiply the necessary number of people by more than one hundred.</p>
+<p>So strong privacy for each person can multiply the necessary number of people by more than one hundred. <a href="#/fig-local-privacy-sample-size" class="quarto-xref">Figure&nbsp;4</a> shows the numbers of people for other privacy parameters. For parameters above about <span class="math inline">\(1\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> is smaller than the number of people that a test needs with true replies, so there it does not show how many extra people privacy requires.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># people needed to tell a smoking rate of 0.2 from 0.25 with total error 0.5</span></span>
+<span id="cb4-2"><a aria-label="2"></a>privacy_levels <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.1</span>, <span class="dv">3</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>report_yes <span class="ot">&lt;-</span> <span class="cf">function</span>(privacy, rate) {</span>
+<span id="cb4-4"><a aria-label="4"></a>  (<span class="dv">1</span> <span class="sc">+</span> (<span class="fu">exp</span>(privacy) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> rate) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>(privacy))</span>
+<span id="cb4-5"><a aria-label="5"></a>}</span>
+<span id="cb4-6"><a aria-label="6"></a><span class="co"># by the normal approximation, each kind of error is 1/4</span></span>
+<span id="cb4-7"><a aria-label="7"></a><span class="co"># if the threshold is this many standard deviations from both means</span></span>
+<span id="cb4-8"><a aria-label="8"></a>quarter <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.75</span>)</span>
+<span id="cb4-9"><a aria-label="9"></a>people_needed <span class="ot">&lt;-</span> <span class="cf">function</span>(low, high) {</span>
+<span id="cb4-10"><a aria-label="10"></a>  spread <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(low <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> low)) <span class="sc">+</span> <span class="fu">sqrt</span>(high <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> high))</span>
+<span id="cb4-11"><a aria-label="11"></a>  (quarter <span class="sc">*</span> spread <span class="sc">/</span> (high <span class="sc">-</span> low))<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb4-12"><a aria-label="12"></a>}</span>
+<span id="cb4-13"><a aria-label="13"></a>needed <span class="ot">&lt;-</span> <span class="fu">cbind</span>(</span>
+<span id="cb4-14"><a aria-label="14"></a>  <span class="fu">people_needed</span>(</span>
+<span id="cb4-15"><a aria-label="15"></a>    <span class="at">low =</span> <span class="fu">report_yes</span>(privacy_levels, <span class="fl">0.2</span>),</span>
+<span id="cb4-16"><a aria-label="16"></a>    <span class="at">high =</span> <span class="fu">report_yes</span>(privacy_levels, <span class="fl">0.25</span>)</span>
+<span id="cb4-17"><a aria-label="17"></a>  ),</span>
+<span id="cb4-18"><a aria-label="18"></a>  <span class="dv">1</span> <span class="sc">/</span> ((<span class="fu">exp</span>(privacy_levels) <span class="sc">-</span> <span class="dv">1</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.05</span><span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb4-19"><a aria-label="19"></a>)</span>
+<span id="cb4-20"><a aria-label="20"></a>needed_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"black"</span>)</span>
+<span id="cb4-21"><a aria-label="21"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">6.5</span>, <span class="dv">6</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb4-22"><a aria-label="22"></a><span class="fu">matplot</span>(</span>
+<span id="cb4-23"><a aria-label="23"></a>  <span class="at">x =</span> privacy_levels,</span>
+<span id="cb4-24"><a aria-label="24"></a>  <span class="at">y =</span> needed,</span>
+<span id="cb4-25"><a aria-label="25"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb4-26"><a aria-label="26"></a>  <span class="at">log =</span> <span class="st">"y"</span>,</span>
+<span id="cb4-27"><a aria-label="27"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,</span>
+<span id="cb4-28"><a aria-label="28"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-29"><a aria-label="29"></a>  <span class="at">col =</span> needed_colors[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>],</span>
+<span id="cb4-30"><a aria-label="30"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">3</span>),</span>
+<span id="cb4-31"><a aria-label="31"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100000</span>),</span>
+<span id="cb4-32"><a aria-label="32"></a>  <span class="at">yaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-33"><a aria-label="33"></a>  <span class="at">xlab =</span> <span class="st">"Privacy parameter"</span>,</span>
+<span id="cb4-34"><a aria-label="34"></a>  <span class="at">ylab =</span> <span class="st">""</span></span>
+<span id="cb4-35"><a aria-label="35"></a>)</span>
+<span id="cb4-36"><a aria-label="36"></a>people_ticks <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span>
+<span id="cb4-37"><a aria-label="37"></a><span class="fu">axis</span>(</span>
+<span id="cb4-38"><a aria-label="38"></a>  <span class="at">side =</span> <span class="dv">2</span>,</span>
+<span id="cb4-39"><a aria-label="39"></a>  <span class="at">at =</span> people_ticks,</span>
+<span id="cb4-40"><a aria-label="40"></a>  <span class="at">labels =</span> <span class="fu">format</span>(people_ticks, <span class="at">big.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-41"><a aria-label="41"></a>)</span>
+<span id="cb4-42"><a aria-label="42"></a><span class="fu">title</span>(<span class="at">ylab =</span> <span class="st">"Number of people"</span>, <span class="at">line =</span> <span class="fl">4.5</span>)</span>
+<span id="cb4-43"><a aria-label="43"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fu">people_needed</span>(<span class="at">low =</span> <span class="fl">0.2</span>, <span class="at">high =</span> <span class="fl">0.25</span>), <span class="at">lty =</span> <span class="dv">3</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb4-44"><a aria-label="44"></a><span class="fu">legend</span>(</span>
+<span id="cb4-45"><a aria-label="45"></a>  <span class="st">"bottom"</span>,</span>
+<span id="cb4-46"><a aria-label="46"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"randomized response"</span>, <span class="st">"lower bound"</span>, <span class="st">"true replies"</span>),</span>
+<span id="cb4-47"><a aria-label="47"></a>  <span class="at">col =</span> needed_colors,</span>
+<span id="cb4-48"><a aria-label="48"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
+<span id="cb4-49"><a aria-label="49"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-50"><a aria-label="50"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-51"><a aria-label="51"></a>  <span class="at">text.width =</span> <span class="cn">NA</span>,</span>
+<span id="cb4-52"><a aria-label="52"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-53"><a aria-label="53"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.38</span>),</span>
+<span id="cb4-54"><a aria-label="54"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span></span>
+<span id="cb4-55"><a aria-label="55"></a>)</span>
+<span id="cb4-56"><a aria-label="56"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-local-privacy-sample-size" class="quarto-float quarto-figure quarto-figure-center" alt="Number of people against the privacy parameter from 0.1 to 3, with a logarithmic vertical axis. A solid curve falls from about 73000 to 170, toward a dotted horizontal line at 127. A dashed curve is below the solid curve, falls from about 36000, crosses the dotted line near 1, and leaves the bottom of the plot near 2.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-local-privacy-sample-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Number of people for a <a href="./testing-two-distributions.html#def-two-distribution-test">test</a> with <a href="./testing-two-distributions.html#def-total-testing-error">total error</a> <span class="math inline">\(0.5\)</span> between <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population">populations</a> where <span class="math inline">\(20\%\)</span> and <span class="math inline">\(25\%\)</span> of the people smoke. The numbers for <a href="#/def-randomized-response">randomized response</a> and for true replies use a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gaussian">normal</a> approximation. The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> is the one in <a href="#/eq-local-privacy-sample-size" class="quarto-xref">Equation&nbsp;36</a>. It continues below the plot.
+</figcaption><div aria-describedby="fig-local-privacy-sample-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="differential-privacy_files/figure-html/local-privacy-sample-size-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Number of people for a test with total error 0.5 between populations where 20\% and 25\% of the people smoke. The numbers for randomized response and for true replies use a normal approximation. The lower bound is the one in Equation&nbsp;36. It continues below the plot."><img data-src="differential-privacy_files/figure-html/local-privacy-sample-size-1.svg" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section></section><section><section id="sec-privacy-exercises" class="title-slide slide level1 center" data-number="7"><h1>
 <span class="header-section-number">7</span> Sources and exercises</h1>
@@ -841,20 +986,55 @@ n\ge \frac{1}{{\mathopen{}\left(\text{e}^{\varepsilon} - 1\right)\mathclose{}}^{
 <p><a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem">Theorem</a> 10.2.1 of <span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span> has the same form as <a href="#/thm-local-privacy-contraction" class="quarto-xref">Theorem&nbsp;9</a>. It holds for any set of values, and its right side is four times as large. <span class="citation" data-cites="duchi2018minimax">Duchi et al. (<a href="#/references" role="doc-biblioref" onclick="">2018</a>)</span> use a similar <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> for <a href="./minimax-lower-bounds.html">minimax lower bounds</a>. <span class="citation" data-cites="dwork2015reusable">Dwork et al. (<a href="#/references" role="doc-biblioref" onclick="">2015</a>)</span> use <a href="#/def-differential-privacy">differential privacy</a> to keep a holdout set valid when an analyst uses it many times.</p>
 <p>In <a href="#/eq-differential-privacy" class="quarto-xref">Equation&nbsp;1</a>, some definitions add a small number to the right side <span class="citation" data-cites="duchi2026information">(<a href="#/references" role="doc-biblioref" onclick="">Duchi 2026, sec. 8.2</a>)</span>. With these definitions, a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a> variable with a suitable <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> can replace the <a href="https://morrison-lab.github.io/pds/distributions.html#def-laplace">Laplace</a> variable in <a href="#/eq-laplace-mechanism" class="quarto-xref">Equation&nbsp;12</a>.</p>
 </div>
+</section><section class="slide level2"><div id="exr-true-nine-in-ten" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (A survey with one false report in ten)</strong></span> In a survey, each person <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independently</a> reports the true reply with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9\)</span> and the opposite reply with probability <span class="math inline">\(0.1\)</span>.</p>
+<p>For which number <span class="math inline">\(\varepsilon\)</span> is this survey <a href="#/def-randomized-response">randomized response</a>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-true-nine-in-ten" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span><a href="#/exr-true-nine-in-ten" class="quarto-xref">Exercise&nbsp;1</a> describes <a href="#/def-randomized-response">randomized response</a> with <span class="math inline">\(\varepsilon= {\ln\mathopen{}\left(9\right)\mathclose{}} \approx 2.20\)</span>. In <a href="#/eq-randomized-response" class="quarto-xref">Equation&nbsp;3</a>, the true reply has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\text{e}^{\varepsilon} / (1 + \text{e}^{\varepsilon})\)</span> and the opposite reply has probability <span class="math inline">\(1 / (1 + \text{e}^{\varepsilon})\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> of the two probabilities is <span class="math inline">\(\text{e}^{\varepsilon}\)</span>. In this survey the ratio is <span class="math inline">\(0.9 / 0.1 = 9\)</span>, so <span class="math inline">\(\text{e}^{\varepsilon} = 9\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-estimate-from-reports" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (The number behind the reports)</strong></span> In the survey of <a href="#/exr-true-nine-in-ten" class="quarto-xref">Exercise&nbsp;1</a>, <span class="math inline">\(1000\)</span> people give reports, and <span class="math inline">\(260\)</span> of the reports are yes.</p>
+<p>What is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> from <a href="#/thm-randomized-response-estimate" class="quarto-xref">Theorem&nbsp;2</a> for the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">proportion</a> of true replies that are yes?</p>
+</div>
+</section><section class="slide level2"><div id="sol-estimate-from-reports" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> is <span class="math inline">\(0.2\)</span>. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">proportion</a> of yes among the reports is <span class="math inline">\(260 / 1000 = 0.26\)</span>, and <span class="math inline">\(\text{e}^{\varepsilon} = 9\)</span> by <a href="#/exr-true-nine-in-ten" class="quarto-xref">Exercise&nbsp;1</a>. So <a href="#/eq-randomized-response-estimate" class="quarto-xref">Equation&nbsp;5</a> gives</p>
+<p><span id="eq-sol-estimate-from-reports"><span class="math display">\[
+\frac{(1 + 9) \times 0.26 - 1}{9 - 1} = \frac{1.6}{8} = 0.2.
+\tag{38}\]</span></span></p>
+<p>The estimate agrees with a direct count. If <span class="math inline">\(200\)</span> of the <span class="math inline">\(1000\)</span> true replies are yes, then about <span class="math inline">\(0.9 \times 200 = 180\)</span> of them are reported as yes, and about <span class="math inline">\(0.1 \times 800 = 80\)</span> of the others are too. These two numbers add to <span class="math inline">\(260\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-private-mean-age" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Publishing a mean age)</strong></span> A researcher has the ages of <span class="math inline">\(1000\)</span> people, and treats every age as a number from <span class="math inline">\(0\)</span> to <span class="math inline">\(100\)</span>. The researcher publishes the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">mean</a> age through the <a href="#/def-laplace-mechanism">Laplace mechanism</a> with <span class="math inline">\(\varepsilon= 0.5\)</span>.</p>
+<p>What is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> of the number that the <a href="#/def-mechanism">mechanism</a> adds?</p>
+</div>
+</section><section class="slide level2"><div id="sol-private-mean-age" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> is about <span class="math inline">\(0.28\)</span> years. One changed age moves the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">mean</a> by at most <span class="math inline">\(100 / 1000 = 0.1\)</span>, so the <a href="#/def-global-sensitivity">global sensitivity</a> is <span class="math inline">\(0.1\)</span>. The added number has the <a href="https://morrison-lab.github.io/pds/distributions.html#def-laplace">Laplace distribution</a> with scale <span class="math inline">\(0.1 / 0.5 = 0.2\)</span>. Its standard deviation is <span class="math inline">\(\sqrt{2}\)</span> times the scale:</p>
+<p><span id="eq-sol-private-mean-age"><span class="math display">\[
+\sqrt{2} \times 0.2 \approx 0.283.
+\tag{39}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-ten-private-means" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Ten private means of the same people)</strong></span> The researcher of <a href="#/exr-private-mean-age" class="quarto-xref">Exercise&nbsp;3</a> wants to publish the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">means</a> of ten measurements on the same people, each measured on a scale from <span class="math inline">\(0\)</span> to <span class="math inline">\(100\)</span>. Each mean goes through its own <a href="#/def-laplace-mechanism">Laplace mechanism</a>, all with the same privacy parameter, and the ten added numbers are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>. The researcher wants <a href="#/thm-composition" class="quarto-xref">Theorem&nbsp;5</a> to show that the ten outputs together are <a href="#/def-differential-privacy"><span class="math inline">\(0.5\)</span>-differentially private</a>.</p>
+<p>What is the smallest <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> that the number added to each mean can have?</p>
+</div>
+</section><section class="slide level2"><div id="sol-ten-private-means" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>The smallest <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> is about <span class="math inline">\(2.8\)</span>, ten times as large as for one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">mean</a>. We apply <a href="#/thm-composition" class="quarto-xref">Theorem&nbsp;5</a> nine times and add one output each time. So the privacy parameters of the ten outputs add, and each output can have a parameter of at most <span class="math inline">\(0.5 / 10 = 0.05\)</span>. The <a href="#/def-global-sensitivity">global sensitivity</a> of each mean is <span class="math inline">\(0.1\)</span>, as in <a href="#/exr-private-mean-age" class="quarto-xref">Exercise&nbsp;3</a>. The scale of each added number is <span class="math inline">\(0.1 / 0.05 = 2\)</span>, and its standard deviation is <span class="math inline">\(2 \sqrt{2} \approx 2.83\)</span>.</p>
+</div>
 </section><section class="slide level2"><div id="exr-private-odds" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (A private output changes the odds by a bounded factor)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 5 (A private output changes the odds by a bounded factor)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <p>A person knows that the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> is one of two <a href="#/def-neighboring-samples">neighboring samples</a> <span class="math inline">\(s\)</span> and <span class="math inline">\(s'\)</span>, and gives them positive <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior">prior</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(w\)</span> and <span class="math inline">\(1 - w\)</span>. The person then sees the output <span class="math inline">\(y\)</span> of an <a href="#/def-differential-privacy"><span class="math inline">\(\varepsilon\)</span>-differentially private</a> <a href="#/def-mechanism">mechanism</a> with <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set">finitely many</a> possible outputs.</p>
 <p>Show that the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-odds">odds</a> of <span class="math inline">\(s\)</span> after seeing <span class="math inline">\(y\)</span> are at most <span class="math inline">\(\text{e}^{\varepsilon}\)</span> times the odds before.</p>
 </div>
 </section><section class="slide level2"><div id="sol-private-odds" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<p><span class="proof-title"><em>Solution 5</em>. </span></p>
 <!-- restated-ok: the exercise already states the result -->
 <!-- check-literal-math-letters: ignore-file -->
 <p>Let <span class="math inline">\(p_s(y)\)</span> and <span class="math inline">\(p_{s'}(y)\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> of the output <span class="math inline">\(y\)</span> for the two <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">samples</a>. The output <span class="math inline">\(y\)</span> is possible for one of the samples, so by <a href="#/lem-private-values" class="quarto-xref">Lemma&nbsp;1</a> it is possible for both. By <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes">Bayes’ theorem</a>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-odds">odds</a> of <span class="math inline">\(s\)</span> after seeing <span class="math inline">\(y\)</span> are</p>
 <p><span id="eq-sol-private-odds"><span class="math display">\[
 \frac{w \, p_s(y)}{(1 - w) \, p_{s'}(y)}.
-\tag{38}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <p>The odds before are <span class="math inline">\(w / (1 - w)\)</span>. By <a href="#/lem-private-values" class="quarto-xref">Lemma&nbsp;1</a>, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> <span class="math inline">\(p_s(y) / p_{s'}(y)\)</span> is at most <span class="math inline">\(\text{e}^{\varepsilon}\)</span> <span class="citation" data-cites="duchi2026information">(<a href="#/references" role="doc-biblioref" onclick="">Duchi 2026</a>, proposition 8.1.6)</span>.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
