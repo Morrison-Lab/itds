@@ -154,6 +154,10 @@
      "title": "Surrogate losses for classification"
     },
     {
+     "page": "online-learning",
+     "title": "Online learning with the logarithmic loss"
+    },
+    {
      "page": "feature-selection",
      "title": "Feature selection"
     }
@@ -2382,6 +2386,166 @@
    "position": 5
   },
   {
+   "id": "ids/online-learning#def-add-one-rule",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "def-add-one-rule",
+   "kind": "def",
+   "title": "Add-one rule",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/online-learning#def-expert",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "def-expert",
+   "kind": "def",
+   "title": "Expert",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/online-learning#def-forecaster-probability",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "def-forecaster-probability",
+   "kind": "def",
+   "title": "Probability that a sequential forecaster gives to a sequence",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/online-learning#def-mixture-forecaster",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "def-mixture-forecaster",
+   "kind": "def",
+   "title": "Mixture forecaster",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/online-learning#def-redundancy",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "def-redundancy",
+   "kind": "def",
+   "title": "Redundancy",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "ids/online-learning#def-regret",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "def-regret",
+   "kind": "def",
+   "title": "Regret",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/online-learning#def-sequential-forecaster",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "def-sequential-forecaster",
+   "kind": "def",
+   "title": "Sequential forecaster",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/online-learning#def-shtarkov-sum",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "def-shtarkov-sum",
+   "kind": "def",
+   "title": "Shtarkov sum",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "ids/online-learning#def-total-logarithmic-score",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "def-total-logarithmic-score",
+   "kind": "def",
+   "title": "Total logarithmic score",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/online-learning#lem-sequence-distribution",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "lem-sequence-distribution",
+   "kind": "lem",
+   "title": "Every mass function on sequences is given by a sequential forecaster",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/online-learning#thm-average-redundancy",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "thm-average-redundancy",
+   "kind": "thm",
+   "title": "The least average redundancy is a mutual information",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "ids/online-learning#thm-laplace-regret",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "thm-laplace-regret",
+   "kind": "thm",
+   "title": "The add-one rule has a small regret against every coin",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "ids/online-learning#thm-mixture-regret",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "thm-mixture-regret",
+   "kind": "thm",
+   "title": "The regret of a mixture is at most the logarithm of the number of experts",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/online-learning#thm-mixture-weights",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "thm-mixture-weights",
+   "kind": "thm",
+   "title": "The forecast of a mixture is a weighted average of the experts' forecasts",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "ids/online-learning#thm-shtarkov-regret",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "thm-shtarkov-regret",
+   "kind": "thm",
+   "title": "The least worst regret is the logarithm of the Shtarkov sum",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "ids/online-learning#thm-total-logarithmic-score",
+   "site": "ids",
+   "page": "online-learning",
+   "div": "thm-total-logarithmic-score",
+   "kind": "thm",
+   "title": "The total logarithmic score is the surprisal of the whole sequence",
+   "external": false,
+   "position": 5
+  },
+  {
    "id": "ids/pac-bayes-bounds#cor-pac-bayes-mean",
    "site": "ids",
    "page": "pac-bayes-bounds",
@@ -3792,6 +3956,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction"
   },
   {
+   "id": "mds/algebra-sums#def-numerator",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-numerator",
+   "kind": "def",
+   "title": "numerator",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator"
+  },
+  {
    "id": "mds/algebra-sums#def-proportion",
    "site": "mds",
    "page": "algebra-sums",
@@ -4282,6 +4456,16 @@
    "url": "https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf"
   },
   {
+   "id": "pds/joint-conditional#def-marginal",
+   "site": "pds",
+   "page": "joint-conditional",
+   "div": "def-marginal",
+   "kind": "def",
+   "title": "marginal",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal"
+  },
+  {
    "id": "pds/limit-theorems#cor-hoeffding-two-sided",
    "site": "pds",
    "page": "limit-theorems",
@@ -4480,6 +4664,16 @@
    "title": "random choice",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice"
+  },
+  {
+   "id": "pds/probability-basics#thm-chain-rule-events",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "thm-chain-rule-events",
+   "kind": "thm",
+   "title": "chain rule events",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events"
   },
   {
    "id": "pds/probability-basics#thm-total-prob",
@@ -10758,6 +10952,394 @@
   [
    "ids/mutual-information#thm-twice-mutual-information",
    "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/online-learning#def-add-one-rule",
+   "ids/online-learning#def-sequential-forecaster"
+  ],
+  [
+   "ids/online-learning#def-add-one-rule",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/online-learning#def-add-one-rule",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/online-learning#def-expert",
+   "ids/online-learning#def-forecaster-probability"
+  ],
+  [
+   "ids/online-learning#def-expert",
+   "ids/online-learning#def-sequential-forecaster"
+  ],
+  [
+   "ids/online-learning#def-forecaster-probability",
+   "ids/online-learning#def-sequential-forecaster"
+  ],
+  [
+   "ids/online-learning#def-forecaster-probability",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/online-learning#def-forecaster-probability",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/online-learning#def-mixture-forecaster",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/online-learning#def-mixture-forecaster",
+   "ids/online-learning#def-sequential-forecaster"
+  ],
+  [
+   "ids/online-learning#def-mixture-forecaster",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "ids/online-learning#def-mixture-forecaster",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "ids/online-learning#def-mixture-forecaster",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/online-learning#def-redundancy",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/online-learning#def-redundancy",
+   "ids/online-learning#def-sequential-forecaster"
+  ],
+  [
+   "ids/online-learning#def-redundancy",
+   "ids/online-learning#def-total-logarithmic-score"
+  ],
+  [
+   "ids/online-learning#def-redundancy",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/online-learning#def-redundancy",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/online-learning#def-redundancy",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/online-learning#def-redundancy",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/online-learning#def-regret",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/online-learning#def-regret",
+   "ids/online-learning#def-sequential-forecaster"
+  ],
+  [
+   "ids/online-learning#def-regret",
+   "ids/online-learning#def-total-logarithmic-score"
+  ],
+  [
+   "ids/online-learning#def-regret",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "ids/online-learning#def-regret",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/online-learning#def-sequential-forecaster",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/online-learning#def-sequential-forecaster",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/online-learning#def-sequential-forecaster",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/online-learning#def-shtarkov-sum",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/online-learning#def-shtarkov-sum",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/online-learning#def-shtarkov-sum",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/online-learning#def-shtarkov-sum",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/online-learning#def-total-logarithmic-score",
+   "ids/online-learning#def-sequential-forecaster"
+  ],
+  [
+   "ids/online-learning#def-total-logarithmic-score",
+   "ids/proper-scoring-rules#def-logarithmic-score"
+  ],
+  [
+   "ids/online-learning#def-total-logarithmic-score",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/online-learning#lem-sequence-distribution",
+   "ids/online-learning#def-forecaster-probability"
+  ],
+  [
+   "ids/online-learning#lem-sequence-distribution",
+   "ids/online-learning#def-sequential-forecaster"
+  ],
+  [
+   "ids/online-learning#lem-sequence-distribution",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/online-learning#lem-sequence-distribution",
+   "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "ids/online-learning#lem-sequence-distribution",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/online-learning#lem-sequence-distribution",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/online-learning#lem-sequence-distribution",
+   "pds/probability-basics#thm-chain-rule-events"
+  ],
+  [
+   "ids/online-learning#lem-sequence-distribution",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "ids/mutual-information#thm-mutual-information-kl"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "ids/online-learning#def-mixture-forecaster"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "ids/online-learning#def-redundancy"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "ids/online-learning#def-sequential-forecaster"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "pds/entropy#thm-kl-divergence-nonnegative"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "pds/joint-conditional#def-marginal"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/online-learning#thm-average-redundancy",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/online-learning#thm-laplace-regret",
+   "ids/online-learning#def-add-one-rule"
+  ],
+  [
+   "ids/online-learning#thm-laplace-regret",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/online-learning#thm-laplace-regret",
+   "ids/online-learning#def-regret"
+  ],
+  [
+   "ids/online-learning#thm-laplace-regret",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/online-learning#thm-laplace-regret",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/online-learning#thm-laplace-regret",
+   "mds/algebra-sums#def-denominator"
+  ],
+  [
+   "ids/online-learning#thm-laplace-regret",
+   "mds/algebra-sums#def-numerator"
+  ],
+  [
+   "ids/online-learning#thm-laplace-regret",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/online-learning#thm-laplace-regret",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/online-learning#thm-mixture-regret",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/online-learning#thm-mixture-regret",
+   "ids/online-learning#def-mixture-forecaster"
+  ],
+  [
+   "ids/online-learning#thm-mixture-regret",
+   "ids/online-learning#def-regret"
+  ],
+  [
+   "ids/online-learning#thm-mixture-regret",
+   "ids/online-learning#def-total-logarithmic-score"
+  ],
+  [
+   "ids/online-learning#thm-mixture-regret",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "ids/online-learning#thm-mixture-regret",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/online-learning#thm-mixture-regret",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/online-learning#thm-mixture-weights",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/online-learning#thm-mixture-weights",
+   "ids/online-learning#def-mixture-forecaster"
+  ],
+  [
+   "ids/online-learning#thm-mixture-weights",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/online-learning#thm-mixture-weights",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "ids/online-learning#thm-mixture-weights",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "ids/online-learning#thm-mixture-weights",
+   "mds/algebra-sums#def-proportional"
+  ],
+  [
+   "ids/online-learning#thm-mixture-weights",
+   "pds/probability-basics#def-conditional-prob"
+  ],
+  [
+   "ids/online-learning#thm-mixture-weights",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/online-learning#thm-mixture-weights",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/online-learning#thm-shtarkov-regret",
+   "ids/online-learning#def-expert"
+  ],
+  [
+   "ids/online-learning#thm-shtarkov-regret",
+   "ids/online-learning#def-regret"
+  ],
+  [
+   "ids/online-learning#thm-shtarkov-regret",
+   "ids/online-learning#def-sequential-forecaster"
+  ],
+  [
+   "ids/online-learning#thm-shtarkov-regret",
+   "ids/online-learning#def-shtarkov-sum"
+  ],
+  [
+   "ids/online-learning#thm-shtarkov-regret",
+   "ids/online-learning#lem-sequence-distribution"
+  ],
+  [
+   "ids/online-learning#thm-shtarkov-regret",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "ids/online-learning#thm-shtarkov-regret",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/online-learning#thm-shtarkov-regret",
+   "mds/algebra-sums#def-proportional"
+  ],
+  [
+   "ids/online-learning#thm-shtarkov-regret",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "ids/online-learning#thm-shtarkov-regret",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/online-learning#thm-total-logarithmic-score",
+   "ids/online-learning#def-forecaster-probability"
+  ],
+  [
+   "ids/online-learning#thm-total-logarithmic-score",
+   "ids/online-learning#def-sequential-forecaster"
+  ],
+  [
+   "ids/online-learning#thm-total-logarithmic-score",
+   "ids/online-learning#def-total-logarithmic-score"
+  ],
+  [
+   "ids/online-learning#thm-total-logarithmic-score",
+   "mds/algebra-exponentials#def-logarithm"
   ],
   [
    "ids/pac-bayes-bounds#cor-pac-bayes-mean",

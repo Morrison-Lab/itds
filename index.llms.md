@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 20:34:57 (PST)
+Last modified: 2026-12-24 20:59:08 (PST)
 
 ## Welcome
 
@@ -60,6 +60,7 @@ A planned topic still to come is [channel codes](channel-capacity.llms.md#def-ch
 - [Proper scoring rules and calibration](proper-scoring-rules.llms.md): how to score a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) that is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and what the score shows about the forecaster’s information
 - [Loss functions and generalized entropy](loss-functions-and-entropy.llms.md): how each [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has an [entropy](loss-functions-and-entropy.llms.md#def-loss-entropy) of its own, and how every [proper scoring rule](proper-scoring-rules.llms.md#def-proper-scoring-rule) comes from a convex function
 - [Surrogate losses for classification](surrogate-losses.llms.md): why minimizing a convex [margin loss](surrogate-losses.llms.md#def-margin-loss), such as the logistic loss, also brings the classification error close to its smallest possible value, and how [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker) bounds the difference
+- [Online learning with the logarithmic loss](online-learning.llms.md): how a [mixture](online-learning.llms.md#def-mixture-forecaster) of forecasters does almost as well as the best of them on every sequence, why the least worst [regret](online-learning.llms.md#def-regret) is the logarithm of the [Shtarkov sum](online-learning.llms.md#def-shtarkov-sum), and why the least average [redundancy](online-learning.llms.md#def-redundancy) is a [mutual information](mutual-information.llms.md#def-mutual-information)
 - [Feature selection](feature-selection.llms.md): choosing [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) by their [mutual information](mutual-information.llms.md#def-mutual-information) with an outcome, and why its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is too high
 
 ## University courses on these topics
