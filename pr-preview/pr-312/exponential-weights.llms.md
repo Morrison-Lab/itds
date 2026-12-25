@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 20:36:01 (PST)
+Last modified: 2026-12-24 21:00:14 (PST)
 
 For the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score), [a mixture of experts does almost as well as the best of them](online-learning.llms.md#thm-mixture-regret). The mixture gives more [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) to the experts with smaller [total scores](online-learning.llms.md#def-total-logarithmic-score). This page uses the same kind of weights for every [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) with values between $0$ and $1$. Then it uses the mixture to learn a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) from a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 
