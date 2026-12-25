@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 17:26:10 (PST)
+Last modified: 2026-12-24 18:08:02 (PST)
 
 An analyst often looks at a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) first, and then decides which [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate). The largest of several [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) tends to be larger than the mean that it estimates. Two results give [upper bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the error of a sample mean chosen after seeing the sample. The first uses the [information](mutual-information.llms.md#def-mutual-information) that the choice contains about the sample. The second is a PAC-Bayes [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound), which uses the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) chosen before and after seeing the sample. Both follow from [one inequality](#thm-change-of-distribution). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 
@@ -341,7 +341,39 @@ An analyst often looks at a [sample](https://morrison-lab.github.io/sds/explorat
 > - If $q$ gives $0.5$ to the face $6$ and $0.1$ to each other face, then the upper bound is $\sqrt{(0.693 + 4.094) / 20000} \approx 0.0155$. This choice of $q$ is allowed only if we make it before we see the throws.
 > - [Hoeffding’s inequality](https://morrison-lab.github.io/pds/limit-theorems.html#cor-hoeffding-two-sided) with level $\alpha/ 6$ for each face, as in the [Bonferroni correction](https://morrison-lab.github.io/sds/multiple-testing.html#def-bonferroni), gives $\sqrt{{\ln\mathopen{}\left(240\right)\mathclose{}} / 40000} \approx 0.0117$.
 >
-> For one face chosen after seeing the throws, the Bonferroni correction gives the smallest of the three numbers. For every [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the faces at once, [Corollary 2](#cor-pac-bayes-mean) also gives an upper bound.
+> For one face chosen after seeing the throws, the Bonferroni correction gives the smallest of the three numbers. For every [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the faces at once, [Corollary 2](#cor-pac-bayes-mean) also gives an upper bound. [Figure 3](#fig-pac-bayes-one) shows the [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) with the uniform $q$ for the six faces. With [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $0.95$, these bounds hold for every face at once. The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of the face $6$ is above $1 / 6$, and the intervals of the faces $3$ and $4$ are below it.
+>
+> Show code
+>
+> ``` downlit
+> # Wolf's 20,000 throws: fraction of each face, and the bound with a uniform q
+> throws <- c(3246, 3449, 2897, 2841, 3635, 3932)
+> face_fraction <- throws / sum(throws)
+> error_bound <- sqrt((log(6) + log(3 / 0.05)) / sum(throws))
+> old_par <- par(mar = c(4, 4.5, 1, 1), las = 1)
+> plot(
+>   x = 1:6,
+>   y = face_fraction,
+>   pch = 19,
+>   col = "#0072B2",
+>   ylim = c(0, 0.25),
+>   xlab = "Face",
+>   ylab = "Fraction of throws"
+> )
+> segments(
+>   x0 = 1:6,
+>   y0 = face_fraction - error_bound,
+>   y1 = face_fraction + error_bound,
+>   lwd = 2,
+>   col = "#0072B2"
+> )
+> abline(h = 1 / 6, lty = 2, lwd = 2)
+> par(old_par)
+> ```
+>
+> [![](pac-bayes-bounds_files/figure-html/pac-bayes-one-1.svg)](pac-bayes-bounds_files/figure-html/pac-bayes-one-1.svg "Figure 3: Fraction of Wolf’s throws that show each face. The bars show the error bounds of Corollary 3 for a uniform q and the level of the example. The dashed line is at 1 / 6, the probability of each face of a fair die.")
+>
+> Figure 3: [Fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of Wolf’s throws that show each face. The bars show the error [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of [Corollary 3](#cor-pac-bayes-one) for a [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) $q$ and the level of the example. The dashed line is at $1 / 6$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each face of a fair die.
 
 # 4 Choices that depend on earlier replies
 
@@ -386,7 +418,56 @@ An analyst often looks at a [sample](https://morrison-lab.github.io/sds/explorat
 > - With the ten numbers of [Example 6](#exm-exact-answers) and one rounded reply, the [selection gap](#def-selection-gap) is at most $\sqrt{{\ln\mathopen{}\left(101\right)\mathclose{}} / 20} \approx 0.48$. Without rounding it can be $0.99$.
 > - With $10{,}000$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and five rounds, the selection gap is at most $\sqrt{5 {\ln\mathopen{}\left(101\right)\mathclose{}} / 20000} \approx 0.034$.
 >
-> The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) does not depend on the number of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from which the analyst can choose.
+> The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) does not depend on the number of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from which the analyst can choose. [Figure 4](#fig-rounded-answers) shows it for one, five, and twenty rounds.
+>
+> Show code
+>
+> ``` downlit
+> # upper bound on the selection gap when each reply has 101 possible values
+> sample_sizes <- 10^seq(2, 5, length.out = 201)
+> rounds <- c(1, 5, 20)
+> gap_bounds <- sapply(rounds, function(n_rounds) {
+>   sqrt(n_rounds * log(101) / (2 * sample_sizes))
+> })
+> round_colors <- c("#0072B2", "#D55E00", "#009E73")
+> old_par <- par(mar = c(6.5, 4.5, 1, 1), las = 1)
+> matplot(
+>   x = sample_sizes,
+>   y = gap_bounds,
+>   type = "l",
+>   log = "x",
+>   xaxt = "n",
+>   lty = 1:3,
+>   lwd = 2,
+>   col = round_colors,
+>   ylim = c(0, 1),
+>   xlab = "Number of observations",
+>   ylab = "Upper bound on the selection gap"
+> )
+> size_ticks <- 10^(2:5)
+> axis(
+>   side = 1,
+>   at = size_ticks,
+>   labels = format(size_ticks, big.mark = ",", scientific = FALSE, trim = TRUE)
+> )
+> legend(
+>   "bottom",
+>   legend = c("1 round", "5 rounds", "20 rounds"),
+>   col = round_colors,
+>   lty = 1:3,
+>   lwd = 2,
+>   horiz = TRUE,
+>   text.width = NA,
+>   bty = "n",
+>   inset = c(0, -0.4),
+>   xpd = TRUE
+> )
+> par(old_par)
+> ```
+>
+> [![](pac-bayes-bounds_files/figure-html/rounded-answers-1.svg)](pac-bayes-bounds_files/figure-html/rounded-answers-1.svg "Figure 4: Upper bound of Theorem 4 on the selection gap, when each reply is rounded to two decimals.")
+>
+> Figure 4: [Upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) of [Theorem 4](#thm-rounded-answers) on the [selection gap](#def-selection-gap), when each reply is rounded to two decimals.
 
 # 5 Sources and exercises
 
@@ -412,29 +493,61 @@ An analyst often looks at a [sample](https://morrison-lab.github.io/sds/explorat
 
 > **NOTE:**
 >
-> **Exercise 2 (The weights with the smallest penalized loss)**  
+> **Exercise 2 (The best of fifty web pages)**  
+>
+> A company makes $50$ versions of a web page. It shows all of them to the same $2000$ visitors, who are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) draws from one [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), and records which versions each visitor likes. It then reports the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of visitors who like the most popular version.
+>
+> Give an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) amount by which this proportion exceeds the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a new visitor likes the reported version.
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> [On average](https://morrison-lab.github.io/pds/expectation.html#def-expectation), the reported [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) is too high by at most about $0.031$. The excess is the [selection gap](#def-selection-gap) of the chosen version, with $K = 50$ candidates and $n= 2000$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). So [Equation 8](#eq-selection-gap-count) gives the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound)
+>
+> $$\sqrt{\frac{{\ln\mathopen{}\left(50\right)\mathclose{}}}{2 \times 2000}} \approx \sqrt{\frac{3.912}{4000}} \approx 0.031.
+> \tag{22}$$
+>
+> The company can also choose the version from these visitors and then report its proportion among new visitors. The choice is then [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the visitors in the report, so the selection gap is zero by [Exercise 1](#exr-independent-choice).
+
+> **NOTE:**
+>
+> **Exercise 3 (Twenty rounds with one decimal)** In the setting of [Theorem 4](#thm-rounded-answers), an analyst has $20$ rounds. Every reply is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the chosen function, rounded to one decimal.
+>
+> How many [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) make the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in [Theorem 4](#thm-rounded-answers) at most $0.05$?
+
+> **NOTE:**
+>
+> *Solution 3*. At least $9592$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are necessary. The [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) have values between $0$ and $1$, so a reply is one of the $11$ values $0, 0.1, \ldots, 1$. The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in [Equation 21](#eq-rounded-answers) is at most $0.05$ exactly when
+>
+> $$n\ge \frac{20 {\ln\mathopen{}\left(11\right)\mathclose{}}}{2 \times 0.05^2} \approx 9591.6.
+> \tag{23}$$
+
+> **NOTE:**
+>
+> **Exercise 4 (The weights with the smallest penalized loss)**  
 >
 > Let $a_1, \ldots, a_K$ be the [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of $K$ candidates, let $q$ be a positive [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, and let $\lambda > 0$.
 >
 > Find the mass function $p$ that minimizes
 >
 > $$\sum_{k=1}^{K} p(k) a_k + \frac{{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}{\lambda}.
-> \tag{22}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 4*.
 >
 > We apply [Theorem 1](#thm-change-of-distribution) with $g(k) = -\lambda a_k$ and divide by $\lambda$:
 >
 > $$\sum_{k=1}^{K} p(k) a_k + \frac{{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}{\lambda}
 > \ge -\frac{1}{\lambda} {\ln\mathopen{}\left(\sum_{k=1}^{K} q(k) {\operatorname{exp}\mathopen{}\left\{-\lambda a_k\right\}\mathclose{}}\right)\mathclose{}}.
-> \tag{23}$$
+> \tag{25}$$
 >
 > The right side does not depend on $p$. The two sides are equal exactly when $p(k)$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to $q(k) {\operatorname{exp}\mathopen{}\left\{-\lambda a_k\right\}\mathclose{}}$. So the best $p$ is
 >
 > $$p(k) = \frac{q(k) {\operatorname{exp}\mathopen{}\left\{-\lambda a_k\right\}\mathclose{}}}{\sum_{j=1}^{K} q(j) {\operatorname{exp}\mathopen{}\left\{-\lambda a_j\right\}\mathclose{}}}.
-> \tag{24}$$
+> \tag{26}$$
 
 # References
 

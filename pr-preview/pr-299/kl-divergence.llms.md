@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 17:26:10 (PST)
+Last modified: 2026-12-24 18:08:02 (PST)
 
 The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of one model from another is the number of [bits](entropy.llms.md#def-bit) per value that a code built for the model wastes, by the [cross-entropy decomposition](source-coding.llms.md#thm-cross-entropy-decomposition). This page applies that to data, and shows that the model a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) picks is the model with the least waste.
 
@@ -44,9 +44,7 @@ The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.h
 
 > **NOTE:**
 >
-> **Example 1 (The divergence from the data for coin flips)**  
->
-> A coin is flipped $100$ times, and it lands heads $70$ times. The chunk below follows [Theorem 1](#thm-maximum-likelihood-kl-divergence) for the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) models with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $0.1, 0.2, \ldots, 0.9$. It prints the divergence of each model from the [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution), the average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), and minus the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the empirical distribution minus the divergence.
+> **Example 1 (The divergence from the data for coin flips)** A coin is flipped $100$ times, and it lands heads $70$ times. The chunk below follows [Theorem 1](#thm-maximum-likelihood-kl-divergence) for the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) models with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $0.1, 0.2, \ldots, 0.9$. It prints the divergence of each model from the [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution), the average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), and minus the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the empirical distribution minus the divergence.
 >
 > Show code
 >
@@ -72,7 +70,52 @@ The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.h
 > )
 > ```
 >
-> The last two columns agree, as the proof says. The divergence is smallest, at $0$ [bits](entropy.llms.md#def-bit), and the average log-likelihood is largest for the model with probability of heads $0.7$, which is the fraction of heads in the data, so that model is the empirical distribution.
+> The last two columns agree, as the proof says. The divergence is smallest, at $0$ [bits](entropy.llms.md#def-bit), and the average log-likelihood is largest for the model with probability of heads $0.7$, which is the fraction of heads in the data, so that model is the empirical distribution. [Figure 1](#fig-maximum-likelihood-kl-divergence) shows both quantities for every such model.
+>
+> Show code
+>
+> ``` downlit
+> # divergence and average log-likelihood of each model, for 70 heads in 100 flips
+> heads_chance <- seq(0.01, 0.99, by = 0.005)
+> heads_fraction <- 0.7
+> mean_loglik <- heads_fraction * log2(heads_chance) +
+>   (1 - heads_fraction) * log2(1 - heads_chance)
+> # at the fraction of heads itself, the divergence is zero
+> best_loglik <- heads_fraction * log2(heads_fraction) +
+>   (1 - heads_fraction) * log2(1 - heads_fraction)
+> model_colors <- c("#0072B2", "#D55E00")
+> old_par <- par(mar = c(6.5, 4, 1, 1), las = 1)
+> matplot(
+>   x = heads_chance,
+>   y = cbind(best_loglik - mean_loglik, mean_loglik),
+>   type = "l",
+>   lty = 1:2,
+>   lwd = 2,
+>   col = model_colors,
+>   xlim = c(0, 1),
+>   ylim = c(-4, 4),
+>   xlab = "Probability of heads in the model",
+>   ylab = "Bits per flip"
+> )
+> abline(v = heads_fraction, lty = 3, lwd = 2)
+> legend(
+>   "bottom",
+>   legend = c("divergence", "average log-likelihood"),
+>   col = model_colors,
+>   lty = 1:2,
+>   lwd = 2,
+>   horiz = TRUE,
+>   text.width = NA,
+>   bty = "n",
+>   inset = c(0, -0.38),
+>   xpd = TRUE
+> )
+> par(old_par)
+> ```
+>
+> [![](kl-divergence_files/figure-html/maximum-likelihood-kl-divergence-plot-1.svg)](kl-divergence_files/figure-html/maximum-likelihood-kl-divergence-plot-1.svg "Figure 1: Divergence of each coin model from the empirical distribution of 70 heads in 100 flips, and average log-likelihood of the model. The dotted line marks the fraction of heads. The dashed curve continues below the plot.")
+>
+> Figure 1: [Divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of each coin model from the [empirical distribution](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution) of $70$ heads in $100$ flips, and average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the model. The dotted line marks the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion). The dashed curve continues below the plot.
 
 > **NOTE:**
 >
@@ -102,7 +145,7 @@ The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.h
 >
 > $$\frac{1}{2} \log_2 \frac{0.5}{0.6} + \frac{1}{2} \log_2 \frac{0.5}{0.4} \approx -0.131517 + 0.160964 = 0.029447 \tag{6}$$
 >
-> [bits](entropy.llms.md#def-bit) per flip. [Figure 1](#fig-data-favor-the-true-model) adds up the [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [Theorem 2](#thm-data-favor-the-true-model) flip by flip, for six simulated coins.
+> [bits](entropy.llms.md#def-bit) per flip. [Figure 2](#fig-data-favor-the-true-model) adds up the [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [Theorem 2](#thm-data-favor-the-true-model) flip by flip, for six simulated coins.
 >
 > Show code
 >
@@ -135,9 +178,9 @@ The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.h
 > par(old_par)
 > ```
 >
-> [![Six jagged lines over 2000 flips. The height is the number of bits of evidence for the fair coin. All six start near 0 and some dip below it in the first few hundred flips. Later they rise around a dashed straight line, which reaches about 59 bits at 2000 flips.](kl-divergence_files/figure-html/data-favor-the-true-model-1.svg)](kl-divergence_files/figure-html/data-favor-the-true-model-1.svg "Figure 1: Bits in favor of the true model for six simulated coins, and a dashed line that rises by the divergence at each flip.")
+> [![Six jagged lines over 2000 flips. The height is the number of bits of evidence for the fair coin. All six start near 0 and some dip below it in the first few hundred flips. Later they rise around a dashed straight line, which reaches about 59 bits at 2000 flips.](kl-divergence_files/figure-html/data-favor-the-true-model-1.svg)](kl-divergence_files/figure-html/data-favor-the-true-model-1.svg "Figure 2: Bits in favor of the true model for six simulated coins, and a dashed line that rises by the divergence at each flip.")
 >
-> Figure 1: [Bits](entropy.llms.md#def-bit) in favor of the true model for six simulated coins, and a dashed line that rises by the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) at each flip.
+> Figure 2: [Bits](entropy.llms.md#def-bit) in favor of the true model for six simulated coins, and a dashed line that rises by the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) at each flip.
 >
 > At a height of $10$, the fair coin gives the flips so far $2^{10}$ times the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the model gives them. After a few flips, the wrong model can be ahead. After many flips, the average number of [bits](entropy.llms.md#def-bit) per flip is close to the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of the dashed line, as [Theorem 2](#thm-data-favor-the-true-model) says.
 
