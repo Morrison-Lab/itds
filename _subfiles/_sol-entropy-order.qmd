@@ -16,7 +16,8 @@ $$ {#eq-entropy-order-first}
 
 For the second, [the natural logarithm is never above its tangent line at $1$](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent),
 so $1 - \truepmff{\classlabel} \le -\lnf{\truepmff{\classlabel}}$ for each positive $\truepmff{\classlabel}$.
-Multiply by $\truepmff{\classlabel}$, and add over $\classlabel$:
+Multiply by $\truepmff{\classlabel}$,
+and add over $\classlabel$:
 
 $$
 1 - \sumto{\classlabel}{\nclasses} \truepmff{\classlabel}^2

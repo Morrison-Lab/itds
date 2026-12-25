@@ -3,7 +3,8 @@
 
 <!-- no-figure: the example is a short calculation -->
 
-Let $\negentropy$ be minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), with the [subgradient](#def-subgradient) of @exm-proper-loss-convex.
+Let $\negentropy$ be minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+with the [subgradient](#def-subgradient) of @exm-proper-loss-convex.
 The second line of this calculation expands the product and cancels the terms $\forecastf{\classlabel} \lnf{\forecastf{\classlabel}}$.
 The third line uses that the differences $\truepmff{\classlabel} - \forecastf{\classlabel}$ add to $0$:
 

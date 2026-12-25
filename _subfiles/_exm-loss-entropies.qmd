@@ -56,7 +56,8 @@ legend(
 par(old_par)
 ```
 
-The [entropies](#def-loss-entropy) of the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score), the [Brier score](proper-scoring-rules.qmd#def-brier-score), and the [zero-one score](#def-zero-one-score) for an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with two [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization).
+The [entropies](#def-loss-entropy) of the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score), the [Brier score](proper-scoring-rules.qmd#def-brier-score),
+and the [zero-one score](#def-zero-one-score) for an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with two [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization).
 
 :::
 
