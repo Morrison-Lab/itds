@@ -1,15 +1,15 @@
-:::{#def-sequence-probability}
+:::{#def-forecaster-probability}
 #### Probability that a sequential forecaster gives to a sequence
 
 <!-- no-graph: the input is a sequence of outcomes, so there is no axis for it -->
 
 Let $\forecast$ be a [sequential forecaster](#def-sequential-forecaster), and let $\vec{\outvar}$ be a [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of $\nobs$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
 Multiply the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $\forecast$ gives to the outcomes of the $\nobs$ rounds.
-The product is the **probability that $\forecast$ gives to the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence)**:
+The product is the **probability that $\forecast$ gives to $\vec{\outvar}$**:
 
 $$
 \forecastf{\vec{\outvar}} \eqdef \prodto{\roundidx}{\nobs} \forecastf{\outvar_{\roundidx} \given \pastof{\outvar}{\roundidx}}.
-$$ {#eq-sequence-probability}
+$$ {#eq-forecaster-probability}
 
 The probability that $\forecast$ gives to a past $\pastof{\outvar}{\roundidx}$ is the same product over the rounds before $\roundidx$.
 

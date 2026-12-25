@@ -20,7 +20,7 @@ $$ {#eq-mixture-weights-update}
 
 The [forecast](proper-scoring-rules.qmd#def-probability-forecast) of round $\roundidx$ is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of $\outvar_{\roundidx}$ given the past.
 It is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the first $\roundidx$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) divided by the probability of the past.
-By @eq-sequence-probability, each [expert](#def-expert)'s probability of the first $\roundidx$ outcomes is its probability of the past times its probability of $\outvar_{\roundidx}$:
+By @eq-forecaster-probability, each [expert](#def-expert)'s probability of the first $\roundidx$ outcomes is its probability of the past times its probability of $\outvar_{\roundidx}$:
 
 $$
 \ba

@@ -1,7 +1,7 @@
 :::{#lem-sequence-distribution}
 #### Every mass function on sequences is given by a sequential forecaster
 
-The [probabilities that a sequential forecaster gives](#def-sequence-probability) to all [finite sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of length $\nobs$ add to $1$:
+The [probabilities that a sequential forecaster gives](#def-forecaster-probability) to all [finite sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of length $\nobs$ add to $1$:
 
 $$
 \sum_{\vec{\outvar}} \forecastf{\vec{\outvar}} = 1.
@@ -14,7 +14,7 @@ Then the [sequential forecaster](#def-sequential-forecaster) that uses its [cond
 
 ::: proof
 
-Add the products in @eq-sequence-probability over the last [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) first.
+Add the products in @eq-forecaster-probability over the last [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) first.
 By @eq-sequential-forecaster, the last factor adds to $1$,
 so the sum is the same sum for [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of length $\nobs - 1$.
 Repeat this step until no factors are left.

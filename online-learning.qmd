@@ -45,11 +45,11 @@ All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#de
 
 {{< slidebreak >}}
 
-{{< include ids/_subfiles/_def-sequence-probability.qmd >}}
+{{< include ids/_subfiles/_def-forecaster-probability.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ids/_subfiles/_exm-sequence-probability.qmd >}}
+{{< include ids/_subfiles/_exm-forecaster-probability.qmd >}}
 
 {{< slidebreak >}}
 
