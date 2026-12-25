@@ -1,0 +1,16 @@
+:::{#rem-binary-noise-sharp}
+#### The square cannot be improved
+
+<!-- no-figure: the remark compares two approximations -->
+
+Let $\altpmf$ be a fair coin,
+and let $\truepmff{1} = \tfrac{1}{2} + \change$ for a small number $\change$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between them has the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $4$ at a fair coin, by @eq-binary-noise-second-derivative.
+So it is approximately $\tfrac{1}{2} \cd 4 \change^2 = 2 \change^2$.
+After the [channel](channel-capacity.qmd#def-channel),
+the coin $\altpmf$ is still fair,
+and $\truepmf$ gives [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2} + (1 - 2 \flipprob) \change$ to $1$.
+So the divergence is approximately $2 \powf{1 - 2 \flipprob}{2} \change^2$,
+and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two divergences has the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) $\powf{1 - 2 \flipprob}{2}$ as $\change$ goes to zero.
+
+:::

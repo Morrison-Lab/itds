@@ -1,0 +1,14 @@
+:::{#def-margin-loss}
+#### Margin loss
+
+Let $\marginloss$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers).
+Let its values never be negative.
+The **margin loss** that $\marginloss$ gives is this [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of a [real-valued prediction](#def-real-valued-prediction) $\rawpred$ for the [label](https://morrison-lab.github.io/sds/classification.html#def-class) $\outvar$:
+
+$$
+\lossf{\rawpred, \outvar} \eqdef \marginlossf{\outvar \rawpred}
+$$ {#eq-margin-loss}
+
+[@duchi2026information, section 16.1].
+
+:::

@@ -1,0 +1,15 @@
+:::{#exm-convex-tangent-line}
+#### A tangent line of the hinge
+
+<!-- no-figure: the example compares two short formulas -->
+
+The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\maxf{0, 1 - r}$ is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $r = 0$ is $-1$.
+The [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) there is $1 - r$.
+The function equals this line for $r \le 1$.
+For $r > 1$ the line is negative,
+and the function is $0$.
+The corner at $r = 1$ does no harm,
+because @lem-convex-tangent-line needs a derivative at one place only.
+
+:::

@@ -1,0 +1,35 @@
+:::{#exm-information-contraction}
+#### A test result says less than the disease status about a person's city
+
+<!-- no-figure: the example compares three numbers -->
+
+A person comes from one of the two cities in @exm-channel-output, each with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2}$.
+The parameter is the disease [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the city.
+We compare the [information](mutual-information.qmd#def-mutual-information) about the city in the person's disease status with the information in the result of the [diagnostic test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test).
+
+```{r}
+#| label: information-contraction
+#| code-fold: show
+#| collapse: false
+binary_divergence <- function(first, second) {
+  first * log(first / second) +
+    (1 - first) * log((1 - first) / (1 - second))
+}
+# mutual information, for two equally likely rates
+information <- function(rates) {
+  mean(binary_divergence(rates, mean(rates)))
+}
+
+disease_rates <- c(0.1, 0.3)
+positive_rates <- 0.9 * disease_rates + 0.2 * (1 - disease_rates)
+signif(c(
+  disease = information(disease_rates),
+  test = information(positive_rates),
+  bound = 0.7 * information(disease_rates)
+), 3)
+```
+
+The result has `r round(100 * information(positive_rates) / information(disease_rates))`% of the information,
+and @cor-information-contraction says that it has at most $70\%$.
+
+:::

@@ -1,0 +1,52 @@
+:::{#thm-convex-calibrated}
+#### A convex margin loss is classification-calibrated exactly when it falls at zero
+
+Let $\marginloss$ be [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on),
+and let it be [differentiable at](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $0$.
+Its [margin loss](#def-margin-loss) is [classification-calibrated](#def-classification-calibrated)
+[if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $0$ is negative:
+
+$$
+\marginloss'\paren{0} < 0.
+$$ {#eq-convex-calibrated}
+
+:::
+
+::: proof
+
+Fix a [number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\probgap$ in $\sb{0, 1}$,
+and let $\prob = \paren{1 + \probgap} / 2$.
+As a function of $\rawpred$, the [conditional margin risk](#def-conditional-margin-risk) $\condmarginriskf{\rawpred}{\prob}$ is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
+Its value at $\rawpred = 0$ is $\marginlossf{0}$,
+and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) there is
+
+$$
+\prob \marginloss'\paren{0} - \paren{1 - \prob} \marginloss'\paren{0} = \probgap \marginloss'\paren{0}.
+$$ {#eq-convex-calibrated-slope}
+
+<!-- no-figure: @fig-conditional-margin-risk draws these risks -->
+
+A [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [is never below its tangent line](#lem-convex-tangent-line),
+so every $\rawpred$ has
+
+$$
+\condmarginriskf{\rawpred}{\prob} \ge \marginlossf{0} + \probgap \marginloss'\paren{0} \rawpred.
+$$ {#eq-convex-calibrated-tangent}
+
+*If the derivative is negative*, the right side is at least $\marginlossf{0}$ for every [prediction](#def-real-valued-prediction) that is not positive:
+
+$$
+\inf_{\rawpred \le 0} \condmarginriskf{\rawpred}{\prob} = \marginlossf{0}.
+$$ {#eq-convex-calibrated-wrong}
+
+Now let $\probgap$ be positive.
+The derivative in @eq-convex-calibrated-slope is then negative,
+so some small positive $\rawpred$ has a smaller value than $\marginlossf{0}$.
+The [cost of the wrong sign](#def-wrong-sign-cost) is therefore positive.
+
+*If the derivative is not negative*, the right side is at least $\marginlossf{0}$ for every positive prediction.
+So no positive prediction is better than the prediction $0$,
+and leaving out the positive predictions does not change the least value.
+The [cost of the wrong sign](#def-wrong-sign-cost) is therefore zero.
+
+:::

@@ -1,0 +1,41 @@
+:::{#thm-laplace-regret}
+#### The add-one rule has a small regret against every coin
+
+Let the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) be $0$ or $1$,
+and let the [experts](#def-expert) be all the coins:
+the coin $\param \in \sb{0, 1}$ gives $1$ the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\param$ in every round.
+Let $\forecast$ be the [add-one rule](#def-add-one-rule).
+On every [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence), its [regret](#def-regret) is at most the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of $\nobs + 1$:
+
+$$
+\regretf{\forecast}{\vec{\outvar}} \le \lnf{\nobs + 1}.
+$$ {#eq-laplace-regret}
+
+:::
+
+::: proof
+
+Let the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) have $k$ ones.
+The [numerators](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) that the [add-one rule](#def-add-one-rule) uses for the ones are $1, 2, \ldots, k$,
+and those for the zeros are $1, 2, \ldots, \nobs - k$.
+The [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) are $2, 3, \ldots, \nobs + 1$,
+so
+
+$$
+\forecastf{\vec{\outvar}} = \frac{\factorial{k} \factorial{\paren{\nobs - k}}}{\factorial{\paren{\nobs + 1}}} = \frac{1}{\paren{\nobs + 1} \binomial{\nobs}{k}}.
+$$ {#eq-laplace-regret-probability}
+
+The coin $\param$ gives [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\param^k \paren{1 - \param}^{\nobs - k}$ to each of the $\binomial{\nobs}{k}$ [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) with $k$ ones.
+Together they have at most the probability $1$,
+so
+
+$$
+\param^k \paren{1 - \param}^{\nobs - k} \le \frac{1}{\binomial{\nobs}{k}} = \paren{\nobs + 1} \forecastf{\vec{\outvar}}.
+$$ {#eq-laplace-regret-coin}
+
+Here $0^0$ counts as $1$.
+Take the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) over $\param$ on the left,
+and then take [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
+The result is @eq-laplace-regret, by @eq-regret.
+
+:::

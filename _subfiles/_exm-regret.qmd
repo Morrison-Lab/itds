@@ -1,0 +1,13 @@
+:::{#exm-regret}
+#### Regret against three coins
+
+<!-- no-figure: the example compares three numbers -->
+
+Of the three [experts](#def-expert) in @exm-expert, the third has the best [total score](#def-total-logarithmic-score) on $1, 1, 0, 1$.
+The [regret](#def-regret) of the [add-one rule](#def-add-one-rule) is
+
+$$
+\lnf{20} - \lnf{\frac{1}{0.1024}} \approx 3.00 - 2.28 = 0.72.
+$$ {#eq-exm-regret}
+
+:::

@@ -1,0 +1,22 @@
+:::{#sol-erasure-divergence}
+
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the reply $\predvar$ after the [channel](channel-capacity.qmd#def-channel) is $0.8 \, \truepmff{\predvar}$ or $0.8 \, \altpmff{\predvar}$.
+The probability of a missing reply is $0.2$ for both [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf),
+so its term in the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) is $0.2 \lnf{1} = 0$.
+Therefore
+
+$$
+\ba
+\kldivf{\chanoutpmf{\truepmf}{\chankernel}}{\chanoutpmf{\altpmf}{\chankernel}}
+&= \sumover{\predvar} 0.8 \, \truepmff{\predvar} \lnf{\frac{0.8 \, \truepmff{\predvar}}{0.8 \, \altpmff{\predvar}}} \\
+&= 0.8 \, \kldivf{\truepmf}{\altpmf}.
+\ea
+$$ {#eq-sol-erasure-divergence}
+
+The [contraction coefficient](#def-contraction-coefficient) of this channel is $0.8$ too.
+So @thm-kl-contraction is an equality for it,
+and no smaller multiple of the contraction coefficient works for every channel.
+If replies are missing [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of their values, as here,
+then $\nobs$ people have the same divergence as $0.8 \nobs$ people with complete replies.
+
+:::

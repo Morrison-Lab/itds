@@ -1,0 +1,33 @@
+:::{#thm-loss-information-nonnegative}
+#### A predictor never has negative information
+
+
+Let the [entropy](#def-loss-entropy) $\lossentropy$ be finite.
+Then the [information about $\Outvar$ in $\Predvar$](#def-loss-information) is not negative:
+
+$$
+\lossinfof{\Predvar}{\Outvar} \ge 0.
+$$ {#eq-loss-information-nonnegative}
+
+For the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score), it is the [mutual information](mutual-information.qmd#def-mutual-information) $\mutinfof{\Predvar}{\Outvar}$ in [nats](entropy.qmd#def-nat).
+
+:::
+
+::: proof
+
+Fix a [forecast](proper-scoring-rules.qmd#def-probability-forecast) $\forecast$ that ignores $\Predvar$.
+Given $\Predvar = \predvar$, its [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) is at least $\lossentropyf{\truepmf_{\predvar}}$.
+The [average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) over $\Predvar$ gives
+
+$$
+\E{\lossf{\forecast, \Outvar}} \ge \E{\lossentropyf{\truepmf_{\Predvar}}}.
+$$ {#eq-loss-information-nonnegative-proof}
+
+The [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the left side over $\forecast$ is $\lossentropyf{\truepmf}$.
+
+For the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score), the two terms of @eq-loss-information are the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{\Outvar}$ and the [conditional entropy](entropy.qmd#thm-conditional-entropy-average) $\entropyf{\Outvar \given \Predvar}$ by @thm-loss-entropies.
+[Their difference is the mutual information](mutual-information.qmd#thm-mutual-information-reduction).
+An earlier page shows the same fact for forecasts: $\Predvar$ makes the least [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) logarithmic score smaller by [the mutual information](proper-scoring-rules.qmd#thm-forecast-information).
+It makes the least expected [Brier score](proper-scoring-rules.qmd#def-brier-score) smaller by [a sum of variances](proper-scoring-rules.qmd#thm-forecast-variance).
+
+:::

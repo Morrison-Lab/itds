@@ -1,0 +1,34 @@
+:::{#cor-hellinger-kl}
+#### The Kullback--Leibler divergence is at least twice the squared Hellinger distance
+
+<!-- check-example-placement: allow: the example "Four quantities in order" shows this result and the next two -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Their [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{p}{q}$ in [nats](entropy.qmd#def-nat) is at least twice their [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.qmd#def-hellinger-distance):
+
+$$
+\kldivf{p}{q} \ge 2 \, \helldistf{p}{q}^2.
+$$ {#eq-hellinger-kl}
+
+:::
+
+::: proof
+
+[The logarithm of a positive number](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent) is at most the number minus one.
+So
+
+$$
+\ba
+\kldivf{p}{q}
+&\ge - 2 \lnf{\bhattcoeff{p}{q}} && \text{(lower bound on the divergence)} \\
+&\ge 2 \paren{1 - \bhattcoeff{p}{q}} && \text{(bound on the logarithm)} \\
+&= 2 \, \helldistf{p}{q}^2. && \text{(squared distance and coefficient)}
+\ea
+$$ {#eq-hellinger-kl-proof}
+
+The first step is @lem-kl-bhattacharyya,
+and the last is @lem-hellinger-bhattacharyya.
+
+:::

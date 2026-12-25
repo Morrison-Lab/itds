@@ -1,0 +1,139 @@
+---
+title: "Loss functions and generalized entropy"
+home-summary: |
+  how each [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has an [entropy](loss-functions-and-entropy.qmd#def-loss-entropy) of its own,
+  and how every [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule) comes from a convex function
+format:
+  html: default
+  revealjs:
+    output-file: loss-functions-and-entropy-slides.html
+  pdf:
+    output-file: loss-functions-and-entropy-handout.pdf
+    number-sections: true
+  docx:
+    output-file: loss-functions-and-entropy.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the smallest [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score) that a [forecast](proper-scoring-rules.qmd#def-probability-forecast) can have.
+Every other [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has a smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) too, or an [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of it.
+This page calls that number the [entropy of the loss](#def-loss-entropy).
+The drop in this [entropy](#def-loss-entropy) says how much a [predictor](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) tells us about an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+Every [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule) is built from a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on),
+which is minus its entropy.
+The excess [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of a wrong forecast is then a [Bregman divergence](#def-bregman-divergence).
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+
+# The entropy of a loss {#sec-loss-entropy}
+
+<!-- No slidebreak here: the heading shares its slide with the def-zero-one-score div. -->
+
+{{< include ids/_subfiles/_def-zero-one-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-zero-one-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-loss-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-loss-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-loss-entropies.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-loss-entropies.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-loss-entropy-concave.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-loss-entropy-concave.qmd >}}
+
+# The information in a predictor {#sec-loss-information}
+
+<!-- No slidebreak here: the heading shares its slide with the def-loss-information div. -->
+
+{{< include ids/_subfiles/_def-loss-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-loss-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-loss-information-nonnegative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-loss-information-nonnegative.qmd >}}
+
+# Proper scoring rules from convex functions {#sec-proper-loss-convex}
+
+<!-- No slidebreak here: the heading shares its slide with the def-subgradient div. -->
+
+{{< include ids/_subfiles/_def-subgradient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-subgradient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-proper-loss-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-proper-loss-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-bregman-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-bregman-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-excess-loss-bregman.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-excess-loss-bregman.qmd >}}
+
+# Sources and exercises {#sec-loss-entropy-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-loss-entropy-sources div. -->
+
+{{< include ids/_subfiles/_rem-loss-entropy-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-tree-split.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-tree-split.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-entropy-order.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-entropy-order.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,12 @@
+:::{#exm-sequential-forecaster}
+#### A forecaster that expects a change
+
+<!-- no-figure: the example is four fractions -->
+
+Let each [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) be $0$ or $1$.
+One [sequential forecaster](#def-sequential-forecaster) gives each value the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\frac{1}{2}$ in the first round.
+In every later round, it gives $\frac{2}{3}$ to the value that differs from the last outcome, and $\frac{1}{3}$ to the other value.
+
+For the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $1, 1, 0, 1$, its probabilities of the four outcomes are $\frac{1}{2}$, $\frac{1}{3}$, $\frac{2}{3}$, and $\frac{2}{3}$.
+
+:::

@@ -1,0 +1,32 @@
+:::{#thm-loss-entropy-concave}
+#### The entropy of a loss is concave
+
+
+Let the [entropy](#def-loss-entropy) $\lossentropy$ be finite for every [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, \nclasses}$.
+Let $\truepmf_1$ and $\truepmf_2$ be two of these mass functions,
+and let $\combwt \in \sb{0, 1}$.
+The entropy of a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is at least the same weighted average of the entropies:
+
+$$
+\lossentropyf{\combwt \truepmf_1 + \paren{1 - \combwt} \truepmf_2} \ge \combwt \lossentropyf{\truepmf_1} + \paren{1 - \combwt} \lossentropyf{\truepmf_2}.
+$$ {#eq-loss-entropy-concave}
+
+:::
+
+::: proof
+
+Fix a [forecast](proper-scoring-rules.qmd#def-probability-forecast) $\forecast$.
+Its [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) under $\combwt \truepmf_1 + \paren{1 - \combwt} \truepmf_2$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of its expected losses under $\truepmf_1$ and $\truepmf_2$:
+
+$$
+\ba
+&\sumto{\classlabel}{\nclasses} \paren{\combwt \truepmf_1\paren{\classlabel} + \paren{1 - \combwt} \truepmf_2\paren{\classlabel}} \lossf{\forecast, \classlabel} \\
+&\quad = \combwt \sumto{\classlabel}{\nclasses} \truepmf_1\paren{\classlabel} \lossf{\forecast, \classlabel} + \paren{1 - \combwt} \sumto{\classlabel}{\nclasses} \truepmf_2\paren{\classlabel} \lossf{\forecast, \classlabel} \\
+&\quad \ge \combwt \lossentropyf{\truepmf_1} + \paren{1 - \combwt} \lossentropyf{\truepmf_2}.
+\ea
+$$ {#eq-loss-entropy-concave-proof}
+
+The last line does not depend on $\forecast$,
+so it is also a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) over $\forecast$.
+
+:::

@@ -1,0 +1,36 @@
+:::{#exm-binary-noise-contraction}
+#### Two smoking rates and replies with errors
+
+<!-- no-figure: the example compares four numbers in a table -->
+
+In one [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) $20\%$ of the people smoke,
+and in another $25\%$ do.
+Each reply is recorded wrongly with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$.
+We want a [test](testing-two-distributions.qmd#def-two-distribution-test) with [total error](testing-two-distributions.qmd#def-total-testing-error) at most $\tfrac{1}{2}$.
+The chunk computes the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence), and the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the number of people from the [sample size of a test](testing-two-distributions.qmd#cor-testing-sample-size).
+
+```{r}
+#| label: binary-noise-contraction
+#| code-fold: show
+#| collapse: false
+binary_divergence <- function(first, second) {
+  first * log(first / second) +
+    (1 - first) * log((1 - first) / (1 - second))
+}
+with_errors <- function(rate, error = 0.1) error + (1 - 2 * error) * rate
+divergence <- c(
+  true_replies = binary_divergence(0.2, 0.25),
+  noisy_replies = binary_divergence(with_errors(0.2), with_errors(0.25))
+)
+data.frame(
+  divergence = signif(divergence, 3),
+  people = ceiling(2 * (1 - 0.5)^2 / divergence)
+)
+```
+
+The errors multiply the divergence by `r round(divergence[["noisy_replies"]] / divergence[["true_replies"]], 2)`.
+The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) for this factor in @thm-binary-noise-contraction is $0.8^2 = 0.64$.
+The weaker upper bound in @thm-kl-contraction is $0.8$.
+So the lower bound for the number of people is at least $1 / 0.64 \approx 1.56$ times as large for noisy replies.
+
+:::

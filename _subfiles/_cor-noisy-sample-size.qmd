@@ -1,0 +1,27 @@
+:::{#cor-noisy-sample-size}
+#### Noisy observations increase the necessary sample size
+
+<!-- check-example-placement: allow: the example follows the theorem with the exact factor for binary noise -->
+
+Let $\truepmf$ and $\altpmf$ be different [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) of [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of a [channel](channel-capacity.qmd#def-channel) $\chankernel$ with a positive [contraction coefficient](#def-contraction-coefficient).
+Let $\altpmff{\predvar}$ be positive for every $\predvar$ with positive $\truepmff{\predvar}$.
+We see only the outputs for $\nobs$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) inputs,
+which all come from $\truepmf$ or all come from $\altpmf$.
+Every [test](testing-two-distributions.qmd#def-two-distribution-test) that uses these outputs to choose between $\truepmf$ and $\altpmf$ with [total error](testing-two-distributions.qmd#def-total-testing-error) at most $\failprob$, for a number $\failprob$ between $0$ and $1$, needs a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size of at least
+
+$$
+\nobs \ge \frac{2 (1 - \failprob)^2}{\dobrushinf{\chankernel} \, \kldivf{\truepmf}{\altpmf}}.
+$$ {#eq-noisy-sample-size}
+
+:::
+
+::: proof
+
+If the two output [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) are equal,
+then every [test](testing-two-distributions.qmd#def-two-distribution-test) has [total error](testing-two-distributions.qmd#def-total-testing-error) $1$,
+and no [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size is enough.
+Otherwise [the lower bound for the sample size of a test](testing-two-distributions.qmd#cor-testing-sample-size) applies to the output distributions.
+It is $2 (1 - \failprob)^2$ divided by their [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence),
+and @thm-kl-contraction gives an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) for this divergence.
+
+:::

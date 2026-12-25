@@ -1,0 +1,13 @@
+:::{#exm-logistic-excess-error}
+#### The bound for one prediction for everyone
+
+<!-- no-figure: the example compares two numbers -->
+
+Let $\predfn$ be the first [prediction](#def-real-valued-prediction) of @exm-margin-risk,
+which is the same for everyone on the Titanic.
+Its excess logistic [risk](#def-margin-risk) is $0.0987$, the [mutual information](mutual-information.qmd#def-mutual-information) of a person's sex and [label](https://morrison-lab.github.io/sds/classification.html#def-class).
+@cor-logistic-excess-error [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) its [excess error](#def-excess-error) by $\sqrt{2 \cdot 0.0987} \approx 0.444$.
+The excess error itself is $0.099$ by @exm-excess-error-one-guess,
+so the bound is far from tight here.
+
+:::

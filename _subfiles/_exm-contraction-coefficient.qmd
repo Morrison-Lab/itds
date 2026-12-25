@@ -1,0 +1,22 @@
+:::{#exm-contraction-coefficient}
+#### The coefficients of three channels with two inputs
+
+<!-- no-figure: the example is a table of three numbers -->
+
+With two [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) there is only one [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of different inputs.
+
+| [channel](channel-capacity.qmd#def-channel) | [contraction coefficient](#def-contraction-coefficient) |
+|:--|:--|
+| [diagnostic test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test) with [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) $0.9$ and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) $0.8$ | $\abs{0.9 - 0.2} = 0.7$ |
+| [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\flipprob$ | $\abs{1 - 2 \flipprob}$ |
+| [binary erasure channel](channel-capacity.qmd#def-binary-erasure-channel) with erasure probability $0.2$ | $0.8$ |
+
+: Contraction coefficients of three channels. {#tbl-contraction-coefficient}
+
+For a channel with two outputs,
+the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is the difference between the two probabilities of the output $1$.
+For the erasure channel,
+the two output [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) both give probability $0.2$ to the erasure symbol,
+and the other $0.8$ is on different symbols.
+
+:::

@@ -1,0 +1,38 @@
+:::{#cor-total-error-exponential}
+#### The total error of a test is at least half of an exponential of the divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+and let $\kldivf{p}{q}$ be their [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [nats](entropy.qmd#def-nat).
+The [total error](testing-two-distributions.qmd#def-total-testing-error) of every [test between](testing-two-distributions.qmd#def-two-distribution-test) $p$ and $q$ is at least half of the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus this [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence):
+
+$$
+\hyptesterrf{p}{q}{\hyptest} \ge \tfrac{1}{2} \expf{- \kldivf{p}{q}}.
+$$ {#eq-total-error-exponential}
+
+:::
+
+::: proof
+
+Let $c = \expf{- \kldivf{p}{q}}$,
+which is in $\sb{0, 1}$.
+The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $1 - c / 2$ is $1 - c + c^2 / 4$,
+which is at least $1 - c$.
+So $\sqrt{1 - c}$ is at most $1 - c / 2$.
+The [total error](testing-two-distributions.qmd#def-total-testing-error) satisfies
+
+$$
+\ba
+\hyptesterrf{p}{q}{\hyptest}
+&\ge 1 - \tvdistf{p}{q} && \text{(least total error)} \\
+&\ge 1 - \sqrt{1 - c} && \text{(Bretagnolle--Huber inequality)} \\
+&\ge \tfrac{c}{2}. && \text{(} \sqrt{1 - c} \text{ is at most } 1 - c / 2 \text{)}
+\ea
+$$ {#eq-total-error-exponential-proof}
+
+The first step is the [formula for the least total error](testing-two-distributions.qmd#thm-least-testing-error).
+The second step is @thm-bretagnolle-huber.
+
+:::

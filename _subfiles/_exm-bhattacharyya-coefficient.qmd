@@ -1,0 +1,24 @@
+:::{#exm-bhattacharyya-coefficient}
+#### The coefficient for two coins
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example is one short calculation -->
+
+Let $p = (0.5, 0.5)$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a fair coin,
+and let $q = (0.9, 0.1)$ be the mass function of a coin that shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$.
+Then
+
+$$
+\ba
+\bhattcoeff{p}{q}
+&= \sqrt{0.5 \cd 0.9} + \sqrt{0.5 \cd 0.1} && \text{(definition)} \\
+&\approx 0.671 + 0.224 && \text{(take the square roots)} \\
+&\approx 0.894. && \text{(add before rounding)}
+\ea
+$$ {#eq-exm-bhattacharyya-coefficient}
+
+For two equal mass functions, the [Bhattacharyya coefficient](#def-bhattacharyya-coefficient) is the sum of the probabilities,
+which is $1$.
+
+:::

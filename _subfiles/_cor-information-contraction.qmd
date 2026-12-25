@@ -1,0 +1,32 @@
+:::{#cor-information-contraction}
+#### A noisy copy of the data keeps at most a fraction of the information about a parameter
+
+Let $\Param$ be a [random](https://morrison-lab.github.io/pds/notation.html#def-random) parameter, $\Predvar$ the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and $\Outvar$ the output of a [channel](channel-capacity.qmd#def-channel) $\chankernel$ with [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\Predvar$.
+All three have [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values.
+Then $\Param \to \Predvar \to \Outvar$ is a [Markov chain](mutual-information.qmd#def-markov-chain),
+and the output has at most a fraction $\dobrushinf{\chankernel}$ of the [information](mutual-information.qmd#def-mutual-information) in the data about the parameter:
+
+$$
+\mutinfof{\Param}{\Outvar} \le \dobrushinf{\chankernel} \, \mutinfof{\Param}{\Predvar}.
+$$ {#eq-information-contraction}
+
+:::
+
+::: proof
+
+<!-- hybrid-ok: the paragraph defines two symbols -->
+Let $\truepmf_{\param}$ be the [conditional mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf) of $\Predvar$ given $\Param = \param$,
+and let $\altpmf$ be the [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $\Predvar$.
+The [formula for mutual information as a divergence](mutual-information.qmd#thm-mutual-information-kl) gives
+
+$$
+\mutinfof{\Param}{\Predvar} = \sumover{\param} \Prf{\Param = \param} \, \kldivf{\truepmf_{\param}}{\altpmf}.
+$$ {#eq-information-contraction-average}
+
+<!-- hybrid-ok: the paragraph names two mass functions -->
+The output has the conditional mass function $\chanoutpmf{\truepmf_{\param}}{\chankernel}$ given $\Param = \param$,
+and the marginal mass function $\chanoutpmf{\altpmf}{\chankernel}$.
+So the same formula holds for $\Outvar$ with these two mass functions,
+and @thm-kl-contraction applies to each divergence.
+
+:::

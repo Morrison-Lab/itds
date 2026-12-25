@@ -1,0 +1,25 @@
+:::{#exm-channel-output}
+#### A diagnostic test is a channel
+
+<!-- no-figure: the example is one weighted average for each of two numbers -->
+
+A [diagnostic test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test) for a disease has [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) $0.9$ and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) $0.8$.
+The [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) is $1$ for a person with the disease and $0$ for a person without it,
+and the output is $1$ for a positive result.
+So $\chankernelf{1}{1} = 0.9$ and $\chankernelf{1}{0} = 1 - 0.8 = 0.2$.
+
+In one city $10\%$ of the people have the disease,
+and in another city $30\%$ do.
+Let $\truepmf$ and $\altpmf$ be the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of the input in the two cities.
+The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a positive result are
+
+$$
+\ba
+\chanoutpmff{\truepmf}{\chankernel}{1} &= 0.1 \cd 0.9 + 0.9 \cd 0.2 = 0.27, \\
+\chanoutpmff{\altpmf}{\chankernel}{1} &= 0.3 \cd 0.9 + 0.7 \cd 0.2 = 0.41.
+\ea
+$$ {#eq-exm-channel-output}
+
+The cities differ by $0.2$ in the disease and by only $0.14$ in the results of the diagnostic test.
+
+:::

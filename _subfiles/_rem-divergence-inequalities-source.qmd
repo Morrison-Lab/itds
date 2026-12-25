@@ -1,0 +1,10 @@
+:::{#rem-divergence-inequalities-source}
+#### Sources
+
+@duchi2026information proves most of these [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) for general [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+Section 2.2.4 there has the two [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) from the [Hellinger distance](f-divergences.qmd#def-hellinger-distance),
+the Bretagnolle--Huber inequality,
+and the bounds on the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+Section 9.2.2 there gives the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) Hellinger distance between products.
+
+:::

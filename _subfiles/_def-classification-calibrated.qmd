@@ -1,0 +1,15 @@
+:::{#def-classification-calibrated}
+#### Classification-calibrated loss
+
+<!-- no-graph: the definition is a condition on a function -->
+
+A [margin loss](#def-margin-loss) is **classification-calibrated**
+if its [cost of the wrong sign](#def-wrong-sign-cost) is positive for every positive $\probgap$ in $\sb{0, 1}$ [@duchi2026information, definition 16.2]:
+
+$$
+\signcostf{\probgap} > 0.
+$$ {#eq-classification-calibrated}
+
+This condition is not the [calibration of a forecast](proper-scoring-rules.qmd#def-calibrated-forecast).
+
+:::

@@ -1,0 +1,12 @@
+:::{#exm-margin}
+#### Margins on the Titanic
+
+<!-- no-figure: the example is two numbers -->
+
+The [prediction](#exm-real-valued-prediction) for a man is $-1.313$.
+The [margin](#def-margin) is $1.313$
+if he died,
+and it is $-1.313$
+if he survived.
+
+:::

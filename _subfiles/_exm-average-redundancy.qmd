@@ -1,0 +1,21 @@
+:::{#exm-average-redundancy}
+#### Two coins and a noisy channel
+
+<!-- no-figure: the example is two numbers -->
+
+Let two coins give a one with the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$ and $0.8$.
+Choose one with equal [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight),
+and toss it once.
+The [mixture forecaster](#def-mixture-forecaster) always says $\frac{1}{2}$.
+Its [redundancy](#def-redundancy) is $0.193$ [nats](entropy.qmd#def-nat) for both coins,
+as in @exm-redundancy.
+By @thm-average-redundancy, this number is the [mutual information](mutual-information.qmd#def-mutual-information) of the coin and the toss,
+and no forecaster has a smaller average redundancy.
+The coin is the [input](channel-capacity.qmd#def-channel) of a [binary symmetric channel](channel-capacity.qmd#def-binary-symmetric-channel) with crossover probability $0.2$,
+and the toss is its output.
+
+With more tosses, the mutual information grows toward $\lnf{2}$, the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the choice.
+It never passes $\lnf{2}$,
+which is also the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @thm-mixture-regret for two [experts](#def-expert).
+
+:::

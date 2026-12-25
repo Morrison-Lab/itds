@@ -1,0 +1,30 @@
+:::{#lem-bhattacharyya-n-fold}
+#### The Bhattacharyya coefficient of independent observations is a power of the coefficient for one observation
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, and k are the notation of pds for mass functions and their outcomes, and the other letters are local -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+The [Bhattacharyya coefficient](#def-bhattacharyya-coefficient) of their [$\nobs$-fold products](testing-two-distributions.qmd#def-n-fold-mass-function) is the Bhattacharyya coefficient of $p$ and $q$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $\nobs$:
+
+$$
+\bhattcoeff{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}} = \bhattcoeff{p}{q}^{\nobs}.
+$$ {#eq-bhattacharyya-n-fold}
+
+:::
+
+::: proof
+
+Each [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) of a product is a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) $\dsn{x}$ of $\nobs$ outcomes.
+The sum over all lists is a product of $\nobs$ [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation):
+
+$$
+\ba
+\bhattcoeff{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}
+&= \sum_{\dsn{x}} \prodto{i}{\nobs} \sqrt{p_{x_i} q_{x_i}} && \text{(definition of the products)} \\
+&= \prodto{i}{\nobs} \sumto{k}{K} \sqrt{p_k q_k} && \text{(distribute the product over the sums)} \\
+&= \bhattcoeff{p}{q}^{\nobs}. && \text{(} \nobs \text{ equal factors)}
+\ea
+$$ {#eq-bhattacharyya-n-fold-proof}
+
+:::

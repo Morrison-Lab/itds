@@ -73,9 +73,11 @@ website:
           - variational-inference.qmd
           - testing-two-distributions.qmd
           - f-divergences.qmd
+          - divergence-inequalities.qmd
           - fano-inequality.qmd
           - minimax-lower-bounds.qmd
           - assouad-method.qmd
+          - strong-data-processing.qmd
           - van-trees-inequality.qmd
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
@@ -85,6 +87,9 @@ website:
           - uniform-laws.qmd
           - differential-privacy.qmd
           - proper-scoring-rules.qmd
+          - loss-functions-and-entropy.qmd
+          - surrogate-losses.qmd
+          - online-learning.qmd
           - feature-selection.qmd
     right:
       - icon: github
