@@ -72,6 +72,10 @@ All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#de
 
 {{< include ids/_subfiles/_sol-online-to-batch-size.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-exponential-weights.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

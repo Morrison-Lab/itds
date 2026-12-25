@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [{sections 14.1 and 14.2}]: [the entropy of a loss](loss-functions-and-entropy.qmd#def-loss-entropy), and [proper scoring rules](proper-scoring-rules.qmd#def-proper-scoring-rule) from [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) functions.
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+:::

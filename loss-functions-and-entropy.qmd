@@ -137,6 +137,10 @@ All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#de
 
 {{< include ids/_subfiles/_sol-entropy-order.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-loss-functions-and-entropy.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

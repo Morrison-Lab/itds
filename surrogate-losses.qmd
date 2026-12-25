@@ -190,6 +190,10 @@ All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#de
 
 {{< include ids/_subfiles/_sol-exponential-loss-cost.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-surrogate-losses.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}
