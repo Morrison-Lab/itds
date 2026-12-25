@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 13:08:22 (PST)
+Last modified: 2026-12-25 15:16:37 (PST)
 
 The [concentration inequalities](concentration-inequalities.llms.md) for a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) use the [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Two extensions use the same method. The first replaces the [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) terms of a sum by terms that can depend on the past. The second replaces the sum by any function that changes little when one observation changes. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [sample fractions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) is one of these [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so entropies are in [nats](entropy.llms.md#def-nat).
 

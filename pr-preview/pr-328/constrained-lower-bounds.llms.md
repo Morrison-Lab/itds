@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 13:08:22 (PST)
+Last modified: 2026-12-25 15:16:37 (PST)
 
 Many studies do not see the full [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of each person. A long questionnaire is split, so that each person gets only a few of the questions. A sensor sends a short summary to save its battery. A person gives a [randomized response](differential-privacy.llms.md#def-randomized-response) in place of the true reply. In each case the investigator sees one message from each person, and the message contains a limited amount of [information](mutual-information.llms.md#def-mutual-information). This page turns the largest possible amount of information into a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the error of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), and compares it with simple [designs](experimental-design.llms.md#def-experimental-design). With enough people and a small privacy parameter, these designs reach the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) up to a constant factor. It uses [Assouad’s method](assouad-method.llms.md#cor-assouad-neighbors). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so information and [divergences](https://morrison-lab.github.io/pds/entropy.html#def-divergence) are in [nats](entropy.llms.md#def-nat).
 

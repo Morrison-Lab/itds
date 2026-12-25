@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 13:08:22 (PST)
+Last modified: 2026-12-25 15:16:37 (PST)
 
 The [concentration inequalities](concentration-inequalities.llms.md) say how far one [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) can be from its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation). An [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) often uses many sample means. For example, a [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) estimator compares the average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of every parameter value. This page [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) the largest of these errors, and then uses the bound for estimators that minimize an average [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function). The number of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) enters only through its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), which is a number of [nats](entropy.llms.md#def-nat). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 
