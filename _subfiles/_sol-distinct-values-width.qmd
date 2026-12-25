@@ -1,0 +1,12 @@
+:::{#sol-distinct-values-width}
+
+By @exm-bounded-differences,
+each [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is $1$ and the sum of their [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is $100$.
+The two sides together have [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $2 \, \expf{-2 \tol^2 / 100}$.
+This [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) is $0.05$ for
+
+$$
+\tol = \sqrt{50 \lnf{40}} \approx 13.6.
+$$ {#eq-sol-distinct-values-width}
+
+:::

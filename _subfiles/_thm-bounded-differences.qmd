@@ -1,0 +1,47 @@
+<!-- check-example-placement: allow: the corollary after this theorem has the example -->
+
+:::{#thm-bounded-differences}
+#### McDiarmid's inequality: a function with bounded differences is close to its mean
+
+Let $\Rvar_1, \ldots, \Rvar_{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+and let $\genfn$ have [bounded differences](#def-bounded-differences) with [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) $\bdiff{1}, \ldots, \bdiff{\nobs}$.
+Let $\fnRvar = \genfnf{\Rvar_1, \ldots, \Rvar_{\nobs}}$.
+Let $\tol$ be a positive number.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $\fnRvar$ is at least $\tol$ above its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is small:
+
+$$
+\Prf{\fnRvar - \E{\fnRvar} \ge \tol} \le \expf{-\frac{2 \tol^2}{\sumin \bdiff{\iobs}^2}}.
+$$ {#eq-mcdiarmid}
+
+The probability that $\fnRvar - \E{\fnRvar} \le -\tol$ has the same [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound).
+
+:::
+
+::: proof
+
+Two values of $\genfn$ differ by at most $\sumin \bdiff{\iobs}$,
+so $\fnRvar$ has a finite [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+
+Let $\martingale{0} = \E{\fnRvar}$ and $\martingale{\iobs} = \condE{\fnRvar}{\Rvar_1, \ldots, \Rvar_{\iobs}}$.
+Then $\martingale{\nobs} = \fnRvar$.
+By the [law of iterated expectations given other variables](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-conditional-lie),
+this [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) is a [martingale](#def-martingale).
+
+Fix the values of $\Rvar_1, \ldots, \Rvar_{\iobs - 1}$.
+The later variables are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\Rvar_{\iobs}$,
+so $\martingale{\iobs}$ is a function of the value $\rvar$ of $\Rvar_{\iobs}$:
+
+$$
+\genfn_{\iobs}(\rvar) = \E{\genfnf{\Rvar_1, \ldots, \Rvar_{\iobs - 1}, \rvar, \Rvar_{\iobs + 1}, \ldots, \Rvar_{\nobs}}},
+$$ {#eq-mcdiarmid-one-variable}
+
+where the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is over $\Rvar_{\iobs + 1}, \ldots, \Rvar_{\nobs}$.
+A change in $\rvar$ changes $\genfn$ by at most $\bdiff{\iobs}$,
+so it changes the mean by at most $\bdiff{\iobs}$.
+So the values of $\martdiff{\iobs} = \martingale{\iobs} - \martingale{\iobs - 1}$ are in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of width $\bdiff{\iobs}$.
+Then @thm-azuma gives @eq-mcdiarmid.
+
+The function $-\genfn$ has the same [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound),
+which gives the second [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition).
+
+:::

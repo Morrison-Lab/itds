@@ -79,6 +79,7 @@ website:
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
           - concentration-inequalities.qmd
+          - bounded-differences.qmd
           - differential-privacy.qmd
           - proper-scoring-rules.qmd
           - feature-selection.qmd
