@@ -21,6 +21,9 @@ Authoritative style guides:
   under a YAML anchor, and the sidebar reuses it,
   so a page added, renamed, or moved is edited in one place.
 - `_subfiles/` --- the fragments the topic pages include (created with the first fragment)
+- `data/resources.yml`, `tools/reading_list.py` --- the sources behind the topic pages (itds#188);
+  the script writes each topic page's Read box (`_subfiles/_read-<page>.qmd`) from the YAML,
+  so edit the YAML and rerun it (`check-generated-files.yml` fails on stale output)
 - `references.qmd` --- standalone reference page; excluded from the default website
   render (`!references.qmd` in `_quarto-website.yml`), so it isn't part of the
   normal site build

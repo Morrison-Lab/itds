@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [sections 6.1--6.3]: PAC-Bayes [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) and [adaptive data analysis](pac-bayes-bounds.qmd#def-adaptive-analysis).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+:::
