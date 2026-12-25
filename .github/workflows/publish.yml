@@ -28,8 +28,12 @@ jobs:
         any::rmarkdown
         any::tibble
       tinytex: true
-      # One bare `quarto render` of every declared format, as before.
-      formats: ''
+      # Each format renders in its own job, and each PDF in its own process:
+      # one process over the whole site ran out of its 12 GB heap (itds#324).
+      # html comes first, so its copy of shared files such as sitemap.xml wins.
+      formats: 'html revealjs docx'
+      per-file-formats: pdf
+      parallel-formats: true
       timezone: America/Los_Angeles
       freeze-cache: true
       checkout-submodules: true
