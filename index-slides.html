@@ -264,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 20:13:43 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 20:34:57 (PST)</p>
 </section><section id="welcome" class="slide level2 unnumbered"><h2>Welcome</h2>
 <p>Information theory quantifies uncertainty and information: how many <a href="./entropy.html#def-bit">bits</a> a message needs, how much one <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> tells us about another, and how fast data can cross a noisy channel. Data science uses its quantities directly: <a href="https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy">cross-entropy</a> is the quantity that <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression">logistic regression</a> and neural networks minimize, <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> links the fit of a model to the data it describes, and <a href="./mutual-information.html#def-mutual-information">mutual information</a> drives the <a href="./mutual-information.html#def-information-gain">information gain</a> of decision trees.</p>
 <p>These notes gather the information theory that data science courses use. They are new.</p>
@@ -349,6 +349,8 @@
 <a href="./proper-scoring-rules.html">Proper scoring rules and calibration</a>: how to score a <a href="./proper-scoring-rules.html#def-probability-forecast">forecast</a> that is a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, and what the score shows about the forecaster’s information</li>
 <li>
 <a href="./loss-functions-and-entropy.html">Loss functions and generalized entropy</a>: how each <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">loss function</a> has an <a href="./loss-functions-and-entropy.html#def-loss-entropy">entropy</a> of its own, and how every <a href="./proper-scoring-rules.html#def-proper-scoring-rule">proper scoring rule</a> comes from a convex function</li>
+<li>
+<a href="./surrogate-losses.html">Surrogate losses for classification</a>: why minimizing a convex <a href="./surrogate-losses.html#def-margin-loss">margin loss</a>, such as the logistic loss, also brings the classification error close to its smallest possible value, and how <a href="./testing-two-distributions.html#thm-pinsker">Pinsker’s inequality</a> bounds the difference</li>
 <li>
 <a href="./feature-selection.html">Feature selection</a>: choosing <a href="https://morrison-lab.github.io/sds/model-validation.html#def-feature">features</a> by their <a href="./mutual-information.html#def-mutual-information">mutual information</a> with an outcome, and why its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> is too high</li>
 </ul></section><section id="where-to-read-about-the-planned-topics" class="slide level2 unnumbered"><h2>University courses on these topics</h2>
