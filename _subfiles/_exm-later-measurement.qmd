@@ -3,9 +3,11 @@
 
 <!-- no-figure: the example compares two pairs of numbers -->
 
-In @exm-next-measurement, let both masses have [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) mean $10$ grams.
-We weigh both objects together and get the result $\outvar$.
-By @eq-linear-posterior-mean, the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) mean of each mass is $(10 + \outvar) / 3$ grams:
+We weigh two objects twice on a balance, as in @exm-next-measurement.
+Let both masses have [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) mean $10$ grams.
+The first weighing has both objects together in the left pan,
+and its result is $\outvar$.
+By @eq-linear-posterior-mean, the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) mean of each mass is $\frac{10 + \outvar}{3}$ grams:
 
 - For $\outvar = 23$ grams, each mass has posterior mean $11$ grams.
 - For $\outvar = 17$ grams, each mass has posterior mean $9$ grams.
