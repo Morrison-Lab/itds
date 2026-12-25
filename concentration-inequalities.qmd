@@ -21,7 +21,7 @@ The [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound)
 They need a condition on the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
 such as an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) that contains all of its values.
 One section shows that the condition for the simplest of these bounds is a [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) about [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
-All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are natural,
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
 so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.qmd#def-nat).
 
 # Sub-Gaussian variables {#sec-sub-gaussian}
