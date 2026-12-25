@@ -1,0 +1,13 @@
+:::{#exr-repeated-weighing}
+#### The information from repeated weighings
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: r is the prior variance divided by the noise variance. No macro names it. -->
+
+We weigh one object $\nobs$ times on the same scale.
+The weighings follow a [linear model with a Gaussian prior](#def-bayesian-linear-model).
+The [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of its mass is $r$ times the variance of the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise).
+
+Find the [expected information gain](#def-expected-information-gain) in [bits](entropy.qmd#def-bit).
+
+:::

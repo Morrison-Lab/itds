@@ -1,0 +1,17 @@
+:::{#exm-later-measurement}
+#### Two possible results of the first weighing
+
+<!-- no-figure: the example compares two pairs of numbers -->
+
+In @exm-next-measurement, let both masses have [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) mean $10$ grams.
+We weigh both objects together and get the result $\outvar$.
+By @eq-linear-posterior-mean, the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) mean of each mass is $(10 + \outvar) / 3$ grams:
+
+- For $\outvar = 23$ grams, each mass has posterior mean $11$ grams.
+- For $\outvar = 17$ grams, each mass has posterior mean $9$ grams.
+
+The [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) in @eq-covariance-after-sum is the same for both results.
+So for both results, the best second weighing is one object against the other,
+and it gives $0.79$ [bits](entropy.qmd#def-bit).
+
+:::

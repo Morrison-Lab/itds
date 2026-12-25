@@ -1,0 +1,11 @@
+:::{#exr-pool-size}
+#### A more common infection
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: k is the number of people in the pool. No macro names it. -->
+
+In @exm-experimental-design, suppose that each person has the infection with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$ instead of $0.1$.
+
+Which number $k$ of people in the pool has the largest [expected information gain](#def-expected-information-gain)?
+
+:::
