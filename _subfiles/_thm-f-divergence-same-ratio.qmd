@@ -24,10 +24,10 @@ Let $r_j$ be the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#de
 Then
 
 $$
-a_j = \sum_{k : \statf{k} = j} p_k = \sum_{k : \statf{k} = j} r_j q_k = r_j b_j,
+a_j = \sum_{k : \statf{k} = j} p_k = \sum_{k : \statf{k} = j} r_j q_k = r_j b_j.
 $$ {#eq-f-divergence-same-ratio-output}
 
-and dividing by $b_j$ shows that $r_j$ is also the ratio of $a_j$ to $b_j$.
+So $r_j$ is also the ratio of $a_j$ to $b_j$.
 Therefore
 
 $$

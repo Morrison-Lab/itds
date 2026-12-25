@@ -3,7 +3,7 @@
 
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
-<!-- no-figure: @fig-divergence-generator shows the curves -->
+<!-- no-figure: the figure of the four generators earlier on the page shows the curves -->
 
 The generators $t \ln t$, $- \ln t$, $\powf{t - 1}{2}$, and $\tfrac{1}{2} \powf{\sqrt{t} - 1}{2}$ have positive [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative).
 So the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in @eq-divergence-generator is strict for them,

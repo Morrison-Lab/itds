@@ -4,8 +4,8 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 
-Let $p = (0.5, 0.5)$ and $q = (0.9, 0.1)$,
-and suppose that someone reports each flip wrongly with a fixed [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Someone reads each flip of the fair coin or the biased coin in @exm-f-divergence,
+and reports the wrong side with a fixed [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 @fig-f-divergence-data-processing shows how much of each [f-divergence](#def-f-divergence) is left in the reports.
 Without errors, all of it is left.
 When half of the reports are wrong, a report does not depend on the coin,
