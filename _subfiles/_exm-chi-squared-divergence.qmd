@@ -1,0 +1,23 @@
+:::{#exm-chi-squared-divergence}
+#### The chi-squared divergence of a model from a sample
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example is one short calculation -->
+
+Suppose that a coin shows heads in $60$ of $100$ flips.
+The [sample proportions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) are $p = (0.6, 0.4)$.
+The model of a fair coin is $q = (0.5, 0.5)$.
+Then
+
+$$
+\chisqdivf{p}{q} = \frac{0.1^2}{0.5} + \frac{(-0.1)^2}{0.5} = 0.04.
+$$ {#eq-exm-chi-squared-divergence}
+
+For $100$ flips, $100 \cd 0.04 = 4$,
+which is the [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) of [Pearson's chi-squared test](https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test) that the coin is fair:
+the sum, over heads and tails, of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) difference between the observed count and the mean count for a fair coin,
+divided by the second of these counts.
+Here that sum is $\powf{60 - 50}{2} / 50 + \powf{40 - 50}{2} / 50 = 4$.
+
+:::

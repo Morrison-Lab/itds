@@ -1,0 +1,12 @@
+:::{#exr-reversed-generator}
+#### A second generator from each generator
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- s and t are positive numbers that a generator takes, and lambda is a weight between 0 and 1 -->
+
+Let $\divgen$ be a [divergence generator](#def-divergence-generator),
+and let $h(t) = t \divgenf{1/t}$ for every positive number $t$.
+
+Show that $h$ is also a divergence generator.
+
+:::

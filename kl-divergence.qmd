@@ -59,6 +59,22 @@ and shows that the model a [maximum likelihood estimate](https://morrison-lab.gi
 
 {{< include ids/_subfiles/_sol-flips-for-ten-bits.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-ten-bits-for-the-biased-coin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-ten-bits-for-the-biased-coin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-best-model-of-ten-rolls.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-best-model-of-ten-rolls.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

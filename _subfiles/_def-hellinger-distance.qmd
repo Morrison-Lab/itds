@@ -1,0 +1,14 @@
+:::{#def-hellinger-distance}
+#### Hellinger distance
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+The **Hellinger distance** between $p$ and $q$ is
+
+$$
+\helldistf{p}{q} \eqdef \sqrt{\tfrac{1}{2} \sumto{k}{K} \powf{\sqrt{p_k} - \sqrt{q_k}}{2}}.
+$$ {#eq-hellinger-distance}
+
+:::
