@@ -80,6 +80,7 @@ website:
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
           - differential-privacy.qmd
+          - constrained-lower-bounds.qmd
           - proper-scoring-rules.qmd
           - feature-selection.qmd
     right:

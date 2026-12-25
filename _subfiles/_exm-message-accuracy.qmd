@@ -1,0 +1,21 @@
+:::{#exm-message-accuracy}
+#### A message that reports one of three fair coins
+
+<!-- no-figure: the example compares two numbers -->
+
+Let $\vPredvar$ be the results of three fair coins,
+and let the message be the result of the first one.
+After the message,
+the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads for the first coin is $0$ or $1$,
+and it is still $\tfrac{1}{2}$ for the other two.
+So the left side of @eq-message-accuracy is
+
+$$
+\powf{\tfrac{1}{2}}{2} + 0 + 0 = 0.25.
+$$ {#eq-exm-message-accuracy}
+
+The message has one [bit](entropy.qmd#def-bit) of [information](mutual-information.qmd#def-mutual-information),
+which is $\lnf{2}$ [nats](entropy.qmd#def-nat).
+So the right side is $\lnf{2} / 2 \approx 0.35$.
+
+:::

@@ -1,0 +1,23 @@
+:::{#exm-message-study}
+#### Three ways to send a message about twenty symptoms
+
+<!-- no-figure: the example lists three rules -->
+
+A survey asks each person about $20$ symptoms,
+and $\param_{\compidx}$ is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of people with symptom $\compidx$.
+We suppose that the symptoms are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+
+- *The full reply.*
+  The message is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of all $20$ replies.
+- *A split questionnaire.*
+  Each person is asked about only $4$ of the symptoms,
+  so the message has $4$ [bits](entropy.qmd#def-bit).
+- *A private reply.*
+  Each person is asked about one symptom,
+  and replies by [randomized response](differential-privacy.qmd#def-randomized-response).
+
+All three are [message studies](#def-message-study).
+The second one has a short message,
+and the third one hides the true reply of the person.
+
+:::

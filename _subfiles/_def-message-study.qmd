@@ -1,0 +1,17 @@
+:::{#def-message-study}
+#### Study in which each person sends one message
+
+<!-- def-lhs-ok: the kind of study has a name and no symbol -->
+
+Each of $\nobs$ people has $\ncomp$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) yes-or-no values.
+Entry $\compidx$ of the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vPredvar_{\iobs}$ is $1$ for yes and $0$ for no,
+and $\Prf{\Predvar_{\iobs \compidx} = 1} = \param_{\compidx}$ is the same for every person.
+In a **message study**,
+the investigator does not see the vectors.
+Person $\iobs$ puts $\vPredvar_{\iobs}$ into a [channel](channel-capacity.qmd#def-channel) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) outputs, and sends the output $\Msg_{\iobs}$.
+The vectors of different people are independent,
+and the people do not see each other's messages,
+so the messages are independent too.
+An [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of $\param = (\param_1, \ldots, \param_{\ncomp})$ uses only the $\nobs$ messages.
+
+:::

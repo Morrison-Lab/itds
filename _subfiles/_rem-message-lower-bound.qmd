@@ -1,0 +1,17 @@
+:::{#rem-message-lower-bound}
+#### The square of the number of entries
+
+<!-- no-figure: the remark compares two formulas -->
+
+When every person sends the full [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
+the observed [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) have [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) $\ncomp / (4 \nobs)$.
+That error grows in proportion to the number of entries.
+With enough people, the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in @eq-message-lower-bound is its first number,
+which grows with the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the number of entries,
+because a message has a limited amount of [information](mutual-information.qmd#def-mutual-information)
+and the $\ncomp$ entries divide it among them.
+
+The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) does not depend on how the people choose their messages.
+A clever summary of all the replies cannot do better than the bound.
+
+:::

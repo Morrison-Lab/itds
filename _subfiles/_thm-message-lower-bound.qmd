@@ -1,0 +1,60 @@
+:::{#thm-message-lower-bound}
+#### Messages with little information give a large error
+
+Take a [message study](#def-message-study) with $\nobs$ people and $\ncomp$ entries,
+where $\param$ can be any [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $\ncomp$ [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Let $\infobudget$ be a positive number.
+Suppose that for every $\param$ and every person, the message $\Msg_{\iobs}$ has at most $\infobudget$ [nats](entropy.qmd#def-nat) of [mutual information](mutual-information.qmd#def-mutual-information) with $\vPredvar_{\iobs}$.
+Then the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ is at least the smaller of two numbers:
+
+$$
+\maxMSE{\eparam} \ge \min\paren{\frac{9 \ncomp^2}{4096 \, \nobs \infobudget}, \; \frac{\ncomp}{256}}.
+$$ {#eq-message-lower-bound}
+
+:::
+
+::: proof
+
+*The construction.*
+We use a [hypercube family](assouad-method.qmd#def-hypercube-family) with one entry of $\param$ in each block.
+The two values of each entry are $\tfrac{1}{2}$ and $\tfrac{1}{2} + \change$, where
+
+$$
+\change^2 = \min\paren{\frac{9 \ncomp}{256 \, \nobs \infobudget}, \; \frac{1}{16}}.
+$$ {#eq-message-separation}
+
+The separation $\change$ is at most $\tfrac{1}{4}$,
+so every [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\param_{\compidx}$ in the [family](assouad-method.qmd#def-hypercube-family) is between $\tfrac{1}{2}$ and $\tfrac{3}{4}$.
+Therefore $\param_{\compidx} (1 - \param_{\compidx})$ is at least $\tfrac{3}{16}$.
+
+*The average [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence).*
+Fix a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) $\bitlist$.
+The messages are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so the divergence between the [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of all the messages for $\flipbit{\bitlist}{\compidx}$ and for $\bitlist$ is the sum of the divergences for the $\nobs$ people.
+We add over the $\ncomp$ entries,
+and use the two [lemmas](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-lemma) for each person:
+
+$$
+\ba
+\sumto{\compidx}{\ncomp} \kldivf{\truepmf_{\flipbit{\bitlist}{\compidx}}}{\truepmf_{\bitlist}}
+&\le \paren{\tfrac{16}{3}}^2 \change^2 \sumto{\iobs}{\nobs} \sumto{\compidx}{\ncomp} \E{\powf{\Prf{\Predvar_{\iobs \compidx} = 1 \given \Msg_{\iobs}} - \param_{\compidx}}{2}} \\
+&\le \tfrac{256}{9} \change^2 \cd \nobs \cd \tfrac{1}{2} \infobudget \\
+&\le \tfrac{1}{2} \ncomp.
+\ea
+$$ {#eq-message-divergence}
+
+The first step is @lem-one-component-divergence,
+the second step is @lem-message-accuracy,
+and the last step is @eq-message-separation.
+So the average divergence over the lists and the entries is at most $\tfrac{1}{2}$ [nat](entropy.qmd#def-nat).
+
+*The error.*
+The [corollary for lists that differ in one entry](assouad-method.qmd#cor-assouad-neighbors) says that the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) is at least
+
+$$
+\frac{\ncomp \change^2}{8} \paren{1 - \sqrt{\frac{1}{4}}} = \frac{\ncomp \change^2}{16}.
+$$ {#eq-message-error}
+
+The two numbers in @eq-message-separation give the two numbers in @eq-message-lower-bound.
+
+:::
