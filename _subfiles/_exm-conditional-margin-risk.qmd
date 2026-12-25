@@ -1,0 +1,69 @@
+:::{#exm-conditional-margin-risk}
+#### Conditional risks for a label with probability 0.7
+
+Let the [label](https://morrison-lab.github.io/sds/classification.html#def-class) be $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\prob = 0.7$.
+@fig-conditional-margin-risk draws the [conditional margin risk](#def-conditional-margin-risk) for the four [margin losses](#def-margin-loss) of @exm-margin-losses.
+Each curve is lowest at a positive [prediction](#def-real-valued-prediction),
+so the best prediction [guesses](fano-inequality.qmd#def-guess) the more probable label.
+
+::: {#fig-conditional-margin-risk fig-alt="Four convex curves against the prediction from -2 to 2, each with a dot at its lowest place.
+All dots are at positive [predictions](#def-real-valued-prediction).
+The logistic dot is at 0.85, the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) dot at 0.42, the hinge dot at 1, and the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) dot at 0.4.
+A dotted vertical line marks the prediction 0."}
+
+```{r}
+#| label: conditional-margin-risk
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# mean margin loss of each prediction when the label 1 has probability 0.7
+prediction <- seq(-2, 2, length.out = 401)
+margin_loss <- list(
+  logistic = function(margin) log1p(exp(-margin)),
+  exponential = function(margin) exp(-margin),
+  hinge = function(margin) pmax(0, 1 - margin),
+  squared = function(margin) (1 - margin)^2 / 2
+)
+cond_risk <- vapply(
+  margin_loss,
+  function(loss) 0.7 * loss(prediction) + 0.3 * loss(-prediction),
+  numeric(length(prediction))
+)
+lowest <- apply(cond_risk, 2, which.min)
+line_colors <- c("#D55E00", "#0072B2", "#009E73", "#CC79A7")
+line_types <- c(1, 2, 4, 5)
+old_par <- par(mar = c(4, 4, 2.5, 1), las = 1)
+matplot(
+  x = prediction,
+  y = cond_risk,
+  type = "l",
+  lty = line_types,
+  lwd = 2,
+  col = line_colors,
+  ylim = c(0.3, 2.5),
+  xlab = "Prediction",
+  ylab = "Conditional margin risk"
+)
+abline(v = 0, lty = 3)
+points(prediction[lowest], cond_risk[cbind(lowest, 1:4)], pch = 19, col = line_colors)
+legend(
+  "top",
+  legend = names(margin_loss),
+  col = line_colors,
+  lty = line_types,
+  lwd = 2,
+  horiz = TRUE,
+  bty = "n",
+  inset = c(0, -0.14),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+The [conditional margin risks](#def-conditional-margin-risk) of four [margin losses](#def-margin-loss) for a [label](https://morrison-lab.github.io/sds/classification.html#def-class) that is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.7$.
+Each dot marks the least [risk](#def-margin-risk) under one [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function).
+
+:::
+
+:::

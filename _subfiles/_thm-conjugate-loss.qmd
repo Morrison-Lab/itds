@@ -1,0 +1,54 @@
+:::{#thm-conjugate-loss}
+#### The convex conjugate turns an entropy into a convex loss
+
+Let $\negentropy$ be [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) on $\sb{0, 1}$ and [differentiable on](https://morrison-lab.github.io/mds/calculus-integration.html#def-differentiable-on) $\paren{0, 1}$.
+For a [real-valued prediction](#def-real-valued-prediction) $\rawpred$ of the [label](https://morrison-lab.github.io/sds/classification.html#def-class) $\outvar$, consider the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function)
+
+$$
+\lossf{\rawpred, \outvar} = \convconjf{\negentropy}{\rawpred} - \rawpred \indicp{\outvar = 1}.
+$$ {#eq-conjugate-loss}
+
+This loss is a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) of $\rawpred$.
+When the label $\Outvar$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\prob \in \paren{0, 1}$, its least [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $-\negentropyf{\prob}$:
+
+$$
+\inf_{\rawpred} \E{\lossf{\rawpred, \Outvar}} = -\negentropyf{\prob}.
+$$ {#eq-conjugate-loss-entropy}
+
+:::
+
+::: proof
+
+For each number $r$ in $\sb{0, 1}$, the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) $\rawpred r - \negentropyf{r}$ is a straight line in $\rawpred$.
+The [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) of straight lines is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on),
+and subtracting $\rawpred \indicp{\outvar = 1}$ keeps it convex.
+
+The [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) is $\convconjf{\negentropy}{\rawpred} - \rawpred \prob$.
+The number $\prob$ is one of the choices in the supremum,
+so
+
+$$
+\convconjf{\negentropy}{\rawpred} - \rawpred \prob \ge \rawpred \prob - \negentropyf{\prob} - \rawpred \prob = -\negentropyf{\prob}.
+$$ {#eq-conjugate-loss-lower}
+
+It remains to find a [prediction](#def-real-valued-prediction) that gives equality.
+Take $\rawpred = \negentropy'\paren{\prob}$.
+<!-- no-figure: @fig-bregman-divergence on the page before draws a tangent line of this function -->
+
+A [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [is never below its tangent line](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-first-order),
+so every $r$ in $\sb{0, 1}$ has
+
+$$
+\negentropyf{r} \ge \negentropyf{\prob} + \rawpred \paren{r - \prob}.
+$$ {#eq-conjugate-loss-tangent}
+
+Rearranged, it is
+
+$$
+\rawpred r - \negentropyf{r} \le \rawpred \prob - \negentropyf{\prob}.
+$$ {#eq-conjugate-loss-maximizer}
+
+So $r = \prob$ attains the supremum.
+The two sides of @eq-conjugate-loss-lower are then equal.
+
+:::

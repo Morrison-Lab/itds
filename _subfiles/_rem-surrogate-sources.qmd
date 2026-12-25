@@ -1,0 +1,11 @@
+:::{#rem-surrogate-sources}
+#### Sources, and what this page leaves out
+
+@bartlett2006convexity proved @thm-convex-calibrated and @thm-surrogate-bound.
+Their versions allow [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) with any [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
+and they use the largest [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) below the [cost of the wrong sign](#def-wrong-sign-cost).
+They also show that a [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [margin loss](#def-margin-loss) without a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $0$ is never [classification-calibrated](#def-classification-calibrated).
+Sections 16.1 and 14.3 of @duchi2026information follow the same path,
+and section 16.2 treats more than two [labels](https://morrison-lab.github.io/sds/classification.html#def-class).
+
+:::

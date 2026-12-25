@@ -1,0 +1,17 @@
+:::{#exm-conjugate-loss}
+#### The logistic loss is the logarithmic score of a logistic forecast
+
+<!-- no-figure: the example is a short calculation -->
+
+Let $\negentropy$ be minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), as in @exm-convex-conjugate.
+The [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of @thm-conjugate-loss is
+
+- $\lnf{1 + \e{\rawpred}} - \rawpred = \lnf{1 + \e{-\rawpred}}$ for the [label](https://morrison-lab.github.io/sds/classification.html#def-class) $1$,
+- $\lnf{1 + \e{\rawpred}}$ for the label $-1$.
+
+Both are the logistic [margin loss](#def-margin-loss) $\lnf{1 + \e{-\outvar \rawpred}}$.
+It is also the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score) of a [forecast](proper-scoring-rules.qmd#def-probability-forecast) that gives the label $1$ the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\e{\rawpred} / \paren{1 + \e{\rawpred}}$.
+[Logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) makes such forecasts.
+By @thm-conjugate-loss, the least [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) logistic loss is the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the label.
+
+:::

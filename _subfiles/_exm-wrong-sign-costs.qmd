@@ -1,0 +1,71 @@
+:::{#exm-wrong-sign-costs}
+#### Four costs of the wrong sign
+
+The [costs of the wrong sign](#def-wrong-sign-cost) under the [margin losses](#def-margin-loss) of @exm-margin-losses are
+
+- $\probgap$ for the [hinge loss](#exm-margin-losses),
+- $1 - \sqrt{1 - \probgap^2}$ for the [exponential loss](#exm-margin-losses),
+- $\probgap^2 / 2$ for the [squared loss](#exm-margin-losses),
+- the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in @eq-logistic-excess-error-cost for the logistic loss.
+
+@fig-wrong-sign-costs draws them [@duchi2026information, table 16.1].
+The cost under the [hinge loss](#exm-margin-losses) is a straight line,
+so @eq-exm-surrogate-bound has no [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root).
+The other three costs are close to $\probgap^2 / 2$ for small $\probgap$.
+
+::: {#fig-wrong-sign-costs fig-alt="Four increasing curves on the interval from 0 to 1, all starting at 0.
+One, for the hinge [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), is a straight line to height 1.
+The [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) curve starts level and ends steeply at height 1.
+The logistic curve ends at 0.69 and the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) curve ends at 0.5.
+The last three curves nearly coincide up to 0.4."}
+
+```{r}
+#| label: wrong-sign-costs
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# cost of the wrong sign against the gap between the two label probabilities
+prob_gap <- seq(0, 1, length.out = 501)
+surprisal_part <- function(prob) ifelse(prob == 0, 0, -prob * log(prob))
+label_entropy <-
+  surprisal_part((1 + prob_gap) / 2) + surprisal_part((1 - prob_gap) / 2)
+costs <- cbind(
+  logistic = log(2) - label_entropy,
+  exponential = 1 - sqrt(1 - prob_gap^2),
+  hinge = prob_gap,
+  squared = prob_gap^2 / 2
+)
+line_colors <- c("#D55E00", "#0072B2", "#009E73", "#CC79A7")
+line_types <- c(1, 2, 4, 5)
+old_par <- par(mar = c(4, 4, 2.5, 1), las = 1)
+matplot(
+  x = prob_gap,
+  y = costs,
+  type = "l",
+  lty = line_types,
+  lwd = 2,
+  col = line_colors,
+  xlab = "Gap between the two label probabilities",
+  ylab = "Cost of the wrong sign"
+)
+legend(
+  "top",
+  legend = colnames(costs),
+  col = line_colors,
+  lty = line_types,
+  lwd = 2,
+  horiz = TRUE,
+  bty = "n",
+  inset = c(0, -0.14),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+The [cost of the wrong sign](#def-wrong-sign-cost) under four [margin losses](#def-margin-loss).
+The horizontal axis is $\probgap$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the more probable [label](https://morrison-lab.github.io/sds/classification.html#def-class) minus that of the other.
+
+:::
+
+:::

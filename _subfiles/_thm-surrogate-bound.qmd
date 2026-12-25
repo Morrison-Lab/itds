@@ -1,0 +1,54 @@
+:::{#thm-surrogate-bound}
+#### The excess margin risk is at least a convex function of the excess error
+
+Let the [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) $\Predvar$ have [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+and let $\leastmarginrisk$ be the [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of the [margin risk](#def-margin-risk) $\marginriskf{\predfn}$ over all [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\predfn$.
+Let $\comparefn$ be a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) on $\sb{0, 1}$ with $\comparefnf{0} = 0$ that is never above the [cost of the wrong sign](#def-wrong-sign-cost).
+Define $\popriskf{\predfn}$ and $\leastrisk$ as in @lem-excess-error.
+The excess margin risk is at least $\comparefn$ of the excess error:
+
+$$
+\comparefnf{\popriskf{\predfn} - \leastrisk} \le \marginriskf{\predfn} - \leastmarginrisk.
+$$ {#eq-surrogate-bound}
+
+:::
+
+::: proof
+
+Use the notation of @lem-excess-error, and let $\probgap\paren{\predvar} = \abs{2 \prob\paren{\predvar} - 1}$.
+[Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) gives
+
+$$
+\comparefnf{\popriskf{\predfn} - \leastrisk} = \comparefnf{\E{\probgap\paren{\Predvar} B}} \le \E{\comparefnf{\probgap\paren{\Predvar} B}}.
+$$ {#eq-surrogate-bound-jensen}
+
+Fix the [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) $\predvar$, and let $\rawpred = \predfnf{\predvar}$ and $\prob = \prob\paren{\predvar}$.
+The next step is to show
+
+$$
+\comparefnf{\probgap\paren{\predvar} B} \le \condmarginriskf{\rawpred}{\prob} - \inf_{r} \condmarginriskf{r}{\prob}.
+$$ {#eq-surrogate-bound-pointwise}
+
+The right side is never negative,
+so @eq-surrogate-bound-pointwise is true when the left side is $\comparefnf{0} = 0$.
+In the remaining case, the two [guesses](fano-inequality.qmd#def-guess) differ, and the two [labels](https://morrison-lab.github.io/sds/classification.html#def-class) do not have equal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+
+- If $\prob > \frac{1}{2}$, the best guess is $1$,
+  so the [prediction](#def-real-valued-prediction) $\rawpred$ is negative.
+  Here $\prob = \paren{1 + \probgap\paren{\predvar}} / 2$,
+  so the right side is at least $\signcostf{\probgap\paren{\predvar}}$ by @def-wrong-sign-cost.
+- If $\prob < \frac{1}{2}$, the best guess is $-1$,
+  so the prediction $\rawpred$ is not negative.
+  Exchanging the two labels changes neither term on the right side,
+  because $\condmarginriskf{\rawpred}{\prob} = \condmarginriskf{-\rawpred}{1 - \prob}$.
+  Here $1 - \prob = \paren{1 + \probgap\paren{\predvar}} / 2$,
+  so the first case applies to $-\rawpred$ and $1 - \prob$.
+
+Either way, the right side is at least $\comparefnf{\probgap\paren{\predvar}}$, which proves @eq-surrogate-bound-pointwise.
+
+Now take the [average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of @eq-surrogate-bound-pointwise over $\Predvar$.
+The average of the first term on the right is $\marginriskf{\predfn}$.
+A function can use a different prediction for each value of the features,
+so the average of the second term is $\leastmarginrisk$.
+
+:::

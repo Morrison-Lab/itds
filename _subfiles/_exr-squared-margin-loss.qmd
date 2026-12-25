@@ -1,0 +1,8 @@
+:::{#exr-squared-margin-loss}
+#### The cost of the wrong sign under the squared loss
+
+Let $\marginlossf{\marginval} = \frac{1}{2} \powf{1 - \marginval}{2}$.
+
+Show that this [margin loss](#def-margin-loss) is half the [squared error](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-squared-error) of the [prediction](#def-real-valued-prediction), and find its [cost of the wrong sign](#def-wrong-sign-cost).
+
+:::

@@ -1,0 +1,30 @@
+:::{#lem-excess-error}
+#### The excess error is an average over the guesses that differ from the best guess
+
+Let the [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) $\Predvar$ have [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+and let $\prob\paren{\predvar} = \condPr{\Outvar = 1}{\Predvar = \predvar}$ be the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of the [label](https://morrison-lab.github.io/sds/classification.html#def-class) $1$.
+Let the best [guess](fano-inequality.qmd#def-guess) for the features $\predvar$ be $1$
+if this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is at least one half,
+and $-1$ otherwise.
+Let $\popriskf{\predfn}$ be the probability that the guess $\classrulef{\predfnf{\Predvar}}$ is wrong,
+and let $\leastrisk$ be the probability that the best guess is wrong.
+Let $B$ be the [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator) that the two guesses differ.
+Then the extra errors come only from the features
+where the guesses differ:
+
+$$
+\popriskf{\predfn} - \leastrisk = \E{\abs{2 \prob\paren{\Predvar} - 1} B}.
+$$ {#eq-excess-error}
+
+:::
+
+::: proof
+
+Fix the [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) $\predvar$.
+A [guess](fano-inequality.qmd#def-guess) of $1$ is wrong with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \prob\paren{\predvar}$,
+and a guess of $-1$ is wrong with probability $\prob\paren{\predvar}$.
+If the two [guesses](fano-inequality.qmd#def-guess) agree, their probabilities of an error are equal.
+If they differ, the probabilities differ by $\abs{2 \prob\paren{\predvar} - 1}$, and the best guess has the smaller one.
+The [average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) over $\Predvar$ gives @eq-excess-error.
+
+:::

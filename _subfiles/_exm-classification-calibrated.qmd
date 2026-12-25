@@ -1,0 +1,14 @@
+:::{#exm-classification-calibrated}
+#### Moving the corner of the hinge changes the answer
+
+<!-- no-figure: the example is a short calculation -->
+
+The hinge [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is [classification-calibrated](#def-classification-calibrated),
+because its [cost of the wrong sign](#def-wrong-sign-cost) is $\probgap$ by @exm-wrong-sign-cost.
+
+Move its corner from $1$ to $0$, to get $\marginlossf{\marginval} = \maxf{0, -\marginval}$.
+Now the [prediction](#def-real-valued-prediction) $\rawpred = 0$ has the [conditional margin risk](#def-conditional-margin-risk) $0$ for every [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+so the cost of the wrong sign is always $0$.
+This loss is not classification-calibrated.
+
+:::

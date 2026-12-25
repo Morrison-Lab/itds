@@ -1,0 +1,17 @@
+:::{#def-margin}
+#### Margin
+
+<!-- no-graph: the definition is a product of two numbers -->
+
+The **margin** of a [real-valued prediction](#def-real-valued-prediction) $\rawpred$ for the [label](https://morrison-lab.github.io/sds/classification.html#def-class) $\outvar$ is the product
+
+$$
+\marginval \eqdef \outvar \rawpred.
+$$ {#eq-margin}
+
+The [guess](fano-inequality.qmd#def-guess) is correct when the margin is positive,
+and it is wrong when the margin is negative.
+
+<!-- no-figure: a figure of the margin of a line does not apply to one number -->
+
+:::

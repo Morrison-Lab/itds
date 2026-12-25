@@ -1,0 +1,16 @@
+:::{#exm-surrogate-bound}
+#### The hinge loss bounds the excess error directly
+
+<!-- no-figure: the example is a short calculation -->
+
+Under the hinge [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), the [cost of the wrong sign](#def-wrong-sign-cost) is $\probgap$ by @exm-wrong-sign-cost.
+It is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) and is $0$ at $0$,
+so @thm-surrogate-bound applies with $\comparefnf{\probgap} = \probgap$:
+
+$$
+\popriskf{\predfn} - \leastrisk \le \marginriskf{\predfn} - \leastmarginrisk.
+$$ {#eq-exm-surrogate-bound}
+
+The excess error is at most the excess hinge [risk](#def-margin-risk).
+
+:::

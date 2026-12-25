@@ -1,0 +1,19 @@
+:::{#sol-exponential-loss-prediction}
+
+The [conditional margin risk](#def-conditional-margin-risk) is $\prob \e{-\rawpred} + \paren{1 - \prob} \e{\rawpred}$, which is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) in $\rawpred$.
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $0$
+when $\e{2 \rawpred} = \prob / \paren{1 - \prob}$,
+so the best [prediction](#def-real-valued-prediction) is half the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds):
+
+$$
+\rawpred = \frac{1}{2} \lnf{\frac{\prob}{1 - \prob}}.
+$$ {#eq-exponential-loss-prediction}
+
+At this prediction, both terms are $\sqrt{\prob \paren{1 - \prob}}$.
+The least [risk](#def-margin-risk) is their sum:
+
+$$
+\inf_{\rawpred} \condmarginriskf{\rawpred}{\prob} = 2 \sqrt{\prob \paren{1 - \prob}}.
+$$ {#eq-exponential-loss-least}
+
+:::

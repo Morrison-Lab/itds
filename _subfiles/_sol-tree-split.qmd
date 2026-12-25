@@ -6,7 +6,7 @@ For the [zero-one score](#def-zero-one-score), split A leaves $100 + 100$ wrong 
 and split B leaves $200 + 0$.
 Both splits have the [information](#def-loss-information) $0.5 - 200 / 800 = 0.25$.
 
-For the [Brier score](proper-scoring-rules.qmd#def-brier-score), a branch with the label [fractions](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) $\prob$ and $1 - \prob$ has the entropy $2 \prob \paren{1 - \prob}$:
+For the [Brier score](proper-scoring-rules.qmd#def-brier-score), a branch with the [label](https://morrison-lab.github.io/sds/classification.html#def-class) [fractions](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) $\prob$ and $1 - \prob$ has the entropy $2 \prob \paren{1 - \prob}$:
 
 - In split A, both branches have the entropy $2 \cdot 0.25 \cdot 0.75 = 0.375$,
   so the information is $0.5 - 0.375 = 0.125$.

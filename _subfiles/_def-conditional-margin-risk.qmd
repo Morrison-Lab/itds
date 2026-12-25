@@ -1,0 +1,11 @@
+:::{#def-conditional-margin-risk}
+#### Conditional margin risk
+
+Let the [label](https://morrison-lab.github.io/sds/classification.html#def-class) be $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\prob$ and $-1$ with probability $1 - \prob$.
+The **conditional margin risk** of a [real-valued prediction](#def-real-valued-prediction) $\rawpred$ is its [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [margin loss](#def-margin-loss):
+
+$$
+\condmarginriskf{\rawpred}{\prob} \eqdef \prob \marginlossf{\rawpred} + \paren{1 - \prob} \marginlossf{-\rawpred}.
+$$ {#eq-conditional-margin-risk}
+
+:::

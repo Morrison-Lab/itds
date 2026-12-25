@@ -1,0 +1,68 @@
+:::{#exm-margin-losses}
+#### Four convex margin losses
+
+Four [margin losses](#def-margin-loss) are common [@duchi2026information, example 16.1.1]:
+
+- the logistic [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) $\marginlossf{\marginval} = \lnf{1 + \e{-\marginval}}$,
+- the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) loss $\marginlossf{\marginval} = \e{-\marginval}$,
+- the hinge loss $\marginlossf{\marginval} = \maxf{0, 1 - \marginval}$,
+- the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) loss $\marginlossf{\marginval} = \frac{1}{2} \powf{1 - \marginval}{2}$.
+
+@fig-margin-losses draws them against the [margin](#def-margin).
+The number of wrong [guesses](fano-inequality.qmd#def-guess) is a step, which is not [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on),
+so it is hard to minimize.
+The four losses are convex.
+
+::: {#fig-margin-losses fig-alt="Five curves against the margin from -2 to 3.
+A gray step is 1 for negative [margins](#def-margin) and 0 for positive margins.
+The logistic curve falls smoothly from 2.1 toward 0.
+The [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) curve falls steeply, crosses height 1 at margin 0, and approaches 0.
+The hinge is a straight line that falls from 3 to 0 at margin 1 and then stays at 0.
+The [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) that is 0 at margin 1 and rises again after it."}
+
+```{r}
+#| label: margin-losses
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# four convex margin losses, and the count of wrong guesses
+margin <- seq(-2, 3, length.out = 501)
+losses <- cbind(
+  log1p(exp(-margin)),
+  exp(-margin),
+  pmax(0, 1 - margin),
+  (1 - margin)^2 / 2
+)
+loss_names <- c("logistic", "exponential", "hinge", "squared")
+line_colors <- c("#D55E00", "#0072B2", "#009E73", "#CC79A7")
+line_types <- c(1, 2, 4, 5)
+old_par <- par(mar = c(4, 4, 2.5, 1), las = 1)
+matplot(
+  x = margin,
+  y = losses,
+  type = "l",
+  lty = line_types,
+  lwd = 2,
+  col = line_colors,
+  ylim = c(0, 3.5),
+  xlab = "Margin",
+  ylab = "Loss"
+)
+segments(x0 = c(-2, 0), y0 = c(1, 0), x1 = c(0, 3), lwd = 3, col = "gray50")
+legend(
+  "topright",
+  legend = c(loss_names, "wrong guess"),
+  col = c(line_colors, "gray50"),
+  lty = c(line_types, 1),
+  lwd = c(2, 2, 2, 2, 3),
+  bty = "n"
+)
+par(old_par)
+```
+
+The four [margin losses](#def-margin-loss) of @exm-margin-losses, and the number of wrong [guesses](fano-inequality.qmd#def-guess), against the [margin](#def-margin).
+
+:::
+
+:::
