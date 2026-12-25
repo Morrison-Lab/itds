@@ -7,6 +7,5 @@ Let $\truepmf$ and $\altpmf$ be [mass functions](https://morrison-lab.github.io/
 where $\altpmf$ gives both replies a positive probability.
 
 Show that the [channel](channel-capacity.qmd#def-channel) multiplies the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) by exactly $0.8$.
-What does this equality say about @thm-kl-contraction?
 
 :::
