@@ -126,6 +126,10 @@
      "title": "Fisher information and the Van Trees inequality"
     },
     {
+     "page": "experimental-design",
+     "title": "Designing informative experiments"
+    },
+    {
      "page": "maximum-entropy",
      "title": "Maximum entropy and exponential families"
     },
@@ -1412,6 +1416,126 @@
    "title": "Singleton bound",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "ids/experimental-design#cor-wide-prior-d-optimal",
+   "site": "ids",
+   "page": "experimental-design",
+   "div": "cor-wide-prior-d-optimal",
+   "kind": "cor",
+   "title": "With a wide enough prior, every most informative design is D-optimal",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/experimental-design#def-bayesian-linear-model",
+   "site": "ids",
+   "page": "experimental-design",
+   "div": "def-bayesian-linear-model",
+   "kind": "def",
+   "title": "Linear model with a Gaussian prior",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/experimental-design#def-d-optimal-design",
+   "site": "ids",
+   "page": "experimental-design",
+   "div": "def-d-optimal-design",
+   "kind": "def",
+   "title": "D-optimal design",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/experimental-design#def-expected-information-gain",
+   "site": "ids",
+   "page": "experimental-design",
+   "div": "def-expected-information-gain",
+   "kind": "def",
+   "title": "Expected information gain",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/experimental-design#def-experimental-design",
+   "site": "ids",
+   "page": "experimental-design",
+   "div": "def-experimental-design",
+   "kind": "def",
+   "title": "Experimental design",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/experimental-design#lem-linear-posterior-covariance",
+   "site": "ids",
+   "page": "experimental-design",
+   "div": "lem-linear-posterior-covariance",
+   "kind": "lem",
+   "title": "The posterior covariance matrix does not depend on the data",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/experimental-design#prp-d-optimal-least-squares",
+   "site": "ids",
+   "page": "experimental-design",
+   "div": "prp-d-optimal-least-squares",
+   "kind": "prp",
+   "title": "A D-optimal design minimizes the determinant of the covariance matrix of the least squares estimate",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/experimental-design#prp-next-measurement",
+   "site": "ids",
+   "page": "experimental-design",
+   "div": "prp-next-measurement",
+   "kind": "prp",
+   "title": "In a linear model with a Gaussian prior, earlier results do not change the information gain of the next measurement",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "ids/experimental-design#thm-expected-information-gain",
+   "site": "ids",
+   "page": "experimental-design",
+   "div": "thm-expected-information-gain",
+   "kind": "thm",
+   "title": "The expected information gain is the mutual information between the parameter and the data",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/experimental-design#thm-linear-information-gain",
+   "site": "ids",
+   "page": "experimental-design",
+   "div": "thm-linear-information-gain",
+   "kind": "thm",
+   "title": "In a linear model with a Gaussian prior, the expected information gain is half the logarithm of a ratio of determinants",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/experimental-design#thm-next-measurement",
+   "site": "ids",
+   "page": "experimental-design",
+   "div": "thm-next-measurement",
+   "kind": "thm",
+   "title": "The next measurement gives more information when its result is more uncertain",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "ids/experimental-design#thm-wide-prior-gain-difference",
+   "site": "ids",
+   "page": "experimental-design",
+   "div": "thm-wide-prior-gain-difference",
+   "kind": "thm",
+   "title": "As the prior becomes wider, the difference between two expected information gains tends to half the logarithm of a ratio of determinants",
+   "external": false,
+   "position": 8
   },
   {
    "id": "ids/f-divergences#def-channel-output-mass-function",
@@ -3804,6 +3928,86 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension"
   },
   {
+   "id": "lads/linear-algebra-cholesky#thm-pd-invertible",
+   "site": "lads",
+   "page": "linear-algebra-cholesky",
+   "div": "thm-pd-invertible",
+   "kind": "thm",
+   "title": "pd invertible",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-pd-invertible"
+  },
+  {
+   "id": "lads/linear-algebra-decompositions#def-eigenvalue",
+   "site": "lads",
+   "page": "linear-algebra-decompositions",
+   "div": "def-eigenvalue",
+   "kind": "def",
+   "title": "eigenvalue",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue"
+  },
+  {
+   "id": "lads/linear-algebra-decompositions#def-eigenvector",
+   "site": "lads",
+   "page": "linear-algebra-decompositions",
+   "div": "def-eigenvector",
+   "kind": "def",
+   "title": "eigenvector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#def-positive-definite",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-positive-definite",
+   "kind": "def",
+   "title": "positive definite",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#thm-gram-properties",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "thm-gram-properties",
+   "kind": "thm",
+   "title": "gram properties",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-gram-properties"
+  },
+  {
+   "id": "lads/linear-algebra-determinants#def-determinant",
+   "site": "lads",
+   "page": "linear-algebra-determinants",
+   "div": "def-determinant",
+   "kind": "def",
+   "title": "determinant",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant"
+  },
+  {
+   "id": "lads/linear-algebra-determinants#thm-det-product",
+   "site": "lads",
+   "page": "linear-algebra-determinants",
+   "div": "thm-det-product",
+   "kind": "thm",
+   "title": "det product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-product"
+  },
+  {
+   "id": "lads/linear-algebra-diagonalization#thm-diagonalizable",
+   "site": "lads",
+   "page": "linear-algebra-diagonalization",
+   "div": "thm-diagonalizable",
+   "kind": "thm",
+   "title": "diagonalizable",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html#thm-diagonalizable"
+  },
+  {
    "id": "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
    "site": "lads",
    "page": "linear-algebra-inner-products",
@@ -3844,6 +4048,26 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
   },
   {
+   "id": "lads/linear-algebra-matrices#def-matrix-column",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-column",
+   "kind": "def",
+   "title": "matrix column",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-row",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-row",
+   "kind": "def",
+   "title": "matrix row",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row"
+  },
+  {
    "id": "lads/linear-algebra-orthogonality#def-euclidean-distance",
    "site": "lads",
    "page": "linear-algebra-orthogonality",
@@ -3852,6 +4076,26 @@
    "title": "euclidean distance",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance"
+  },
+  {
+   "id": "lads/linear-algebra-quadratic-forms#def-quadratic-form",
+   "site": "lads",
+   "page": "linear-algebra-quadratic-forms",
+   "div": "def-quadratic-form",
+   "kind": "def",
+   "title": "quadratic form",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form"
+  },
+  {
+   "id": "lads/linear-algebra-subspaces#def-linearly-independent",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-linearly-independent",
+   "kind": "def",
+   "title": "linearly independent",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent"
   },
   {
    "id": "lads/linear-algebra-subspaces#def-rank",
@@ -3872,6 +4116,26 @@
    "title": "subspace",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-subspace"
+  },
+  {
+   "id": "lads/linear-algebra-trace#def-trace",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "def-trace",
+   "kind": "def",
+   "title": "trace",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace"
+  },
+  {
+   "id": "lads/linear-algebra-trace#thm-trace-cyclic",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "thm-trace-cyclic",
+   "kind": "thm",
+   "title": "trace cyclic",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-trace.html#thm-trace-cyclic"
   },
   {
    "id": "lads/linear-algebra-vectors#def-column-vector",
@@ -4714,6 +4978,26 @@
    "url": "https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf"
   },
   {
+   "id": "pds/joint-conditional#def-joint-distribution",
+   "site": "pds",
+   "page": "joint-conditional",
+   "div": "def-joint-distribution",
+   "kind": "def",
+   "title": "joint distribution",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution"
+  },
+  {
+   "id": "pds/joint-conditional#def-joint-pmf",
+   "site": "pds",
+   "page": "joint-conditional",
+   "div": "def-joint-pmf",
+   "kind": "def",
+   "title": "joint pmf",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pmf"
+  },
+  {
    "id": "pds/joint-conditional#def-marginal",
    "site": "pds",
    "page": "joint-conditional",
@@ -4832,6 +5116,16 @@
    "title": "risk",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-risk"
+  },
+  {
+   "id": "pds/multivariate-gaussian#def-mvn",
+   "site": "pds",
+   "page": "multivariate-gaussian",
+   "div": "def-mvn",
+   "kind": "def",
+   "title": "mvn",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn"
   },
   {
    "id": "pds/notation#def-random",
@@ -5094,6 +5388,16 @@
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-sum-indpt"
   },
   {
+   "id": "pds/variance-covariance#def-cov-vec-x",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-cov-vec-x",
+   "kind": "def",
+   "title": "cov vec x",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x"
+  },
+  {
    "id": "pds/variance-covariance#def-deviation",
    "site": "pds",
    "page": "variance-covariance",
@@ -5172,6 +5476,36 @@
    "title": "class",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/classification.html#def-class"
+  },
+  {
+   "id": "sds/correlation-regression#def-design-matrix",
+   "site": "sds",
+   "page": "correlation-regression",
+   "div": "def-design-matrix",
+   "kind": "def",
+   "title": "design matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix"
+  },
+  {
+   "id": "sds/correlation-regression#def-linear-regression",
+   "site": "sds",
+   "page": "correlation-regression",
+   "div": "def-linear-regression",
+   "kind": "def",
+   "title": "linear regression",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression"
+  },
+  {
+   "id": "sds/correlation-regression#def-ols",
+   "site": "sds",
+   "page": "correlation-regression",
+   "div": "def-ols",
+   "kind": "def",
+   "title": "ols",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-ols"
   },
   {
    "id": "sds/estimation#def-bias",
@@ -5362,6 +5696,16 @@
    "title": "score",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-score"
+  },
+  {
+   "id": "sds/linear-regression-inference#thm-coef-covariance",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "thm-coef-covariance",
+   "kind": "thm",
+   "title": "coef covariance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/sds/linear-regression-inference.html#thm-coef-covariance"
   },
   {
    "id": "sds/logistic-inference#def-logistic-regression",
@@ -8478,6 +8822,542 @@
   [
    "ids/error-correcting-codes#thm-singleton-bound",
    "ids/error-correcting-codes#def-hamming-distance"
+  ],
+  [
+   "ids/experimental-design#cor-wide-prior-d-optimal",
+   "ids/experimental-design#def-d-optimal-design"
+  ],
+  [
+   "ids/experimental-design#cor-wide-prior-d-optimal",
+   "ids/experimental-design#def-expected-information-gain"
+  ],
+  [
+   "ids/experimental-design#cor-wide-prior-d-optimal",
+   "ids/experimental-design#def-experimental-design"
+  ],
+  [
+   "ids/experimental-design#cor-wide-prior-d-optimal",
+   "ids/experimental-design#thm-wide-prior-gain-difference"
+  ],
+  [
+   "ids/experimental-design#cor-wide-prior-d-optimal",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "ids/experimental-design#cor-wide-prior-d-optimal",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "ids/experimental-design#cor-wide-prior-d-optimal",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/experimental-design#cor-wide-prior-d-optimal",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "sds/correlation-regression#def-linear-regression"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/experimental-design#def-bayesian-linear-model",
+   "sds/model-validation#def-noise"
+  ],
+  [
+   "ids/experimental-design#def-d-optimal-design",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "ids/experimental-design#def-d-optimal-design",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "ids/experimental-design#def-d-optimal-design",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "ids/experimental-design#def-expected-information-gain",
+   "ids/experimental-design#def-experimental-design"
+  ],
+  [
+   "ids/experimental-design#def-expected-information-gain",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/experimental-design#def-expected-information-gain",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/experimental-design#def-expected-information-gain",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/experimental-design#def-expected-information-gain",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/experimental-design#def-expected-information-gain",
+   "sds/bayesian-inference#def-posterior"
+  ],
+  [
+   "ids/experimental-design#def-expected-information-gain",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/experimental-design#def-expected-information-gain",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/experimental-design#def-experimental-design",
+   "pds/joint-conditional#def-cond-pmf"
+  ],
+  [
+   "ids/experimental-design#def-experimental-design",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/experimental-design#def-experimental-design",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/experimental-design#def-experimental-design",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "ids/experimental-design#def-bayesian-linear-model"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "lads/linear-algebra-cholesky#thm-pd-invertible"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "lads/linear-algebra-definite-matrices#thm-gram-properties"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "lads/linear-algebra-quadratic-forms#def-quadratic-form"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "sds/bayesian-inference#def-posterior"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "sds/correlation-regression#def-linear-regression"
+  ],
+  [
+   "ids/experimental-design#lem-linear-posterior-covariance",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/experimental-design#prp-d-optimal-least-squares",
+   "ids/experimental-design#def-d-optimal-design"
+  ],
+  [
+   "ids/experimental-design#prp-d-optimal-least-squares",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "ids/experimental-design#prp-d-optimal-least-squares",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "ids/experimental-design#prp-d-optimal-least-squares",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
+   "ids/experimental-design#prp-d-optimal-least-squares",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "ids/experimental-design#prp-d-optimal-least-squares",
+   "sds/correlation-regression#def-linear-regression"
+  ],
+  [
+   "ids/experimental-design#prp-d-optimal-least-squares",
+   "sds/correlation-regression#def-ols"
+  ],
+  [
+   "ids/experimental-design#prp-d-optimal-least-squares",
+   "sds/linear-regression-inference#thm-coef-covariance"
+  ],
+  [
+   "ids/experimental-design#prp-d-optimal-least-squares",
+   "sds/model-validation#def-noise"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "ids/experimental-design#def-bayesian-linear-model"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "ids/experimental-design#def-expected-information-gain"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "ids/experimental-design#lem-linear-posterior-covariance"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "ids/experimental-design#thm-next-measurement"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "sds/bayesian-inference#def-posterior"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/experimental-design#prp-next-measurement",
+   "sds/model-validation#def-noise"
+  ],
+  [
+   "ids/experimental-design#thm-expected-information-gain",
+   "ids/experimental-design#def-experimental-design"
+  ],
+  [
+   "ids/experimental-design#thm-expected-information-gain",
+   "ids/mutual-information#thm-mutual-information-kl"
+  ],
+  [
+   "ids/experimental-design#thm-expected-information-gain",
+   "ids/mutual-information#thm-mutual-information-reduction"
+  ],
+  [
+   "ids/experimental-design#thm-expected-information-gain",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/experimental-design#thm-expected-information-gain",
+   "pds/joint-conditional#def-joint-distribution"
+  ],
+  [
+   "ids/experimental-design#thm-expected-information-gain",
+   "pds/joint-conditional#def-joint-pmf"
+  ],
+  [
+   "ids/experimental-design#thm-expected-information-gain",
+   "pds/joint-conditional#def-marginal"
+  ],
+  [
+   "ids/experimental-design#thm-expected-information-gain",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/experimental-design#thm-expected-information-gain",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/experimental-design#thm-expected-information-gain",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "ids/experimental-design#def-bayesian-linear-model"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "ids/experimental-design#def-expected-information-gain"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "ids/experimental-design#lem-linear-posterior-covariance"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "lads/linear-algebra-determinants#thm-det-product"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "lads/linear-algebra-quadratic-forms#def-quadratic-form"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "lads/linear-algebra-trace#def-trace"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "lads/linear-algebra-trace#thm-trace-cyclic"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "pds/multivariate-gaussian#def-mvn"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "pds/notation#def-random"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "sds/bayesian-inference#def-posterior"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "ids/experimental-design#thm-linear-information-gain",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "ids/experimental-design#def-bayesian-linear-model"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "ids/experimental-design#def-expected-information-gain"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "ids/experimental-design#thm-linear-information-gain"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "lads/linear-algebra-decompositions#def-eigenvector"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "lads/linear-algebra-determinants#thm-det-product"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "lads/linear-algebra-diagonalization#thm-diagonalizable"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "sds/correlation-regression#def-linear-regression"
+  ],
+  [
+   "ids/experimental-design#thm-next-measurement",
+   "sds/model-validation#def-noise"
+  ],
+  [
+   "ids/experimental-design#thm-wide-prior-gain-difference",
+   "ids/experimental-design#def-bayesian-linear-model"
+  ],
+  [
+   "ids/experimental-design#thm-wide-prior-gain-difference",
+   "ids/experimental-design#def-expected-information-gain"
+  ],
+  [
+   "ids/experimental-design#thm-wide-prior-gain-difference",
+   "ids/experimental-design#def-experimental-design"
+  ],
+  [
+   "ids/experimental-design#thm-wide-prior-gain-difference",
+   "ids/experimental-design#thm-linear-information-gain"
+  ],
+  [
+   "ids/experimental-design#thm-wide-prior-gain-difference",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "ids/experimental-design#thm-wide-prior-gain-difference",
+   "lads/linear-algebra-determinants#def-determinant"
+  ],
+  [
+   "ids/experimental-design#thm-wide-prior-gain-difference",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "ids/experimental-design#thm-wide-prior-gain-difference",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/experimental-design#thm-wide-prior-gain-difference",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "ids/experimental-design#thm-wide-prior-gain-difference",
+   "pds/variance-covariance#def-cov-vec-x"
+  ],
+  [
+   "ids/experimental-design#thm-wide-prior-gain-difference",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "ids/experimental-design#thm-wide-prior-gain-difference",
+   "sds/correlation-regression#def-design-matrix"
   ],
   [
    "ids/f-divergences#def-channel-output-mass-function",
