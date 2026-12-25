@@ -1,0 +1,54 @@
+<!-- check-example-placement: allow: the corollary on the empirical CDF uses this theorem -->
+
+:::{#thm-symmetrization}
+#### The mean uniform deviation is at most twice the Rademacher complexity
+
+Let $\fnset$ be a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with values in one [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval).
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [uniform deviation](#def-uniform-deviation) is at most twice the [Rademacher complexity](#def-rademacher-complexity):
+
+$$
+\E{\unifdev{\nobs}} \le 2 \radcomp{\nobs}.
+$$ {#eq-symmetrization}
+
+:::
+
+::: proof
+
+Let $\Rvar'_1, \ldots, \Rvar'_{\nobs}$ be a second [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) with the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+It is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the first sample.
+Given the first sample,
+$\E{\genfnf{\Rvar}}$ is the [conditional expectation](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) of the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of $\genfn$ in the second sample.
+The [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is at most the mean of the absolute value,
+and the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) of a mean is at most the mean of the supremum.
+Then we take the mean over the first sample.
+By the [law of iterated expectations](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie),
+
+$$
+\E{\unifdev{\nobs}}
+\le \E{\sup_{\genfn \in \fnset} \abs{\avgto{\iobs}{\nobs} \devof{\genfnf{\Rvar_{\iobs}}}{\genfnf{\Rvar'_{\iobs}}}}}.
+$$ {#eq-symmetrization-second-sample}
+
+If $\Rvar_{\iobs}$ and $\Rvar'_{\iobs}$ trade places,
+their [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) does not change
+and the difference changes its sign.
+So we can multiply each difference by a [random](https://morrison-lab.github.io/pds/notation.html#def-random) sign:
+
+$$
+\ba
+\E{\unifdev{\nobs}}
+&\le \E{\sup_{\genfn \in \fnset} \abs{\avgto{\iobs}{\nobs} \randsign{\iobs} \devof{\genfnf{\Rvar_{\iobs}}}{\genfnf{\Rvar'_{\iobs}}}}} \\
+&\le \E{\sup_{\genfn \in \fnset} \abs{\avgto{\iobs}{\nobs} \randsign{\iobs} \genfnf{\Rvar_{\iobs}}}}
++ \E{\sup_{\genfn \in \fnset} \abs{\avgto{\iobs}{\nobs} \randsign{\iobs} \genfnf{\Rvar'_{\iobs}}}} \\
+&= 2 \radcomp{\nobs}.
+\ea
+$$ {#eq-symmetrization-signs}
+
+For each function,
+the absolute value of a sum is at most the sum of the absolute values.
+The supremum of a sum is at most the sum of the suprema,
+and the [mean of a sum is the sum of the means](https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation).
+These facts give the second step.
+The last step holds
+because the two samples have the same distribution.
+
+:::

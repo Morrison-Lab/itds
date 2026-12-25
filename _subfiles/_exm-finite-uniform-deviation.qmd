@@ -1,0 +1,20 @@
+:::{#exm-finite-uniform-deviation}
+#### The logarithm of the number of functions
+
+<!-- no-figure: the example compares two sample sizes -->
+<!-- check-literal-math-letters: ignore-file -->
+
+Let the [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) have values between $0$ and $1$.
+The right side of @eq-finite-uniform-deviation is $0.05$ for
+
+$$
+\nobs = \frac{\lnf{40 K}}{2 \tol^2}.
+$$ {#eq-finite-uniform-deviation-size}
+
+For $\tol = 0.05$,
+one function needs $738$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
+and a million functions need $3501$.
+The [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size grows with $\lnf{K}$,
+the number of [nats](entropy.qmd#def-nat) that name one function out of $K$.
+
+:::

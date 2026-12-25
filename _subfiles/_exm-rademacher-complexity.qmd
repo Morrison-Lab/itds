@@ -1,0 +1,18 @@
+:::{#exm-rademacher-complexity}
+#### One function and all functions
+
+<!-- no-figure: the example finds one number for each of two sets -->
+
+- Let $\fnset$ hold one function that is always $1$.
+  Then $\radcomp{\nobs}$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of an average of $\nobs$ [random](https://morrison-lab.github.io/pds/notation.html#def-random) signs.
+  The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the average is $1 / \nobs$,
+  so by [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) $\radcomp{\nobs} \le 1 / \sqrt{\nobs}$.
+- Let $\fnset$ hold every function with values $1$ and $-1$,
+  and let $\Rvar$ be a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv).
+  Then the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are all different with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$,
+  so some function in the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) equals $\randsign{\iobs}$ at $\Rvar_{\iobs}$ for every $\iobs$.
+  The average for this function is $1$,
+  because each term is $\randsign{\iobs}^2 = 1$,
+  so $\radcomp{\nobs} = 1$ for every $\nobs$.
+
+:::

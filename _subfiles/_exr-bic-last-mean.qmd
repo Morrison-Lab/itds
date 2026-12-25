@@ -1,0 +1,14 @@
+:::{#exr-bic-last-mean}
+#### The Bayesian information criterion and an unnecessary mean
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+The [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic) charges $\lnf{\nobs}$ for each parameter,
+and [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) charges $2$.
+Use the Bayesian information criterion to choose between the [leading-means models](#def-first-means-model) with $d - 1$ and $d$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+Suppose that the true mean of number $d$ is $0$.
+
+Show that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that this criterion keeps the unnecessary mean tends to zero as $\nobs$ tends to infinity.
+
+:::

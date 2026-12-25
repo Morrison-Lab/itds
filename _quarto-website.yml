@@ -59,6 +59,7 @@ website:
           - huffman-codes.qmd
           - stream-codes.qmd
           - minimum-description-length.qmd
+          - model-selection-divergence.qmd
           - channel-capacity.qmd
           - random-codes.qmd
           - gaussian-channel.qmd
@@ -79,16 +80,19 @@ website:
           - assouad-method.qmd
           - strong-data-processing.qmd
           - van-trees-inequality.qmd
+          - experimental-design.qmd
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
           - divergence-lower-bounds.qmd
           - concentration-inequalities.qmd
           - bounded-differences.qmd
+          - uniform-laws.qmd
           - differential-privacy.qmd
           - proper-scoring-rules.qmd
           - loss-functions-and-entropy.qmd
           - surrogate-losses.qmd
           - online-learning.qmd
+          - exponential-weights.qmd
           - feature-selection.qmd
     right:
       - icon: github

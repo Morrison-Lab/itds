@@ -1,0 +1,18 @@
+:::{#exm-uniform-deviation-concentration}
+#### The same bound for every set of functions
+
+<!-- no-figure: the example is one number -->
+
+Let the [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) have values between $0$ and $1$,
+and let the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) have $\nobs = 1000$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [uniform deviation](#def-uniform-deviation) is at least $0.05$ above its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is small:
+
+$$
+\Prf{\unifdev{\nobs} - \E{\unifdev{\nobs}} \ge 0.05} \le \expf{-2 \mult 1000 \mult 0.05^2} = \e{-5} \approx 0.0067.
+$$ {#eq-uniform-deviation-concentration-number}
+
+This number is the same for one function and for [infinitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-infinite-set) functions.
+A larger [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of functions can have a larger mean uniform deviation,
+so we still need an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the mean.
+
+:::

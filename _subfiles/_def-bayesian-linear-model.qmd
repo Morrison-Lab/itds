@@ -1,0 +1,21 @@
+:::{#def-bayesian-linear-model}
+#### Linear model with a Gaussian prior
+
+<!-- no-graph: the definition is an equation between vectors -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: p is the number of coefficients; m the prior mean. No macro names them. -->
+
+Let $\design$ be a [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) with $\nobs$ [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) and $p$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column).
+Suppose that
+
+- the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\vnoise$ has the [Gaussian distribution](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn) $\ndist{\vzero, \varpar \idmat}$ with a known [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar > 0$,
+- the [coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) $\vcoef$ have the [prior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) $\ndist{\vecf{m}, \covmat}$ with a known [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) $\covmat$,
+- the noise and the coefficients are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+
+In a **linear model with a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior)**, the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is
+
+$$
+\vY = \design \vcoef + \vnoise.
+$$ {#eq-bayesian-linear-model}
+
+:::

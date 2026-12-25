@@ -1,0 +1,71 @@
+:::{#exm-aic-last-mean}
+#### AIC sometimes keeps a mean that is really zero
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+Suppose that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $1$.
+If the true mean of number $d$ is $0$,
+the standardized [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\sqrt{\nobs} \, \bar{X}_d$ has a [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) at every [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size.
+By @prp-aic-last-mean, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) keeps the mean
+when the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of this estimate is more than $2$.
+This [event](https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-event) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) about $0.157$.
+AIC therefore keeps an unnecessary mean about once in six studies,
+however large each study is.
+@fig-aic-last-mean also shows a true mean of $0.2$,
+which AIC keeps more often as the sample grows.
+
+::: {#fig-aic-last-mean}
+
+```{r}
+#| label: aic-last-mean
+#| fig-alt: >-
+#|   Two curves of the probability of keeping the last mean against the number
+#|   of observations, from 1 to 500. For a true mean of 0, a dashed line is
+#|   flat at about 0.16. For a true mean of 0.2, a solid curve starts at about
+#|   0.17, passes one half near 50 observations, and is almost 1 from about
+#|   300.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3.8
+# probability that the squared standardized estimate is more than 2
+keep_probability <- function(n_obs, true_mean) {
+  shift <- sqrt(n_obs) * true_mean
+  pnorm(-sqrt(2) - shift) + pnorm(-sqrt(2) + shift)
+}
+sample_sizes <- 1:500
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = sample_sizes,
+  y = keep_probability(sample_sizes, true_mean = 0.2),
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 1),
+  xlab = "Number of observations",
+  ylab = "Probability of keeping the mean"
+)
+lines(
+  x = sample_sizes,
+  y = keep_probability(sample_sizes, true_mean = 0),
+  lwd = 2,
+  lty = 2,
+  col = "#D55E00"
+)
+legend(
+  x = "right",
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("true mean 0.2", "true mean 0")
+)
+par(old_par)
+```
+
+[Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) keeps one more mean in a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$,
+for a true mean of $0.2$ and for a true mean of $0$.
+:::
+
+:::

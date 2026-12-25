@@ -1,0 +1,16 @@
+:::{#def-sample-log-loss}
+#### Average log loss of a model on a sample
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+Let $q$ be a model that gives a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) or a [density](https://morrison-lab.github.io/pds/random-variables.html#def-density-measure) $q(x)$ for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $x$.
+The **average log loss** of $q$ on the observations $\dsn{x}$ is the average of minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of $q$ at each one:
+
+$$
+\hpoprisk(q) \eqdef - \avgto{i}{\nobs} \lnf{q(x_i)}.
+$$ {#eq-sample-log-loss}
+
+For [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf), each term is the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score) of $q$ at that observation.
+
+:::

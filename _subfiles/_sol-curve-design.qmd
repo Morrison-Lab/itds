@@ -1,0 +1,24 @@
+:::{#sol-curve-design}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: a is the place of a measurement. No macro names it. -->
+
+The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\design$ is [square](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-square-matrix),
+and a matrix and its [transpose](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-transpose) have the same [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant),
+so [the determinant of a product](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-product) gives $\detf{\stprod{\design}} = \detf{\design}^2$.
+Expand $\detf{\design}$ along the first [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row):
+
+$$
+\ba
+\detf{\design}
+&= \devof{a}{a^2} + \devof{1}{a^2} + \devof{1}{a} && \text{(expand)} \\
+&= 2 \devof{1}{a^2}. && \text{(add)}
+\ea
+$$ {#eq-sol-curve-design}
+
+So $\detf{\stprod{\design}} = 4 \powf{1 - a^2}{2}$.
+For $a$ from $-1$ to $1$, this determinant is largest at $a = 0$,
+where its value is $4$.
+So the [D-optimal design](#def-d-optimal-design) has measurements at the two ends and in the middle.
+
+:::

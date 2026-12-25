@@ -1,0 +1,21 @@
+:::{#exm-experimental-design}
+#### One pool of blood from several people
+
+<!-- no-figure: the example only describes a choice -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: T is the unknown parameter; Y the data; k the number of people in the pool. No macro names them. -->
+
+Each of $20$ people has an infection with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$,
+[independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others.
+A laboratory mixes the blood of the first $k$ people into one pool,
+and looks for the infection in the pool once.
+The result is positive
+when at least one of these $k$ people has the infection,
+and it is negative otherwise.
+
+The unknown parameter $T$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of the people who have the infection.
+The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $Y$ is the result for the pool.
+The [design](#def-experimental-design) is the number $k$,
+which we can choose from $1$ to $20$.
+
+:::

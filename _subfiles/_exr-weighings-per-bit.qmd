@@ -1,0 +1,8 @@
+:::{#exr-weighings-per-bit}
+#### The number of weighings for one more bit
+
+In @exr-repeated-weighing, let the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) be equal to the variance of the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise).
+
+How many weighings give an [expected information gain](#def-expected-information-gain) of $1$, $2$, and $3$ [bits](entropy.qmd#def-bit)?
+
+:::

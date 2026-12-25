@@ -1,0 +1,38 @@
+:::{#prp-aic-last-mean}
+#### AIC keeps the last mean when its squared standardized estimate is more than two
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+Let $d$ be a whole number from $1$ to $J$.
+Fit the [leading-means models](#def-first-means-model) with $d - 1$ and $d$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) to the same $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+Let $\bar{x}_d$ be the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of number $d$.
+The model with $d$ means has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)
+exactly when the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) sample mean, divided by its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar / \nobs$, is more than $2$:
+
+$$
+\frac{\nobs \, \bar{x}_d^2}{\varpar} > 2.
+$$ {#eq-aic-last-mean}
+
+:::
+
+::: proof
+
+The two [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) differ only in the mean of number $d$,
+which is $0$ in the first model and $\bar{x}_d$ in the second.
+Minus twice the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the second model is smaller by
+
+$$
+\ba
+\frac{1}{\varpar} \sumtof{i}{\nobs}{x_{id}^2 - \devof{x_{id}}{\bar{x}_d}^2}
+&= \frac{1}{\varpar} \sumtof{i}{\nobs}{2 x_{id} \bar{x}_d - \bar{x}_d^2} && \text{(square the difference)} \\
+&= \frac{\nobs \, \bar{x}_d^2}{\varpar}. && \text{(add over the observations)}
+\ea
+$$ {#eq-aic-last-mean-proof}
+
+The second model has one more parameter,
+so its penalty is larger by $2$.
+Its [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) is smaller
+exactly when the decrease in @eq-aic-last-mean-proof is more than $2$.
+
+:::

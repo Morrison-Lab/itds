@@ -1,0 +1,68 @@
+:::{#thm-linear-information-gain}
+#### In a linear model with a Gaussian prior, the expected information gain is half the logarithm of a ratio of determinants
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: p is the number of coefficients; m the prior mean; c the posterior mean; G the expected information gain. No macro names them. -->
+
+In a [linear model with a Gaussian prior](#def-bayesian-linear-model),
+the [expected information gain](#def-expected-information-gain) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\design$ is
+
+$$
+\ba
+G(\design)
+&= \frac{1}{2} \log \frac{\detf{\covmat}}{\detf{\covmat_{\design}}} \\
+&= \frac{1}{2} \log \detf{\idmat + \frac{1}{\varpar} \covmat \stprod{\design}}.
+\ea
+$$ {#eq-linear-information-gain}
+
+:::
+
+::: proof
+
+Let $\vecf{c}$ be the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) mean in @eq-linear-posterior-mean,
+with the [random](https://morrison-lab.github.io/pds/notation.html#def-random) [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $\vY$ in place of $\vy$.
+The gain is the mean [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [posterior density](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) at $\vcoef$ divided by the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) at $\vcoef$.
+Both densities are [Gaussian](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn).
+In [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+
+$$
+\ba
+G(\design)
+&= \frac{1}{2} \ln \frac{\detf{\covmat}}{\detf{\covmat_{\design}}}
++ \frac{1}{2} \E{\qform{\invn{\covmat}}{\devof{\vcoef}{\vecf{m}}}} \\
+&\quad - \frac{1}{2} \E{\qform{\invn{\covmat_{\design}}}{\devof{\vcoef}{\vecf{c}}}}.
+\ea
+$$ {#eq-linear-information-gain-split}
+
+The first of the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $p$.
+To find it, write the [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) as a [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace),
+and use [the cyclic property of the trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#thm-trace-cyclic):
+
+$$
+\ba
+\E{\qform{\invn{\covmat}}{\devof{\vcoef}{\vecf{m}}}}
+&= \E{\trf{\invn{\covmat} \soprod{\devof{\vcoef}{\vecf{m}}}}} && \text{(cyclic property)} \\
+&= \trf{\invn{\covmat} \E{\soprod{\devof{\vcoef}{\vecf{m}}}}} && \text{(the trace is a sum)} \\
+&= \trf{\invn{\covmat} \covmat} && \text{(covariance matrix)} \\
+&= \trf{\idmat} = p. && \text{(add the diagonal)}
+\ea
+$$ {#eq-linear-information-gain-trace}
+
+The second mean is also $p$.
+Given the data, $\vcoef$ has mean $\vecf{c}$ and [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) $\covmat_{\design}$ by @lem-linear-posterior-covariance,
+so the same steps give $p$ for every value of the data.
+The two means cancel,
+and the first formula remains.
+
+For the second formula, use [the determinant of a product](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-product):
+
+$$
+\ba
+\frac{\detf{\covmat}}{\detf{\covmat_{\design}}}
+&= \detf{\covmat \, \invn{\covmat_{\design}}} && \text{(determinant of a product)} \\
+&= \detf{\covmat \paren{\invn{\covmat} + \frac{1}{\varpar} \stprod{\design}}} && \text{(definition of } \covmat_{\design} \text{)} \\
+&= \detf{\idmat + \frac{1}{\varpar} \covmat \stprod{\design}}. && \text{(multiply)}
+\ea
+$$ {#eq-linear-information-gain-determinant}
+
+:::

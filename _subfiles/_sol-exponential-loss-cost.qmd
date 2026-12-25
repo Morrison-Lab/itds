@@ -1,0 +1,38 @@
+:::{#sol-exponential-loss-cost}
+
+Let $\prob = \paren{1 + \probgap} / 2$.
+First, let $\probgap < 1$.
+The [conditional margin risk](#def-conditional-margin-risk) is $\prob \e{-\rawpred} + \paren{1 - \prob} \e{\rawpred}$,
+which is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) in $\rawpred$.
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $0$
+when $\e{2 \rawpred} = \prob / \paren{1 - \prob}$,
+so the best [prediction](#def-real-valued-prediction) is half the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds):
+
+$$
+\rawpred = \frac{1}{2} \lnf{\frac{\prob}{1 - \prob}}.
+$$ {#eq-exponential-loss-prediction}
+
+At this prediction, both terms are $\sqrt{\prob \paren{1 - \prob}}$.
+The least conditional margin risk is their sum:
+
+$$
+\inf_{\rawpred} \condmarginriskf{\rawpred}{\prob} = 2 \sqrt{\prob \paren{1 - \prob}}.
+$$ {#eq-exponential-loss-least}
+
+The derivative of $\e{-\marginval}$ at $0$ is $-1$,
+so @eq-convex-calibrated-wrong gives the least conditional margin risk $\marginlossf{0} = 1$ over the predictions that are not positive.
+The [cost](#def-wrong-sign-cost) is the difference:
+
+$$
+\ba
+\signcostf{\probgap}
+&= 1 - 2 \sqrt{\frac{1 + \probgap}{2} \cdot \frac{1 - \probgap}{2}} \\
+&= 1 - \sqrt{1 - \probgap^2}.
+\ea
+$$ {#eq-exponential-loss-cost}
+
+Now let $\probgap = 1$.
+A large prediction $\rawpred$ makes the conditional margin risk $\e{-\rawpred}$ as close to $0$ as we like,
+so the formula also holds here.
+
+:::

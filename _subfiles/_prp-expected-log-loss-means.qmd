@@ -1,0 +1,28 @@
+:::{#prp-expected-log-loss-means}
+#### The expected log loss grows with the squared errors of the means
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+Let the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) come from $J$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) numbers with [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean_1, \ldots, \mean_J$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$.
+Let $q_m$ be a model with means $m_1, \ldots, m_J$ and the same variance.
+Its [expected log loss](#def-expected-log-loss) is a constant plus the sum of the [squared errors](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-squared-error) of its means divided by $2 \varpar$:
+
+$$
+\popriskf{q_m} = \tfrac{J}{2} \lnf{2 \circconst \euler \varpar} + \sumto{j}{J} \frac{\devof{m_j}{\mean_j}^2}{2 \varpar}.
+$$ {#eq-expected-log-loss-means}
+
+:::
+
+::: proof
+
+$$
+\ba
+\popriskf{q_m}
+&= \tfrac{J}{2} \lnf{2 \circconst \varpar} + \sumto{j}{J} \frac{\E{\devof{X_j}{m_j}^2}}{2 \varpar} && \text{(Gaussian density)} \\
+&= \tfrac{J}{2} \lnf{2 \circconst \varpar} + \sumto{j}{J} \frac{\varpar + \devof{m_j}{\mean_j}^2}{2 \varpar} && \text{(variance plus squared error)} \\
+&= \tfrac{J}{2} \lnf{2 \circconst \euler \varpar} + \sumto{j}{J} \frac{\devof{m_j}{\mean_j}^2}{2 \varpar}. && \text{(add } \tfrac{1}{2} \text{ for each } j \text{)}
+\ea
+$$ {#eq-expected-log-loss-means-proof}
+
+:::

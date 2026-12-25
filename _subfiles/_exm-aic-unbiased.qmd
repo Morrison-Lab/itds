@@ -1,0 +1,13 @@
+:::{#exm-aic-unbiased}
+#### The penalty for four means and $20$ patients
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+<!-- no-figure: the example is one short calculation -->
+
+For the model with $4$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in @exm-optimism-means,
+the [average log loss](#def-sample-log-loss) on the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) is too small by $4 / 20 = 0.2$ [nats](entropy.qmd#def-nat) [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) adds $2 \cd 4 = 8$ to minus twice the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
+Dividing by $2 \cd 20 = 40$ gives the same $0.2$ nats.
+
+:::

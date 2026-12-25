@@ -1,0 +1,66 @@
+:::{#exm-expected-information-gain}
+#### The most informative pool
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: T is the unknown parameter; Y the data; k the number of people in the pool; G the expected information gain; h the binary entropy function. No macro names them. -->
+
+In @exm-experimental-design, the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of infected people determines the result,
+so $\entropyf{Y \given T} = 0$.
+By @thm-expected-information-gain,
+the [expected information gain](#def-expected-information-gain) is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the result.
+The result is negative with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9^k$,
+so
+
+$$
+G(k) = h\paren{0.9^k} \text{ bits},
+$$ {#eq-pool-information}
+
+where $h$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
+This function is largest at $1/2$,
+so the best pool is one that is negative about half of the time,
+as @fig-pool-information shows:
+
+- A pool of $1$ person gives $h(0.9) \approx 0.469$ [bits](entropy.qmd#def-bit).
+- A pool of $7$ people gives $h(0.478) \approx 0.999$ bits.
+- A pool of $20$ people gives $h(0.122) \approx 0.534$ bits,
+  because it is usually positive.
+
+::: {#fig-pool-information fig-alt="Expected information gain in bits against the number of people in the pool, from 1 to 20, as one point for each number: the points rise from 0.47 at 1 to almost 1 at 7, and then fall to 0.53 at 20."}
+
+```{r}
+#| label: pool-information
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# expected information gain of one result for a pool of people
+n_pooled <- 1:20
+prob_negative <- 0.9^n_pooled
+gain_bits <- -prob_negative * log2(prob_negative) -
+  (1 - prob_negative) * log2(1 - prob_negative)
+best <- which.max(gain_bits)
+old_par <- par(mar = c(4, 5, 1, 1), las = 1)
+plot(
+  x = n_pooled,
+  y = gain_bits,
+  pch = 19,
+  col = ifelse(n_pooled == best, "#D55E00", "#0072B2"),
+  ylim = c(0, 1.1),
+  xlab = "Number of people in the pool",
+  ylab = "Expected information gain (bits)"
+)
+text(
+  x = best,
+  y = gain_bits[best],
+  labels = paste(best, "people"),
+  pos = 3,
+  col = "#D55E00"
+)
+par(old_par)
+```
+
+The [expected information gain](#def-expected-information-gain) of one result for a pool of people,
+when each person has the infection with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$.
+:::
+
+:::

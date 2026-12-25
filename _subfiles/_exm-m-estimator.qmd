@@ -1,0 +1,79 @@
+:::{#exm-m-estimator}
+#### The log-odds of a coin
+
+Let $\Rvar$ be $1$ or $0$,
+and let $\param$ be the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) of $1$ in a model.
+Let the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) be the negative [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the model gives to $\rvar$,
+
+$$
+\lossf{\rvar, \param} = \lnf{1 + \e{\param}} - \rvar \param.
+$$ {#eq-log-odds-loss}
+
+Then the [M-estimator](#def-m-estimator) is the [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator).
+
+A fair coin has $\bestparam = 0$.
+In $50$ flips with $30$ heads,
+the [M-estimate](#def-m-estimator) is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) log-odds,
+$\hparam = \lnf{30 / 20} \approx 0.405$.
+@fig-m-estimator shows the [risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) and the [empirical risk](https://morrison-lab.github.io/sds/model-validation.html#def-empirical-risk).
+
+::: {#fig-m-estimator fig-alt="Two bowl-shaped curves against the log-odds, from minus 1 to 1.
+A solid curve is lowest at 0, where it is 0.693.
+A dashed curve is lowest at 0.405, where it is 0.673.
+A dot marks the lowest value of each curve."}
+
+```{r}
+#| label: m-estimator
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# risk of a log-odds value for a fair coin, and empirical risk for 30 heads
+log_odds <- seq(from = -1, to = 1, by = 0.01)
+mean_loss <- function(log_odds, fraction_heads) {
+  log(1 + exp(log_odds)) - fraction_heads * log_odds
+}
+fractions <- c(0.5, 0.6)
+lowest <- qlogis(fractions)
+curves <- vapply(
+  X = fractions,
+  FUN = mean_loss,
+  FUN.VALUE = numeric(length(log_odds)),
+  log_odds = log_odds
+)
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = log_odds,
+  y = curves,
+  type = "l",
+  lwd = 2,
+  lty = 1:2,
+  col = c("black", "#0072B2"),
+  xlab = "Log-odds",
+  ylab = "Mean loss (nats)"
+)
+points(
+  x = lowest,
+  y = mean_loss(log_odds = lowest, fraction_heads = fractions),
+  pch = 19,
+  col = c("black", "#0072B2")
+)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = 1:2,
+  col = c("black", "#0072B2"),
+  legend = c("risk", "empirical risk")
+)
+par(old_par)
+```
+
+The [risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) for a fair coin and the [empirical risk](https://morrison-lab.github.io/sds/model-validation.html#def-empirical-risk) for $30$ heads in $50$ flips.
+Each dot is at the lowest value of its curve.
+:::
+
+:::

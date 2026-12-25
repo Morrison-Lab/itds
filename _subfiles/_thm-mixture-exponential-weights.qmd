@@ -1,0 +1,24 @@
+:::{#thm-mixture-exponential-weights}
+#### The weights of a mixture forecaster are exponential weights with learning rate one
+
+Let the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of an [expert](online-learning.qmd#def-expert) be its [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score),
+and let $\learnrate = 1$.
+Let the first [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) of a [mixture forecaster](online-learning.qmd#def-mixture-forecaster) be equal.
+Then its [weights in every round](online-learning.qmd#thm-mixture-weights) are the [exponential weights](#def-exponential-weights):
+
+$$
+\expertwtf{\roundidx}{\expertidx} = \frac{\expf{-\sum_{s < \roundidx} \lossf{\expertpmf{\expertidx}, \outvar_s}}}{\sumto{i}{\nexperts} \expf{-\sum_{s < \roundidx} \lossf{\expertpmf{i}, \outvar_s}}}.
+$$ {#eq-mixture-exponential-weights}
+
+:::
+
+::: proof
+
+The [total score](online-learning.qmd#def-total-logarithmic-score) of an [expert](online-learning.qmd#def-expert) is [the surprisal of the past](online-learning.qmd#thm-total-logarithmic-score),
+so $\euler$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of minus this score is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the expert gives to the past.
+So the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) in @eq-mixture-exponential-weights is $\expertpmff{\expertidx}{\pastof{\outvar}{\roundidx}}$.
+The [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) in the [mixture forecaster](online-learning.qmd#def-mixture-forecaster) is the first weight times this probability, divided by the sum of these products.
+The equal first weights cancel,
+which leaves the same [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction).
+
+:::

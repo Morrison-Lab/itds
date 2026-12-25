@@ -1,0 +1,52 @@
+:::{#thm-next-measurement}
+#### The next measurement gives more information when its result is more uncertain
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: G is the expected information gain; p the number of coefficients; A, L and V are matrices and u and v vectors in the proof. No macro names them. -->
+
+Let $\covmat$ be the [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the [coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) $\vcoef$ in a [linear model with a Gaussian prior](#def-bayesian-linear-model).
+Let the [design](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) be a single [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\vx}$, for a nonzero [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vx$.
+Its [expected information gain](#def-expected-information-gain) is
+
+$$
+G(\tp{\vx}) = \frac{1}{2} \log \paren{1 + \frac{\qform{\covmat}{\vx}}{\varpar}}.
+$$ {#eq-next-measurement}
+
+The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the result of this measurement is $\qform{\covmat}{\vx} + \varpar$.
+Among several possible measurements,
+the one whose result has the largest variance has the largest gain.
+
+:::
+
+::: proof
+
+By @thm-linear-information-gain,
+we need the [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) of $\matr{A} = \idmat + \oprod{\vu}{\vx}$,
+where $\vu = \covmat \vx / \varpar$.
+Let $p$ be the number of [coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression).
+The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\matr{A}$ has these [eigenvectors](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector):
+
+- Every [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vv \ne \vzero$ with $\tprod{\vx}{\vv} = 0$ has $\matr{A} \vv = \vv$,
+  so its [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) is $1$.
+  There are $p - 1$ [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) vectors of this kind.
+- The vector $\vu$ has $\matr{A} \vu = \vu + \vu \paren{\tprod{\vx}{\vu}} = \paren{1 + \tprod{\vx}{\vu}} \vu$,
+  so its eigenvalue is $1 + \tprod{\vx}{\vu}$.
+
+The matrix $\covmat$ [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
+so $\tprod{\vx}{\vu} = \qform{\covmat}{\vx} / \varpar$ is positive.
+So $\vu$ is not a combination of the first $p - 1$ vectors,
+and we have $p$ linearly independent eigenvectors.
+Therefore [$\matr{A} = \matr{V} \matr{L} \invn{\matr{V}}$](https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html#thm-diagonalizable),
+where the [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\matr{V}$ are the eigenvectors
+and the diagonal matrix $\matr{L}$ has their eigenvalues.
+By [the determinant of a product](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#thm-det-product),
+the factors $\detf{\matr{V}}$ and $\detf{\invn{\matr{V}}}$ cancel.
+So $\detf{\matr{A}}$ is the product of the eigenvalues,
+which is $1 + \qform{\covmat}{\vx} / \varpar$.
+
+The result of the measurement is $\tprod{\vx}{\vcoef}$ plus [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise),
+so its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $\qform{\covmat}{\vx} + \varpar$.
+The gain is half the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of this variance divided by $\varpar$,
+and it increases with the variance.
+
+:::

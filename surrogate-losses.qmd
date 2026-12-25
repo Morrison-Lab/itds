@@ -176,11 +176,19 @@ All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#de
 
 {{< include ids/_subfiles/_exm-wrong-sign-costs.qmd >}}
 
-# Sources {#sec-surrogate-sources}
+# Sources and an exercise {#sec-surrogate-sources}
 
 <!-- No slidebreak here: the heading shares its slide with the rem-surrogate-sources div. -->
 
 {{< include ids/_subfiles/_rem-surrogate-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-exponential-loss-cost.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-exponential-loss-cost.qmd >}}
 
 # Further reading {.unnumbered}
 

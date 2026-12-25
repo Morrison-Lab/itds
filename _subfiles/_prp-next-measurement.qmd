@@ -1,0 +1,26 @@
+:::{#prp-next-measurement}
+#### In a linear model with a Gaussian prior, earlier results do not change the information gain of the next measurement
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: G is the expected information gain. No macro names it. -->
+
+In a [linear model with a Gaussian prior](#def-bayesian-linear-model),
+let $\vy$ be the results of earlier measurements with the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\design$.
+Let $G(\tp{\vx} \given \vy)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [expected information gain](#def-expected-information-gain) of a next measurement with the nonzero [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\vx}$ after these results.
+This gain does not depend on $\vy$:
+
+$$
+G(\tp{\vx} \given \vy) = \frac{1}{2} \log \paren{1 + \frac{\qform{\covmat_{\design}}{\vx}}{\varpar}}.
+$$ {#eq-next-measurement-later}
+
+:::
+
+::: proof
+
+The [posterior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) after the earlier measurements is the [prior distribution](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) for the next one,
+because the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) of the next one is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the earlier [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+By @lem-linear-posterior-covariance, this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is [Gaussian](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn),
+and its [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) is $\covmat_{\design}$ for every $\vy$.
+Now use @thm-next-measurement with $\covmat_{\design}$ in place of $\covmat$.
+
+:::

@@ -1,0 +1,11 @@
+:::{#rem-experimental-design-sources}
+#### Sources
+
+Lindley proposed to compare experiments by the mean decrease in the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the parameter [@lindley1956measure].
+The mean decrease is [the mutual information](mutual-information.qmd#thm-mutual-information-reduction) of the parameter and the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+so it equals the [expected information gain](#def-expected-information-gain) by @thm-expected-information-gain.
+Chaloner and Verdinelli review the use of [prior distributions](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) in the choice of a [design](#def-experimental-design) [@chaloner1995bayesian].
+Hotelling studied how to combine objects in weighings [@hotelling1944some].
+MacKay applies criteria of this kind to the choice of the next measurement [@mackay1992information].
+
+:::

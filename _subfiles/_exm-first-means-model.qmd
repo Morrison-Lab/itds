@@ -1,0 +1,15 @@
+:::{#exm-first-means-model}
+#### Changes in ten blood measurements
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+<!-- no-figure: the example describes a model -->
+
+A study gives a drug to $20$ patients,
+and records the change in $J = 10$ blood measurements for each one.
+Before the study, the researchers put the measurements in order,
+from the one that they expect to change the most to the one that they expect to change the least.
+The [leading-means model](#def-first-means-model) with $3$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) allows the drug to change the means of only the first three measurements.
+The [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of these three means are the three [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
+
+:::

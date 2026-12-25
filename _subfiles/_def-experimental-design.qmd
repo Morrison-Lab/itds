@@ -1,0 +1,14 @@
+:::{#def-experimental-design}
+#### Experimental design
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: T is the unknown parameter; Y the data; d a design; p a mass function. No macro names them. -->
+
+Let $T$ be an unknown parameter with a [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p(\param)$.
+An **experimental design** $d$ is a choice that we make before we see the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $Y$.
+It determines the [conditional probability mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf) $p_d(y \given \param)$ of the data for each value $\param$ of the parameter.
+It does not change the prior.
+
+<!-- def-prose-ok: a design is a choice, so it has no formula -->
+
+:::

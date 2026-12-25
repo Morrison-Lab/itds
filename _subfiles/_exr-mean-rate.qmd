@@ -1,0 +1,10 @@
+:::{#exr-mean-rate}
+#### The sample mean as an M-estimator
+
+Let $\Rvar$ have values between $0$ and $1$ and a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) strictly between $0$ and $1$.
+Let the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) be $\devof{\rvar}{\param}^2$ for $\param$ between $0$ and $1$.
+The [M-estimator](#def-m-estimator) is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
+
+Show that @thm-m-estimator-rate gives the same [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) as the [two-sided Hoeffding's inequality](https://morrison-lab.github.io/pds/limit-theorems.html#cor-hoeffding-two-sided).
+
+:::
