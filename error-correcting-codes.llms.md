@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:31:44 (PST)
+Last modified: 2026-12-24 18:07:20 (PST)
 
 An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and [Reed–Solomon codes](#def-reed-solomon-code), and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.
 

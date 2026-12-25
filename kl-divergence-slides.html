@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 16:31:44 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 18:07:20 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of one model from another is the number of <a href="./entropy.html#def-bit">bits</a> per value that a code built for the model wastes, by the <a href="./source-coding.html#thm-cross-entropy-decomposition">cross-entropy decomposition</a>. This page applies that to data, and shows that the model a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> picks is the model with the least waste.</p>
 </section><section id="sec-maximum-likelihood-kl" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maximum likelihood</h2>
@@ -352,9 +352,7 @@
 <p>The entropy <span class="math inline">\({\mathbb{H}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits\right)\mathclose{}}\)</span> does not depend on <span class="math inline">\(\theta\)</span>. So <span class="math inline">\(\theta\)</span> maximizes the average log-likelihood exactly when it minimizes <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits \,\Vert\, q_\theta\right)\mathclose{}}\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> increases, and dividing by <span class="math inline">\(n\)</span> keeps the order, so <span class="math inline">\(\theta\)</span> maximizes the average log-likelihood exactly when it maximizes the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik">likelihood</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-maximum-likelihood-kl-divergence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The divergence from the data for coin flips)</strong></span> &nbsp;</p>
-<!-- no-figure: the example is a table of divergences -->
-<p>A coin is flipped <span class="math inline">\(100\)</span> times, and it lands heads <span class="math inline">\(70\)</span> times. The chunk below follows <a href="#/thm-maximum-likelihood-kl-divergence" class="quarto-xref">Theorem&nbsp;1</a> for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli</a> models with the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads <span class="math inline">\(0.1, 0.2, \ldots, 0.9\)</span>. It prints the divergence of each model from the <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution">empirical distribution</a>, the average <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a>, and minus the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of the empirical distribution minus the divergence.</p>
+<p><span class="theorem-title"><strong>Example 1 (The divergence from the data for coin flips)</strong></span> A coin is flipped <span class="math inline">\(100\)</span> times, and it lands heads <span class="math inline">\(70\)</span> times. The chunk below follows <a href="#/thm-maximum-likelihood-kl-divergence" class="quarto-xref">Theorem&nbsp;1</a> for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli</a> models with the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads <span class="math inline">\(0.1, 0.2, \ldots, 0.9\)</span>. It prints the divergence of each model from the <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution">empirical distribution</a>, the average <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a>, and minus the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of the empirical distribution minus the divergence.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">100</span></span>
 <span id="cb1-2"><a aria-label="2"></a>n_heads <span class="ot">&lt;-</span> <span class="dv">70</span></span>
@@ -383,7 +381,58 @@
 </div>
 </div>
 </div>
-<p>The last two columns agree, as the proof says. The divergence is smallest, at <span class="math inline">\(0\)</span> <a href="./entropy.html#def-bit">bits</a>, and the average log-likelihood is largest for the model with probability of heads <span class="math inline">\(0.7\)</span>, which is the fraction of heads in the data, so that model is the empirical distribution.</p>
+<p>The last two columns agree, as the proof says. The divergence is smallest, at <span class="math inline">\(0\)</span> <a href="./entropy.html#def-bit">bits</a>, and the average log-likelihood is largest for the model with probability of heads <span class="math inline">\(0.7\)</span>, which is the fraction of heads in the data, so that model is the empirical distribution. <a href="#/fig-maximum-likelihood-kl-divergence" class="quarto-xref">Figure&nbsp;1</a> shows both quantities for every such model.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># divergence and average log-likelihood of each model, for 70 heads in 100 flips</span></span>
+<span id="cb2-2"><a aria-label="2"></a>heads_chance <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="fl">0.99</span>, <span class="at">by =</span> <span class="fl">0.005</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a>heads_fraction <span class="ot">&lt;-</span> <span class="fl">0.7</span></span>
+<span id="cb2-4"><a aria-label="4"></a>mean_loglik <span class="ot">&lt;-</span> heads_fraction <span class="sc">*</span> <span class="fu">log2</span>(heads_chance) <span class="sc">+</span></span>
+<span id="cb2-5"><a aria-label="5"></a>  (<span class="dv">1</span> <span class="sc">-</span> heads_fraction) <span class="sc">*</span> <span class="fu">log2</span>(<span class="dv">1</span> <span class="sc">-</span> heads_chance)</span>
+<span id="cb2-6"><a aria-label="6"></a><span class="co"># at the fraction of heads itself, the divergence is zero</span></span>
+<span id="cb2-7"><a aria-label="7"></a>best_loglik <span class="ot">&lt;-</span> heads_fraction <span class="sc">*</span> <span class="fu">log2</span>(heads_fraction) <span class="sc">+</span></span>
+<span id="cb2-8"><a aria-label="8"></a>  (<span class="dv">1</span> <span class="sc">-</span> heads_fraction) <span class="sc">*</span> <span class="fu">log2</span>(<span class="dv">1</span> <span class="sc">-</span> heads_fraction)</span>
+<span id="cb2-9"><a aria-label="9"></a>model_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>)</span>
+<span id="cb2-10"><a aria-label="10"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">6.5</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb2-11"><a aria-label="11"></a><span class="fu">matplot</span>(</span>
+<span id="cb2-12"><a aria-label="12"></a>  <span class="at">x =</span> heads_chance,</span>
+<span id="cb2-13"><a aria-label="13"></a>  <span class="at">y =</span> <span class="fu">cbind</span>(best_loglik <span class="sc">-</span> mean_loglik, mean_loglik),</span>
+<span id="cb2-14"><a aria-label="14"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb2-15"><a aria-label="15"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,</span>
+<span id="cb2-16"><a aria-label="16"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb2-17"><a aria-label="17"></a>  <span class="at">col =</span> model_colors,</span>
+<span id="cb2-18"><a aria-label="18"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb2-19"><a aria-label="19"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>),</span>
+<span id="cb2-20"><a aria-label="20"></a>  <span class="at">xlab =</span> <span class="st">"Probability of heads in the model"</span>,</span>
+<span id="cb2-21"><a aria-label="21"></a>  <span class="at">ylab =</span> <span class="st">"Bits per flip"</span></span>
+<span id="cb2-22"><a aria-label="22"></a>)</span>
+<span id="cb2-23"><a aria-label="23"></a><span class="fu">abline</span>(<span class="at">v =</span> heads_fraction, <span class="at">lty =</span> <span class="dv">3</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb2-24"><a aria-label="24"></a><span class="fu">legend</span>(</span>
+<span id="cb2-25"><a aria-label="25"></a>  <span class="st">"bottom"</span>,</span>
+<span id="cb2-26"><a aria-label="26"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"divergence"</span>, <span class="st">"average log-likelihood"</span>),</span>
+<span id="cb2-27"><a aria-label="27"></a>  <span class="at">col =</span> model_colors,</span>
+<span id="cb2-28"><a aria-label="28"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,</span>
+<span id="cb2-29"><a aria-label="29"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb2-30"><a aria-label="30"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-31"><a aria-label="31"></a>  <span class="at">text.width =</span> <span class="cn">NA</span>,</span>
+<span id="cb2-32"><a aria-label="32"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb2-33"><a aria-label="33"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.38</span>),</span>
+<span id="cb2-34"><a aria-label="34"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span></span>
+<span id="cb2-35"><a aria-label="35"></a>)</span>
+<span id="cb2-36"><a aria-label="36"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-maximum-likelihood-kl-divergence" class="quarto-float quarto-figure quarto-figure-center" alt="Two curves against the chance of heads in the model, from 0 to 1. One solid curve is a valley that touches 0 at 0.7, which a dotted vertical line marks. One dashed curve is the same valley turned upside down, with its top at about -0.88 on the same dotted line.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-maximum-likelihood-kl-divergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Divergence</a> of each coin model from the <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution">empirical distribution</a> of <span class="math inline">\(70\)</span> heads in <span class="math inline">\(100\)</span> flips, and average <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> of the model. The dotted line marks the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a>. The dashed curve continues below the plot.
+</figcaption><div aria-describedby="fig-maximum-likelihood-kl-divergence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="kl-divergence_files/figure-html/maximum-likelihood-kl-divergence-plot-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Divergence of each coin model from the empirical distribution of 70 heads in 100 flips, and average log-likelihood of the model. The dotted line marks the fraction of heads. The dashed curve continues below the plot."><img data-src="kl-divergence_files/figure-html/maximum-likelihood-kl-divergence-plot-1.svg" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="rem-maximum-likelihood-kl-divergence-loss" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (One labeled example). </span>Take a single labeled example, so that <span class="math inline">\(n = 1\)</span>. The <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution">empirical distribution</a> then puts all its mass on the observed label. So <a href="#/thm-maximum-likelihood-kl-divergence" class="quarto-xref">Theorem&nbsp;1</a> says that the model with the largest <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> for that label is the model with the smallest divergence from it. This single-example case is the one that <a href="./source-coding.html#rem-cross-entropy-loss">the cross-entropy loss remark</a> describes.</p>
@@ -405,41 +454,41 @@
 </section><section class="slide level2"><div id="exm-data-favor-the-true-model" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (A fair coin against a model that expects heads)</strong></span> A coin is fair, and a model says that it lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.6\)</span>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> of the model from the truth is</p>
 <p><span id="eq-exm-data-favor-the-true-model"><span class="math display">\[\frac{1}{2} \log_2 \frac{0.5}{0.6} + \frac{1}{2} \log_2 \frac{0.5}{0.4} \approx -0.131517 + 0.160964 = 0.029447 \tag{6}\]</span></span></p>
-<p><a href="./entropy.html#def-bit">bits</a> per flip. <a href="#/fig-data-favor-the-true-model" class="quarto-xref">Figure&nbsp;1</a> adds up the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> in <a href="#/thm-data-favor-the-true-model" class="quarto-xref">Theorem&nbsp;2</a> flip by flip, for six simulated coins.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
-<span id="cb2-2"><a aria-label="2"></a>n_coins <span class="ot">&lt;-</span> <span class="dv">6</span></span>
-<span id="cb2-3"><a aria-label="3"></a>fair <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">tails =</span> <span class="fl">0.5</span>, <span class="at">heads =</span> <span class="fl">0.5</span>)</span>
-<span id="cb2-4"><a aria-label="4"></a>model <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">tails =</span> <span class="fl">0.4</span>, <span class="at">heads =</span> <span class="fl">0.6</span>)</span>
-<span id="cb2-5"><a aria-label="5"></a>bits_per_side <span class="ot">&lt;-</span> <span class="fu">log2</span>(fair <span class="sc">/</span> model)</span>
-<span id="cb2-6"><a aria-label="6"></a>divergence <span class="ot">&lt;-</span> <span class="fu">sum</span>(fair <span class="sc">*</span> bits_per_side)</span>
-<span id="cb2-7"><a aria-label="7"></a>simulate_evidence <span class="ot">&lt;-</span> <span class="cf">function</span>(coin) {</span>
-<span id="cb2-8"><a aria-label="8"></a>  flips <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">names</span>(fair), <span class="at">size =</span> n_flips, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb2-9"><a aria-label="9"></a>  <span class="fu">cumsum</span>(bits_per_side[flips])</span>
-<span id="cb2-10"><a aria-label="10"></a>}</span>
-<span id="cb2-11"><a aria-label="11"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb2-12"><a aria-label="12"></a>evidence <span class="ot">&lt;-</span> <span class="fu">vapply</span>(<span class="fu">seq_len</span>(n_coins), simulate_evidence, <span class="fu">numeric</span>(n_flips))</span>
-<span id="cb2-13"><a aria-label="13"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb2-14"><a aria-label="14"></a><span class="fu">matplot</span>(</span>
-<span id="cb2-15"><a aria-label="15"></a>  <span class="at">x =</span> <span class="fu">seq_len</span>(n_flips),</span>
-<span id="cb2-16"><a aria-label="16"></a>  <span class="at">y =</span> evidence,</span>
-<span id="cb2-17"><a aria-label="17"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
-<span id="cb2-18"><a aria-label="18"></a>  <span class="at">lty =</span> <span class="dv">1</span>,</span>
-<span id="cb2-19"><a aria-label="19"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
-<span id="cb2-20"><a aria-label="20"></a>  <span class="at">bty =</span> <span class="st">"l"</span>,</span>
-<span id="cb2-21"><a aria-label="21"></a>  <span class="at">xlab =</span> <span class="st">"Flips"</span>,</span>
-<span id="cb2-22"><a aria-label="22"></a>  <span class="at">ylab =</span> <span class="st">"Bits in favor of the fair coin"</span></span>
-<span id="cb2-23"><a aria-label="23"></a>)</span>
-<span id="cb2-24"><a aria-label="24"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">col =</span> <span class="st">"gray60"</span>)</span>
-<span id="cb2-25"><a aria-label="25"></a><span class="fu">abline</span>(<span class="at">a =</span> <span class="dv">0</span>, <span class="at">b =</span> divergence, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">3</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb2-26"><a aria-label="26"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="./entropy.html#def-bit">bits</a> per flip. <a href="#/fig-data-favor-the-true-model" class="quarto-xref">Figure&nbsp;2</a> adds up the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> in <a href="#/thm-data-favor-the-true-model" class="quarto-xref">Theorem&nbsp;2</a> flip by flip, for six simulated coins.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb3-2"><a aria-label="2"></a>n_coins <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb3-3"><a aria-label="3"></a>fair <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">tails =</span> <span class="fl">0.5</span>, <span class="at">heads =</span> <span class="fl">0.5</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a>model <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">tails =</span> <span class="fl">0.4</span>, <span class="at">heads =</span> <span class="fl">0.6</span>)</span>
+<span id="cb3-5"><a aria-label="5"></a>bits_per_side <span class="ot">&lt;-</span> <span class="fu">log2</span>(fair <span class="sc">/</span> model)</span>
+<span id="cb3-6"><a aria-label="6"></a>divergence <span class="ot">&lt;-</span> <span class="fu">sum</span>(fair <span class="sc">*</span> bits_per_side)</span>
+<span id="cb3-7"><a aria-label="7"></a>simulate_evidence <span class="ot">&lt;-</span> <span class="cf">function</span>(coin) {</span>
+<span id="cb3-8"><a aria-label="8"></a>  flips <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">names</span>(fair), <span class="at">size =</span> n_flips, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-9"><a aria-label="9"></a>  <span class="fu">cumsum</span>(bits_per_side[flips])</span>
+<span id="cb3-10"><a aria-label="10"></a>}</span>
+<span id="cb3-11"><a aria-label="11"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb3-12"><a aria-label="12"></a>evidence <span class="ot">&lt;-</span> <span class="fu">vapply</span>(<span class="fu">seq_len</span>(n_coins), simulate_evidence, <span class="fu">numeric</span>(n_flips))</span>
+<span id="cb3-13"><a aria-label="13"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb3-14"><a aria-label="14"></a><span class="fu">matplot</span>(</span>
+<span id="cb3-15"><a aria-label="15"></a>  <span class="at">x =</span> <span class="fu">seq_len</span>(n_flips),</span>
+<span id="cb3-16"><a aria-label="16"></a>  <span class="at">y =</span> evidence,</span>
+<span id="cb3-17"><a aria-label="17"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb3-18"><a aria-label="18"></a>  <span class="at">lty =</span> <span class="dv">1</span>,</span>
+<span id="cb3-19"><a aria-label="19"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb3-20"><a aria-label="20"></a>  <span class="at">bty =</span> <span class="st">"l"</span>,</span>
+<span id="cb3-21"><a aria-label="21"></a>  <span class="at">xlab =</span> <span class="st">"Flips"</span>,</span>
+<span id="cb3-22"><a aria-label="22"></a>  <span class="at">ylab =</span> <span class="st">"Bits in favor of the fair coin"</span></span>
+<span id="cb3-23"><a aria-label="23"></a>)</span>
+<span id="cb3-24"><a aria-label="24"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">col =</span> <span class="st">"gray60"</span>)</span>
+<span id="cb3-25"><a aria-label="25"></a><span class="fu">abline</span>(<span class="at">a =</span> <span class="dv">0</span>, <span class="at">b =</span> divergence, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">3</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb3-26"><a aria-label="26"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-data-favor-the-true-model" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-data-favor-the-true-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: <a href="./entropy.html#def-bit">Bits</a> in favor of the true model for six simulated coins, and a dashed line that rises by the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> at each flip.
+Figure&nbsp;2: <a href="./entropy.html#def-bit">Bits</a> in favor of the true model for six simulated coins, and a dashed line that rises by the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> at each flip.
 </figcaption><div aria-describedby="fig-data-favor-the-true-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="kl-divergence_files/figure-html/data-favor-the-true-model-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Bits in favor of the true model for six simulated coins, and a dashed line that rises by the divergence at each flip."><img data-src="kl-divergence_files/figure-html/data-favor-the-true-model-1.svg" alt="Six jagged lines over 2000 flips. The height is the number of bits of evidence for the fair coin. All six start near 0 and some dip below it in the first few hundred flips. Later they rise around a dashed straight line, which reaches about 59 bits at 2000 flips." width="672"></a></p>
+<figure><p><a href="kl-divergence_files/figure-html/data-favor-the-true-model-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Bits in favor of the true model for six simulated coins, and a dashed line that rises by the divergence at each flip."><img data-src="kl-divergence_files/figure-html/data-favor-the-true-model-1.svg" alt="Six jagged lines over 2000 flips. The height is the number of bits of evidence for the fair coin. All six start near 0 and some dip below it in the first few hundred flips. Later they rise around a dashed straight line, which reaches about 59 bits at 2000 flips." width="672"></a></p>
 </figure>
 </div>
 </div>
