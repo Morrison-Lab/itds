@@ -11,6 +11,7 @@ $$
 \ba
 \bregdivf{\negentropy}{\truepmf}{\forecast}
 &= \sumto{\classlabel}{\nclasses} \paren{\truepmff{\classlabel} \lnf{\truepmff{\classlabel}} - \forecastf{\classlabel} \lnf{\forecastf{\classlabel}} - \paren{1 + \lnf{\forecastf{\classlabel}}} \paren{\truepmff{\classlabel} - \forecastf{\classlabel}}} \\
+&= \sumto{\classlabel}{\nclasses} \paren{\truepmff{\classlabel} \lnf{\truepmff{\classlabel}} - \truepmff{\classlabel} \lnf{\forecastf{\classlabel}} - \paren{\truepmff{\classlabel} - \forecastf{\classlabel}}} \\
 &= \sumto{\classlabel}{\nclasses} \truepmff{\classlabel} \paren{\lnf{\truepmff{\classlabel}} - \lnf{\forecastf{\classlabel}}} \\
 &= \kldivf{\truepmf}{\forecast}.
 \ea

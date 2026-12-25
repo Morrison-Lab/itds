@@ -2,9 +2,10 @@
 #### The excess loss of a wrong forecast is a Bregman divergence
 
 
+Consider only [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) that are positive everywhere.
 Let $\loss$ be a [proper scoring rule](proper-scoring-rules.qmd#def-proper-scoring-rule) with the form of @eq-proper-loss-convex,
 and let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$.
-Then the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of a [forecast](proper-scoring-rules.qmd#def-probability-forecast) $\forecast$ minus that of $\truepmf$ is their [Bregman divergence](#def-bregman-divergence):
+Then the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of a [forecast](proper-scoring-rules.qmd#def-probability-forecast) $\forecast$ minus that of $\truepmf$ is their [Bregman divergence](#def-bregman-divergence), with the same [subgradients](#def-subgradient):
 
 $$
 \E{\lossf{\forecast, \Outvar}} - \E{\lossf{\truepmf, \Outvar}} = \bregdivf{\negentropy}{\truepmf}{\forecast}.
@@ -14,7 +15,7 @@ $$ {#eq-excess-loss-bregman}
 
 ::: proof
 
-By the first line of @eq-proper-loss-convex-proof, the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of $\forecast$ is
+By the second line of @eq-proper-loss-convex-proof, the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of $\forecast$ is
 
 $$
 \E{\lossf{\forecast, \Outvar}} = -\negentropyf{\forecast} - \sumto{\classlabel}{\nclasses} \subgradatf{\forecast}{\classlabel} \paren{\truepmff{\classlabel} - \forecastf{\classlabel}}.
