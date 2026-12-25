@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:14:21 (PST)
+Last modified: 2026-12-24 21:35:42 (PST)
 
 The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of an unobserved quantity is often too hard to compute. Variational inference replaces it with a simpler stand-in that is close to it, where closeness is measured by the [KL divergence](kl-divergence.llms.md).
 
@@ -351,8 +351,17 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 > \end{aligned}
 > \tag{16}$$
 
+## Further reading
+
+> **NOTE:**
+>
+> - MacKay ([2003, secs. 33.1–33.5](#ref-mackay2003information)): variational methods in physics and in Bayesian inference.
+> - Blei et al. ([2017](#ref-blei2017variational)): a review of variational inference for statisticians.
+
 ## References
 
 Blei, David M., Alp Kucukelbir, and Jon D. McAuliffe. 2017. “Variational Inference: A Review for Statisticians.” *Journal of the American Statistical Association* 112 (518): 859–77. <https://doi.org/10.1080/01621459.2017.1285773>.
+
+MacKay, David J. C. 2003. *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press.
 
 Back to top

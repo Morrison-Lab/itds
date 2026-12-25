@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:14:21 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 21:35:42 (PST)</p>
 </section><section class="slide level2"><p>An analyst often looks at a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> first, and then decides which <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> to <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a>. The largest of several <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample means</a> tends to be larger than the mean that it estimates. Two results give <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bounds</a> on the error of a sample mean chosen after seeing the sample. The first uses the <a href="./mutual-information.html#def-mutual-information">information</a> that the choice contains about the sample. The second is a PAC-Bayes <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a>, which uses the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight">weights</a> chosen before and after seeing the sample. Both follow from <a href="#/thm-change-of-distribution">one inequality</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-change-of-distribution" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Changing the distribution of a mean</h1>
@@ -853,6 +853,14 @@ n\ge \frac{20 {\ln\mathopen{}\left(11\right)\mathclose{}}}{2 \times 0.05^2} \app
 <p><span id="eq-sol-best-weights-formula"><span class="math display">\[
 p(k) = \frac{q(k) {\operatorname{exp}\mathopen{}\left\{-\lambda a_k\right\}\mathclose{}}}{\sum_{j=1}^{K} q(j) {\operatorname{exp}\mathopen{}\left\{-\lambda a_j\right\}\mathclose{}}}.
 \tag{26}\]</span></span></p>
+</div>
+</section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
+
+</section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026, secs. 6.1–6.3</a>)</span>: PAC-Bayes <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bounds</a> and <a href="./pac-bayes-bounds.html#def-adaptive-analysis">adaptive data analysis</a>. A free copy is on <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">the author’s website</a>.</li>
+</ul>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

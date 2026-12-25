@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:14:21 (PST)
+Last modified: 2026-12-24 21:35:42 (PST)
 
 Suppose we have some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), such as the results of ten flips of one coin. One of two known [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) produced all of them, and we must decide which one. For the coin, we might know that it is either fair or lands heads 90% of the time. If the two distributions are similar, every method of deciding is often wrong unless we have many observations. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) describes how different they are: the smaller it is, the more observations a [test](#def-two-distribution-test) needs to tell them apart.
 
@@ -664,7 +664,16 @@ Suppose we have some [observations](https://morrison-lab.github.io/sds/explorato
 >
 > For distributions with [probability density functions](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) replace the sums on this page. Take two Gaussian distributions with the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ and with [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that differ by $\Delta$. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between them is $\Delta^2 / (2 \sigma^2)$ [nats](entropy.llms.md#def-nat). By the integral version of [Theorem 4](#thm-testing-sample-size), every [test between](#def-two-distribution-test) them has a total error of at least $\tfrac{1}{2}$ when $n$ is at most $\sigma^2/ \Delta^2$.
 
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 2.3.1](#ref-duchi2026information)): the least error of a [test between two distributions](testing-two-distributions.llms.md#def-two-distribution-test). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Cover and Thomas ([2006, secs. 11.7–11.9](#ref-cover2006elements)): [tests](testing-two-distributions.llms.md#def-two-distribution-test) from many [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+
 # References
+
+Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
 
 Duchi, John. 2026. *Information Theory, Learning, and Statistics*. <https://web.stanford.edu/~jduchi/projects/Duchi27.pdf>.
 

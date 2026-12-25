@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:14:21 (PST)
+Last modified: 2026-12-24 21:35:42 (PST)
 
 A published number can reveal something about one person in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). [Differential privacy](#def-differential-privacy) requires that the published output has nearly the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) when one person’s reply changes. So an output that depends on the sample must be partly [random](https://morrison-lab.github.io/pds/notation.html#def-random). For the two [mechanisms](#def-mechanism) on this page, more privacy gives a less accurate result. Privacy also gives an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the outputs for two similar samples, and on the [information](mutual-information.llms.md#def-mutual-information) that the output contains about the sample. So a [test](testing-two-distributions.llms.md#def-two-distribution-test) that uses private replies needs more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so divergences are in [nats](entropy.llms.md#def-nat).
 
@@ -754,6 +754,12 @@ A published number can reveal something about one person in the [sample](https:/
 > \tag{40}$$
 >
 > The odds before are $w / (1 - w)$. By [Lemma 1](#lem-private-values), the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_s(y) / p_{s'}(y)$ is at most $\text{e}^{\varepsilon}$ ([Duchi 2026](#ref-duchi2026information), proposition 8.1.6).
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, chap. 8](#ref-duchi2026information)): private [mechanisms](differential-privacy.llms.md#def-mechanism) and the privacy that remains when several of them use one person’s record. A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
 
 # References
 

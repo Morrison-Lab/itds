@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 19:14:21 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 21:35:42 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./concentration-inequalities.html">concentration inequalities</a> say how far one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> can be from its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a>. An <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> often uses many sample means. For example, a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a> estimator compares the average <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> of every parameter value. This page <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bounds</a> the largest of these errors, and then uses the bound for estimators that minimize an average <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">loss</a>. The number of <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">functions</a> enters only through its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a>, which is a number of <a href="./entropy.html#def-nat">nats</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-uniform-deviation" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The largest deviation over a set of functions</h1>
@@ -596,7 +596,7 @@ n= \frac{{\ln\mathopen{}\left(40 K\right)\mathclose{}}}{2 t^2}.
 <!-- check-example-placement: allow: the example after the next definition uses both definitions -->
 <p>Let <span class="math inline">\(\delta\)</span> be a positive number, and let <span class="math inline">\(\mathcal{F}\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> of <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">functions</a>. The <strong>covering number</strong> <span class="math inline">\({N\mathopen{}\left(\delta\right)\mathclose{}}\)</span> is the smallest size of a <a href="#/def-finite-cover">finite cover</a> of <span class="math inline">\(\mathcal{F}\)</span> at tolerance <span class="math inline">\(\delta\)</span>:</p>
 <p><span id="eq-covering-number"><span class="math display">\[
-{N\mathopen{}\left(\delta\right)\mathclose{}} \stackrel{\text{def}}{=}\min {\mathopen{}\left\{m : \text{some } m \text{ functions are a finite cover of } \mathcal{F}\text{ at tolerance } \delta\right\}\mathclose{}}.
+{N\mathopen{}\left(\delta\right)\mathclose{}} \stackrel{\text{def}}{=}\min {\mathopen{}\left\{m : \text{some } m \text{ functions are a finite cover at tolerance } \delta\right\}\mathclose{}}.
 \tag{17}\]</span></span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- m counts the functions of a cover -->

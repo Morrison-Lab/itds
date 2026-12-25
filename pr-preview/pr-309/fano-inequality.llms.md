@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:14:21 (PST)
+Last modified: 2026-12-24 21:35:42 (PST)
 
 Suppose that one of many possibilities is true, such as which one of $1024$ treatments works, and that we [guess](#def-guess) which one from some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If the observations carry little [information](mutual-information.llms.md#def-mutual-information) about it, the guess is often wrong, whatever method we use. Fano’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on how often. [Testing between two distributions](testing-two-distributions.llms.md) covers the case of two possibilities.
 
@@ -637,7 +637,16 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > As $n$ grows, the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) tends to $1/2$. A long [code](channel-capacity.llms.md#def-channel-code) at twice the [capacity](channel-capacity.llms.md#def-channel-capacity) is wrong at least about half of the time.
 
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, secs. 2.3.2 and 9.4](#ref-duchi2026information)): [Fano’s inequality](fano-inequality.llms.md#thm-fano) and [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) from it. A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Cover and Thomas ([2006, secs. 2.10 and 7.9](#ref-cover2006elements)): [Fano’s inequality](fano-inequality.llms.md#thm-fano) and its use for [channel codes](channel-capacity.llms.md#def-channel-code) above the [capacity](channel-capacity.llms.md#def-channel-capacity).
+
 # References
+
+Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
 
 Duchi, John. 2026. *Information Theory, Learning, and Statistics*. <https://web.stanford.edu/~jduchi/projects/Duchi27.pdf>.
 

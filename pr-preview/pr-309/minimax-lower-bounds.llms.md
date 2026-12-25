@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:14:21 (PST)
+Last modified: 2026-12-24 21:35:42 (PST)
 
 Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a treatment works from $100$ patients. We might ask for a better [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) than the fraction of successes, and how much better any estimator could be. A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [minimax risk](#def-minimax-risk) shows how much improvement is still possible: it is a [mean squared error](#def-mse-parameter-value) that every estimator reaches or exceeds for some value of the true probability. The proofs turn an accurate estimator into an accurate [guess](fano-inequality.llms.md#def-guess), and use the results on wrong guesses from [Testing between two distributions](testing-two-distributions.llms.md) and [Fano’s inequality](fano-inequality.llms.md).
 
@@ -561,6 +561,12 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > *Remark 2* (Sources, and more general forms). Chapter 9 of Duchi ([2026](#ref-duchi2026information)) covers the same three methods for [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) on any set and for other kinds of error. Its Proposition 9.2.1 is the source of [Lemma 1](#lem-estimate-to-guess), and its [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) (9.3.3) and Proposition 9.4.3 correspond to [Theorem 1](#thm-le-cam) and [Theorem 2](#thm-fano-minimax). Its [Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 9.5.2 and the simpler form (9.5.3) correspond to [Theorem 3](#thm-assouad). Its Example 9.3.1 finds a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for one coin.
 >
 > A lower bound on the [minimax risk](#def-minimax-risk) is about the hardest value of the parameter, not about every value. The [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) that is always $\tfrac{1}{2}$ has no error for a fair coin, and it has a [worst-case mean squared error](#def-worst-case-mse) of $\tfrac{1}{4}$ over all coins.
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, secs. 9.1–9.4](#ref-duchi2026information)): [minimax risk](minimax-lower-bounds.llms.md#def-minimax-risk), Le Cam’s method, and Fano’s method. A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
 
 # References
 
