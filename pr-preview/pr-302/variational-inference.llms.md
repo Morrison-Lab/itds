@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:25:25 (PST)
+Last modified: 2026-12-24 19:29:56 (PST)
 
 The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of an unobserved quantity is often too hard to compute. Variational inference replaces it with a simpler stand-in that is close to it, where closeness is measured by the [KL divergence](kl-divergence.llms.md).
 
@@ -329,6 +329,27 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 > $$q_1(0) \propto {\operatorname{exp}\mathopen{}\left\{\ln 0.1\right\}\mathclose{}} = 0.1, \qquad q_1(1) \propto {\operatorname{exp}\mathopen{}\left\{\ln 0.4\right\}\mathclose{}} = 0.4. \tag{15}$$
 >
 > Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is $0.5$. Divided by it, they become $0.2$ and $0.8$. These two numbers are the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $z_1$ given $z_2 = 1$.
+
+> **NOTE:**
+>
+> **Exercise 3 (Two fair coins as a stand-in)**  
+>
+> Take the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of [Exercise 2](#exr-first-mean-field-update), and let $q$ make $z_1$ and $z_2$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), each equal to $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$.
+>
+> How far below the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [evidence](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood) is the [ELBO](#def-evidence-lower-bound) of $q$, in [nats](entropy.llms.md#def-nat)?
+
+> **NOTE:**
+>
+> *Solution 3*.
+>
+> The gap is about $0.223$ [nats](entropy.llms.md#def-nat). By [Theorem 1](#thm-evidence-lower-bound-decomposition) the gap is the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior). The stand-in gives each of the four [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.25$. The posterior gives $0.4$ to two of the pairs and $0.1$ to the other two. So the divergence is
+>
+> $$\begin{aligned}
+> 2 \times 0.25 \ln \frac{0.25}{0.4} + 2 \times 0.25 \ln \frac{0.25}{0.1}
+> &\approx -0.235 + 0.458 \\
+> &= 0.223.
+> \end{aligned}
+> \tag{16}$$
 
 ## References
 

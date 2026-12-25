@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 18:25:25 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 19:29:56 (PST)</p>
 </section><section class="slide level2"><p>Suppose we have some <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>, such as the results of ten flips of one coin. One of two known <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> produced all of them, and we must decide which one. For the coin, we might know that it is either fair or lands heads 90% of the time. If the two distributions are similar, every method of deciding is often wrong unless we have many observations. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> describes how different they are: the smaller it is, the more observations a <a href="#/def-two-distribution-test">test</a> needs to tell them apart.</p>
 </section><section><section id="sec-two-distribution-tests" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Tests and their errors</h1>
@@ -880,15 +880,30 @@ Figure&nbsp;5: Least <a href="#/def-total-testing-error">total error of a test</
 </div>
 <p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> is <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \approx 0.0204\)</span> <a href="./entropy.html#def-nat">nats</a> per flip. By <a href="#/thm-kl-divergence-n-fold" class="quarto-xref">Theorem&nbsp;3</a>, it is <span class="math inline">\(80\)</span> times as large, or about <span class="math inline">\(1.63\)</span> nats, for <span class="math inline">\(80\)</span> flips. For a <a href="#/def-total-testing-error">total error</a> of at most <span class="math inline">\(0.1\)</span>, <a href="#/cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a> says that at least <span class="math inline">\(80\)</span> flips are needed. The best <a href="#/def-two-distribution-test">test</a> first reaches that total error at <span class="math inline">\(267\)</span> flips, so the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> is correct, but it is less than the number of flips needed.</p>
 </div>
+</section><section class="slide level2"><div id="exr-three-outcome-test" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Testing from one observation with three outcomes)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<p>Under <span class="math inline">\(p\)</span>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(3\)</span> have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(0.5\)</span>, <span class="math inline">\(0.3\)</span>, and <span class="math inline">\(0.2\)</span>. Under <span class="math inline">\(q\)</span>, they have probabilities <span class="math inline">\(0.2\)</span>, <span class="math inline">\(0.3\)</span>, and <span class="math inline">\(0.5\)</span>.</p>
+<p>What is the least <a href="#/def-total-testing-error">total error of a test</a> between <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> from one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observation</a>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-three-outcome-test" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<p>The least <a href="#/def-total-testing-error">total error</a> is <span class="math inline">\(0.7\)</span>. By <a href="#/thm-least-testing-error" class="quarto-xref">Theorem&nbsp;1</a> it is one minus the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a>, which is half of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute differences</a>:</p>
+<p><span id="eq-sol-three-outcome-test"><span class="math display">\[
+\tfrac{1}{2} \mathopen{}\left(\mathopen{}\left|0.5 - 0.2\right|\mathclose{} + \mathopen{}\left|0.3 - 0.3\right|\mathclose{} + \mathopen{}\left|0.2 - 0.5\right|\mathclose{}\right)\mathclose{} = 0.3.
+\tag{26}\]</span></span></p>
+<p>The <a href="#/def-two-distribution-test">test</a> that chooses <span class="math inline">\(q\)</span> only for the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(3\)</span> has total error <span class="math inline">\(0.7\)</span>. It is wrong with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.2\)</span> under <span class="math inline">\(p\)</span> and with probability <span class="math inline">\(0.2 + 0.3 = 0.5\)</span> under <span class="math inline">\(q\)</span>. The choice for the outcome <span class="math inline">\(2\)</span> does not matter, because this outcome has the same probability under <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span>.</p>
+</div>
 </section><section class="slide level2"><div id="exr-kl-divergence-small-bias" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (The divergence between two coins is at most proportional to the squared difference)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 2 (The divergence between two coins is at most proportional to the squared difference)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p>Let <span class="math inline">\(p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}\)</span> be the mass function of a coin that is biased toward heads, which is <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span>. The difference <span class="math inline">\(\Delta\)</span> is a positive number, at most <span class="math inline">\(\tfrac{1}{4}\)</span>.</p>
 <p>Show that the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> in <a href="./entropy.html#def-nat">nats</a> satisfies <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \le \tfrac{8}{3} \Delta^2\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-kl-divergence-small-bias" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span></p>
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <!-- restated-ok: this inequality is one step toward cor-flips-small-bias, which states the result -->
@@ -905,18 +920,18 @@ Figure&nbsp;5: Least <a href="#/def-total-testing-error">total error of a test</
 &amp;\le \tfrac{4}{3} \cdot 2 \Delta^2 &amp;&amp; \text{(} 1 - 4 \Delta^2 \ge \tfrac{3}{4} \text{)} \\
 &amp;= \tfrac{8}{3} \Delta^2. &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{26}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p>The first <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> is <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent">a property of the logarithm</a>. The second holds because the difference is at most one quarter.</p>
 </div>
 </section><section class="slide level2"><div id="exr-flips-needed-small-bias" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (A slightly biased coin needs many flips)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 3 (A slightly biased coin needs many flips)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p>Let <span class="math inline">\(p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}\)</span> be the mass function of a coin that is biased toward heads, which is <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span>. The difference <span class="math inline">\(\Delta\)</span> is a positive number, at most <span class="math inline">\(\tfrac{1}{4}\)</span>. Let <span class="math inline">\(\delta\)</span> be in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>.</p>
-<p>Show from <a href="#/exr-kl-divergence-small-bias" class="quarto-xref">Exercise&nbsp;1</a> that a <a href="#/def-two-distribution-test">test between</a> <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span> with <a href="#/def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> needs at least <span class="math inline">\(\tfrac{3}{4} (1 - \delta)^2 / \Delta^2\)</span> flips.</p>
+<p>Show from <a href="#/exr-kl-divergence-small-bias" class="quarto-xref">Exercise&nbsp;2</a> that a <a href="#/def-two-distribution-test">test between</a> <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span> with <a href="#/def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> needs at least <span class="math inline">\(\tfrac{3}{4} (1 - \delta)^2 / \Delta^2\)</span> flips.</p>
 </div>
 </section><section class="slide level2"><div id="sol-flips-needed-small-bias" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<p><span class="proof-title"><em>Solution 3</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <!-- restated-ok: cor-flips-small-bias restates this inequality as its left side -->
@@ -927,18 +942,18 @@ n
 &amp;\ge \frac{2 (1 - \delta)^2}{\tfrac{8}{3} \Delta^2} &amp;&amp; \text{(the divergence is at most } \tfrac{8}{3} \Delta^2 \text{)} \\
 &amp;= \frac{3 (1 - \delta)^2}{4 \Delta^2}. &amp;&amp; \text{(simplify)}
 \end{aligned}
-\tag{27}\]</span></span></p>
-<p>The first step is <a href="#/cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a>, and the second is <a href="#/exr-kl-divergence-small-bias" class="quarto-xref">Exercise&nbsp;1</a>.</p>
+\tag{28}\]</span></span></p>
+<p>The first step is <a href="#/cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a>, and the second is <a href="#/exr-kl-divergence-small-bias" class="quarto-xref">Exercise&nbsp;2</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-flips-enough-small-bias" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Counting heads detects a slightly biased coin)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Counting heads detects a slightly biased coin)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p>Let <span class="math inline">\(p = \mathopen{}\left(\tfrac{1}{2}, \tfrac{1}{2}\right)\mathclose{}\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> of a fair coin, and let <span class="math inline">\(q = \mathopen{}\left(\tfrac{1}{2} + \Delta, \tfrac{1}{2} - \Delta\right)\mathclose{}\)</span> be the mass function of a coin that is biased toward heads, which is <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> <span class="math inline">\(1\)</span>. The difference <span class="math inline">\(\Delta\)</span> is a positive number, at most <span class="math inline">\(\tfrac{1}{4}\)</span>. Let <span class="math inline">\(\delta\)</span> be in <span class="math inline">\(\mathopen{}\left(0, 1\right)\mathclose{}\)</span>. Consider the <a href="#/def-two-distribution-test">test between</a> <span class="math inline">\({p^{\otimes n}}\)</span> and <span class="math inline">\({q^{\otimes n}}\)</span> that chooses <span class="math inline">\({q^{\otimes n}}\)</span> exactly when the fraction of heads is more than <span class="math inline">\(\tfrac{1}{2} + \tfrac{\Delta}{2}\)</span>.</p>
 <p>Show from <a href="https://morrison-lab.github.io/pds/limit-theorems.html#thm-hoeffding">Hoeffding’s inequality</a> that this <a href="#/def-two-distribution-test">test</a> has <a href="#/def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> whenever the number of flips <span class="math inline">\(n\)</span> is at least <span class="math inline">\(\tfrac{2}{\Delta^2} {\ln\mathopen{}\left(\tfrac{2}{\delta}\right)\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-flips-enough-small-bias" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<p><span class="proof-title"><em>Solution 4</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
 <p>Let <span class="math inline">\(X_i\)</span> be <span class="math inline">\(1\)</span> if flip <span class="math inline">\(i\)</span> is heads and <span class="math inline">\(0\)</span> if it is tails, and let <span class="math inline">\({{\bar{X}}_{n}}\)</span> be the fraction of heads.</p>
@@ -952,7 +967,7 @@ n
 &amp;\le 2 \text{e}^{-{\ln\mathopen{}\left(2 / \delta\right)\mathclose{}}} &amp;&amp; \text{(} n\Delta^2 / 2 \ge {\ln\mathopen{}\left(2 / \delta\right)\mathclose{}} \text{)} \\
 &amp;= \delta. &amp;&amp; \text{(simplify)}
 \end{aligned}
-\tag{28}\]</span></span></p>
+\tag{29}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-flips-small-bias" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 2 (The number of flips needed is between two constants over the squared difference)</strong></span> &nbsp;</p>
@@ -963,16 +978,16 @@ n
 \frac{3 (1 - \delta)^2}{4} \cdot\frac{1}{\Delta^2}
 \le n^* \le
 {\mathopen{}\left\lceil 2 {\ln\mathopen{}\left(\frac{2}{\delta}\right)\mathclose{}} \cdot\frac{1}{\Delta^2}\right\rceil\mathclose{}}.
-\tag{29}\]</span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The left <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> follows from <a href="#/cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a>, as <a href="#/exr-flips-needed-small-bias" class="quarto-xref">Exercise&nbsp;2</a> shows. The right inequality follows from <a href="#/exr-flips-enough-small-bias" class="quarto-xref">Exercise&nbsp;3</a>, because the <a href="#/def-two-distribution-test">test</a> there has <a href="#/def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> at that number of flips.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The left <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> follows from <a href="#/cor-testing-sample-size" class="quarto-xref">Corollary&nbsp;1</a>, as <a href="#/exr-flips-needed-small-bias" class="quarto-xref">Exercise&nbsp;3</a> shows. The right inequality follows from <a href="#/exr-flips-enough-small-bias" class="quarto-xref">Exercise&nbsp;4</a>, because the <a href="#/def-two-distribution-test">test</a> there has <a href="#/def-total-testing-error">total error</a> at most <span class="math inline">\(\delta\)</span> at that number of flips.</p>
 </div>
 </section><section class="slide level2"><div id="exm-flips-small-bias" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (A coin with 55 heads in 100)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two numbers -->
 <p>One coin is fair, and another lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.55\)</span>, so <span class="math inline">\(\Delta= 0.05\)</span> and <span class="math inline">\(1/\Delta^2 = 400\)</span>. Suppose that the <a href="#/def-total-testing-error">total error</a> must be at most <span class="math inline">\(\delta= 0.1\)</span>. <a href="#/cor-flips-small-bias" class="quarto-xref">Corollary&nbsp;2</a> puts the number of flips needed between</p>
-<p><span id="eq-exm-flips-small-bias"><span class="math display">\[\frac{3 \cdot 0.9^2}{4} \cdot 400 = 243 \quad \text{and} \quad {\mathopen{}\left\lceil 2 \ln 20 \cdot 400\right\rceil\mathclose{}} = 2397. \tag{30}\]</span></span></p>
+<p><span id="eq-exm-flips-small-bias"><span class="math display">\[\frac{3 \cdot 0.9^2}{4} \cdot 400 = 243 \quad \text{and} \quad {\mathopen{}\left\lceil 2 \ln 20 \cdot 400\right\rceil\mathclose{}} = 2397. \tag{31}\]</span></span></p>
 <p>If <span class="math inline">\(\Delta\)</span> is half as large, both numbers are about four times as large.</p>
 </div>
 </section><section class="slide level2"><div id="rem-testing-two-distributions-source" class="proof remark">

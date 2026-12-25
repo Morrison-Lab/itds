@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 18:25:25 (PST)
+Last modified: 2026-12-24 19:29:56 (PST)
 
 [Data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) often reach us with errors. A [diagnostic test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test) gives some wrong results, people misremember, and a survey has missing replies. The [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality) says that such errors never add [information](mutual-information.llms.md#def-mutual-information). It does not say how much information is lost. A *strong data processing inequality* does: a noisy [channel](channel-capacity.llms.md#def-channel) multiplies the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) by at most a number that is often less than one. This page finds such a number for every channel, and turns it into a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so divergences are in [nats](entropy.llms.md#def-nat).
 
@@ -22,9 +22,9 @@ Last modified: 2026-12-24 18:25:25 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Mass function of a channel output)** A [discrete channel](channel-capacity.llms.md#def-channel) $W$ replaces an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $x$ by a [random](https://morrison-lab.github.io/pds/notation.html#def-random) output. The output is $y$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${W\mathopen{}\left(y \mid x\right)\mathclose{}}$. When the input has the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$, the **output mass function** ${pW}$ gives the probability of each output:
+> *Remark 1* (Notation for the output of a channel). A [discrete channel](channel-capacity.llms.md#def-channel) $W$ replaces an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $x$ by a [random](https://morrison-lab.github.io/pds/notation.html#def-random) output. The output is $y$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${W\mathopen{}\left(y \mid x\right)\mathclose{}}$. When the input has the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$, the [output mass function](f-divergences.llms.md#def-channel-output-mass-function) is ${pW}$:
 >
-> $${\mathopen{}\left({pW}\right)\mathclose{}\mathopen{}\left(y\right)\mathclose{}} \stackrel{\text{def}}{=}\sum_{x} {p\mathopen{}\left(x\right)\mathclose{}} \, {W\mathopen{}\left(y \mid x\right)\mathclose{}}.
+> $${\mathopen{}\left({pW}\right)\mathclose{}\mathopen{}\left(y\right)\mathclose{}} = \sum_{x} {p\mathopen{}\left(x\right)\mathclose{}} \, {W\mathopen{}\left(y \mid x\right)\mathclose{}}.
 > \tag{1}$$
 
 > **NOTE:**
@@ -45,7 +45,7 @@ Last modified: 2026-12-24 18:25:25 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Contraction coefficient)** The **contraction coefficient** of a [channel](channel-capacity.llms.md#def-channel) $W$, also called its *Dobrushin [coefficient](#def-contraction-coefficient)*, is the largest [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between its output [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) for two [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) ([Duchi 2026](#ref-duchi2026information), definition 10.2):
+> **Definition 1 (Contraction coefficient)** The **contraction coefficient** of a [channel](channel-capacity.llms.md#def-channel) $W$, also called its *Dobrushin [coefficient](#def-contraction-coefficient)*, is the largest [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between its output [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) for two [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) ([Duchi 2026](#ref-duchi2026information), definition 10.2):
 >
 > $${\eta\mathopen{}\left(W\right)\mathclose{}} \stackrel{\text{def}}{=}\max_{x, x'} {{d_{\mathrm{TV}}}\mathopen{}\left({W\mathopen{}\left(\cdot \mid x\right)\mathclose{}}, {W\mathopen{}\left(\cdot \mid x'\right)\mathclose{}}\right)\mathclose{}}.
 > \tag{3}$$
@@ -166,7 +166,7 @@ Last modified: 2026-12-24 18:25:25 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Excess of one mass function over a multiple of another)** Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the same [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set), and let $\gamma$ be a number that is at least $1$. The [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) ${{\mathopen{}\left(\cdot\right)\mathclose{}}_{+}}$ of a number is the number itself if it is positive, and $0$ otherwise. The **excess** of $p$ over $\gamma$ times $q$ adds the positive parts of the differences:
+> **Definition 2 (Excess of one mass function over a multiple of another)** Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the same [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set), and let $\gamma$ be a number that is at least $1$. The [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) ${{\mathopen{}\left(\cdot\right)\mathclose{}}_{+}}$ of a number is the number itself if it is positive, and $0$ otherwise. The **excess** of $p$ over $\gamma$ times $q$ adds the positive parts of the differences:
 >
 > $${E_{\gamma}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \stackrel{\text{def}}{=}\sum_{x} {{\mathopen{}\left({p\mathopen{}\left(x\right)\mathclose{}} - \gamma\, {q\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}_{+}}.
 > \tag{8}$$
@@ -473,7 +473,7 @@ Last modified: 2026-12-24 18:25:25 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (The square cannot be improved).
+> *Remark 2* (The square cannot be improved).
 >
 > Let $q$ be a fair coin, and let ${p\mathopen{}\left(1\right)\mathclose{}} = \tfrac{1}{2} + \Delta$ for a small number $\Delta$. The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between them has the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $4$ at a fair coin, by [Equation 21](#eq-binary-noise-second-derivative). So it is approximately $\tfrac{1}{2} \cdot 4 \Delta^2 = 2 \Delta^2$. After the [channel](channel-capacity.llms.md#def-channel), the coin $q$ is still fair, and $p$ gives [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2} + (1 - 2 \epsilon) \Delta$ to $1$. So the divergence is approximately $2 {\mathopen{}\left(1 - 2 \epsilon\right)\mathclose{}}^{2} \Delta^2$, and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two divergences has the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) ${\mathopen{}\left(1 - 2 \epsilon\right)\mathclose{}}^{2}$ as $\Delta$ goes to zero.
 
@@ -502,7 +502,7 @@ Last modified: 2026-12-24 18:25:25 (PST)
 >
 > **Exercise 2 (Randomized response needs more people)** In [randomized response](differential-privacy.llms.md#def-randomized-response) with the privacy parameter $\varepsilon$, each person gives the wrong reply with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 / (1 + \text{e}^{\varepsilon})$.
 >
-> The investigators use the factor of [Theorem 3](#thm-binary-noise-contraction) in a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size.
+> A team of investigators uses the factor of [Theorem 3](#thm-binary-noise-contraction) in a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size.
 >
 > By what factor does that lower bound grow if $\varepsilon= {\ln\mathopen{}\left(3\right)\mathclose{}}$?
 
@@ -517,7 +517,7 @@ Last modified: 2026-12-24 18:25:25 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Sources). Section 10.1 of Duchi ([2026](#ref-duchi2026information)) states the strong [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) processing [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality). Its [Proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) 10.1.1 is [Theorem 1](#thm-tv-contraction), and its [Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 10.1.2 extends [Theorem 2](#thm-kl-contraction) to other [divergences](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). Its Exercise 10.3 outlines a proof of that theorem. The proof here uses the same idea, because it compares the two distributions at one level at a time. Section 10.6 of the book names Dobrushin as the first author who proved the result for the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance).
+> *Remark 3* (Sources). Section 10.1 of Duchi ([2026](#ref-duchi2026information)) states the strong [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) processing [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality). Its [Proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) 10.1.1 is [Theorem 1](#thm-tv-contraction), and its [Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 10.1.2 extends [Theorem 2](#thm-kl-contraction) to other [divergences](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). Its Exercise 10.3 outlines a proof of that theorem. The proof here uses the same idea, because it compares the two distributions at one level at a time. Section 10.6 of the book names Dobrushin as the first author who proved the result for the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance).
 >
 > The [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality) is the weaker form of [Corollary 2](#cor-information-contraction) with the factor $1$. It holds for every [channel](channel-capacity.llms.md#def-channel), and does not say how much [information](mutual-information.llms.md#def-mutual-information) is lost.
 
