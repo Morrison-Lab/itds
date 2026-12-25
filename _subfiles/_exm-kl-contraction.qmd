@@ -1,0 +1,64 @@
+:::{#exm-kl-contraction}
+#### The diagnostic test keeps less than its coefficient
+
+A city has a disease [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of $30\%$,
+and we compare it with cities that have other proportions.
+@fig-kl-contraction shows which fraction of the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) remains after the [diagnostic test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test) of @exm-channel-output.
+@thm-kl-contraction says that the fraction is at most $0.7$.
+The true fractions are smaller for every proportion.
+So the [contraction coefficient](#def-contraction-coefficient) is a safe [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound),
+and a calculation for one [channel](channel-capacity.qmd#def-channel) can give a better one.
+
+::: {#fig-kl-contraction fig-alt="Fraction of the divergence that remains after the test, against the proportion of sick people in the other city, from 0 to 1.
+A solid blue curve rises from 0.28 at 0 to 0.47 near 0.8, and then falls to 0.44 at 1.
+A dashed orange line at 0.7 is above the curve everywhere."}
+
+```{r}
+#| label: kl-contraction
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+binary_divergence <- function(first, second) {
+  first * log(first / second) +
+    (1 - first) * log((1 - first) / (1 - second))
+}
+positive_result <- function(rate, sensitivity = 0.9, specificity = 0.8) {
+  rate * sensitivity + (1 - rate) * (1 - specificity)
+}
+# an even number of rates, so that none is equal to the rate 0.3
+other_rate <- seq(0.001, 0.999, length.out = 500)
+fraction <- binary_divergence(positive_result(other_rate), positive_result(0.3)) /
+  binary_divergence(other_rate, 0.3)
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+plot(
+  x = other_rate,
+  y = fraction,
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 1),
+  xlab = "Disease proportion in the other city",
+  ylab = "Fraction of the divergence that remains"
+)
+abline(h = 0.7, lwd = 2, lty = 2, col = "#D55E00")
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("true fraction", "contraction coefficient")
+)
+par(old_par)
+```
+
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between the results of the [diagnostic test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test) in two cities, divided by the divergence between the diseases.
+One city has a disease [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of 30%,
+and the diagnostic test has [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) 0.9 and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity) 0.8.
+:::
+
+:::

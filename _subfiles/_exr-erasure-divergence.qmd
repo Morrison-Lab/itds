@@ -1,0 +1,12 @@
+:::{#exr-erasure-divergence}
+#### Missing replies
+
+Each person's reply is missing with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the reply.
+So the recorded reply is the output of a [binary erasure channel](channel-capacity.qmd#def-binary-erasure-channel) with erasure probability $0.2$.
+Let $\truepmf$ and $\altpmf$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of a yes-or-no reply,
+where $\altpmf$ gives both replies a positive probability.
+
+Show that the [channel](channel-capacity.qmd#def-channel) multiplies the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) by exactly $0.8$.
+What does this equality say about @thm-kl-contraction?
+
+:::

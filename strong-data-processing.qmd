@@ -1,0 +1,143 @@
+---
+title: "Strong data processing inequalities"
+home-summary: |
+  how much a noisy channel shrinks distances and divergences,
+  and how many more observations noisy data need
+format:
+  html: default
+  revealjs:
+    output-file: strong-data-processing-slides.html
+  pdf:
+    output-file: strong-data-processing-handout.pdf
+    number-sections: true
+  docx:
+    output-file: strong-data-processing.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+[Data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) often reach us with errors.
+A [diagnostic test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test) gives some wrong results,
+people misremember,
+and a survey has missing replies.
+The [data processing inequality](mutual-information.qmd#thm-data-processing-inequality) says that such errors never add [information](mutual-information.qmd#def-mutual-information).
+It does not say how much information is lost.
+A *strong data processing inequality* does:
+a noisy [channel](channel-capacity.qmd#def-channel) multiplies the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) by at most a number that is often less than one.
+This page finds such a number for every channel,
+and turns it into a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size.
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+so divergences are in [nats](entropy.qmd#def-nat).
+
+# Distances after a channel {#sec-distances-after-channel}
+
+<!-- No slidebreak here: the heading shares its slide with the def-channel-output div. -->
+
+{{< include ids/_subfiles/_def-channel-output.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-channel-output.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-contraction-coefficient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-contraction-coefficient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-tv-contraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-tv-contraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-channels-in-sequence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-channels-in-sequence.qmd >}}
+
+# Divergences after a channel {#sec-divergences-after-channel}
+
+<!-- No slidebreak here: the heading shares its slide with the def-excess-divergence div. -->
+
+{{< include ids/_subfiles/_def-excess-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-excess-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-excess-contraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-divergence-from-excess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-kl-contraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-kl-contraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-information-contraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-information-contraction.qmd >}}
+
+# Sample sizes for noisy data {#sec-noisy-sample-size}
+
+<!-- No slidebreak here: the heading shares its slide with the cor-noisy-sample-size div. -->
+
+{{< include ids/_subfiles/_cor-noisy-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-binary-noise-contraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-binary-noise-contraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-binary-noise-sharp.qmd >}}
+
+# Exercises and sources {#sec-strong-data-processing-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-erasure-divergence div. -->
+
+{{< include ids/_subfiles/_exr-erasure-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-erasure-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-randomized-response-contraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-randomized-response-contraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-strong-data-processing-sources.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,15 @@
+:::{#def-excess-divergence}
+#### Excess of one mass function over a multiple of another
+
+Let $\truepmf$ and $\altpmf$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the same [finite set](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set),
+and let $\excesslevel$ be a number that is at least $1$.
+The [positive part](https://morrison-lab.github.io/mds/algebra-basics.html#def-positive-negative-parts) $\pospart{\cd}$ of a number is the number itself
+if it is positive,
+and $0$ otherwise.
+The **excess** of $\truepmf$ over $\excesslevel$ times $\altpmf$ adds the positive parts of the differences:
+
+$$
+\excessdivf{\excesslevel}{\truepmf}{\altpmf} \eqdef \sumover{\predvar} \pospart{\truepmff{\predvar} - \excesslevel \, \altpmff{\predvar}}.
+$$ {#eq-excess-divergence}
+
+:::

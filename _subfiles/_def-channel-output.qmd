@@ -1,0 +1,13 @@
+:::{#def-channel-output}
+#### Mass function of a channel output
+
+A [discrete channel](channel-capacity.qmd#def-channel) $\chankernel$ replaces an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\predvar$ by a [random](https://morrison-lab.github.io/pds/notation.html#def-random) output.
+The output is $\outvar$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\chankernelf{\outvar}{\predvar}$.
+When the input has the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$,
+the **output mass function** $\chanoutpmf{\truepmf}{\chankernel}$ gives the probability of each output:
+
+$$
+\chanoutpmff{\truepmf}{\chankernel}{\outvar} \eqdef \sumover{\predvar} \truepmff{\predvar} \, \chankernelf{\outvar}{\predvar}.
+$$ {#eq-channel-output}
+
+:::

@@ -1,0 +1,11 @@
+:::{#exr-randomized-response-contraction}
+#### Randomized response needs more people
+
+In [randomized response](differential-privacy.qmd#def-randomized-response) with the privacy parameter $\privparam$,
+each person gives the wrong reply with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 / (1 + \e{\privparam})$.
+
+Find the factor of @thm-binary-noise-contraction as a function of $\privparam$.
+By what factor does the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size grow
+when $\privparam = \lnf{3}$?
+
+:::
