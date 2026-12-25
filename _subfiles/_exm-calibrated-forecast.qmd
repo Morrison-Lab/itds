@@ -1,8 +1,6 @@
 :::{#exm-calibrated-forecast}
 #### Two calibrated forecasts and one exaggerated forecast
 
-<!-- no-figure: the example checks three forecasts in words -->
-
 - Both [forecasts](#def-probability-forecast) in @exm-titanic-forecasts are [calibrated](#def-calibrated-forecast).
   In each group of people with the same forecast,
   the forecast is the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) who survived.
@@ -14,5 +12,64 @@
 
 A [calibrated forecast](#def-calibrated-forecast) can still be of little use:
 the first forecast is the same for everyone.
+
+@fig-calibrated-forecast shows all three forecasts.
+A [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is on the diagonal line
+if the [forecast](#def-probability-forecast) is equal to the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) who survived.
+
+::: {#fig-calibrated-forecast fig-alt="Proportion who survived against the forecast probability of survival, both from 0 to 1, with a dotted diagonal line.
+One black mark is on the line, at 0.32.
+Two blue marks are on the line, at 0.21 and 0.73.
+An orange mark is above the line, at 0.1 across, 0.21 up.
+Another orange mark is below the line, at 0.9 across, 0.73 up."}
+
+```{r}
+#| label: calibrated-forecast
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 5.5
+#| fig-height: 5.5
+# forecast and proportion who survived, for each group with one forecast
+survived <- apply(Titanic, c("Sex", "Survived"), sum)
+proportion_by_sex <- survived[, "Yes"] / rowSums(survived)
+proportion_overall <- sum(survived[, "Yes"]) / sum(survived)
+calibration_points <- data.frame(
+  forecast = c(proportion_overall, proportion_by_sex, 0.1, 0.9),
+  proportion = c(proportion_overall, proportion_by_sex, proportion_by_sex),
+  forecaster = c(1, 2, 2, 3, 3)
+)
+forecaster_colors <- c("black", "#0072B2", "#D55E00")
+forecaster_shapes <- c(15, 19, 17)
+old_par <- par(mar = c(6.5, 4, 1, 1), las = 1, pty = "s")
+plot(
+  x = calibration_points$forecast,
+  y = calibration_points$proportion,
+  pch = forecaster_shapes[calibration_points$forecaster],
+  col = forecaster_colors[calibration_points$forecaster],
+  cex = 1.4,
+  xlim = c(0, 1),
+  ylim = c(0, 1),
+  xlab = "Forecast probability of survival",
+  ylab = "Proportion who survived"
+)
+abline(a = 0, b = 1, lty = 3, lwd = 2)
+legend(
+  "bottom",
+  legend = c("same for everyone", "by sex", "exaggerated"),
+  col = forecaster_colors,
+  pch = forecaster_shapes,
+  horiz = TRUE,
+  text.width = NA,
+  bty = "n",
+  inset = c(0, -0.3),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+[Proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) who survived the Titanic among the people with each [forecast](#def-probability-forecast) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), for three forecasters.
+The marks of a [calibrated forecast](#def-calibrated-forecast) are on the dotted diagonal line.
+
+:::
 
 :::

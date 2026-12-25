@@ -2,7 +2,6 @@
 #### Divergence between the reports of a smoker and a nonsmoker
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- no-figure: the example compares two numbers -->
 
 In @exm-randomized-response-coins,
 a smoker's report is yes with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $3/4$,
@@ -15,5 +14,52 @@ $$ {#eq-private-divergence-example}
 
 Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is about $1.10$,
 and the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in @eq-private-divergence is $\lnf{3}^2 \approx 1.21$.
+
+@fig-private-divergence compares the two for other privacy parameters.
+
+::: {#fig-private-divergence fig-alt="Two rising curves against the privacy parameter from 0 to 4.
+One curve is solid and one is dashed, and up to about 1 they are almost the same.
+After that, the dashed curve is higher, and reaches 16 at the right edge, where the solid curve is at about 7.7."}
+
+```{r}
+#| label: private-divergence
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.4
+# sum of the two divergences between reports, and its upper bound
+privacy_levels <- seq(0, 4, by = 0.02)
+truth_gap <- (exp(privacy_levels) - 1) / (exp(privacy_levels) + 1)
+divergence_colors <- c("#0072B2", "#D55E00")
+old_par <- par(mar = c(6.5, 4, 1, 1), las = 1)
+matplot(
+  x = privacy_levels,
+  y = cbind(2 * privacy_levels * truth_gap, privacy_levels^2),
+  type = "l",
+  lty = 1:2,
+  lwd = 2,
+  col = divergence_colors,
+  xlab = "Privacy parameter",
+  ylab = "Sum of the two divergences"
+)
+legend(
+  "bottom",
+  legend = c("randomized response", "upper bound"),
+  col = divergence_colors,
+  lty = 1:2,
+  lwd = 2,
+  horiz = TRUE,
+  text.width = NA,
+  bty = "n",
+  inset = c(0, -0.4),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+[Sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the reports of a smoker and a nonsmoker in [randomized response](#def-randomized-response),
+and the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in @thm-private-divergence.
+
+:::
 
 :::

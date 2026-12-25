@@ -1,0 +1,28 @@
+:::{#thm-bounded-variance-proxy}
+#### A variable with bounded values is sub-Gaussian
+
+Let every value of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $\Rvar$ be in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of positive width $\intwidth$.
+Let $\mean$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\Rvar$.
+Then $\intwidth^2 / 4$ is a [variance proxy](#def-variance-proxy) of $\Rvar$:
+
+$$
+\E{\expf{\mgfarg \devof{\Rvar}{\mean}}} \le \expf{\frac{\mgfarg^2 \intwidth^2}{8}}.
+$$ {#eq-bounded-variance-proxy}
+
+:::
+
+::: proof
+
+Let $\fnRvar$ be $\Rvar$ minus the left end of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
+divided by $\intwidth$.
+Then $\fnRvar$ is between $0$ and $1$,
+and $\Rvar - \mean = \intwidth \devof{\fnRvar}{\E{\fnRvar}}$.
+We apply [Hoeffding's lemma](https://morrison-lab.github.io/pds/limit-theorems.html#lem-hoeffding) to $\fnRvar$ with the number $\mgfarg \intwidth$:
+
+$$
+\E{\expf{\mgfarg \devof{\Rvar}{\mean}}}
+= \E{\expf{\mgfarg \intwidth \devof{\fnRvar}{\E{\fnRvar}}}}
+\le \expf{\frac{(\mgfarg \intwidth)^2}{8}}.
+$$ {#eq-bounded-variance-proxy-proof}
+
+:::

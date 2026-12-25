@@ -1,0 +1,16 @@
+:::{#sol-poll-sample-size}
+
+By @thm-bounded-variance-proxy,
+$\tfrac{1}{4}$ is a [variance proxy](#def-variance-proxy) of each reply. <!-- inline-ok -->
+With $\failprob = 0.05$,
+the right side of @eq-sub-gaussian-mean-width is $\sqrt{\lnf{40} / (2 \nobs)}$.
+It is at most $0.02$
+when
+
+$$
+\nobs \ge \frac{\lnf{40}}{2 \mult 0.02^2} \approx 4611.1.
+$$ {#eq-sol-poll-sample-size}
+
+So $4612$ voters are enough.
+
+:::

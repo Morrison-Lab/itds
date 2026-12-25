@@ -1,0 +1,9 @@
+:::{#exr-one-decimal-replies}
+#### Twenty rounds with one decimal
+
+In the setting of @thm-rounded-answers, an analyst has $20$ rounds.
+Every reply is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the chosen function, rounded to one decimal.
+
+How many [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) make the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in @thm-rounded-answers at most $0.05$?
+
+:::

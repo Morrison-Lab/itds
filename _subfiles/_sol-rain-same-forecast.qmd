@@ -1,0 +1,27 @@
+:::{#sol-rain-same-forecast}
+
+The second forecaster has the smaller [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score),
+by $0.0008$.
+It rains with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.4 \times 0.6 + 0.6 \times 0.3 = 0.42$,
+so the second forecaster says $0.42$ every day.
+The expected score of that [forecast](#def-probability-forecast) is $2 \times 0.42 \times 0.58 = 0.4872$.
+
+By @thm-brier-decomposition,
+the expected score of the first forecaster is $0.4872$ minus the gain from telling the two kinds of days apart,
+plus the [calibration error](#def-calibration-error).
+The gain is
+
+$$
+2 \paren{0.4 \, (0.6 - 0.42)^2 + 0.6 \, (0.3 - 0.42)^2} = 0.0432.
+$$ {#eq-sol-rain-same-forecast}
+
+The calibration error is $0.044$ by @exr-rain-calibration-error.
+So the first forecaster has the expected score $0.4872 - 0.0432 + 0.044 = 0.488$.
+
+The first forecaster does know something about each day.
+But the calibration error is slightly larger than the gain.
+If the first forecaster said $0.6$ and $0.3$ instead,
+then the expected score would be $0.4872 - 0.0432 = 0.444$,
+the smallest of the three.
+
+:::

@@ -1,0 +1,17 @@
+:::{#exm-variance-proxy-divergence}
+#### The mean of a die that is close to fair
+
+<!-- no-figure: the example compares three numbers -->
+
+The faces of a die are in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of width $5$,
+so $\tfrac{25}{4}$ is a [variance proxy](#def-variance-proxy) of a throw of a fair die by @thm-bounded-variance-proxy.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a fair die is $3.5$.
+
+Suppose that the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the true [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from those of a fair die is $0.01$ [nats](entropy.qmd#def-nat).
+By @thm-variance-proxy-divergence,
+the true mean is within $\sqrt{2 \mult 6.25 \mult 0.01} \approx 0.354$ of $3.5$.
+The largest possible change is about $0.241$.
+That number comes from the probabilities [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to $\expf{\mgfarg \rvar}$ for the face $\rvar$,
+with $\mgfarg$ chosen so that the divergence is $0.01$.
+
+:::

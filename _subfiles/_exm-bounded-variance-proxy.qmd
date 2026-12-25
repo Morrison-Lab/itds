@@ -1,0 +1,66 @@
+:::{#exm-bounded-variance-proxy}
+#### A biased coin
+
+A coin shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$.
+Let $\Rvar$ be the number of heads in one flip.
+The values are in an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of width $1$,
+so $\tfrac{1}{4}$ is a [variance proxy](#def-variance-proxy) of $\Rvar$.
+
+The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\Rvar$ is $0.1 \mult 0.9 = 0.09$.
+@fig-bounded-variance-proxy shows the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the left side of @eq-variance-proxy.
+The curve is below $\mgfarg^2 / 8$ except at $\mgfarg = 0$,
+where both are $0$.
+At $\mgfarg = 6$ the curve is at about $3.1$,
+which is more than $0.09 \, \mgfarg^2 / 2 = 1.62$.
+So the variance is not a variance proxy of this variable.
+
+::: {#fig-bounded-variance-proxy fig-alt="Three curves against lambda, from minus 6 to 6, all zero at lambda equal to zero.
+A dashed U-shaped curve is on top and reaches 4.5 at both ends.
+A solid curve is close to the lowest curve near zero and rises to about 3.1 at lambda equal to 6.
+A dotted U-shaped curve is lowest for positive lambda and reaches about 1.6 at both ends.
+For negative lambda the solid curve is below both of the others."}
+
+```{r}
+#| label: bounded-variance-proxy
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+# logarithm of the mean exponential of a centered biased coin
+heads_prob <- 0.1
+mgf_arg <- seq(-6, 6, length.out = 601)
+log_mgf <- log(1 - heads_prob + heads_prob * exp(mgf_arg)) -
+  heads_prob * mgf_arg
+proxy_bound <- mgf_arg^2 / 8
+variance_curve <- heads_prob * (1 - heads_prob) * mgf_arg^2 / 2
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = mgf_arg,
+  y = cbind(log_mgf, proxy_bound, variance_curve),
+  type = "l",
+  lwd = 2,
+  lty = c(1, 2, 3),
+  col = c("black", "#0072B2", "#D55E00"),
+  xlab = expression(lambda),
+  ylab = "Logarithm of the mean exponential"
+)
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2, 3),
+  col = c("black", "#0072B2", "#D55E00"),
+  legend = c("coin", "with variance proxy 1/4", "with variance 0.09")
+)
+par(old_par)
+```
+
+The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\expf{\mgfarg (\Rvar - 0.1)}$ for a coin with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$ of heads.
+The curve $\mgfarg^2 / 8$ is never below it.
+The curve $0.09 \, \mgfarg^2 / 2$, which uses the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), is not.
+:::
+
+:::

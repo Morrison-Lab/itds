@@ -1,0 +1,39 @@
+:::{#thm-sub-exponential-tail}
+#### Large deviations of a sub-exponential variable have small probability
+
+<!-- check-example-placement: allow: the corollary after this theorem has the example -->
+
+Let $\Rvar$ be [sub-exponential](#def-sub-exponential) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$ and parameters $\varproxy$ and $\expscale$.
+Let $\tol$ be a positive number.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $\Rvar$ is at least $\tol$ above its mean is at most an [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) in $-\tol^2$ or in $-\tol$, whichever is larger:
+
+$$
+\Prf{\Rvar - \mean \ge \tol} \le \expf{-\frac{1}{2} \, \minf{\frac{\tol^2}{\varproxy}, \frac{\tol}{\expscale}}}.
+$$ {#eq-sub-exponential-tail}
+
+The probability that $\Rvar - \mean \le -\tol$ has the same [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound).
+
+:::
+
+::: proof
+
+Let $\mgfarg$ be a positive number that is at most $1 / \expscale$.
+As in @eq-sub-gaussian-tail-proof,
+
+$$
+\Prf{\Rvar - \mean \ge \tol} \le \expf{-\mgfarg \tol + \frac{\mgfarg^2 \varproxy}{2}}.
+$$ {#eq-sub-exponential-tail-proof}
+
+- If $\tol \le \varproxy / \expscale$,
+  then $\mgfarg = \tol / \varproxy$ is allowed.
+  The [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) is $-\tol^2 / (2 \varproxy)$.
+- If $\tol > \varproxy / \expscale$,
+  we take $\mgfarg = 1 / \expscale$.
+  Since $\varproxy < \tol \expscale$,
+  the exponent is $-\frac{\tol}{\expscale} + \frac{\varproxy}{2 \expscale^2} < -\frac{\tol}{\expscale} + \frac{\tol}{2 \expscale} = -\frac{\tol}{2 \expscale}$.
+
+For each value of $\tol$, the exponent is at most $-\frac{1}{2} \, \minf{\tol^2 / \varproxy, \tol / \expscale}$.
+The variable $-\Rvar$ is [sub-exponential](#def-sub-exponential) with the same parameters,
+which gives the second [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition).
+
+:::

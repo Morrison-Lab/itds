@@ -164,6 +164,38 @@ so divergences are in [nats](entropy.qmd#def-nat).
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exr-true-nine-in-ten.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-true-nine-in-ten.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-estimate-from-reports.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-estimate-from-reports.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-private-mean-age.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-private-mean-age.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-ten-private-means.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-ten-private-means.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_exr-private-odds.qmd >}}
 
 {{< slidebreak >}}

@@ -1,0 +1,25 @@
+:::{#sol-sum-of-scores}
+
+<!-- restated-ok: the exercise already states the result -->
+
+Let $\Outvar$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\truepmf$,
+and let $\forecast$ be a different mass function.
+The [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the sum of the expected losses.
+These expected losses are finite,
+because $\Outvar$ has [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values.
+In @eq-sol-sum-of-scores, the first [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) holds because $\loss_2$ is [proper](#def-proper-scoring-rule),
+and the second one holds because $\loss_1$ is [strictly proper](#def-strictly-proper):
+
+$$
+\begin{aligned}
+\E{\lossf{\truepmf, \Outvar}}
+&= \E{\loss_1(\truepmf, \Outvar)} + \E{\loss_2(\truepmf, \Outvar)} \\
+&\le \E{\loss_1(\truepmf, \Outvar)} + \E{\loss_2(\forecast, \Outvar)} \\
+&< \E{\loss_1(\forecast, \Outvar)} + \E{\loss_2(\forecast, \Outvar)} \\
+&= \E{\lossf{\forecast, \Outvar}}.
+\end{aligned}
+$$ {#eq-sol-sum-of-scores}
+
+So only the true mass function has the smallest expected loss under $\loss$.
+
+:::

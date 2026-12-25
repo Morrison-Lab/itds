@@ -1,0 +1,9 @@
+:::{#exr-true-nine-in-ten}
+#### A survey with one false report in ten
+
+In a survey, each person [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) reports the true reply with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$
+and the opposite reply with probability $0.1$.
+
+For which number $\privparam$ is this survey [randomized response](#def-randomized-response)?
+
+:::
