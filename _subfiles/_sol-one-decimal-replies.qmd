@@ -1,0 +1,12 @@
+:::{#sol-one-decimal-replies}
+
+At least $9592$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are necessary.
+A reply is one of the $11$ values $0, 0.1, \ldots, 1$.
+The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in @eq-rounded-answers is at most $0.05$
+exactly when
+
+$$
+\nobs \ge \frac{20 \lnf{11}}{2 \times 0.05^2} \approx 9591.6.
+$$ {#eq-sol-one-decimal-replies}
+
+:::

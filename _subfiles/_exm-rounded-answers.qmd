@@ -2,7 +2,6 @@
 #### Replies with two decimals
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- no-figure: the example evaluates one formula twice -->
 
 Each reply is rounded to two decimals,
 so it is one of the $101$ values $0, 0.01, \ldots, 1$.
@@ -14,5 +13,64 @@ so it is one of the $101$ values $0, 0.01, \ldots, 1$.
   the selection gap is at most $\sqrt{5 \lnf{101} / 20000} \approx 0.034$.
 
 The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) does not depend on the number of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from which the analyst can choose.
+@fig-rounded-answers shows it for one, five, and twenty rounds.
+
+::: {#fig-rounded-answers fig-alt="Three falling curves against the number of data points from 100 to 100000 on a logarithmic scale, with a vertical axis from 0 to 1.
+One solid curve for one round falls from 0.15 to 0.005.
+One dashed curve for five rounds falls from 0.34 to 0.011.
+One dotted curve for twenty rounds falls from 0.68 to 0.021."}
+
+```{r}
+#| label: rounded-answers
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.4
+# upper bound on the selection gap when each reply has 101 possible values
+sample_sizes <- 10^seq(2, 5, length.out = 201)
+rounds <- c(1, 5, 20)
+gap_bounds <- sapply(rounds, function(n_rounds) {
+  sqrt(n_rounds * log(101) / (2 * sample_sizes))
+})
+round_colors <- c("#0072B2", "#D55E00", "#009E73")
+old_par <- par(mar = c(6.5, 4.5, 1, 1), las = 1)
+matplot(
+  x = sample_sizes,
+  y = gap_bounds,
+  type = "l",
+  log = "x",
+  xaxt = "n",
+  lty = 1:3,
+  lwd = 2,
+  col = round_colors,
+  ylim = c(0, 1),
+  xlab = "Number of observations",
+  ylab = "Upper bound on the selection gap"
+)
+size_ticks <- 10^(2:5)
+axis(
+  side = 1,
+  at = size_ticks,
+  labels = format(size_ticks, big.mark = ",", scientific = FALSE, trim = TRUE)
+)
+legend(
+  "bottom",
+  legend = c("1 round", "5 rounds", "20 rounds"),
+  col = round_colors,
+  lty = 1:3,
+  lwd = 2,
+  horiz = TRUE,
+  text.width = NA,
+  bty = "n",
+  inset = c(0, -0.4),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+[Upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) of @thm-rounded-answers on the [selection gap](#def-selection-gap),
+when each reply is rounded to two decimals.
+
+:::
 
 :::

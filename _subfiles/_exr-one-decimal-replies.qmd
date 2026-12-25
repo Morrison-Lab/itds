@@ -1,0 +1,9 @@
+:::{#exr-one-decimal-replies}
+#### Twenty rounds with one decimal
+
+In an [adaptive data analysis](#def-adaptive-analysis) with $20$ rounds,
+every reply is rounded to one decimal.
+
+How many [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) make the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in @thm-rounded-answers at most $0.05$?
+
+:::

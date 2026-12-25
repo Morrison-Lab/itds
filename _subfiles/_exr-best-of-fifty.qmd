@@ -1,0 +1,13 @@
+:::{#exr-best-of-fifty}
+#### The best of fifty web pages
+
+<!-- check-literal-math-letters: ignore-file -->
+
+A company makes $50$ versions of a web page.
+It shows all of them to the same $2000$ visitors, who are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) draws from one [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population),
+and records which versions each visitor likes.
+It then reports the [proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of visitors who like the most popular version.
+
+By how much can this proportion exceed the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a new visitor likes that version, [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation)?
+
+:::
