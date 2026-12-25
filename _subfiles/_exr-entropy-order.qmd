@@ -1,0 +1,16 @@
+:::{#exr-entropy-order}
+#### The order of the three entropies
+
+
+Let $\truepmf$ be a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, \nclasses}$.
+
+Show that the three [entropies](#def-loss-entropy) in @thm-loss-entropies are in this order:
+
+$$
+\ba
+1 - \max_{\classlabel} \truepmff{\classlabel} &\le 1 - \sumto{\classlabel}{\nclasses} \truepmff{\classlabel}^2, \\
+1 - \sumto{\classlabel}{\nclasses} \truepmff{\classlabel}^2 &\le \entropyf{\truepmf}.
+\ea
+$$ {#eq-entropy-order}
+
+:::

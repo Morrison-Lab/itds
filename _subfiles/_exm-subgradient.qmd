@@ -1,0 +1,16 @@
+:::{#exm-subgradient}
+#### A subgradient of the sum of squared probabilities
+
+<!-- no-figure: the example is a short calculation -->
+
+Let $\negentropyf{\forecast} = \sumto{\classlabel}{\nclasses} \forecastf{\classlabel}^2$.
+The numbers $\subgradatf{\forecast}{\classlabel} = 2 \forecastf{\classlabel}$ are a [subgradient](#def-subgradient) of $\negentropy$ at $\forecast$,
+because the left side of @eq-subgradient minus the right side is not negative:
+
+$$
+\sumto{\classlabel}{\nclasses} \paren{\truepmff{\classlabel}^2 - \forecastf{\classlabel}^2 - 2 \forecastf{\classlabel} \paren{\truepmff{\classlabel} - \forecastf{\classlabel}}}
+= \sumto{\classlabel}{\nclasses} \powf{\truepmff{\classlabel} - \forecastf{\classlabel}}{2}
+\ge 0.
+$$ {#eq-exm-subgradient}
+
+:::

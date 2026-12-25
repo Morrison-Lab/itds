@@ -1,0 +1,23 @@
+:::{#exm-proper-loss-convex}
+#### The logarithmic score comes from minus the Shannon entropy
+
+<!-- no-figure: the example is a short calculation -->
+
+Let $\negentropyf{\forecast} = \sumto{\classlabel}{\nclasses} \forecastf{\classlabel} \lnf{\forecastf{\classlabel}}$,
+which is minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+Its [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) $\subgradatf{\forecast}{\classlabel} = 1 + \lnf{\forecastf{\classlabel}}$ are a [subgradient](#def-subgradient) of $\negentropy$ at $\forecast$,
+because the left side of @eq-subgradient minus the right side is the [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{\truepmf}{\forecast}$,
+which [is never negative](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative).
+With these numbers, the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) in @eq-proper-loss-convex is
+
+$$
+\ba
+\lossf{\forecast, \outvar}
+&= \sumto{\classlabel}{\nclasses} \forecastf{\classlabel} \paren{1 + \lnf{\forecastf{\classlabel}}} - \sumto{\classlabel}{\nclasses} \forecastf{\classlabel} \lnf{\forecastf{\classlabel}} - 1 - \lnf{\forecastf{\outvar}} \\
+&= -\lnf{\forecastf{\outvar}},
+\ea
+$$ {#eq-exm-proper-loss-convex}
+
+which is the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score).
+
+:::

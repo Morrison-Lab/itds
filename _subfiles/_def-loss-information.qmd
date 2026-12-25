@@ -1,0 +1,18 @@
+:::{#def-loss-information}
+#### Information measured by a loss
+
+<!-- no-graph: the inputs are random variables, so there is no axis for them -->
+
+Let $\Predvar$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+and let $\Outvar$ have values in $\set{1, \ldots, \nclasses}$.
+Let $\truepmf$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $\Outvar$,
+and let $\truepmf_{\predvar}$ be its [conditional mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf) given $\Predvar = \predvar$.
+The **information about $\Outvar$ in $\Predvar$, measured by the loss $\loss$**, is
+
+$$
+\lossinfof{\Predvar}{\Outvar} \eqdef \lossentropyf{\truepmf} - \E{\lossentropyf{\truepmf_{\Predvar}}}
+$$ {#eq-loss-information}
+
+[@duchi2026information, section 14.1.3].
+
+:::

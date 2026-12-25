@@ -1,0 +1,19 @@
+:::{#exm-loss-entropy}
+#### The entropy of a loss that is not proper
+
+<!-- no-figure: the example is a short calculation -->
+
+[An earlier example](proper-scoring-rules.qmd#exm-linear-score) shows that the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) $\lossf{\forecast, \outvar} = 1 - \forecastf{\outvar}$ is not [proper](proper-scoring-rules.qmd#def-proper-scoring-rule).
+Let $\truepmff{1} = 0.7$ and $\truepmff{2} = 0.3$.
+Then the true [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) has the [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) $0.42$.
+A [forecast](proper-scoring-rules.qmd#def-probability-forecast) $\forecast$ has the expected loss
+
+$$
+1 - 0.7 \forecastf{1} - 0.3 \forecastf{2}.
+$$ {#eq-exm-loss-entropy}
+
+It is smallest at $\forecastf{1} = 1$.
+The [entropy of the loss](#def-loss-entropy) is therefore $0.3$,
+not $0.42$.
+
+:::
