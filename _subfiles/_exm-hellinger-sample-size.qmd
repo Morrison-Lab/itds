@@ -4,6 +4,7 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, and k are the notation of pds for mass functions and their outcomes, and the other letters are local -->
 <!-- no-figure: the example compares three numbers -->
+<!-- the inline values come from the chunk in _exm-testing-hellinger.qmd, so include this file after that one -->
 
 For the coins in @exm-testing-hellinger, the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.qmd#def-hellinger-distance) is about $`r round(1 - coefficient, 4)`$.
 By @cor-hellinger-sample-size, $`r flips_enough`$ flips are enough for a [total error](testing-two-distributions.qmd#def-total-testing-error) of at most $`r max_error`$.

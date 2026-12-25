@@ -33,5 +33,6 @@ $$
 $$ {#eq-total-error-exponential-proof}
 
 The first step is the [formula for the least total error](testing-two-distributions.qmd#thm-least-testing-error).
+The second step is @thm-bretagnolle-huber.
 
 :::
