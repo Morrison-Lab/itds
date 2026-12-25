@@ -7,7 +7,8 @@ Let $\negentropyf{\prob} = \prob \lnf{\prob} + \paren{1 - \prob} \lnf{1 - \prob}
 which is minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a [label](https://morrison-lab.github.io/sds/classification.html#def-class) with [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\prob$ and $1 - \prob$.
 As usual, $0 \lnf{0}$ counts as $0$.
 The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\rawpred \prob - \negentropyf{\prob}$ in $\prob$ is $\rawpred - \lnf{\prob / \paren{1 - \prob}}$.
-It falls as $\prob$ grows, and it is $0$
+It falls as $\prob$ grows,
+and it is $0$
 when $\rawpred$ is the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) of $\prob$.
 So $\rawpred \prob - \negentropyf{\prob}$ increases up to this $\prob$ and decreases after it.
 Its largest value is at

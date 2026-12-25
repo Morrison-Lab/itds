@@ -3,7 +3,8 @@
 
 <!-- no-figure: the example is a short calculation -->
 
-Let $\negentropy$ be minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), as in @exm-convex-conjugate.
+Let $\negentropy$ be minus the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+as in @exm-convex-conjugate.
 The [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of @thm-conjugate-loss is
 
 - $\lnf{1 + \e{\rawpred}} - \rawpred = \lnf{1 + \e{-\rawpred}}$ for the [label](https://morrison-lab.github.io/sds/classification.html#def-class) $1$,
@@ -14,6 +15,7 @@ It is also the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-scor
 [Logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) makes such forecasts.
 Let the label be $1$ with a probability $\prob \in \paren{0, 1}$.
 By @thm-conjugate-loss, the least [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) logistic loss is the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the label.
-The proof there shows that the [prediction](#def-real-valued-prediction) $\negentropy'\paren{\prob}$ attains it, which is the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) of $\prob$.
+The proof there shows that the [prediction](#def-real-valued-prediction) $\negentropy'\paren{\prob}$ attains it.
+This prediction is the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) of $\prob$.
 
 :::

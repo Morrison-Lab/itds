@@ -4,7 +4,7 @@
 Let the [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) $\Predvar$ have [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
 and let the [margin loss](#def-margin-loss) be [classification-calibrated](#def-classification-calibrated).
 Then there is a positive [number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\eps$ with this property:
-if the excess [margin risk](#def-margin-risk) of $\predfn$ is less than $\eps$, its excess error is zero:
+if the excess [margin risk](#def-margin-risk) of $\predfn$ is less than $\eps$, its [excess error](#def-excess-error) is zero:
 
 $$
 \popriskf{\predfn} - \leastrisk = 0.
@@ -18,11 +18,13 @@ Use the notation of the proof of @thm-surrogate-bound.
 Consider the [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) $\predvar$ with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and a positive $\probgap\paren{\predvar}$.
 For each of them, the number $\Prf{\Predvar = \predvar} \signcostf{\probgap\paren{\predvar}}$ is positive,
 because the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is [classification-calibrated](#def-classification-calibrated).
-Let $\eps$ be the smallest of these numbers, or $1$ if there are none.
+Let $\eps$ be the smallest of these numbers, or $1$
+if there are none.
 
 Suppose that $\predfn$ does not make the best [guess](fano-inequality.qmd#def-guess) for one of these $\predvar$.
 The proof of @thm-surrogate-bound shows that the right side of @eq-surrogate-bound-pointwise is then at least $\signcostf{\probgap\paren{\predvar}}$.
-Its [average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) over $\Predvar$ is the excess [margin risk](#def-margin-risk), which is therefore at least $\eps$.
+Its [average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) over $\Predvar$ is the excess [margin risk](#def-margin-risk),
+which is therefore at least $\eps$.
 
 So a function with a smaller excess margin risk makes the best guess [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) of these $\predvar$.
 Every other $\predvar$ adds $0$ to the average in @eq-excess-error.

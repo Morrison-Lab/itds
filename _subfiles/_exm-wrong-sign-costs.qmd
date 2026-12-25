@@ -9,18 +9,14 @@ The [costs of the wrong sign](#def-wrong-sign-cost) under the [margin losses](#d
 - the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in @eq-logistic-excess-error-cost for the logistic loss.
 
 @exm-wrong-sign-cost derives the first.
-At the end of this page, the [solution of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) @exr-exponential-loss-cost derives the second.
-The solution of @exr-squared-margin-loss derives the third.
-@fig-wrong-sign-costs draws all four [@duchi2026information, table 16.1].
+@sol-exponential-loss-cost derives the second.
+@duchi2026information [table 16.1] lists all four,
+and @fig-wrong-sign-costs draws them.
 The cost under the [hinge loss](#exm-margin-losses) is a straight line,
 so @eq-exm-surrogate-bound has no [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root).
 The other three costs are close to $\probgap^2 / 2$ for small $\probgap$.
 
-::: {#fig-wrong-sign-costs fig-alt="Four increasing curves on the interval from 0 to 1, all starting at 0.
-One, for the hinge loss, is a straight line to height 1.
-The exponential curve starts level and ends steeply at height 1.
-The logistic curve ends at 0.69 and the squared curve ends at 0.5.
-The last three curves nearly coincide up to 0.4."}
+::: {#fig-wrong-sign-costs fig-alt="Four increasing curves on the interval from 0 to 1, all starting at 0: one, for the hinge loss, is a straight line to height 1, the exponential curve starts level and ends steeply at height 1, the logistic curve ends at 0.69 and the squared curve ends at 0.5, the last three curves nearly coincide up to 0.4."}
 
 ```{r}
 #| label: wrong-sign-costs
@@ -66,7 +62,7 @@ legend(
 par(old_par)
 ```
 
-The [cost of the wrong sign](#def-wrong-sign-cost) under four [margin losses](#def-margin-loss).
+Each curve is the [cost of the wrong sign](#def-wrong-sign-cost) under one of the four [margin losses](#def-margin-loss).
 The horizontal axis is $\probgap$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the more probable [label](https://morrison-lab.github.io/sds/classification.html#def-class) minus that of the other.
 
 :::

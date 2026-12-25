@@ -2,13 +2,14 @@
 #### The convex conjugate turns an entropy into a convex loss
 
 Let $\negentropy$ be [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) on $\sb{0, 1}$ and [differentiable on](https://morrison-lab.github.io/mds/calculus-integration.html#def-differentiable-on) $\paren{0, 1}$.
+The function $-\negentropy$ plays the part of the [entropy of a loss](loss-functions-and-entropy.qmd#def-loss-entropy).
 For a [real-valued prediction](#def-real-valued-prediction) $\rawpred$ of the [label](https://morrison-lab.github.io/sds/classification.html#def-class) $\outvar$, consider the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function)
 
 $$
 \lossf{\rawpred, \outvar} = \convconjf{\negentropy}{\rawpred} - \rawpred \indicp{\outvar = 1}.
 $$ {#eq-conjugate-loss}
 
-This loss may be negative, and it is a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) of $\rawpred$.
+This loss is a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) of $\rawpred$ that may have negative values.
 When the label $\Outvar$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\prob \in \paren{0, 1}$, its least [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $-\negentropyf{\prob}$:
 
 $$

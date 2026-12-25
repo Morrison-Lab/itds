@@ -1,7 +1,9 @@
 :::{#lem-convex-tangent-line}
 #### A convex function is never below its tangent line
 
-Let the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\genfn$ be [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), and let $a$ be a [number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) inside the interval, not an end of it.
+Let the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\genfn$ be [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
+and let $a$ be a [number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) inside the interval,
+not an end of it.
 Let $\genfn$ be [differentiable at](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $a$.
 Then $\genfn$ is never below its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at $a$: every $r$ in the interval satisfies
 
@@ -23,7 +25,8 @@ $$
 \genfn\paren{a + \combwt \paren{r - a}} \le \paren{1 - \combwt} \genfn\paren{a} + \combwt \genfn\paren{r}.
 $$ {#eq-convex-tangent-line-average}
 
-Subtract $\genfn\paren{a}$ from both sides, and divide by $\combwt$:
+Subtract $\genfn\paren{a}$ from both sides,
+and divide by $\combwt$:
 
 $$
 \frac{\genfn\paren{a + \combwt \paren{r - a}} - \genfn\paren{a}}{\combwt} \le \genfn\paren{r} - \genfn\paren{a}.

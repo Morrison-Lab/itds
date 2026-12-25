@@ -4,7 +4,8 @@
 <!-- no-figure: the example is a table of six numbers -->
 
 Consider only the $1731$ men and boys on the Titanic.
-The chunk finds the [information about](#def-loss-information) who survived in two [predictors](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), with three [scores](#thm-loss-entropies).
+The chunk finds the [information about](#def-loss-information) who survived in two [predictors](https://morrison-lab.github.io/sds/model-validation.html#def-covariate),
+with the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score), the [Brier score](proper-scoring-rules.qmd#def-brier-score), and the [zero-one score](#def-zero-one-score).
 The first predictor is the kind of ticket: first, second, or third, or none for the crew.
 The second is whether the person was a child or an adult.
 
@@ -40,7 +41,7 @@ round(male_information, 4)
 The [zero-one score](#def-zero-one-score) finds no [information](#def-loss-information) in either predictor.
 In each of the six groups, most of the people died,
 so the best [guess](fano-inequality.qmd#def-guess) is always the same.
-The other two scores find information in both,
+The other two [scores](proper-scoring-rules.qmd#def-proper-scoring-rule) find information in both,
 because the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of surviving differs between the groups.
 
 :::
