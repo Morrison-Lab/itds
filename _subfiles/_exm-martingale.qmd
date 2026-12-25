@@ -1,0 +1,79 @@
+:::{#exm-martingale}
+#### Bets on a fair coin
+
+A player bets on flips of a fair coin.
+Let $\randsign{\iobs}$ be $1$
+if the player wins flip $\iobs$,
+and $-1$ otherwise.
+The stake on each flip is a number between $0$ and $1$ that the player chooses after seeing the earlier flips.
+Let $\martingale{\iobs}$ be the winnings after $\iobs$ flips,
+with $\martingale{0} = 0$.
+
+Given the earlier flips,
+the stake is a constant and the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\randsign{\iobs}$ is $0$.
+So the winnings are a [martingale](#def-martingale) for every way to choose the stakes.
+
+For example, let the first stake be $1$,
+and let each later stake be $1$ after a lost flip and $\tfrac{1}{2}$ after a won flip.
+The differences between terms are not [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+because each stake depends on the flip before.
+@fig-martingale shows three games with this rule.
+
+::: {#fig-martingale fig-alt="Three jagged paths of winnings against the number of flips, from 0 to 20.
+All start at zero.
+Each path moves up or down by 1 or by one half at every flip.
+At 20 flips the paths are at 5.5, 2.5 and minus 1."}
+
+```{r}
+#| label: martingale
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3.6
+# winnings when each stake depends on the flip before
+set.seed(20261225)
+n_flips <- 20
+n_games <- 3
+play_game <- function(n_flips) {
+  signs <- sample(x = c(-1, 1), size = n_flips, replace = TRUE)
+  previous_signs <- c(-1, signs[-n_flips])
+  stakes <- ifelse(previous_signs == -1, 1, 0.5)
+  cumsum(c(0, stakes * signs))
+}
+winnings <- replicate(n = n_games, expr = play_game(n_flips))
+game_colors <- c("#000000", "#0072B2", "#D55E00")
+old_par <- par(mar = c(4, 5, 2.5, 1), las = 1)
+matplot(
+  x = 0:n_flips,
+  y = winnings,
+  type = "o",
+  lty = 1:3,
+  lwd = 2,
+  pch = 15:17,
+  cex = 0.7,
+  col = game_colors,
+  xlab = "Number of flips",
+  ylab = "Winnings"
+)
+abline(h = 0, col = "gray70")
+legend(
+  x = "top",
+  inset = c(0, -0.2),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = 1:3,
+  pch = 15:17,
+  col = game_colors,
+  legend = paste("game", 1:3)
+)
+par(old_par)
+```
+
+Winnings in three simulated games of $20$ flips of a fair coin.
+The first stake is $1$.
+Each later stake is $1$ after a lost flip and $\tfrac{1}{2}$ after a won flip.
+:::
+
+:::

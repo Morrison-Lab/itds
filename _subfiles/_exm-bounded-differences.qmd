@@ -1,0 +1,11 @@
+:::{#exm-bounded-differences}
+#### A sample mean and a number of distinct values
+
+<!-- no-figure: the example gives bounds for two functions -->
+
+- The [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of $\nobs$ numbers between $0$ and $1$ has [bounded differences](#def-bounded-differences) with [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) $1 / \nobs$.
+- The number of distinct values among $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) has bounded differences with bounds $1$.
+  If one observation changes,
+  at most one value disappears and at most one new value appears.
+
+:::

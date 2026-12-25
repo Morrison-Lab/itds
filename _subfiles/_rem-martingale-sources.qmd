@@ -1,0 +1,10 @@
+:::{#rem-martingale-sources}
+#### Sources
+
+Section 4.2 of @duchi2026information contains most of these results.
+@thm-azuma is a special case of its [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 4.2.4,
+and @thm-bounded-differences has the number 4.2.6 there.
+@mcdiarmid1989method gives many uses of @thm-bounded-differences.
+@paninski2003estimation applies [bounded differences](#def-bounded-differences) to the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [sample fractions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion).
+
+:::

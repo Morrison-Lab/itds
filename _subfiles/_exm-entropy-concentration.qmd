@@ -1,0 +1,30 @@
+:::{#exm-entropy-concentration}
+#### The entropy of Wolf's die
+
+<!-- no-figure: the example compares two numbers -->
+
+Wolf threw a die $20{,}000$ times.
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [fractions of the six faces](testing-two-distributions.qmd#exm-wolf-die) is $1.785$ [nats](entropy.qmd#def-nat).
+By @cor-entropy-concentration with the right side equal to $0.05$,
+an entropy from $20{,}000$ throws is within
+
+$$
+\paren{1 + \lnf{20000}} \sqrt{\frac{\lnf{40}}{40000}} \approx 0.105
+$$ {#eq-wolf-entropy-width}
+
+of its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $0.95$.
+
+This number does not use the number of faces or their probabilities.
+It is large for a die.
+In simulations with the fractions of Wolf's die as the probabilities,
+$95\%$ of the entropies were within $0.0016$ of their mean.
+The [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is more useful
+when we do not know how many values the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can take.
+
+The inequality compares the entropy of the [sample fractions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) with its own mean.
+The mean of each fraction is the true probability.
+So the mean of the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) entropy is at most the entropy of the true [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
+by [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen),
+because the entropy is a [concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) of the fractions.
+
+:::
