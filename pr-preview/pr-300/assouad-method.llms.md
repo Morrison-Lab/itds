@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 17:28:23 (PST)
+Last modified: 2026-12-24 18:35:30 (PST)
 
 Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) more than one number. A trial estimates the success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of every treatment, and a regression estimates one [coefficient](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) for every [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) of such an estimate shows how much any other method could improve it. [Assouad’s method](minimax-lower-bounds.llms.md#thm-assouad) finds one by asking a separate question for each component: which of two values does it have? Its simple form uses one separation and one [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) the [components](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), so the worst component [limits](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) every term. [A stronger form](#thm-assouad-averages) has a separate term for each component, and gives lower bounds for groups of different sizes, for [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression), and for a whole curve. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so divergences are in [nats](entropy.llms.md#def-nat).
 
@@ -159,7 +159,7 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 
 > **NOTE:**
 >
-> **Example 3 (Data that determine a comparison and neither parameter)**  
+> **Example 3 (A report on the difference says little about each treatment)**  
 >
 > In [Example 2](#exm-component-average), the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the two [average mass functions](#def-component-average) is $0$ for each treatment, and the separations are $0.1$. By [Theorem 1](#thm-assouad-averages), every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) whose average over the four [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) is at least
 >
@@ -178,7 +178,7 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 > \le \frac{1}{2^{k}} \sum_{v} {{d_{\mathrm{TV}}}\mathopen{}\left(p_{v}, p_{{{v}^{(j)}}}\right)\mathclose{}}.
 > \tag{9}$$
 >
-> Suppose also that every block has the same separation $\Delta$. Let $B$ be the average, over the lists $v$ and the blocks $j$, of the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p_{{{v}^{(j)}}} \,\Vert\, p_{v}\right)\mathclose{}}$ in [nats](entropy.llms.md#def-nat). Then every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\theta}$ from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) satisfies
+> Suppose also that every block has the same separation $\Delta$. Let $B$ be the average, over the lists $v$ and the blocks $j$, of the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) ${{D_{\mathrm{KL}}}\mathopen{}\left(p_{{{v}^{(j)}}} \,\Vert\, p_{v}\right)\mathclose{}}$ in [nats](entropy.llms.md#def-nat). Then [Theorem 1](#thm-assouad-averages) gives, for every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\theta}$ from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
 >
 > $$\frac{1}{2^{k}} \sum_{v} {\operatorname{MSE}_{\theta_{v}}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 > \ge \frac{k\Delta^2}{8} \mathopen{}\left(1 - \sqrt{\frac{B}{2}}\right)\mathclose{}.

@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 17:28:23 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 18:35:30 (PST)</p>
 </section><section class="slide level2"><p>An analyst often looks at a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> first, and then decides which <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> to <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a>. The largest of several <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample means</a> tends to be larger than the mean that it estimates. Two results give <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bounds</a> on the error of a sample mean chosen after seeing the sample. The first uses the <a href="./mutual-information.html#def-mutual-information">information</a> that the choice contains about the sample. The second is a PAC-Bayes <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a>, which uses the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight">weights</a> chosen before and after seeing the sample. Both follow from <a href="#/thm-change-of-distribution">one inequality</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-change-of-distribution" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Changing the distribution of a mean</h1>
@@ -647,7 +647,6 @@ n\sum_{k=1}^{K} p(k) \mathopen{}\left(A_k - m_k\right)\mathclose{}^2 \le {{D_{\m
 </section><section class="slide level2"><div id="exm-pac-bayes-one" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (The most frequent face of Wolf’s die)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- no-figure: the example compares three numbers -->
 <p>Wolf’s die showed the face <span class="math inline">\(6\)</span> in the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction">fraction</a> <span class="math inline">\(0.1966\)</span> of the <span class="math inline">\(20{,}000\)</span> throws. Let <span class="math inline">\(\alpha= 0.05\)</span>.</p>
 <ul>
 <li>If <span class="math inline">\(q\)</span> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a>, then the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> on the error for the face <span class="math inline">\(6\)</span> is <span class="math inline">\(\sqrt{(1.792 + 4.094) / 20000} \approx 0.0172\)</span>. So the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of the face <span class="math inline">\(6\)</span> is at least <span class="math inline">\(0.179\)</span>.</li>
@@ -655,7 +654,45 @@ n\sum_{k=1}^{K} p(k) \mathopen{}\left(A_k - m_k\right)\mathclose{}^2 \le {{D_{\m
 <li>
 <a href="https://morrison-lab.github.io/pds/limit-theorems.html#cor-hoeffding-two-sided">Hoeffding’s inequality</a> with level <span class="math inline">\(\alpha/ 6\)</span> for each face, as in the <a href="https://morrison-lab.github.io/sds/multiple-testing.html#def-bonferroni">Bonferroni correction</a>, gives <span class="math inline">\(\sqrt{{\ln\mathopen{}\left(240\right)\mathclose{}} / 40000} \approx 0.0117\)</span>.</li>
 </ul>
-<p>For one face chosen after seeing the throws, the Bonferroni correction gives the smallest of the three numbers. For every <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average">weighted average</a> of the faces at once, <a href="#/cor-pac-bayes-mean" class="quarto-xref">Corollary&nbsp;2</a> also gives an upper bound.</p>
+<p>For one face chosen after seeing the throws, the Bonferroni correction gives the smallest of the three numbers. For every <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average">weighted average</a> of the faces at once, <a href="#/cor-pac-bayes-mean" class="quarto-xref">Corollary&nbsp;2</a> also gives an upper bound. <a href="#/fig-pac-bayes-one" class="quarto-xref">Figure&nbsp;3</a> shows the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bounds</a> with the uniform <span class="math inline">\(q\)</span> for the six faces. With <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> at least <span class="math inline">\(0.95\)</span>, these bounds hold for every face at once. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a> of the face <span class="math inline">\(6\)</span> is above <span class="math inline">\(1 / 6\)</span>, and the intervals of the faces <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span> are below it.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># Wolf's 20,000 throws: fraction of each face, and the bound with a uniform q</span></span>
+<span id="cb3-2"><a aria-label="2"></a>throws <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3246</span>, <span class="dv">3449</span>, <span class="dv">2897</span>, <span class="dv">2841</span>, <span class="dv">3635</span>, <span class="dv">3932</span>)</span>
+<span id="cb3-3"><a aria-label="3"></a>face_fraction <span class="ot">&lt;-</span> throws <span class="sc">/</span> <span class="fu">sum</span>(throws)</span>
+<span id="cb3-4"><a aria-label="4"></a>error_bound <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((<span class="fu">log</span>(<span class="dv">6</span>) <span class="sc">+</span> <span class="fu">log</span>(<span class="dv">3</span> <span class="sc">/</span> <span class="fl">0.05</span>)) <span class="sc">/</span> <span class="fu">sum</span>(throws))</span>
+<span id="cb3-5"><a aria-label="5"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="fl">4.5</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a><span class="fu">plot</span>(</span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>,</span>
+<span id="cb3-8"><a aria-label="8"></a>  <span class="at">y =</span> face_fraction,</span>
+<span id="cb3-9"><a aria-label="9"></a>  <span class="at">pch =</span> <span class="dv">19</span>,</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb3-11"><a aria-label="11"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.25</span>),</span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="at">xlab =</span> <span class="st">"Face"</span>,</span>
+<span id="cb3-13"><a aria-label="13"></a>  <span class="at">ylab =</span> <span class="st">"Fraction of throws"</span></span>
+<span id="cb3-14"><a aria-label="14"></a>)</span>
+<span id="cb3-15"><a aria-label="15"></a><span class="fu">segments</span>(</span>
+<span id="cb3-16"><a aria-label="16"></a>  <span class="at">x0 =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>,</span>
+<span id="cb3-17"><a aria-label="17"></a>  <span class="at">y0 =</span> face_fraction <span class="sc">-</span> error_bound,</span>
+<span id="cb3-18"><a aria-label="18"></a>  <span class="at">y1 =</span> face_fraction <span class="sc">+</span> error_bound,</span>
+<span id="cb3-19"><a aria-label="19"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb3-20"><a aria-label="20"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span></span>
+<span id="cb3-21"><a aria-label="21"></a>)</span>
+<span id="cb3-22"><a aria-label="22"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb3-23"><a aria-label="23"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-pac-bayes-one" class="quarto-float quarto-figure quarto-figure-center" alt="Six dots with vertical bars, one for each face, and a dashed horizontal line at one sixth. All the bars have the same length. The bars of faces 3 and 4 are below the line, the bar of face 6 is above it, and the other three bars cross it.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pac-bayes-one-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction">Fraction</a> of Wolf’s throws that show each face. The bars show the error <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bounds</a> of <a href="#/cor-pac-bayes-one" class="quarto-xref">Corollary&nbsp;3</a> for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a> <span class="math inline">\(q\)</span> and the level of the example. The dashed line is at <span class="math inline">\(1 / 6\)</span>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of each face of a fair die.
+</figcaption><div aria-describedby="fig-pac-bayes-one-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="pac-bayes-bounds_files/figure-html/pac-bayes-one-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Fraction of Wolf’s throws that show each face. The bars show the error bounds of Corollary&nbsp;3 for a uniform q and the level of the example. The dashed line is at 1 / 6, the probability of each face of a fair die."><img data-src="pac-bayes-bounds_files/figure-html/pac-bayes-one-1.svg" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section></section><section><section id="sec-adaptive-analysis" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Choices that depend on earlier replies</h1>
@@ -690,13 +727,67 @@ n\sum_{k=1}^{K} p(k) \mathopen{}\left(A_k - m_k\right)\mathclose{}^2 \le {{D_{\m
 </section><section class="slide level2"><div id="exm-rounded-answers" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Replies with two decimals)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- no-figure: the example evaluates one formula twice -->
 <p>Each reply is rounded to two decimals, so it is one of the <span class="math inline">\(101\)</span> values <span class="math inline">\(0, 0.01, \ldots, 1\)</span>.</p>
 <ul>
 <li>With the ten numbers of <a href="#/exm-exact-answers" class="quarto-xref">Example&nbsp;6</a> and one rounded reply, the <a href="#/def-selection-gap">selection gap</a> is at most <span class="math inline">\(\sqrt{{\ln\mathopen{}\left(101\right)\mathclose{}} / 20} \approx 0.48\)</span>. Without rounding it can be <span class="math inline">\(0.99\)</span>.</li>
 <li>With <span class="math inline">\(10{,}000\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> and five rounds, the selection gap is at most <span class="math inline">\(\sqrt{5 {\ln\mathopen{}\left(101\right)\mathclose{}} / 20000} \approx 0.034\)</span>.</li>
 </ul>
-<p>The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> does not depend on the number of <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">functions</a> from which the analyst can choose.</p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> does not depend on the number of <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">functions</a> from which the analyst can choose. <a href="#/fig-rounded-answers" class="quarto-xref">Figure&nbsp;4</a> shows it for one, five, and twenty rounds.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># upper bound on the selection gap when each reply has 101 possible values</span></span>
+<span id="cb4-2"><a aria-label="2"></a>sample_sizes <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>rounds <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">20</span>)</span>
+<span id="cb4-4"><a aria-label="4"></a>gap_bounds <span class="ot">&lt;-</span> <span class="fu">sapply</span>(rounds, <span class="cf">function</span>(n_rounds) {</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="fu">sqrt</span>(n_rounds <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">101</span>) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> sample_sizes))</span>
+<span id="cb4-6"><a aria-label="6"></a>})</span>
+<span id="cb4-7"><a aria-label="7"></a>round_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>)</span>
+<span id="cb4-8"><a aria-label="8"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">6.5</span>, <span class="fl">4.5</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb4-9"><a aria-label="9"></a><span class="fu">matplot</span>(</span>
+<span id="cb4-10"><a aria-label="10"></a>  <span class="at">x =</span> sample_sizes,</span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="at">y =</span> gap_bounds,</span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="at">log =</span> <span class="st">"x"</span>,</span>
+<span id="cb4-14"><a aria-label="14"></a>  <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-15"><a aria-label="15"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
+<span id="cb4-16"><a aria-label="16"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-17"><a aria-label="17"></a>  <span class="at">col =</span> round_colors,</span>
+<span id="cb4-18"><a aria-label="18"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb4-19"><a aria-label="19"></a>  <span class="at">xlab =</span> <span class="st">"Number of observations"</span>,</span>
+<span id="cb4-20"><a aria-label="20"></a>  <span class="at">ylab =</span> <span class="st">"Upper bound on the selection gap"</span></span>
+<span id="cb4-21"><a aria-label="21"></a>)</span>
+<span id="cb4-22"><a aria-label="22"></a>size_ticks <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>)</span>
+<span id="cb4-23"><a aria-label="23"></a><span class="fu">axis</span>(</span>
+<span id="cb4-24"><a aria-label="24"></a>  <span class="at">side =</span> <span class="dv">1</span>,</span>
+<span id="cb4-25"><a aria-label="25"></a>  <span class="at">at =</span> size_ticks,</span>
+<span id="cb4-26"><a aria-label="26"></a>  <span class="at">labels =</span> <span class="fu">format</span>(size_ticks, <span class="at">big.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-27"><a aria-label="27"></a>)</span>
+<span id="cb4-28"><a aria-label="28"></a><span class="fu">legend</span>(</span>
+<span id="cb4-29"><a aria-label="29"></a>  <span class="st">"bottom"</span>,</span>
+<span id="cb4-30"><a aria-label="30"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"1 round"</span>, <span class="st">"5 rounds"</span>, <span class="st">"20 rounds"</span>),</span>
+<span id="cb4-31"><a aria-label="31"></a>  <span class="at">col =</span> round_colors,</span>
+<span id="cb4-32"><a aria-label="32"></a>  <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
+<span id="cb4-33"><a aria-label="33"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-34"><a aria-label="34"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-35"><a aria-label="35"></a>  <span class="at">text.width =</span> <span class="cn">NA</span>,</span>
+<span id="cb4-36"><a aria-label="36"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-37"><a aria-label="37"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.4</span>),</span>
+<span id="cb4-38"><a aria-label="38"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span></span>
+<span id="cb4-39"><a aria-label="39"></a>)</span>
+<span id="cb4-40"><a aria-label="40"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-rounded-answers" class="quarto-float quarto-figure quarto-figure-center" alt="Three falling curves against the number of observations from 100 to 100000 on a logarithmic scale, with a vertical axis from 0 to 1. One solid curve for one round falls from 0.15 to 0.005. One dashed curve for five rounds falls from 0.34 to 0.011. One dotted curve for twenty rounds falls from 0.68 to 0.021.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-rounded-answers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">Upper bound</a> of <a href="#/thm-rounded-answers" class="quarto-xref">Theorem&nbsp;4</a> on the <a href="#/def-selection-gap">selection gap</a>, when each reply is rounded to two decimals.
+</figcaption><div aria-describedby="fig-rounded-answers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="pac-bayes-bounds_files/figure-html/rounded-answers-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Upper bound of Theorem&nbsp;4 on the selection gap, when each reply is rounded to two decimals."><img data-src="pac-bayes-bounds_files/figure-html/rounded-answers-1.svg" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section></section><section><section id="sec-pac-bayes-exercises" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Sources and exercises</h1>
@@ -716,27 +807,52 @@ n\sum_{k=1}^{K} p(k) \mathopen{}\left(A_k - m_k\right)\mathclose{}^2 \le {{D_{\m
 <!-- check-literal-math-letters: ignore-file -->
 <p><a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">Independent</a> variables have <a href="./mutual-information.html#thm-mutual-information-nonnegative">mutual information</a> zero, so <span class="math inline">\({\mathbb{I}\mathopen{}\left(J ; S\right)\mathclose{}} = 0\)</span>. By <a href="#/thm-selection-gap-information" class="quarto-xref">Theorem&nbsp;2</a>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> of the <a href="#/def-selection-gap">selection gap</a> is at most zero.</p>
 </div>
+</section><section class="slide level2"><div id="exr-best-of-fifty" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (The best of fifty web pages)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<p>A company makes <span class="math inline">\(50\)</span> versions of a web page. It shows all of them to the same <span class="math inline">\(2000\)</span> visitors, who are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> draws from one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population">population</a>, and records which versions each visitor likes. It then reports the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">proportion</a> of visitors who like the most popular version.</p>
+<p>Give an <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> on the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">average</a> amount by which this proportion exceeds the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that a new visitor likes the reported version.</p>
+</div>
+</section><section class="slide level2"><div id="sol-best-of-fifty" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<p><a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">On average</a>, the reported <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">proportion</a> is too high by at most about <span class="math inline">\(0.031\)</span>. The excess is the <a href="#/def-selection-gap">selection gap</a> of the chosen version, with <span class="math inline">\(K = 50\)</span> candidates and <span class="math inline">\(n= 2000\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>. So <a href="#/eq-selection-gap-count" class="quarto-xref">Equation&nbsp;8</a> gives the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a></p>
+<p><span id="eq-sol-best-of-fifty"><span class="math display">\[
+\sqrt{\frac{{\ln\mathopen{}\left(50\right)\mathclose{}}}{2 \times 2000}} \approx \sqrt{\frac{3.912}{4000}} \approx 0.031.
+\tag{22}\]</span></span></p>
+<p>The company can also choose the version from these visitors and then report its proportion among new visitors. The choice is then <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of the visitors in the report, so the selection gap is zero by <a href="#/exr-independent-choice" class="quarto-xref">Exercise&nbsp;1</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-one-decimal-replies" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Twenty rounds with one decimal)</strong></span> In the setting of <a href="#/thm-rounded-answers" class="quarto-xref">Theorem&nbsp;4</a>, an analyst has <span class="math inline">\(20\)</span> rounds. Every reply is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> of the chosen function, rounded to one decimal.</p>
+<p>How many <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> make the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> in <a href="#/thm-rounded-answers" class="quarto-xref">Theorem&nbsp;4</a> at most <span class="math inline">\(0.05\)</span>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-one-decimal-replies" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>At least <span class="math inline">\(9592\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> are necessary. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">functions</a> have values between <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, so a reply is one of the <span class="math inline">\(11\)</span> values <span class="math inline">\(0, 0.1, \ldots, 1\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> in <a href="#/eq-rounded-answers" class="quarto-xref">Equation&nbsp;21</a> is at most <span class="math inline">\(0.05\)</span> exactly when</p>
+<p><span id="eq-sol-one-decimal-replies"><span class="math display">\[
+n\ge \frac{20 {\ln\mathopen{}\left(11\right)\mathclose{}}}{2 \times 0.05^2} \approx 9591.6.
+\tag{23}\]</span></span></p>
+</div>
 </section><section class="slide level2"><div id="exr-best-weights" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (The weights with the smallest penalized loss)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 4 (The weights with the smallest penalized loss)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <p>Let <span class="math inline">\(a_1, \ldots, a_K\)</span> be the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">losses</a> of <span class="math inline">\(K\)</span> candidates, let <span class="math inline">\(q\)</span> be a positive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> on <span class="math inline">\({\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}\)</span>, and let <span class="math inline">\(\lambda &gt; 0\)</span>.</p>
 <p>Find the mass function <span class="math inline">\(p\)</span> that minimizes</p>
 <p><span id="eq-best-weights"><span class="math display">\[
 \sum_{k=1}^{K} p(k) a_k + \frac{{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}{\lambda}.
-\tag{22}\]</span></span></p>
+\tag{24}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="sol-best-weights" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<p><span class="proof-title"><em>Solution 4</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <p>We apply <a href="#/thm-change-of-distribution" class="quarto-xref">Theorem&nbsp;1</a> with <span class="math inline">\(g(k) = -\lambda a_k\)</span> and divide by <span class="math inline">\(\lambda\)</span>:</p>
 <p><span id="eq-sol-best-weights"><span class="math display">\[
 \sum_{k=1}^{K} p(k) a_k + \frac{{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}}{\lambda}
 \ge -\frac{1}{\lambda} {\ln\mathopen{}\left(\sum_{k=1}^{K} q(k) {\operatorname{exp}\mathopen{}\left\{-\lambda a_k\right\}\mathclose{}}\right)\mathclose{}}.
-\tag{23}\]</span></span></p>
+\tag{25}\]</span></span></p>
 <p>The right side does not depend on <span class="math inline">\(p\)</span>. The two sides are equal exactly when <span class="math inline">\(p(k)\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional">proportional</a> to <span class="math inline">\(q(k) {\operatorname{exp}\mathopen{}\left\{-\lambda a_k\right\}\mathclose{}}\)</span>. So the best <span class="math inline">\(p\)</span> is</p>
 <p><span id="eq-sol-best-weights-formula"><span class="math display">\[
 p(k) = \frac{q(k) {\operatorname{exp}\mathopen{}\left\{-\lambda a_k\right\}\mathclose{}}}{\sum_{j=1}^{K} q(j) {\operatorname{exp}\mathopen{}\left\{-\lambda a_j\right\}\mathclose{}}}.
-\tag{24}\]</span></span></p>
+\tag{26}\]</span></span></p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

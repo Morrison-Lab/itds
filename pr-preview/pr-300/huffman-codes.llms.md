@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 17:28:23 (PST)
+Last modified: 2026-12-24 18:35:30 (PST)
 
 [Source coding](source-coding.llms.md) shows that the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a source is the least average length of a [code](source-coding.llms.md#def-code) for it, up to one [bit](entropy.llms.md#def-bit). This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.
 
