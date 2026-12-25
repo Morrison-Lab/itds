@@ -93,7 +93,7 @@ the most [informative](https://morrison-lab.github.io/sds/bayesian-inference.htm
 
 {{< slidebreak >}}
 
-{{< include ids/_subfiles/_cor-d-optimal-least-squares.qmd >}}
+{{< include ids/_subfiles/_prp-d-optimal-least-squares.qmd >}}
 
 {{< slidebreak >}}
 
@@ -127,7 +127,7 @@ the most [informative](https://morrison-lab.github.io/sds/bayesian-inference.htm
 
 {{< slidebreak >}}
 
-{{< include ids/_subfiles/_cor-next-measurement.qmd >}}
+{{< include ids/_subfiles/_prp-next-measurement.qmd >}}
 
 {{< slidebreak >}}
 

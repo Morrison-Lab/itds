@@ -1,4 +1,4 @@
-:::{#cor-next-measurement}
+:::{#prp-next-measurement}
 #### In a linear model with a Gaussian prior, earlier results do not change the information gain of the next measurement
 
 <!-- check-literal-math-letters: ignore-file -->
@@ -6,7 +6,8 @@
 
 In a [linear model with a Gaussian prior](#def-bayesian-linear-model),
 let $\vy$ be the results of earlier measurements with the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\design$.
-The [expected information gain](#def-expected-information-gain) of a next measurement with the nonzero [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\vx}$ does not depend on $\vy$:
+Let $G(\tp{\vx} \given \vy)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [expected information gain](#def-expected-information-gain) of a next measurement with the nonzero [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $\tp{\vx}$ after these results.
+This gain does not depend on $\vy$:
 
 $$
 G(\tp{\vx} \given \vy) = \frac{1}{2} \log \paren{1 + \frac{\qform{\covmat_{\design}}{\vx}}{\varpar}}.

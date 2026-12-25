@@ -1,4 +1,4 @@
-:::{#cor-d-optimal-least-squares}
+:::{#prp-d-optimal-least-squares}
 #### A D-optimal design minimizes the determinant of the covariance matrix of the least squares estimate
 
 <!-- check-literal-math-letters: ignore-file -->
