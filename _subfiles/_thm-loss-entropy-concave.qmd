@@ -20,8 +20,8 @@ Its [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) 
 
 $$
 \ba
-&\sumto{\classlabel}{\nclasses} \paren{\combwt \truepmf_1(\classlabel) + \paren{1 - \combwt} \truepmf_2(\classlabel)} \lossf{\forecast, \classlabel} \\
-&\quad = \combwt \sumto{\classlabel}{\nclasses} \truepmf_1(\classlabel) \lossf{\forecast, \classlabel} + \paren{1 - \combwt} \sumto{\classlabel}{\nclasses} \truepmf_2(\classlabel) \lossf{\forecast, \classlabel} \\
+&\sumto{\classlabel}{\nclasses} \paren{\combwt \truepmf_1\paren{\classlabel} + \paren{1 - \combwt} \truepmf_2\paren{\classlabel}} \lossf{\forecast, \classlabel} \\
+&\quad = \combwt \sumto{\classlabel}{\nclasses} \truepmf_1\paren{\classlabel} \lossf{\forecast, \classlabel} + \paren{1 - \combwt} \sumto{\classlabel}{\nclasses} \truepmf_2\paren{\classlabel} \lossf{\forecast, \classlabel} \\
 &\quad \ge \combwt \lossentropyf{\truepmf_1} + \paren{1 - \combwt} \lossentropyf{\truepmf_2}.
 \ea
 $$ {#eq-loss-entropy-concave-proof}

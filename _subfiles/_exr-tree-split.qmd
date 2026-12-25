@@ -5,8 +5,10 @@
 A node of a decision tree holds $400$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with the label $1$ and $400$ with the label $2$.
 Two splits are possible [@hastie2009elements, section 9.2.3]:
 
-- Split A makes one branch with $300$ and $100$ observations, and another with $100$ and $300$.
-- Split B makes one branch with $200$ and $400$ observations, and another with $200$ and $0$.
+- Split A makes one branch with $300$ and $100$ observations,
+  and another with $100$ and $300$.
+- Split B makes one branch with $200$ and $400$ observations,
+  and another with $200$ and $0$.
 
 Find the [information about](#def-loss-information) the label in each split,
 measured by the [zero-one score](#def-zero-one-score) and by the [Brier score](proper-scoring-rules.qmd#def-brier-score).

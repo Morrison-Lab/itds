@@ -15,7 +15,8 @@ For the [Brier score](proper-scoring-rules.qmd#def-brier-score), a branch with t
   The second branch has the entropy $0$.
   The information is $\frac{1}{2} - \frac{3}{4} \cdot \frac{4}{9} = \frac{1}{6} \approx 0.167$.
 
-The Brier score prefers split B, which makes a branch with one label only.
+The Brier score prefers split B,
+which makes a branch with one label only.
 The zero-one score does not tell the two splits apart.
 
 :::

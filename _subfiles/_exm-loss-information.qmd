@@ -5,7 +5,8 @@
 
 Choose a person on the Titanic [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
 Let $\Predvar$ be the person's sex,
-and let $\Outvar$ say whether the person survived.
+and let $\Outvar$ say
+whether the person survived.
 Measure [information](#def-loss-information) by the [zero-one score](#def-zero-one-score).
 @exm-loss-entropy-concave gives both terms of the [definition](#def-loss-information):
 
