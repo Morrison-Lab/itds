@@ -122,6 +122,10 @@
      "title": "PAC-Bayes bounds and adaptive data analysis"
     },
     {
+     "page": "concentration-inequalities",
+     "title": "Concentration inequalities"
+    },
+    {
      "page": "differential-privacy",
      "title": "Differential privacy"
     },
@@ -336,6 +340,136 @@
    "title": "Noisy-channel coding theorem",
    "external": false,
    "position": 9
+  },
+  {
+   "id": "ids/concentration-inequalities#cor-bernstein",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "cor-bernstein",
+   "kind": "cor",
+   "title": "Bernstein's inequality: a small variance gives a smaller upper bound",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "ids/concentration-inequalities#cor-pinsker-hoeffding",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "cor-pinsker-hoeffding",
+   "kind": "cor",
+   "title": "Pinsker's inequality gives Hoeffding's lemma",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "cor-sub-exponential-mean",
+   "kind": "cor",
+   "title": "A sample mean of sub-exponential observations is close to the true mean",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "cor-sub-gaussian-mean",
+   "kind": "cor",
+   "title": "A sample mean of sub-Gaussian observations is close to the true mean",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/concentration-inequalities#def-sub-exponential",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "def-sub-exponential",
+   "kind": "def",
+   "title": "Sub-exponential random variable",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/concentration-inequalities#def-sub-gaussian",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "def-sub-gaussian",
+   "kind": "def",
+   "title": "Sub-Gaussian random variable",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/concentration-inequalities#def-variance-proxy",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "def-variance-proxy",
+   "kind": "def",
+   "title": "Variance proxy",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/concentration-inequalities#thm-bounded-variance-proxy",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "thm-bounded-variance-proxy",
+   "kind": "thm",
+   "title": "A variable with bounded values is sub-Gaussian",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "thm-small-variance-sub-exponential",
+   "kind": "thm",
+   "title": "A bounded variable is sub-exponential with a parameter that uses its variance",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "thm-sub-exponential-tail",
+   "kind": "thm",
+   "title": "Large deviations of a sub-exponential variable have small probability",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "thm-sub-gaussian-tail",
+   "kind": "thm",
+   "title": "Large deviations of a sub-Gaussian variable have small probability",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "thm-variance-proxy-divergence",
+   "kind": "thm",
+   "title": "A variance proxy limits how far a mean can move for a given divergence",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/concentration-inequalities#thm-variance-proxy-sum",
+   "site": "ids",
+   "page": "concentration-inequalities",
+   "div": "thm-variance-proxy-sum",
+   "kind": "thm",
+   "title": "Variance proxies of independent variables add",
+   "external": false,
+   "position": 4
   },
   {
    "id": "ids/differential-privacy#cor-local-privacy-sample-size",
@@ -3078,6 +3212,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log"
   },
   {
+   "id": "mds/algebra-polynomials#def-infinite-sum",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-infinite-sum",
+   "kind": "def",
+   "title": "infinite sum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-infinite-sum"
+  },
+  {
    "id": "mds/algebra-polynomials#def-polynomial",
    "site": "mds",
    "page": "algebra-polynomials",
@@ -3508,6 +3652,16 @@
    "url": "https://morrison-lab.github.io/pds/independence.html#def-indpt"
   },
   {
+   "id": "pds/independence#thm-indpt-functions",
+   "site": "pds",
+   "page": "independence",
+   "div": "thm-indpt-functions",
+   "kind": "thm",
+   "title": "indpt functions",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/independence.html#thm-indpt-functions"
+  },
+  {
    "id": "pds/limit-theorems#cor-hoeffding-two-sided",
    "site": "pds",
    "page": "limit-theorems",
@@ -3836,6 +3990,16 @@
    "title": "var sum indpt",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-sum-indpt"
+  },
+  {
+   "id": "pds/variance-covariance#def-deviation",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-deviation",
+   "kind": "def",
+   "title": "deviation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation"
   },
   {
    "id": "pds/variance-covariance#def-variance",
@@ -4448,6 +4612,302 @@
   [
    "ids/channel-capacity#thm-channel-coding",
    "ids/channel-capacity#def-maximal-probability-of-error"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "ids/concentration-inequalities#cor-sub-exponential-mean"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "ids/concentration-inequalities#def-sub-exponential"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/concentration-inequalities#cor-bernstein",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/concentration-inequalities#cor-pinsker-hoeffding",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#cor-pinsker-hoeffding",
+   "ids/concentration-inequalities#thm-variance-proxy-divergence"
+  ],
+  [
+   "ids/concentration-inequalities#cor-pinsker-hoeffding",
+   "ids/testing-two-distributions#thm-pinsker"
+  ],
+  [
+   "ids/concentration-inequalities#cor-pinsker-hoeffding",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "ids/concentration-inequalities#def-sub-exponential"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "ids/concentration-inequalities#thm-sub-exponential-tail"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "mds/algebra-basics#def-minimum"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-exponential-mean",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "ids/concentration-inequalities#thm-variance-proxy-sum"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/concentration-inequalities#cor-sub-gaussian-mean",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "ids/concentration-inequalities#def-sub-exponential",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#def-sub-exponential",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/concentration-inequalities#def-sub-gaussian",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#def-sub-gaussian",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#def-sub-gaussian",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/concentration-inequalities#def-variance-proxy",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#def-variance-proxy",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/concentration-inequalities#thm-bounded-variance-proxy",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#thm-bounded-variance-proxy",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-bounded-variance-proxy",
+   "pds/limit-theorems#lem-hoeffding"
+  ],
+  [
+   "ids/concentration-inequalities#thm-bounded-variance-proxy",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "ids/concentration-inequalities#def-sub-exponential"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "mds/algebra-polynomials#def-infinite-sum"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-small-variance-sub-exponential",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "ids/concentration-inequalities#def-sub-exponential"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-exponential-tail",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "mds/algebra-basics#def-power-exponent"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "pds/limit-theorems#thm-markov"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/concentration-inequalities#thm-sub-gaussian-tail",
+   "pds/variance-covariance#def-deviation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "ids/pac-bayes-bounds#thm-change-of-distribution"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "mds/algebra-convexity#def-upper-bound"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "mds/algebra-sums#def-proportional"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "pds/entropy#def-kl-divergence"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-sum",
+   "ids/concentration-inequalities#def-variance-proxy"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-sum",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-sum",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "ids/concentration-inequalities#thm-variance-proxy-sum",
+   "pds/independence#thm-indpt-functions"
   ],
   [
    "ids/differential-privacy#cor-local-privacy-sample-size",
