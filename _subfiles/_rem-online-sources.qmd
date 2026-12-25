@@ -5,7 +5,7 @@ Chapter 19 of @duchi2026information is the source of these definitions and [theo
 
 - @def-regret takes the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum), over the [experts](#def-expert), of the [regret](#def-regret) in equation 19.2.1.
 - @thm-shtarkov-regret is [proposition](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) 19.4.1.
-- The [weights](error-correcting-codes.qmd#def-weight) in @thm-mixture-weights are equation 19.5.3.
+- The [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) in @thm-mixture-weights are equation 19.5.3.
 - @thm-average-redundancy gives equation 19.3.6.
   [Corollary](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-corollary) 19.3.2 says that the largest [mutual information](mutual-information.qmd#def-mutual-information) there, over all weights, is also the least worst [redundancy](#def-redundancy).
 - The [add-one rule](#def-add-one-rule) is the rule in example 19.5.2 with $1$ for both of its constants.

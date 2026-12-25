@@ -1,7 +1,7 @@
 :::{#thm-mixture-regret}
 #### The regret of a mixture is at most the logarithm of the number of experts
 
-Let $\forecast$ be the [mixture forecaster](#def-mixture-forecaster) of $\nexperts$ [experts](#def-expert) with equal [weights](error-correcting-codes.qmd#def-weight).
+Let $\forecast$ be the [mixture forecaster](#def-mixture-forecaster) of $\nexperts$ [experts](#def-expert) with equal [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight).
 On every [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence)
 that has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under some expert, its [regret](#def-regret) is at most $\lnf{\nexperts}$:
 

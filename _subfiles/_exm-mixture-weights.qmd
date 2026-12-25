@@ -1,7 +1,7 @@
 :::{#exm-mixture-weights}
 #### The weights of the three geyser experts
 
-The [weights](error-correcting-codes.qmd#def-weight) in @eq-mixture-weights-update would be [posterior probabilities](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of the [experts](#def-expert)
+The [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) in @eq-mixture-weights-update would be [posterior probabilities](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of the [experts](#def-expert)
 if one expert, chosen with the first weights, made the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 By @thm-total-logarithmic-score, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the past under an expert is $\euler$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of minus its [total score](#def-total-logarithmic-score).
 @fig-mixture-weights draws the weights of the experts in @exm-mixture-regret.
@@ -48,7 +48,7 @@ legend(
 par(old_par)
 ```
 
-Each curve is the [weight](error-correcting-codes.qmd#def-weight) of one of three [experts](#def-expert) that [forecast](proper-scoring-rules.qmd#def-probability-forecast) long and short eruptions of Old Faithful.
+Each curve is the [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) of one of three [experts](#def-expert) that [forecast](proper-scoring-rules.qmd#def-probability-forecast) long and short eruptions of Old Faithful.
 
 :::
 

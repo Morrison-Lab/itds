@@ -3,7 +3,7 @@
 
 <!-- no-graph: the input is a sequence of outcomes, so there is no axis for it -->
 
-Give the [experts](#def-expert) positive [weights](error-correcting-codes.qmd#def-weight) $\expertwtf{1}{1}, \expertwtf{1}{2}, \ldots$ with the sum $1$.
+Give the [experts](#def-expert) positive [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $\expertwtf{1}{1}, \expertwtf{1}{2}, \ldots$ with the sum $1$.
 There may be $\nexperts$ experts, or one for every [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer).
 The **mixture forecaster** is the [sequential forecaster](#def-sequential-forecaster) that gives each [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the experts give it:
 

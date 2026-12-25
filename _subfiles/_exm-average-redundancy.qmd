@@ -4,7 +4,7 @@
 <!-- no-figure: the example is two numbers -->
 
 Let two coins give a one with the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$ and $0.8$.
-Choose one with equal [weights](error-correcting-codes.qmd#def-weight),
+Choose one with equal [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight),
 and toss it once.
 The [mixture forecaster](#def-mixture-forecaster) always says $\frac{1}{2}$.
 Its [redundancy](#def-redundancy) is $0.193$ [nats](entropy.qmd#def-nat) for both coins,

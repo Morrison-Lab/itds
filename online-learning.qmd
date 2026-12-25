@@ -24,9 +24,9 @@ It only compares the forecaster with a set of [experts](#def-expert),
 and asks
 how much worse than the best expert it can do.
 For the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score), a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the experts does almost as well as the best of them, on every [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
-The last definitions let one of the experts make the outcomes.
+Only the [redundancy](#def-redundancy) lets one of the experts make the outcomes.
 All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
-except where a base is written.
+except where another base is given.
 
 # Forecasts one at a time {#sec-sequential-forecasts}
 

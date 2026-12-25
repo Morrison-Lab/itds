@@ -2,7 +2,7 @@
 #### An endless list of experts
 
 Let there be an [expert](#def-expert) for every [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $\expertidx$,
-and give it the [weight](error-correcting-codes.qmd#def-weight) $\expertwtf{1}{\expertidx} = \frac{1}{\expertidx \paren{\expertidx + 1}}$.
+and give it the [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $\expertwtf{1}{\expertidx} = \frac{1}{\expertidx \paren{\expertidx + 1}}$.
 These weights add to $1$,
 because each one is the difference $\frac{1}{\expertidx} - \frac{1}{\expertidx + 1}$.
 

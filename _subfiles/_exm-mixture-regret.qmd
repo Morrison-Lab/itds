@@ -32,7 +32,7 @@ mixture_total <- best_total - log(mean(exp(best_total - expert_total)))
 round(c(expert_total, mixture = mixture_total), 2)
 ```
 
-The [mixture](#def-mixture-forecaster) with equal [weights](error-correcting-codes.qmd#def-weight) does not know in advance
+The [mixture](#def-mixture-forecaster) with equal [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) does not know in advance
 that the third expert is the best.
 Its [regret](#def-regret) after all $272$ rounds is `r round(mixture_total - best_total, 2)`,
 and the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @thm-mixture-regret is $\lnf{3} \approx 1.10$.

@@ -4,7 +4,7 @@
 Let there be $\nexperts$ [experts](#def-expert).
 Let $J$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that equals $\expertidx$ with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\expertwtf{1}{\expertidx}$.
 Given $J = \expertidx$, let the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $\vec{\Outvar}$ have the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $\expertpmf{\expertidx}$.
-Let $\forecast$ be the [mixture forecaster](#def-mixture-forecaster) with these [weights](error-correcting-codes.qmd#def-weight).
+Let $\forecast$ be the [mixture forecaster](#def-mixture-forecaster) with these [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight).
 The average [redundancy](#def-redundancy) of a [sequential forecaster](#def-sequential-forecaster) $\forecast'$ is the [mutual information](mutual-information.qmd#def-mutual-information) of $J$ and $\vec{\Outvar}$ plus a [KL divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence):
 
 $$

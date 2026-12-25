@@ -9,7 +9,7 @@ $$
 \forecastf{\outvar_{\roundidx} \given \pastof{\outvar}{\roundidx}} = \sumto{\expertidx}{\nexperts} \expertwtf{\roundidx}{\expertidx} \expertpmff{\expertidx}{\outvar_{\roundidx} \given \pastof{\outvar}{\roundidx}}.
 $$ {#eq-mixture-weights}
 
-The [weight](error-correcting-codes.qmd#def-weight) of an expert is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its first weight times its probability of the past:
+The [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) of an expert is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its first weight times its probability of the past:
 
 $$
 \expertwtf{\roundidx}{\expertidx} = \frac{\expertwtf{1}{\expertidx} \expertpmff{\expertidx}{\pastof{\outvar}{\roundidx}}}{\sumto{i}{\nexperts} \expertwtf{1}{i} \expertpmff{i}{\pastof{\outvar}{\roundidx}}}.

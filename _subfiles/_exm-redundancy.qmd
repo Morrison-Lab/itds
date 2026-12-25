@@ -11,7 +11,8 @@ $$
 0.8 \lnf{\frac{0.8}{0.5}} + 0.2 \lnf{\frac{0.2}{0.5}} \approx 0.193.
 $$ {#eq-exm-redundancy}
 
-The [regret](#def-regret) compares with the best expert after the toss is known.
+The [regret](#def-regret) compares with the best expert
+after the toss is known.
 The redundancy compares with the coin that makes the toss.
 
 :::
