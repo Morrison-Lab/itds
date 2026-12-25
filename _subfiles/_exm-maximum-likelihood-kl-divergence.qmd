@@ -1,7 +1,6 @@
 :::{#exm-maximum-likelihood-kl-divergence}
 #### The divergence from the data for coin flips
 
-<!-- no-figure: the example is a table of divergences -->
 
 A coin is flipped $100$ times,
 and it lands heads $70$ times.
@@ -42,5 +41,60 @@ and the average log-likelihood is largest
 for the model with probability of heads $`r success_prob[which.min(divergence)]`$,
 which is the fraction of heads in the data,
 so that model is the empirical distribution.
+@fig-maximum-likelihood-kl-divergence shows both quantities for every such model.
+
+::: {#fig-maximum-likelihood-kl-divergence fig-alt="Two curves against the chance of heads in the model, from 0 to 1.
+One solid curve is a valley that touches 0 at 0.7, which a dotted vertical line marks.
+One dashed curve is the same valley turned upside down, with its top at about -0.88 on the same dotted line."}
+
+```{r}
+#| label: maximum-likelihood-kl-divergence-plot
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.6
+# divergence and average log-likelihood of each model, for 70 heads in 100 flips
+heads_chance <- seq(0.01, 0.99, by = 0.005)
+heads_fraction <- 0.7
+mean_loglik <- heads_fraction * log2(heads_chance) +
+  (1 - heads_fraction) * log2(1 - heads_chance)
+# at the fraction of heads itself, the divergence is zero
+best_loglik <- heads_fraction * log2(heads_fraction) +
+  (1 - heads_fraction) * log2(1 - heads_fraction)
+model_colors <- c("#0072B2", "#D55E00")
+old_par <- par(mar = c(6.5, 4, 1, 1), las = 1)
+matplot(
+  x = heads_chance,
+  y = cbind(best_loglik - mean_loglik, mean_loglik),
+  type = "l",
+  lty = 1:2,
+  lwd = 2,
+  col = model_colors,
+  xlim = c(0, 1),
+  ylim = c(-4, 4),
+  xlab = "Probability of heads in the model",
+  ylab = "Bits per flip"
+)
+abline(v = heads_fraction, lty = 3, lwd = 2)
+legend(
+  "bottom",
+  legend = c("divergence", "average log-likelihood"),
+  col = model_colors,
+  lty = 1:2,
+  lwd = 2,
+  horiz = TRUE,
+  text.width = NA,
+  bty = "n",
+  inset = c(0, -0.38),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+[Divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from $70$ heads in $100$ flips, and average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), for each model of the coin.
+The dotted line marks the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion).
+Both curves continue outside the plot.
+
+:::
 
 :::
