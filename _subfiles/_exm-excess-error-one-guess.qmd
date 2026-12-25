@@ -1,0 +1,12 @@
+:::{#exm-excess-error-one-guess}
+#### Guessing that everyone died
+
+<!-- no-figure: the example is one fraction -->
+
+For the people on the Titanic, let $\Predvar$ be the sex.
+The best [guess](fano-inequality.qmd#def-guess) is that women and girls survived and that men and boys died.
+It is wrong for $126 + 367 = 493$ of the $2201$ people.
+The guess that everyone died is wrong for $711$ people.
+Its [excess error](#def-excess-error) is $\paren{711 - 493} / 2201 \approx 0.099$.
+
+:::

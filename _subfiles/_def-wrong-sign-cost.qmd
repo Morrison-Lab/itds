@@ -1,0 +1,16 @@
+:::{#def-wrong-sign-cost}
+#### Cost of the wrong sign
+
+<!-- no-graph: @fig-wrong-sign-costs draws this function for four losses -->
+
+Let the [label](https://morrison-lab.github.io/sds/classification.html#def-class) be $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\paren{1 + \probgap} / 2$,
+where $\probgap \in \sb{0, 1}$.
+The **cost of the wrong sign** under a [margin loss](#def-margin-loss) is the least [conditional margin risk](#def-conditional-margin-risk) of the [predictions](#def-real-valued-prediction) $\rawpred \le 0$, minus the least conditional margin risk of all predictions:
+
+$$
+\signcostf{\probgap} \eqdef \inf_{\rawpred \le 0} \condmarginriskf{\rawpred}{\frac{1 + \probgap}{2}} - \inf_{\rawpred} \condmarginriskf{\rawpred}{\frac{1 + \probgap}{2}}
+$$ {#eq-wrong-sign-cost}
+
+[@duchi2026information, equation 16.1.1].
+
+:::

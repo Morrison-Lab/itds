@@ -1,0 +1,48 @@
+:::{#cor-logistic-excess-error}
+#### The excess error is at most the square root of twice the excess logistic risk
+
+Let $\marginloss$ be the logistic [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function),
+with the [margin risk](#def-margin-risk) $\marginriskf{\predfn}$ and its [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) $\leastmarginrisk$.
+The [excess error](#def-excess-error) is at most the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of twice the excess logistic [risk](#def-margin-risk):
+
+$$
+\popriskf{\predfn} - \leastrisk \le \sqrt{2 \paren{\marginriskf{\predfn} - \leastmarginrisk}}.
+$$ {#eq-logistic-excess-error}
+
+:::
+
+::: proof
+
+Let $\prob = \paren{1 + \probgap} / 2$.
+The logistic [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on),
+and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $0$ is negative,
+so the proof of @thm-convex-calibrated gives its least [conditional margin risk](#def-conditional-margin-risk) over $\rawpred \le 0$.
+It is $\marginlossf{0} = \lnf{2}$.
+
+The least conditional margin risk over all [predictions](#def-real-valued-prediction) is the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [label](https://morrison-lab.github.io/sds/classification.html#def-class).
+For $\probgap < 1$, @exm-conjugate-loss says so.
+For $\probgap = 1$, both are $0$,
+because a large prediction $\rawpred$ makes $\lnf{1 + \e{-\rawpred}}$ as close to $0$ as we like.
+
+The [cost of the wrong sign](#def-wrong-sign-cost) is therefore a [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from two equal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+
+$$
+\ba
+\signcostf{\probgap}
+&= \lnf{2} + \prob \lnf{\prob} + \paren{1 - \prob} \lnf{1 - \prob} \\
+&= \prob \lnf{\frac{\prob}{1 / 2}} + \paren{1 - \prob} \lnf{\frac{1 - \prob}{1 / 2}} \\
+&= \kldivf{\dBernf{\prob}}{\dBernf{1/2}}.
+\ea
+$$ {#eq-logistic-excess-error-cost}
+
+The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between these two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is $\prob - \frac{1}{2} = \probgap / 2$.
+By [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker),
+
+$$
+\signcostf{\probgap} \ge 2 \powf{\frac{\probgap}{2}}{2} = \frac{\probgap^2}{2}.
+$$ {#eq-logistic-excess-error-pinsker}
+
+So @thm-surrogate-bound applies with $\comparefnf{\probgap} = \probgap^2 / 2$.
+Solve the resulting inequality for the [excess error](#def-excess-error).
+
+:::

@@ -1,0 +1,18 @@
+:::{#def-real-valued-prediction}
+#### Real-valued prediction of a two-valued label
+
+<!-- no-graph: the definition names a number, not a function of a number -->
+
+Let the [label](https://morrison-lab.github.io/sds/classification.html#def-class) $\outvar$ be $1$ or $-1$.
+A **real-valued prediction** of the label is a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\rawpred$.
+Its [guess](fano-inequality.qmd#def-guess) at the label is the sign of $\rawpred$:
+
+$$
+\classrulef{\rawpred} \eqdef
+\begin{cases}
+1 & \text{if } \rawpred \ge 0, \\
+-1 & \text{if } \rawpred < 0.
+\end{cases}
+$$ {#eq-real-valued-prediction}
+
+:::

@@ -1,0 +1,25 @@
+:::{#exm-excess-error}
+#### Guessing that everyone survived
+
+<!-- no-figure: the example is a short calculation -->
+
+For the people on the Titanic, let $\Predvar$ be the sex.
+[Guess](fano-inequality.qmd#def-guess) that everyone survived.
+This [guess](fano-inequality.qmd#def-guess) differs from the best one only for the $1731$ men and boys,
+whose [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of surviving is $367 / 1731$.
+By @lem-excess-error, the extra error is
+
+$$
+\ba
+\frac{1731}{2201} \abs{2 \cdot \frac{367}{1731} - 1}
+&= \frac{1731 - 734}{2201} \\
+&= \frac{997}{2201} \\
+&\approx 0.453.
+\ea
+$$ {#eq-exm-excess-error}
+
+A direct count agrees:
+the guess is wrong for $1490$ people,
+and the best guess is wrong for $493$.
+
+:::

@@ -1,0 +1,15 @@
+:::{#exm-real-valued-prediction}
+#### Log-odds as predictions
+
+<!-- no-figure: the example is two numbers -->
+
+Let the [label](https://morrison-lab.github.io/sds/classification.html#def-class) be $1$ for a person on the Titanic who survived,
+and $-1$ for a person who died.
+Take the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) of surviving in the person's group as the [prediction](#def-real-valued-prediction) [@dawson1995unusual]:
+
+- For women and girls, the [prediction](#def-real-valued-prediction) is $\lnf{344 / 126} \approx 1.004$.
+  Its [guess](fano-inequality.qmd#def-guess) is that they survived.
+- For men and boys, the prediction is $\lnf{367 / 1364} \approx -1.313$.
+  Its guess is that they died.
+
+:::

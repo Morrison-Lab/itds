@@ -1,0 +1,21 @@
+:::{#exm-calibrated-best-guess}
+#### The smallest excess hinge risk with a wrong guess on the Titanic
+
+<!-- no-figure: the example is a short calculation -->
+
+For the people on the Titanic, let $\Predvar$ be the sex,
+and use the hinge [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function).
+Its [cost of the wrong sign](#def-wrong-sign-cost) is $\probgap$ by @exm-wrong-sign-cost.
+The two numbers in the proof of @cor-calibrated-best-guess are
+
+$$
+\ba
+\frac{470}{2201} \abs{2 \cdot \frac{344}{470} - 1} &= \frac{218}{2201}, \\
+\frac{1731}{2201} \abs{2 \cdot \frac{367}{1731} - 1} &= \frac{997}{2201}.
+\ea
+$$ {#eq-exm-calibrated-best-guess}
+
+The smaller one is about $0.099$.
+A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with a smaller excess hinge [risk](#def-margin-risk) [guesses](fano-inequality.qmd#def-guess) that women and girls survived and that men and boys died.
+
+:::
