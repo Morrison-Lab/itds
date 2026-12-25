@@ -1,0 +1,9 @@
+:::{#exr-three-sided-die}
+#### A die with three faces
+
+A die has the faces $1$, $2$, and $3$,
+and its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $\tfrac{11}{7}$.
+
+Which [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) with mean $\tfrac{11}{7}$ has the largest [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)?
+
+:::

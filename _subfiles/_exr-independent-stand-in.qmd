@@ -1,0 +1,12 @@
+:::{#exr-independent-stand-in}
+#### Two fair coins as a stand-in
+
+<!-- check-literal-math-letters: ignore-file -->
+
+Take the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of @exr-first-mean-field-update,
+and let $q$ make $z_1$ and $z_2$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+each equal to $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$.
+
+How far below the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [evidence](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood) is the [ELBO](#def-evidence-lower-bound) of $q$, in [nats](entropy.qmd#def-nat)?
+
+:::

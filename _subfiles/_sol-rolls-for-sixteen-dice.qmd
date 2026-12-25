@@ -1,0 +1,14 @@
+:::{#sol-rolls-for-sixteen-dice}
+
+At least $45$ rolls are needed.
+For $16$ dice the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is $4$.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of each die from another is $1/17$ [bits](entropy.qmd#def-bit).
+So @cor-fano-sample-size gives
+
+$$
+\nobs \ge \frac{(1 - 0.1) \cd 4 - 1}{1/17} = 17 \cd 2.6 = 44.2.
+$$ {#eq-sol-rolls-for-sixteen-dice}
+
+The next whole number is $45$.
+
+:::

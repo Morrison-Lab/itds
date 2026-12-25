@@ -1,0 +1,20 @@
+:::{#exm-channel-output-mass-function}
+#### Reading a coin with errors
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example is one short calculation -->
+
+A coin shows heads, which is [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $1$, with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$.
+Someone reads each flip and reports the wrong side with probability $0.2$.
+The person is a [channel](channel-capacity.qmd#def-channel) with $w(1 \given 1) = 0.8$ and $w(1 \given 2) = 0.2$.
+The probability of a report of heads is
+
+$$
+a_1 = 0.9 \cd 0.8 + 0.1 \cd 0.2 = 0.74.
+$$ {#eq-exm-channel-output-mass-function}
+
+So the [output mass function](#def-channel-output-mass-function) is $(0.74, 0.26)$,
+which is closer to a fair coin than $(0.9, 0.1)$ is.
+
+:::

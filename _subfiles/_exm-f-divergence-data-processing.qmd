@@ -1,0 +1,81 @@
+:::{#exm-f-divergence-data-processing}
+#### Reading errors make two coins harder to tell apart
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Someone reads each flip of the fair coin $p$ or the biased coin $q$ in @exm-f-divergence,
+and reports the wrong side with a fixed [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+@fig-f-divergence-data-processing shows how much of each [f-divergence](#def-f-divergence) of $q$ from $p$ is left in the reports.
+Without errors, all of it is left.
+When half of the reports are wrong,
+a report does not depend on the coin,
+and nothing is left.
+
+::: {#fig-f-divergence-data-processing}
+
+```{r}
+#| label: f-divergence-data-processing
+#| fig-alt: >-
+#|   Four decreasing curves against the probability of a reading error, from 0
+#|   to 0.5. All compare the fair coin p with the biased coin q, start at 1,
+#|   and end at 0. The total variation distance falls along a straight line and
+#|   is the highest. The squared Hellinger distance, the Kullback-Leibler
+#|   divergence, and the chi-squared divergence fall faster, in that order.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+# fraction of each f-divergence that is left in reports with errors
+f_divergence <- function(p, q, generator) sum(q * generator(p / q))
+generators <- list(
+  "total variation" = function(t) abs(t - 1) / 2,
+  "squared Hellinger" = function(t) (sqrt(t) - 1)^2 / 2,
+  "Kullback-Leibler" = function(t) t * log(t),
+  "chi-squared" = function(t) (t - 1)^2
+)
+reported <- function(p, error) (1 - error) * p + error * rev(p)
+fair <- c(0.5, 0.5)
+biased <- c(0.9, 0.1)
+errors <- seq(0, 0.5, by = 0.01)
+fraction_left <- sapply(
+  X = generators,
+  FUN = function(generator) {
+    left <- sapply(
+      X = errors,
+      FUN = function(e) {
+        f_divergence(reported(fair, e), reported(biased, e), generator)
+      }
+    )
+    left / f_divergence(fair, biased, generator)
+  }
+)
+line_colors <- c("#0072B2", "#000000", "#E69F00", "#D55E00")
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+matplot(
+  x = errors,
+  y = fraction_left,
+  type = "l",
+  lty = 1:4,
+  lwd = 2,
+  col = line_colors,
+  xlab = "Probability of a reading error",
+  ylab = "Fraction of the divergence left"
+)
+legend(
+  x = "topright",
+  bty = "n",
+  lty = 1:4,
+  lwd = 2,
+  col = line_colors,
+  legend = names(generators)
+)
+par(old_par)
+```
+
+Fraction of each [f-divergence](#def-f-divergence) of $q$ from $p$ that is left after someone reports the flips with errors.
+The coin $p$ is fair,
+and $q$ shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$.
+:::
+
+:::
