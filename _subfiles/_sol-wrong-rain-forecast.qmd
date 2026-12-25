@@ -1,0 +1,19 @@
+:::{#sol-wrong-rain-forecast}
+
+The forecaster's score is larger by about $0.0915$ [nats](entropy.qmd#def-nat).
+Let $\truepmf$ give rain the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$,
+and let $\forecast$ give it the probability $0.4$.
+By @thm-logarithmic-excess,
+the smallest [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) score belongs to $\truepmf$,
+and the difference is the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence)
+
+$$
+\begin{aligned}
+\kldivf{\truepmf}{\forecast}
+&= 0.2 \lnf{\frac{0.2}{0.4}} + 0.8 \lnf{\frac{0.8}{0.6}} \\
+&\approx -0.1386 + 0.2301 \\
+&= 0.0915.
+\end{aligned}
+$$ {#eq-sol-wrong-rain-forecast}
+
+:::

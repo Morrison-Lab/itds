@@ -1,0 +1,9 @@
+:::{#exr-rain-same-forecast}
+#### The same forecast every day
+
+A second forecaster knows only how often it rains on all the days of @exr-rain-calibration-error together,
+and gives rain that [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) every day.
+
+Which of the two forecasters has the smaller [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score)?
+
+:::
