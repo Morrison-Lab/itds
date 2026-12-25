@@ -1,8 +1,8 @@
 :::{#exr-exponential-loss-cost}
-#### The excess error under the exponential loss
+#### The cost of the wrong sign under the exponential loss
 
 Let $\marginlossf{\marginval} = \e{-\marginval}$.
 
-Find the [cost of the wrong sign](#def-wrong-sign-cost), and use it to [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) the excess error by the excess [margin risk](#def-margin-risk).
+Find the [cost of the wrong sign](#def-wrong-sign-cost).
 
 :::

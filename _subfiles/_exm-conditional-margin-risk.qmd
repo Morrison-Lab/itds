@@ -6,7 +6,10 @@ Let the [label](https://morrison-lab.github.io/sds/classification.html#def-class
 Each curve is lowest at a positive [prediction](#def-real-valued-prediction),
 so the best prediction [guesses](fano-inequality.qmd#def-guess) the more probable label.
 
-::: {#fig-conditional-margin-risk fig-alt="Four convex curves against the prediction from -2 to 2, each with a dot at its lowest place. All dots are at positive predictions. The logistic dot is at 0.85, the exponential dot at 0.42, the hinge dot at 1, and the squared dot at 0.4. A dotted vertical line marks the prediction 0."}
+::: {#fig-conditional-margin-risk fig-alt="Four convex curves against the prediction from -2 to 2, each with a dot at its lowest place.
+All dots are at positive predictions.
+The logistic dot is at 0.85, the exponential dot at 0.42, the hinge dot at 1, and the squared dot at 0.4.
+A dotted vertical line marks the prediction 0."}
 
 ```{r}
 #| label: conditional-margin-risk
@@ -38,7 +41,7 @@ matplot(
   lty = line_types,
   lwd = 2,
   col = line_colors,
-  ylim = c(0.3, 2.5),
+  ylim = c(0, 2.5),
   xlab = "Prediction",
   ylab = "Conditional margin risk"
 )

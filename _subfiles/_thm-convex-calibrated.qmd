@@ -13,7 +13,7 @@ $$ {#eq-convex-calibrated}
 
 ::: proof
 
-Fix a positive $\probgap$ in $\sb{0, 1}$, and let $\prob = \paren{1 + \probgap} / 2$.
+Fix a [number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\probgap$ in $\sb{0, 1}$, and let $\prob = \paren{1 + \probgap} / 2$.
 As a function of $\rawpred$, the [conditional margin risk](#def-conditional-margin-risk) $\condmarginriskf{\rawpred}{\prob}$ is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
 Its value at $\rawpred = 0$ is $\marginlossf{0}$,
 and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) there is
@@ -37,7 +37,8 @@ $$
 \inf_{\rawpred \le 0} \condmarginriskf{\rawpred}{\prob} = \marginlossf{0}.
 $$ {#eq-convex-calibrated-wrong}
 
-The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) in @eq-convex-calibrated-slope is negative,
+Now let $\probgap$ be positive.
+The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) in @eq-convex-calibrated-slope is then negative,
 so some small positive $\rawpred$ has a smaller value than $\marginlossf{0}$.
 The [cost of the wrong sign](#def-wrong-sign-cost) is therefore positive.
 
