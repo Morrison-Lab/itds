@@ -3,5 +3,5 @@
 ::: {.reading}
 - @duchi2026information [section 16.1]: [surrogate losses](surrogate-losses.qmd#def-surrogate-loss) for two [labels](https://morrison-lab.github.io/sds/classification.html#def-class).
   A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
-- @bartlett2006convexity: the [theorems](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) on [classification-calibrated](surrogate-losses.qmd#def-classification-calibrated) losses, for general [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature).
+- @bartlett2006convexity: the [theorems](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) on [classification-calibrated losses](surrogate-losses.qmd#def-classification-calibrated), for general [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature).
 :::
