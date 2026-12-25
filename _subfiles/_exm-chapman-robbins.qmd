@@ -12,7 +12,8 @@ Every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#de
 The largest bounds come from values $\param_1$ close to $0.5$.
 They approach $0.025$,
 which is the variance of the [sample proportion](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) of heads.
-So no unbiased estimator has a smaller variance for a fair coin.
+The variance of an unbiased estimator is at least every one of these bounds,
+so it is at least the number that they approach.
 
 ::: {#fig-chapman-robbins}
 
