@@ -40,7 +40,8 @@ $$ {#eq-divergence-from-excess-larger}
 *The first number is smaller and positive.*
 Let $\truepmff{\predvar} < \altpmff{\predvar}$.
 Now only $\pospart{\altpmff{\predvar} - \excesslevel \truepmff{\predvar}}$ is positive,
-up to the level $\altpmff{\predvar} / \truepmff{\predvar}$, so the integral is
+up to the level $\altpmff{\predvar} / \truepmff{\predvar}$,
+so the integral is
 
 $$
 \int_1^{\altpmff{\predvar} / \truepmff{\predvar}} \paren{\frac{\altpmff{\predvar}}{\excesslevel^2} - \frac{\truepmff{\predvar}}{\excesslevel}} \diffl\excesslevel

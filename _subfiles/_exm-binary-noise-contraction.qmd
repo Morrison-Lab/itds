@@ -11,6 +11,7 @@ The chunk computes the [divergence](https://morrison-lab.github.io/pds/entropy.h
 
 ```{r}
 #| label: binary-noise-contraction
+#| code-fold: false
 #| collapse: false
 binary_divergence <- function(first, second) {
   first * log(first / second) +
