@@ -1,5 +1,5 @@
 :::{#exm-assouad-averages}
-#### Data that determine a comparison and neither parameter
+#### A report on the difference says little about each treatment
 
 <!-- no-figure: the example is one sum with two equal terms -->
 

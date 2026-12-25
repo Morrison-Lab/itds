@@ -12,7 +12,7 @@ $$ {#eq-assouad-neighbors-distance}
 
 Suppose also that every block has the same separation $\change$.
 Let $\infobudget$ be the average, over the lists $\bitlist$ and the blocks $\compidx$, of the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{\truepmf_{\flipbit{\bitlist}{\compidx}}}{\truepmf_{\bitlist}}$ in [nats](entropy.qmd#def-nat).
-Then every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) satisfies
+Then @thm-assouad-averages gives, for every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
 
 $$
 \frac{1}{2^{\ncomp}} \sumover{\bitlist} \MSEat{\param_{\bitlist}}{\eparam}
