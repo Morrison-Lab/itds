@@ -10,7 +10,10 @@ By @def-rarity, the [rarity](#def-rarity) of heads is
 
 $$\rarityf{1} = \frac{1}{3/4} = \frac{4}{3},$$ {#eq-rarity-discrete-at-least-one-heads}
 
-and the rarity of tails is $\rarityf{0} = 1 / (1/4) = 4$.
+and the rarity of tails is
+
+$$\rarityf{0} = \frac{1}{1/4} = 4.$$ {#eq-rarity-discrete-at-least-one-tails}
+
 Both rarities are greater than $1$, as @cor-rarity-discrete-at-least-one says,
 since neither value has probability $1$.
 
