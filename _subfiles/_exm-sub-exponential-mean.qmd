@@ -1,0 +1,20 @@
+:::{#exm-sub-exponential-mean}
+#### Estimating a variance from 400 observations
+
+<!-- no-figure: the example compares two numbers -->
+
+Let $\Rvar_1, \ldots, \Rvar_{400}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with known [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and unknown [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$.
+We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\varpar$ by the mean of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square),
+$\avgto{\iobs}{400} \Rvar_{\iobs}^2$.
+This estimate divided by $\varpar$ is the mean of $400$ independent squares of [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variables.
+
+By @exm-sub-exponential and @cor-sub-exponential-mean,
+the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a relative error of at least $0.3$ is at most the number
+
+$$
+2 \, \expf{-\frac{400}{2} \, \minf{\frac{0.3^2}{4}, \frac{0.3}{4}}} = 2 \e{-4.5} \approx 0.022.
+$$ {#eq-variance-estimate-error}
+
+The actual probability, from the chi-squared [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with $400$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), is about $0.00005$.
+
+:::

@@ -1,0 +1,27 @@
+:::{#sol-variance-below-proxy}
+
+Let $\mgfarg > 0$.
+We put $\rvar = \mgfarg \devof{\Rvar}{\mean}$ in the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) in the exercise and take the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+
+$$
+\ba
+1 + \frac{\mgfarg^2 \varpar}{2}
+&= \E{1 + \tfrac{1}{2} \mgfarg^2 \devof{\Rvar}{\mean}^2} && \text{(variance)} \\
+&\le \tfrac{1}{2} \E{\expf{\mgfarg \devof{\Rvar}{\mean}}} + \tfrac{1}{2} \E{\expf{-\mgfarg \devof{\Rvar}{\mean}}} && \text{(inequality)} \\
+&\le \expf{\frac{\mgfarg^2 \varproxy}{2}}. && \text{(proxy)}
+\ea
+$$ {#eq-sol-variance-below-proxy}
+
+We subtract $1$ and multiply by $2 / \mgfarg^2$:
+
+$$
+\varpar \le \frac{\expf{\mgfarg^2 \varproxy / 2} - 1}{\mgfarg^2 / 2}.
+$$ {#eq-sol-variance-below-proxy-limit}
+
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\e{\rvar \varproxy}$ at $\rvar = 0$ is $\varproxy$.
+The right side is the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) of this function with step $\mgfarg^2 / 2$,
+so it tends to $\varproxy$ as $\mgfarg$ tends to $0$.
+The inequality holds for every $\mgfarg > 0$.
+Therefore $\varpar \le \varproxy$.
+
+:::

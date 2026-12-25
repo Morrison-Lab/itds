@@ -1,0 +1,45 @@
+:::{#thm-sub-gaussian-tail}
+#### Large deviations of a sub-Gaussian variable have small probability
+
+Let $\Rvar$ have [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$ and [variance proxy](#def-variance-proxy) $\varproxy$.
+Let $\tol$ be a positive number.
+The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $\Rvar$ is at least $\tol$ above its mean is at most an [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) in $-\tol^2$:
+
+$$
+\Prf{\Rvar - \mean \ge \tol} \le \expf{-\frac{\tol^2}{2 \varproxy}}.
+$$ {#eq-sub-gaussian-tail}
+
+The probability of a [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) of at least $\tol$ in either direction is at most twice that number:
+
+$$
+\Prf{\abs{\Rvar - \mean} \ge \tol} \le 2 \, \expf{-\frac{\tol^2}{2 \varproxy}}.
+$$ {#eq-sub-gaussian-tail-two-sided}
+
+:::
+
+::: proof
+
+Let $\mgfarg > 0$.
+The [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is increasing,
+so
+
+$$
+\ba
+\Prf{\Rvar - \mean \ge \tol}
+&= \Prf{\expf{\mgfarg \devof{\Rvar}{\mean}} \ge \expf{\mgfarg \tol}} && \text{(increasing function)} \\
+&\le \expf{-\mgfarg \tol} \E{\expf{\mgfarg \devof{\Rvar}{\mean}}} && \text{(Markov's inequality)} \\
+&\le \expf{-\mgfarg \tol + \frac{\mgfarg^2 \varproxy}{2}}. && \text{(variance proxy)}
+\ea
+$$ {#eq-sub-gaussian-tail-proof}
+
+The second step is [Markov's inequality](https://morrison-lab.github.io/pds/limit-theorems.html#thm-markov).
+The last [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) equals $\frac{\varproxy}{2} \paren{\mgfarg - \frac{\tol}{\varproxy}}^2 - \frac{\tol^2}{2 \varproxy}$.
+It is smallest at $\mgfarg = \tol / \varproxy$,
+where it is $-\tol^2 / (2 \varproxy)$.
+
+The variable $-\Rvar$ has the same [variance proxy](#def-variance-proxy),
+because @eq-variance-proxy holds for $-\mgfarg$ too.
+So $\Prf{\Rvar - \mean \le -\tol}$ has the same [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound).
+We add the two [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+
+:::

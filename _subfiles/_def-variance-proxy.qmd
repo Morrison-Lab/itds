@@ -1,0 +1,14 @@
+:::{#def-variance-proxy}
+#### Variance proxy
+
+<!-- no-graph: a figure in the second example after this definition shows the two sides of the inequality -->
+
+Let $\Rvar$ be a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mean$.
+A number $\varproxy > 0$ is a **variance proxy** of $\Rvar$
+if for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\mgfarg$,
+
+$$
+\E{\expf{\mgfarg \devof{\Rvar}{\mean}}} \le \expf{\frac{\mgfarg^2 \varproxy}{2}}.
+$$ {#eq-variance-proxy}
+
+:::

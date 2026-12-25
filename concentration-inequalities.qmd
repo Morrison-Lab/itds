@@ -1,0 +1,142 @@
+---
+title: "Concentration inequalities"
+home-summary: |
+  how likely a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is to be far from the mean that it estimates
+format:
+  html: default
+  revealjs:
+    output-file: concentration-inequalities-slides.html
+  pdf:
+    output-file: concentration-inequalities-handout.pdf
+    number-sections: true
+  docx:
+    output-file: concentration-inequalities.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a large [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) is usually close to the mean of the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population).
+A concentration [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that it is not.
+The [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) on this page hold for every sample size.
+They need a condition on the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
+such as an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) that contains all of its values.
+One section shows that the condition for the simplest of these bounds is a [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) about [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are natural,
+so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.qmd#def-nat).
+
+# Sub-Gaussian variables {#sec-sub-gaussian}
+
+<!-- No slidebreak here: the heading shares its slide with the def-variance-proxy div. -->
+
+{{< include ids/_subfiles/_def-variance-proxy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-variance-proxy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-sub-gaussian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-bounded-variance-proxy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-bounded-variance-proxy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-sub-gaussian-tail.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-sub-gaussian-tail.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-variance-proxy-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-sub-gaussian-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-sub-gaussian-mean.qmd >}}
+
+# Variance proxies and divergence {#sec-variance-proxy-divergence}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-variance-proxy-divergence div. -->
+
+{{< include ids/_subfiles/_thm-variance-proxy-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-variance-proxy-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-pinsker-hoeffding.qmd >}}
+
+# Sub-exponential variables {#sec-sub-exponential}
+
+<!-- No slidebreak here: the heading shares its slide with the def-sub-exponential div. -->
+
+{{< include ids/_subfiles/_def-sub-exponential.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-sub-exponential.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-sub-exponential-tail.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-sub-exponential-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-sub-exponential-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-small-variance-sub-exponential.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-bernstein.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-bernstein.qmd >}}
+
+# Sources and exercises {#sec-concentration-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-concentration-sources div. -->
+
+{{< include ids/_subfiles/_rem-concentration-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-variance-below-proxy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-variance-below-proxy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-poll-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-poll-sample-size.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
