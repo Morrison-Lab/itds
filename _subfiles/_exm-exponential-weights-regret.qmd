@@ -6,6 +6,8 @@ whether each of $272$ eruptions of a geyser is long [@hardle1991smoothing].
 Let the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of an expert be $1$ minus the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that it gave to the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
 This loss is the probability of a wrong [guess](fano-inequality.qmd#def-guess)
 if the expert draws its guess from its [forecast](proper-scoring-rules.qmd#def-probability-forecast).
+In every round, a learner draws one expert with the [exponential weights](#def-exponential-weights),
+as in @thm-exponential-weights-regret.
 
 ```{r}
 #| label: geyser-guess-losses

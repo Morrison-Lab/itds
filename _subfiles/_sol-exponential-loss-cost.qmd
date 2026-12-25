@@ -1,6 +1,7 @@
 :::{#sol-exponential-loss-cost}
 
-Let $\prob = \paren{1 + \probgap} / 2$ with $\probgap < 1$.
+Let $\prob = \paren{1 + \probgap} / 2$.
+First, let $\probgap < 1$.
 The [conditional margin risk](#def-conditional-margin-risk) is $\prob \e{-\rawpred} + \paren{1 - \prob} \e{\rawpred}$,
 which is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) in $\rawpred$.
 Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $0$
@@ -30,7 +31,8 @@ $$
 \ea
 $$ {#eq-exponential-loss-cost}
 
-For $\probgap = 1$, a large prediction $\rawpred$ makes the conditional margin risk $\e{-\rawpred}$ as close to $0$ as we like,
-so the formula still holds.
+Now let $\probgap = 1$.
+A large prediction $\rawpred$ makes the conditional margin risk $\e{-\rawpred}$ as close to $0$ as we like,
+so the formula also holds here.
 
 :::
