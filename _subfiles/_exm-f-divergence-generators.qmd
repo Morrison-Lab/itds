@@ -11,11 +11,15 @@ The [chi-squared divergence](#def-chi-squared-divergence) is the largest here
 because its [generator](#def-divergence-generator) [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) the difference between each [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) and $1$,
 and that difference is $4$ for tails.
 
-::: {#fig-f-divergence-generators fig-alt="Horizontal bars for five quantities. The chi-squared divergence is the longest, about 1.78. The Kullback-Leibler divergence of q from p is about 0.51, the total variation distance is 0.4, the divergence of p from q is about 0.37, and the squared Hellinger distance is the shortest, about 0.11."}
+::: {#fig-f-divergence-generators}
 <!-- check-hardcoded-values: allow: alt text cannot hold inline code -->
 
 ```{r}
 #| label: f-divergence-generators
+#| fig-alt: >-
+#|   Horizontal bars for five quantities.
+#|   The chi-squared divergence is the longest, about 1.78.
+#|   The Kullback-Leibler divergence of q from p is about 0.51, the total variation distance is 0.4, the divergence of p from q is about 0.37, and the squared Hellinger distance is the shortest, about 0.11.
 #| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
 #| echo: !expr (!knitr::is_latex_output())
 #| fig-width: 7

@@ -15,10 +15,16 @@ Each one is $0$ at $t = 1$.
 In the figure, the [line segment](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment) between any two [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of a curve is never below the curve,
 which is what @eq-divergence-generator says.
 
-::: {#fig-divergence-generator fig-alt="Four curves against t, from 0 to 3, that all pass through zero at t equal to 1. The squared curve is a parabola that ends highest, at 4 for t equal to 3. The t ln t curve is slightly negative between 0 and 1 and rises to about 3.3. The absolute difference is a V that falls from 0.5 to zero and then rises to 1. The Hellinger curve falls from about 0.47 to zero and then rises to about 0.27, and it is the flattest curve to the right of 1."}
+::: {#fig-divergence-generator}
 
 ```{r}
 #| label: divergence-generator
+#| fig-alt: >-
+#|   Four curves against t, from 0 to 3, that all pass through zero at t equal to 1.
+#|   The squared curve is a parabola that ends highest, at 4 for t equal to 3.
+#|   The t ln t curve is slightly negative between 0 and 1 and rises to about 3.3.
+#|   The absolute difference is a V that falls from 0.5 to zero and then rises to 1.
+#|   The Hellinger curve falls from about 0.47 to zero and then rises to about 0.27, and it is the flattest curve to the right of 1.
 #| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
 #| echo: !expr (!knitr::is_latex_output())
 #| fig-width: 7

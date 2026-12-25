@@ -23,10 +23,15 @@ $$ {#eq-exm-hellinger-distance}
 
 so the Hellinger distance is about $0.325$.
 
-::: {#fig-hellinger-distance fig-alt="A quarter circle of radius 1 with two points on it. The fair coin is at about 0.71 on both axes. The biased coin is at about 0.95 on the horizontal axis and 0.32 on the vertical axis. A straight dashed segment joins the two points."}
+::: {#fig-hellinger-distance}
 
 ```{r}
 #| label: hellinger-distance
+#| fig-alt: >-
+#|   A quarter circle of radius 1 with two points on it.
+#|   The fair coin is at about 0.71 on both axes.
+#|   The biased coin is at about 0.95 on the horizontal axis and 0.32 on the vertical axis.
+#|   A straight dashed segment joins the two points.
 #| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
 #| echo: !expr (!knitr::is_latex_output())
 #| fig-width: 4.6

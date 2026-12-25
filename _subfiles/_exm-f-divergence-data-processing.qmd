@@ -11,10 +11,15 @@ Without errors, all of it is left.
 When half of the reports are wrong, a report does not depend on the coin,
 and nothing is left.
 
-::: {#fig-f-divergence-data-processing fig-alt="Four decreasing curves against the probability of a reading error, from 0 to 0.5. All compare the fair coin p with the biased coin q, start at 1, and end at 0. The total variation distance falls along a straight line and is the highest. The squared Hellinger distance, the Kullback-Leibler divergence, and the chi-squared divergence fall faster, in that order."}
+::: {#fig-f-divergence-data-processing}
 
 ```{r}
 #| label: f-divergence-data-processing
+#| fig-alt: >-
+#|   Four decreasing curves against the probability of a reading error, from 0 to 0.5.
+#|   All compare the fair coin p with the biased coin q, start at 1, and end at 0.
+#|   The total variation distance falls along a straight line and is the highest.
+#|   The squared Hellinger distance, the Kullback-Leibler divergence, and the chi-squared divergence fall faster, in that order.
 #| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
 #| echo: !expr (!knitr::is_latex_output())
 #| fig-width: 7
