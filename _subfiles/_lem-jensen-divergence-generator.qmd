@@ -24,7 +24,9 @@ but the same [induction](https://morrison-lab.github.io/mcs/chapters/induction.h
 
 For $K = 1$ the two sides are equal.
 Suppose that the inequality holds for $K - 1$ numbers.
-If $w_K = 1$, the other $w_k$ are $0$ and the two sides are equal.
+If $w_K = 1$,
+the other $w_k$ are $0$,
+and the two sides are equal.
 Otherwise let $s = \sumto{k}{K - 1} \frac{w_k}{1 - w_K} t_k$,
 which is positive.
 Then

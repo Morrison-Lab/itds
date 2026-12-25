@@ -13,7 +13,8 @@ flip_counts <- 0:10
 sequences_each <- choose(10, flip_counts)
 fair_each <- 0.5^10
 biased_each <- 0.9^flip_counts * 0.1^(10 - flip_counts)
-chisq_sequences <- sum(sequences_each * (fair_each - biased_each)^2 / biased_each)
+chisq_each <- (fair_each - biased_each)^2 / biased_each
+chisq_sequences <- sum(sequences_each * chisq_each)
 fair_count <- dbinom(flip_counts, size = 10, prob = 0.5)
 biased_count <- dbinom(flip_counts, size = 10, prob = 0.9)
 chisq_counts <- sum((fair_count - biased_count)^2 / biased_count)

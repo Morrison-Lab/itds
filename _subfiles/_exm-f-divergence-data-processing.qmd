@@ -8,7 +8,8 @@ Someone reads each flip of the fair coin $p$ or the biased coin $q$ in @exm-f-di
 and reports the wrong side with a fixed [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 @fig-f-divergence-data-processing shows how much of each [f-divergence](#def-f-divergence) of $q$ from $p$ is left in the reports.
 Without errors, all of it is left.
-When half of the reports are wrong, a report does not depend on the coin,
+When half of the reports are wrong,
+a report does not depend on the coin,
 and nothing is left.
 
 ::: {#fig-f-divergence-data-processing}
@@ -16,10 +17,11 @@ and nothing is left.
 ```{r}
 #| label: f-divergence-data-processing
 #| fig-alt: >-
-#|   Four decreasing curves against the probability of a reading error, from 0 to 0.5.
-#|   All compare the fair coin p with the biased coin q, start at 1, and end at 0.
-#|   The total variation distance falls along a straight line and is the highest.
-#|   The squared Hellinger distance, the Kullback-Leibler divergence, and the chi-squared divergence fall faster, in that order.
+#|   Four decreasing curves against the probability of a reading error, from 0
+#|   to 0.5. All compare the fair coin p with the biased coin q, start at 1,
+#|   and end at 0. The total variation distance falls along a straight line and
+#|   is the highest. The squared Hellinger distance, the Kullback-Leibler
+#|   divergence, and the chi-squared divergence fall faster, in that order.
 #| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
 #| echo: !expr (!knitr::is_latex_output())
 #| fig-width: 7
@@ -41,7 +43,9 @@ fraction_left <- sapply(
   FUN = function(generator) {
     left <- sapply(
       X = errors,
-      FUN = function(e) f_divergence(reported(fair, e), reported(biased, e), generator)
+      FUN = function(e) {
+        f_divergence(reported(fair, e), reported(biased, e), generator)
+      }
     )
     left / f_divergence(fair, biased, generator)
   }

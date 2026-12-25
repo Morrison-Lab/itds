@@ -1,5 +1,5 @@
 :::{#thm-f-divergence-generators}
-#### Five familiar distances and divergences are f-divergences
+#### Five distances and divergences are f-divergences
 
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
