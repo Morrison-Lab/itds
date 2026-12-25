@@ -1,0 +1,28 @@
+:::{#lem-hellinger-bhattacharyya}
+#### The squared Hellinger distance is one minus the Bhattacharyya coefficient
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+Their [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.qmd#def-hellinger-distance) is one minus their [Bhattacharyya coefficient](#def-bhattacharyya-coefficient):
+
+$$
+\helldistf{p}{q}^2 = 1 - \bhattcoeff{p}{q}.
+$$ {#eq-hellinger-bhattacharyya}
+
+:::
+
+::: proof
+
+$$
+\ba
+\helldistf{p}{q}^2
+&= \tfrac{1}{2} \sumto{k}{K} \powf{\sqrt{p_k} - \sqrt{q_k}}{2} && \text{(definition)} \\
+&= \tfrac{1}{2} \sumto{k}{K} \paren{p_k + q_k - 2 \sqrt{p_k q_k}} && \text{(square the difference)} \\
+&= \tfrac{1}{2} \paren{1 + 1 - 2 \, \bhattcoeff{p}{q}} && \text{(the probabilities add to one)} \\
+&= 1 - \bhattcoeff{p}{q}. && \text{(multiply)}
+\ea
+$$ {#eq-hellinger-bhattacharyya-proof}
+
+:::

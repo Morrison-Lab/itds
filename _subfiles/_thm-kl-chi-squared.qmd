@@ -1,0 +1,44 @@
+:::{#thm-kl-chi-squared}
+#### The Kullback--Leibler divergence is at most the logarithm of one plus the chi-squared divergence
+
+<!-- check-example-placement: allow: the example "Four quantities in order" shows this result and the next one -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Their [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{p}{q}$ in [nats](entropy.qmd#def-nat) is at most the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of one plus their [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence) $\chisqdivf{p}{q}$:
+
+$$
+\kldivf{p}{q} \le \lnf{1 + \chisqdivf{p}{q}}.
+$$ {#eq-kl-chi-squared}
+
+:::
+
+::: proof
+
+First, one plus the [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence) is a mean of $p_k / q_k$ under $p$:
+
+$$
+\ba
+1 + \chisqdivf{p}{q}
+&= 1 + \sumto{k}{K} \frac{\devof{p_k}{q_k}^2}{q_k} && \text{(definition of the chi-squared divergence)} \\
+&= 1 + \sumto{k}{K} \frac{p_k^2 - 2 p_k q_k + q_k^2}{q_k} && \text{(square the difference)} \\
+&= 1 + \sumto{k}{K} \frac{p_k^2}{q_k} - 2 + 1 && \text{(the probabilities add to one)} \\
+&= \sumto{k}{K} p_k \frac{p_k}{q_k}. && \text{(cancel)}
+\ea
+$$ {#eq-kl-chi-squared-mean}
+
+Now use [Jensen's inequality](f-divergences.qmd#lem-jensen-divergence-generator) for the [divergence generator](f-divergences.qmd#def-divergence-generator) $- \ln t$:
+
+$$
+\ba
+- \kldivf{p}{q}
+&= \sumto{k}{K} p_k \paren{- \lnf{\frac{p_k}{q_k}}} && \text{(definition)} \\
+&\ge - \lnf{\sumto{k}{K} p_k \frac{p_k}{q_k}} && \text{(Jensen's inequality)} \\
+&= - \lnf{1 + \chisqdivf{p}{q}}. && \text{(the mean above)}
+\ea
+$$ {#eq-kl-chi-squared-proof}
+
+Changing the sign of both sides reverses the inequality.
+
+:::

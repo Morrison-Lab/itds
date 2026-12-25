@@ -1,0 +1,140 @@
+---
+title: "Inequalities between divergences"
+home-summary: |
+  which of the total variation, Hellinger, Kullback--Leibler, and chi-squared divergences give bounds on the others,
+  and how many observations a test needs in terms of the Hellinger distance
+format:
+  html: default
+  revealjs:
+    output-file: divergence-inequalities-slides.html
+  pdf:
+    output-file: divergence-inequalities-handout.pdf
+    number-sections: true
+  docx:
+    output-file: divergence-inequalities.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) gives the [least total error of a test](testing-two-distributions.qmd#thm-least-testing-error),
+but it is hard to compute for many [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+The [Hellinger distance](f-divergences.qmd#def-hellinger-distance), the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), and the [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence) have simple formulas for independent observations.
+This page compares these four quantities,
+so that a value of one of them gives a [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) on another.
+
+# Hellinger distance and total variation distance {#sec-hellinger-total-variation}
+
+<!-- No slidebreak here: the heading shares its slide with the def-bhattacharyya-coefficient div. -->
+
+{{< include ids/_subfiles/_def-bhattacharyya-coefficient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-bhattacharyya-coefficient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-hellinger-bhattacharyya.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-hellinger-bhattacharyya.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-hellinger-total-variation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-hellinger-total-variation.qmd >}}
+
+# Kullback--Leibler divergence and the others {#sec-kl-inequalities}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-kl-bhattacharyya div. -->
+
+{{< include ids/_subfiles/_lem-kl-bhattacharyya.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-kl-bhattacharyya.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-hellinger-kl.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-kl-chi-squared.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-kl-chi-squared.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-divergence-chain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-chi-squared-much-larger.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-bretagnolle-huber.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-bretagnolle-huber.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-total-error-exponential.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-total-error-exponential.qmd >}}
+
+# Independent observations {#sec-n-fold-divergences}
+
+<!-- No slidebreak here: the heading shares its slide with the lem-bhattacharyya-n-fold div. -->
+
+{{< include ids/_subfiles/_lem-bhattacharyya-n-fold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-bhattacharyya-n-fold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-testing-hellinger.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-testing-hellinger.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-hellinger-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-hellinger-sample-size.qmd >}}
+
+# Exercise {#sec-divergence-inequalities-exercise}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-chi-squared-n-fold div. -->
+
+{{< include ids/_subfiles/_exr-chi-squared-n-fold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-chi-squared-n-fold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_rem-divergence-inequalities-source.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

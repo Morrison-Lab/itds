@@ -1,0 +1,65 @@
+:::{#exm-bretagnolle-huber}
+#### Two upper bounds on the total variation distance
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+@fig-bretagnolle-huber compares the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @thm-bretagnolle-huber with [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker).
+Pinsker's bound is smaller for small [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+It is more than $1$ for a divergence above $2$ [nats](entropy.qmd#def-nat),
+where it says nothing,
+because the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is never more than $1$.
+The Bretagnolle--Huber bound is always less than $1$.
+
+::: {#fig-bretagnolle-huber}
+
+```{r}
+#| label: bretagnolle-huber
+#| fig-alt: >-
+#|   Two rising curves against the divergence from 0 to 5 nats. The dashed
+#|   curve for Pinsker's inequality starts lower, crosses the solid curve at
+#|   about 1.6 nats, and passes a dotted horizontal line at height 1 at 2 nats.
+#|   The solid Bretagnolle-Huber curve bends below the dotted line and
+#|   approaches it.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 3.8
+# two upper bounds on the total variation distance
+divergence <- seq(0, 5, by = 0.005)
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+plot(
+  x = divergence,
+  y = sqrt(1 - exp(-divergence)),
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0, 1.6),
+  xlab = "Divergence (nats)",
+  ylab = "Upper bound"
+)
+lines(
+  x = divergence,
+  y = sqrt(divergence / 2),
+  lwd = 2,
+  lty = 2,
+  col = "#D55E00"
+)
+abline(h = 1, lwd = 1, lty = 3)
+legend(
+  x = "topleft",
+  bty = "n",
+  lwd = 2,
+  lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("Bretagnolle-Huber", "Pinsker")
+)
+par(old_par)
+```
+
+Two [upper bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance),
+from the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+The dotted line is at $1$, the largest possible total variation distance.
+:::
+
+:::

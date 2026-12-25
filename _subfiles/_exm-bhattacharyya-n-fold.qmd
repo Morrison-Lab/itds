@@ -1,0 +1,13 @@
+:::{#exm-bhattacharyya-n-fold}
+#### Ten flips
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, and k are the notation of pds for mass functions and their outcomes, and the other letters are local -->
+<!-- no-figure: the example is one short calculation -->
+
+For one flip of the coins in @exm-bhattacharyya-coefficient,
+the [Bhattacharyya coefficient](#def-bhattacharyya-coefficient) is about $0.894$.
+For ten flips it is about $0.894^{10} \approx 0.33$.
+So the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.qmd#def-hellinger-distance) between the two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of ten flips is about $0.67$.
+
+:::

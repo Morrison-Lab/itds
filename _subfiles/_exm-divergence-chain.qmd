@@ -1,0 +1,73 @@
+:::{#exm-divergence-chain}
+#### Four quantities in order
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+@fig-divergence-chain compares a fair coin $p$ with a coin $q$ for each heads [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $q$ from $0.05$ to $0.95$.
+The order of the curves never changes:
+twice the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.qmd#def-hellinger-distance) is the lowest,
+then the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence),
+then the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of one plus the [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence),
+and the chi-squared divergence is the highest.
+For heads probabilities near $0.5$,
+the two highest are almost equal.
+The Kullback--Leibler divergence is about half of the chi-squared divergence,
+and twice the squared Hellinger distance is about a quarter of it.
+
+::: {#fig-divergence-chain}
+
+```{r}
+#| label: divergence-chain
+#| fig-alt: >-
+#|   Four U-shaped curves against the heads probability of the second coin,
+#|   from 0.05 to 0.95. All are 0 at 0.5. At both ends, twice the squared
+#|   Hellinger distance is about 0.3, the Kullback-Leibler divergence is about
+#|   0.8, the logarithm of one plus the chi-squared divergence is about 1.7,
+#|   and the chi-squared divergence is above the top of the figure at 2.
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.4
+# four divergences of a coin from a fair coin
+other_heads <- seq(0.05, 0.95, by = 0.005)
+other_tails <- 1 - other_heads
+hellinger_twice <- 2 * (1 - sqrt(0.5 * other_heads) - sqrt(0.5 * other_tails))
+kl_nats <- 0.5 * log(0.5 / other_heads) + 0.5 * log(0.5 / other_tails)
+chi_squared <- 0.25 / other_heads + 0.25 / other_tails - 1
+curves <- cbind(chi_squared, log(1 + chi_squared), kl_nats, hellinger_twice)
+curve_colors <- c("#0072B2", "#E69F00", "#D55E00", "black")
+old_par <- par(mar = c(4, 4, 1, 1), las = 1)
+matplot(
+  x = other_heads,
+  y = curves,
+  type = "l",
+  lwd = 2,
+  lty = 1:4,
+  col = curve_colors,
+  ylim = c(0, 2),
+  xlab = "Heads probability of the second coin",
+  ylab = "Value"
+)
+legend(
+  x = "top",
+  bty = "n",
+  lwd = 2,
+  lty = 1:4,
+  col = curve_colors,
+  legend = c(
+    "chi-squared",
+    "ln(1 + chi-squared)",
+    "Kullback-Leibler",
+    "2 x squared Hellinger"
+  )
+)
+par(old_par)
+```
+
+Four [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of a second coin from a fair coin,
+for each heads [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the second coin.
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is in [nats](entropy.qmd#def-nat).
+:::
+
+:::

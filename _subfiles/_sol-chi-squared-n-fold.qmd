@@ -1,0 +1,22 @@
+:::{#sol-chi-squared-n-fold}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, and k are the notation of pds for mass functions and their outcomes, and the other letters are local -->
+
+By @eq-kl-chi-squared-mean, one plus a [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence) is a sum of [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) under $p$ divided by probabilities under $q$.
+For the products,
+
+$$
+\ba
+1 + \chisqdivf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}
+&= \sum_{\dsn{x}} \prodto{i}{\nobs} \frac{p_{x_i}^2}{q_{x_i}} && \text{(definition of the products)} \\
+&= \prodto{i}{\nobs} \sumto{k}{K} \frac{p_k^2}{q_k} && \text{(distribute the product over the sums)} \\
+&= \paren{1 + \chisqdivf{p}{q}}^{\nobs}. && \text{(} \nobs \text{ equal factors)}
+\ea
+$$ {#eq-sol-chi-squared-n-fold}
+
+So $\chisqdivf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}} = \paren{1 + \chisqdivf{p}{q}}^{\nobs} - 1$.
+For two different [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf), it grows exponentially with the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
+but the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) grows only [in proportion to the number of observations](testing-two-distributions.qmd#thm-kl-divergence-n-fold).
+
+:::

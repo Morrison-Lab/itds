@@ -1,0 +1,26 @@
+:::{#exm-chi-squared-much-larger}
+#### A small divergence with a large chi-squared divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example compares two numbers -->
+
+```{r}
+#| label: chi-squared-much-larger
+#| include: false
+# a rare outcome that the second mass function makes much rarer
+common <- c(0.99, 0.01)
+rarer <- c(1 - 1e-6, 1e-6)
+kl_rare <- sum(common * log(common / rarer))
+chi_squared_rare <- sum((common - rarer)^2 / rarer)
+```
+
+The [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence) can be much larger than the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+Suppose that a machine makes a defective part with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.01$ under $p$,
+and with probability $10^{-6}$ under $q$.
+The Kullback--Leibler divergence $\kldivf{p}{q}$ is only about $`r round(kl_rare, 3)`$ [nats](entropy.qmd#def-nat),
+but the chi-squared divergence $\chisqdivf{p}{q}$ is about $`r round(chi_squared_rare)`$.
+Almost all of it comes from the defective part,
+where the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the difference is divided by $10^{-6}$.
+
+:::

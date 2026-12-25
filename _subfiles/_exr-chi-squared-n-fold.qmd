@@ -1,0 +1,12 @@
+:::{#exr-chi-squared-n-fold}
+#### The chi-squared divergence of independent observations
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, and k are the notation of pds for mass functions and their outcomes, and the other letters are local -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Let $\chisqdivf{p}{q}$ be their [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence).
+
+Find the chi-squared divergence $\chisqdivf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}$ between their [$\nobs$-fold products](testing-two-distributions.qmd#def-n-fold-mass-function) in terms of $\chisqdivf{p}{q}$ and $\nobs$.
+
+:::
