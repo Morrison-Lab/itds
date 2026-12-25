@@ -32,7 +32,10 @@ Since $1/p$ is strictly decreasing for $p > 0$,
 the middle step is an equality exactly when $\P(X=x) = 1$.
 By @thm-surprisal-log-rarity, the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $x$ is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of its [rarity](#def-rarity).
 A logarithm with a base greater than 1 is increasing and equals 0 at 1,
-so the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @eq-rarity-discrete-at-least-one gives $\surprisalf{x} \ge 0$.
-*Probability for Data Science* proves this [nonnegativity of surprisal](https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative) directly from the [definition of the surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal).
+so the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @eq-rarity-discrete-at-least-one gives
+
+$$\surprisalf{x} \ge 0.$$ {#eq-rarity-discrete-surprisal-nonnegative}
+
+[*Probability for Data Science*](https://morrison-lab.github.io/pds/) proves this [nonnegativity of surprisal](https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative) directly from the [definition of the surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal).
 
 :::
