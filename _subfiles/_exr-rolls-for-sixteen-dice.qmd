@@ -1,0 +1,9 @@
+:::{#exr-rolls-for-sixteen-dice}
+#### Rolls for sixteen dice
+
+Take the box of dice in @exm-fano-observations.
+We want to [guess](#def-guess) which die was drawn with [error probability](#def-guess-error) at most $0.1$.
+
+How many rolls does @cor-fano-sample-size say that we need at least?
+
+:::

@@ -1,0 +1,18 @@
+:::{#sol-coins-near-fair}
+
+The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is about $0.0014$.
+The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) from $0.3$ to $0.7$ are those within $0.2$ of $0.5$.
+By @exm-coin-information the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) in one flip is $1 / (\param (1 - \param))$,
+where $\param$ is the probability of heads.
+For the coins in this exercise it is largest at the probabilities $0.3$ and $0.7$,
+where it is $1 / 0.21 \approx 4.76$.
+So @cor-van-trees-minimax gives
+
+$$
+\frac{1}{100 \cd 4.76 + \circconst^2 / 0.2^2} \approx \frac{1}{476 + 247} \approx 0.0014.
+$$ {#eq-sol-coins-near-fair}
+
+The [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) has [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) $0.25 / 100 = 0.0025$,
+so this error of an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) can be at most about $45\%$ smaller.
+
+:::

@@ -1,0 +1,46 @@
+:::{#lem-positive-second-derivative}
+#### A function with a positive second derivative is strictly convex on the positive numbers
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- s and t are positive numbers that a generator takes, and lambda is a weight between 0 and 1 -->
+
+Let $\divgen$ be a function of a positive number
+whose [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $\divgen''$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and positive.
+Then $\divgen$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) on the positive numbers.
+For any two different positive numbers $s \ne t$ and every $\lambda$ in $\paren{0, 1}$,
+the value of $\divgen$ at the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) is less than the weighted average of its values:
+
+$$
+\divgenf{\lambda s + (1 - \lambda) t} < \lambda \divgenf{s} + (1 - \lambda) \divgenf{t}.
+$$ {#eq-positive-second-derivative}
+
+:::
+
+::: proof
+
+Let $c = \lambda s + (1 - \lambda) t$,
+which is different from $s$ and from $t$.
+By [Taylor's theorem](https://morrison-lab.github.io/vcods/optimization-optimality.html#thm-taylor-1d),
+there is a number $d$ between $c$ and $s$
+such that
+
+$$
+\ba
+\divgenf{s}
+&= \divgenf{c} + \divgen'(c) \devof{s}{c} + \tfrac{1}{2} \divgen''(d) \devof{s}{c}^2 && \text{(Taylor's theorem)} \\
+&> \divgenf{c} + \divgen'(c) \devof{s}{c}. && \text{(} \divgen''(d) \text{ is positive)}
+\ea
+$$ {#eq-positive-second-derivative-taylor}
+
+The same [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) holds with $t$ in place of $s$.
+Multiply the inequality for $s$ by $\lambda$ and the one for $t$ by $1 - \lambda$, and add them:
+
+$$
+\ba
+\lambda \divgenf{s} + (1 - \lambda) \divgenf{t}
+&> \divgenf{c} + \divgen'(c) \paren{\lambda s + (1 - \lambda) t - c} && \text{(collect the terms)} \\
+&= \divgenf{c}. && \text{(definition of } c \text{)}
+\ea
+$$ {#eq-positive-second-derivative-proof}
+
+:::

@@ -1,0 +1,42 @@
+:::{#thm-f-divergence-same-ratio}
+#### Merging outcomes with equal ratios keeps every f-divergence
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$ that give every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Let $\stat$ be a function that gives each outcome a number in $\set{1, \ldots, M}$,
+where every one of these numbers is the value of at least one outcome.
+Let $a$ and $b$ be the mass functions of the value of $\stat$ under $p$ and under $q$.
+Suppose that all outcomes with the same value of $\stat$ have the same [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_k / q_k$.
+Then, for every [divergence generator](#def-divergence-generator) $\divgen$,
+the values of $\stat$ have the same [f-divergence](#def-f-divergence) as the outcomes:
+
+$$
+\fdivf{\divgen}{a}{b} = \fdivf{\divgen}{p}{q}.
+$$ {#eq-f-divergence-same-ratio}
+
+:::
+
+::: proof
+
+Let $r_j$ be the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $p_k / q_k$ of the [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) with $\statf{k} = j$.
+Then
+
+$$
+a_j = \sum_{k : \statf{k} = j} p_k = \sum_{k : \statf{k} = j} r_j q_k = r_j b_j.
+$$ {#eq-f-divergence-same-ratio-output}
+
+So $r_j$ is also the ratio of $a_j$ to $b_j$.
+Therefore
+
+$$
+\ba
+\fdivf{\divgen}{a}{b}
+&= \sumto{j}{M} b_j \divgenf{r_j} && \text{(definition)} \\
+&= \sumto{j}{M} \sum_{k : \statf{k} = j} q_k \divgenf{\frac{p_k}{q_k}} && \text{(definitions of } b_j \text{ and } r_j \text{)} \\
+&= \fdivf{\divgen}{p}{q}. && \text{(each outcome has one value of } \stat \text{)}
+\ea
+$$ {#eq-f-divergence-same-ratio-proof}
+
+:::

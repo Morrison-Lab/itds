@@ -1,0 +1,9 @@
+:::{#exr-coins-near-fair}
+#### Coins that are not far from fair
+
+A coin lands heads with a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) between $0.3$ and $0.7$,
+and we flip it $100$ times.
+
+What [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) does @cor-van-trees-minimax give for the [minimax risk](minimax-lower-bounds.qmd#def-minimax-risk)?
+
+:::

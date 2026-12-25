@@ -76,6 +76,14 @@ where closeness is measured by the [KL divergence](kl-divergence.qmd).
 
 {{< include ids/_subfiles/_sol-first-mean-field-update.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-independent-stand-in.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-independent-stand-in.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}
