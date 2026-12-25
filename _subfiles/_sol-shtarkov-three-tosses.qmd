@@ -1,0 +1,16 @@
+:::{#sol-shtarkov-three-tosses}
+
+By @eq-exm-shtarkov-regret, the [Shtarkov sum](#def-shtarkov-sum) is
+
+$$
+\shtarkov{3} = 1 + 3 \cdot \frac{1}{3} \cdot \frac{4}{9} + 3 \cdot \frac{4}{9} \cdot \frac{1}{3} + 1 = \frac{26}{9}.
+$$ {#eq-shtarkov-three-tosses}
+
+By @thm-shtarkov-regret, the least worst [regret](#def-regret) is $\lnf{26 / 9} \approx 1.06$.
+
+For comparison, the [add-one rule](#def-add-one-rule) gives the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $1, 1, 1$ the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\frac{1}{4}$ by @eq-laplace-regret-probability,
+and the coin $\param = 1$ gives it the probability $1$.
+Its regret there is $\lnf{4} \approx 1.39$,
+which is the largest value that @thm-laplace-regret allows.
+
+:::

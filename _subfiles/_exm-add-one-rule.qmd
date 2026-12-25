@@ -1,0 +1,10 @@
+:::{#exm-add-one-rule}
+#### Two ones, and then a zero
+
+<!-- no-figure: the example is four fractions -->
+
+For the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $1, 1, 0, 1$, the [add-one rule](#def-add-one-rule) gives a one the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\frac{1}{2}$, $\frac{2}{3}$, $\frac{3}{4}$, and $\frac{3}{5}$ in the four rounds.
+The third [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is a zero,
+so the rule gave it the probability $\frac{1}{4}$.
+
+:::
