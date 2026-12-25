@@ -3,7 +3,8 @@
 
 <!-- no-figure: the example is a short calculation -->
 
-Consider the hinge [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) $\marginlossf{\marginval} = \maxf{0, 1 - \marginval}$, and let $\prob = \paren{1 + \probgap} / 2$.
+Consider the hinge [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) $\marginlossf{\marginval} = \maxf{0, 1 - \marginval}$,
+and let $\prob = \paren{1 + \probgap} / 2$.
 For [predictions](#def-real-valued-prediction) in $\sb{-1, 1}$, the [conditional margin risk](#def-conditional-margin-risk) is
 
 $$

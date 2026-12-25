@@ -14,7 +14,8 @@ $$ {#eq-surrogate-bound}
 
 ::: proof
 
-Use the notation of @lem-excess-error, and let $\probgap\paren{\predvar} = \abs{2 \prob\paren{\predvar} - 1}$.
+Use the notation of @lem-excess-error,
+and let $\probgap\paren{\predvar} = \abs{2 \prob\paren{\predvar} - 1}$.
 The proof of [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) needs [convexity](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) only on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) that contains the values,
 so
 
@@ -36,11 +37,13 @@ when the left side is $\comparefnf{0} = 0$.
 In the remaining case, the two [guesses](fano-inequality.qmd#def-guess) differ,
 and the two [labels](https://morrison-lab.github.io/sds/classification.html#def-class) do not have equal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 
-- If $\prob > \frac{1}{2}$, the best guess is $1$,
+- If $\prob > \frac{1}{2}$,
+  the best guess is $1$,
   so the [prediction](#def-real-valued-prediction) $\rawpred$ is negative.
   Here $\prob = \paren{1 + \probgap\paren{\predvar}} / 2$,
   so the right side is at least $\signcostf{\probgap\paren{\predvar}}$ by @def-wrong-sign-cost.
-- If $\prob < \frac{1}{2}$, the best guess is $-1$,
+- If $\prob < \frac{1}{2}$,
+  the best guess is $-1$,
   so the prediction $\rawpred$ is not negative.
   Exchanging the two labels changes neither term on the right side,
   because $\condmarginriskf{\rawpred}{\prob} = \condmarginriskf{-\rawpred}{1 - \prob}$.
