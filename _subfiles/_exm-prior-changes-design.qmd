@@ -1,0 +1,30 @@
+:::{#exm-prior-changes-design}
+#### A design for what we do not know yet
+
+<!-- no-figure: the example compares three numbers -->
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: A and B are two objects; G the expected information gain. No macro names them. -->
+
+A scale can weigh only one object at a time.
+We can use it twice,
+and its [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar = 1$ in [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) grams.
+We already know the mass of object A well,
+with [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) variance $0.2$.
+We know the mass of object B badly,
+with prior variance $4$.
+The two masses are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) in the prior.
+
+By @thm-linear-information-gain, the [expected information gains](#def-expected-information-gain) are
+
+- $\frac{1}{2} \log_2 \paren{\paren{1 + 0.2} \paren{1 + 4}} \approx 1.29$ [bits](entropy.qmd#def-bit) for one weighing of each object,
+- $\frac{1}{2} \log_2 \paren{1 + 2 \cd 0.2} \approx 0.24$ bits for two weighings of A,
+- $\frac{1}{2} \log_2 \paren{1 + 2 \cd 4} \approx 1.58$ bits for two weighings of B.
+
+So we should weigh B twice.
+The [D-optimal design](#def-d-optimal-design) weighs each object once,
+because $\detf{\stprod{\design}}$ is $1$ for that [design](#def-experimental-design) and $0$ for the other two.
+The [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) $\detf{\stprod{\design}}$ does not contain the prior,
+so it does not show
+that we already know the mass of A.
+
+:::

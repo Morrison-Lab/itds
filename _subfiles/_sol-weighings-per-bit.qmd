@@ -1,0 +1,12 @@
+:::{#sol-weighings-per-bit}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: b is a number of bits. No macro names it. -->
+
+By @eq-sol-repeated-weighing with $r = 1$, the [gain](#def-expected-information-gain) is $b$ [bits](entropy.qmd#def-bit)
+when $1 + \nobs = 4^b$,
+so we need $\nobs = 4^b - 1$ weighings.
+We need $3$ weighings for $1$ bit, $15$ for $2$ bits, and $63$ for $3$ bits.
+Each further bit multiplies $1 + \nobs$ by $4$.
+
+:::

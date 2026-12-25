@@ -1,0 +1,26 @@
+:::{#exm-expected-log-loss-divergence}
+#### The two models of the coin again
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+<!-- no-figure: the example compares four numbers -->
+
+One flip of the coin in @exm-expected-log-loss has the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (0.55, 0.45)$.
+@tbl-coin-log-loss compares the two models.
+
+::: {#tbl-coin-log-loss}
+
+| Heads [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the model | [Expected log loss](#def-expected-log-loss) | [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) |
+|:--|--:|--:|
+| $0.5$ | $0.693147$ | $0.005008$ |
+| $0.6$ | $0.693285$ | $0.005146$ |
+| Difference | $0.000138$ | $0.000138$ |
+
+Expected log loss and Kullback--Leibler divergence, in [nats](entropy.qmd#def-nat), of two models of a coin that shows heads with probability $0.55$.
+:::
+
+Both numbers put the models in the same order.
+The [expected log loss](#def-expected-log-loss) is easier to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate),
+because its definition does not use the unknown $p(X)$.
+
+:::

@@ -1,0 +1,14 @@
+:::{#rem-aic-other-models}
+#### Other models
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+Suppose that the [density](https://morrison-lab.github.io/pds/random-variables.html#def-density-measure) of a model changes smoothly with its parameters,
+and that one parameter value gives the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+For large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), the mean in @eq-optimism-means is then approximately the number of [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) parameters divided by $\nobs$ [@hastie2009elements, section 7.5].
+Each of the two terms in @thm-optimism-two-parts is approximately half of this number.
+If no parameter value gives the distribution of the data,
+the number of parameters can be the wrong penalty.
+
+:::

@@ -1,0 +1,11 @@
+:::{#exm-mixture-exponential-weights}
+#### The weights of three coins
+
+<!-- no-figure: the example is three numbers -->
+
+[Three coins](online-learning.qmd#exm-expert) give the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $1, 1, 0, 1$ the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.0064$, $0.0625$, and $0.1024$.
+Their [total logarithmic scores](online-learning.qmd#def-total-logarithmic-score) are $5.05$, $2.77$, and $2.28$.
+With $\learnrate = 1$, the [exponential weights](#def-exponential-weights) for the fifth round are $0.037$, $0.365$, and $0.598$.
+These [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) are the three probabilities divided by their sum $0.1713$.
+
+:::

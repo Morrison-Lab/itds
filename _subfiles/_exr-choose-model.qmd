@@ -1,0 +1,11 @@
+:::{#exr-choose-model}
+#### The best of ten models
+
+We fit ten models to a [training set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set).
+Then we compute their average [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) on $2000$ new [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation),
+and choose the model with the smallest average.
+The loss is always between $0$ and $1$.
+
+What [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) do @thm-finite-uniform-deviation and @thm-excess-risk give for the [excess risk](#def-excess-risk) of the chosen model with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $0.95$?
+
+:::

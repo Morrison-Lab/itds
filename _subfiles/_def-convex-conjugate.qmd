@@ -1,0 +1,18 @@
+:::{#def-convex-conjugate}
+#### Convex conjugate on the unit interval
+
+<!-- no-graph: the example after this definition works out one conjugate -->
+
+Let $\negentropy$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) with [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) values on $\sb{0, 1}$.
+Its **convex conjugate on the unit [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval)** is the function of a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\rawpred$ with the value
+
+$$
+\convconjf{\negentropy}{\rawpred} \eqdef \sup_{\prob \in \sb{0, 1}} \cb{\rawpred \prob - \negentropyf{\prob}}
+$$ {#eq-convex-conjugate}
+
+[@duchi2026information, section 14.1.1].
+
+The [convex conjugate of a divergence generator](divergence-lower-bounds.qmd#def-divergence-generator-conjugate) is the same construction,
+with all positive numbers in place of the numbers in $\sb{0, 1}$.
+
+:::

@@ -1,0 +1,15 @@
+:::{#def-metric-entropy}
+#### Metric entropy
+
+<!-- no-graph: the figure in the example after this definition has a graph of it -->
+
+The **metric entropy** of a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) at tolerance $\tolin$ is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of its [covering number](#def-covering-number):
+
+$$
+\text{metric entropy at tolerance } \tolin \eqdef \lnf{\covnumf{\tolin}}.
+$$ {#eq-metric-entropy}
+
+It is the number of [nats](entropy.qmd#def-nat) that name one function of the cover,
+so it is the length of a description of any function in the set with an error of at most $\tolin$.
+
+:::

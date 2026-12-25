@@ -1,0 +1,15 @@
+:::{#sol-repeated-weighing}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: r is the prior variance divided by the noise variance. No macro names it. -->
+
+The [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) is one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of $\nobs$ ones,
+so $\stprod{\design} = \nobs$.
+The [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) has one entry, $r \varpar$.
+By @thm-linear-information-gain, the [gain](#def-expected-information-gain) is
+
+$$
+\frac{1}{2} \log_2 \paren{1 + \nobs r} \text{ bits}.
+$$ {#eq-sol-repeated-weighing}
+
+:::

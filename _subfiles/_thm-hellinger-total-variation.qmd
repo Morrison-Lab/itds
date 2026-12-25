@@ -1,0 +1,58 @@
+:::{#thm-hellinger-total-variation}
+#### The Hellinger distance gives a lower bound and an upper bound on the total variation distance
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+Their [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is at least their [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.qmd#def-hellinger-distance).
+It is at most the Hellinger distance times the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of two minus the squared Hellinger distance:
+
+$$
+\ba
+\tvdistf{p}{q} &\ge \helldistf{p}{q}^2, \\
+\tvdistf{p}{q} &\le \helldistf{p}{q} \sqrt{2 - \helldistf{p}{q}^2}.
+\ea
+$$ {#eq-hellinger-total-variation}
+
+:::
+
+::: proof
+
+The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is [half the sum of the absolute differences](https://morrison-lab.github.io/pds/entropy.html#thm-tv-distance-half-sum) of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+Each difference is a product of two factors:
+
+$$
+\abs{p_k - q_k} = \abs{\sqrt{p_k} - \sqrt{q_k}} \paren{\sqrt{p_k} + \sqrt{q_k}}.
+$$ {#eq-hellinger-total-variation-factor}
+
+For the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound),
+the second factor is at least $\abs{\sqrt{p_k} - \sqrt{q_k}}$,
+because the [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) are not negative.
+So
+
+$$
+\ba
+\tvdistf{p}{q}
+&\ge \tfrac{1}{2} \sumto{k}{K} \powf{\sqrt{p_k} - \sqrt{q_k}}{2} && \text{(replace the second factor)} \\
+&= \helldistf{p}{q}^2. && \text{(definition)}
+\ea
+$$ {#eq-hellinger-total-variation-lower}
+
+For the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound),
+use the [Cauchy--Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz) on the sum of the products:
+
+$$
+\ba
+\tvdistf{p}{q}^2
+&\le \tfrac{1}{2} \sumto{k}{K} \powf{\sqrt{p_k} - \sqrt{q_k}}{2} \cd \tfrac{1}{2} \sumto{k}{K} \powf{\sqrt{p_k} + \sqrt{q_k}}{2} && \text{(Cauchy--Schwarz inequality)} \\
+&= \helldistf{p}{q}^2 \cd \tfrac{1}{2} \sumto{k}{K} \paren{p_k + q_k + 2 \sqrt{p_k q_k}} && \text{(square the sum)} \\
+&= \helldistf{p}{q}^2 \paren{1 + \bhattcoeff{p}{q}} && \text{(the probabilities add to one)} \\
+&= \helldistf{p}{q}^2 \paren{2 - \helldistf{p}{q}^2}. && \text{(squared distance and coefficient)}
+\ea
+$$ {#eq-hellinger-total-variation-upper}
+
+The last step is @lem-hellinger-bhattacharyya.
+Taking square roots gives the upper bound.
+
+:::

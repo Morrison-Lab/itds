@@ -78,6 +78,10 @@ So it compares sets of features before anyone chooses a model.
 
 {{< include ids/_subfiles/_sol-lamp-with-a-hint.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-feature-selection.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

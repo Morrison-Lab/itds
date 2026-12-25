@@ -1,0 +1,185 @@
+---
+title: "Uniform laws and M-estimation"
+home-summary: |
+  how far a whole set of sample means can be from their true values at once, and what this says about an estimator that minimizes an average loss
+format:
+  html: default
+  revealjs:
+    output-file: uniform-laws-slides.html
+  pdf:
+    output-file: uniform-laws-handout.pdf
+    number-sections: true
+  docx:
+    output-file: uniform-laws.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [concentration inequalities](concentration-inequalities.qmd) say how far one [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) can be from its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+An [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) often uses many sample means.
+For example, a [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) estimator compares the average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of every parameter value.
+This page [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) the largest of these errors,
+and then uses the bound for estimators that minimize an average [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function).
+The number of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) enters only through its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm),
+which is a number of [nats](entropy.qmd#def-nat).
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log),
+so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.qmd#def-nat).
+
+# The largest deviation over a set of functions {#sec-uniform-deviation}
+
+<!-- No slidebreak here: the heading shares its slide with the def-uniform-deviation div. -->
+
+{{< include ids/_subfiles/_def-uniform-deviation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-uniform-deviation-cdf.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-finite-uniform-deviation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-finite-uniform-deviation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-uniform-deviation-concentration.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-uniform-deviation-concentration.qmd >}}
+
+# Random signs {#sec-symmetrization}
+
+<!-- No slidebreak here: the heading shares its slide with the def-rademacher-complexity div. -->
+
+{{< include ids/_subfiles/_def-rademacher-complexity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-rademacher-complexity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-symmetrization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-maximum-sub-gaussian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-value-pattern.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-value-pattern.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-few-patterns.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-empirical-cdf-uniform.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-empirical-cdf-uniform.qmd >}}
+
+# Covering numbers {#sec-covering-numbers}
+
+<!-- No slidebreak here: the heading shares its slide with the def-finite-cover div. -->
+
+{{< include ids/_subfiles/_def-finite-cover.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-finite-cover.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-covering-number.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-metric-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-covering-number.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-covering-uniform-deviation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-covering-uniform-deviation.qmd >}}
+
+# Estimators that minimize an average loss {#sec-m-estimation}
+
+<!-- No slidebreak here: the heading shares its slide with the def-m-estimator div. -->
+
+{{< include ids/_subfiles/_def-m-estimator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-m-estimator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-excess-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-excess-risk-coin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-excess-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-excess-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-excess-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-m-estimator-rate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-m-estimator-rate.qmd >}}
+
+# Sources and exercises {#sec-uniform-laws-exercises}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-uniform-law-sources div. -->
+
+{{< include ids/_subfiles/_rem-uniform-law-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-choose-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-choose-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-mean-rate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-mean-rate.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

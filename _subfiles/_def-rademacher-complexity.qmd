@@ -1,0 +1,18 @@
+:::{#def-rademacher-complexity}
+#### Rademacher complexity
+
+<!-- no-graph: the input is a set of functions, so there is no axis for it -->
+
+Let $\randsign{1}, \ldots, \randsign{\nobs}$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [random](https://morrison-lab.github.io/pds/notation.html#def-random) signs.
+Each is equal to $1$ or $-1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2}$.
+They are also independent of the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+The **Rademacher complexity** $\radcomp{\nobs}$ of a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $\fnset$ of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) is
+
+$$
+\radcomp{\nobs} \eqdef \E{\sup_{\genfn \in \fnset} \abs{\avgto{\iobs}{\nobs} \randsign{\iobs} \genfnf{\Rvar_{\iobs}}}}.
+$$ {#eq-rademacher-complexity}
+
+It is large
+if some function in the set can match random signs well.
+
+:::

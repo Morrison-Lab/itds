@@ -62,7 +62,11 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 {{< slidebreak >}}
 
-{{< include ids/_subfiles/_cor-surprisal-discrete-nonnegative.qmd >}}
+{{< include ids/_subfiles/_cor-rarity-discrete-at-least-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-rarity-discrete-at-least-one.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,0 +1,20 @@
+:::{#exm-wrong-sign-cost}
+#### The cost of the wrong sign under the hinge loss
+
+<!-- no-figure: the example is a short calculation -->
+
+Consider the hinge [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) $\marginlossf{\marginval} = \maxf{0, 1 - \marginval}$,
+and let $\prob = \paren{1 + \probgap} / 2$.
+For [predictions](#def-real-valued-prediction) in $\sb{-1, 1}$, the [conditional margin risk](#def-conditional-margin-risk) is
+
+$$
+\prob \paren{1 - \rawpred} + \paren{1 - \prob} \paren{1 + \rawpred} = 1 - \probgap \rawpred.
+$$ {#eq-exm-wrong-sign-cost}
+
+It never falls
+as $\rawpred$ moves away from this [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) on either side.
+So its least value is $1 - \probgap$, at $\rawpred = 1$.
+Its least value over $\rawpred \le 0$ is $1$, at $\rawpred = 0$.
+The [cost of the wrong sign](#def-wrong-sign-cost) is $\signcostf{\probgap} = \probgap$.
+
+:::

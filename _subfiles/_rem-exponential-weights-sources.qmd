@@ -1,0 +1,11 @@
+:::{#rem-exponential-weights-sources}
+#### Sources
+
+@freund1997decision introduced the [exponential weights](#def-exponential-weights) for general [bounded](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function),
+under the name Hedge.
+Chapter 2 of @cesabianchi2006prediction proves @thm-exponential-weights-regret with [Hoeffding's lemma](https://morrison-lab.github.io/pds/limit-theorems.html#lem-hoeffding).
+@duchi2026information [equation 17.0.3] turns a sequential method into one for a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample)
+when the loss is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
+@thm-online-to-batch is this step for the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score).
+
+:::

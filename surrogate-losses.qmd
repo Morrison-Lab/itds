@@ -1,0 +1,200 @@
+---
+title: "Surrogate losses for classification"
+home-summary: |
+  why minimizing a convex [margin loss](surrogate-losses.qmd#def-margin-loss), such as the logistic loss, also brings the classification error close to its smallest possible value,
+  and how [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker) bounds the difference
+format:
+  html: default
+  revealjs:
+    output-file: surrogate-losses-slides.html
+  pdf:
+    output-file: surrogate-losses-handout.pdf
+    number-sections: true
+  docx:
+    output-file: surrogate-losses.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+A classifier should make few wrong [guesses](fano-inequality.qmd#def-guess).
+The number of wrong guesses is hard to minimize,
+so most methods minimize a [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [margin loss](#def-margin-loss) instead,
+such as the logistic [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function).
+Such a replacement is a [surrogate loss](#def-surrogate-loss).
+This page asks
+when minimizing a surrogate loss also brings the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong guess close to its smallest possible value.
+This probability is the [classification](https://morrison-lab.github.io/sds/classification.html#def-classification) error.
+The answer depends on [the cost of the wrong sign](#def-wrong-sign-cost).
+For the logistic loss, the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker) [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) this cost.
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+
+# Margins {#sec-margins}
+
+<!-- No slidebreak here: the heading shares its slide with the def-real-valued-prediction div. -->
+
+{{< include ids/_subfiles/_def-real-valued-prediction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-real-valued-prediction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-margin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-margin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-margin-loss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-margin-losses.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-surrogate-loss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-surrogate-loss.qmd >}}
+
+# An entropy gives a convex loss {#sec-conjugate-loss}
+
+<!-- No slidebreak here: the heading shares its slide with the def-convex-conjugate div. -->
+
+{{< include ids/_subfiles/_def-convex-conjugate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-convex-conjugate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-convex-tangent-line.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-convex-tangent-line.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-conjugate-loss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-conjugate-loss.qmd >}}
+
+# The cost of the wrong sign {#sec-wrong-sign}
+
+<!-- No slidebreak here: the heading shares its slide with the def-margin-risk div. -->
+
+{{< include ids/_subfiles/_def-margin-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-margin-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-conditional-margin-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-conditional-margin-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-wrong-sign-cost.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-wrong-sign-cost.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_def-classification-calibrated.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-classification-calibrated.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-convex-calibrated.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-convex-calibrated.qmd >}}
+
+# The margin risk bounds the classification error {#sec-surrogate-bound}
+
+<!-- No slidebreak here: the heading shares its slide with the def-excess-error div. -->
+
+{{< include ids/_subfiles/_def-excess-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-excess-error-one-guess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_lem-excess-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-excess-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-surrogate-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-surrogate-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-calibrated-best-guess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-calibrated-best-guess.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_cor-logistic-excess-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-logistic-excess-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-wrong-sign-costs.qmd >}}
+
+# Sources and an exercise {#sec-surrogate-sources}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-surrogate-sources div. -->
+
+{{< include ids/_subfiles/_rem-surrogate-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-exponential-loss-cost.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-exponential-loss-cost.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-surrogate-losses.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

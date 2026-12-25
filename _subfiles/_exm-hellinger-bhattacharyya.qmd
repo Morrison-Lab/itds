@@ -1,0 +1,12 @@
+:::{#exm-hellinger-bhattacharyya}
+#### The same two coins
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example is one short calculation -->
+
+For the coins in @exm-bhattacharyya-coefficient,
+the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.qmd#def-hellinger-distance) is about $1 - 0.894 = 0.106$,
+the same value as in [an earlier example](f-divergences.qmd#exm-hellinger-distance).
+
+:::

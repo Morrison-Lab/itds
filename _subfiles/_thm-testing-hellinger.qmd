@@ -1,0 +1,41 @@
+:::{#thm-testing-hellinger}
+#### The least total error for independent observations is between two powers of the Bhattacharyya coefficient
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, and k are the notation of pds for mass functions and their outcomes, and the other letters are local -->
+
+Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$.
+Consider every [test between](testing-two-distributions.qmd#def-two-distribution-test) their [$\nobs$-fold products](testing-two-distributions.qmd#def-n-fold-mass-function).
+The least [total error](testing-two-distributions.qmd#def-total-testing-error) is at most the [Bhattacharyya coefficient](#def-bhattacharyya-coefficient) of $p$ and $q$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $\nobs$.
+It is at least half of the Bhattacharyya coefficient to the power $2 \nobs$:
+
+$$
+\ba
+\min_{\hyptest} \hyptesterrf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}{\hyptest} &\le \bhattcoeff{p}{q}^{\nobs}, \\
+\min_{\hyptest} \hyptesterrf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}{\hyptest} &\ge \tfrac{1}{2} \bhattcoeff{p}{q}^{2 \nobs}.
+\ea
+$$ {#eq-testing-hellinger}
+
+:::
+
+::: proof
+
+The [least total error](testing-two-distributions.qmd#thm-least-testing-error) is one minus the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between the products.
+Let $b = \bhattcoeff{p}{q}^{\nobs}$,
+which is the [Bhattacharyya coefficient](#def-bhattacharyya-coefficient) of the products by @lem-bhattacharyya-n-fold.
+Their [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.qmd#def-hellinger-distance) is $1 - b$ by @lem-hellinger-bhattacharyya.
+The two [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @thm-hellinger-total-variation give
+
+$$
+\ba
+1 - \tvdistf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}} &\le 1 - (1 - b) = b, \\
+1 - \tvdistf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}} &\ge 1 - \sqrt{(1 - b)(1 + b)}.
+\ea
+$$ {#eq-testing-hellinger-proof}
+
+The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of $1 - b^2 / 2$ is $1 - b^2 + b^4 / 4$,
+which is at least $1 - b^2$.
+So the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) in the second line is at most $1 - b^2 / 2$,
+and the least total error is at least $b^2 / 2$.
+
+:::

@@ -1,0 +1,29 @@
+:::{#prp-expected-log-loss-divergence}
+#### Expected log losses differ by the difference of the divergences
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+Let $p$ be the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) or the [density](https://morrison-lab.github.io/pds/random-variables.html#def-density-measure) of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+and let $q$ and $r$ be two models.
+Suppose that their [Kullback--Leibler divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and [expected log losses](#def-expected-log-loss) are finite.
+The difference of the expected log losses is the difference of the [divergences](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [nats](entropy.qmd#def-nat):
+
+$$
+\popriskf{q} - \popriskf{r} = \kldivf{p}{q} - \kldivf{p}{r}.
+$$ {#eq-expected-log-loss-divergence}
+
+:::
+
+::: proof
+
+$$
+\ba
+\kldivf{p}{q} - \kldivf{p}{r}
+&= \E{\lnf{\frac{p(X)}{q(X)}}} - \E{\lnf{\frac{p(X)}{r(X)}}} && \text{(definition of the divergence)} \\
+&= \E{\lnf{r(X)} - \lnf{q(X)}} && \text{(the terms } \lnf{p(X)} \text{ cancel)} \\
+&= \popriskf{q} - \popriskf{r}. && \text{(definition of } \poprisk \text{)}
+\ea
+$$ {#eq-expected-log-loss-divergence-proof}
+
+:::

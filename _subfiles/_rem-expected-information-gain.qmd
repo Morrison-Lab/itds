@@ -1,0 +1,9 @@
+:::{#rem-expected-information-gain}
+#### The information gain of a decision tree
+
+The [information gain](mutual-information.qmd#def-information-gain) of a split in a decision tree is also [a mutual information](mutual-information.qmd#rem-information-gain).
+There, the [class](https://morrison-lab.github.io/sds/classification.html#def-class) is the unknown parameter,
+the branch is the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+and the split is the [design](#def-experimental-design).
+
+:::

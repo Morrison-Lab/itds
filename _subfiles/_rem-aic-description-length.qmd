@@ -1,0 +1,14 @@
+:::{#rem-aic-description-length}
+#### AIC and the length of a description
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+A [two-part description length](minimum-description-length.qmd#def-two-part-description-length) also adds a penalty to minus the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
+Its penalty is the number of [bits](entropy.qmd#def-bit) that name the model.
+An [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from $\nobs$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) usually has an error near a multiple of $1 / \sqrt{\nobs}$,
+so it is enough to name one of about $\sqrt{\nobs}$ values,
+which takes about $\tfrac{1}{2} \log_2 \nobs$ bits for each parameter.
+In [nats](entropy.qmd#def-nat), two times this penalty is the $\lnf{\nobs}$ for each parameter in the [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic).
+
+:::

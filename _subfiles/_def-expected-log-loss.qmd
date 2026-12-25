@@ -1,0 +1,21 @@
+:::{#def-expected-log-loss}
+#### Expected log loss of a model
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+
+Let $X$ be a [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation) from the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) $p$ of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+and let $q$ be a model that gives a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) or a [density](https://morrison-lab.github.io/pds/random-variables.html#def-density-measure) $q(x)$ for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $x$.
+The **expected log loss** of $q$ is the mean of minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of $q$ at $X$:
+
+$$
+\popriskf{q} \eqdef - \E{\lnf{q(X)}}.
+$$ {#eq-expected-log-loss}
+
+For mass functions, the expected log loss is the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) of $q$ relative to $p$.
+
+A [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) depends on the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+Its expected log loss is a mean over the new observation only, with the fitted model held fixed.
+So the expected log loss of a fitted model changes from sample to sample.
+
+:::

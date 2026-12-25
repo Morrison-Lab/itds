@@ -1,0 +1,14 @@
+:::{#exm-value-pattern}
+#### The value patterns of functions that switch from 1 to 0
+
+<!-- no-figure: the example lists four short patterns -->
+
+Take the [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of @exm-uniform-deviation-cdf and the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) $0.2, 0.5, 0.9$.
+The function that switches at $0.6$ has the [value pattern](#def-value-pattern) $1, 1, 0$.
+The other functions of the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) give only three more patterns:
+
+- $0, 0, 0$ if the function switches below $0.2$
+- $1, 0, 0$ if it switches at $0.2$ or above, but below $0.5$
+- $1, 1, 1$ if it switches at $0.9$ or above
+
+:::

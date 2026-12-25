@@ -1,0 +1,19 @@
+:::{#sol-pool-size}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: k is the number of people in the pool; h the binary entropy function. No macro names them. -->
+
+A pool of $k$ people gives a negative result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8^k$.
+As in @exm-expected-information-gain, the [gain](#def-expected-information-gain) is $h\paren{0.8^k}$ [bits](entropy.qmd#def-bit),
+where $h$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
+This function increases up to $1/2$ and decreases after it,
+so the best $k$ is one of the two values with $0.8^k$ next to $1/2$ on either side:
+
+- For $k = 3$ the probability is $0.512$,
+  and the gain is $h(0.512) \approx 0.9996$ bits.
+- For $k = 4$ the probability is $0.4096$,
+  and the gain is $h(0.4096) \approx 0.976$ bits.
+
+So the best pool has $3$ people.
+
+:::

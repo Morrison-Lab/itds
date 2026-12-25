@@ -1,0 +1,15 @@
+:::{#exm-optimism-two-parts}
+#### The two reasons in words
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
+<!-- no-figure: the example restates the two terms in words -->
+
+A laboratory [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) one mean from $20$ measurements.
+The first term is the harm from the error of the estimate:
+the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean is not the best value for new measurements.
+The second term is the benefit from fitting:
+the estimated mean fits these $20$ measurements better than the best value does.
+The [average log loss](#def-sample-log-loss) on the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) includes the benefit but not the harm.
+
+:::

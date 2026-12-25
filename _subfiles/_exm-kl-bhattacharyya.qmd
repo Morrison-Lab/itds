@@ -1,0 +1,13 @@
+:::{#exm-kl-bhattacharyya}
+#### Two coins
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example compares two numbers -->
+
+For the coins in @exm-bhattacharyya-coefficient,
+the right side of @eq-kl-bhattacharyya is about $0.223$ [nats](entropy.qmd#def-nat), from the [coefficient](#def-bhattacharyya-coefficient) before rounding.
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{p}{q}$ is $0.5 \lnf{\frac{0.5}{0.9}} + 0.5 \lnf{\frac{0.5}{0.1}} \approx 0.511$ nats,
+which is larger.
+
+:::

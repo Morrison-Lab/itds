@@ -1,0 +1,7 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [sections 19.2--19.5]: [regret](online-learning.qmd#def-regret), [redundancy](online-learning.qmd#def-redundancy), and [mixtures](online-learning.qmd#def-mixture-forecaster) for the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @cesabianchi2006prediction: [sequential forecasts](online-learning.qmd#def-sequential-forecaster) with the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score).
+:::

@@ -1,0 +1,9 @@
+:::{#rem-split-entropies}
+#### Entropies in decision trees
+
+Decision trees use the three [entropies](#def-loss-entropy) of @thm-loss-entropies to choose a split.
+There, the entropy of the [Brier score](proper-scoring-rules.qmd#def-brier-score) is called the Gini index,
+and the entropy of the [zero-one score](#def-zero-one-score) is called the misclassification error [@hastie2009elements, section 9.2.3].
+The [information gain](mutual-information.qmd#def-information-gain) of a split is its [information measured by](#def-loss-information) the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score).
+
+:::

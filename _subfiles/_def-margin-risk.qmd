@@ -1,0 +1,16 @@
+:::{#def-margin-risk}
+#### Margin risk
+
+<!-- no-graph: the input is a function, so there is no axis for it -->
+<!-- no-figure: the example compares two numbers -->
+
+Let the [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) $\Predvar$ have [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) values,
+and let the [label](https://morrison-lab.github.io/sds/classification.html#def-class) $\Outvar$ be $1$ or $-1$.
+Let $\predfn$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that gives the [real-valued prediction](#def-real-valued-prediction) $\predfnf{\predvar}$ for the features $\predvar$.
+The **margin risk** of $\predfn$ is its [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [margin loss](#def-margin-loss):
+
+$$
+\marginriskf{\predfn} \eqdef \E{\marginlossf{\Outvar \predfnf{\Predvar}}}.
+$$ {#eq-margin-risk}
+
+:::

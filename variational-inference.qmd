@@ -84,6 +84,10 @@ where closeness is measured by the [KL divergence](kl-divergence.qmd).
 
 {{< include ids/_subfiles/_sol-independent-stand-in.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-variational-inference.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

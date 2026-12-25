@@ -1,0 +1,17 @@
+:::{#exm-shtarkov-sum}
+#### The Shtarkov sum of all coins for two tosses
+
+<!-- no-figure: the example is a sum of four numbers -->
+
+Let the [experts](#def-expert) be all coins,
+and let $\nobs = 2$.
+The best coin for the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $1, 1$ gives it the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$,
+and so does the best coin for $0, 0$.
+The best coin for $1, 0$ and for $0, 1$ is fair, and gives $\frac{1}{4}$.
+The [Shtarkov sum](#def-shtarkov-sum) is
+
+$$
+\shtarkov{2} = 1 + 1 + \frac{1}{4} + \frac{1}{4} = \frac{5}{2}.
+$$ {#eq-exm-shtarkov-sum}
+
+:::

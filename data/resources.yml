@@ -1,0 +1,151 @@
+# The books and papers that support the topic pages, in one place (itds#188).
+# tools/reading_list.py writes each topic page's Read box from this file;
+# edit it here, then rerun `python3 tools/reading_list.py`.
+#
+# Fields:
+#   cite:     citation key in references.bib (not named "key", which the secrets scan reads as an API key)
+#   free:     the page where the authors publish a free copy, with its link text
+#   pages:    topic page (file stem) -> locator, and a noun phrase for what
+#             the resource covers there.
+# Link only official copies.
+# The locators were checked against the tables of contents and section headings
+# of the books on 2026-12-25; chapter numbers of a draft can change.
+
+resources:
+  - cite: duchi2026information
+    free:
+      url: https://web.stanford.edu/~jduchi/projects/Duchi27.pdf
+      text: the author's website
+    pages:
+      kl-divergence:
+        locator: section 2.1
+        covers: >-
+          the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and its basic properties.
+      testing-two-distributions:
+        locator: section 2.3.1
+        covers: >-
+          the least error of a [test between two distributions](testing-two-distributions.qmd#def-two-distribution-test).
+      fano-inequality:
+        locator: sections 2.3.2 and 9.4
+        covers: >-
+          [Fano's inequality](fano-inequality.qmd#thm-fano) and [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) from it.
+      minimax-lower-bounds:
+        locator: sections 9.1--9.4
+        covers: >-
+          [minimax risk](minimax-lower-bounds.qmd#def-minimax-risk), Le Cam's method, and Fano's method.
+      van-trees-inequality:
+        locator: sections 11.1 and 11.2
+        covers: >-
+          the [Cramér--Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao) and [the Van Trees inequality](van-trees-inequality.qmd#thm-van-trees).
+      maximum-entropy:
+        locator: section 14.4
+        covers: >-
+          [exponential families](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family) and [maximum entropy distributions](maximum-entropy.qmd#def-maximum-entropy-distribution).
+      pac-bayes-bounds:
+        locator: sections 6.1--6.3
+        covers: >-
+          PAC-Bayes [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) and [adaptive data analysis](pac-bayes-bounds.qmd#def-adaptive-analysis).
+      differential-privacy:
+        locator: chapter 8
+        covers: >-
+          private [mechanisms](differential-privacy.qmd#def-mechanism) and the privacy that remains when several of them use one person's record.
+      proper-scoring-rules:
+        locator: chapters 14--15
+        covers: >-
+          [proper scoring rules](proper-scoring-rules.qmd#def-proper-scoring-rule) and calibration.
+      loss-functions-and-entropy:
+        locator: sections 14.1 and 14.2
+        covers: >-
+          [the entropy of a loss](loss-functions-and-entropy.qmd#def-loss-entropy), and [proper scoring rules](proper-scoring-rules.qmd#def-proper-scoring-rule) from [convex functions](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
+      surrogate-losses:
+        locator: section 16.1
+        covers: >-
+          [surrogate losses](surrogate-losses.qmd#def-surrogate-loss) for two [labels](https://morrison-lab.github.io/sds/classification.html#def-class).
+      online-learning:
+        locator: sections 19.2--19.5
+        covers: >-
+          [regret](online-learning.qmd#def-regret), [redundancy](online-learning.qmd#def-redundancy), and [mixtures](online-learning.qmd#def-mixture-forecaster) for the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score).
+      exponential-weights:
+        locator: chapter 17
+        covers: >-
+          sequential methods for [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), and their use on a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+
+  - cite: cover2006elements
+    pages:
+      kl-divergence:
+        locator: sections 2.3 and 2.6
+        covers: >-
+          the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), there called [relative entropy](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+      testing-two-distributions:
+        locator: sections 11.7--11.9
+        covers: >-
+          [tests](testing-two-distributions.qmd#def-two-distribution-test) from many [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+      fano-inequality:
+        locator: sections 2.10 and 7.9
+        covers: >-
+          [Fano's inequality](fano-inequality.qmd#thm-fano) and its use for [channel codes](channel-capacity.qmd#def-channel-code) above the [capacity](channel-capacity.qmd#def-channel-capacity).
+      van-trees-inequality:
+        locator: section 11.10
+        covers: >-
+          [Fisher information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) and the [Cramér--Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao).
+      maximum-entropy:
+        locator: sections 12.1 and 12.2
+        covers: >-
+          [maximum entropy distributions](maximum-entropy.qmd#def-maximum-entropy-distribution), with examples.
+
+  - cite: mackay2003information
+    pages:
+      kl-divergence:
+        locator: section 2.6
+        covers: >-
+          the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and Gibbs' [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+      variational-inference:
+        locator: sections 33.1--33.5
+        covers: >-
+          variational methods in physics and in Bayesian inference.
+      maximum-entropy:
+        locator: exercise 22.13
+        covers: >-
+          an exercise on [maximum entropy distributions](maximum-entropy.qmd#def-maximum-entropy-distribution) and [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in [exponential families](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family), with warnings about some uses of the first.
+
+  - cite: murphy2022probabilistic
+    free:
+      url: https://probml.github.io/pml-book/book1.html
+      text: the author's book page
+    pages:
+      kl-divergence:
+        locator: section 6.2
+        covers: >-
+          the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), and the effect of exchanging its two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+      feature-selection:
+        locator: section 6.3
+        covers: >-
+          [mutual information](mutual-information.qmd#def-mutual-information), and the use of [Fano's inequality](fano-inequality.qmd#thm-fano) to justify choosing variables by it.
+
+  - cite: blei2017variational
+    pages:
+      variational-inference:
+        covers: >-
+          a review of variational inference for statisticians.
+
+  - cite: gneiting2007strictly
+    pages:
+      proper-scoring-rules:
+        covers: >-
+          [proper scoring rules](proper-scoring-rules.qmd#def-proper-scoring-rule) and their use in [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+
+  - cite: bartlett2006convexity
+    pages:
+      surrogate-losses:
+        covers: >-
+          the [theorems](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) on [classification-calibrated losses](surrogate-losses.qmd#def-classification-calibrated), for general [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature).
+
+  - cite: cesabianchi2006prediction
+    pages:
+      online-learning:
+        covers: >-
+          [sequential forecasts](online-learning.qmd#def-sequential-forecaster) with the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score).
+      exponential-weights:
+        locator: chapter 2
+        covers: >-
+          [exponential weights](exponential-weights.qmd#def-exponential-weights) and their [regret](online-learning.qmd#def-regret).

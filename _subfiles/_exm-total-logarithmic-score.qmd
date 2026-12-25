@@ -1,0 +1,14 @@
+:::{#exm-total-logarithmic-score}
+#### The total score of the add-one rule
+
+<!-- no-figure: the example is one number -->
+
+By @exm-add-one-rule, the [add-one rule](#def-add-one-rule) has this [total logarithmic score](#def-total-logarithmic-score) on the [finite sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) $1, 1, 0, 1$:
+
+$$
+\lnf{2} + \lnf{\frac{3}{2}} + \lnf{4} + \lnf{\frac{5}{3}} = \lnf{20}.
+$$ {#eq-exm-total-logarithmic-score}
+
+It is about $3.00$ [nats](entropy.qmd#def-nat).
+
+:::

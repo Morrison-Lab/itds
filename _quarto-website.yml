@@ -59,6 +59,7 @@ website:
           - huffman-codes.qmd
           - stream-codes.qmd
           - minimum-description-length.qmd
+          - model-selection-divergence.qmd
           - channel-capacity.qmd
           - random-codes.qmd
           - gaussian-channel.qmd
@@ -73,18 +74,26 @@ website:
           - variational-inference.qmd
           - testing-two-distributions.qmd
           - f-divergences.qmd
+          - divergence-inequalities.qmd
           - fano-inequality.qmd
           - minimax-lower-bounds.qmd
           - assouad-method.qmd
           - strong-data-processing.qmd
           - van-trees-inequality.qmd
+          - experimental-design.qmd
           - maximum-entropy.qmd
           - pac-bayes-bounds.qmd
+          - divergence-lower-bounds.qmd
           - concentration-inequalities.qmd
           - bounded-differences.qmd
+          - uniform-laws.qmd
           - differential-privacy.qmd
           - constrained-lower-bounds.qmd
           - proper-scoring-rules.qmd
+          - loss-functions-and-entropy.qmd
+          - surrogate-losses.qmd
+          - online-learning.qmd
+          - exponential-weights.qmd
           - feature-selection.qmd
     right:
       - icon: github
@@ -194,6 +203,12 @@ custom-callout:
     color: "#4E342E"  # dark cocoa
   remark:
     color: "#AD1457"  # dark magenta
+  # The "Read" box near the end of a topic page (itds#188), written by
+  # tools/reading_list.py; title, icon and color as in acc, mcs and lds.
+  reading:
+    title: "Read"
+    icon-symbol: "fa-book-open"
+    color: "#00695C"  # dark teal
 
 format:
   html:

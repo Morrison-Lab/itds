@@ -1,0 +1,82 @@
+---
+title: "Exponential weights, and learning from a sample"
+home-summary: |
+  how [exponential weights](exponential-weights.qmd#def-exponential-weights) do almost as well as the best expert for every bounded loss,
+  and why the average of [sequential forecasts](online-learning.qmd#def-sequential-forecaster) learns a distribution from a sample
+format:
+  html: default
+  revealjs:
+    output-file: exponential-weights-slides.html
+  pdf:
+    output-file: exponential-weights-handout.pdf
+    number-sections: true
+  docx:
+    output-file: exponential-weights.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+For the [logarithmic score](proper-scoring-rules.qmd#def-logarithmic-score), [a mixture of experts does almost as well as the best of them](online-learning.qmd#thm-mixture-regret).
+The mixture gives more [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) to the experts with smaller [total scores](online-learning.qmd#def-total-logarithmic-score).
+This page uses the same kind of weights for every [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) with values between $0$ and $1$.
+Then it uses the mixture to learn a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) from a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
+
+# Exponential weights {#sec-exponential-weights}
+
+<!-- No slidebreak here: the heading shares its slide with the def-exponential-weights div. -->
+
+{{< include ids/_subfiles/_def-exponential-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-exponential-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-mixture-exponential-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mixture-exponential-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-exponential-weights-regret.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-exponential-weights-regret.qmd >}}
+
+# Learning from a sample {#sec-online-to-batch}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-online-to-batch div. -->
+
+{{< include ids/_subfiles/_thm-online-to-batch.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-online-to-batch.qmd >}}
+
+# Sources and an exercise {#sec-exponential-weights-exercise}
+
+<!-- No slidebreak here: the heading shares its slide with the rem-exponential-weights-sources div. -->
+
+{{< include ids/_subfiles/_rem-exponential-weights-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-online-to-batch-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-online-to-batch-size.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-exponential-weights.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,27 @@
+:::{#exm-log-mean-bound}
+#### Two lower bounds from the same function
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example compares three numbers -->
+
+```{r}
+#| label: log-mean-bound
+#| include: false
+# two lower bounds on the divergence between two coins
+fair <- c(0.5, 0.5)
+biased <- c(0.9, 0.1)
+tails <- c(0, 1)
+bound_mean <- sum(fair * tails) - sum(biased * exp(tails - 1))
+bound_log <- sum(fair * tails) - log(sum(biased * exp(tails)))
+kl_coins <- sum(fair * log(fair / biased))
+```
+
+Let $p$ be the fair coin and $q$ the biased coin in @exm-f-divergence-variational,
+and let $g$ be $0$ for heads and $1$ for tails.
+The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) with the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a mean is about $`r round(bound_log, 3)`$ [nats](entropy.qmd#def-nat).
+The other lower bound, from the same function, is about $`r round(bound_mean, 3)`$ nats.
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) $\kldivf{p}{q}$ is about $`r round(kl_coins, 3)`$ nats,
+which is larger than both.
+
+:::

@@ -1,0 +1,14 @@
+:::{#exm-empirical-cdf-uniform}
+#### The empirical CDF of a thousand observations
+
+<!-- no-figure: the example compares two numbers -->
+
+For $\nobs = 1000$,
+the right side of @eq-empirical-cdf-uniform is about $0.247$.
+In $10{,}000$ simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from a [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
+the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\unifdev{\nobs}$ was about $0.027$.
+The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) is nine times too large.
+It holds for every distribution,
+and it falls almost as fast as $1 / \sqrt{\nobs}$.
+
+:::

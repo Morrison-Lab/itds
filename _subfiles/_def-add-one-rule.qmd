@@ -1,0 +1,14 @@
+:::{#def-add-one-rule}
+#### Add-one rule
+
+<!-- no-graph: the inputs are two counts, so there is no single axis for them -->
+
+Let each [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) be $0$ or $1$.
+The **add-one rule** is the [sequential forecaster](#def-sequential-forecaster) that adds one to the count of each value.
+After $k$ ones in the $\roundidx - 1$ earlier rounds, its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a one is
+
+$$
+\forecastf{1 \given \pastof{\outvar}{\roundidx}} \eqdef \frac{k + 1}{\roundidx + 1}.
+$$ {#eq-add-one-rule}
+
+:::

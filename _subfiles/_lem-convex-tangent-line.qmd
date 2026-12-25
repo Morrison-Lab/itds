@@ -1,0 +1,37 @@
+:::{#lem-convex-tangent-line}
+#### A convex function is never below its tangent line
+
+Let the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\genfn$ be [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval),
+and let $a$ be a [number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) inside the interval,
+not an end of it.
+Let $\genfn$ be [differentiable at](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $a$.
+Then $\genfn$ is never below its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at $a$: every $r$ in the interval satisfies
+
+$$
+\genfnf{r} \ge \genfnf{a} + \genfn'\paren{a} \paren{r - a}.
+$$ {#eq-convex-tangent-line}
+
+:::
+
+::: proof
+
+<!-- no-figure: the example after this lemma points to a figure of it -->
+
+Let $\combwt \in \paren{0, 1}$.
+The [number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $a + \combwt \paren{r - a}$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) $\paren{1 - \combwt} a + \combwt r$,
+so [convexity](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) gives
+
+$$
+\genfnf{a + \combwt \paren{r - a}} \le \paren{1 - \combwt} \genfnf{a} + \combwt \genfnf{r}.
+$$ {#eq-convex-tangent-line-average}
+
+Subtract $\genfnf{a}$ from both sides,
+and divide by $\combwt$:
+
+$$
+\frac{\genfnf{a + \combwt \paren{r - a}} - \genfnf{a}}{\combwt} \le \genfnf{r} - \genfnf{a}.
+$$ {#eq-convex-tangent-line-quotient}
+
+The [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the left side as $\combwt$ goes to $0$ is $\genfn'\paren{a} \paren{r - a}$.
+
+:::

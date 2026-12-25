@@ -1,0 +1,13 @@
+:::{#exm-excess-risk-coin}
+#### The excess risk of an estimated log-odds
+
+<!-- no-figure: the example finds one number -->
+
+For the fair coin in @exm-m-estimator,
+the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\Rvar$ is $1 / 2$,
+so the [risk](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) is $\popriskf{\param} = \lnf{1 + \e{\param}} - \param / 2$.
+At $\hparam = \lnf{1.5}$ it is $\lnf{2.5} - \lnf{1.5} / 2 \approx 0.7136$.
+The smallest risk is $\popriskf{0} = \lnf{2} \approx 0.6931$.
+So the [excess risk](#def-excess-risk) of $\hparam$ is about $0.0204$.
+
+:::

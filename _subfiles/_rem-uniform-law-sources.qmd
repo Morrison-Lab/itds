@@ -1,0 +1,11 @@
+:::{#rem-uniform-law-sources}
+#### Sources
+
+Sections 5.1 and 5.3 of @duchi2026information contain most of these results.
+@thm-uniform-deviation-concentration has the number 5.1.1 there.
+@thm-symmetrization is its [corollary](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-corollary) 5.1.3,
+@thm-few-patterns is a version of its corollary 5.1.5,
+and @thm-covering-uniform-deviation is a version of its example 5.1.9.
+@thm-m-estimator-rate is a simple form of its [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 5.3.8 for one parameter.
+
+:::

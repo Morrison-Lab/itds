@@ -1,0 +1,9 @@
+:::{#def-surrogate-loss}
+#### Surrogate loss
+
+<!-- no-graph: the definition is about the choice of a loss, so there is no quantity to plot -->
+
+Let a method aim for a small [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong [guess](fano-inequality.qmd#def-guess).
+A **surrogate loss** is a [margin loss](#def-margin-loss) that the method minimizes in place of this probability.
+
+:::

@@ -1,0 +1,20 @@
+:::{#def-expected-information-gain}
+#### Expected information gain
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- letters: T is the unknown parameter; Y the data; d a design; p a mass function; G the expected information gain. No macro names them. -->
+
+Let $p_d(\param \given y)$ be the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of the parameter
+after an experiment with the [design](#def-experimental-design) $d$ gives the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $y$.
+The **expected information gain** of the design is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) from the posterior
+[@lindley1956measure]:
+
+$$
+G(d) \eqdef \E{\kldivf{p_d(\cdot \given Y)}{p}}.
+$$ {#eq-expected-information-gain}
+
+The mean is over the data $Y$ that the design can give.
+When the parameter has a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf),
+the same formula holds with the prior and [posterior densities](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior).
+
+:::

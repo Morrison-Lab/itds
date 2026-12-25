@@ -1,0 +1,30 @@
+:::{#exm-chi-squared-mean-difference}
+#### The mean number of heads in one flip
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+<!-- no-figure: the example compares two numbers -->
+
+Let $p = (0.5, 0.5)$ and $q = (0.9, 0.1)$ be the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of two coins,
+and let $g$ be $1$ for heads and $0$ for tails.
+The [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $g$ are $0.5$ and $0.9$,
+so the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) difference is $0.16$.
+The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $g$ under $q$ is $0.9 \cd 0.1 = 0.09$.
+The [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence) is
+
+$$
+\ba
+\chisqdivf{p}{q}
+&= \frac{\powf{-0.4}{2}}{0.9} + \frac{0.4^2}{0.1} && \text{(definition)} \\
+&= \frac{16}{9}. && \text{(add)}
+\ea
+$$ {#eq-exm-chi-squared-mean-difference}
+
+The right side of @eq-chi-squared-mean-difference is $\frac{16}{9} \cd 0.09 = 0.16$,
+which is equal to the left side.
+For two different coins, the two sides are equal for every function $g$.
+Every function of two [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is a constant plus a multiple of $p_k / q_k$.
+Adding a constant changes neither side,
+and [multiplying](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) $g$ by a number multiplies both sides by its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square).
+
+:::

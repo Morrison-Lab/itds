@@ -1,0 +1,26 @@
+:::{#lem-sequence-distribution}
+#### Every mass function on sequences is given by a sequential forecaster
+
+The [probabilities that a sequential forecaster gives](#def-forecaster-probability) to all [finite sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of length $\nobs$ add to $1$:
+
+$$
+\sum_{\vec{\outvar}} \forecastf{\vec{\outvar}} = 1.
+$$ {#eq-sequence-distribution}
+
+In the other direction, let $\forecast$ be a [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on these [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
+Then the [sequential forecaster](#def-sequential-forecaster) that uses its [conditional probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) gives every sequence the probability $\forecastf{\vec{\outvar}}$.
+
+:::
+
+::: proof
+
+Add the products in @eq-forecaster-probability over the last [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) first.
+By @eq-sequential-forecaster, the last factor adds to $1$,
+so the sum is the same sum for [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of length $\nobs - 1$.
+Repeat this step until no factors are left.
+
+In the other direction, the [chain rule](https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events) writes the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a sequence as the product of the [conditional probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of its outcomes given the earlier ones.
+After a past with the probability $0$, the forecaster may use any [forecast](proper-scoring-rules.qmd#def-probability-forecast),
+because the product is $0$ either way.
+
+:::

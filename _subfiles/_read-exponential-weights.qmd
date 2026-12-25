@@ -1,0 +1,7 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [chapter 17]: sequential methods for [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function), and their use on a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @cesabianchi2006prediction [chapter 2]: [exponential weights](exponential-weights.qmd#def-exponential-weights) and their [regret](online-learning.qmd#def-regret).
+:::

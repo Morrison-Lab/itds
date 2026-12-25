@@ -1,0 +1,14 @@
+:::{#def-shtarkov-sum}
+#### Shtarkov sum
+
+<!-- no-graph: @fig-shtarkov-regret draws the logarithm of this sum for coins -->
+
+Choose a set of [experts](#def-expert) for [finite sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of $\nobs$ [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
+The **Shtarkov sum** of the experts takes the [supremum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum) of their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence),
+and adds over all sequences:
+
+$$
+\shtarkov{\nobs} \eqdef \sum_{\vec{\outvar}} \sup_{\expertidx} \expertpmff{\expertidx}{\vec{\outvar}}.
+$$ {#eq-shtarkov-sum}
+
+:::
