@@ -1,0 +1,15 @@
+:::{#rem-f-divergence-variational}
+#### Estimating a divergence from samples
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p, q, k, and K are the notation of pds for two mass functions and their outcomes -->
+
+The left side of @eq-f-divergence-variational is a mean under $p$ minus a mean under $q$.
+[Samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from the two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) both [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
+even with $p$ and $q$ unknown.
+So people choose a set of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$,
+and look for the function with the largest [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).
+With many functions and few samples, this largest estimate can be too high,
+because the search also picks up chance differences between the samples.
+
+:::

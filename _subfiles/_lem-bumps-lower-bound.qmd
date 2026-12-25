@@ -1,0 +1,100 @@
+:::{#lem-bumps-lower-bound}
+#### Small bumps on a flat curve are hard to detect
+
+At each of the positions $\iobs / \nobs$, for $\iobs = 1, \ldots, \nobs$, we observe one binary [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome).
+The outcomes are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+and the outcome at $\predvar$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\targetfnf{\predvar}$.
+The function $\targetfn$ is [$\lipconst$-Lipschitz](#def-lipschitz-function), with values in $\sb{0, 1}$.
+The parameter is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the $\nobs$ numbers $\targetfnf{\iobs / \nobs}$.
+Let $\blocksize$ be a positive even number that is at most $\nobs$.
+Suppose that it satisfies
+
+$$
+\blocksize (\blocksize^2 + 2) \le \frac{3 \nobs^2}{2 \lipconst^2}.
+$$ {#eq-bumps-block-size}
+
+Then every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ of the parameter satisfies
+
+$$
+\frac{1}{\nobs} \maxMSE{\eparam} \ge \frac{1}{384} \sqf{\frac{\lipconst \blocksize}{\nobs}}.
+$$ {#eq-bumps-lower-bound}
+
+The left side is the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse), averaged over the $\nobs$ positions.
+
+:::
+
+::: proof
+
+Let $\ncomp$ be the [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) part of $\nobs / \blocksize$.
+We divide the positions into $\ncomp$ [blocks](#def-hypercube-family) of $\blocksize$ neighboring positions,
+and put the positions that remain into the last block.
+Fewer than $\blocksize$ positions remain,
+so $\ncomp$ is at least $\nobs / (2 \blocksize)$.
+
+*The [hypercube family](#def-hypercube-family).*
+Block $\compidx$ has a bump on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $(\compidx - 1) \blocksize / \nobs$ to $\compidx \blocksize / \nobs$.
+Let $\bumpfnf{\compidx}{\predvar}$ be $\lipconst$ times the [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) from $\predvar$ to the nearer end of this interval
+if $\predvar$ is inside it,
+and $0$ otherwise.
+For a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) $\bitlist$ of $\ncomp$ zeros and ones,
+let
+
+$$
+\targetfn_{\bitlist}(\predvar) = \frac{1}{2} + \sumto{\compidx}{\ncomp} \bitlist_{\compidx} \bumpfnf{\compidx}{\predvar}.
+$$ {#eq-bumps-family}
+
+The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of $\targetfn_{\bitlist}$ is always $0$, $\lipconst$, or $-\lipconst$,
+so the function is $\lipconst$-Lipschitz.
+The values of $\targetfn_{\bitlist}$ at the positions of block $\compidx$ depend only on $\bitlist_{\compidx}$,
+so the [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of values form a [hypercube family](#def-hypercube-family).
+
+*The separation.*
+At the first $\blocksize$ positions of a block,
+the bump has the heights $\lipconst / \nobs$ times $1, 2, \ldots, \tfrac{\blocksize}{2}, \ldots, 2, 1, 0$.
+Its height is $0$ at the positions that remain in the last block.
+Each number below $\tfrac{\blocksize}{2}$ appears twice,
+so the [formula for a sum of squares](https://morrison-lab.github.io/mcs/chapters/induction.html#exr-squares-sum-faded) gives
+
+$$
+\ba
+\change^2
+&= \frac{\lipconst^2}{\nobs^2} \paren{2 \paren{1^2 + 2^2 + \cds + \sqf{\tfrac{\blocksize}{2}}} - \sqf{\tfrac{\blocksize}{2}}} \\
+&= \frac{\lipconst^2}{\nobs^2} \cd \frac{\blocksize (\blocksize^2 + 2)}{12} \\
+&\le \frac{1}{8}.
+\ea
+$$ {#eq-bumps-separation}
+
+The last step is @eq-bumps-block-size.
+Every height is at most $\change$,
+so the values of $\targetfn_{\bitlist}$ are at least $\tfrac{1}{2}$ and at most $\tfrac{1}{2} + \sqrt{\tfrac{1}{8}} \approx 0.85$.
+These values are [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+
+*The distance between neighbors.*
+For every positive number $\outvar$, [$\lnf{\outvar}$ is at most $\outvar - 1$](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent).
+So the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between a coin with probability $\tfrac{1}{2} + \bumpfn{\compidx}$ of heads and a fair coin is at most
+
+$$
+\paren{\tfrac{1}{2} + \bumpfn{\compidx}} \cd 2 \bumpfn{\compidx} - \paren{\tfrac{1}{2} - \bumpfn{\compidx}} \cd 2 \bumpfn{\compidx} = 4 \bumpfn{\compidx}^2.
+$$ {#eq-bumps-one-divergence}
+
+We add this over the positions of block $\compidx$.
+If $\bitlist_{\compidx} = 1$,
+then the divergence $\kldivf{\truepmf_{\bitlist}}{\truepmf_{\flipbit{\bitlist}{\compidx}}}$ is at most $4 \change^2$.
+By [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker),
+the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between neighbors is at most $\sqrt{2 \change^2} \le \tfrac{1}{2}$.
+
+*The sum.*
+By @thm-assouad-averages and @eq-assouad-neighbors-distance,
+the [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse) is at least $\ncomp \change^2 / 16$, so
+
+$$
+\ba
+\frac{1}{\nobs} \maxMSE{\eparam}
+&\ge \frac{\ncomp}{\nobs} \cd \frac{\change^2}{16} && \text{(add over the blocks)} \\
+&\ge \frac{\change^2}{32 \blocksize} && \text{(} \ncomp \ge \nobs / (2 \blocksize) \text{)} \\
+&= \frac{\lipconst^2 (\blocksize^2 + 2)}{384 \nobs^2} && \text{(value of } \change^2 \text{)} \\
+&\ge \frac{1}{384} \sqf{\frac{\lipconst \blocksize}{\nobs}}.
+\ea
+$$ {#eq-bumps-sum}
+
+:::

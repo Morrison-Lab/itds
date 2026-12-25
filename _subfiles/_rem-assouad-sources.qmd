@@ -1,0 +1,19 @@
+:::{#rem-assouad-sources}
+#### Sources, and other uses of the method
+
+Section 9.5 of @duchi2026information covers Assouad's method for [estimation errors](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error) of many kinds.
+Its [Theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) 9.5.2 is the source of @thm-assouad-averages,
+and its [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) (9.5.4) corresponds to @cor-assouad-neighbors.
+Its Example 9.5.4 finds a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) from the sum of all the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) $\predvar_{\iobs \compidx}^2$.
+@thm-logistic-lower-bound chooses a different separation for each [coefficient](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression),
+so every [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) has its own term in the lower bound.
+
+Section 12.1.2 of that book uses the method for an unknown [Lipschitz](#def-lipschitz-function) curve with [Gaussian](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn) [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome).
+Its Theorem 12.1.4 corresponds to the lower bound in @thm-curve-rate.
+Section 12.2.3 uses Fano's method for the largest error over the whole curve.
+
+[The simple form of the method](minimax-lower-bounds.qmd#thm-assouad) has one separation and one [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) for every block.
+@thm-assouad-averages is also useful
+when the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) depend on all the [blocks](#def-hypercube-family) together.
+
+:::

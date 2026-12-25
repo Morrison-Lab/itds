@@ -204,6 +204,10 @@ so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are 
 
 {{< include ids/_subfiles/_sol-spherical-score.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-proper-scoring-rules.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

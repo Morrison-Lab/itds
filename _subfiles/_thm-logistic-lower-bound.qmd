@@ -1,0 +1,50 @@
+:::{#thm-logistic-lower-bound}
+#### Every estimator of logistic regression coefficients has an error of at least a sum over the covariates
+
+Let $\vpredvar_1, \ldots, \vpredvar_{\nobs}$ be known [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) with $\ncomp$ entries each.
+Let $\predvar_{\iobs \compidx}$ be entry $\compidx$ of $\vpredvar_{\iobs}$.
+For each $\compidx$, at least one of the numbers $\predvar_{1 \compidx}, \ldots, \predvar_{\nobs \compidx}$ is not zero.
+The [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\Outvar_1, \ldots, \Outvar_{\nobs}$ follow the [logistic regression model](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression)
+$\Prf{\Outvar_{\iobs} = 1} = \sigmoidf{\dprod{\vcoef}{\vpredvar_{\iobs}}}$.
+
+The [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) contains every vector $\vcoef$ whose entries are at least $0$,
+and whose entry $\compidx$ is at most
+
+$$
+\change_{\compidx} = \frac{2}{\sqrt{\sumto{\iobs}{\nobs} \predvar_{\iobs \compidx}^2}},
+\quad \text{for } \compidx = 1, \ldots, \ncomp.
+$$ {#eq-logistic-separation}
+
+Then every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\eparam$ of $\vcoef$ has [worst-case mean squared error](minimax-lower-bounds.qmd#def-worst-case-mse)
+
+$$
+\maxMSE{\eparam} \ge \sumto{\compidx}{\ncomp} \frac{1}{4 \sumto{\iobs}{\nobs} \predvar_{\iobs \compidx}^2}.
+$$ {#eq-logistic-lower-bound}
+
+:::
+
+::: proof
+
+We use a [hypercube family](#def-hypercube-family) with one [coefficient](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) in each block.
+The two values of coefficient $\compidx$ are $0$ and $\change_{\compidx}$.
+If we change entry $\compidx$ of a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) $\bitlist$,
+then the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) of [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\iobs$ increase or decrease by $\change_{\compidx} \predvar_{\iobs \compidx}$.
+The outcomes are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+so their [divergences](https://morrison-lab.github.io/pds/entropy.html#def-divergence) add:
+
+$$
+\ba
+\kldivf{\truepmf_{\bitlist}}{\truepmf_{\flipbit{\bitlist}{\compidx}}}
+&\le \sumto{\iobs}{\nobs} \frac{\change_{\compidx}^2 \predvar_{\iobs \compidx}^2}{8} && \text{(divergence of each outcome)} \\
+&= \frac{1}{2}. && \text{(value of } \change_{\compidx} \text{)}
+\ea
+$$ {#eq-logistic-lower-bound-divergence}
+
+The first step is @lem-logistic-divergence.
+By [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker),
+the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between $\truepmf_{\bitlist}$ and $\truepmf_{\flipbit{\bitlist}{\compidx}}$ is at most $\sqrt{\tfrac{1}{2} \cd \tfrac{1}{2}} = \tfrac{1}{2}$.
+By @eq-assouad-neighbors-distance and @thm-assouad-averages,
+coefficient $\compidx$ adds at least $\change_{\compidx}^2 / 16$ to the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound),
+which is the term in @eq-logistic-lower-bound.
+
+:::

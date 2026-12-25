@@ -1,0 +1,10 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [section 2.1]: the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and its basic properties.
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @cover2006elements [{sections 2.3 and 2.6}]: the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), there called [relative entropy](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+- @mackay2003information [section 2.6]: the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and Gibbs' [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+- @murphy2022probabilistic [section 6.2]: the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), and the effect of exchanging its two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+  A free copy is on [the author's book page](https://probml.github.io/pml-book/book1.html).
+:::

@@ -1,0 +1,42 @@
+:::{#lem-generator-above-tangent}
+#### A divergence generator is never below its tangent lines
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- s and t are positive numbers that a generator takes, and lambda is a weight between 0 and 1 -->
+<!-- no-figure: the figure of the generator t ln t is on this page, and the next example has a figure of a tangent line -->
+
+Let $\divgen$ be a [divergence generator](f-divergences.qmd#def-divergence-generator) with a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\divgen'(r)$ at the positive number $r$.
+For every positive number $t$, the [generator](f-divergences.qmd#def-divergence-generator) at $t$ is at least the height of its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at $r$:
+
+$$
+\divgenf{t} \ge \divgenf{r} + \divgen'(r) \devof{t}{r}.
+$$ {#eq-generator-above-tangent}
+
+:::
+
+::: proof
+
+If $t = r$,
+the two sides are equal.
+Otherwise, let $\lambda$ be a number in $\paren{0, 1}$.
+The [generator](f-divergences.qmd#def-divergence-generator) is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function), so
+
+$$
+\ba
+\divgenf{r + \lambda \devof{t}{r}}
+&= \divgenf{\lambda t + (1 - \lambda) r} && \text{(collect the terms)} \\
+&\le \lambda \divgenf{t} + (1 - \lambda) \divgenf{r}. && \text{(} \divgen \text{ is convex)}
+\ea
+$$ {#eq-generator-above-tangent-segment}
+
+Subtract $\divgenf{r}$ and divide by $\lambda$:
+
+$$
+\frac{\divgenf{r + \lambda \devof{t}{r}} - \divgenf{r}}{\lambda} \le \divgenf{t} - \divgenf{r}.
+$$ {#eq-generator-above-tangent-slope}
+
+As $\lambda$ tends to zero,
+the left side tends to $\divgen'(r) \devof{t}{r}$,
+which gives @eq-generator-above-tangent.
+
+:::
