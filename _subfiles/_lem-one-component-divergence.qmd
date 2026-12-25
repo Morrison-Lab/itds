@@ -7,7 +7,8 @@ Let $\vPredvar$ have $\ncomp$ [independent](https://morrison-lab.github.io/pds/i
 where entry $\compidx$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\param_{\compidx}$, a number strictly between $0$ and $1$.
 Let $\Msg$ be the output of a [channel](channel-capacity.qmd#def-channel) $\chankernel$ with [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vPredvar$,
 and let $\truepmf$ be its [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf).
-Let $\altpmf$ be the mass function of $\Msg$ after $\param_{\compidx}$ changes to another probability $\param_{\compidx} + \change$
+Let $\altpmf$ be the mass function of $\Msg$
+after $\param_{\compidx}$ changes to another probability $\param_{\compidx} + \change$
 and the other probabilities stay the same.
 The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between the two mass functions is at most a multiple of the mean [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) change in the probability of a yes at entry $\compidx$ that the message causes:
 

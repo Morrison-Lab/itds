@@ -1,7 +1,7 @@
 :::{#sol-better-messages}
 
-No, the error for each question reaches $1 / 256$ when there are enough questions.
-Let $\nobs$ be the number of people and $\ncomp$ the number of questions.
+No, the error for each question reaches $1 / 256$
+when there are enough questions.
 We divide @eq-short-messages by $\ncomp$.
 The error for each question is at least the smaller of $\ncomp / (316 \nobs \nmsgbits)$ and $1 / 256$.
 The first number grows with $\ncomp$,
