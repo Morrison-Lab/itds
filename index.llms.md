@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 19:49:50 (PST)
+Last modified: 2026-12-24 20:13:43 (PST)
 
 ## Welcome
 
@@ -58,6 +58,7 @@ A planned topic still to come is [channel codes](channel-capacity.llms.md#def-ch
 - [Martingales and bounded differences](bounded-differences.llms.md): how likely a function of a sample, such as the entropy of the sample fractions, is to be far from its mean
 - [Differential privacy](differential-privacy.llms.md): how to publish a result without revealing much about one person, and how many more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) this needs
 - [Proper scoring rules and calibration](proper-scoring-rules.llms.md): how to score a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) that is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and what the score shows about the forecaster’s information
+- [Loss functions and generalized entropy](loss-functions-and-entropy.llms.md): how each [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has an [entropy](loss-functions-and-entropy.llms.md#def-loss-entropy) of its own, and how every [proper scoring rule](proper-scoring-rules.llms.md#def-proper-scoring-rule) comes from a convex function
 - [Feature selection](feature-selection.llms.md): choosing [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) by their [mutual information](mutual-information.llms.md#def-mutual-information) with an outcome, and why its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is too high
 
 ## University courses on these topics

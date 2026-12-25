@@ -146,6 +146,10 @@
      "title": "Proper scoring rules and calibration"
     },
     {
+     "page": "loss-functions-and-entropy",
+     "title": "Loss functions and generalized entropy"
+    },
+    {
      "page": "feature-selection",
      "title": "Feature selection"
     }
@@ -1722,6 +1726,106 @@
    "title": "The rate of a regular LDPC code",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "ids/loss-functions-and-entropy#cor-excess-loss-bregman",
+   "site": "ids",
+   "page": "loss-functions-and-entropy",
+   "div": "cor-excess-loss-bregman",
+   "kind": "cor",
+   "title": "The excess loss of a wrong forecast is a Bregman divergence",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "ids/loss-functions-and-entropy#def-bregman-divergence",
+   "site": "ids",
+   "page": "loss-functions-and-entropy",
+   "div": "def-bregman-divergence",
+   "kind": "def",
+   "title": "Bregman divergence",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "ids/loss-functions-and-entropy#def-loss-entropy",
+   "site": "ids",
+   "page": "loss-functions-and-entropy",
+   "div": "def-loss-entropy",
+   "kind": "def",
+   "title": "Entropy of a loss, generalized entropy",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "ids/loss-functions-and-entropy#def-loss-information",
+   "site": "ids",
+   "page": "loss-functions-and-entropy",
+   "div": "def-loss-information",
+   "kind": "def",
+   "title": "Information measured by a loss",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "ids/loss-functions-and-entropy#def-subgradient",
+   "site": "ids",
+   "page": "loss-functions-and-entropy",
+   "div": "def-subgradient",
+   "kind": "def",
+   "title": "Subgradient of a function of a mass function",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "ids/loss-functions-and-entropy#def-zero-one-score",
+   "site": "ids",
+   "page": "loss-functions-and-entropy",
+   "div": "def-zero-one-score",
+   "kind": "def",
+   "title": "Zero-one score",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "site": "ids",
+   "page": "loss-functions-and-entropy",
+   "div": "thm-loss-entropies",
+   "kind": "thm",
+   "title": "Three scores have simple entropies",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "ids/loss-functions-and-entropy#thm-loss-entropy-concave",
+   "site": "ids",
+   "page": "loss-functions-and-entropy",
+   "div": "thm-loss-entropy-concave",
+   "kind": "thm",
+   "title": "The entropy of a loss is concave",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "site": "ids",
+   "page": "loss-functions-and-entropy",
+   "div": "thm-loss-information-nonnegative",
+   "kind": "thm",
+   "title": "A predictor never has negative information",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "site": "ids",
+   "page": "loss-functions-and-entropy",
+   "div": "thm-proper-loss-convex",
+   "kind": "thm",
+   "title": "Every proper loss is built from a convex function",
+   "external": false,
+   "position": 7
   },
   {
    "id": "ids/lossy-compression#def-distortion-measure",
@@ -3974,6 +4078,16 @@
    "url": "https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution"
   },
   {
+   "id": "pds/joint-conditional#def-cond-pmf",
+   "site": "pds",
+   "page": "joint-conditional",
+   "div": "def-cond-pmf",
+   "kind": "def",
+   "title": "cond pmf",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf"
+  },
+  {
    "id": "pds/limit-theorems#cor-hoeffding-two-sided",
    "site": "pds",
    "page": "limit-theorems",
@@ -4652,6 +4766,16 @@
    "title": "statistic",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/sufficiency.html#def-statistic"
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-convex-on",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-convex-on",
+   "kind": "def",
+   "title": "convex on",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on"
   },
   {
    "id": "vcods/optimization-convexity#cor-log-below-tangent",
@@ -8466,6 +8590,314 @@
   [
    "ids/ldpc-codes#thm-ldpc-rate",
    "lads/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "ids/loss-functions-and-entropy#cor-excess-loss-bregman",
+   "ids/loss-functions-and-entropy#def-bregman-divergence"
+  ],
+  [
+   "ids/loss-functions-and-entropy#cor-excess-loss-bregman",
+   "ids/loss-functions-and-entropy#def-subgradient"
+  ],
+  [
+   "ids/loss-functions-and-entropy#cor-excess-loss-bregman",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/loss-functions-and-entropy#cor-excess-loss-bregman",
+   "ids/proper-scoring-rules#def-proper-scoring-rule"
+  ],
+  [
+   "ids/loss-functions-and-entropy#cor-excess-loss-bregman",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "ids/loss-functions-and-entropy#cor-excess-loss-bregman",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-bregman-divergence",
+   "ids/loss-functions-and-entropy#def-subgradient"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-bregman-divergence",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-bregman-divergence",
+   "vcods/optimization-convex-sets#def-convex-on"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-loss-entropy",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-loss-entropy",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-loss-entropy",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-loss-entropy",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-loss-entropy",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-loss-entropy",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-loss-entropy",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-loss-entropy",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-loss-information",
+   "pds/joint-conditional#def-cond-pmf"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-loss-information",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-loss-information",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-subgradient",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-zero-one-score",
+   "ids/fano-inequality#def-guess"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-zero-one-score",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-zero-one-score",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/loss-functions-and-entropy#def-zero-one-score",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "ids/fano-inequality#def-guess"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "ids/loss-functions-and-entropy#def-loss-entropy"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "ids/loss-functions-and-entropy#def-zero-one-score"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "ids/proper-scoring-rules#def-brier-score"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "ids/proper-scoring-rules#def-logarithmic-score"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "ids/proper-scoring-rules#def-strictly-proper"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "ids/proper-scoring-rules#thm-brier-excess"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "ids/proper-scoring-rules#thm-logarithmic-excess"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "mds/indicator-functions#def-predicate-indicator"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropies",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropy-concave",
+   "ids/loss-functions-and-entropy#def-loss-entropy"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropy-concave",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropy-concave",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropy-concave",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropy-concave",
+   "mds/algebra-convexity#def-lower-bound"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropy-concave",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-entropy-concave",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "ids/entropy#def-nat"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "ids/entropy#thm-conditional-entropy-average"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "ids/loss-functions-and-entropy#def-loss-entropy"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "ids/loss-functions-and-entropy#def-loss-information"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "ids/loss-functions-and-entropy#thm-loss-entropies"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "ids/mutual-information#def-mutual-information"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "ids/mutual-information#thm-mutual-information-reduction"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "ids/proper-scoring-rules#def-brier-score"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "ids/proper-scoring-rules#def-logarithmic-score"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "ids/proper-scoring-rules#thm-forecast-information"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "ids/proper-scoring-rules#thm-forecast-variance"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-loss-information-nonnegative",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "ids/loss-functions-and-entropy#def-loss-entropy"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "ids/loss-functions-and-entropy#def-subgradient"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "ids/loss-functions-and-entropy#thm-loss-entropy-concave"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "ids/proper-scoring-rules#def-probability-forecast"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "ids/proper-scoring-rules#def-proper-scoring-rule"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "mds/algebra-convexity#def-infimum"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "pds/loss-risk#def-risk"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "pds/random-variables#def-pmf"
+  ],
+  [
+   "ids/loss-functions-and-entropy#thm-proper-loss-convex",
+   "vcods/optimization-convex-sets#def-convex-on"
   ],
   [
    "ids/lossy-compression#def-distortion-measure",
