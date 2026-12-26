@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 11:20:34 (PST)
+Last modified: 2026-12-25 22:06:32 (PST)
 
 An experiment costs time and money, so we want to choose one that will tell us much. We must choose before we see the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [mutual information](mutual-information.llms.md#def-mutual-information) between the unknown quantity and the data is the amount that an experiment tells us [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation). For [linear models](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) it is half the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant). When we know little before the experiment, the most [informative](https://morrison-lab.github.io/sds/bayesian-inference.html#def-informative-prior) [design](#def-experimental-design) is a [D-optimal design](#def-d-optimal-design).
 

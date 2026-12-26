@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 11:20:34 (PST)
+Last modified: 2026-12-25 22:06:32 (PST)
 
 A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by a [parity-check matrix](error-correcting-codes.llms.md#def-linear-code). When it has few ones, each check involves only a few positions of the word.
 

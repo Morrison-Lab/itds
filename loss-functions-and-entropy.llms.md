@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 11:20:34 (PST)
+Last modified: 2026-12-25 22:06:32 (PST)
 
 The [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is the smallest [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score) that a [forecast](proper-scoring-rules.llms.md#def-probability-forecast) can have. Every other [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) has a smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) too, or an [infimum](https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum) of it. This page calls that number the [entropy of the loss](#def-loss-entropy). The drop in this [entropy](#def-loss-entropy) says how much a [predictor](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) tells us about an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). Every [proper scoring rule](proper-scoring-rules.llms.md#def-proper-scoring-rule) is built from a [convex function](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on), which is minus its entropy. The excess [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of a wrong forecast is then a [Bregman divergence](#def-bregman-divergence). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 

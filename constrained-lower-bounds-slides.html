@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 11:20:27 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 22:06:34 (PST)</p>
 </section><section class="slide level2"><p>Many studies do not see the full <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> of each person. A long questionnaire is split, so that each person gets only a few of the questions. A sensor sends a short summary to save its battery. A person gives a <a href="./differential-privacy.html#def-randomized-response">randomized response</a> in place of the true reply. In each case the investigator sees one message from each person, and the message contains a limited amount of <a href="./mutual-information.html#def-mutual-information">information</a>. This page turns the largest possible amount of information into a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> for the error of every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a>, and compares it with simple <a href="./experimental-design.html#def-experimental-design">designs</a>. With enough people and a small privacy parameter, these designs reach the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> up to a constant factor. It uses <a href="./assouad-method.html#cor-assouad-neighbors">Assouad’s method</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so information and <a href="https://morrison-lab.github.io/pds/entropy.html#def-divergence">divergences</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-message-studies" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Estimates from messages</h1>
@@ -524,7 +524,7 @@ Figure&nbsp;1: The <a href="./minimax-lower-bounds.html#def-worst-case-mse">wors
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="constrained-lower-bounds_files/figure-revealjs/short-messages-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The worst-case mean squared error, added over the questions, in a survey of 10,000 people. The dashed line is a lower bound for every rule that sends one bit from each person."><img data-src="constrained-lower-bounds_files/figure-revealjs/short-messages-1.svg" width="672"></a></p>
+<figure><p><a href="constrained-lower-bounds_files/figure-html/short-messages-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The worst-case mean squared error, added over the questions, in a survey of 10,000 people. The dashed line is a lower bound for every rule that sends one bit from each person."><img data-src="constrained-lower-bounds_files/figure-html/short-messages-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -637,7 +637,7 @@ Figure&nbsp;2: The number of people for a <a href="./testing-two-distributions.h
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="constrained-lower-bounds_files/figure-revealjs/rare-event-private-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The number of people for a test with total error at most one half. The private reports have the privacy parameter 1."><img data-src="constrained-lower-bounds_files/figure-revealjs/rare-event-private-1.svg" width="672"></a></p>
+<figure><p><a href="constrained-lower-bounds_files/figure-html/rare-event-private-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The number of people for a test with total error at most one half. The private reports have the privacy parameter 1."><img data-src="constrained-lower-bounds_files/figure-html/rare-event-private-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1331,41 +1331,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
