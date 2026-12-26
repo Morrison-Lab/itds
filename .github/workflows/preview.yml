@@ -33,19 +33,25 @@ jobs:
       # rsvg-convert, which Pandoc needs to put SVG figures in the Word files.
       apt-packages: librsvg2-bin
       setup-chrome: false
-      # PDF handouts are part of the default render below, so TinyTeX is always needed.
+      # PDF handouts are part of every preview (see below), so TinyTeX is always needed.
       tinytex: true
       # `_quarto.yml` already selects the `website` profile by default.
       render-profile: ''
-      # One bare `quarto render` of every format the project declares (html,
-      # revealjs, pdf, and docx unless skipped below), so slide decks are built
-      # in every preview. Never leave this empty: empty selects a legacy branch
-      # that renders html plus only the formats requested by `preview:*` labels.
-      formats: default
-      # Word files are left out of previews to save build time (itds#229); the
-      # publish build still renders them. Label a PR `preview:docx` to get its
-      # Word files, with tracked changes, in the preview.
-      skip-formats: docx
+      # The html pages, the slide decks and the PDFs each render in a job of
+      # their own, at the same time, and a last job merges them (gha#2907).
+      # gha requires html first.
+      parallel-formats: true
+      # Word files are left out to save build time (itds#229), since gha's
+      # `skip-docx` is on by default; the publish build still renders them.
+      # Label a PR `preview:docx` to get its Word files, with tracked changes,
+      # in the preview.
+      formats: 'html docx revealjs'
+      # The PDF handouts render one page at a time, four at once.
+      # Each takes about 1.1 GB, and the runner has 16 GB.
+      # `per-file-without-label` keeps them in every preview.
+      per-file-formats: pdf
+      per-file-jobs: 4
+      per-file-without-label: true
       timezone: America/Los_Angeles
       # Rebuild when this label is added or removed (it toggles highlighting below).
       extra-preview-labels: '["no-preview-highlights"]'
