@@ -1,6 +1,8 @@
 ::: {#rem-entropy-chain-rule-from-surprisal}
 #### The chain rule for entropy is the chain rule for surprisal on average
 
+<!-- check-results-in-remarks: allow: the display puts three cited definitions side by side, and the result is the cited theorem -->
+
 @thm-surprisal-chain-rule holds for each pair of [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $(x, y)$ with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 Each [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) in @thm-entropy-chain-rule
 is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the matching [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal),
