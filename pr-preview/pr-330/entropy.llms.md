@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 11:13:46 (PST)
+Last modified: 2026-12-27 11:23:29 (PST)
 
 This page builds on the definitions of [entropy, cross-entropy and Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#sec-entropy) in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
@@ -833,7 +833,9 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 
 > **NOTE:**
 >
-> *Remark 13* (The chain rule for entropy is the chain rule for surprisal on average). [Theorem 7](#thm-surprisal-chain-rule) holds for each pair of [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $(x, y)$ with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). Each [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) in [Theorem 10](#thm-entropy-chain-rule) is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the matching [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), by [Definition 10](#def-joint-entropy), [Remark 8](#rem-entropy-expected-surprisal) and [Definition 12](#def-conditional-entropy):
+> *Remark 13* (The chain rule for entropy is the chain rule for surprisal on average).
+>
+> [Theorem 7](#thm-surprisal-chain-rule) holds for each pair of [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $(x, y)$ with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). Each [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) in [Theorem 10](#thm-entropy-chain-rule) is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the matching [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), by [Definition 10](#def-joint-entropy), [Remark 8](#rem-entropy-expected-surprisal) and [Definition 12](#def-conditional-entropy):
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} &= {\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X, Y\right)\mathclose{}}\right]\mathclose{}} \\

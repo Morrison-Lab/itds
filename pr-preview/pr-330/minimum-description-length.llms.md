@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 11:13:46 (PST)
+Last modified: 2026-12-27 11:23:29 (PST)
 
 A model that fits the data well gives the data a short [code](source-coding.llms.md#def-code), but a model that is itself long to describe costs [bits](entropy.llms.md#def-bit) of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.
 
@@ -30,7 +30,7 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 >
 > $${\ell\mathopen{}\left(p_j\right)\mathclose{}} + {\mathbb{s}_{p_j}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}. \tag{1}$$
 >
-> The first part is the length of the codeword that names the model. The second part is the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) $\log_2 \frac{1}{p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ under the model, which is the length in bits of a [code](source-coding.llms.md#def-code) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ built from the model.
+> A [code](source-coding.llms.md#def-code) that states the model first and then the data is called a two-part code ([Wikipedia contributors 2026](#ref-wikipedia_minimum_description_length)). The first part is the length of the codeword that names the model. The second part is the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) $\log_2 \frac{1}{p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ under the model, which is the length in bits of a code for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ built from the model.
 
 > **NOTE:**
 >
@@ -163,5 +163,7 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 ## References
 
 Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
+
+Wikipedia contributors. 2026. *Minimum Description Length — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Minimum_description_length>.
 
 Back to top

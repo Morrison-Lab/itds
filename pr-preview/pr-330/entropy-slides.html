@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 11:13:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 11:23:41 (PST)</p>
 </section><section class="slide level2"><p>This page builds on the definitions of <a href="https://morrison-lab.github.io/pds/entropy.html#sec-entropy">entropy, cross-entropy and Kullback–Leibler divergence</a> in <em><a href="https://morrison-lab.github.io/pds/">Probability for Data Science</a></em>.</p>
 </section><section id="sec-surprisal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Surprisal</h2>
@@ -467,7 +467,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/entropy.html#def-surp
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="entropy_files/figure-html/surprisal-one-unit-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Surprisal of a value for three bases, with a dot where each curve reaches 1."><img data-src="entropy_files/figure-html/surprisal-one-unit-1.svg" alt="Line chart of surprisal against probability for logarithms with base 2, 6 and 10. Each curve falls steeply near probability 0 and reaches 0 at probability 1. The base 2 curve is the highest and the base 10 curve is the lowest. A dashed horizontal line at surprisal 1 meets the curves at probabilities one half, one sixth and one tenth." width="672"></a></p>
+<figure><p><a href="entropy_files/figure-revealjs/surprisal-one-unit-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Surprisal of a value for three bases, with a dot where each curve reaches 1."><img data-src="entropy_files/figure-revealjs/surprisal-one-unit-1.svg" alt="Line chart of surprisal against probability for logarithms with base 2, 6 and 10. Each curve falls steeply near probability 0 and reaches 0 at probability 1. The base 2 curve is the highest and the base 10 curve is the lowest. A dashed horizontal line at surprisal 1 meets the curves at probabilities one half, one sixth and one tenth." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1023,7 +1023,9 @@ k
 <p>The first line is <a href="#/def-joint-entropy" class="quarto-xref">Definition&nbsp;10</a>, and the last line is <a href="#/rem-entropy-expected-surprisal" class="quarto-xref">Remark&nbsp;8</a> and <a href="#/def-conditional-entropy" class="quarto-xref">Definition&nbsp;12</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-entropy-chain-rule-from-surprisal" class="proof remark">
-<p><span class="proof-title"><em>Remark 13</em> (The chain rule for entropy is the chain rule for surprisal on average). </span><a href="#/thm-surprisal-chain-rule" class="quarto-xref">Theorem&nbsp;7</a> holds for each pair of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">values</a> <span class="math inline">\((x, y)\)</span> with positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>. Each <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> in <a href="#/thm-entropy-chain-rule" class="quarto-xref">Theorem&nbsp;10</a> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of the matching <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a>, by <a href="#/def-joint-entropy" class="quarto-xref">Definition&nbsp;10</a>, <a href="#/rem-entropy-expected-surprisal" class="quarto-xref">Remark&nbsp;8</a> and <a href="#/def-conditional-entropy" class="quarto-xref">Definition&nbsp;12</a>:</p>
+<p><span class="proof-title"><em>Remark 13</em> (The chain rule for entropy is the chain rule for surprisal on average). </span></p>
+<!-- check-results-in-remarks: allow: the display puts three cited definitions side by side, and the result is the cited theorem -->
+<p><a href="#/thm-surprisal-chain-rule" class="quarto-xref">Theorem&nbsp;7</a> holds for each pair of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">values</a> <span class="math inline">\((x, y)\)</span> with positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>. Each <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> in <a href="#/thm-entropy-chain-rule" class="quarto-xref">Theorem&nbsp;10</a> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of the matching <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a>, by <a href="#/def-joint-entropy" class="quarto-xref">Definition&nbsp;10</a>, <a href="#/rem-entropy-expected-surprisal" class="quarto-xref">Remark&nbsp;8</a> and <a href="#/def-conditional-entropy" class="quarto-xref">Definition&nbsp;12</a>:</p>
 <p><span id="eq-entropy-chain-rule-from-surprisal"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} &amp;= {\mathbb{E}_{X, Y}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X, Y\right)\mathclose{}}\right]\mathclose{}} \\
@@ -1787,6 +1789,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
