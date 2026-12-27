@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 22:06:32 (PST)
+Last modified: 2026-12-27 10:59:44 (PST)
 
 A model that fits the data well gives the data a short [code](source-coding.llms.md#def-code), but a model that is itself long to describe costs [bits](entropy.llms.md#def-bit) of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.
 
