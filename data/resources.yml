@@ -197,3 +197,22 @@ resources:
       bounded-differences:
         covers: >-
           a survey of the uses of [bounded differences](bounded-differences.qmd#def-bounded-differences).
+
+  - cite: rainforth2024modern
+    free:
+      url: https://arxiv.org/abs/2302.14545
+      text: arXiv
+    pages:
+      experimental-design:
+        locator: section 2
+        covers: >-
+          the [expected information gain](experimental-design.qmd#def-expected-information-gain) of a [design](experimental-design.qmd#def-experimental-design), and designs that adapt after each measurement.
+
+  - cite: huan2024optimal
+    free:
+      url: https://arxiv.org/abs/2407.16212
+      text: arXiv
+    pages:
+      experimental-design:
+        covers: >-
+          a long survey of criteria for a [design](experimental-design.qmd#def-experimental-design), and of ways to compute and optimize them.
