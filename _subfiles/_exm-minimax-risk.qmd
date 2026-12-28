@@ -11,6 +11,64 @@ $$ {#eq-exm-minimax-risk}
 
 With $16$ flips this [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) is $0.01$,
 the height of the dashed line in @fig-worst-case-mse.
+@fig-minimax-risk compares the two estimators for other numbers of flips.
+
+::: {#fig-minimax-risk}
+
+```{r}
+#| label: minimax-risk
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: >-
+#|   Two falling curves of worst-case mean squared error against the number of
+#|   flips, from 1 to 100, on a logarithmic vertical axis. The dashed curve for
+#|   the fraction of heads starts at 0.25 and ends at 0.0025. The solid curve
+#|   for the second estimator starts at 0.0625, stays lower, and ends at about
+#|   0.002. The curves come closer together as the number of flips grows.
+# worst-case errors of two estimators of a coin's probability of heads
+n_flips <- 1:100
+fraction_error <- 1 / (4 * n_flips)
+second_error <- 1 / (4 * (sqrt(n_flips) + 1)^2)
+old_par <- par(mar = c(4, 5.5, 2.5, 1), las = 1)
+plot(
+  x = n_flips,
+  y = fraction_error,
+  type = "l",
+  log = "y",
+  lwd = 2,
+  lty = 2,
+  col = "#D55E00",
+  ylim = c(0.0015, 0.3),
+  yaxt = "n",
+  xlab = "Number of flips",
+  ylab = ""
+)
+lines(x = n_flips, y = second_error, lwd = 2, col = "#0072B2")
+error_ticks <- c(0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2)
+axis(side = 2, at = error_ticks, labels = error_ticks)
+title(ylab = "Worst-case mean squared error", line = 4)
+points(x = 16, y = second_error[16], pch = 19, col = "#0072B2")
+legend(
+  x = "top",
+  inset = c(0, -0.16),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  lwd = 2,
+  lty = c(2, 1),
+  col = c("#D55E00", "#0072B2"),
+  legend = c("fraction of heads", "second estimator")
+)
+par(old_par)
+```
+
+The [worst-case mean squared error](#def-worst-case-mse) of the two [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) in @exm-worst-case-mse.
+Each curve is an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [minimax risk](#def-minimax-risk).
+The dot marks $16$ flips.
+:::
+
 A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is harder to find,
 because it must hold for every estimator.
 The rest of this page proves lower bounds.

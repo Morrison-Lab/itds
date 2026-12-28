@@ -30,4 +30,72 @@ $$
 \end{aligned}
 $$ {#eq-surprisal-coins-2}
 
+@fig-surprisal-coins draws the case of three tosses, with one binary digit for each toss.
+
+::: {#fig-surprisal-coins}
+
+```{r}
+#| label: surprisal-coins
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: >-
+#|   A tree that grows from left to right. The start splits into two branches,
+#|   each branch splits in two again, and each of the four new branches splits
+#|   in two once more. The eight ends are labeled with the binary numbers from
+#|   000 to 111. Each upper branch is a head, labeled 0, and each lower branch
+#|   is a tail, labeled 1.
+# every sequence of three tosses, as a path through a tree
+n_tosses <- 3
+node_height <- function(depth, index) {
+  (index + 0.5) * 2^(n_tosses - depth)
+}
+old_par <- par(mar = c(3, 0.5, 0.5, 0.5))
+plot(
+  x = NULL,
+  xlim = c(0, n_tosses + 0.4),
+  ylim = c(2^n_tosses, 0),
+  axes = FALSE,
+  ann = FALSE
+)
+for (depth in seq_len(n_tosses)) {
+  index <- seq_len(2^depth) - 1
+  parent_height <- node_height(depth - 1, index %/% 2)
+  child_height <- node_height(depth, index)
+  segments(
+    x0 = depth - 1,
+    y0 = parent_height,
+    x1 = depth,
+    y1 = child_height,
+    lwd = 2,
+    col = ifelse(index %% 2 == 0, yes = "#0072B2", no = "#D55E00")
+  )
+  text(
+    x = depth - 0.5,
+    y = (parent_height + child_height) / 2,
+    labels = index %% 2,
+    pos = ifelse(index %% 2 == 0, yes = 3, no = 1)
+  )
+}
+digits <- sapply(
+  X = 2^((n_tosses:1) - 1),
+  FUN = function(place) index %/% place %% 2
+)
+codes <- apply(X = digits, MARGIN = 1, FUN = paste0, collapse = "")
+text(x = n_tosses, y = child_height, labels = codes, pos = 4)
+axis(
+  side = 1,
+  at = seq_len(n_tosses) - 0.5,
+  labels = paste("toss", seq_len(n_tosses)),
+  tick = FALSE
+)
+par(old_par)
+```
+
+The eight equally likely results of three tosses of a fair coin.
+A head adds the digit $0$ and a tail adds the digit $1$,
+so three digits name each result.
+:::
+
 :::

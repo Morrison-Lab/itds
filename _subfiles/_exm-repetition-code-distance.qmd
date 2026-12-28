@@ -12,4 +12,81 @@ and the
 [channel capacity page](channel-capacity.qmd#exm-repetition-code)
 finds its error [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) on a noisy channel.
 
+@fig-repetition-code-distance puts the eight received words at the corners of a cube,
+where each edge changes one digit.
+
+::: {#fig-repetition-code-distance}
+
+```{r}
+#| label: repetition-code-distance
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4.2
+#| fig-alt: >-
+#|   A cube with the eight three-digit binary words at its corners. The corner
+#|   000 and the three corners one edge away from it, 100, 010 and 001, are
+#|   blue circles. The corner 111 and the three corners one edge away from it,
+#|   011, 101 and 110, are orange squares. The corners 000 and 111 are larger
+#|   than the others.
+# the eight received words as corners of a cube
+corners <- expand.grid(first = 0:1, second = 0:1, third = 0:1)
+corners$x <- corners$first + 0.45 * corners$second
+corners$y <- corners$third + 0.35 * corners$second
+corners$n_ones <- corners$first + corners$second + corners$third
+corners$word <- paste0(corners$first, corners$second, corners$third)
+pairs <- expand.grid(from = 1:8, to = 1:8)
+n_changes <- abs(corners$first[pairs$from] - corners$first[pairs$to]) +
+  abs(corners$second[pairs$from] - corners$second[pairs$to]) +
+  abs(corners$third[pairs$from] - corners$third[pairs$to])
+edges <- pairs[pairs$from < pairs$to & n_changes == 1, ]
+near_ones <- corners$n_ones >= 2
+is_codeword <- corners$n_ones %in% c(0, 3)
+old_par <- par(mar = c(0.5, 0.5, 2.5, 0.5))
+plot(
+  x = NULL,
+  xlim = c(-0.3, 1.75),
+  ylim = c(-0.15, 1.5),
+  asp = 1,
+  axes = FALSE,
+  ann = FALSE
+)
+segments(
+  x0 = corners$x[edges$from],
+  y0 = corners$y[edges$from],
+  x1 = corners$x[edges$to],
+  y1 = corners$y[edges$to],
+  col = "gray60"
+)
+points(
+  x = corners$x,
+  y = corners$y,
+  pch = ifelse(near_ones, yes = 15, no = 19),
+  cex = ifelse(is_codeword, yes = 3, no = 1.6),
+  col = ifelse(near_ones, yes = "#D55E00", no = "#0072B2")
+)
+text(
+  x = corners$x,
+  y = corners$y,
+  labels = corners$word,
+  pos = ifelse(corners$first == 1, yes = 4, no = 2),
+  offset = 0.9
+)
+legend(
+  x = "top",
+  inset = c(0, -0.14),
+  xpd = TRUE,
+  horiz = TRUE,
+  bty = "n",
+  pch = c(19, 15),
+  col = c("#0072B2", "#D55E00"),
+  legend = c("decodes to 000", "decodes to 111")
+)
+par(old_par)
+```
+
+The eight words that can arrive when the [repetition code](channel-capacity.qmd#exm-repetition-code) sends $000$ or $111$, the two large markers.
+Every word is one edge or less from exactly one of the two [codewords](#def-block-code).
+:::
+
 :::
