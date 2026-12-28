@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:44:24 (PST)
+Last modified: 2026-12-28 07:59:57 (PST)
 
 The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the entropy of a pair of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable). The same [argument](https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument) extends to longer lists of variables and to [mutual information](mutual-information.llms.md#def-mutual-information).
 
@@ -317,7 +317,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > **Example 7 (A later copy adds nothing once the middle one is known)**  
 >
-> In the chain $X_1 \to X_2 \to X_3$ of [Example 6](#exm-markov-chain-noisy-copies), suppose that $X_2 = 1$. Then $X_1$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$, whether $X_3$ is $0$ or $1$. The same holds for $X_2 = 0$ with the two values exchanged. So the [conditional entropy](entropy.llms.md#def-conditional-entropy) of $X_1$ is about $0.722$ [bits](entropy.llms.md#def-bit) with or without $X_3$, and
+> In the chain $X_1 \to X_2 \to X_3$ of [Example 6](#exm-markov-chain-noisy-copies), suppose that $X_2 = 1$. Then $X_1$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$, whether $X_3$ is $0$ or $1$. The same holds for $X_2 = 0$ with the two values exchanged. So the [conditional entropy](entropy.llms.md#def-conditional-entropy) of $X_1$ is about $0.722$ [bits](entropy.llms.md#def-bit) with or without $X_3$. The [conditional mutual information](#def-conditional-mutual-information) is
 >
 > $$\begin{aligned}
 > {\mathbb{I}\mathopen{}\left(X_3 ; X_1 \mid X_2\right)\mathclose{}}
