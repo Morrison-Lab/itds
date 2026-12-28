@@ -1,0 +1,24 @@
+::: {#exm-mutual-information-symmetric-parity}
+#### A number and its parity tell equally much about each other
+
+<!-- no-figure: the example is three whole numbers -->
+
+Let $\Rvar$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on $\set{1, 2, 3, 4}$,
+and let $\fnRvar$ be $1$ if $\Rvar$ is odd and $0$ if it is even.
+Their [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are $2$ [bits](entropy.qmd#def-bit) and $1$ bit.
+The number fixes its parity,
+so the [joint entropy](entropy.qmd#def-joint-entropy) is the $2$ bits of $\Rvar$ alone.
+The [mutual information](#def-mutual-information) is $1$ bit in either order:
+
+$$
+\begin{aligned}
+\mutinfof{\Rvar}{\fnRvar} &= 2 + 1 - 2, \\
+\mutinfof{\fnRvar}{\Rvar} &= 1 + 2 - 2.
+\end{aligned}
+$$ {#eq-exm-mutual-information-symmetric-parity}
+
+The number settles the parity,
+and the parity leaves two numbers possible.
+The two still tell the same amount, $1$ bit, about each other.
+
+:::

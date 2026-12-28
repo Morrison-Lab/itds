@@ -1,0 +1,39 @@
+::: {#exm-evidence-lower-bound-two-coins}
+#### Two coins and one toss
+
+<!-- check-literal-math-letters: ignore-file: the letters are those of the definition -->
+
+<!-- no-figure: the example is one number and its bound -->
+
+One of two coins is chosen, each with [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$, and tossed once.
+One coin is fair and the other has heads on both sides.
+The toss lands heads.
+This result is the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $x$,
+and the coin is the unobserved variable $z$.
+Their [joint probabilities](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) are
+
+$$
+\begin{aligned}
+\pf{x, \text{fair}} &= \tfrac{1}{2} \cdot \tfrac{1}{2}, \\
+\pf{x, \text{two-headed}} &= \tfrac{1}{2} \cdot 1.
+\end{aligned}
+$$ {#eq-exm-evidence-lower-bound-two-coins}
+
+Let $q$ give each coin probability $1/2$.
+With [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), the [ELBO](#def-evidence-lower-bound) of $q$ is
+
+$$
+\begin{aligned}
+\mathrm{ELBO}(q)
+&= \tfrac{1}{2} \paren{\ln \tfrac{1}{4} - \ln \tfrac{1}{2}} && \text{(fair)} \\
+&\quad + \tfrac{1}{2} \paren{\ln \tfrac{1}{2} - \ln \tfrac{1}{2}} && \text{(other)} \\
+&= \tfrac{1}{2} \ln \tfrac{1}{2} && \text{(combine)} \\
+&\approx -0.347. && \text{(evaluate)}
+\end{aligned}
+$$ {#eq-exm-evidence-lower-bound-two-coins-2}
+
+The [evidence](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood) $\pf{x}$ is the sum of the two joint probabilities, $3/4$.
+Its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is about $-0.288$,
+and the ELBO is below it.
+
+:::

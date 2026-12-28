@@ -1,0 +1,26 @@
+::: {#exm-brier-decomposition-constant-forecast}
+#### The same forecast every day, scored by squared errors
+
+<!-- no-figure: the example adds three numbers -->
+
+For the [forecast](#def-probability-forecast) of @exm-logarithmic-decomposition-constant-forecast,
+the [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of the weather gives [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$ to rain and to a dry day,
+and its [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [Brier score](#def-brier-score) is $2 \cdot \paren{1/2}^2 = 1/2$.
+The [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in @eq-brier-decomposition are $0$,
+because the forecast never changes.
+So
+
+$$
+\begin{aligned}
+\E{\brierscoref{\Forecast}{\Outvar}}
+&= \tfrac{1}{2} - 0 && \text{(two terms)} \\
+&\quad + \paren{\tfrac{1}{2} - \tfrac{3}{4}}^2 && \text{(rain)} \\
+&\quad + \paren{\tfrac{1}{2} - \tfrac{1}{4}}^2 && \text{(dry)} \\
+&= \tfrac{1}{2} + \tfrac{1}{8} && \text{(square)} \\
+&= \tfrac{5}{8}. && \text{(add)}
+\end{aligned}
+$$ {#eq-exm-brier-decomposition-constant-forecast}
+
+The [calibration error](#def-calibration-error) is $1/8$.
+
+:::

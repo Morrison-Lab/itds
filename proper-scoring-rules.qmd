@@ -138,7 +138,15 @@ so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are 
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-logarithmic-decomposition-constant-forecast.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-brier-decomposition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-brier-decomposition-constant-forecast.qmd >}}
 
 {{< slidebreak >}}
 

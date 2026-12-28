@@ -75,6 +75,10 @@ and to [mutual information](mutual-information.qmd#def-mutual-information).
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-markov-chain-conditional-mutual-information.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-data-processing-inequality.qmd >}}
 
 {{< slidebreak >}}

@@ -28,7 +28,15 @@ It also tells us which questions are worth asking.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-mutual-information-two-tosses.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-mutual-information-symmetric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-mutual-information-symmetric-parity.qmd >}}
 
 {{< slidebreak >}}
 
@@ -36,11 +44,23 @@ It also tells us which questions are worth asking.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-mutual-information-reduction-two-tosses.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-mutual-information-joint-minus-conditionals.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-mutual-information-joint-minus-conditionals-two-tosses.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-entropy-sum-decomposition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-entropy-sum-decomposition-two-tosses.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,0 +1,19 @@
+::: {#exm-reed-solomon-code-three-values}
+#### Codewords as values of a line and of a constant
+
+<!-- check-literal-math-letters: ignore-file: the letters are those of the definition -->
+
+<!-- no-figure: the example is two short lists -->
+
+Take $\ffield{3}$, the [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) modulo 3, with $n = 3$ and the positions $0$, $1$, and $2$.
+
+- **Two symbols, $k = 2$.**
+  The message $(1, 1)$ gives the line $f(t) = 1 + t$.
+  Its values are $1$, $2$, and $3 \equiv 0$,
+  so the [codeword](#def-block-code) is $(1, 2, 0)$.
+- **One symbol, $k = 1$.**
+  The message $(2)$ gives the constant $f(t) = 2$.
+  Its codeword is $(2, 2, 2)$.
+  With one symbol, the [Reed--Solomon code](#def-reed-solomon-code) repeats the message.
+
+:::

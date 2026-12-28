@@ -1,0 +1,20 @@
+::: {#exm-mutual-information-reduction-two-tosses}
+#### Two reductions of the same size
+
+<!-- no-figure: the example is two differences -->
+
+For the coin tosses of @exm-mutual-information-two-tosses,
+the [conditional entropies](entropy.qmd#def-conditional-entropy) are $\entropyf{\fnRvar \given \Rvar} = 0.5$ [bits](entropy.qmd#def-bit) [by the definition](entropy.qmd#exm-conditional-entropy-two-tosses)
+and $\entropyf{\Rvar \given \fnRvar} \approx 0.689$ bits [by averaging](entropy.qmd#exm-entropy-chain-rule-reversed-two-tosses).
+Both reductions in [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are the [mutual information](#def-mutual-information):
+
+$$
+\begin{aligned}
+\entropyf{\fnRvar} - \entropyf{\fnRvar \given \Rvar} &\approx 0.811 - 0.5, \\
+\entropyf{\Rvar} - \entropyf{\Rvar \given \fnRvar} &\approx 1 - 0.689.
+\end{aligned}
+$$ {#eq-exm-mutual-information-reduction-two-tosses}
+
+Each difference is $0.311$ bits.
+
+:::

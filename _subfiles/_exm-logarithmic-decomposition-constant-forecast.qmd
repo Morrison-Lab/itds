@@ -1,0 +1,30 @@
+::: {#exm-logarithmic-decomposition-constant-forecast}
+#### The same forecast every day, scored by the logarithm
+
+<!-- no-figure: the example adds three numbers -->
+
+Rain falls on half of the days,
+and a [forecast](#def-probability-forecast) says every day that rain has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $3/4$.
+The forecast never changes,
+so its [mutual information](mutual-information.qmd#def-mutual-information) with the weather is $0$.
+On the days with this forecast, rain has probability $1/2$.
+In [nats](entropy.qmd#def-nat), the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [logarithmic score](#def-logarithmic-score) is
+
+$$
+\begin{aligned}
+\E{\Surprisalunderf{\Forecast}{\Outvar}}
+&= \ln 2 - 0 && \text{(entropy)} \\
+&\quad + \tfrac{1}{2} \ln \tfrac{1/2}{3/4} && \text{(rain)} \\
+&\quad + \tfrac{1}{2} \ln \tfrac{1/2}{1/4} && \text{(dry)} \\
+&\approx 0.693 + 0.144 && \text{(evaluate)} \\
+&= 0.837. && \text{(add)}
+\end{aligned}
+$$ {#eq-exm-logarithmic-decomposition-constant-forecast}
+
+The last term, $0.144$, is the [calibration error](#def-calibration-error).
+The definition gives the same number.
+The forecast [scores](#def-logarithmic-score) $-\ln \tfrac{3}{4}$ on a rainy day.
+It scores $-\ln \tfrac{1}{4}$ on a dry day.
+The [average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of these two numbers is also $0.837$.
+
+:::

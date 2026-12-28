@@ -59,6 +59,10 @@ so divergences are in [nats](entropy.qmd#def-nat).
 
 {{< include ids/_subfiles/_cor-assouad-neighbors.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-assouad-neighbors.qmd >}}
+
 # Groups of different sizes {#sec-unequal-groups}
 
 <!-- No slidebreak here: the heading shares its slide with the cor-unequal-groups div. -->
@@ -74,6 +78,10 @@ so divergences are in [nats](entropy.qmd#def-nat).
 <!-- No slidebreak here: the heading shares its slide with the lem-logistic-divergence div. -->
 
 {{< include ids/_subfiles/_lem-logistic-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-logistic-divergence.qmd >}}
 
 {{< slidebreak >}}
 

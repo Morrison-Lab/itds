@@ -87,6 +87,10 @@ lead to central results of computational complexity.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-reed-solomon-code-three-values.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-reed-solomon-distance.qmd >}}
 
 {{< slidebreak >}}
@@ -103,6 +107,10 @@ library covers the complexity classes these results are about.
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_def-hadamard-code.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-hadamard-code-one-message.qmd >}}
 
 {{< slidebreak >}}
 
