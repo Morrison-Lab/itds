@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:29:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 23:42:59 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./concentration-inequalities.html">concentration inequalities</a> for a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> use the <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independence</a> of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>. Two extensions use the same method. The first replaces the <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> terms of a sum by terms that can depend on the past. The second replaces the sum by any function that changes little when one observation changes. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">sample fractions</a> is one of these <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">functions</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so entropies are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-martingales" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Martingales</h1>
@@ -397,7 +397,7 @@ Figure&nbsp;1: Winnings in three simulated games of <span class="math inline">\(
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="bounded-differences_files/figure-revealjs/martingale-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Winnings in three simulated games of 20 flips of a fair coin. The first stake is 1. Each later stake is 1 after a lost flip and \tfrac{1}{2} after a won flip."><img data-src="bounded-differences_files/figure-revealjs/martingale-1.svg" width="672"></a></p>
+<figure><p><a href="bounded-differences_files/figure-html/martingale-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Winnings in three simulated games of 20 flips of a fair coin. The first stake is 1. Each later stake is 1 after a lost flip and \tfrac{1}{2} after a won flip."><img data-src="bounded-differences_files/figure-html/martingale-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -486,7 +486,7 @@ Figure&nbsp;2: Winnings in <span class="math inline">\(30\)</span> simulated gam
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="bounded-differences_files/figure-revealjs/azuma-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Winnings in 30 simulated games of 100 flips of a fair coin. The stake is 1 after a lost flip and \tfrac{1}{2} after a won flip. The dashed curves are \pm \sqrt{2 i{\ln\mathopen{}\left(40\right)\mathclose{}}} after i flips. At each i, the probability that the winnings are outside the curves is at most 0.05."><img data-src="bounded-differences_files/figure-revealjs/azuma-1.svg" width="672"></a></p>
+<figure><p><a href="bounded-differences_files/figure-html/azuma-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Winnings in 30 simulated games of 100 flips of a fair coin. The stake is 1 after a lost flip and \tfrac{1}{2} after a won flip. The dashed curves are \pm \sqrt{2 i{\ln\mathopen{}\left(40\right)\mathclose{}}} after i flips. At each i, the probability that the winnings are outside the curves is at most 0.05."><img data-src="bounded-differences_files/figure-html/azuma-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1243,41 +1243,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

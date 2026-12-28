@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:29:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 23:42:59 (PST)</p>
 </section><section class="slide level2"><p><a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">Data</a> often reach us with errors. A <a href="https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test">diagnostic test</a> gives some wrong results, people misremember, and a survey has missing replies. The <a href="./chain-rules.html#thm-data-processing-inequality">data processing inequality</a> says that such errors never add <a href="./mutual-information.html#def-mutual-information">information</a>. It does not say how much information is lost. A <em>strong data processing inequality</em> does: a noisy <a href="./channel-capacity.html#def-channel">channel</a> multiplies the <a href="https://morrison-lab.github.io/pds/entropy.html#def-divergence">divergence</a> between two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> by at most a number that is often less than one. This page finds such a number for every channel, and turns it into a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> for the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> size. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so divergences are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-distances-after-channel" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Distances after a channel</h1>
@@ -483,7 +483,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/entropy.html#def-
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="strong-data-processing_files/figure-revealjs/channels-in-sequence-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The distance between the distributions of the last word for the two possible first words, when each person says the wrong word with probability 0.1."><img data-src="strong-data-processing_files/figure-revealjs/channels-in-sequence-1.svg" width="672"></a></p>
+<figure><p><a href="strong-data-processing_files/figure-html/channels-in-sequence-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The distance between the distributions of the last word for the two possible first words, when each person says the wrong word with probability 0.1."><img data-src="strong-data-processing_files/figure-html/channels-in-sequence-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -546,7 +546,7 @@ Figure&nbsp;2: The <a href="#/def-excess-divergence">excess</a> of each coin ove
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="strong-data-processing_files/figure-revealjs/excess-divergence-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The excess of each coin over a multiple of the other."><img data-src="strong-data-processing_files/figure-revealjs/excess-divergence-1.svg" width="672"></a></p>
+<figure><p><a href="strong-data-processing_files/figure-html/excess-divergence-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The excess of each coin over a multiple of the other."><img data-src="strong-data-processing_files/figure-html/excess-divergence-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -660,7 +660,7 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/pds/entropy.html#def-
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="strong-data-processing_files/figure-revealjs/kl-contraction-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The divergence between the results of the diagnostic test in two cities, divided by the divergence between the diseases. One city has a disease proportion of 30%, and the diagnostic test has sensitivity 0.9 and specificity 0.8."><img data-src="strong-data-processing_files/figure-revealjs/kl-contraction-1.svg" width="672"></a></p>
+<figure><p><a href="strong-data-processing_files/figure-html/kl-contraction-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The divergence between the results of the diagnostic test in two cities, divided by the divergence between the diseases. One city has a disease proportion of 30%, and the diagnostic test has sensitivity 0.9 and specificity 0.8."><img data-src="strong-data-processing_files/figure-html/kl-contraction-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1473,41 +1473,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

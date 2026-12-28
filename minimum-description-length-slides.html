@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:29:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 23:42:59 (PST)</p>
 </section><section class="slide level2"><p>A model that fits the data well gives the data a short <a href="./source-coding.html#def-code">code</a>, but a model that is itself long to describe costs <a href="./entropy.html#def-bit">bits</a> of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.</p>
 </section><section id="sec-description-length" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Description length</h2>
@@ -398,7 +398,7 @@ Figure&nbsp;1: <a href="#/def-two-part-description-length">Two-part description 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="minimum-description-length_files/figure-revealjs/two-part-description-length-bars-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Two-part description lengths of 70 heads in 100 flips, for nine models."><img data-src="minimum-description-length_files/figure-revealjs/two-part-description-length-bars-1.svg" alt="Stacked bar chart of description length in bits for nine models of a coin, with probability of heads from 0.1 to 0.9. The part that names the model is the same thin slice, about 3 bits, at the bottom of every bar. The part for the data falls from about 237 bits at 0.1 to about 88 bits at 0.7, then rises to about 110 bits at 0.9." width="672"></a></p>
+<figure><p><a href="minimum-description-length_files/figure-html/two-part-description-length-bars-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Two-part description lengths of 70 heads in 100 flips, for nine models."><img data-src="minimum-description-length_files/figure-html/two-part-description-length-bars-1.svg" alt="Stacked bar chart of description length in bits for nine models of a coin, with probability of heads from 0.1 to 0.9. The part that names the model is the same thin slice, about 3 bits, at the bottom of every bar. The part for the data falls from about 237 bits at 0.1 to about 88 bits at 0.7, then rises to about 110 bits at 0.9." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1106,41 +1106,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
