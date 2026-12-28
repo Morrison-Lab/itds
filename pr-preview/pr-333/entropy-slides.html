@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 00:17:11 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 00:29:39 (PST)</p>
 </section><section class="slide level2"><p>This page builds on the definitions of <a href="https://morrison-lab.github.io/pds/entropy.html#sec-entropy">entropy, cross-entropy and Kullback–Leibler divergence</a> in <em><a href="https://morrison-lab.github.io/pds/">Probability for Data Science</a></em>.</p>
 </section><section id="sec-surprisal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Surprisal</h2>
@@ -415,7 +415,7 @@
 {\mathbb{s}\mathopen{}\left(1\right)\mathclose{}} &amp;= \log_2 10.
 \end{aligned}
 \tag{5}\]</span></span></p>
-<p>The first is <span class="math inline">\(1\)</span> and the second is about <span class="math inline">\(3.32\)</span>. The one is five times as rare as the six, and its surprisal is larger by <span class="math inline">\(\log_2 5 \approx 2.32\)</span>.</p>
+<p>The first is <span class="math inline">\(1\)</span>. The second is about <span class="math inline">\(3.32\)</span>. The one is five times as rare as the six, and its surprisal is larger by <span class="math inline">\(\log_2 5 \approx 2.32\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="prp-surprisal-one-unit" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 1 (Surprisal is 1 exactly when the probability is one over the base)</strong></span> &nbsp;</p>
@@ -863,10 +863,10 @@ k
 <p>The expectation <span class="math inline">\({\mathbb{E}\mathopen{}\left[\mathbb{P}(X)\right]\mathclose{}}\)</span> and the <a href="#/def-collision-probability">collision probability</a> <span class="math inline">\(\mathbb{P}(X = X')\)</span> both equal <span class="math inline">\(\sum_x \mathbb{P}(X=x)^2\)</span>, so they are equal.</p>
 </div>
 </section><section class="slide level2"><div id="exm-expected-probability-collision" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (Two tosses of a loaded coin)</strong></span> A coin lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(3/4\)</span>. Let <span class="math inline">\(X\)</span> be the result of one toss. The probability of the side that lands up is <span class="math inline">\(3/4\)</span> when that side is heads and <span class="math inline">\(1/4\)</span> when it is tails, so its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> is</p>
+<p><span class="theorem-title"><strong>Example 15 (Two tosses of a loaded coin)</strong></span> A coin lands heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(3/4\)</span>. Let <span class="math inline">\(X\)</span> be the result of one toss. The value of <span class="math inline">\({\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\)</span> is <span class="math inline">\(3/4\)</span> for heads and <span class="math inline">\(1/4\)</span> for tails, so its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> is</p>
 <p><span id="eq-exm-expected-probability-collision"><span class="math display">\[
 \begin{aligned}
-{\mathbb{E}\mathopen{}\left[\mathbb{P}(X)\right]\mathclose{}}
+{\mathbb{E}\mathopen{}\left[{\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}
 &amp;= \tfrac{3}{4} \cdot \tfrac{3}{4} + \tfrac{1}{4} \cdot \tfrac{1}{4} \\
 &amp;= \tfrac{5}{8}.
 \end{aligned}

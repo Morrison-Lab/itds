@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 00:17:01 (PST)
+Last modified: 2026-12-28 00:29:28 (PST)
 
 This page builds on the definitions of [entropy, cross-entropy and Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#sec-entropy) in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
@@ -116,7 +116,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > \end{aligned}
 > \tag{5}$$
 >
-> The first is $1$ and the second is about $3.32$. The one is five times as rare as the six, and its surprisal is larger by $\log_2 5 \approx 2.32$.
+> The first is $1$. The second is about $3.32$. The one is five times as rare as the six, and its surprisal is larger by $\log_2 5 \approx 2.32$.
 
 > **NOTE:**
 >
@@ -614,10 +614,10 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 
 > **NOTE:**
 >
-> **Example 15 (Two tosses of a loaded coin)** A coin lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $3/4$. Let $X$ be the result of one toss. The probability of the side that lands up is $3/4$ when that side is heads and $1/4$ when it is tails, so its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is
+> **Example 15 (Two tosses of a loaded coin)** A coin lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $3/4$. Let $X$ be the result of one toss. The value of ${\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}$ is $3/4$ for heads and $1/4$ for tails, so its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\mathbb{P}(X)\right]\mathclose{}}
+> {\mathbb{E}\mathopen{}\left[{\mathbb{P}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}
 > &= \tfrac{3}{4} \cdot \tfrac{3}{4} + \tfrac{1}{4} \cdot \tfrac{1}{4} \\
 > &= \tfrac{5}{8}.
 > \end{aligned}
