@@ -1,0 +1,28 @@
+:::{#sol-erasure-information-density}
+
+<!-- no-figure: the density takes two values here -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+A digit $x$ arrives unchanged with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$,
+and it is erased with probability $0.2$.
+The output equals a given digit with probability $0.5 \cdot 0.8 = 0.4$ overall.
+The output is the erasure symbol $\mathrm{e}$ with probability $0.2$.
+The [information density](#def-information-density) is therefore
+
+$$
+i(x; y) =
+\begin{cases}
+\log_2 \dfrac{0.8}{0.4} = 1 & \text{if } y = x, \\[1.5ex]
+\log_2 \dfrac{0.2}{0.2} = 0 & \text{if } y = \mathrm{e}.
+\end{cases}
+$$ {#eq-sol-erasure-information-density}
+
+A digit that arrives is worth one whole [bit](entropy.qmd#def-bit).
+An erasure is worth nothing,
+because it is equally likely after either digit.
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) information density is $0.8 \cdot 1 + 0.2 \cdot 0 = 0.8$ bits.
+[The solved exercise on this channel](channel-capacity.qmd#exr-bec-capacity) finds the same number for its [capacity](channel-capacity.qmd#def-channel-capacity).
+
+:::

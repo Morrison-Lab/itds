@@ -1,0 +1,25 @@
+:::{#sol-rate-of-the-better-half}
+
+<!-- no-figure: the solution is one difference -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Both [codes](channel-capacity.qmd#def-channel-code) use the [channel](channel-capacity.qmd#def-channel) $n$ times,
+so the [rate](channel-capacity.qmd#def-code-rate) falls by
+
+$$
+\begin{aligned}
+\frac{\log_2 (2 M_n)}{n} - \frac{\log_2 M_n}{n}
+&= \frac{1 + \log_2 M_n - \log_2 M_n}{n}
+&& \text{(} \log_2 2 = 1 \text{)} \\
+&= \frac{1}{n}
+&& \text{(subtract)}
+\end{aligned}
+$$ {#eq-sol-rate-of-the-better-half}
+
+[bits](entropy.qmd#def-bit) per channel use.
+The cost [tends to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$ as $n$ grows,
+so long codes can reach the same rates as before.
+
+:::

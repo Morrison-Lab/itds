@@ -1,0 +1,13 @@
+:::{#exr-best-three-quarters}
+#### The best three quarters of a code
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+A $(4M, n)$ [channel code](channel-capacity.qmd#def-channel-code) has [average probability of error](#def-average-probability-of-error) $\bar{\lambda}$.
+Drop the $M$ messages that its decoder gets wrong most often,
+as @lem-better-half-of-a-code drops half of them.
+
+Find an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [maximal probability of error](channel-capacity.qmd#def-maximal-probability-of-error) of the remaining [channel code](channel-capacity.qmd#def-channel-code).
+
+:::
