@@ -26,6 +26,10 @@ where closeness is measured by the [KL divergence](kl-divergence.qmd).
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-evidence-lower-bound-two-coins.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-evidence-lower-bound-decomposition.qmd >}}
 
 {{< slidebreak >}}

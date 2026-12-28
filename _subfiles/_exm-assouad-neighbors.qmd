@@ -1,0 +1,41 @@
+::: {#exm-assouad-neighbors}
+#### Four treatments with fifty patients each
+
+<!-- no-figure: the example computes one bound -->
+
+Each of four treatments has success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.55$,
+and each is given to $50$ patients.
+This [hypercube family](#def-hypercube-family) has $\ncomp = 4$ [blocks](#def-hypercube-family).
+Each block has separation $\change = 0.05$.
+Two neighboring [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) differ in one treatment only,
+so the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between their results is that of $50$ tosses of one coin.
+The chunk [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) it over the two directions and computes the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @eq-assouad-neighbors.
+
+```{r}
+#| label: assouad-neighbors
+#| collapse: false
+success <- c(low = 0.5, high = 0.55)
+coin_divergence <- function(p, q) {
+  p * log(p / q) + (1 - p) * log((1 - p) / (1 - q))
+}
+up <- coin_divergence(success[["low"]], success[["high"]])
+down <- coin_divergence(success[["high"]], success[["low"]])
+information <- 50 * (up + down) / 2
+separation <- success[["high"]] - success[["low"]]
+error_bound <- 4 * separation^2 / 8 * (1 - sqrt(information / 2))
+middle_error <- 4 * (separation / 2)^2
+signif(
+  c(
+    information = information,
+    error_bound = error_bound,
+    middle_error = middle_error
+  ),
+  3
+)
+```
+
+Every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) that, averaged over the $16$ lists, is at least `error_bound`.
+The estimator that always says $0.525$ for each treatment has the error `middle_error`,
+about `r round(middle_error / error_bound)` times as large.
+
+:::

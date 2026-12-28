@@ -1,0 +1,21 @@
+::: {#exm-entropy-sum-decomposition-two-tosses}
+#### The shared part of two tosses counts twice
+
+<!-- no-figure: the example is one sum -->
+
+For the coin tosses of @exm-mutual-information-two-tosses,
+the two [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) add to $1 + 0.811 = 1.811$ [bits](entropy.qmd#def-bit), up to rounding.
+The right side of @eq-entropy-sum-decomposition gives the same number:
+
+$$
+\begin{aligned}
+&\entropyf{\Rvar \given \fnRvar} + 2 \, \mutinfof{\Rvar}{\fnRvar} + \entropyf{\fnRvar \given \Rvar} \\
+&\quad \approx 0.689 + 2 (0.311) + 0.5 \\
+&\quad = 1.811 \text{ bits}.
+\end{aligned}
+$$ {#eq-exm-entropy-sum-decomposition-two-tosses}
+
+The sum is larger than the [joint entropy](entropy.qmd#def-joint-entropy), $1.5$ bits,
+because it counts the shared $0.311$ bits once for each toss.
+
+:::

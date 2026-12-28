@@ -1,0 +1,21 @@
+::: {#exm-logistic-divergence}
+#### Log-odds of zero and one
+
+<!-- no-figure: the example compares two numbers -->
+
+Let the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) be $\lincomp_0 = 0$ and $\lincomp_1 = 1$.
+The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of success are $\sigmoidf{0} = 0.5$ and $\sigmoidf{1} \approx 0.731$.
+The formula in @eq-logistic-divergence-exact gives the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) in [nats](entropy.qmd#def-nat):
+
+$$
+\begin{aligned}
+\kldivf{\truepmf_0}{\truepmf_1}
+&= \lnf{1 + \e{1}} - \lnf{1 + \e{0}} - \tfrac{1}{2} \\
+&\approx 0.120.
+\end{aligned}
+$$ {#eq-exm-logistic-divergence}
+
+The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in @lem-logistic-divergence is $1^2 / 8 = 0.125$,
+a little larger.
+
+:::

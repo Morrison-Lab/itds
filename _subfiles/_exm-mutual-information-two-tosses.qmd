@@ -1,0 +1,20 @@
+::: {#exm-mutual-information-two-tosses}
+#### Information that a second toss shares with the first
+
+<!-- no-figure: the example is one sum -->
+
+Take the [two tosses](entropy.qmd#exm-joint-entropy-two-tosses) in which a fair coin is tossed again only if it lands heads.
+The first result $\Rvar$ has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $1$ [bit](entropy.qmd#def-bit).
+The second result $\fnRvar$ has entropy about $0.811$ bits, [as computed before](entropy.qmd#exm-entropy-chain-rule-reversed-two-tosses).
+Their [joint entropy](entropy.qmd#def-joint-entropy) is $1.5$ bits.
+So their [mutual information](#def-mutual-information) is
+
+$$
+\begin{aligned}
+\mutinfof{\Rvar}{\fnRvar}
+&\approx 1 + 0.811 - 1.5 \\
+&= 0.311 \text{ bits}.
+\end{aligned}
+$$ {#eq-exm-mutual-information-two-tosses}
+
+:::

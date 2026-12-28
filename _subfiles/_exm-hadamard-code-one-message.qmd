@@ -1,0 +1,21 @@
+::: {#exm-hadamard-code-one-message}
+#### One message of three bits
+
+<!-- check-literal-math-letters: ignore-file: the letters are those of the definition -->
+
+<!-- no-figure: the example is a table with one codeword -->
+
+The [Hadamard code](#def-hadamard-code) with $k = 3$ sends the message $x = 101$ to the values of
+$\dprod{x}{a} = a_1 + a_3 \pmod 2$.
+@tbl-hadamard-code-one-message shows each value.
+
+| Position $a$ | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|
+| Value $\dprod{x}{a}$ | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+
+: The [codeword](#def-block-code) of the message 101. {#tbl-hadamard-code-one-message}
+
+The codeword is $01011010$.
+The three [bits](entropy.qmd#def-bit) of the message become $2^3 = 8$ bits.
+
+:::

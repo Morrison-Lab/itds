@@ -1,0 +1,20 @@
+::: {#exm-mutual-information-joint-minus-conditionals-two-tosses}
+#### Removing the unshared parts of two tosses
+
+<!-- no-figure: the example is one difference -->
+
+For the coin tosses of @exm-mutual-information-two-tosses,
+the [joint entropy](entropy.qmd#def-joint-entropy) is $1.5$ [bits](entropy.qmd#def-bit).
+Of these 1.5 bits, $0.689$ bits belong to the first toss alone,
+and $0.5$ bits to the second alone.
+The rest is the [mutual information](#def-mutual-information):
+
+$$
+\begin{aligned}
+\mutinfof{\Rvar}{\fnRvar}
+&\approx 1.5 - \sb{0.689 + 0.5} \\
+&= 0.311 \text{ bits}.
+\end{aligned}
+$$ {#eq-exm-mutual-information-joint-minus-conditionals-two-tosses}
+
+:::
