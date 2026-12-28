@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 10:59:44 (PST)
+Last modified: 2026-12-27 16:29:04 (PST)
 
 An experiment costs time and money, so we want to choose one that will tell us much. We must choose before we see the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [mutual information](mutual-information.llms.md#def-mutual-information) between the unknown quantity and the data is the amount that an experiment tells us [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation). For [linear models](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) it is half the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant). When we know little before the experiment, the most [informative](https://morrison-lab.github.io/sds/bayesian-inference.html#def-informative-prior) [design](#def-experimental-design) is a [D-optimal design](#def-d-optimal-design).
 
@@ -14,7 +14,7 @@ An experiment costs time and money, so we want to choose one that will tell us m
 >
 > **Definition 1 (Experimental design)**  
 >
-> Let $T$ be an unknown parameter with a [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p(\theta)$. An **experimental design** $d$ is a choice that we make before we see the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $Y$. It determines the [conditional probability mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf) $p_d(y \mid\theta)$ of the data for each value $\theta$ of the parameter. It does not change the prior.
+> Let $T$ be an unknown parameter with a [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p(\theta)$. An **experimental design** $d$ is a choice that we make before we see the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $Y$ ([Wiktionary contributors 2026](#ref-wiktionary_experimental_design); [Wikipedia contributors 2026a](#ref-wikipedia_design_of_experiments)). It determines the [conditional probability mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf) $p_d(y \mid\theta)$ of the data for each value $\theta$ of the parameter. It does not change the prior.
 
 > **NOTE:**
 >
@@ -28,7 +28,7 @@ An experiment costs time and money, so we want to choose one that will tell us m
 >
 > **Definition 2 (Expected information gain)**  
 >
-> Let $p_d(\theta\mid y)$ be the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of the parameter after an experiment with the [design](#def-experimental-design) $d$ gives the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $y$. The **expected information gain** of the design is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) from the posterior ([Lindley 1956](#ref-lindley1956measure)):
+> Let $p_d(\theta\mid y)$ be the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of the parameter after an experiment with the [design](#def-experimental-design) $d$ gives the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $y$. The **expected information gain** of the design is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) from the posterior ([Lindley 1956](#ref-lindley1956measure); [Rainforth et al. 2024, sec. 2.1](#ref-rainforth2024modern)):
 >
 > $$G(d) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{{D_{\mathrm{KL}}}\mathopen{}\left(p_d(\cdot \mid Y) \,\Vert\, p\right)\mathclose{}}\right]\mathclose{}}.
 > \tag{1}$$
@@ -356,7 +356,7 @@ An experiment costs time and money, so we want to choose one that will tell us m
 > $${\det\mathopen{}\left({\mathbf{D}'}^{\top} \mathbf{D}'\right)\mathclose{}} \le {\det\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}
 > \tag{19}$$
 >
-> ([Wikipedia contributors 2026](#ref-wikipedia_optimal_experimental_design)). The letter D stands for [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant).
+> ([Wikipedia contributors 2026b](#ref-wikipedia_optimal_experimental_design)). The letter D stands for [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant).
 
 > **NOTE:**
 >
@@ -714,16 +714,31 @@ An experiment costs time and money, so we want to choose one that will tell us m
 >
 > By [Equation 33](#eq-sol-repeated-weighing) with $r = 1$, the [gain](#def-expected-information-gain) is $b$ [bits](entropy.llms.md#def-bit) when $1 + n= 4^b$, so we need $n= 4^b - 1$ weighings. We need $3$ weighings for $1$ bit, $15$ for $2$ bits, and $63$ for $3$ bits. Each further bit multiplies $1 + n$ by $4$.
 
+# Further reading
+
+> **NOTE:**
+>
+> - Rainforth et al. ([2024, sec. 2](#ref-rainforth2024modern)): the [expected information gain](experimental-design.llms.md#def-expected-information-gain) of a [design](experimental-design.llms.md#def-experimental-design), and designs that adapt after each measurement. A free copy is on [arXiv](https://arxiv.org/abs/2302.14545).
+> - Huan et al. ([2024](#ref-huan2024optimal)): a long survey of criteria for a [design](experimental-design.llms.md#def-experimental-design), and of ways to compute and optimize them. A free copy is on [arXiv](https://arxiv.org/abs/2407.16212).
+
 # References
 
 Chaloner, Kathryn, and Isabella Verdinelli. 1995. “Bayesian Experimental Design: A Review.” *Statistical Science* 10 (3): 273–304. <https://doi.org/10.1214/ss/1177009939>.
 
 Hotelling, Harold. 1944. “Some Improvements in Weighing and Other Experimental Techniques.” *The Annals of Mathematical Statistics* 15 (3): 297–306. <https://doi.org/10.1214/aoms/1177731236>.
 
+Huan, Xun, Jayanth Jagalur, and Youssef Marzouk. 2024. “Optimal Experimental Design: Formulations and Computations.” *Acta Numerica* 33: 715–840. <https://doi.org/10.1017/S0962492924000023>.
+
 Lindley, Dennis V. 1956. “On a Measure of the Information Provided by an Experiment.” *The Annals of Mathematical Statistics* 27 (4): 986–1005. <https://doi.org/10.1214/aoms/1177728069>.
 
 MacKay, David J. C. 1992. “Information-Based Objective Functions for Active Data Selection.” *Neural Computation* 4 (4): 590–604. <https://doi.org/10.1162/neco.1992.4.4.590>.
 
-Wikipedia contributors. 2026. *Optimal Experimental Design — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Optimal_experimental_design>.
+Rainforth, Tom, Adam Foster, Desi R. Ivanova, and Freddie Bickford Smith. 2024. “Modern Bayesian Experimental Design.” *Statistical Science* 39 (1): 100–114. <https://doi.org/10.1214/23-STS915>.
+
+Wikipedia contributors. 2026a. *Design of Experiments — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Design_of_experiments>.
+
+Wikipedia contributors. 2026b. *Optimal Experimental Design — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Optimal_experimental_design>.
+
+Wiktionary contributors. 2026. *Experimental Design — Wiktionary, the Free Dictionary*. <https://en.wiktionary.org/wiki/experimental_design>.
 
 Back to top

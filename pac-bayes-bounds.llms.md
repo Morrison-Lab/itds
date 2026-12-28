@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 10:59:44 (PST)
+Last modified: 2026-12-27 16:29:04 (PST)
 
 An analyst often looks at a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) first, and then decides which [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate). The largest of several [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) tends to be larger than the mean that it estimates. Two results give [upper bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the error of a sample mean chosen after seeing the sample. The first uses the [information](mutual-information.llms.md#def-mutual-information) that the choice contains about the sample. The second is a PAC-Bayes [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound), which uses the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) chosen before and after seeing the sample. Both follow from [one inequality](#thm-change-of-distribution). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 
@@ -14,7 +14,7 @@ An analyst often looks at a [sample](https://morrison-lab.github.io/sds/explorat
 >
 > **Theorem 1 (A mean under one distribution has an upper bound that uses the divergence from another)**  
 >
-> Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, where $q$ is positive for every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). Let $g$ be a function that gives a number to each outcome. Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $g$ under $p$ has an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) that uses the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $p$ from $q$:
+> Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on ${\mathopen{}\left\{1, \ldots, K\right\}\mathclose{}}$, where $q$ is positive for every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome). Let $g$ be a function that gives a number to each outcome. Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $g$ under $p$ has an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) that uses the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from $p$:
 >
 > $$\sum_{k=1}^{K} p(k) g(k) \le {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} + {\ln\mathopen{}\left(\sum_{k=1}^{K} q(k) {\operatorname{exp}\mathopen{}\left\{g(k)\right\}\mathclose{}}\right)\mathclose{}}.
 > \tag{1}$$

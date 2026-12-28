@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 10:59:44 (PST)
+Last modified: 2026-12-27 16:29:04 (PST)
 
 Photos, songs, and videos are stored as copies that are close to the original, not equal to it. A copy without mistakes needs at least the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), as the [source coding theorem](source-coding.llms.md#thm-source-coding) shows. Rough copies need fewer [bits](entropy.llms.md#def-bit), and [mutual information](mutual-information.llms.md#def-mutual-information) says how many.
 
@@ -14,7 +14,7 @@ Photos, songs, and videos are stored as copies that are close to the original, n
 >
 > **Definition 1 (Distortion measure)**  
 >
-> A **distortion measure** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $d$ that gives a [nonnegative](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative) number to each [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ and each copy $\hat{x}$ of it:
+> A **distortion measure** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $d$ that gives a nonnegative number to each [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ and each copy $\hat{x}$ of it:
 >
 > $$d(x, \hat{x}) \ge 0. \tag{1}$$
 >

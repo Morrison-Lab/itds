@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 10:59:57 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 16:29:09 (PST)</p>
 </section><section class="slide level2"><p>An experiment costs time and money, so we want to choose one that will tell us much. We must choose before we see the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>. The <a href="./mutual-information.html#def-mutual-information">mutual information</a> between the unknown quantity and the data is the amount that an experiment tells us <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">on average</a>. For <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression">linear models</a> with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> it is half the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of a <a href="https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant">determinant</a>. When we know little before the experiment, the most <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-informative-prior">informative</a> <a href="#/def-experimental-design">design</a> is a <a href="#/def-d-optimal-design">D-optimal design</a>.</p>
 </section><section><section id="sec-expected-information-gain" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The information that an experiment gives</h1>
@@ -342,7 +342,7 @@
 <p><span class="theorem-title"><strong>Definition 1 (Experimental design)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- letters: T is the unknown parameter; Y the data; d a design; p a mass function. No macro names them. -->
-<p>Let <span class="math inline">\(T\)</span> be an unknown parameter with a <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior">prior</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> <span class="math inline">\(p(\theta)\)</span>. An <strong>experimental design</strong> <span class="math inline">\(d\)</span> is a choice that we make before we see the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> <span class="math inline">\(Y\)</span>. It determines the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf">conditional probability mass function</a> <span class="math inline">\(p_d(y \mid\theta)\)</span> of the data for each value <span class="math inline">\(\theta\)</span> of the parameter. It does not change the prior.</p>
+<p>Let <span class="math inline">\(T\)</span> be an unknown parameter with a <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior">prior</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> <span class="math inline">\(p(\theta)\)</span>. An <strong>experimental design</strong> <span class="math inline">\(d\)</span> is a choice that we make before we see the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> <span class="math inline">\(Y\)</span> <span class="citation" data-cites="wiktionary_experimental_design wikipedia_design_of_experiments">(<a href="#/references" role="doc-biblioref" onclick="">Wiktionary contributors 2026</a>; <a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>. It determines the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf">conditional probability mass function</a> <span class="math inline">\(p_d(y \mid\theta)\)</span> of the data for each value <span class="math inline">\(\theta\)</span> of the parameter. It does not change the prior.</p>
 <!-- def-prose-ok: a design is a choice, so it has no formula -->
 </div>
 </section><section class="slide level2"><div id="exm-experimental-design" class="theorem example">
@@ -357,7 +357,8 @@
 <p><span class="theorem-title"><strong>Definition 2 (Expected information gain)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- letters: T is the unknown parameter; Y the data; d a design; p a mass function; G the expected information gain. No macro names them. -->
-<p>Let <span class="math inline">\(p_d(\theta\mid y)\)</span> be the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> of the parameter after an experiment with the <a href="#/def-experimental-design">design</a> <span class="math inline">\(d\)</span> gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> <span class="math inline">\(y\)</span>. The <strong>expected information gain</strong> of the design is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> of the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior">prior</a> from the posterior <span class="citation" data-cites="lindley1956measure">(<a href="#/references" role="doc-biblioref" onclick="">Lindley 1956</a>)</span>:</p>
+<!-- no-graph: fig-pool-information graphs an instance, after the theorem that it needs -->
+<p>Let <span class="math inline">\(p_d(\theta\mid y)\)</span> be the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> of the parameter after an experiment with the <a href="#/def-experimental-design">design</a> <span class="math inline">\(d\)</span> gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> <span class="math inline">\(y\)</span>. The <strong>expected information gain</strong> of the design is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> of the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior">prior</a> from the posterior <span class="citation" data-cites="lindley1956measure rainforth2024modern">(<a href="#/references" role="doc-biblioref" onclick="">Lindley 1956</a>; <a href="#/references" role="doc-biblioref" onclick="">Rainforth et al. 2024, sec. 2.1</a>)</span>:</p>
 <p><span id="eq-expected-information-gain"><span class="math display">\[
 G(d) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{{D_{\mathrm{KL}}}\mathopen{}\left(p_d(\cdot \mid Y) \,\Vert\, p\right)\mathclose{}}\right]\mathclose{}}.
 \tag{1}\]</span></span></p>
@@ -445,7 +446,7 @@ Figure&nbsp;1: The <a href="#/def-expected-information-gain">expected informatio
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="experimental-design_files/figure-html/pool-information-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The expected information gain of one result for a pool of people, when each person has the infection with probability 0.1."><img data-src="experimental-design_files/figure-html/pool-information-1.svg" width="672"></a></p>
+<figure><p><a href="experimental-design_files/figure-revealjs/pool-information-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The expected information gain of one result for a pool of people, when each person has the infection with probability 0.1."><img data-src="experimental-design_files/figure-revealjs/pool-information-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -658,7 +659,7 @@ Figure&nbsp;2: The <a href="#/def-expected-information-gain">expected informatio
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="experimental-design_files/figure-html/weighing-gains-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The expected information gains of three ways to use a balance two times to find the masses of two objects."><img data-src="experimental-design_files/figure-html/weighing-gains-1.svg" width="672"></a></p>
+<figure><p><a href="experimental-design_files/figure-revealjs/weighing-gains-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The expected information gains of three ways to use a balance two times to find the masses of two objects."><img data-src="experimental-design_files/figure-revealjs/weighing-gains-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -677,7 +678,7 @@ Figure&nbsp;2: The <a href="#/def-expected-information-gain">expected informatio
 <p><span id="eq-d-optimal-criterion"><span class="math display">\[
 {\det\mathopen{}\left({\mathbf{D}'}^{\top} \mathbf{D}'\right)\mathclose{}} \le {\det\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}
 \tag{19}\]</span></span></p>
-<p><span class="citation" data-cites="wikipedia_optimal_experimental_design">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026</a>)</span>. The letter D stands for <a href="https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant">determinant</a>.</p>
+<p><span class="citation" data-cites="wikipedia_optimal_experimental_design">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span>. The letter D stands for <a href="https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant">determinant</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-d-optimal-line" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Places for four measurements of a straight line)</strong></span> &nbsp;</p>
@@ -738,7 +739,7 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/pds/variance-covarian
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="experimental-design_files/figure-html/d-optimal-line-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The standard deviation of the least squares height of a straight line from four measurements, as a multiple of the standard deviation of the noise."><img data-src="experimental-design_files/figure-html/d-optimal-line-1.svg" width="672"></a></p>
+<figure><p><a href="experimental-design_files/figure-revealjs/d-optimal-line-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The standard deviation of the least squares height of a straight line from four measurements, as a multiple of the standard deviation of the noise."><img data-src="experimental-design_files/figure-revealjs/d-optimal-line-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -837,7 +838,7 @@ Figure&nbsp;4: The <a href="#/def-expected-information-gain">expected informatio
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="experimental-design_files/figure-html/wide-prior-gain-difference-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The expected information gain of the D-optimal design for two weighings minus the gain of weighing each object alone. The dotted line is the value that this difference approaches as the prior becomes wider, which is 1 bit. The two masses are independent in the prior, with the same variance."><img data-src="experimental-design_files/figure-html/wide-prior-gain-difference-1.svg" width="672"></a></p>
+<figure><p><a href="experimental-design_files/figure-revealjs/wide-prior-gain-difference-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The expected information gain of the D-optimal design for two weighings minus the gain of weighing each object alone. The dotted line is the value that this difference approaches as the prior becomes wider, which is 1 bit. The two masses are independent in the prior, with the same variance."><img data-src="experimental-design_files/figure-revealjs/wide-prior-gain-difference-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1022,6 +1023,16 @@ G({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphanto
 <!-- letters: b is a number of bits. No macro names it. -->
 <p>By <a href="#/eq-sol-repeated-weighing" class="quarto-xref">Equation&nbsp;33</a> with <span class="math inline">\(r = 1\)</span>, the <a href="#/def-expected-information-gain">gain</a> is <span class="math inline">\(b\)</span> <a href="./entropy.html#def-bit">bits</a> when <span class="math inline">\(1 + n= 4^b\)</span>, so we need <span class="math inline">\(n= 4^b - 1\)</span> weighings. We need <span class="math inline">\(3\)</span> weighings for <span class="math inline">\(1\)</span> bit, <span class="math inline">\(15\)</span> for <span class="math inline">\(2\)</span> bits, and <span class="math inline">\(63\)</span> for <span class="math inline">\(3\)</span> bits. Each further bit multiplies <span class="math inline">\(1 + n\)</span> by <span class="math inline">\(4\)</span>.</p>
 </div>
+</section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
+
+</section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="rainforth2024modern">Rainforth et al. (<a href="#/references" role="doc-biblioref" onclick="">2024, sec. 2</a>)</span>: the <a href="./experimental-design.html#def-expected-information-gain">expected information gain</a> of a <a href="./experimental-design.html#def-experimental-design">design</a>, and designs that adapt after each measurement. A free copy is on <a href="https://arxiv.org/abs/2302.14545">arXiv</a>.</li>
+<li>
+<span class="citation" data-cites="huan2024optimal">Huan et al. (<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>: a long survey of criteria for a <a href="./experimental-design.html#def-experimental-design">design</a>, and of ways to compute and optimize them. A free copy is on <a href="https://arxiv.org/abs/2407.16212">arXiv</a>.</li>
+</ul>
+</div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
@@ -1031,14 +1042,26 @@ Chaloner, Kathryn, and Isabella Verdinelli. 1995. <span>“<span>Bayesian</span>
 <div id="ref-hotelling1944some" class="csl-entry" role="listitem">
 Hotelling, Harold. 1944. <span>“Some Improvements in Weighing and Other Experimental Techniques.”</span> <em>The Annals of Mathematical Statistics</em> 15 (3): 297–306. <a href="https://doi.org/10.1214/aoms/1177731236">https://doi.org/10.1214/aoms/1177731236</a>.
 </div>
+<div id="ref-huan2024optimal" class="csl-entry" role="listitem">
+Huan, Xun, Jayanth Jagalur, and Youssef Marzouk. 2024. <span>“Optimal Experimental Design: Formulations and Computations.”</span> <em>Acta Numerica</em> 33: 715–840. <a href="https://doi.org/10.1017/S0962492924000023">https://doi.org/10.1017/S0962492924000023</a>.
+</div>
 <div id="ref-lindley1956measure" class="csl-entry" role="listitem">
 Lindley, Dennis V. 1956. <span>“On a Measure of the Information Provided by an Experiment.”</span> <em>The Annals of Mathematical Statistics</em> 27 (4): 986–1005. <a href="https://doi.org/10.1214/aoms/1177728069">https://doi.org/10.1214/aoms/1177728069</a>.
 </div>
 <div id="ref-mackay1992information" class="csl-entry" role="listitem">
 MacKay, David J. C. 1992. <span>“Information-Based Objective Functions for Active Data Selection.”</span> <em>Neural Computation</em> 4 (4): 590–604. <a href="https://doi.org/10.1162/neco.1992.4.4.590">https://doi.org/10.1162/neco.1992.4.4.590</a>.
 </div>
+<div id="ref-rainforth2024modern" class="csl-entry" role="listitem">
+Rainforth, Tom, Adam Foster, Desi R. Ivanova, and Freddie Bickford Smith. 2024. <span>“Modern <span>Bayesian</span> Experimental Design.”</span> <em>Statistical Science</em> 39 (1): 100–114. <a href="https://doi.org/10.1214/23-STS915">https://doi.org/10.1214/23-STS915</a>.
+</div>
+<div id="ref-wikipedia_design_of_experiments" class="csl-entry" role="listitem">
+Wikipedia contributors. 2026a. <em>Design of Experiments — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Design_of_experiments">https://en.wikipedia.org/wiki/Design_of_experiments</a>.
+</div>
 <div id="ref-wikipedia_optimal_experimental_design" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026. <em>Optimal Experimental Design — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Optimal_experimental_design">https://en.wikipedia.org/wiki/Optimal_experimental_design</a>.
+Wikipedia contributors. 2026b. <em>Optimal Experimental Design — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Optimal_experimental_design">https://en.wikipedia.org/wiki/Optimal_experimental_design</a>.
+</div>
+<div id="ref-wiktionary_experimental_design" class="csl-entry" role="listitem">
+Wiktionary contributors. 2026. <em>Experimental Design — <span>Wiktionary</span><span>,</span> the Free Dictionary</em>. <a href="https://en.wiktionary.org/wiki/experimental_design">https://en.wiktionary.org/wiki/experimental_design</a>.
 </div>
 </div>
 
@@ -1673,6 +1696,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

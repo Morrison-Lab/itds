@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 10:59:57 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 16:29:09 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">Shannon entropy</a> is the smallest <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="./proper-scoring-rules.html#def-logarithmic-score">logarithmic score</a> that a <a href="./proper-scoring-rules.html#def-probability-forecast">forecast</a> can have. Every other <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">loss function</a> has a smallest <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-risk">expected loss</a> too, or an <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum">infimum</a> of it. This page calls that number the <a href="#/def-loss-entropy">entropy of the loss</a>. The drop in this <a href="#/def-loss-entropy">entropy</a> says how much a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">predictor</a> tells us about an <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a>. Every <a href="./proper-scoring-rules.html#def-proper-scoring-rule">proper scoring rule</a> is built from a <a href="https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on">convex function</a>, which is minus its entropy. The excess <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">loss</a> of a wrong forecast is then a <a href="#/def-bregman-divergence">Bregman divergence</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>.</p>
 </section><section><section id="sec-loss-entropy" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The entropy of a loss</h1>
@@ -444,7 +444,7 @@ Figure&nbsp;1: The curves are the <a href="#/def-loss-entropy">entropies</a> of 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="loss-functions-and-entropy_files/figure-html/loss-entropies-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The curves are the entropies of the logarithmic score, the Brier score, and the zero-one score for an outcome with two values."><img data-src="loss-functions-and-entropy_files/figure-html/loss-entropies-1.svg" width="672"></a></p>
+<figure><p><a href="loss-functions-and-entropy_files/figure-revealjs/loss-entropies-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The curves are the entropies of the logarithmic score, the Brier score, and the zero-one score for an outcome with two values."><img data-src="loss-functions-and-entropy_files/figure-revealjs/loss-entropies-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -681,7 +681,7 @@ Figure&nbsp;2: The <a href="#/def-bregman-divergence">Bregman divergence</a> of 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="loss-functions-and-entropy_files/figure-html/bregman-divergence-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The Bregman divergence of the forecast 0.8 from the true probability 0.323 is 0.532, the length of the arrow."><img data-src="loss-functions-and-entropy_files/figure-html/bregman-divergence-1.svg" width="672"></a></p>
+<figure><p><a href="loss-functions-and-entropy_files/figure-revealjs/bregman-divergence-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The Bregman divergence of the forecast 0.8 from the true probability 0.323 is 0.532, the length of the arrow."><img data-src="loss-functions-and-entropy_files/figure-revealjs/bregman-divergence-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1430,6 +1430,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
