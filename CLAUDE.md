@@ -50,7 +50,10 @@ Authoritative style guides:
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography
 - `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (its saved choice is shared with the slides and the other sites on this origin).
-  These and the other files listed in `.github/workflows/sync-site-scaffolding.yml` are synced weekly from [`qwt`](https://github.com/Morrison-Lab/qwt): edit them there, not here.
+  `.github/workflows/sync-site-scaffolding.yml` refreshes these and the site's other shared files each week.
+  `.github/site-scaffolding.json` lists every shared file with the repository that owns it
+  ([`qwt`](https://github.com/Morrison-Lab/qwt) or, for the dependency graph, [`gha`](https://github.com/Morrison-Lab/gha)):
+  edit a shared file there, not here.
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
 - `assets/`, `images/` --- static image and asset files (site pages, docs, CI/PR screenshots)
 - `.github/workflows/` --- CI workflow definitions
