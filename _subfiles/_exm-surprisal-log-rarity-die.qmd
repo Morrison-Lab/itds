@@ -1,0 +1,23 @@
+::: {#exm-surprisal-log-rarity-die}
+#### Surprisal of two faces of a loaded die
+
+<!-- no-figure: the example is two numbers -->
+
+In the loaded die of @exm-rarity-die,
+a six has [rarity](#def-rarity) $2$
+and a one has rarity $10$.
+Their [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) are the logarithms of these two numbers (@eq-surprisal):
+
+$$
+\begin{aligned}
+\surprisalf{6} &= \log_2 2, \\
+\surprisalf{1} &= \log_2 10.
+\end{aligned}
+$$ {#eq-exm-surprisal-log-rarity-die}
+
+The first is $1$.
+The second is about $3.32$.
+The one is five times as rare as the six,
+and its surprisal is larger by $\log_2 5 \approx 2.32$.
+
+:::

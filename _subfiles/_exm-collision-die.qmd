@@ -1,0 +1,24 @@
+::: {#exm-collision-die}
+#### Two rolls of a fair die
+
+<!-- no-figure: the example is two numbers -->
+
+Roll a fair six-sided die twice.
+Whatever the first roll shows,
+the second roll matches it with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/6$.
+So the [collision probability](#def-collision-probability) of one roll $\Rvar$ is $1/6$.
+
+Every value of $\Rvar$ has probability $1/6$,
+so $\Pf{\Rvar}$ is always $1/6$,
+and so is its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+The [collision entropy](#def-renyi-entropy) of the roll is
+
+$$
+\begin{aligned}
+\renyientropyf{2}{\Rvar}
+&= -\log_2 \tfrac{1}{6} \\
+&\approx 2.585 \text{ bits}.
+\end{aligned}
+$$ {#eq-exm-collision-die}
+
+:::

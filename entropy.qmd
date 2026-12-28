@@ -46,6 +46,10 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-surprisal-log-rarity-die.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_prp-surprisal-one-unit.qmd >}}
 
 {{< slidebreak >}}
@@ -114,6 +118,10 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-surprisal-log-rarity-continuous.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_rem-surprisal-log-rarity.qmd >}}
 
 {{< slidebreak >}}
@@ -127,6 +135,10 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_def-perplexity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-perplexity-coin.qmd >}}
 
 {{< slidebreak >}}
 
@@ -158,7 +170,15 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-collision-die.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-expected-probability-collision.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-expected-probability-collision.qmd >}}
 
 {{< slidebreak >}}
 
@@ -196,11 +216,15 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-surprisal-chain-rule-noisy-copy.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_cor-conditional-surprisal-difference.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include ids/_subfiles/_exm-surprisal-chain-rule-noisy-copy.qmd >}}
+{{< include ids/_subfiles/_exm-conditional-surprisal-difference-noisy-copy.qmd >}}
 
 {{< slidebreak >}}
 
@@ -216,7 +240,15 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-joint-entropy-two-tosses.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_def-entropy-given-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-entropy-given-value-two-tosses.qmd >}}
 
 {{< slidebreak >}}
 
@@ -224,7 +256,15 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-conditional-entropy-two-tosses.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-conditional-entropy-iterated.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-conditional-entropy-iterated-two-tosses.qmd >}}
 
 {{< slidebreak >}}
 
@@ -232,7 +272,15 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exm-conditional-entropy-average-loaded-first-toss.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-entropy-chain-rule.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-entropy-chain-rule-two-tosses.qmd >}}
 
 {{< slidebreak >}}
 
@@ -241,6 +289,10 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_cor-entropy-chain-rule-reversed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-entropy-chain-rule-reversed-two-tosses.qmd >}}
 
 {{< slidebreak >}}
 

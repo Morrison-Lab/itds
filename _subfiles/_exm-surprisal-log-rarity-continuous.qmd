@@ -1,0 +1,25 @@
+::: {#exm-surprisal-log-rarity-continuous}
+#### Surprisal of a value from a short interval and from a long one
+
+<!-- no-figure: the example is two numbers -->
+
+Let $\Rvar$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of length $1/4$.
+Its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) on the interval is $4$,
+so each value $\rvar$ there has [rarity](#def-rarity) $1/4$.
+Its [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal-continuous) is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the rarity (@eq-surprisal-log-rarity-continuous):
+
+$$
+\begin{aligned}
+\surprisalf{\rvar}
+&= \log_2 \tfrac{1}{4} \\
+&= -2 \text{ bits}.
+\end{aligned}
+$$ {#eq-exm-surprisal-log-rarity-continuous}
+
+On an interval of length $8$ the density is $1/8$
+and the rarity is $8$,
+so the surprisal is $\log_2 8 = 3$ [bits](#def-bit).
+For a [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform), the rarity is the length of the interval,
+and the surprisal is negative when that length is below $1$.
+
+:::

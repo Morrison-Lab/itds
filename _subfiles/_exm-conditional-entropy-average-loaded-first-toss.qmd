@@ -1,0 +1,25 @@
+::: {#exm-conditional-entropy-average-loaded-first-toss}
+#### A first toss that is rarely heads
+
+<!-- no-figure: the example is a weighted average of two numbers -->
+
+Change the first toss of @exm-joint-entropy-two-tosses
+so that it lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/4$,
+and keep the second toss fair.
+The two [entropies](#def-entropy-given-value) given a value are still $0$ and $1$ [bit](#def-bit),
+since they do not depend on how probable each value of $\Rvar$ is.
+Only the [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) in @thm-conditional-entropy-average change,
+and the [conditional entropy](#def-conditional-entropy) falls from $0.5$ bits to
+
+$$
+\begin{aligned}
+\entropyf{\fnRvar \given \Rvar}
+&= \tfrac{3}{4} \cdot 0 + \tfrac{1}{4} \cdot 1 \\
+&= 0.25 \text{ bits}.
+\end{aligned}
+$$ {#eq-exm-conditional-entropy-average-loaded-first-toss}
+
+A second toss now happens less often,
+so $\fnRvar$ is less uncertain [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) once $\Rvar$ is known.
+
+:::

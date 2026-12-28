@@ -1,4 +1,4 @@
-:::{#exm-surprisal-chain-rule-noisy-copy}
+::: {#exm-surprisal-chain-rule-noisy-copy}
 #### Chain rule for surprisal with a noisy copy
 <!-- no-figure: the example reports a handful of numbers, with nothing to plot -->
 
@@ -17,8 +17,5 @@ The [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) o
 is $`r round(s_x + s_y_given_x, 3)`$ [bits](#def-bit).
 This sum is the [joint surprisal](#def-joint-surprisal) $\surprisalf{0, 1} = `r round(s_xy, 3)`$ bits
 (@thm-surprisal-chain-rule).
-Subtracting $\surprisalf{0} = `r round(s_x, 3)`$ [bit](#def-bit) from the joint surprisal
-recovers $\surprisalf{1 \mid 0} = `r round(s_xy - s_x, 3)`$ bits
-(@cor-conditional-surprisal-difference).
 
 :::

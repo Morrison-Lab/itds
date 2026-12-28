@@ -1,0 +1,20 @@
+::: {#exm-perplexity-coin}
+#### Perplexity of a fair coin, in two units
+
+<!-- no-figure: the example is a single number -->
+
+One toss of a fair coin has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\log_2 2 = 1$ [bit](#def-bit),
+or $\ln 2 \approx 0.693$ [nats](#def-nat).
+Its [perplexity](#def-perplexity) is $2$ in either unit:
+
+$$
+\begin{aligned}
+2^{1} &= 2, \\
+\euler^{\ln 2} &= 2.
+\end{aligned}
+$$ {#eq-exm-perplexity-coin}
+
+The two units give the two entropies,
+and the perplexity counts the $2$ equally likely sides.
+
+:::
