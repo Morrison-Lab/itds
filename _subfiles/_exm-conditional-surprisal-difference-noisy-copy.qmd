@@ -1,0 +1,14 @@
+::: {#exm-conditional-surprisal-difference-noisy-copy}
+#### Conditional surprisal of a noisy copy, by subtraction
+
+<!-- no-figure: the example is one subtraction -->
+
+Take the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of values from @exm-surprisal-chain-rule-noisy-copy.
+Subtracting the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) $\surprisalf{0} = `r round(s_x, 3)`$ [bit](#def-bit) from the [joint surprisal](#def-joint-surprisal) $\surprisalf{0, 1} = `r round(s_xy, 3)`$ bits
+gives the [conditional surprisal](#def-conditional-surprisal), as @cor-conditional-surprisal-difference states:
+
+$$\surprisalf{1 \given 0} = `r round(s_xy - s_x, 3)` \text{ bits}.$$ {#eq-exm-conditional-surprisal-difference-noisy-copy}
+
+It agrees with the value $-\log_2 0.2$ that @exm-joint-conditional-surprisal computes from the definition.
+
+:::

@@ -1,0 +1,76 @@
+::: {#exm-joint-entropy-two-tosses}
+#### A second toss only after heads
+
+Toss a fair coin,
+and toss it again only if it lands heads.
+Let $\Rvar$ be $1$ if the first toss is heads, and $0$ otherwise.
+Let $\fnRvar$ be $1$ if there is a second toss and it is heads, and $0$ otherwise.
+@fig-joint-entropy-two-tosses draws the three possible [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of values
+with their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and [joint surprisals](#def-joint-surprisal).
+The [joint entropy](#def-joint-entropy) is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the three [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal),
+each weighted by its probability:
+
+$$
+\begin{aligned}
+\entropyf{\Rvar, \fnRvar}
+&= \tfrac{1}{2} \cdot 1 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 2 \\
+&= 1.5 \text{ bits}.
+\end{aligned}
+$$ {#eq-exm-joint-entropy-two-tosses}
+
+::: {#fig-joint-entropy-two-tosses}
+
+```{r}
+#| label: joint-entropy-two-tosses
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: >-
+#|   A square of area 1 split into a left half and a right half, for the two
+#|   values of X. The left half is one box, the pair 0, 0, with probability
+#|   1/2 and surprisal 1 bit. The right half is split into two boxes of equal
+#|   height, the pairs 1, 0 and 1, 1, each with probability 1/4 and surprisal
+#|   2 bits.
+toss_pairs <- data.frame(
+  left = c(0, 0.5, 0.5),
+  bottom = c(0, 0, 0.5),
+  right = c(0.5, 1, 1),
+  top = c(1, 0.5, 1),
+  pair = c("(0, 0)", "(1, 0)", "(1, 1)"),
+  prob = c("1/2", "1/4", "1/4"),
+  surprisal = c("1 bit", "2 bits", "2 bits"),
+  fill = c("#DEEBF7", "#9ECAE1", "#9ECAE1")
+)
+old_par <- par(mar = c(4, 4.5, 1, 1), las = 1)
+plot.new()
+plot.window(xlim = c(0, 1), ylim = c(0, 1), xaxs = "i", yaxs = "i")
+rect(
+  xleft = toss_pairs$left,
+  ybottom = toss_pairs$bottom,
+  xright = toss_pairs$right,
+  ytop = toss_pairs$top,
+  col = toss_pairs$fill,
+  border = "black"
+)
+text(
+  x = (toss_pairs$left + toss_pairs$right) / 2,
+  y = (toss_pairs$bottom + toss_pairs$top) / 2,
+  labels = paste0(
+    toss_pairs$pair,
+    "\nprobability ", toss_pairs$prob,
+    "\nsurprisal ", toss_pairs$surprisal
+  ),
+  col = "black"
+)
+axis(side = 1, at = c(0.25, 0.75), labels = c("0", "1"), tick = FALSE)
+axis(side = 2, at = c(0, 0.5, 1))
+title(xlab = "Value of X", ylab = "Probability of Y given X")
+par(old_par)
+```
+
+The three [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of values $(\rvar, \fnrvar)$.
+Each box's area is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of its pair.
+:::
+
+:::

@@ -1,0 +1,21 @@
+::: {#exm-entropy-chain-rule-two-tosses}
+#### Adding up the uncertainty of two tosses
+
+<!-- no-figure: the first example of the two tosses draws them -->
+
+For the two tosses of @exm-joint-entropy-two-tosses,
+the first toss has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{\Rvar} = 1$ [bit](#def-bit).
+@exm-conditional-entropy-two-tosses finds the [conditional entropy](#def-conditional-entropy) $\entropyf{\fnRvar \given \Rvar} = 0.5$ bits.
+@thm-entropy-chain-rule adds the two to give the [joint entropy](#def-joint-entropy):
+
+$$
+\begin{aligned}
+\entropyf{\Rvar, \fnRvar}
+&= 1 + 0.5 \\
+&= 1.5 \text{ bits},
+\end{aligned}
+$$ {#eq-exm-entropy-chain-rule-two-tosses}
+
+the value that @exm-joint-entropy-two-tosses finds from the three [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair).
+
+:::

@@ -1,0 +1,20 @@
+::: {#exm-conditional-entropy-two-tosses}
+#### Uncertainty left after the first toss
+
+<!-- no-figure: the first example of the two tosses draws them -->
+
+For the two tosses of @exm-joint-entropy-two-tosses,
+the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(0, 0)$ has [conditional surprisal](#def-conditional-surprisal) $\surprisalf{0 \given 0} = 0$ [bits](#def-bit).
+The pairs $(1, 0)$ and $(1, 1)$ each have conditional surprisal $1$ bit.
+The [conditional entropy](#def-conditional-entropy) is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of these values,
+each weighted by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of its pair:
+
+$$
+\begin{aligned}
+\entropyf{\fnRvar \given \Rvar}
+&= \tfrac{1}{2} \cdot 0 + \tfrac{1}{4} \cdot 1 + \tfrac{1}{4} \cdot 1 \\
+&= 0.5 \text{ bits}.
+\end{aligned}
+$$ {#eq-exm-conditional-entropy-two-tosses}
+
+:::

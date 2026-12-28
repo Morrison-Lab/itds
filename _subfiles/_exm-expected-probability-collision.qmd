@@ -1,0 +1,73 @@
+::: {#exm-expected-probability-collision}
+#### Two tosses of a loaded coin
+
+A coin lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $3/4$.
+Let $\Rvar$ be the result of one toss.
+The probability of the side that lands up is $3/4$ when that side is heads
+and $1/4$ when it is tails,
+so its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is
+
+$$
+\begin{aligned}
+\E{\P(\Rvar)}
+&= \tfrac{3}{4} \cdot \tfrac{3}{4} + \tfrac{1}{4} \cdot \tfrac{1}{4} \\
+&= \tfrac{5}{8}.
+\end{aligned}
+$$ {#eq-exm-expected-probability-collision}
+
+@fig-collision-coin draws two tosses of the coin as a box with area $1$.
+The two tosses match in the shaded parts,
+whose areas are $9/16$ and $1/16$.
+Added together, these areas give the [collision probability](#def-collision-probability) $5/8$, as in @thm-expected-probability-collision.
+
+::: {#fig-collision-coin}
+
+```{r}
+#| label: collision-coin
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 5
+#| fig-height: 4.6
+#| fig-alt: >-
+#|   A square split by a vertical line and a horizontal line, each three
+#|   quarters of the way along. The large lower left part, heads then heads,
+#|   and the small upper right part, tails then tails, are shaded and labeled
+#|   9/16 and 1/16. The other two parts are unshaded and labeled 3/16.
+coin_pairs <- data.frame(
+  left = c(0, 0.75, 0, 0.75),
+  bottom = c(0, 0, 0.75, 0.75),
+  right = c(0.75, 1, 0.75, 1),
+  top = c(0.75, 0.75, 1, 1),
+  area = c("9/16", "3/16", "3/16", "1/16"),
+  fill = c("#A6CEE3", "white", "white", "#A6CEE3")
+)
+old_par <- par(mar = c(4, 4.5, 1, 1), las = 1)
+plot.new()
+plot.window(xlim = c(0, 1), ylim = c(0, 1), asp = 1)
+rect(
+  xleft = coin_pairs$left,
+  ybottom = coin_pairs$bottom,
+  xright = coin_pairs$right,
+  ytop = coin_pairs$top,
+  col = coin_pairs$fill,
+  border = "black"
+)
+text(
+  x = (coin_pairs$left + coin_pairs$right) / 2,
+  y = (coin_pairs$bottom + coin_pairs$top) / 2,
+  labels = coin_pairs$area,
+  col = "black"
+)
+side_centers <- c(0.375, 0.875)
+side_names <- c("heads", "tails")
+axis(side = 1, at = side_centers, labels = side_names, tick = FALSE, pos = 0)
+axis(side = 2, at = side_centers, labels = side_names, tick = FALSE, pos = 0)
+title(xlab = "First toss", ylab = "Second toss")
+par(old_par)
+```
+
+Two tosses of a coin that lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $3/4$.
+Each part's area is its probability, and the shaded parts are the matches.
+:::
+
+:::

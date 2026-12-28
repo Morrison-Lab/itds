@@ -1,0 +1,23 @@
+::: {#exm-conditional-entropy-iterated-two-tosses}
+#### One toss at a time
+
+<!-- no-figure: the first example of the two tosses draws them -->
+
+For the two tosses of @exm-joint-entropy-two-tosses,
+the inner [conditional expectation](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) in @thm-conditional-entropy-iterated is a function of $\Rvar$.
+It is $0$ [bits](#def-bit) when $\Rvar = 0$ and $1$ bit when $\Rvar = 1$,
+as @exm-entropy-given-value-two-tosses computes.
+These values are the values of $\Rvar$ itself,
+so the outer [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is
+
+$$
+\begin{aligned}
+\entropyf{\fnRvar \given \Rvar}
+&= \E{\Rvar} \\
+&= 0.5 \text{ bits}.
+\end{aligned}
+$$ {#eq-exm-conditional-entropy-iterated-two-tosses}
+
+It agrees with the [conditional entropy](#def-conditional-entropy) in @exm-conditional-entropy-two-tosses.
+
+:::
