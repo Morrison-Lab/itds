@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 08:29:53 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 10:22:08 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule for entropy</a> splits the entropy of a pair of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>. The same <a href="https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument">argument</a> extends to longer lists of variables and to <a href="./mutual-information.html#def-mutual-information">mutual information</a>.</p>
 </section><section><section id="sec-chain-rules" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Chain rules</h1>
@@ -641,7 +641,7 @@ Figure&nbsp;1: The <a href="./mutual-information.html#def-mutual-information">mu
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="chain-rules_files/figure-revealjs/data-processing-inequality-noisy-copies-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The mutual information of the first variable with the last one in a chain of noisy copies."><img data-src="chain-rules_files/figure-revealjs/data-processing-inequality-noisy-copies-figure-1.svg" alt="Bar chart of bits about the first variable against the number of noisy copies, from 0 to 10. The bars fall quickly: 1 bit with no copy, 0.278 after one, 0.096 after two, 0.034 after three, and almost nothing after five." width="672"></a></p>
+<figure><p><a href="chain-rules_files/figure-html/data-processing-inequality-noisy-copies-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The mutual information of the first variable with the last one in a chain of noisy copies."><img data-src="chain-rules_files/figure-html/data-processing-inequality-noisy-copies-figure-1.svg" alt="Bar chart of bits about the first variable against the number of noisy copies, from 0 to 10. The bars fall quickly: 1 bit with no copy, 0.278 after one, 0.096 after two, 0.034 after three, and almost nothing after five." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1491,41 +1491,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
