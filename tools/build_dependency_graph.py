@@ -14,8 +14,11 @@ Writes JSON (default `<root>/dependency-graph.json`) and prints cycles and
 forward references (a div that uses one defined later on the same page).
 It also records the site's modules, the sidebar sections of `<root>/_quarto-website.yml`
 in reading order, so the site-wide tree can group its boxes by module and page.
+A page that the `render:` list of `<root>/_quarto.yml` or `<root>/_quarto-website.yml`
+excludes with `"!path.qmd"` is left out, since the site does not publish it.
 Stdlib only, so it can run in any notes repo's pre-render step; reading the
-modules needs PyYAML, and without it the graph is written with no modules.
+modules and the excluded pages needs PyYAML, and without it the graph is written
+with no modules and with every page.
 
     python3 tools/build_dependency_graph.py [--root .] [--pages chapters] [--out FILE] [--site lds] [--fail]
 """
@@ -30,6 +33,7 @@ KINDS = ("def", "thm", "lem", "prp", "cor")
 DIV_OPEN = re.compile(r"^(:{3,})\s*\{[^}]*#((?:%s)-[A-Za-z0-9_-]+)[^}]*\}\s*$" % "|".join(KINDS))
 DIV_ANY = re.compile(r"^(:{3,})(?:\s*\{.*\}|\s*\S+)?\s*$")
 INCLUDE = re.compile(r"\{\{<\s*include\s+(\S+?)\s*>\}\}")
+FENCE = re.compile(r"\s*(`{3,}|~{3,})(.*)$")
 AT_REF = re.compile(r"(?<![\w@/.])@((?:%s)-[A-Za-z0-9_-]+)" % "|".join(KINDS))
 LINK = re.compile(r"\]\(\s*<?([^)\s>]*?)#((?:%s)-[A-Za-z0-9_-]+)>?[^)]*\)" % "|".join(KINDS))
 URL_SITE = re.compile(r"https?://[^/]+/([^/]+)/([^/#?]+?)\.(?:html|qmd)$")
@@ -98,20 +102,18 @@ def sidebar_modules(contents):
     return out
 
 
-def modules(root, pages_dir):
-    """The site's modules, from the sidebar of `<root>/_quarto-website.yml`, as JSON records.
+def read_config(config, loses):
+    """The mapping in one Quarto config file, or {} when it is missing or unreadable.
 
-    Only pages directly under `pages_dir` count, named by stem as graph nodes are; a page
-    listed twice stays in its first module.  [] when there is no config or no PyYAML.
+    `loses` ends the warning that says what the graph goes without.
     """
-    config = root / "_quarto-website.yml"
     if not config.exists():
-        return []
+        return {}
     try:
         import yaml
     except ImportError:
-        print("warning: no PyYAML; the graph records no modules", file=sys.stderr)
-        return []
+        print(f"warning: no PyYAML, so {loses}", file=sys.stderr)
+        return {}
 
     class Loader(yaml.SafeLoader):
         """A safe loader that reads a Quarto tag such as `!expr` as no value instead of failing."""
@@ -120,9 +122,34 @@ def modules(root, pages_dir):
     try:
         config_data = yaml.load(config.read_text(encoding="utf-8"), Loader=Loader) or {}
     except yaml.YAMLError as e:
-        print(f"warning: cannot parse {config}, so the graph records no modules: {e}", file=sys.stderr)
-        return []
-    website = config_data.get("website") if isinstance(config_data, dict) else None
+        print(f"warning: cannot parse {config}, so {loses}: {e}", file=sys.stderr)
+        return {}
+    return config_data if isinstance(config_data, dict) else {}
+
+
+def excluded_pages(root):
+    """The paths, relative to `root`, that a `render:` list excludes with `"!path"`.
+
+    A pattern may hold wildcards, as in Quarto's own `render:` list.
+    """
+    out = set()
+    for name in ("_quarto.yml", "_quarto-website.yml"):
+        project = read_config(root / name, "the graph keeps pages that it excludes").get("project")
+        render = project.get("render") if isinstance(project, dict) else None
+        for item in render if isinstance(render, list) else []:
+            pattern = item[1:].strip().lstrip("/") if isinstance(item, str) and item.startswith("!") else ""
+            if pattern:  # Path.glob raises on an empty pattern
+                out.update(p.resolve() for p in root.glob(pattern))
+    return out
+
+
+def modules(root, pages_dir):
+    """The site's modules, from the sidebar of `<root>/_quarto-website.yml`, as JSON records.
+
+    Only pages directly under `pages_dir` count, named by stem as graph nodes are; a page
+    listed twice stays in its first module.  [] when there is no config or no PyYAML.
+    """
+    website = read_config(root / "_quarto-website.yml", "the graph records no modules").get("website")
     sidebar = website.get("sidebar") if isinstance(website, dict) else None
     sidebars = sidebar if isinstance(sidebar, list) else [sidebar or {}]
     contents = [x for sb in sidebars if isinstance(sb, dict) for x in sb.get("contents") or []]
@@ -168,6 +195,19 @@ def expand_numbered(path, seen=()):
         yield line, source, number
 
 
+def source_lines(path):
+    """A file's lines as git numbers them, split at newlines only.
+
+    `str.splitlines` also splits at a form feed or U+2028, which would shift every
+    later line number. A byte that is not UTF-8 is replaced instead of raising, so
+    one badly encoded page does not stop a check that reads the whole site.
+    """
+    lines = path.read_text(encoding="utf-8", errors="replace").split("\n")
+    if lines[-1] == "":
+        lines.pop()  # the newline ending the file does not start a line
+    return lines
+
+
 def expand_traced(path, seen=(), via=()):
     """Like `expand_numbered`, with a fourth item: the include lines the line came through.
 
@@ -176,11 +216,14 @@ def expand_traced(path, seen=(), via=()):
     adds or moves an include line can be traced to every line it brings in.
     """
     seen = seen or (path,)
-    in_code = False
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-        if line.lstrip().startswith("```"):
-            in_code = not in_code
-        m = None if in_code else INCLUDE.search(line)
+    fence = ""  # the run of backticks or tildes that opened the current code block
+    for number, line in enumerate(source_lines(path), start=1):
+        mark = FENCE.match(line)
+        if mark and not fence and not (mark[1][0] == "`" and "`" in mark[2]):
+            fence = mark[1]
+        elif mark and fence and mark[1].startswith(fence) and not mark[2].strip():
+            fence = ""
+        m = None if fence else INCLUDE.search(line)
         if m and not line.lstrip().startswith("<!--"):
             # Quarto resolves a leading `/` against the project root, and a
             # nested relative include against the page, not the subfile.
@@ -189,12 +232,12 @@ def expand_traced(path, seen=(), via=()):
                 sub = (project_root(seen[0]) / target.lstrip("/")).resolve()
             else:
                 sub = (path.parent / target).resolve()
-            if not sub.exists() and not target.startswith("/"):
+            if not sub.is_file() and not target.startswith("/"):
                 sub = (seen[0].parent / target).resolve()
-            if sub.exists() and sub not in seen:
+            if sub.is_file() and sub not in seen:
                 yield from expand_traced(sub, seen + (sub,), via + ((path, number),))
                 continue
-            if not sub.exists():
+            if not sub.is_file():
                 print(f"warning: {path}: include target not found: {m.group(1)}", file=sys.stderr)
         yield line, path, number, via
 
@@ -257,7 +300,10 @@ def key(site, page, id_):
 
 def build(root, site, pages_dir="chapters"):
     # A `_`-prefixed file is an include, never a page: Quarto does not render it.
-    chapters = sorted(p for p in (root / pages_dir).glob("*.qmd") if not p.name.startswith("_"))
+    # Nor does it render a page that the config excludes, so a link to one would be dead.
+    excluded = excluded_pages(root)
+    chapters = sorted(p for p in (root / pages_dir).glob("*.qmd")
+                      if not p.name.startswith("_") and p.resolve() not in excluded)
     pages = {}
     for qmd in chapters:
         pages[qmd.stem] = parse_page(qmd, site)
