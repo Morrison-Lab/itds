@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 10:22:01 (PST)
+Last modified: 2026-12-28 13:53:23 (PST)
 
 This page builds on the definitions of [entropy, cross-entropy and Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#sec-entropy) in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
@@ -283,6 +283,62 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &= 10 \text{ bits}.
 > \end{aligned}
 > \tag{15}$$
+>
+> [Figure 2](#fig-surprisal-coins) draws the case of three tosses, with one binary digit for each toss.
+>
+> Show code
+>
+> ``` downlit
+> # every sequence of three tosses, as a path through a tree
+> n_tosses <- 3
+> node_height <- function(depth, index) {
+>   (index + 0.5) * 2^(n_tosses - depth)
+> }
+> old_par <- par(mar = c(3, 0.5, 0.5, 0.5))
+> plot(
+>   x = NULL,
+>   xlim = c(0, n_tosses + 0.4),
+>   ylim = c(2^n_tosses, 0),
+>   axes = FALSE,
+>   ann = FALSE
+> )
+> for (depth in seq_len(n_tosses)) {
+>   index <- seq_len(2^depth) - 1
+>   parent_height <- node_height(depth - 1, index %/% 2)
+>   child_height <- node_height(depth, index)
+>   segments(
+>     x0 = depth - 1,
+>     y0 = parent_height,
+>     x1 = depth,
+>     y1 = child_height,
+>     lwd = 2,
+>     col = ifelse(index %% 2 == 0, yes = "#0072B2", no = "#D55E00")
+>   )
+>   text(
+>     x = depth - 0.5,
+>     y = (parent_height + child_height) / 2,
+>     labels = index %% 2,
+>     pos = ifelse(index %% 2 == 0, yes = 3, no = 1)
+>   )
+> }
+> digits <- sapply(
+>   X = 2^((n_tosses:1) - 1),
+>   FUN = function(place) index %/% place %% 2
+> )
+> codes <- apply(X = digits, MARGIN = 1, FUN = paste0, collapse = "")
+> text(x = n_tosses, y = child_height, labels = codes, pos = 4)
+> axis(
+>   side = 1,
+>   at = seq_len(n_tosses) - 0.5,
+>   labels = paste("toss", seq_len(n_tosses)),
+>   tick = FALSE
+> )
+> par(old_par)
+> ```
+>
+> [![A tree that grows from left to right. The start splits into two branches, each branch splits in two again, and each of the four new branches splits in two once more. The eight ends are labeled with the binary numbers from 000 to 111. Each upper branch is a head, labeled 0, and each lower branch is a tail, labeled 1.](entropy_files/figure-html/surprisal-coins-1.svg)](entropy_files/figure-html/surprisal-coins-1.svg "Figure 2: The eight equally likely results of three tosses of a fair coin. A head adds the digit 0 and a tail adds the digit 1, so three digits name each result.")
+>
+> Figure 2: The eight equally likely results of three tosses of a fair coin. A head adds the digit $0$ and a tail adds the digit $1$, so three digits name each result.
 
 > **NOTE:**
 >
@@ -353,6 +409,39 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > &\approx 0.693 \text{ nats}.
 > \end{aligned}
 > \tag{20}$$
+>
+> [Figure 3](#fig-coin-nats) shows the surprisal of every [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), with bits on the left axis and nats on the right.
+>
+> Show code
+>
+> ``` downlit
+> # one surprisal curve, read in two units
+> probs <- seq(from = 1 / 32, to = 1, by = 0.001)
+> old_par <- par(mar = c(4, 4, 1, 4.5), las = 1)
+> plot(
+>   x = probs,
+>   y = -log2(probs),
+>   type = "l",
+>   lwd = 2.5,
+>   col = "#0072B2",
+>   xlim = c(0, 1),
+>   ylim = c(0, 5),
+>   xlab = "Probability of the outcome",
+>   ylab = "Surprisal (bits)"
+> )
+> nats_ticks <- seq(from = 0, to = 3, by = 0.5)
+> axis(side = 4, at = nats_ticks / log(2), labels = nats_ticks)
+> mtext(text = "Surprisal (nats)", side = 4, line = 3, las = 0)
+> abline(h = 1, lty = 3)
+> segments(x0 = 0.5, y0 = 0, x1 = 0.5, y1 = 1, lty = 3)
+> points(x = 0.5, y = 1, pch = 19, cex = 1.3)
+> text(x = 0.5, y = 1, labels = "one toss lands heads", adj = c(-0.08, -0.8))
+> par(old_par)
+> ```
+>
+> [![A curve that falls from 5 bits at probability 1/32 to 0 at probability 1. The left axis counts bits from 0 to 5, and the right axis counts nats from 0 to 3. A point on the curve at probability 0.5 has dotted lines to both axes, at 1 bit and at about 0.69 nats.](entropy_files/figure-html/coin-nats-1.svg)](entropy_files/figure-html/coin-nats-1.svg "Figure 3: The surprisal of an outcome, in bits and in nats.")
+>
+> Figure 3: The [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of an [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome), in [bits](#def-bit) and in [nats](#def-nat).
 
 > **NOTE:**
 >
@@ -623,7 +712,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > \end{aligned}
 > \tag{38}$$
 >
-> [Figure 2](#fig-collision-coin) draws two tosses of the coin as a box with area $1$. The two tosses match in the shaded parts, whose areas are $9/16$ and $1/16$. Added together, these areas give the [collision probability](#def-collision-probability) $5/8$, as in [Theorem 5](#thm-expected-probability-collision).
+> [Figure 4](#fig-collision-coin) draws two tosses of the coin as a box with area $1$. The two tosses match in the shaded parts, whose areas are $9/16$ and $1/16$. Added together, these areas give the [collision probability](#def-collision-probability) $5/8$, as in [Theorem 5](#thm-expected-probability-collision).
 >
 > Show code
 >
@@ -661,9 +750,9 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > par(old_par)
 > ```
 >
-> [![A square split by a vertical line and a horizontal line, each three quarters of the way along. The large lower left part, heads then heads, and the small upper right part, tails then tails, are shaded and labeled 9/16 and 1/16. The other two parts are unshaded and labeled 3/16.](entropy_files/figure-html/collision-coin-1.svg)](entropy_files/figure-html/collision-coin-1.svg "Figure 2: Two tosses of a coin that lands heads with probability 3/4. Each part’s area is its probability, and the shaded parts are the matches.")
+> [![A square split by a vertical line and a horizontal line, each three quarters of the way along. The large lower left part, heads then heads, and the small upper right part, tails then tails, are shaded and labeled 9/16 and 1/16. The other two parts are unshaded and labeled 3/16.](entropy_files/figure-html/collision-coin-1.svg)](entropy_files/figure-html/collision-coin-1.svg "Figure 4: Two tosses of a coin that lands heads with probability 3/4. Each part’s area is its probability, and the shaded parts are the matches.")
 >
-> Figure 2: Two tosses of a coin that lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $3/4$. Each part’s area is its probability, and the shaded parts are the matches.
+> Figure 4: Two tosses of a coin that lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $3/4$. Each part’s area is its probability, and the shaded parts are the matches.
 
 > **NOTE:**
 >
@@ -873,7 +962,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 
 > **NOTE:**
 >
-> **Example 21 (A second toss only after heads)** Toss a fair coin, and toss it again only if it lands heads. Let $X$ be $1$ if the first toss is heads, and $0$ otherwise. Let $Y$ be $1$ if there is a second toss and it is heads, and $0$ otherwise. [Figure 3](#fig-joint-entropy-two-tosses) draws the three possible [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of values with their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and [joint surprisals](#def-joint-surprisal). The [joint entropy](#def-joint-entropy) is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the three [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), each weighted by its probability:
+> **Example 21 (A second toss only after heads)** Toss a fair coin, and toss it again only if it lands heads. Let $X$ be $1$ if the first toss is heads, and $0$ otherwise. Let $Y$ be $1$ if there is a second toss and it is heads, and $0$ otherwise. [Figure 5](#fig-joint-entropy-two-tosses) draws the three possible [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of values with their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and [joint surprisals](#def-joint-surprisal). The [joint entropy](#def-joint-entropy) is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the three [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), each weighted by its probability:
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}}
@@ -922,9 +1011,9 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 > par(old_par)
 > ```
 >
-> [![A square of area 1 split into a left half and a right half, for the two values of X. The left half is one box, the pair 0, 0, with probability 1/2 and surprisal 1 bit. The right half is split into two boxes of equal height, the pairs 1, 0 and 1, 1, each with probability 1/4 and surprisal 2 bits.](entropy_files/figure-html/joint-entropy-two-tosses-1.svg)](entropy_files/figure-html/joint-entropy-two-tosses-1.svg "Figure 3: The three pairs of values (x, y). Each box’s area is the probability of its pair.")
+> [![A square of area 1 split into a left half and a right half, for the two values of X. The left half is one box, the pair 0, 0, with probability 1/2 and surprisal 1 bit. The right half is split into two boxes of equal height, the pairs 1, 0 and 1, 1, each with probability 1/4 and surprisal 2 bits.](entropy_files/figure-html/joint-entropy-two-tosses-1.svg)](entropy_files/figure-html/joint-entropy-two-tosses-1.svg "Figure 5: The three pairs of values (x, y). Each box’s area is the probability of its pair.")
 >
-> Figure 3: The three [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of values $(x, y)$. Each box’s area is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of its pair.
+> Figure 5: The three [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of values $(x, y)$. Each box’s area is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of its pair.
 
 > **NOTE:**
 >

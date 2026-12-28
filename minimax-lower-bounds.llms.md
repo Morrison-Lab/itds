@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 10:22:01 (PST)
+Last modified: 2026-12-28 13:53:23 (PST)
 
 Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a treatment works from $100$ patients. We might ask for a better [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) than the fraction of successes, and how much better any estimator could be. A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [minimax risk](#def-minimax-risk) shows how much improvement is still possible: it is a [mean squared error](#def-mse-parameter-value) that every estimator reaches or exceeds for some value of the true probability. The proofs turn an accurate estimator into an accurate [guess](fano-inequality.llms.md#def-guess), and use the results on wrong guesses from [Testing between two distributions](testing-two-distributions.llms.md) and [Fano’s inequality](fano-inequality.llms.md).
 
@@ -149,7 +149,53 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > $${{R^{*}_{n}}\mathopen{}\left(\mathopen{}\left[0, 1\right]\mathclose{}\right)\mathclose{}} \le \frac{1}{4 \mathopen{}\left(\sqrt{n} + 1\right)\mathclose{}^2}.
 > \tag{7}$$
 >
-> With $16$ flips this [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) is $0.01$, the height of the dashed line in [Figure 2](#fig-worst-case-mse). A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is harder to find, because it must hold for every estimator. The rest of this page proves lower bounds.
+> With $16$ flips this [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) is $0.01$, the height of the dashed line in [Figure 2](#fig-worst-case-mse). [Figure 3](#fig-minimax-risk) compares the two estimators for other numbers of flips.
+>
+> Show code
+>
+> ``` downlit
+> # worst-case errors of two estimators of a coin's probability of heads
+> n_flips <- 1:100
+> fraction_error <- 1 / (4 * n_flips)
+> second_error <- 1 / (4 * (sqrt(n_flips) + 1)^2)
+> old_par <- par(mar = c(4, 5.5, 2.5, 1), las = 1)
+> plot(
+>   x = n_flips,
+>   y = fraction_error,
+>   type = "l",
+>   log = "y",
+>   lwd = 2,
+>   lty = 2,
+>   col = "#D55E00",
+>   ylim = c(0.0015, 0.3),
+>   yaxt = "n",
+>   xlab = "Number of flips",
+>   ylab = ""
+> )
+> lines(x = n_flips, y = second_error, lwd = 2, col = "#0072B2")
+> error_ticks <- c(0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2)
+> axis(side = 2, at = error_ticks, labels = error_ticks)
+> title(ylab = "Worst-case mean squared error", line = 4)
+> points(x = 16, y = second_error[16], pch = 19, col = "#0072B2")
+> legend(
+>   x = "top",
+>   inset = c(0, -0.16),
+>   xpd = TRUE,
+>   horiz = TRUE,
+>   bty = "n",
+>   lwd = 2,
+>   lty = c(2, 1),
+>   col = c("#D55E00", "#0072B2"),
+>   legend = c("fraction of heads", "second estimator")
+> )
+> par(old_par)
+> ```
+>
+> [![Two falling curves of worst-case mean squared error against the number of flips, from 1 to 100, on a logarithmic vertical axis. The dashed curve for the fraction of heads starts at 0.25 and ends at 0.0025. The solid curve for the second estimator starts at 0.0625, stays lower, and ends at about 0.002. The curves come closer together as the number of flips grows.](minimax-lower-bounds_files/figure-html/minimax-risk-1.svg)](minimax-lower-bounds_files/figure-html/minimax-risk-1.svg "Figure 3: The worst-case mean squared error of the two estimators in Example 2. Each curve is an upper bound on the minimax risk. The dot marks 16 flips.")
+>
+> Figure 3: The [worst-case mean squared error](#def-worst-case-mse) of the two [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) in [Example 2](#exm-worst-case-mse). Each curve is an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [minimax risk](#def-minimax-risk). The dot marks $16$ flips.
+>
+> A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is harder to find, because it must hold for every estimator. The rest of this page proves lower bounds.
 >
 > For this problem, the [minimax risk](#def-minimax-risk) is known, and it is equal to the upper bound ([Wikipedia contributors 2026](#ref-wikipedia_minimax_estimator)). For most problems it is not known, and the methods below still give a lower bound.
 
@@ -265,7 +311,7 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 
 > **NOTE:**
 >
-> **Example 6 (Accuracy that no estimator can beat)** [Figure 3](#fig-coin-minimax-risk) shows both sides of [Corollary 1](#cor-coin-minimax-risk) as errors on the scale of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads, by taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root). With $n= 100$ flips, the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) has a [root mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-rmse) of at most $\sqrt{1 / 400} = 0.05$. Every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a root mean squared error of at least $\sqrt{3 / 25600} \approx 0.011$ for some coin. Both numbers are halved when the number of flips is multiplied by $4$. So the [worst-case mean squared error](#def-worst-case-mse) of the fraction of heads falls as fast as that of any estimator, apart from a constant factor.
+> **Example 6 (Accuracy that no estimator can beat)** [Figure 4](#fig-coin-minimax-risk) shows both sides of [Corollary 1](#cor-coin-minimax-risk) as errors on the scale of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads, by taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root). With $n= 100$ flips, the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) has a [root mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-rmse) of at most $\sqrt{1 / 400} = 0.05$. Every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a root mean squared error of at least $\sqrt{3 / 25600} \approx 0.011$ for some coin. Both numbers are halved when the number of flips is multiplied by $4$. So the [worst-case mean squared error](#def-worst-case-mse) of the fraction of heads falls as fast as that of any estimator, apart from a constant factor.
 >
 > Show code
 >
@@ -317,9 +363,9 @@ Suppose that we [estimate](https://morrison-lab.github.io/sds/estimation.html#de
 > par(old_par)
 > ```
 >
-> [![](minimax-lower-bounds_files/figure-html/coin-minimax-risk-1.svg)](minimax-lower-bounds_files/figure-html/coin-minimax-risk-1.svg "Figure 3: Square roots of the worst-case mean squared error of the fraction of heads and of the lower bound on the minimax risk. The square root of the minimax risk is in the shaded region.")
+> [![](minimax-lower-bounds_files/figure-html/coin-minimax-risk-1.svg)](minimax-lower-bounds_files/figure-html/coin-minimax-risk-1.svg "Figure 4: Square roots of the worst-case mean squared error of the fraction of heads and of the lower bound on the minimax risk. The square root of the minimax risk is in the shaded region.")
 >
-> Figure 3: [Square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [worst-case mean squared error](#def-worst-case-mse) of the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) and of the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [minimax risk](#def-minimax-risk). The square root of the minimax risk is in the shaded region.
+> Figure 4: [Square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [worst-case mean squared error](#def-worst-case-mse) of the [fraction of heads](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) and of the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [minimax risk](#def-minimax-risk). The square root of the minimax risk is in the shaded region.
 
 # 4 Many values of the parameter
 

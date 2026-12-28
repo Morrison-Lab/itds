@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 10:22:01 (PST)
+Last modified: 2026-12-28 13:53:23 (PST)
 
 An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and [Reed–Solomon codes](#def-reed-solomon-code), and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.
 
@@ -113,6 +113,71 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 > **NOTE:**
 >
 > **Example 3 (The repetition code corrects one error)** The repetition code sends each [bit](entropy.llms.md#def-bit) three times: $E(0) = 000$ and $E(1) = 111$. Its [minimum distance](#def-hamming-distance) is $d = 3$, so by [Theorem 1](#thm-distance-corrects-errors) it corrects $t = 1$ error: a received $010$ decodes to $000$, the codeword it is nearest to. The price is the [rate](channel-capacity.llms.md#def-code-rate), $R = 1/3$. MacKay ([2003, chap. 1](#ref-mackay2003information)) calls this code $R_3$, and the [channel capacity page](channel-capacity.llms.md#exm-repetition-code) finds its error [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) on a noisy channel.
+>
+> [Figure 2](#fig-repetition-code-distance) puts the eight received words at the corners of a cube, where each edge changes one digit.
+>
+> Show code
+>
+> ``` downlit
+> # the eight received words as corners of a cube
+> corners <- expand.grid(first = 0:1, second = 0:1, third = 0:1)
+> corners$x <- corners$first + 0.45 * corners$second
+> corners$y <- corners$third + 0.35 * corners$second
+> corners$n_ones <- corners$first + corners$second + corners$third
+> corners$word <- paste0(corners$first, corners$second, corners$third)
+> pairs <- expand.grid(from = 1:8, to = 1:8)
+> n_changes <- abs(corners$first[pairs$from] - corners$first[pairs$to]) +
+>   abs(corners$second[pairs$from] - corners$second[pairs$to]) +
+>   abs(corners$third[pairs$from] - corners$third[pairs$to])
+> edges <- pairs[pairs$from < pairs$to & n_changes == 1, ]
+> near_ones <- corners$n_ones >= 2
+> is_codeword <- corners$n_ones %in% c(0, 3)
+> old_par <- par(mar = c(0.5, 0.5, 2.5, 0.5))
+> plot(
+>   x = NULL,
+>   xlim = c(-0.3, 1.75),
+>   ylim = c(-0.15, 1.5),
+>   asp = 1,
+>   axes = FALSE,
+>   ann = FALSE
+> )
+> segments(
+>   x0 = corners$x[edges$from],
+>   y0 = corners$y[edges$from],
+>   x1 = corners$x[edges$to],
+>   y1 = corners$y[edges$to],
+>   col = "gray60"
+> )
+> points(
+>   x = corners$x,
+>   y = corners$y,
+>   pch = ifelse(near_ones, yes = 15, no = 19),
+>   cex = ifelse(is_codeword, yes = 3, no = 1.6),
+>   col = ifelse(near_ones, yes = "#D55E00", no = "#0072B2")
+> )
+> text(
+>   x = corners$x,
+>   y = corners$y,
+>   labels = corners$word,
+>   pos = ifelse(corners$first == 1, yes = 4, no = 2),
+>   offset = 0.9
+> )
+> legend(
+>   x = "top",
+>   inset = c(0, -0.14),
+>   xpd = TRUE,
+>   horiz = TRUE,
+>   bty = "n",
+>   pch = c(19, 15),
+>   col = c("#0072B2", "#D55E00"),
+>   legend = c("decodes to 000", "decodes to 111")
+> )
+> par(old_par)
+> ```
+>
+> [![A cube with the eight three-digit binary words at its corners. The corner 000 and the three corners one edge away from it, 100, 010 and 001, are blue circles. The corner 111 and the three corners one edge away from it, 011, 101 and 110, are orange squares. The corners 000 and 111 are larger than the others.](error-correcting-codes_files/figure-html/repetition-code-distance-1.svg)](error-correcting-codes_files/figure-html/repetition-code-distance-1.svg "Figure 2: The eight words that can arrive when the repetition code sends 000 or 111, the two large markers. Every word is one edge or less from exactly one of the two codewords.")
+>
+> Figure 2: The eight words that can arrive when the [repetition code](channel-capacity.llms.md#exm-repetition-code) sends $000$ or $111$, the two large markers. Every word is one edge or less from exactly one of the two [codewords](#def-block-code).
 
 > **NOTE:**
 >
@@ -159,7 +224,7 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 >
 > $$H y = H c + H e_j = 0 + (\text{column } j \text{ of } H), \tag{5}$$
 >
-> which is $j$ in base 2. For example, if $c = 0101010$ arrives as $y = 0101110$, then $H y = (1, 0, 1)$, which is 5 in base 2, so the decoder flips position 5. [Figure 2](#fig-hamming-code) shows the two parity checks that fail.
+> which is $j$ in base 2. For example, if $c = 0101010$ arrives as $y = 0101110$, then $H y = (1, 0, 1)$, which is 5 in base 2, so the decoder flips position 5. [Figure 3](#fig-hamming-code) shows the two parity checks that fail.
 >
 > Show code
 >
@@ -221,9 +286,9 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 > par(old_par)
 > ```
 >
-> [![A grid with three rows and seven columns that shows the parity-check matrix. Blue cells are ones and white cells are zeros. Under the columns is the received word, 0 1 0 1 1 1 0. The first row has ones in columns 4 to 7 and is marked "fails". The second row has ones in columns 2, 3, 6 and 7 and is marked "passes". The third row has ones in columns 1, 3, 5 and 7 and is marked "fails". An orange box surrounds column 5, which has ones in the first and third rows only.](error-correcting-codes_files/figure-html/hamming-code-1.svg)](error-correcting-codes_files/figure-html/hamming-code-1.svg "Figure 2: The received word 0101110 against the rows of H. A row’s check fails when the received word has an odd number of 1s in its blue columns. Column 5 is the only one with a 1 in the first and third rows and a 0 in the second.")
+> [![A grid with three rows and seven columns that shows the parity-check matrix. Blue cells are ones and white cells are zeros. Under the columns is the received word, 0 1 0 1 1 1 0. The first row has ones in columns 4 to 7 and is marked "fails". The second row has ones in columns 2, 3, 6 and 7 and is marked "passes". The third row has ones in columns 1, 3, 5 and 7 and is marked "fails". An orange box surrounds column 5, which has ones in the first and third rows only.](error-correcting-codes_files/figure-html/hamming-code-1.svg)](error-correcting-codes_files/figure-html/hamming-code-1.svg "Figure 3: The received word 0101110 against the rows of H. A row’s check fails when the received word has an odd number of 1s in its blue columns. Column 5 is the only one with a 1 in the first and third rows and a 0 in the second.")
 >
-> Figure 2: The received word $0101110$ against the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of $H$. A row’s check fails when the received word has an odd number of 1s in its blue [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). Column 5 is the only one with a 1 in the first and third rows and a 0 in the second.
+> Figure 3: The received word $0101110$ against the [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of $H$. A row’s check fails when the received word has an odd number of 1s in its blue [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column). Column 5 is the only one with a 1 in the first and third rows and a 0 in the second.
 >
 > MacKay ([2003, sec. 1.2](#ref-mackay2003information)) builds the same code from parity checks, with its positions in a different order.
 
@@ -280,7 +345,7 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 >
 > $$E(m) = (1, 3, 0, 2, 4), \tag{9}$$
 >
-> since $f_m(2) = 5 \equiv 0$, $f_m(3) = 7 \equiv 2$ and $f_m(4) = 9 \equiv 4$. By [Theorem 3](#thm-reed-solomon-distance) the [minimum distance](#def-hamming-distance) is $5 - 2 + 1 = 4$, so the code corrects one error. In terms of lines: with one error, the true line passes through at least four of the five received values. Any other line meets the true line in at most one point, so it passes through at most two of the received values, and the nearest codeword is the true line. [Figure 3](#fig-reed-solomon) shows the message $(1, 2)$ with an error in one value.
+> since $f_m(2) = 5 \equiv 0$, $f_m(3) = 7 \equiv 2$ and $f_m(4) = 9 \equiv 4$. By [Theorem 3](#thm-reed-solomon-distance) the [minimum distance](#def-hamming-distance) is $5 - 2 + 1 = 4$, so the code corrects one error. In terms of lines: with one error, the true line passes through at least four of the five received values. Any other line meets the true line in at most one point, so it passes through at most two of the received values, and the nearest codeword is the true line. [Figure 4](#fig-reed-solomon) shows the message $(1, 2)$ with an error in one value.
 >
 > Show code
 >
@@ -332,9 +397,9 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 > par(old_par)
 > ```
 >
-> [![Value modulo 5 against the position, from 0 to 4. Filled blue points at (0, 1), (1, 3), (2, 0) and (4, 4) are received values that lie on the true line, 1 plus 2t modulo 5. The line is drawn as two rising dashed segments, because it wraps from 5 to 0 at position 2. An orange cross at (3, 1) is the received value with the error, and a hollow blue circle at (3, 2), on the line, is the value that was sent.](error-correcting-codes_files/figure-html/reed-solomon-1.svg)](error-correcting-codes_files/figure-html/reed-solomon-1.svg "Figure 3: The codeword (1, 3, 0, 2, 4) arrives as (1, 3, 0, 1, 4). The dashed line is 1 + 2t modulo 5, which wraps from 5 to 0 at t = 2. Four of the five received values lie on it.")
+> [![Value modulo 5 against the position, from 0 to 4. Filled blue points at (0, 1), (1, 3), (2, 0) and (4, 4) are received values that lie on the true line, 1 plus 2t modulo 5. The line is drawn as two rising dashed segments, because it wraps from 5 to 0 at position 2. An orange cross at (3, 1) is the received value with the error, and a hollow blue circle at (3, 2), on the line, is the value that was sent.](error-correcting-codes_files/figure-html/reed-solomon-1.svg)](error-correcting-codes_files/figure-html/reed-solomon-1.svg "Figure 4: The codeword (1, 3, 0, 2, 4) arrives as (1, 3, 0, 1, 4). The dashed line is 1 + 2t modulo 5, which wraps from 5 to 0 at t = 2. Four of the five received values lie on it.")
 >
-> Figure 3: The codeword $(1, 3, 0, 2, 4)$ arrives as $(1, 3, 0, 1, 4)$. The dashed line is $1 + 2t$ modulo 5, which wraps from 5 to 0 at $t = 2$. Four of the five received values lie on it.
+> Figure 4: The codeword $(1, 3, 0, 2, 4)$ arrives as $(1, 3, 0, 1, 4)$. The dashed line is $1 + 2t$ modulo 5, which wraps from 5 to 0 at $t = 2$. Four of the five received values lie on it.
 
 ## 4 From codes to complexity
 
@@ -380,6 +445,43 @@ Complexity theory uses codes that can be decoded by reading only a few symbols o
 > - $x = 11 \mapsto 0110$, since $x \cdot a = a_1 + a_2 \pmod 2$.
 >
 > Every nonzero codeword has [weight](#def-weight) 2, which is $2^{k-1}$, as [Theorem 4](#thm-hadamard-distance) says.
+>
+> [Figure 5](#fig-hadamard-code) shows the four [codewords](#def-block-code) as [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row). Any two rows differ in exactly two of the four positions.
+>
+> Show code
+>
+> ``` downlit
+> # each row is a codeword: products of message and position, modulo 2
+> binary_pairs <- cbind(first = c(0, 0, 1, 1), second = c(0, 1, 0, 1))
+> pair_labels <- c("00", "01", "10", "11")
+> codewords <- (binary_pairs %*% t(binary_pairs)) %% 2
+> old_par <- par(mar = c(0.5, 4.5, 4, 0.5), las = 1)
+> image(
+>   x = 1:4,
+>   y = 1:4,
+>   z = t(codewords),
+>   col = c("white", "#0072B2"),
+>   ylim = c(4.5, 0.5),
+>   axes = FALSE,
+>   xlab = "",
+>   ylab = "Message"
+> )
+> abline(h = 0.5 + 0:4, v = 0.5 + 0:4, col = "gray60")
+> text(
+>   x = col(codewords),
+>   y = row(codewords),
+>   labels = codewords,
+>   col = ifelse(codewords == 1, yes = "white", no = "black")
+> )
+> axis(side = 2, at = 1:4, labels = pair_labels, tick = FALSE)
+> axis(side = 3, at = 1:4, labels = pair_labels, tick = FALSE)
+> mtext(text = "Position", side = 3, line = 2.5)
+> par(old_par)
+> ```
+>
+> [![A grid with four rows, the messages 00, 01, 10 and 11, and four columns, the positions 00, 01, 10 and 11. Digits of 1 are in dark cells and digits of 0 are in white cells. The rows are 0000, 0101, 0011 and 0110. Every row except the first has two dark cells.](error-correcting-codes_files/figure-html/hadamard-code-1.svg)](error-correcting-codes_files/figure-html/hadamard-code-1.svg "Figure 5: The codewords of the Hadamard code for messages of two digits.")
+>
+> Figure 5: The [codewords](#def-block-code) of the [Hadamard code](#def-hadamard-code) for messages of two digits.
 
 > **NOTE:**
 >

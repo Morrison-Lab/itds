@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 10:22:08 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 13:53:22 (PST)</p>
 </section><section class="slide level2"><p>Suppose that we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that a treatment works from <span class="math inline">\(100\)</span> patients. We might ask for a better <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> than the fraction of successes, and how much better any estimator could be. A <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="#/def-minimax-risk">minimax risk</a> shows how much improvement is still possible: it is a <a href="#/def-mse-parameter-value">mean squared error</a> that every estimator reaches or exceeds for some value of the true probability. The proofs turn an accurate estimator into an accurate <a href="./fano-inequality.html#def-guess">guess</a>, and use the results on wrong guesses from <a href="./testing-two-distributions.html">Testing between two distributions</a> <!-- check-title-references: allow --> and <a href="./fano-inequality.html">Fano’s inequality</a>. <!-- check-title-references: allow --></p>
 </section><section><section id="sec-worst-case-error" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The worst case of an estimator</h1>
@@ -391,7 +391,7 @@ Figure&nbsp;1: <a href="#/def-mse-parameter-value">Mean squared error</a> of the
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="minimax-lower-bounds_files/figure-html/mse-parameter-value-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Mean squared error of the fraction of heads as an estimator of the probability of heads."><img data-src="minimax-lower-bounds_files/figure-html/mse-parameter-value-1.svg" width="672"></a></p>
+<figure><p><a href="minimax-lower-bounds_files/figure-revealjs/mse-parameter-value-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Mean squared error of the fraction of heads as an estimator of the probability of heads."><img data-src="minimax-lower-bounds_files/figure-revealjs/mse-parameter-value-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -455,7 +455,7 @@ Figure&nbsp;2: <a href="#/def-mse-parameter-value">Mean squared errors</a> of tw
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="minimax-lower-bounds_files/figure-html/worst-case-mse-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Mean squared errors of two estimators of the probability of heads from 16 flips. The second one is less accurate for a very biased coin, and it has the smaller worst case."><img data-src="minimax-lower-bounds_files/figure-html/worst-case-mse-1.svg" width="672"></a></p>
+<figure><p><a href="minimax-lower-bounds_files/figure-revealjs/worst-case-mse-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Mean squared errors of two estimators of the probability of heads from 16 flips. The second one is less accurate for a very biased coin, and it has the smaller worst case."><img data-src="minimax-lower-bounds_files/figure-revealjs/worst-case-mse-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -478,7 +478,58 @@ Figure&nbsp;2: <a href="#/def-mse-parameter-value">Mean squared errors</a> of tw
 <p><span id="eq-exm-minimax-risk"><span class="math display">\[
 {{R^{*}_{n}}\mathopen{}\left(\mathopen{}\left[0, 1\right]\mathclose{}\right)\mathclose{}} \le \frac{1}{4 \mathopen{}\left(\sqrt{n} + 1\right)\mathclose{}^2}.
 \tag{7}\]</span></span></p>
-<p>With <span class="math inline">\(16\)</span> flips this <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> is <span class="math inline">\(0.01\)</span>, the height of the dashed line in <a href="#/fig-worst-case-mse" class="quarto-xref">Figure&nbsp;2</a>. A <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> is harder to find, because it must hold for every estimator. The rest of this page proves lower bounds.</p>
+<p>With <span class="math inline">\(16\)</span> flips this <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> is <span class="math inline">\(0.01\)</span>, the height of the dashed line in <a href="#/fig-worst-case-mse" class="quarto-xref">Figure&nbsp;2</a>. <a href="#/fig-minimax-risk" class="quarto-xref">Figure&nbsp;3</a> compares the two estimators for other numbers of flips.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># worst-case errors of two estimators of a coin's probability of heads</span></span>
+<span id="cb3-2"><a aria-label="2"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">100</span></span>
+<span id="cb3-3"><a aria-label="3"></a>fraction_error <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> n_flips)</span>
+<span id="cb3-4"><a aria-label="4"></a>second_error <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> (<span class="fu">sqrt</span>(n_flips) <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb3-5"><a aria-label="5"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="fl">5.5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a><span class="fu">plot</span>(</span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="at">x =</span> n_flips,</span>
+<span id="cb3-8"><a aria-label="8"></a>  <span class="at">y =</span> fraction_error,</span>
+<span id="cb3-9"><a aria-label="9"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="at">log =</span> <span class="st">"y"</span>,</span>
+<span id="cb3-11"><a aria-label="11"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="at">lty =</span> <span class="dv">2</span>,</span>
+<span id="cb3-13"><a aria-label="13"></a>  <span class="at">col =</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb3-14"><a aria-label="14"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.0015</span>, <span class="fl">0.3</span>),</span>
+<span id="cb3-15"><a aria-label="15"></a>  <span class="at">yaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-16"><a aria-label="16"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
+<span id="cb3-17"><a aria-label="17"></a>  <span class="at">ylab =</span> <span class="st">""</span></span>
+<span id="cb3-18"><a aria-label="18"></a>)</span>
+<span id="cb3-19"><a aria-label="19"></a><span class="fu">lines</span>(<span class="at">x =</span> n_flips, <span class="at">y =</span> second_error, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#0072B2"</span>)</span>
+<span id="cb3-20"><a aria-label="20"></a>error_ticks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.002</span>, <span class="fl">0.005</span>, <span class="fl">0.01</span>, <span class="fl">0.02</span>, <span class="fl">0.05</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span>)</span>
+<span id="cb3-21"><a aria-label="21"></a><span class="fu">axis</span>(<span class="at">side =</span> <span class="dv">2</span>, <span class="at">at =</span> error_ticks, <span class="at">labels =</span> error_ticks)</span>
+<span id="cb3-22"><a aria-label="22"></a><span class="fu">title</span>(<span class="at">ylab =</span> <span class="st">"Worst-case mean squared error"</span>, <span class="at">line =</span> <span class="dv">4</span>)</span>
+<span id="cb3-23"><a aria-label="23"></a><span class="fu">points</span>(<span class="at">x =</span> <span class="dv">16</span>, <span class="at">y =</span> second_error[<span class="dv">16</span>], <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#0072B2"</span>)</span>
+<span id="cb3-24"><a aria-label="24"></a><span class="fu">legend</span>(</span>
+<span id="cb3-25"><a aria-label="25"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb3-26"><a aria-label="26"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb3-27"><a aria-label="27"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-28"><a aria-label="28"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-29"><a aria-label="29"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb3-30"><a aria-label="30"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb3-31"><a aria-label="31"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>),</span>
+<span id="cb3-32"><a aria-label="32"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#D55E00"</span>, <span class="st">"#0072B2"</span>),</span>
+<span id="cb3-33"><a aria-label="33"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fraction of heads"</span>, <span class="st">"second estimator"</span>)</span>
+<span id="cb3-34"><a aria-label="34"></a>)</span>
+<span id="cb3-35"><a aria-label="35"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-minimax-risk" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-minimax-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The <a href="#/def-worst-case-mse">worst-case mean squared error</a> of the two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimators</a> in <a href="#/exm-worst-case-mse" class="quarto-xref">Example&nbsp;2</a>. Each curve is an <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> on the <a href="#/def-minimax-risk">minimax risk</a>. The dot marks <span class="math inline">\(16\)</span> flips.
+</figcaption><div aria-describedby="fig-minimax-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="minimax-lower-bounds_files/figure-revealjs/minimax-risk-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The worst-case mean squared error of the two estimators in Example&nbsp;2. Each curve is an upper bound on the minimax risk. The dot marks 16 flips."><img data-src="minimax-lower-bounds_files/figure-revealjs/minimax-risk-1.svg" alt="Two falling curves of worst-case mean squared error against the number of flips, from 1 to 100, on a logarithmic vertical axis. The dashed curve for the fraction of heads starts at 0.25 and ends at 0.0025. The solid curve for the second estimator starts at 0.0625, stays lower, and ends at about 0.002. The curves come closer together as the number of flips grows." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>A <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> is harder to find, because it must hold for every estimator. The rest of this page proves lower bounds.</p>
 <p>For this problem, the <a href="#/def-minimax-risk">minimax risk</a> is known, and it is equal to the upper bound <span class="citation" data-cites="wikipedia_minimax_estimator">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026</a>)</span>. For most problems it is not known, and the methods below still give a lower bound.</p>
 </div>
 </section></section><section><section id="sec-le-cam" class="title-slide slide level1 center" data-number="3"><h1>
@@ -575,60 +626,60 @@ Figure&nbsp;2: <a href="#/def-mse-parameter-value">Mean squared errors</a> of tw
 \tag{17}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-coin-minimax-risk" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Accuracy that no estimator can beat)</strong></span> <a href="#/fig-coin-minimax-risk" class="quarto-xref">Figure&nbsp;3</a> shows both sides of <a href="#/cor-coin-minimax-risk" class="quarto-xref">Corollary&nbsp;1</a> as errors on the scale of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads, by taking <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square roots</a>. With <span class="math inline">\(n= 100\)</span> flips, the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a> has a <a href="https://morrison-lab.github.io/sds/estimation.html#def-rmse">root mean squared error</a> of at most <span class="math inline">\(\sqrt{1 / 400} = 0.05\)</span>. Every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> has a root mean squared error of at least <span class="math inline">\(\sqrt{3 / 25600} \approx 0.011\)</span> for some coin. Both numbers are halved when the number of flips is multiplied by <span class="math inline">\(4\)</span>. So the <a href="#/def-worst-case-mse">worst-case mean squared error</a> of the fraction of heads falls as fast as that of any estimator, apart from a constant factor.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># worst-case root mean squared error: fraction of heads, and the lower bound</span></span>
-<span id="cb3-2"><a aria-label="2"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="fu">log10</span>(<span class="dv">3</span>), <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">200</span>)</span>
-<span id="cb3-3"><a aria-label="3"></a>rmse_fraction <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> n_flips))</span>
-<span id="cb3-4"><a aria-label="4"></a>rmse_bound <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">3</span> <span class="sc">/</span> (<span class="dv">256</span> <span class="sc">*</span> n_flips))</span>
-<span id="cb3-5"><a aria-label="5"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb3-6"><a aria-label="6"></a><span class="fu">plot</span>(</span>
-<span id="cb3-7"><a aria-label="7"></a>  <span class="at">x =</span> n_flips,</span>
-<span id="cb3-8"><a aria-label="8"></a>  <span class="at">y =</span> rmse_fraction,</span>
-<span id="cb3-9"><a aria-label="9"></a>  <span class="at">type =</span> <span class="st">"n"</span>,</span>
-<span id="cb3-10"><a aria-label="10"></a>  <span class="at">log =</span> <span class="st">"xy"</span>,</span>
-<span id="cb3-11"><a aria-label="11"></a>  <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
-<span id="cb3-12"><a aria-label="12"></a>  <span class="at">yaxt =</span> <span class="st">"n"</span>,</span>
-<span id="cb3-13"><a aria-label="13"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.001</span>, <span class="fl">0.3</span>),</span>
-<span id="cb3-14"><a aria-label="14"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
-<span id="cb3-15"><a aria-label="15"></a>  <span class="at">ylab =</span> <span class="st">""</span></span>
-<span id="cb3-16"><a aria-label="16"></a>)</span>
-<span id="cb3-17"><a aria-label="17"></a><span class="fu">title</span>(<span class="at">ylab =</span> <span class="st">"Root mean squared error"</span>, <span class="at">line =</span> <span class="fl">3.8</span>)</span>
-<span id="cb3-18"><a aria-label="18"></a>ticks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">10000</span>)</span>
-<span id="cb3-19"><a aria-label="19"></a><span class="fu">axis</span>(</span>
-<span id="cb3-20"><a aria-label="20"></a>  <span class="at">side =</span> <span class="dv">1</span>,</span>
-<span id="cb3-21"><a aria-label="21"></a>  <span class="at">at =</span> ticks,</span>
-<span id="cb3-22"><a aria-label="22"></a>  <span class="at">labels =</span> <span class="fu">format</span>(ticks, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-23"><a aria-label="23"></a>)</span>
-<span id="cb3-24"><a aria-label="24"></a><span class="fu">axis</span>(<span class="at">side =</span> <span class="dv">2</span>, <span class="at">at =</span> <span class="fu">c</span>(<span class="fl">0.001</span>, <span class="fl">0.01</span>, <span class="fl">0.1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0.001"</span>, <span class="st">"0.01"</span>, <span class="st">"0.1"</span>))</span>
-<span id="cb3-25"><a aria-label="25"></a><span class="fu">polygon</span>(</span>
-<span id="cb3-26"><a aria-label="26"></a>  <span class="at">x =</span> <span class="fu">c</span>(n_flips, <span class="fu">rev</span>(n_flips)),</span>
-<span id="cb3-27"><a aria-label="27"></a>  <span class="at">y =</span> <span class="fu">c</span>(rmse_fraction, <span class="fu">rev</span>(rmse_bound)),</span>
-<span id="cb3-28"><a aria-label="28"></a>  <span class="at">col =</span> <span class="st">"#DDDDDD"</span>,</span>
-<span id="cb3-29"><a aria-label="29"></a>  <span class="at">border =</span> <span class="cn">NA</span></span>
-<span id="cb3-30"><a aria-label="30"></a>)</span>
-<span id="cb3-31"><a aria-label="31"></a><span class="fu">lines</span>(<span class="at">x =</span> n_flips, <span class="at">y =</span> rmse_fraction, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#0072B2"</span>)</span>
-<span id="cb3-32"><a aria-label="32"></a><span class="fu">lines</span>(<span class="at">x =</span> n_flips, <span class="at">y =</span> rmse_bound, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb3-33"><a aria-label="33"></a><span class="fu">box</span>()</span>
-<span id="cb3-34"><a aria-label="34"></a><span class="fu">legend</span>(</span>
-<span id="cb3-35"><a aria-label="35"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb3-36"><a aria-label="36"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb3-37"><a aria-label="37"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-38"><a aria-label="38"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb3-39"><a aria-label="39"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb3-40"><a aria-label="40"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb3-41"><a aria-label="41"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb3-42"><a aria-label="42"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
-<span id="cb3-43"><a aria-label="43"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fraction of heads"</span>, <span class="st">"lower bound"</span>)</span>
-<span id="cb3-44"><a aria-label="44"></a>)</span>
-<span id="cb3-45"><a aria-label="45"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 6 (Accuracy that no estimator can beat)</strong></span> <a href="#/fig-coin-minimax-risk" class="quarto-xref">Figure&nbsp;4</a> shows both sides of <a href="#/cor-coin-minimax-risk" class="quarto-xref">Corollary&nbsp;1</a> as errors on the scale of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads, by taking <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square roots</a>. With <span class="math inline">\(n= 100\)</span> flips, the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a> has a <a href="https://morrison-lab.github.io/sds/estimation.html#def-rmse">root mean squared error</a> of at most <span class="math inline">\(\sqrt{1 / 400} = 0.05\)</span>. Every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> has a root mean squared error of at least <span class="math inline">\(\sqrt{3 / 25600} \approx 0.011\)</span> for some coin. Both numbers are halved when the number of flips is multiplied by <span class="math inline">\(4\)</span>. So the <a href="#/def-worst-case-mse">worst-case mean squared error</a> of the fraction of heads falls as fast as that of any estimator, apart from a constant factor.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># worst-case root mean squared error: fraction of heads, and the lower bound</span></span>
+<span id="cb4-2"><a aria-label="2"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="fu">log10</span>(<span class="dv">3</span>), <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">200</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>rmse_fraction <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> n_flips))</span>
+<span id="cb4-4"><a aria-label="4"></a>rmse_bound <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">3</span> <span class="sc">/</span> (<span class="dv">256</span> <span class="sc">*</span> n_flips))</span>
+<span id="cb4-5"><a aria-label="5"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb4-6"><a aria-label="6"></a><span class="fu">plot</span>(</span>
+<span id="cb4-7"><a aria-label="7"></a>  <span class="at">x =</span> n_flips,</span>
+<span id="cb4-8"><a aria-label="8"></a>  <span class="at">y =</span> rmse_fraction,</span>
+<span id="cb4-9"><a aria-label="9"></a>  <span class="at">type =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-10"><a aria-label="10"></a>  <span class="at">log =</span> <span class="st">"xy"</span>,</span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="at">xaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="at">yaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.001</span>, <span class="fl">0.3</span>),</span>
+<span id="cb4-14"><a aria-label="14"></a>  <span class="at">xlab =</span> <span class="st">"Number of flips"</span>,</span>
+<span id="cb4-15"><a aria-label="15"></a>  <span class="at">ylab =</span> <span class="st">""</span></span>
+<span id="cb4-16"><a aria-label="16"></a>)</span>
+<span id="cb4-17"><a aria-label="17"></a><span class="fu">title</span>(<span class="at">ylab =</span> <span class="st">"Root mean squared error"</span>, <span class="at">line =</span> <span class="fl">3.8</span>)</span>
+<span id="cb4-18"><a aria-label="18"></a>ticks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">10000</span>)</span>
+<span id="cb4-19"><a aria-label="19"></a><span class="fu">axis</span>(</span>
+<span id="cb4-20"><a aria-label="20"></a>  <span class="at">side =</span> <span class="dv">1</span>,</span>
+<span id="cb4-21"><a aria-label="21"></a>  <span class="at">at =</span> ticks,</span>
+<span id="cb4-22"><a aria-label="22"></a>  <span class="at">labels =</span> <span class="fu">format</span>(ticks, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-23"><a aria-label="23"></a>)</span>
+<span id="cb4-24"><a aria-label="24"></a><span class="fu">axis</span>(<span class="at">side =</span> <span class="dv">2</span>, <span class="at">at =</span> <span class="fu">c</span>(<span class="fl">0.001</span>, <span class="fl">0.01</span>, <span class="fl">0.1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0.001"</span>, <span class="st">"0.01"</span>, <span class="st">"0.1"</span>))</span>
+<span id="cb4-25"><a aria-label="25"></a><span class="fu">polygon</span>(</span>
+<span id="cb4-26"><a aria-label="26"></a>  <span class="at">x =</span> <span class="fu">c</span>(n_flips, <span class="fu">rev</span>(n_flips)),</span>
+<span id="cb4-27"><a aria-label="27"></a>  <span class="at">y =</span> <span class="fu">c</span>(rmse_fraction, <span class="fu">rev</span>(rmse_bound)),</span>
+<span id="cb4-28"><a aria-label="28"></a>  <span class="at">col =</span> <span class="st">"#DDDDDD"</span>,</span>
+<span id="cb4-29"><a aria-label="29"></a>  <span class="at">border =</span> <span class="cn">NA</span></span>
+<span id="cb4-30"><a aria-label="30"></a>)</span>
+<span id="cb4-31"><a aria-label="31"></a><span class="fu">lines</span>(<span class="at">x =</span> n_flips, <span class="at">y =</span> rmse_fraction, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#0072B2"</span>)</span>
+<span id="cb4-32"><a aria-label="32"></a><span class="fu">lines</span>(<span class="at">x =</span> n_flips, <span class="at">y =</span> rmse_bound, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb4-33"><a aria-label="33"></a><span class="fu">box</span>()</span>
+<span id="cb4-34"><a aria-label="34"></a><span class="fu">legend</span>(</span>
+<span id="cb4-35"><a aria-label="35"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb4-36"><a aria-label="36"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb4-37"><a aria-label="37"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-38"><a aria-label="38"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb4-39"><a aria-label="39"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb4-40"><a aria-label="40"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb4-41"><a aria-label="41"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb4-42"><a aria-label="42"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
+<span id="cb4-43"><a aria-label="43"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"fraction of heads"</span>, <span class="st">"lower bound"</span>)</span>
+<span id="cb4-44"><a aria-label="44"></a>)</span>
+<span id="cb4-45"><a aria-label="45"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-coin-minimax-risk" class="quarto-float quarto-figure quarto-figure-center" alt="Root mean squared error against the number of flips, both on logarithmic scales, from 3 to 10000 flips. Two parallel straight lines fall from left to right, and the solid line is above the dashed one. The solid line falls from about 0.29 to 0.005. The dashed line falls from about 0.06 to 0.001. The region between the lines is shaded.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-coin-minimax-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">Square roots</a> of the <a href="#/def-worst-case-mse">worst-case mean squared error</a> of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a> and of the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="#/def-minimax-risk">minimax risk</a>. The square root of the minimax risk is in the shaded region.
+Figure&nbsp;4: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">Square roots</a> of the <a href="#/def-worst-case-mse">worst-case mean squared error</a> of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">fraction of heads</a> and of the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="#/def-minimax-risk">minimax risk</a>. The square root of the minimax risk is in the shaded region.
 </figcaption><div aria-describedby="fig-coin-minimax-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="minimax-lower-bounds_files/figure-html/coin-minimax-risk-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Square roots of the worst-case mean squared error of the fraction of heads and of the lower bound on the minimax risk. The square root of the minimax risk is in the shaded region."><img data-src="minimax-lower-bounds_files/figure-html/coin-minimax-risk-1.svg" width="672"></a></p>
+<figure><p><a href="minimax-lower-bounds_files/figure-revealjs/coin-minimax-risk-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Square roots of the worst-case mean squared error of the fraction of heads and of the lower bound on the minimax risk. The square root of the minimax risk is in the shaded region."><img data-src="minimax-lower-bounds_files/figure-revealjs/coin-minimax-risk-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1501,6 +1552,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
