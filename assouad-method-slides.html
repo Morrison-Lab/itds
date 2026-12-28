@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 07:20:50 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 08:29:53 (PST)</p>
 </section><section class="slide level2"><p>Many studies <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> more than one number. A trial estimates the success <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of every treatment, and a regression estimates one <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression">coefficient</a> for every <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariate</a>. A <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="https://morrison-lab.github.io/sds/estimation.html#def-mse">mean squared error</a> of such an estimate shows how much any other method could improve it. <a href="./minimax-lower-bounds.html#thm-assouad">Assouad’s method</a> finds one by asking a separate question for each component: which of two values does it have? Its simple form uses one separation and one <a href="https://morrison-lab.github.io/pds/entropy.html#def-divergence">divergence</a> <a href="https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier">for all</a> the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector">components</a>, so the worst component <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit">limits</a> every term. <a href="#/thm-assouad-averages">A stronger form</a> has a separate term for each component, and gives lower bounds for groups of different sizes, for <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression">logistic regression</a>, and for a whole curve. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so divergences are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-one-question" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> One question for each component</h1>
@@ -399,7 +399,7 @@ Figure&nbsp;1: The eight <a href="https://morrison-lab.github.io/mcs/chapters/re
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="assouad-method_files/figure-html/hypercube-family-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The eight lists of a hypercube family with three blocks. Each edge joins two lists that differ in one entry."><img data-src="assouad-method_files/figure-html/hypercube-family-1.svg" width="672"></a></p>
+<figure><p><a href="assouad-method_files/figure-revealjs/hypercube-family-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The eight lists of a hypercube family with three blocks. Each edge joins two lists that differ in one entry."><img data-src="assouad-method_files/figure-revealjs/hypercube-family-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -543,6 +543,36 @@ Table&nbsp;1: The report for each of the four parameters.
 \tag{12}\]</span></span></p>
 <p>The second step is <a href="./testing-two-distributions.html#thm-pinsker">Pinsker’s inequality</a>. The third step is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen">Jensen’s inequality</a>, because the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> is a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave">concave function</a>. We insert this <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> into <a href="#/eq-assouad-averages" class="quarto-xref">Equation&nbsp;4</a> with <span class="math inline">\(\Delta_{j} = \Delta\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-assouad-neighbors" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Four treatments with fifty patients each)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one bound -->
+<p>Each of four treatments has success <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> or <span class="math inline">\(0.55\)</span>, and each is given to <span class="math inline">\(50\)</span> patients. This <a href="#/def-hypercube-family">hypercube family</a> has <span class="math inline">\(k= 4\)</span> <a href="#/def-hypercube-family">blocks</a>. Each block has separation <span class="math inline">\(\Delta= 0.05\)</span>. Two neighboring <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list">lists</a> differ in one treatment only, so the <a href="https://morrison-lab.github.io/pds/entropy.html#def-divergence">divergence</a> between their results is that of <span class="math inline">\(50\)</span> tosses of one coin. The chunk <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">averages</a> it over the two directions and computes the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> in <a href="#/eq-assouad-neighbors" class="quarto-xref">Equation&nbsp;10</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>success <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">low =</span> <span class="fl">0.5</span>, <span class="at">high =</span> <span class="fl">0.55</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a>coin_divergence <span class="ot">&lt;-</span> <span class="cf">function</span>(p, q) {</span>
+<span id="cb2-3"><a aria-label="3"></a>  p <span class="sc">*</span> <span class="fu">log</span>(p <span class="sc">/</span> q) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">*</span> <span class="fu">log</span>((<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> q))</span>
+<span id="cb2-4"><a aria-label="4"></a>}</span>
+<span id="cb2-5"><a aria-label="5"></a>up <span class="ot">&lt;-</span> <span class="fu">coin_divergence</span>(success[[<span class="st">"low"</span>]], success[[<span class="st">"high"</span>]])</span>
+<span id="cb2-6"><a aria-label="6"></a>down <span class="ot">&lt;-</span> <span class="fu">coin_divergence</span>(success[[<span class="st">"high"</span>]], success[[<span class="st">"low"</span>]])</span>
+<span id="cb2-7"><a aria-label="7"></a>information <span class="ot">&lt;-</span> <span class="dv">50</span> <span class="sc">*</span> (up <span class="sc">+</span> down) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb2-8"><a aria-label="8"></a>separation <span class="ot">&lt;-</span> success[[<span class="st">"high"</span>]] <span class="sc">-</span> success[[<span class="st">"low"</span>]]</span>
+<span id="cb2-9"><a aria-label="9"></a>error_bound <span class="ot">&lt;-</span> <span class="dv">4</span> <span class="sc">*</span> separation<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">8</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">sqrt</span>(information <span class="sc">/</span> <span class="dv">2</span>))</span>
+<span id="cb2-10"><a aria-label="10"></a>middle_error <span class="ot">&lt;-</span> <span class="dv">4</span> <span class="sc">*</span> (separation <span class="sc">/</span> <span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb2-11"><a aria-label="11"></a><span class="fu">signif</span>(</span>
+<span id="cb2-12"><a aria-label="12"></a>  <span class="fu">c</span>(</span>
+<span id="cb2-13"><a aria-label="13"></a>    <span class="at">information =</span> information,</span>
+<span id="cb2-14"><a aria-label="14"></a>    <span class="at">error_bound =</span> error_bound,</span>
+<span id="cb2-15"><a aria-label="15"></a>    <span class="at">middle_error =</span> middle_error</span>
+<span id="cb2-16"><a aria-label="16"></a>  ),</span>
+<span id="cb2-17"><a aria-label="17"></a>  <span class="dv">3</span></span>
+<span id="cb2-18"><a aria-label="18"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt;  information  error_bound middle_error 
+#&gt;     0.251000     0.000807     0.002500</code></pre>
+</div>
+</div>
+<p>Every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> has a <a href="https://morrison-lab.github.io/sds/estimation.html#def-mse">mean squared error</a> that, averaged over the <span class="math inline">\(16\)</span> lists, is at least 0.00081. The estimator that always gives <span class="math inline">\(0.525\)</span> for each treatment has the error 0.0025, about 3 times as large.</p>
+</div>
 </section></section><section><section id="sec-unequal-groups" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Groups of different sizes</h1>
 
@@ -577,7 +607,7 @@ Table&nbsp;1: The report for each of the four parameters.
 <p>For the last claim, the <a href="./minimax-lower-bounds.html#exm-worst-case-mse">mean squared error of a proportion</a> is largest when the true probability is <span class="math inline">\(\tfrac{1}{2}\)</span>. There it is <span class="math inline">\(1 / (4 {n_{j}})\)</span>, and all <span class="math inline">\(k\)</span> probabilities can be <span class="math inline">\(\tfrac{1}{2}\)</span> at the same time.</p>
 </div>
 </section><section class="slide level2"><div id="exm-unequal-groups" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The smallest group determines most of the error)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (The smallest group determines most of the error)</strong></span> &nbsp;</p>
 <!-- no-figure: the example adds three numbers -->
 <p>Three treatments are given to <span class="math inline">\(25\)</span>, <span class="math inline">\(100\)</span>, and <span class="math inline">\(400\)</span> patients. The sum in <a href="#/eq-unequal-groups" class="quarto-xref">Equation&nbsp;13</a> is</p>
 <p><span id="eq-exm-unequal-groups"><span class="math display">\[
@@ -609,17 +639,30 @@ A''(\eta) = {\operatorname{expit}\mathopen{}\left(\eta\right)\mathclose{}} \math
 \tag{19}\]</span></span></p>
 <p>because the product of a number and one minus the number is at most <span class="math inline">\(\tfrac{1}{4}\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-logistic-divergence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Log-odds of zero and one)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers -->
+<p>Let the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds">log-odds</a> be <span class="math inline">\(\eta_0 = 0\)</span> and <span class="math inline">\(\eta_1 = 1\)</span>. The <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> of success are <span class="math inline">\({\operatorname{expit}\mathopen{}\left(0\right)\mathclose{}} = 0.5\)</span> and <span class="math inline">\({\operatorname{expit}\mathopen{}\left(1\right)\mathclose{}} \approx 0.731\)</span>. The formula in <a href="#/eq-logistic-divergence-exact" class="quarto-xref">Equation&nbsp;18</a> gives the <a href="https://morrison-lab.github.io/pds/entropy.html#def-divergence">divergence</a> in <a href="./entropy.html#def-nat">nats</a>:</p>
+<p><span id="eq-exm-logistic-divergence"><span class="math display">\[
+\begin{aligned}
+{{D_{\mathrm{KL}}}\mathopen{}\left(p_0 \,\Vert\, p_1\right)\mathclose{}}
+&amp;= {\ln\mathopen{}\left(1 + \text{e}^{1}\right)\mathclose{}} - {\ln\mathopen{}\left(1 + \text{e}^{0}\right)\mathclose{}} - \tfrac{1}{2} \\
+&amp;\approx 0.120.
+\end{aligned}
+\tag{20}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> in <a href="#/lem-logistic-divergence" class="quarto-xref">Lemma&nbsp;1</a> is <span class="math inline">\(1^2 / 8 = 0.125\)</span>, a little larger.</p>
+</div>
 </section><section class="slide level2"><div id="thm-logistic-lower-bound" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Every estimator of logistic regression coefficients has an error of at least a sum over the covariates)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n}\)</span> be known <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector">vectors</a> with <span class="math inline">\(k\)</span> entries each. Let <span class="math inline">\(x_{ij}\)</span> be entry <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{i}\)</span>. For each <span class="math inline">\(j\)</span>, at least one of the numbers <span class="math inline">\(x_{1 j}, \ldots, x_{nj}\)</span> is not zero. The <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">outcomes</a> <span class="math inline">\(Y_1, \ldots, Y_{n}\)</span> follow the <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression">logistic regression model</a> <span class="math inline">\({\Pr\mathopen{}\left(Y_{i} = 1\right)\mathclose{}} = {\operatorname{expit}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{i}\right)\mathclose{}}\)</span>.</p>
 <p>The <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space">parameter space</a> contains every vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> whose entries are at least <span class="math inline">\(0\)</span>, and whose entry <span class="math inline">\(j\)</span> is at most</p>
 <p><span id="eq-logistic-separation"><span class="math display">\[
 \Delta_{j} = \frac{2}{\sqrt{\sum_{i=1}^{n} x_{ij}^2}},
 \quad \text{for } j= 1, \ldots, k.
-\tag{20}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <p>Then every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> <span class="math inline">\(\hat{\theta}\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> has <a href="./minimax-lower-bounds.html#def-worst-case-mse">worst-case mean squared error</a></p>
 <p><span id="eq-logistic-lower-bound"><span class="math display">\[
 {{\operatorname{MSE}_{\sup}}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \ge \sum_{j=1}^{k} \frac{1}{4 \sum_{i=1}^{n} x_{ij}^2}.
-\tag{21}\]</span></span></p>
+\tag{22}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>We use a <a href="#/def-hypercube-family">hypercube family</a> with one <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression">coefficient</a> in each block. The two values of coefficient <span class="math inline">\(j\)</span> are <span class="math inline">\(0\)</span> and <span class="math inline">\(\Delta_{j}\)</span>. If we change entry <span class="math inline">\(j\)</span> of a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list">list</a> <span class="math inline">\(v\)</span>, then the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds">log-odds</a> of <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">outcome</a> <span class="math inline">\(i\)</span> increase or decrease by <span class="math inline">\(\Delta_{j} x_{ij}\)</span>. The outcomes are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>, so their <a href="https://morrison-lab.github.io/pds/entropy.html#def-divergence">divergences</a> add:</p>
@@ -629,24 +672,24 @@ A''(\eta) = {\operatorname{expit}\mathopen{}\left(\eta\right)\mathclose{}} \math
 &amp;\le \sum_{i=1}^{n} \frac{\Delta_{j}^2 x_{ij}^2}{8} &amp;&amp; \text{(divergence of each outcome)} \\
 &amp;= \frac{1}{2}. &amp;&amp; \text{(value of } \Delta_{j} \text{)}
 \end{aligned}
-\tag{22}\]</span></span></p>
-<p>The first step is <a href="#/lem-logistic-divergence" class="quarto-xref">Lemma&nbsp;1</a>. By <a href="./testing-two-distributions.html#thm-pinsker">Pinsker’s inequality</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> between <span class="math inline">\(p_{v}\)</span> and <span class="math inline">\(p_{{{v}^{(j)}}}\)</span> is at most <span class="math inline">\(\sqrt{\tfrac{1}{2} \cdot\tfrac{1}{2}} = \tfrac{1}{2}\)</span>. By <a href="#/eq-assouad-neighbors-distance" class="quarto-xref">Equation&nbsp;9</a> and <a href="#/thm-assouad-averages" class="quarto-xref">Theorem&nbsp;1</a>, coefficient <span class="math inline">\(j\)</span> adds at least <span class="math inline">\(\Delta_{j}^2 / 16\)</span> to the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a>, which is the term in <a href="#/eq-logistic-lower-bound" class="quarto-xref">Equation&nbsp;21</a>.</p>
+\tag{23}\]</span></span></p>
+<p>The first step is <a href="#/lem-logistic-divergence" class="quarto-xref">Lemma&nbsp;1</a>. By <a href="./testing-two-distributions.html#thm-pinsker">Pinsker’s inequality</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> between <span class="math inline">\(p_{v}\)</span> and <span class="math inline">\(p_{{{v}^{(j)}}}\)</span> is at most <span class="math inline">\(\sqrt{\tfrac{1}{2} \cdot\tfrac{1}{2}} = \tfrac{1}{2}\)</span>. By <a href="#/eq-assouad-neighbors-distance" class="quarto-xref">Equation&nbsp;9</a> and <a href="#/thm-assouad-averages" class="quarto-xref">Theorem&nbsp;1</a>, coefficient <span class="math inline">\(j\)</span> adds at least <span class="math inline">\(\Delta_{j}^2 / 16\)</span> to the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a>, which is the term in <a href="#/eq-logistic-lower-bound" class="quarto-xref">Equation&nbsp;22</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-logistic-lower-bound" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Survival on the Titanic)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 7 (Survival on the Titanic)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two pairs of numbers -->
-<p>We use <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression">logistic regression</a> to model whether each of the <span class="math inline">\(2201\)</span> people on the Titanic survived. The two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariates</a> are the constant <span class="math inline">\(1\)</span> and an <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator</a> of whether the person was a woman or girl. The chunk compares the terms of <a href="#/eq-logistic-lower-bound" class="quarto-xref">Equation&nbsp;21</a> with the large-sample <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variances</a> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, where each <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">outcome</a> is <span class="math inline">\(1\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\tfrac{1}{2}\)</span>.</p>
+<p>We use <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression">logistic regression</a> to model whether each of the <span class="math inline">\(2201\)</span> people on the Titanic survived. The two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate">covariates</a> are the constant <span class="math inline">\(1\)</span> and an <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function">indicator</a> of whether the person was a woman or girl. The chunk compares the terms of <a href="#/eq-logistic-lower-bound" class="quarto-xref">Equation&nbsp;22</a> with the large-sample <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variances</a> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, where each <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">outcome</a> is <span class="math inline">\(1\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\tfrac{1}{2}\)</span>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>people <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(Titanic)</span>
-<span id="cb2-2"><a aria-label="2"></a>female <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(people<span class="sc">$</span>Sex <span class="sc">==</span> <span class="st">"Female"</span>)</span>
-<span id="cb2-3"><a aria-label="3"></a>covariates <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">constant =</span> <span class="dv">1</span>, <span class="at">female =</span> female)</span>
-<span id="cb2-4"><a aria-label="4"></a></span>
-<span id="cb2-5"><a aria-label="5"></a><span class="co"># sums of squares and products over people, not over rows of the table</span></span>
-<span id="cb2-6"><a aria-label="6"></a>cross_products <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(covariates <span class="sc">*</span> <span class="fu">sqrt</span>(people<span class="sc">$</span>Freq))</span>
-<span id="cb2-7"><a aria-label="7"></a>lower_bound <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> <span class="fu">diag</span>(cross_products))</span>
-<span id="cb2-8"><a aria-label="8"></a><span class="co"># at zero coefficients, the information matrix is a quarter of these sums</span></span>
-<span id="cb2-9"><a aria-label="9"></a>mle_variance <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="fu">solve</span>(cross_products <span class="sc">/</span> <span class="dv">4</span>))</span>
-<span id="cb2-10"><a aria-label="10"></a><span class="fu">signif</span>(<span class="fu">rbind</span>(lower_bound, mle_variance), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>people <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(Titanic)</span>
+<span id="cb4-2"><a aria-label="2"></a>female <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(people<span class="sc">$</span>Sex <span class="sc">==</span> <span class="st">"Female"</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>covariates <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">constant =</span> <span class="dv">1</span>, <span class="at">female =</span> female)</span>
+<span id="cb4-4"><a aria-label="4"></a></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="co"># sums of squares and products over people, not over rows of the table</span></span>
+<span id="cb4-6"><a aria-label="6"></a>cross_products <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(covariates <span class="sc">*</span> <span class="fu">sqrt</span>(people<span class="sc">$</span>Freq))</span>
+<span id="cb4-7"><a aria-label="7"></a>lower_bound <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> <span class="fu">diag</span>(cross_products))</span>
+<span id="cb4-8"><a aria-label="8"></a><span class="co"># at zero coefficients, the information matrix is a quarter of these sums</span></span>
+<span id="cb4-9"><a aria-label="9"></a>mle_variance <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="fu">solve</span>(cross_products <span class="sc">/</span> <span class="dv">4</span>))</span>
+<span id="cb4-10"><a aria-label="10"></a><span class="fu">signif</span>(<span class="fu">rbind</span>(lower_bound, mle_variance), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>#&gt;              constant   female
 #&gt; lower_bound  0.000114 0.000532
@@ -665,10 +708,10 @@ A''(\eta) = {\operatorname{expit}\mathopen{}\left(\eta\right)\mathclose{}} \math
 <p><span id="eq-lipschitz-function"><span class="math display">\[
 \mathopen{}\left|{\mu\mathopen{}\left(x\right)\mathclose{}} - {\mu\mathopen{}\left(x'\right)\mathclose{}}\right|\mathclose{} \le L\mathopen{}\left|x- x'\right|\mathclose{}
 \quad \text{for all } x\text{ and } x' \text{ in } \mathopen{}\left[0, 1\right]\mathclose{}.
-\tag{23}\]</span></span></p>
+\tag{24}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-lipschitz-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (A disease probability that changes slowly with age)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 8 (A disease probability that changes slowly with age)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is one inequality for one line -->
 <p>Let <span class="math inline">\(x\)</span> be a person’s age divided by <span class="math inline">\(100\)</span>, and let <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that a person of that age has a disease. Suppose that this probability changes by at most <span class="math inline">\(0.01\)</span> per year of age, over parts of a year too. Then <span class="math inline">\(\mu\)</span> is <span class="math inline">\(1\)</span>-<a href="#/def-lipschitz-function">Lipschitz</a>. The line <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} = \tfrac{1}{4} + \tfrac{x}{2}\)</span> is <span class="math inline">\(1\)</span>-Lipschitz, because its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slope</a> is <span class="math inline">\(\tfrac{1}{2}\)</span>. The function that is <span class="math inline">\(0\)</span> below age <span class="math inline">\(50\)</span> and <span class="math inline">\(1\)</span> from age <span class="math inline">\(50\)</span> on is not <span class="math inline">\(L\)</span>-Lipschitz for any <span class="math inline">\(L\)</span>.</p>
 </div>
@@ -676,11 +719,11 @@ A''(\eta) = {\operatorname{expit}\mathopen{}\left(\eta\right)\mathclose{}} \math
 <p><span class="theorem-title"><strong>Lemma 2 (Small bumps on a flat curve are hard to detect)</strong></span> At each of the positions <span class="math inline">\(i/ n\)</span>, for <span class="math inline">\(i= 1, \ldots, n\)</span>, we observe one binary <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">outcome</a>. The outcomes are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>, and the outcome at <span class="math inline">\(x\)</span> is <span class="math inline">\(1\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span>. The function <span class="math inline">\(\mu\)</span> is <a href="#/def-lipschitz-function"><span class="math inline">\(L\)</span>-Lipschitz</a>, with values in <span class="math inline">\(\mathopen{}\left[0, 1\right]\mathclose{}\)</span>. The parameter is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector">vector</a> of the <span class="math inline">\(n\)</span> numbers <span class="math inline">\({\mu\mathopen{}\left(i/ n\right)\mathclose{}}\)</span>. Let <span class="math inline">\(m\)</span> be a positive even number that is at most <span class="math inline">\(n\)</span>. Suppose that it satisfies</p>
 <p><span id="eq-bumps-block-size"><span class="math display">\[
 m(m^2 + 2) \le \frac{3 n^2}{2 L^2}.
-\tag{24}\]</span></span></p>
+\tag{25}\]</span></span></p>
 <p>Then every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> <span class="math inline">\(\hat{\theta}\)</span> of the parameter satisfies</p>
 <p><span id="eq-bumps-lower-bound"><span class="math display">\[
 \frac{1}{n} {{\operatorname{MSE}_{\sup}}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \ge \frac{1}{384} {\mathopen{}\left(\frac{Lm}{n}\right)\mathclose{}}^{2}.
-\tag{25}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>The left side is the <a href="./minimax-lower-bounds.html#def-worst-case-mse">worst-case mean squared error</a>, averaged over the <span class="math inline">\(n\)</span> positions.</p>
 </div>
 <div class="proof">
@@ -688,7 +731,7 @@ m(m^2 + 2) \le \frac{3 n^2}{2 L^2}.
 <p><em>The <a href="#/def-hypercube-family">hypercube family</a>.</em> Block <span class="math inline">\(j\)</span> has a bump on the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a> from <span class="math inline">\((j- 1) m/ n\)</span> to <span class="math inline">\(jm/ n\)</span>. Let <span class="math inline">\({{g_{j}}\mathopen{}\left(x\right)\mathclose{}}\)</span> be <span class="math inline">\(L\)</span> times the <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance">distance</a> from <span class="math inline">\(x\)</span> to the nearer end of this interval if <span class="math inline">\(x\)</span> is inside it, and <span class="math inline">\(0\)</span> otherwise. For a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list">list</a> <span class="math inline">\(v\)</span> of <span class="math inline">\(k\)</span> zeros and ones, let</p>
 <p><span id="eq-bumps-family"><span class="math display">\[
 \mu_{v}(x) = \frac{1}{2} + \sum_{j=1}^{k} v_{j} {{g_{j}}\mathopen{}\left(x\right)\mathclose{}}.
-\tag{26}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope">slope</a> of <span class="math inline">\(\mu_{v}\)</span> is always <span class="math inline">\(0\)</span>, <span class="math inline">\(L\)</span>, or <span class="math inline">\(-L\)</span>, so the function is <span class="math inline">\(L\)</span>-Lipschitz. The values of <span class="math inline">\(\mu_{v}\)</span> at the positions of block <span class="math inline">\(j\)</span> depend only on <span class="math inline">\(v_{j}\)</span>, so the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector">vectors</a> of values form a <a href="#/def-hypercube-family">hypercube family</a>.</p>
 <p><em>The separation.</em> At the first <span class="math inline">\(m\)</span> positions of a block, the bump has the heights <span class="math inline">\(L/ n\)</span> times <span class="math inline">\(1, 2, \ldots, \tfrac{m}{2}, \ldots, 2, 1, 0\)</span>. Its height is <span class="math inline">\(0\)</span> at the positions that remain in the last block. Each number below <span class="math inline">\(\tfrac{m}{2}\)</span> appears twice, so the <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#exr-squares-sum-faded">formula for a sum of squares</a> gives</p>
 <p><span id="eq-bumps-separation"><span class="math display">\[
@@ -698,12 +741,12 @@ m(m^2 + 2) \le \frac{3 n^2}{2 L^2}.
 &amp;= \frac{L^2}{n^2} \cdot\frac{m(m^2 + 2)}{12} \\
 &amp;\le \frac{1}{8}.
 \end{aligned}
-\tag{27}\]</span></span></p>
-<p>The last step is <a href="#/eq-bumps-block-size" class="quarto-xref">Equation&nbsp;24</a>. Every height is at most <span class="math inline">\(\Delta\)</span>, so the values of <span class="math inline">\(\mu_{v}\)</span> are at least <span class="math inline">\(\tfrac{1}{2}\)</span> and at most <span class="math inline">\(\tfrac{1}{2} + \sqrt{\tfrac{1}{8}} \approx 0.85\)</span>. These values are <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>.</p>
+\tag{28}\]</span></span></p>
+<p>The last step is <a href="#/eq-bumps-block-size" class="quarto-xref">Equation&nbsp;25</a>. Every height is at most <span class="math inline">\(\Delta\)</span>, so the values of <span class="math inline">\(\mu_{v}\)</span> are at least <span class="math inline">\(\tfrac{1}{2}\)</span> and at most <span class="math inline">\(\tfrac{1}{2} + \sqrt{\tfrac{1}{8}} \approx 0.85\)</span>. These values are <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>.</p>
 <p><em>The distance between neighbors.</em> For every positive number <span class="math inline">\(y\)</span>, <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent"><span class="math inline">\({\ln\mathopen{}\left(y\right)\mathclose{}}\)</span> is at most <span class="math inline">\(y- 1\)</span></a>. So the <a href="https://morrison-lab.github.io/pds/entropy.html#def-divergence">divergence</a> between a coin with probability <span class="math inline">\(\tfrac{1}{2} + {g_{j}}\)</span> of heads and a fair coin is at most</p>
 <p><span id="eq-bumps-one-divergence"><span class="math display">\[
 \mathopen{}\left(\tfrac{1}{2} + {g_{j}}\right)\mathclose{} \cdot 2 {g_{j}} - \mathopen{}\left(\tfrac{1}{2} - {g_{j}}\right)\mathclose{} \cdot 2 {g_{j}} = 4 {g_{j}}^2.
-\tag{28}\]</span></span></p>
+\tag{29}\]</span></span></p>
 <p>We add this over the positions of block <span class="math inline">\(j\)</span>. If <span class="math inline">\(v_{j} = 1\)</span>, then the divergence <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p_{v} \,\Vert\, p_{{{v}^{(j)}}}\right)\mathclose{}}\)</span> is at most <span class="math inline">\(4 \Delta^2\)</span>. By <a href="./testing-two-distributions.html#thm-pinsker">Pinsker’s inequality</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> between neighbors is at most <span class="math inline">\(\sqrt{2 \Delta^2} \le \tfrac{1}{2}\)</span>.</p>
 <p><em>The sum.</em> By <a href="#/thm-assouad-averages" class="quarto-xref">Theorem&nbsp;1</a> and <a href="#/eq-assouad-neighbors-distance" class="quarto-xref">Equation&nbsp;9</a>, the <a href="./minimax-lower-bounds.html#def-worst-case-mse">worst-case mean squared error</a> is at least <span class="math inline">\(k\Delta^2 / 16\)</span>, so</p>
 <p><span id="eq-bumps-sum"><span class="math display">\[
@@ -714,50 +757,50 @@ m(m^2 + 2) \le \frac{3 n^2}{2 L^2}.
 &amp;= \frac{L^2 (m^2 + 2)}{384 n^2} &amp;&amp; \text{(value of } \Delta^2 \text{)} \\
 &amp;\ge \frac{1}{384} {\mathopen{}\left(\frac{Lm}{n}\right)\mathclose{}}^{2}.
 \end{aligned}
-\tag{29}\]</span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-bumps-lower-bound" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Ten possible bumps among 1000 people)</strong></span> Take <span class="math inline">\(n= 1000\)</span> people and <span class="math inline">\(L= 1\)</span>. The block size <span class="math inline">\(m= 100\)</span> satisfies <a href="#/eq-bumps-block-size" class="quarto-xref">Equation&nbsp;24</a>, because <span class="math inline">\(100 \cdot 10{,}002\)</span> is less than <span class="math inline">\(1{,}500{,}000\)</span>. There are <span class="math inline">\(10\)</span> <a href="#/def-hypercube-family">blocks</a>, and each bump has height <span class="math inline">\(0.05\)</span>. <a href="#/fig-bumps-lower-bound" class="quarto-xref">Figure&nbsp;2</a> shows the function for one <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list">list</a> of zeros and ones. By <a href="#/lem-bumps-lower-bound" class="quarto-xref">Lemma&nbsp;2</a>, every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> has a <a href="https://morrison-lab.github.io/sds/estimation.html#def-mse">mean squared error</a>, averaged over the positions, of at least <span class="math inline">\(0.1^2 / 384 \approx 0.000026\)</span> for some <a href="#/def-lipschitz-function"><span class="math inline">\(1\)</span>-Lipschitz function</a>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># a function with a bump on some of ten blocks, and one of its neighbors</span></span>
-<span id="cb4-2"><a aria-label="2"></a>bump_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
-<span id="cb4-3"><a aria-label="3"></a>n_blocks <span class="ot">&lt;-</span> <span class="fu">length</span>(bump_list)</span>
-<span id="cb4-4"><a aria-label="4"></a>corner <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> n_blocks))</span>
-<span id="cb4-5"><a aria-label="5"></a>bump_heights <span class="ot">&lt;-</span> <span class="cf">function</span>(bumps) {</span>
-<span id="cb4-6"><a aria-label="6"></a>  <span class="fl">0.5</span> <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">rbind</span>(bumps <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> n_blocks), <span class="dv">0</span>))</span>
-<span id="cb4-7"><a aria-label="7"></a>}</span>
-<span id="cb4-8"><a aria-label="8"></a>neighbor <span class="ot">&lt;-</span> <span class="fu">replace</span>(bump_list, <span class="dv">6</span>, <span class="dv">1</span>)</span>
-<span id="cb4-9"><a aria-label="9"></a><span class="co"># the ends and the middle of block 6</span></span>
-<span id="cb4-10"><a aria-label="10"></a>in_block <span class="ot">&lt;-</span> <span class="dv">11</span><span class="sc">:</span><span class="dv">13</span></span>
-<span id="cb4-11"><a aria-label="11"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb4-12"><a aria-label="12"></a><span class="fu">plot</span>(</span>
-<span id="cb4-13"><a aria-label="13"></a>  <span class="at">x =</span> corner,</span>
-<span id="cb4-14"><a aria-label="14"></a>  <span class="at">y =</span> <span class="fu">bump_heights</span>(bump_list),</span>
-<span id="cb4-15"><a aria-label="15"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
-<span id="cb4-16"><a aria-label="16"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb4-17"><a aria-label="17"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
-<span id="cb4-18"><a aria-label="18"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.6</span>),</span>
-<span id="cb4-19"><a aria-label="19"></a>  <span class="at">xlab =</span> <span class="st">"Position"</span>,</span>
-<span id="cb4-20"><a aria-label="20"></a>  <span class="at">ylab =</span> <span class="st">"Probability of the outcome"</span></span>
-<span id="cb4-21"><a aria-label="21"></a>)</span>
-<span id="cb4-22"><a aria-label="22"></a><span class="fu">lines</span>(</span>
-<span id="cb4-23"><a aria-label="23"></a>  <span class="at">x =</span> corner[in_block],</span>
-<span id="cb4-24"><a aria-label="24"></a>  <span class="at">y =</span> <span class="fu">bump_heights</span>(neighbor)[in_block],</span>
-<span id="cb4-25"><a aria-label="25"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb4-26"><a aria-label="26"></a>  <span class="at">lty =</span> <span class="dv">2</span>,</span>
-<span id="cb4-27"><a aria-label="27"></a>  <span class="at">col =</span> <span class="st">"#D55E00"</span></span>
-<span id="cb4-28"><a aria-label="28"></a>)</span>
-<span id="cb4-29"><a aria-label="29"></a><span class="fu">legend</span>(</span>
-<span id="cb4-30"><a aria-label="30"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
-<span id="cb4-31"><a aria-label="31"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
-<span id="cb4-32"><a aria-label="32"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb4-33"><a aria-label="33"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb4-34"><a aria-label="34"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
-<span id="cb4-35"><a aria-label="35"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb4-36"><a aria-label="36"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb4-37"><a aria-label="37"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
-<span id="cb4-38"><a aria-label="38"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"one function"</span>, <span class="st">"a neighbor, in block 6"</span>)</span>
-<span id="cb4-39"><a aria-label="39"></a>)</span>
-<span id="cb4-40"><a aria-label="40"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 9 (Ten possible bumps among 1000 people)</strong></span> Take <span class="math inline">\(n= 1000\)</span> people and <span class="math inline">\(L= 1\)</span>. The block size <span class="math inline">\(m= 100\)</span> satisfies <a href="#/eq-bumps-block-size" class="quarto-xref">Equation&nbsp;25</a>, because <span class="math inline">\(100 \cdot 10{,}002\)</span> is less than <span class="math inline">\(1{,}500{,}000\)</span>. There are <span class="math inline">\(10\)</span> <a href="#/def-hypercube-family">blocks</a>, and each bump has height <span class="math inline">\(0.05\)</span>. <a href="#/fig-bumps-lower-bound" class="quarto-xref">Figure&nbsp;2</a> shows the function for one <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list">list</a> of zeros and ones. By <a href="#/lem-bumps-lower-bound" class="quarto-xref">Lemma&nbsp;2</a>, every <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> has a <a href="https://morrison-lab.github.io/sds/estimation.html#def-mse">mean squared error</a>, averaged over the positions, of at least <span class="math inline">\(0.1^2 / 384 \approx 0.000026\)</span> for some <a href="#/def-lipschitz-function"><span class="math inline">\(1\)</span>-Lipschitz function</a>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="co"># a function with a bump on some of ten blocks, and one of its neighbors</span></span>
+<span id="cb6-2"><a aria-label="2"></a>bump_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb6-3"><a aria-label="3"></a>n_blocks <span class="ot">&lt;-</span> <span class="fu">length</span>(bump_list)</span>
+<span id="cb6-4"><a aria-label="4"></a>corner <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> n_blocks))</span>
+<span id="cb6-5"><a aria-label="5"></a>bump_heights <span class="ot">&lt;-</span> <span class="cf">function</span>(bumps) {</span>
+<span id="cb6-6"><a aria-label="6"></a>  <span class="fl">0.5</span> <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">rbind</span>(bumps <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> n_blocks), <span class="dv">0</span>))</span>
+<span id="cb6-7"><a aria-label="7"></a>}</span>
+<span id="cb6-8"><a aria-label="8"></a>neighbor <span class="ot">&lt;-</span> <span class="fu">replace</span>(bump_list, <span class="dv">6</span>, <span class="dv">1</span>)</span>
+<span id="cb6-9"><a aria-label="9"></a><span class="co"># the ends and the middle of block 6</span></span>
+<span id="cb6-10"><a aria-label="10"></a>in_block <span class="ot">&lt;-</span> <span class="dv">11</span><span class="sc">:</span><span class="dv">13</span></span>
+<span id="cb6-11"><a aria-label="11"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="fl">2.5</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb6-12"><a aria-label="12"></a><span class="fu">plot</span>(</span>
+<span id="cb6-13"><a aria-label="13"></a>  <span class="at">x =</span> corner,</span>
+<span id="cb6-14"><a aria-label="14"></a>  <span class="at">y =</span> <span class="fu">bump_heights</span>(bump_list),</span>
+<span id="cb6-15"><a aria-label="15"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb6-16"><a aria-label="16"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb6-17"><a aria-label="17"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb6-18"><a aria-label="18"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.6</span>),</span>
+<span id="cb6-19"><a aria-label="19"></a>  <span class="at">xlab =</span> <span class="st">"Position"</span>,</span>
+<span id="cb6-20"><a aria-label="20"></a>  <span class="at">ylab =</span> <span class="st">"Probability of the outcome"</span></span>
+<span id="cb6-21"><a aria-label="21"></a>)</span>
+<span id="cb6-22"><a aria-label="22"></a><span class="fu">lines</span>(</span>
+<span id="cb6-23"><a aria-label="23"></a>  <span class="at">x =</span> corner[in_block],</span>
+<span id="cb6-24"><a aria-label="24"></a>  <span class="at">y =</span> <span class="fu">bump_heights</span>(neighbor)[in_block],</span>
+<span id="cb6-25"><a aria-label="25"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb6-26"><a aria-label="26"></a>  <span class="at">lty =</span> <span class="dv">2</span>,</span>
+<span id="cb6-27"><a aria-label="27"></a>  <span class="at">col =</span> <span class="st">"#D55E00"</span></span>
+<span id="cb6-28"><a aria-label="28"></a>)</span>
+<span id="cb6-29"><a aria-label="29"></a><span class="fu">legend</span>(</span>
+<span id="cb6-30"><a aria-label="30"></a>  <span class="at">x =</span> <span class="st">"top"</span>,</span>
+<span id="cb6-31"><a aria-label="31"></a>  <span class="at">inset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.16</span>),</span>
+<span id="cb6-32"><a aria-label="32"></a>  <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-33"><a aria-label="33"></a>  <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-34"><a aria-label="34"></a>  <span class="at">bty =</span> <span class="st">"n"</span>,</span>
+<span id="cb6-35"><a aria-label="35"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb6-36"><a aria-label="36"></a>  <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb6-37"><a aria-label="37"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>),</span>
+<span id="cb6-38"><a aria-label="38"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"one function"</span>, <span class="st">"a neighbor, in block 6"</span>)</span>
+<span id="cb6-39"><a aria-label="39"></a>)</span>
+<span id="cb6-40"><a aria-label="40"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-bumps-lower-bound" class="quarto-float quarto-figure quarto-figure-center" alt="Probability of the outcome against the position, from 0 to 1, with the positions in ten equal parts. A solid blue line stays at 0.5 in parts 2, 5, 6, and 9. In each of the other parts it rises to a peak of 0.55 and falls back to 0.5. A dashed orange line has a peak in part 6 too.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bumps-lower-bound-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: One function from the <a href="#/def-hypercube-family">hypercube family</a> in the proof of <a href="#/lem-bumps-lower-bound" class="quarto-xref">Lemma&nbsp;2</a>, for 1000 people and <a href="#/def-lipschitz-function">Lipschitz</a> constant 1, and the part of a neighboring function that differs from it.
@@ -765,7 +808,7 @@ Figure&nbsp;2: One function from the <a href="#/def-hypercube-family">hypercube 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="assouad-method_files/figure-html/bumps-lower-bound-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: One function from the hypercube family in the proof of Lemma&nbsp;2, for 1000 people and Lipschitz constant 1, and the part of a neighboring function that differs from it."><img data-src="assouad-method_files/figure-html/bumps-lower-bound-1.svg" width="672"></a></p>
+<figure><p><a href="assouad-method_files/figure-revealjs/bumps-lower-bound-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: One function from the hypercube family in the proof of Lemma&nbsp;2, for 1000 people and Lipschitz constant 1, and the part of a neighboring function that differs from it."><img data-src="assouad-method_files/figure-revealjs/bumps-lower-bound-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -780,7 +823,7 @@ Figure&nbsp;2: One function from the <a href="#/def-hypercube-family">hypercube 
 \frac{1}{1536} {\mathopen{}\left(\frac{L}{n}\right)\mathclose{}}^{2/3}
 \le \inf_{\hat{\theta}} \frac{1}{n} {{\operatorname{MSE}_{\sup}}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \le
 17 {\mathopen{}\left(\frac{L}{n}\right)\mathclose{}}^{2/3}.
-\tag{30}\]</span></span></p>
+\tag{31}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(s= {\mathopen{}\left(n/ L\right)\mathclose{}}^{2/3}\)</span>. The number <span class="math inline">\(s\)</span> is at least <span class="math inline">\(3^{2/3} \approx 2.08\)</span> and at most <span class="math inline">\(n\)</span>.</p>
@@ -790,7 +833,7 @@ m(m^2 + 2)
 \le \tfrac{3}{2} m^3
 \le \tfrac{3}{2} s^3
 = \frac{3 n^2}{2 L^2}.
-\tag{31}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>So <a href="#/lem-bumps-lower-bound" class="quarto-xref">Lemma&nbsp;2</a> gives</p>
 <p><span id="eq-curve-rate-lower"><span class="math display">\[
 \begin{aligned}
@@ -799,7 +842,7 @@ m(m^2 + 2)
 &amp;= \frac{1}{1536} {\mathopen{}\left(\frac{L}{n}\right)\mathclose{}}^{2} {\mathopen{}\left(\frac{n}{L}\right)\mathclose{}}^{4/3} &amp;&amp; \text{(value of } s\text{)} \\
 &amp;= \frac{1}{1536} {\mathopen{}\left(\frac{L}{n}\right)\mathclose{}}^{2/3}.
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p><em>The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a>.</em> Let <span class="math inline">\(m\)</span> be <span class="math inline">\(s\)</span> rounded up to an <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers">integer</a>, so <span class="math inline">\(m\)</span> is at most <span class="math inline">\(s+ 1 \le 2 s\)</span>. We divide the positions into blocks of neighboring positions. <!-- check-term-links: allow: these blocks are defined here --> Every block has at least <span class="math inline">\(m\)</span> positions and fewer than <span class="math inline">\(2 m\)</span>. At each position of a block, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion">proportion</a> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">outcomes</a> in that block that are <span class="math inline">\(1\)</span>.</p>
 <p>The mean of this estimate is an average of values of <span class="math inline">\(\mu\)</span> at positions that are less than <span class="math inline">\(2 m/ n\)</span> apart. So its <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias">bias</a> is at most <span class="math inline">\(2 Lm/ n\)</span>. Its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> is at most <span class="math inline">\(1 / (4 m)\)</span>, because each outcome has variance at most <span class="math inline">\(\tfrac{1}{4}\)</span>. <a href="https://morrison-lab.github.io/sds/estimation.html#thm-mse-bias-variance">The mean squared error is the squared bias plus the variance</a>, so at every position it is at most</p>
 <p><span id="eq-curve-rate-upper"><span class="math display">\[
@@ -809,10 +852,10 @@ m(m^2 + 2)
 &amp;= \mathopen{}\left(16 + \tfrac{1}{4}\right)\mathclose{} {\mathopen{}\left(\frac{L}{n}\right)\mathclose{}}^{2/3} &amp;&amp; \text{(value of } s\text{)} \\
 &amp;\le 17 {\mathopen{}\left(\frac{L}{n}\right)\mathclose{}}^{2/3}.
 \end{aligned}
-\tag{33}\]</span></span></p>
+\tag{34}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-curve-rate" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (An unknown curve needs more people than an unknown number)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 10 (An unknown curve needs more people than an unknown number)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two powers -->
 <p>For one unknown <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, <a href="./minimax-lower-bounds.html#cor-coin-minimax-risk">the minimax risk is between two multiples</a> of <span class="math inline">\(1 / n\)</span>. So <span class="math inline">\(10\)</span> times as many people divide these multiples by <span class="math inline">\(10\)</span>. For a <a href="#/def-lipschitz-function">Lipschitz</a> curve, the error is between two multiples of <span class="math inline">\(n^{-2/3}\)</span>. There, <span class="math inline">\(10\)</span> times as many people divide these multiples only by <span class="math inline">\(10^{2/3} \approx 4.6\)</span>.</p>
 <p>The block size in the proof of <a href="#/thm-curve-rate" class="quarto-xref">Theorem&nbsp;3</a> grows with the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> size. It is about <span class="math inline">\({\mathopen{}\left(n/ L\right)\mathclose{}}^{2/3}\)</span>, so for <span class="math inline">\(L= 1\)</span> it is <span class="math inline">\(100\)</span> people out of <span class="math inline">\(1000\)</span> and <span class="math inline">\(10{,}000\)</span> people out of <span class="math inline">\(1{,}000{,}000\)</span>. A much smaller block has too few <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">outcomes</a> to average, and in a much larger block the curve can change too much.</p>
@@ -822,13 +865,13 @@ m(m^2 + 2)
 
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the exr-curve-sample-size div. --><div id="exr-curve-sample-size" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Halving the error for an unknown curve)</strong></span> In <a href="#/thm-curve-rate" class="quarto-xref">Theorem&nbsp;3</a>, the <a href="#/def-lipschitz-function">Lipschitz</a> constant <span class="math inline">\(L\)</span> stays the same. In <a href="#/cor-unequal-groups" class="quarto-xref">Corollary&nbsp;2</a>, every group grows by the same factor.</p>
-<p>By what factor must the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> size <span class="math inline">\(n\)</span> increase to halve the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> in <a href="#/eq-curve-rate" class="quarto-xref">Equation&nbsp;30</a>? Compare this factor with the one that halves the lower bound in <a href="#/eq-unequal-groups" class="quarto-xref">Equation&nbsp;13</a>.</p>
+<p>By what factor must the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> size <span class="math inline">\(n\)</span> increase to halve the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> in <a href="#/eq-curve-rate" class="quarto-xref">Equation&nbsp;31</a>? Compare this factor with the one that halves the lower bound in <a href="#/eq-unequal-groups" class="quarto-xref">Equation&nbsp;13</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-curve-sample-size" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> for the curve is a constant times <span class="math inline">\(n^{-2/3}\)</span>. If <span class="math inline">\(n\)</span> increases by the factor <span class="math inline">\(c\)</span>, then the lower bound is multiplied by <span class="math inline">\(c^{-2/3}\)</span>. We solve <span class="math inline">\(c^{-2/3} = \tfrac{1}{2}\)</span>:</p>
 <p><span id="eq-sol-curve-sample-size"><span class="math display">\[
 c= 2^{3/2} \approx 2.83.
-\tag{34}\]</span></span></p>
+\tag{35}\]</span></span></p>
 <p>In <a href="#/eq-unequal-groups" class="quarto-xref">Equation&nbsp;13</a>, every term is a constant divided by a group size. So the lower bound for the success <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> is halved when every group has twice as many patients.</p>
 </div>
 </section><section class="slide level2"><div id="rem-assouad-sources" class="proof remark">
@@ -1486,6 +1529,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

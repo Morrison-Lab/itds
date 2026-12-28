@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:20:48 (PST)
+Last modified: 2026-12-28 08:29:51 (PST)
 
 The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the entropy of a pair of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable). The same [argument](https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument) extends to longer lists of variables and to [mutual information](mutual-information.llms.md#def-mutual-information).
 
@@ -315,9 +315,24 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
+> **Example 7 (A later copy adds nothing once the middle one is known)**  
+>
+> In the chain $X_1 \to X_2 \to X_3$ of [Example 6](#exm-markov-chain-noisy-copies), suppose that $X_2 = 1$. Then $X_1$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$, whether $X_3$ is $0$ or $1$. The same holds for $X_2 = 0$ with the two values exchanged. So the [conditional entropy](entropy.llms.md#def-conditional-entropy) of $X_1$ is about $0.722$ [bits](entropy.llms.md#def-bit) with or without $X_3$. The [conditional mutual information](#def-conditional-mutual-information) is
+>
+> $$\begin{aligned}
+> {\mathbb{I}\mathopen{}\left(X_3 ; X_1 \mid X_2\right)\mathclose{}}
+> &\approx 0.722 - 0.722 \\
+> &= 0.
+> \end{aligned}
+> \tag{18}$$
+>
+> Alone, $X_3$ does tell something about $X_1$: the two are equal with probability $0.68$.
+
+> **NOTE:**
+>
 > **Theorem 5 (Data processing inequality)** If $X \to Y \to Z$ is a [Markov chain](#def-markov-chain) and the [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$, $Y$ and $Z$ are finite, then
 >
-> $${\mathbb{I}\mathopen{}\left(X ; Z\right)\mathclose{}} \le {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}. \tag{18}$$
+> $${\mathbb{I}\mathopen{}\left(X ; Z\right)\mathclose{}} \le {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}. \tag{19}$$
 
 > **NOTE:**
 >
@@ -327,7 +342,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 > {\mathbb{I}\mathopen{}\left(Z, Y ; X\right)\mathclose{}} &= {\mathbb{I}\mathopen{}\left(Y ; X\right)\mathclose{}} + {\mathbb{I}\mathopen{}\left(Z ; X \mid Y\right)\mathclose{}} \\
 > {\mathbb{I}\mathopen{}\left(Y, Z ; X\right)\mathclose{}} &= {\mathbb{I}\mathopen{}\left(Z ; X\right)\mathclose{}} + {\mathbb{I}\mathopen{}\left(Y ; X \mid Z\right)\mathclose{}}.
 > \end{aligned}
-> \tag{19}$$
+> \tag{20}$$
 >
 > The pairs $(Z, Y)$ and $(Y, Z)$ contain the same two variables, so ${\mathbb{I}\mathopen{}\left(Z, Y ; X\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(Y, Z ; X\right)\mathclose{}}$. By [Lemma 1](#lem-markov-chain-conditional-mutual-information), ${\mathbb{I}\mathopen{}\left(Z ; X \mid Y\right)\mathclose{}} = 0$. By [Theorem 4](#thm-conditional-mutual-information-nonnegative), ${\mathbb{I}\mathopen{}\left(Y ; X \mid Z\right)\mathclose{}} \ge 0$. Therefore
 >
@@ -336,13 +351,13 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 > &= {\mathbb{I}\mathopen{}\left(Z ; X\right)\mathclose{}} + {\mathbb{I}\mathopen{}\left(Y ; X \mid Z\right)\mathclose{}} \\
 > &\ge {\mathbb{I}\mathopen{}\left(Z ; X\right)\mathclose{}}.
 > \end{aligned}
-> \tag{20}$$
+> \tag{21}$$
 >
 > Since [mutual information is symmetric](mutual-information.llms.md#thm-mutual-information-symmetric), ${\mathbb{I}\mathopen{}\left(Y ; X\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}$ and ${\mathbb{I}\mathopen{}\left(Z ; X\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Z\right)\mathclose{}}$, so ${\mathbb{I}\mathopen{}\left(X ; Z\right)\mathclose{}} \le {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 7 (Each extra noisy copy loses information)** For the chain $X_1 \to X_2 \to X_3$ in [Example 6](#exm-markov-chain-noisy-copies), the chunk computes the [mutual information](mutual-information.llms.md#def-mutual-information) of $X_1$ with $X_2$ and with $X_3$, in [bits](entropy.llms.md#def-bit). Each variable is a fair coin. The variable $X_3$ differs from $X_1$ when exactly one of the two copies flips, which has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2 \times 0.2 \times 0.8 = 0.32$.
+> **Example 8 (Each extra noisy copy loses information)** For the chain $X_1 \to X_2 \to X_3$ in [Example 6](#exm-markov-chain-noisy-copies), the chunk computes the [mutual information](mutual-information.llms.md#def-mutual-information) of $X_1$ with $X_2$ and with $X_3$, in [bits](entropy.llms.md#def-bit). Each variable is a fair coin. The variable $X_3$ differs from $X_1$ when exactly one of the two copies flips, which has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $2 \times 0.2 \times 0.8 = 0.32$.
 >
 > Show code
 >
@@ -389,29 +404,29 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > **Definition 3 (Stationary sequence)** A **stationary sequence** is a [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) $X_1, X_2, \ldots$ of [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) whose [joint probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) do not change when the sequence is shifted in time: for every length $k \ge 1$, every shift $s \ge 0$ and all values $x_1, \ldots, x_k$,
 >
-> $$\mathbb{P}(X_{1+s} = x_1, \ldots, X_{k+s} = x_k) = \mathbb{P}(X_1 = x_1, \ldots, X_k = x_k). \tag{21}$$
+> $$\mathbb{P}(X_{1+s} = x_1, \ldots, X_{k+s} = x_k) = \mathbb{P}(X_1 = x_1, \ldots, X_k = x_k). \tag{22}$$
 
 > **NOTE:**
 >
-> **Example 8 (A sticky coin)**  
+> **Example 9 (A sticky coin)**  
 >
 > Let $X_1$ be a fair coin toss, coded $0$ or $1$. For each $t \ge 2$, let $X_t$ equal $X_{t-1}$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$ and $1 - X_{t-1}$ with probability $0.1$, independently of $X_1, \ldots, X_{t-2}$ given $X_{t-1}$. If $X_{t-1}$ is fair, then so is $X_t$, because
 >
-> $$\mathbb{P}(X_t = 1) = 0.9 \cdot \tfrac{1}{2} + 0.1 \cdot \tfrac{1}{2}, \tag{22}$$
+> $$\mathbb{P}(X_t = 1) = 0.9 \cdot \tfrac{1}{2} + 0.1 \cdot \tfrac{1}{2}, \tag{23}$$
 >
 > which is $1/2$. So, by [induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction) on $t$, every $X_t$ is $0$ or $1$ with probability $1/2$. The probability that $k$ consecutive tosses take given values is then $1/2$ times $0.9$ for each repeat and $0.1$ for each switch. That product does not depend on which toss the run starts at, so the sticky coin is a [stationary sequence](#def-stationary-sequence).
 
 > **NOTE:**
 >
-> **Example 9 (An alternating sequence that starts at zero)**  
+> **Example 10 (An alternating sequence that starts at zero)**  
 >
 > Let $X_1 = 0$, and let $X_t = 1 - X_{t-1}$ for each $t \ge 2$, so the [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) is $0, 1, 0, 1, \ldots$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$. The sequence is not a [stationary sequence](#def-stationary-sequence): with length $k = 1$ and shift $s = 1$,
 >
-> $$\mathbb{P}(X_2 = 0) = 0, \tag{23}$$
+> $$\mathbb{P}(X_2 = 0) = 0, \tag{24}$$
 >
 > but
 >
-> $$\mathbb{P}(X_1 = 0) = 1. \tag{24}$$
+> $$\mathbb{P}(X_1 = 0) = 1. \tag{25}$$
 
 > **NOTE:**
 >
@@ -419,25 +434,25 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > $$\mathbb{P}(X_t = x_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1})
 > = \mathbb{P}(X_t = x_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}).
-> \tag{25}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
-> **Example 10 (The sticky coin is a 2-gram model)**  
+> **Example 11 (The sticky coin is a 2-gram model)**  
 >
 > In the [sticky coin](#exm-stationary-sequence), given all the earlier tosses, $X_t$ repeats $X_{t-1}$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$. That [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) involves only the one toss just before $X_t$, so the sticky coin is a 2-gram model ([Definition 4](#def-n-gram-model)).
 
 > **NOTE:**
 >
-> **Example 11 (A sequence that repeats every second value)**  
+> **Example 12 (A sequence that repeats every second value)**  
 >
 > Let $X_1$ and $X_2$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) fair coin tosses, coded $0$ or $1$, and let $X_t = X_{t-2}$ for each $t \ge 3$. The [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) is not a 2-gram model ([Definition 4](#def-n-gram-model)). Given both earlier tosses, $X_3$ is fixed:
 >
-> $$\mathbb{P}(X_3 = 0 \mid X_1 = 0, X_2 = 0) = 1. \tag{26}$$
+> $$\mathbb{P}(X_3 = 0 \mid X_1 = 0, X_2 = 0) = 1. \tag{27}$$
 >
 > Given $X_2$ alone, $X_3 = X_1$ is still a fair coin, because $X_1$ is independent of $X_2$:
 >
-> $$\mathbb{P}(X_3 = 0 \mid X_2 = 0) = \frac{1}{2}. \tag{27}$$
+> $$\mathbb{P}(X_3 = 0 \mid X_2 = 0) = \frac{1}{2}. \tag{28}$$
 >
 > The sequence is a 3-gram model, because $X_t$ is fixed by $X_{t-2}$, one of the two variables just before it.
 
@@ -451,7 +466,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > $$\sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}
 > = \sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}},
-> \tag{28}$$
+> \tag{29}$$
 >
 > where the term for $t = 1$ on the left and the term for $t = n$ on the right are unconditional [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
 
@@ -459,7 +474,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > *Solution 1*. Listing the same variables in another order does not change their [joint entropy](entropy.llms.md#def-joint-entropy), because the reordered vector takes each reordered value with the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), as in the proof of the [chain rule in the other order](entropy.llms.md#cor-entropy-chain-rule-reversed). For the same reason, reordering the variables in a condition does not change a [conditional entropy](entropy.llms.md#def-conditional-entropy). The [chain rule](#thm-entropy-chain-rule-n), with the variables in their usual order, gives
 >
-> $${\mathbb{H}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}} = \sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}. \tag{29}$$
+> $${\mathbb{H}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}} = \sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}. \tag{30}$$
 >
 > With the variables listed as $X_n, X_{n-1}, \ldots, X_1$, the $i$th variable is $X_{n+1-i}$, and the variables before it are $X_n, \ldots, X_{n+2-i}$. So
 >
@@ -470,7 +485,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 > &= \sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_n, \ldots, X_{t+1}\right)\mathclose{}} \\
 > &= \sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}}.
 > \end{aligned}
-> \tag{30}$$
+> \tag{31}$$
 >
 > The first line reorders the joint entropy, the second is the chain rule, the third substitutes $t = n + 1 - i$, and the fourth reorders each condition. Both sums equal ${\mathbb{H}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}}$, so they equal each other.
 
@@ -480,7 +495,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > $${\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}
 > = {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_N\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_{N-1}\right)\mathclose{}}.
-> \tag{31}$$
+> \tag{32}$$
 
 > **NOTE:**
 >
@@ -490,7 +505,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > $${\mathbb{H}\mathopen{}\left(X_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}}
 > = {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}}.
-> \tag{32}$$
+> \tag{33}$$
 >
 > Then
 >
@@ -501,7 +516,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 > &= \sum_{x_{t-N+1}, \ldots, x_{t-1}} p(x_{t-N+1}, \ldots, x_{t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}} \\
 > &= {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}.
 > \end{aligned}
-> \tag{33}$$
+> \tag{34}$$
 >
 > The first line writes the [conditional entropy as an average](entropy.llms.md#thm-conditional-entropy-average), with $(X_1, \ldots, X_{t-1})$ as the conditioning variable. The second line uses the display above. The third line sums over $x_1, \ldots, x_{t-N}$ first: the second factor of each term does not depend on them, and summing $p(x_1, \ldots, x_{t-1})$ over them gives the [marginal](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) $p(x_{t-N+1}, \ldots, x_{t-1})$. The fourth line is the [average over conditions](entropy.llms.md#thm-conditional-entropy-average) again.
 >
@@ -509,19 +524,19 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > $${\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_t\right)\mathclose{}}
 > = {\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}.
-> \tag{34}$$
+> \tag{35}$$
 >
 > Subtracting ${\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}$ from both sides gives
 >
 > $${\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}
 > = {\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_t\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}.
-> \tag{35}$$
+> \tag{36}$$
 >
 > An [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) depends only on the [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf). The [stationary sequence](#def-stationary-sequence) with shift $s = t - N$ gives $(X_{t-N+1}, \ldots, X_t)$ the same joint probability mass function as $(X_1, \ldots, X_N)$, and $(X_{t-N+1}, \ldots, X_{t-1})$ the same one as $(X_1, \ldots, X_{N-1})$. So
 >
 > $${\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}
 > = {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_N\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_{N-1}\right)\mathclose{}}.
-> \tag{36}$$
+> \tag{37}$$
 
 > **NOTE:**
 >
@@ -529,7 +544,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > $$\mathbb{P}(X_t = x_t \mid X_{t+1} = x_{t+1}, \ldots, X_n = x_n)
 > = \mathbb{P}(X_t = x_t \mid X_{t+1} = x_{t+1}, \ldots, X_{t+N-1} = x_{t+N-1}).
-> \tag{37}$$
+> \tag{38}$$
 
 > **NOTE:**
 >
@@ -544,13 +559,13 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 > &= p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}) \sum_{x_1, \ldots, x_{t-1}} p(x_1, \ldots, x_{t-1} \mid x_t, \ldots, x_{s-1}) \\
 > &= p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}).
 > \end{aligned}
-> \tag{38}$$
+> \tag{39}$$
 >
 > The first line is the [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob-conditional), given $X_t, \ldots, X_{s-1}$. The second line is the $N$-gram model, which applies because $s > N$. The third line takes the factor that does not depend on $x_1, \ldots, x_{t-1}$ out of the sum. The fourth line uses that a [conditional probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) sums to $1$. Because $s - N + 1 \ge t + 1$, the same holds with $t + 1$ in place of $t$.
 >
 > Write $R$ for the product of these factors:
 >
-> $$R = \prod_{s=t+N}^{n} p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}). \tag{39}$$
+> $$R = \prod_{s=t+N}^{n} p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}). \tag{40}$$
 >
 > The product is empty, and $R$ is $1$, when $n = t + N - 1$. No factor involves $x_t$, because each starts at $x_{s-N+1}$ with $s - N + 1 \ge t + 1$. Applying the [multiplication rule](https://morrison-lab.github.io/pds/probability-basics.html#thm-law-conditional-prob) once for each $s$ from $t + N$ to $n$, and then the cut above to each factor, gives
 >
@@ -559,7 +574,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 > &= p(x_t, \ldots, x_{t+N-1}) \prod_{s=t+N}^{n} p(x_s \mid x_t, \ldots, x_{s-1}) \\
 > &= p(x_t, \ldots, x_{t+N-1}) \, R.
 > \end{aligned}
-> \tag{40}$$
+> \tag{41}$$
 >
 > The same two steps, starting from $x_{t+1}$, give
 >
@@ -568,7 +583,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 > &= p(x_{t+1}, \ldots, x_{t+N-1}) \prod_{s=t+N}^{n} p(x_s \mid x_{t+1}, \ldots, x_{s-1}) \\
 > &= p(x_{t+1}, \ldots, x_{t+N-1}) \, R.
 > \end{aligned}
-> \tag{41}$$
+> \tag{42}$$
 >
 > The left side of the second display is positive by assumption, so $R > 0$ and $p(x_{t+1}, \ldots, x_{t+N-1}) > 0$. By the definition of [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob),
 >
@@ -579,7 +594,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 > &= \frac{p(x_t, \ldots, x_{t+N-1})}{p(x_{t+1}, \ldots, x_{t+N-1})} \\
 > &= p(x_t \mid x_{t+1}, \ldots, x_{t+N-1}).
 > \end{aligned}
-> \tag{42}$$
+> \tag{43}$$
 >
 > The second line substitutes the two displays above, the third cancels $R$, and the fourth is the definition of conditional probability again.
 
@@ -589,7 +604,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > $${\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}}
 > = {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_N\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_{N-1}\right)\mathclose{}}.
-> \tag{43}$$
+> \tag{44}$$
 
 > **NOTE:**
 >
@@ -604,7 +619,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 > &= \sum_{x_{t+1}, \ldots, x_{t+N-1}} p(x_{t+1}, \ldots, x_{t+N-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1} = x_{t+1}, \ldots, X_{t+N-1} = x_{t+N-1}\right)\mathclose{}} \\
 > &= {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_{t+N-1}\right)\mathclose{}}.
 > \end{aligned}
-> \tag{44}$$
+> \tag{45}$$
 >
 > The first and fourth lines write the [conditional entropy as an average](entropy.llms.md#thm-conditional-entropy-average). The second line uses [Exercise 3](#exr-reversed-n-gram-model) and the [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) [entropy given one value](entropy.llms.md#def-entropy-given-value). The third line sums over $x_{t+N}, \ldots, x_n$ first, which gives the [marginal](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) $p(x_{t+1}, \ldots, x_{t+N-1})$.
 >
@@ -612,13 +627,13 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > $${\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_{t+N-1}\right)\mathclose{}}
 > = {\mathbb{H}\mathopen{}\left(X_t, \ldots, X_{t+N-1}\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_{t+1}, \ldots, X_{t+N-1}\right)\mathclose{}}.
-> \tag{45}$$
+> \tag{46}$$
 >
 > The [stationary sequence](#def-stationary-sequence) with shift $s = t - 1$ gives $(X_t, \ldots, X_{t+N-1})$ the same [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) as $(X_1, \ldots, X_N)$, and with shift $s = t$ it gives $(X_{t+1}, \ldots, X_{t+N-1})$ the same one as $(X_1, \ldots, X_{N-1})$. So
 >
 > $${\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}}
 > = {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_N\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_{N-1}\right)\mathclose{}}.
-> \tag{46}$$
+> \tag{47}$$
 
 > **NOTE:**
 >

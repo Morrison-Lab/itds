@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:20:48 (PST)
+Last modified: 2026-12-28 08:29:51 (PST)
 
 Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) more than one number. A trial estimates the success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of every treatment, and a regression estimates one [coefficient](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) for every [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) of such an estimate shows how much any other method could improve it. [Assouad’s method](minimax-lower-bounds.llms.md#thm-assouad) finds one by asking a separate question for each component: which of two values does it have? Its simple form uses one separation and one [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) the [components](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), so the worst component [limits](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) every term. [A stronger form](#thm-assouad-averages) has a separate term for each component, and gives lower bounds for groups of different sizes, for [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression), and for a whole curve. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so divergences are in [nats](entropy.llms.md#def-nat).
 
@@ -210,6 +210,40 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 >
 > The second step is [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker). The third step is [Jensen’s inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen), because the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) is a [concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave). We insert this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) into [Equation 4](#eq-assouad-averages) with $\Delta_{j} = \Delta$.
 
+> **NOTE:**
+>
+> **Example 4 (Four treatments with fifty patients each)**  
+>
+> Each of four treatments has success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.55$, and each is given to $50$ patients. This [hypercube family](#def-hypercube-family) has $k= 4$ [blocks](#def-hypercube-family). Each block has separation $\Delta= 0.05$. Two neighboring [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) differ in one treatment only, so the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between their results is that of $50$ tosses of one coin. The chunk [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) it over the two directions and computes the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Equation 10](#eq-assouad-neighbors).
+>
+> Show code
+>
+> ``` downlit
+> success <- c(low = 0.5, high = 0.55)
+> coin_divergence <- function(p, q) {
+>   p * log(p / q) + (1 - p) * log((1 - p) / (1 - q))
+> }
+> up <- coin_divergence(success[["low"]], success[["high"]])
+> down <- coin_divergence(success[["high"]], success[["low"]])
+> information <- 50 * (up + down) / 2
+> separation <- success[["high"]] - success[["low"]]
+> error_bound <- 4 * separation^2 / 8 * (1 - sqrt(information / 2))
+> middle_error <- 4 * (separation / 2)^2
+> signif(
+>   c(
+>     information = information,
+>     error_bound = error_bound,
+>     middle_error = middle_error
+>   ),
+>   3
+> )
+> ```
+>
+>     #>  information  error_bound middle_error 
+>     #>     0.251000     0.000807     0.002500
+>
+> Every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) that, averaged over the $16$ lists, is at least 0.00081. The estimator that always gives $0.525$ for each treatment has the error 0.0025, about 3 times as large.
+
 # 2 Groups of different sizes
 
 > **NOTE:**
@@ -250,7 +284,7 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 
 > **NOTE:**
 >
-> **Example 4 (The smallest group determines most of the error)**  
+> **Example 5 (The smallest group determines most of the error)**  
 >
 > Three treatments are given to $25$, $100$, and $400$ patients. The sum in [Equation 13](#eq-unequal-groups) is
 >
@@ -288,18 +322,33 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 
 > **NOTE:**
 >
+> **Example 6 (Log-odds of zero and one)**  
+>
+> Let the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) be $\eta_0 = 0$ and $\eta_1 = 1$. The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of success are ${\operatorname{expit}\mathopen{}\left(0\right)\mathclose{}} = 0.5$ and ${\operatorname{expit}\mathopen{}\left(1\right)\mathclose{}} \approx 0.731$. The formula in [Equation 18](#eq-logistic-divergence-exact) gives the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) in [nats](entropy.llms.md#def-nat):
+>
+> $$\begin{aligned}
+> {{D_{\mathrm{KL}}}\mathopen{}\left(p_0 \,\Vert\, p_1\right)\mathclose{}}
+> &= {\ln\mathopen{}\left(1 + \text{e}^{1}\right)\mathclose{}} - {\ln\mathopen{}\left(1 + \text{e}^{0}\right)\mathclose{}} - \tfrac{1}{2} \\
+> &\approx 0.120.
+> \end{aligned}
+> \tag{20}$$
+>
+> The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Lemma 1](#lem-logistic-divergence) is $1^2 / 8 = 0.125$, a little larger.
+
+> **NOTE:**
+>
 > **Theorem 2 (Every estimator of logistic regression coefficients has an error of at least a sum over the covariates)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n}$ be known [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) with $k$ entries each. Let $x_{ij}$ be entry $j$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{i}$. For each $j$, at least one of the numbers $x_{1 j}, \ldots, x_{nj}$ is not zero. The [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $Y_1, \ldots, Y_{n}$ follow the [logistic regression model](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) ${\Pr\mathopen{}\left(Y_{i} = 1\right)\mathclose{}} = {\operatorname{expit}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{i}\right)\mathclose{}}$.
 >
 > The [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space) contains every vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ whose entries are at least $0$, and whose entry $j$ is at most
 >
 > $$\Delta_{j} = \frac{2}{\sqrt{\sum_{i=1}^{n} x_{ij}^2}},
 > \quad \text{for } j= 1, \ldots, k.
-> \tag{20}$$
+> \tag{21}$$
 >
 > Then every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\theta}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ has [worst-case mean squared error](minimax-lower-bounds.llms.md#def-worst-case-mse)
 >
 > $${{\operatorname{MSE}_{\sup}}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \ge \sum_{j=1}^{k} \frac{1}{4 \sum_{i=1}^{n} x_{ij}^2}.
-> \tag{21}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -310,15 +359,15 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 > &\le \sum_{i=1}^{n} \frac{\Delta_{j}^2 x_{ij}^2}{8} && \text{(divergence of each outcome)} \\
 > &= \frac{1}{2}. && \text{(value of } \Delta_{j} \text{)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{23}$$
 >
-> The first step is [Lemma 1](#lem-logistic-divergence). By [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker), the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between $p_{v}$ and $p_{{{v}^{(j)}}}$ is at most $\sqrt{\tfrac{1}{2} \cdot\tfrac{1}{2}} = \tfrac{1}{2}$. By [Equation 9](#eq-assouad-neighbors-distance) and [Theorem 1](#thm-assouad-averages), coefficient $j$ adds at least $\Delta_{j}^2 / 16$ to the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound), which is the term in [Equation 21](#eq-logistic-lower-bound).
+> The first step is [Lemma 1](#lem-logistic-divergence). By [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker), the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between $p_{v}$ and $p_{{{v}^{(j)}}}$ is at most $\sqrt{\tfrac{1}{2} \cdot\tfrac{1}{2}} = \tfrac{1}{2}$. By [Equation 9](#eq-assouad-neighbors-distance) and [Theorem 1](#thm-assouad-averages), coefficient $j$ adds at least $\Delta_{j}^2 / 16$ to the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound), which is the term in [Equation 22](#eq-logistic-lower-bound).
 
 > **NOTE:**
 >
-> **Example 5 (Survival on the Titanic)**  
+> **Example 7 (Survival on the Titanic)**  
 >
-> We use [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) to model whether each of the $2201$ people on the Titanic survived. The two [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) are the constant $1$ and an [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of whether the person was a woman or girl. The chunk compares the terms of [Equation 21](#eq-logistic-lower-bound) with the large-sample [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, where each [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2}$.
+> We use [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) to model whether each of the $2201$ people on the Titanic survived. The two [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) are the constant $1$ and an [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) of whether the person was a woman or girl. The chunk compares the terms of [Equation 22](#eq-logistic-lower-bound) with the large-sample [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, where each [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\tfrac{1}{2}$.
 >
 > Show code
 >
@@ -351,11 +400,11 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 >
 > $$\mathopen{}\left|{\mu\mathopen{}\left(x\right)\mathclose{}} - {\mu\mathopen{}\left(x'\right)\mathclose{}}\right|\mathclose{} \le L\mathopen{}\left|x- x'\right|\mathclose{}
 > \quad \text{for all } x\text{ and } x' \text{ in } \mathopen{}\left[0, 1\right]\mathclose{}.
-> \tag{23}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
-> **Example 6 (A disease probability that changes slowly with age)**  
+> **Example 8 (A disease probability that changes slowly with age)**  
 >
 > Let $x$ be a person’s age divided by $100$, and let ${\mu\mathopen{}\left(x\right)\mathclose{}}$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a person of that age has a disease. Suppose that this probability changes by at most $0.01$ per year of age, over parts of a year too. Then $\mu$ is $1$-[Lipschitz](#def-lipschitz-function). The line ${\mu\mathopen{}\left(x\right)\mathclose{}} = \tfrac{1}{4} + \tfrac{x}{2}$ is $1$-Lipschitz, because its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is $\tfrac{1}{2}$. The function that is $0$ below age $50$ and $1$ from age $50$ on is not $L$-Lipschitz for any $L$.
 
@@ -364,12 +413,12 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 > **Lemma 2 (Small bumps on a flat curve are hard to detect)** At each of the positions $i/ n$, for $i= 1, \ldots, n$, we observe one binary [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome). The outcomes are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and the outcome at $x$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mu\mathopen{}\left(x\right)\mathclose{}}$. The function $\mu$ is $L$-Lipschitz, with values in $\mathopen{}\left[0, 1\right]\mathclose{}$. The parameter is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the $n$ numbers ${\mu\mathopen{}\left(i/ n\right)\mathclose{}}$. Let $m$ be a positive even number that is at most $n$. Suppose that it satisfies
 >
 > $$m(m^2 + 2) \le \frac{3 n^2}{2 L^2}.
-> \tag{24}$$
+> \tag{25}$$
 >
 > Then every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\theta}$ of the parameter satisfies
 >
 > $$\frac{1}{n} {{\operatorname{MSE}_{\sup}}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \ge \frac{1}{384} {\mathopen{}\left(\frac{Lm}{n}\right)\mathclose{}}^{2}.
-> \tag{25}$$
+> \tag{26}$$
 >
 > The left side is the [worst-case mean squared error](minimax-lower-bounds.llms.md#def-worst-case-mse), averaged over the $n$ positions.
 
@@ -380,7 +429,7 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 > *The [hypercube family](#def-hypercube-family).* Block $j$ has a bump on the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $(j- 1) m/ n$ to $jm/ n$. Let ${{g_{j}}\mathopen{}\left(x\right)\mathclose{}}$ be $L$ times the [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) from $x$ to the nearer end of this interval if $x$ is inside it, and $0$ otherwise. For a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) $v$ of $k$ zeros and ones, let
 >
 > $$\mu_{v}(x) = \frac{1}{2} + \sum_{j=1}^{k} v_{j} {{g_{j}}\mathopen{}\left(x\right)\mathclose{}}.
-> \tag{26}$$
+> \tag{27}$$
 >
 > The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of $\mu_{v}$ is always $0$, $L$, or $-L$, so the function is $L$-Lipschitz. The values of $\mu_{v}$ at the positions of block $j$ depend only on $v_{j}$, so the [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of values form a [hypercube family](#def-hypercube-family).
 >
@@ -392,14 +441,14 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 > &= \frac{L^2}{n^2} \cdot\frac{m(m^2 + 2)}{12} \\
 > &\le \frac{1}{8}.
 > \end{aligned}
-> \tag{27}$$
+> \tag{28}$$
 >
-> The last step is [Equation 24](#eq-bumps-block-size). Every height is at most $\Delta$, so the values of $\mu_{v}$ are at least $\tfrac{1}{2}$ and at most $\tfrac{1}{2} + \sqrt{\tfrac{1}{8}} \approx 0.85$. These values are [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+> The last step is [Equation 25](#eq-bumps-block-size). Every height is at most $\Delta$, so the values of $\mu_{v}$ are at least $\tfrac{1}{2}$ and at most $\tfrac{1}{2} + \sqrt{\tfrac{1}{8}} \approx 0.85$. These values are [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 >
 > *The distance between neighbors.* For every positive number $y$, ${\ln\mathopen{}\left(y\right)\mathclose{}}$ is at most $y- 1$. So the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) between a coin with probability $\tfrac{1}{2} + {g_{j}}$ of heads and a fair coin is at most
 >
 > $$\mathopen{}\left(\tfrac{1}{2} + {g_{j}}\right)\mathclose{} \cdot 2 {g_{j}} - \mathopen{}\left(\tfrac{1}{2} - {g_{j}}\right)\mathclose{} \cdot 2 {g_{j}} = 4 {g_{j}}^2.
-> \tag{28}$$
+> \tag{29}$$
 >
 > We add this over the positions of block $j$. If $v_{j} = 1$, then the divergence ${{D_{\mathrm{KL}}}\mathopen{}\left(p_{v} \,\Vert\, p_{{{v}^{(j)}}}\right)\mathclose{}}$ is at most $4 \Delta^2$. By [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker), the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) between neighbors is at most $\sqrt{2 \Delta^2} \le \tfrac{1}{2}$.
 >
@@ -412,11 +461,11 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 > &= \frac{L^2 (m^2 + 2)}{384 n^2} && \text{(value of } \Delta^2 \text{)} \\
 > &\ge \frac{1}{384} {\mathopen{}\left(\frac{Lm}{n}\right)\mathclose{}}^{2}.
 > \end{aligned}
-> \tag{29}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
-> **Example 7 (Ten possible bumps among 1000 people)** Take $n= 1000$ people and $L= 1$. The block size $m= 100$ satisfies [Equation 24](#eq-bumps-block-size), because $100 \cdot 10{,}002$ is less than $1{,}500{,}000$. There are $10$ [blocks](#def-hypercube-family), and each bump has height $0.05$. [Figure 2](#fig-bumps-lower-bound) shows the function for one [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of zeros and ones. By [Lemma 2](#lem-bumps-lower-bound), every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse), averaged over the positions, of at least $0.1^2 / 384 \approx 0.000026$ for some $1$-Lipschitz function.
+> **Example 9 (Ten possible bumps among 1000 people)** Take $n= 1000$ people and $L= 1$. The block size $m= 100$ satisfies [Equation 25](#eq-bumps-block-size), because $100 \cdot 10{,}002$ is less than $1{,}500{,}000$. There are $10$ [blocks](#def-hypercube-family), and each bump has height $0.05$. [Figure 2](#fig-bumps-lower-bound) shows the function for one [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of zeros and ones. By [Lemma 2](#lem-bumps-lower-bound), every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse), averaged over the positions, of at least $0.1^2 / 384 \approx 0.000026$ for some $1$-Lipschitz function.
 >
 > Show code
 >
@@ -474,7 +523,7 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 > $$\frac{1}{1536} {\mathopen{}\left(\frac{L}{n}\right)\mathclose{}}^{2/3}
 > \le \inf_{\hat{\theta}} \frac{1}{n} {{\operatorname{MSE}_{\sup}}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \le
 > 17 {\mathopen{}\left(\frac{L}{n}\right)\mathclose{}}^{2/3}.
-> \tag{30}$$
+> \tag{31}$$
 
 > **NOTE:**
 >
@@ -486,7 +535,7 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 > \le \tfrac{3}{2} m^3
 > \le \tfrac{3}{2} s^3
 > = \frac{3 n^2}{2 L^2}.
-> \tag{31}$$
+> \tag{32}$$
 >
 > So [Lemma 2](#lem-bumps-lower-bound) gives
 >
@@ -496,7 +545,7 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 > &= \frac{1}{1536} {\mathopen{}\left(\frac{L}{n}\right)\mathclose{}}^{2} {\mathopen{}\left(\frac{n}{L}\right)\mathclose{}}^{4/3} && \text{(value of } s\text{)} \\
 > &= \frac{1}{1536} {\mathopen{}\left(\frac{L}{n}\right)\mathclose{}}^{2/3}.
 > \end{aligned}
-> \tag{32}$$
+> \tag{33}$$
 >
 > *The [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound).* Let $m$ be $s$ rounded up to an [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers), so $m$ is at most $s+ 1 \le 2 s$. We divide the positions into blocks of neighboring positions. Every block has at least $m$ positions and fewer than $2 m$. At each position of a block, the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) in that block that are $1$.
 >
@@ -508,11 +557,11 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 > &= \mathopen{}\left(16 + \tfrac{1}{4}\right)\mathclose{} {\mathopen{}\left(\frac{L}{n}\right)\mathclose{}}^{2/3} && \text{(value of } s\text{)} \\
 > &\le 17 {\mathopen{}\left(\frac{L}{n}\right)\mathclose{}}^{2/3}.
 > \end{aligned}
-> \tag{33}$$
+> \tag{34}$$
 
 > **NOTE:**
 >
-> **Example 8 (An unknown curve needs more people than an unknown number)**  
+> **Example 10 (An unknown curve needs more people than an unknown number)**  
 >
 > For one unknown [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), [the minimax risk is between two multiples](minimax-lower-bounds.llms.md#cor-coin-minimax-risk) of $1 / n$. So $10$ times as many people divide these multiples by $10$. For a [Lipschitz](#def-lipschitz-function) curve, the error is between two multiples of $n^{-2/3}$. There, $10$ times as many people divide these multiples only by $10^{2/3} \approx 4.6$.
 >
@@ -524,14 +573,14 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 >
 > **Exercise 1 (Halving the error for an unknown curve)** In [Theorem 3](#thm-curve-rate), the [Lipschitz](#def-lipschitz-function) constant $L$ stays the same. In [Corollary 2](#cor-unequal-groups), every group grows by the same factor.
 >
-> By what factor must the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size $n$ increase to halve the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Equation 30](#eq-curve-rate)? Compare this factor with the one that halves the lower bound in [Equation 13](#eq-unequal-groups).
+> By what factor must the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size $n$ increase to halve the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Equation 31](#eq-curve-rate)? Compare this factor with the one that halves the lower bound in [Equation 13](#eq-unequal-groups).
 
 > **NOTE:**
 >
 > *Solution 1*. The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the curve is a constant times $n^{-2/3}$. If $n$ increases by the factor $c$, then the lower bound is multiplied by $c^{-2/3}$. We solve $c^{-2/3} = \tfrac{1}{2}$:
 >
 > $$c= 2^{3/2} \approx 2.83.
-> \tag{34}$$
+> \tag{35}$$
 >
 > In [Equation 13](#eq-unequal-groups), every term is a constant divided by a group size. So the lower bound for the success [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is halved when every group has twice as many patients.
 

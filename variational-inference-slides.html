@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 07:20:50 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 08:29:53 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a> of an unobserved quantity is often too hard to compute. Variational inference replaces it with a simpler stand-in that is close to it, where closeness is measured by the <a href="./kl-divergence.html">KL divergence</a>.</p>
 </section><section id="sec-evidence-lower-bound" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The evidence lower bound</h2>
@@ -344,21 +344,44 @@
 <p>Written as a sum over the values <span class="math inline">\(z\)</span> with <span class="math inline">\(q(z) &gt; 0\)</span>, the average is</p>
 <p><span id="eq-evidence-lower-bound-2"><span class="math display">\[\mathrm{ELBO}(q) = \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right)\mathclose{}. \tag{2}\]</span></span></p>
 </div>
+</section><section class="slide level2"><div id="exm-evidence-lower-bound-two-coins" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Two coins and one toss)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file: the letters are those of the definition -->
+<!-- no-figure: the example is one number and its bound -->
+<p>One of two coins is chosen, each with <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior">prior</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1/2\)</span>, and tossed once. One coin is fair and the other has heads on both sides. The toss lands heads. This result is the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> <span class="math inline">\(x\)</span>, and the coin is the unobserved variable <span class="math inline">\(z\)</span>. Their <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf">joint probabilities</a> are</p>
+<p><span id="eq-exm-evidence-lower-bound-two-coins"><span class="math display">\[
+\begin{aligned}
+{\mathbb{p}\mathopen{}\left(x, \text{fair}\right)\mathclose{}} &amp;= \tfrac{1}{2} \cdot \tfrac{1}{2}, \\
+{\mathbb{p}\mathopen{}\left(x, \text{two-headed}\right)\mathclose{}} &amp;= \tfrac{1}{2} \cdot 1.
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p>Let <span class="math inline">\(q\)</span> give each coin probability <span class="math inline">\(1/2\)</span>. With <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural logarithms</a>, the <a href="#/def-evidence-lower-bound">ELBO</a> of <span class="math inline">\(q\)</span> is</p>
+<p><span id="eq-exm-evidence-lower-bound-two-coins-2"><span class="math display">\[
+\begin{aligned}
+\mathrm{ELBO}(q)
+&amp;= \tfrac{1}{2} \mathopen{}\left(\ln \tfrac{1}{4} - \ln \tfrac{1}{2}\right)\mathclose{} &amp;&amp; \text{(fair)} \\
+&amp;\quad + \tfrac{1}{2} \mathopen{}\left(\ln \tfrac{1}{2} - \ln \tfrac{1}{2}\right)\mathclose{} &amp;&amp; \text{(other)} \\
+&amp;= \tfrac{1}{2} \ln \tfrac{1}{2} &amp;&amp; \text{(combine)} \\
+&amp;\approx -0.347. &amp;&amp; \text{(evaluate)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood">evidence</a> <span class="math inline">\({\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\)</span> is the sum of the two joint probabilities, <span class="math inline">\(3/4\)</span>. Its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> is about <span class="math inline">\(-0.288\)</span>, and the ELBO is below it.</p>
+</div>
 </section><section class="slide level2"><div id="thm-evidence-lower-bound-decomposition" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (The log evidence is the ELBO plus a divergence)</strong></span> Let <span class="math inline">\({\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\)</span> and <span class="math inline">\(q\)</span> be as in <a href="#/def-evidence-lower-bound" class="quarto-xref">Definition&nbsp;1</a>. Let <span class="math inline">\({\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} = \sum_z {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\)</span> be the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood">evidence</a> of the data, also called its <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood">marginal likelihood</a>. The evidence is nonzero, because a data value <span class="math inline">\(x\)</span> was observed. Then the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the evidence is the <a href="#/def-evidence-lower-bound">ELBO</a> of <span class="math inline">\(q\)</span> plus the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of <span class="math inline">\(q\)</span> from the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a>:</p>
-<p><span id="eq-thm-evidence-lower-bound-decomposition"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \mathrm{ELBO}(q) + {{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, {\mathbb{p}\mathopen{}\left(\cdot \mid x\right)\mathclose{}}\right)\mathclose{}}. \tag{3}\]</span></span></p>
+<p><span id="eq-thm-evidence-lower-bound-decomposition"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \mathrm{ELBO}(q) + {{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, {\mathbb{p}\mathopen{}\left(\cdot \mid x\right)\mathclose{}}\right)\mathclose{}}. \tag{5}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(z\)</span> be a value with <span class="math inline">\(q(z) &gt; 0\)</span>. Then <span class="math inline">\({\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}} \ne 0\)</span>, and <span class="math inline">\({\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}} = {\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\)</span>. Apply <span class="math inline">\(\operatorname{log}\)</span> to both sides and rearrange:</p>
-<p><span id="eq-thm-evidence-lower-bound-decomposition-2"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}. \tag{4}\]</span></span></p>
+<p><span id="eq-thm-evidence-lower-bound-decomposition-2"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}. \tag{6}\]</span></span></p>
 <p>Add and subtract <span class="math inline">\({\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\)</span> on the right:</p>
-<p><span id="eq-thm-evidence-lower-bound-decomposition-3"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right)\mathclose{} + \mathopen{}\left({\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}. \tag{5}\]</span></span></p>
+<p><span id="eq-thm-evidence-lower-bound-decomposition-3"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right)\mathclose{} + \mathopen{}\left({\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}. \tag{7}\]</span></span></p>
 <p>Multiply both sides by <span class="math inline">\(q(z)\)</span>, then sum over the values <span class="math inline">\(z\)</span> with <span class="math inline">\(q(z) &gt; 0\)</span>. The left side sums to <span class="math inline">\({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}\)</span>, because <span class="math inline">\(q\)</span> sums to <span class="math inline">\(1\)</span>:</p>
-<p><span id="eq-thm-evidence-lower-bound-decomposition-4"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right)\mathclose{} + \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}. \tag{6}\]</span></span></p>
+<p><span id="eq-thm-evidence-lower-bound-decomposition-4"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right)\mathclose{} + \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}. \tag{8}\]</span></span></p>
 <p>The first sum is <span class="math inline">\(\mathrm{ELBO}(q)\)</span> by its definition. The second sum is <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, {\mathbb{p}\mathopen{}\left(\cdot \mid x\right)\mathclose{}}\right)\mathclose{}}\)</span> by the definition of the divergence.</p>
 </div>
 </section><section class="slide level2"><div id="exm-evidence-lower-bound-decomposition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The ELBO and the divergence for a three-valued latent variable)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 2 (The ELBO and the divergence for a three-valued latent variable)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a table of three rows -->
 <p>Let <span class="math inline">\(z\)</span> take the values <span class="math inline">\(1, 2, 3\)</span> with <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior">prior</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(0.5, 0.3, 0.2\)</span>. A data value <span class="math inline">\(x\)</span> is observed, and its probabilities given <span class="math inline">\(z\)</span> are <span class="math inline">\(0.1, 0.4, 0.8\)</span>. The R chunk below finds the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a>, then computes the <a href="#/def-evidence-lower-bound">ELBO</a> and the divergence for three choices of <span class="math inline">\(q\)</span>, with <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural logarithms</a>.</p>
 <div class="cell">
@@ -399,7 +422,7 @@
 </section><section id="sec-direction-of-divergence" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> The direction of the divergence</h2>
 <div id="exm-two-peaked-posterior" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (One bell curve for two peaks)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 3 (One bell curve for two peaks)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- letters: x is the data; z is the hidden part; q is the stand-in. No macro names them. -->
 <p>Let <span class="math inline">\(z\)</span> take the values <span class="math inline">\(-6, -5.9, \ldots, 6\)</span>. Suppose that the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a> given the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> <span class="math inline">\(x\)</span> has two equal peaks, at <span class="math inline">\(-2\)</span> and <span class="math inline">\(2\)</span>, and that every stand-in <span class="math inline">\(q\)</span> is a single bell curve on these values. Each curve has a center and a width that we may choose. <a href="#/fig-two-peaked-posterior" class="quarto-xref">Figure&nbsp;1</a> shows the best stand-in in each direction of the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>.</p>
@@ -457,7 +480,7 @@ Figure&nbsp;1: A two-peaked <a href="https://morrison-lab.github.io/sds/bayesian
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="variational-inference_files/figure-html/two-peaked-posterior-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: A two-peaked posterior and the bell curve that is closest to it in each direction."><img data-src="variational-inference_files/figure-html/two-peaked-posterior-1.svg" alt="Three curves over values from -6 to 6. The gray posterior has two equal peaks, at -2 and 2, and is nearly 0 between them. A solid blue curve lies almost exactly over the left peak and is twice as tall. A dashed orange curve is low and wide, has its center at 0, and is highest where the posterior is nearly 0." width="672"></a></p>
+<figure><p><a href="variational-inference_files/figure-revealjs/two-peaked-posterior-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: A two-peaked posterior and the bell curve that is closest to it in each direction."><img data-src="variational-inference_files/figure-revealjs/two-peaked-posterior-1.svg" alt="Three curves over values from -6 to 6. The gray posterior has two equal peaks, at -2 and 2, and is nearly 0 between them. A solid blue curve lies almost exactly over the left peak and is twice as tall. A dashed orange curve is low and wide, has its center at 0, and is highest where the posterior is nearly 0." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -477,11 +500,11 @@ Figure&nbsp;1: A two-peaked <a href="https://morrison-lab.github.io/sds/bayesian
 <!-- wiktionary-link: no-entry: mean-field -->
 <!-- letters: z is the hidden part; q is the stand-in; m is the number of parts of z; j counts the parts of z. No macro names them. -->
 <p>Let <span class="math inline">\(z = (z_1, \ldots, z_m)\)</span> be a list of unobserved <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a>. The <strong>mean-field family</strong> is the set of all <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> <span class="math inline">\(q\)</span> for <span class="math inline">\(z\)</span> that treat its parts as <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>:</p>
-<p><span id="eq-mean-field-family"><span class="math display">\[q(z) = \prod_{j=1}^{m} q_j(z_j). \tag{7}\]</span></span></p>
+<p><span id="eq-mean-field-family"><span class="math display">\[q(z) = \prod_{j=1}^{m} q_j(z_j). \tag{9}\]</span></span></p>
 <p>Here each <span class="math inline">\(q_j\)</span> is a probability mass function for <span class="math inline">\(z_j\)</span> alone <span class="citation" data-cites="blei2017variational">(<a href="#/references" role="doc-biblioref" onclick="">Blei et al. 2017</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-mean-field-family" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Two parts that usually agree)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 4 (Two parts that usually agree)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a table of four probabilities -->
 <!-- check-literal-math-letters: ignore-file -->
 <!-- letters: z is the hidden part; q is the stand-in. No macro names them. -->
@@ -519,17 +542,17 @@ Table&nbsp;1: The <a href="https://morrison-lab.github.io/sds/bayesian-inference
 <!-- check-literal-math-letters: ignore-file -->
 <!-- letters: x is the data; z is the hidden part; q is the stand-in; j counts the parts of z. No macro names them. -->
 <p>Let each part of <span class="math inline">\(z\)</span> take <a href="https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set">finitely many</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">values</a>, and let <span class="math inline">\({\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\)</span> be positive for every <span class="math inline">\(z\)</span>. Fix every factor of a member of the <a href="#/def-mean-field-family">mean-field family</a> except <span class="math inline">\(q_j\)</span>. Then the <a href="#/def-evidence-lower-bound">ELBO</a> is largest for exactly one <span class="math inline">\(q_j\)</span>, which is <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional">proportional</a> to the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function">exponential</a> of an average:</p>
-<p><span id="eq-mean-field-update"><span class="math display">\[q_j(z_j) \propto {\operatorname{exp}\mathopen{}\left\{{\mathbb{E}_{-j}\mathopen{}\left[\ln {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right]\mathclose{}}\right\}\mathclose{}}. \tag{8}\]</span></span></p>
+<p><span id="eq-mean-field-update"><span class="math display">\[q_j(z_j) \propto {\operatorname{exp}\mathopen{}\left\{{\mathbb{E}_{-j}\mathopen{}\left[\ln {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right]\mathclose{}}\right\}\mathclose{}}. \tag{10}\]</span></span></p>
 <p>The average <span class="math inline">\({\mathbb{E}_{-j}\mathopen{}\left[\cdot\right]\mathclose{}}\)</span> is over the other parts of <span class="math inline">\(z\)</span>, drawn from their fixed factors.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(g(z_j) = {\mathbb{E}_{-j}\mathopen{}\left[\ln {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right]\mathclose{}}\)</span>. Every <span class="math inline">\({\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\)</span> is positive, so <span class="math inline">\(g(z_j)\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a>.</p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of <span class="math inline">\(q(z)\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the logarithms of its factors. Only the factor <span class="math inline">\(q_j\)</span> is free, so minus the sum of the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">averages</a> of the other logarithms is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant">constant</a> <span class="math inline">\(a\)</span>. The parts of <span class="math inline">\(z\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> under <span class="math inline">\(q\)</span>, so the average of <span class="math inline">\(\ln {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\)</span> can be taken first over the other parts and then over <span class="math inline">\(z_j\)</span>:</p>
-<p><span id="eq-mean-field-update-2"><span class="math display">\[{\mathbb{E}_{q}\mathopen{}\left[\ln {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{E}_{q_j}\mathopen{}\left[g(z_j)\right]\mathclose{}}. \tag{9}\]</span></span></p>
+<p><span id="eq-mean-field-update-2"><span class="math display">\[{\mathbb{E}_{q}\mathopen{}\left[\ln {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{E}_{q_j}\mathopen{}\left[g(z_j)\right]\mathclose{}}. \tag{11}\]</span></span></p>
 <p>Together,</p>
-<p><span id="eq-mean-field-update-3"><span class="math display">\[\mathrm{ELBO}(q) = {\mathbb{E}_{q_j}\mathopen{}\left[g(z_j)\right]\mathclose{}} - {\mathbb{E}_{q_j}\mathopen{}\left[\ln q_j(z_j)\right]\mathclose{}} + a. \tag{10}\]</span></span></p>
+<p><span id="eq-mean-field-update-3"><span class="math display">\[\mathrm{ELBO}(q) = {\mathbb{E}_{q_j}\mathopen{}\left[g(z_j)\right]\mathclose{}} - {\mathbb{E}_{q_j}\mathopen{}\left[\ln q_j(z_j)\right]\mathclose{}} + a. \tag{12}\]</span></span></p>
 <p>Add up <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{g(z_j)\right\}\mathclose{}}\)</span> for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">values</a> of <span class="math inline">\(z_j\)</span>, call the result <span class="math inline">\(c\)</span>, and let <span class="math inline">\(r(z_j) = {\operatorname{exp}\mathopen{}\left\{g(z_j)\right\}\mathclose{}} / c\)</span>. These numbers are positive and sum to <span class="math inline">\(1\)</span>, so <span class="math inline">\(r\)</span> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a>. Take logarithms of <span class="math inline">\(r(z_j) = {\operatorname{exp}\mathopen{}\left\{g(z_j)\right\}\mathclose{}} / c\)</span>, and solve for <span class="math inline">\(g(z_j)\)</span>:</p>
-<p><span id="eq-mean-field-update-4"><span class="math display">\[g(z_j) = \ln r(z_j) + \ln c. \tag{11}\]</span></span></p>
+<p><span id="eq-mean-field-update-4"><span class="math display">\[g(z_j) = \ln r(z_j) + \ln c. \tag{13}\]</span></span></p>
 <p>Substitute this value of <span class="math inline">\(g(z_j)\)</span> into the <a href="#/def-evidence-lower-bound">ELBO</a>:</p>
 <p><span id="eq-mean-field-update-5"><span class="math display">\[
 \begin{aligned}
@@ -538,24 +561,24 @@ Table&nbsp;1: The <a href="https://morrison-lab.github.io/sds/bayesian-inference
 &amp;= -{\mathbb{E}_{q_j}\mathopen{}\left[\ln \frac{q_j(z_j)}{r(z_j)}\right]\mathclose{}} + \ln c + a \\
 &amp;= -{{D_{\mathrm{KL}}}\mathopen{}\left(q_j \,\Vert\, r\right)\mathclose{}} + \ln c + a.
 \end{aligned}
-\tag{12}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> is never negative, and it is <span class="math inline">\(0\)</span> only when the two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass functions</a> are equal. So the ELBO is largest when <span class="math inline">\(q_j\)</span> is <span class="math inline">\(r\)</span>, and for no other <span class="math inline">\(q_j\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-coordinate-ascent" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Updating one factor at a time). </span><a href="#/thm-mean-field-update" class="quarto-xref">Theorem&nbsp;2</a> gives a way to fit the <a href="#/def-mean-field-family">mean-field family</a>. Start with any factors. Replace the first by its best value given the others. Then replace each of the other factors in turn in the same way, and repeat. No step makes the <a href="#/def-evidence-lower-bound">ELBO</a> smaller. This method is called coordinate ascent variational inference <span class="citation" data-cites="blei2017variational">(<a href="#/references" role="doc-biblioref" onclick="">Blei et al. 2017</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-mean-field-update" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The best stand-in favors one value)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (The best stand-in favors one value)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- letters: q is the stand-in. No macro names it. -->
-<p>Take the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a> of <a href="#/exm-mean-field-family" class="quarto-xref">Example&nbsp;3</a>. By <a href="#/thm-mean-field-update" class="quarto-xref">Theorem&nbsp;2</a>, the best <span class="math inline">\(q_1\)</span> for a fixed <span class="math inline">\(q_2\)</span> has this <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> of its two <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>:</p>
+<p>Take the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a> of <a href="#/exm-mean-field-family" class="quarto-xref">Example&nbsp;4</a>. By <a href="#/thm-mean-field-update" class="quarto-xref">Theorem&nbsp;2</a>, the best <span class="math inline">\(q_1\)</span> for a fixed <span class="math inline">\(q_2\)</span> has this <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> of its two <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>:</p>
 <p><span id="eq-exm-mean-field-update"><span class="math display">\[
 \begin{aligned}
 \ln \frac{q_1(1)}{q_1(0)}
 &amp;= {\mathopen{}\left(1 - q_2(1)\right)\mathclose{}} \ln \frac{0.05}{0.45} + q_2(1) \ln \frac{0.45}{0.05} \\
 &amp;= \mathopen{}\left(2 \, q_2(1) - 1\right)\mathclose{} \ln 9.
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{15}\]</span></span></p>
 <p>The rule for <span class="math inline">\(q_2\)</span> is the same with the parts exchanged. <a href="#/fig-mean-field-update" class="quarto-xref">Figure&nbsp;2</a> follows <span class="math inline">\(q_1(1)\)</span> from five starting values.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>best_factor <span class="ot">&lt;-</span> <span class="cf">function</span>(other) {</span>
 <span id="cb3-2"><a aria-label="2"></a>  log_ratio <span class="ot">&lt;-</span> (<span class="dv">2</span> <span class="sc">*</span> other <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">9</span>)</span>
@@ -593,7 +616,7 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/probability-basic
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="variational-inference_files/figure-html/mean-field-update-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The probability q_1(1) after each round of updates, from five starting values."><img data-src="variational-inference_files/figure-html/mean-field-update-1.svg" alt="Five lines showing the stand-in's probability that part 1 is 1, against the number of rounds from 0 to 20. The lines that start at 0.55 and 0.95 both approach 0.75. The lines that start at 0.45 and 0.05 both approach 0.25. The line that starts at 0.5 stays at 0.5." width="672"></a></p>
+<figure><p><a href="variational-inference_files/figure-revealjs/mean-field-update-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The probability q_1(1) after each round of updates, from five starting values."><img data-src="variational-inference_files/figure-revealjs/mean-field-update-1.svg" alt="Five lines showing the stand-in's probability that part 1 is 1, against the number of rounds from 0 to 20. The lines that start at 0.55 and 0.95 both approach 0.75. The lines that start at 0.45 and 0.05 both approach 0.25. The line that starts at 0.5 stays at 0.5." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -618,7 +641,7 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/probability-basic
 &amp;\approx -0.203 + 0.347 \\
 &amp;= 0.144.
 \end{aligned}
-\tag{14}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p>The two sides computed on their own agree: the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of the evidence is <span class="math inline">\(\ln 0.4 \approx -0.916\)</span>, and the <a href="#/def-evidence-lower-bound">ELBO</a> is <span class="math inline">\(\tfrac{1}{2} \ln \frac{0.3}{0.5} + \tfrac{1}{2} \ln \frac{0.1}{0.5} \approx -1.060\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-first-mean-field-update" class="theorem exercise">
@@ -633,7 +656,7 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/probability-basic
 <!-- check-literal-math-letters: ignore-file -->
 <!-- letters: x is the data; z is the hidden part; q is the stand-in. No macro names them. -->
 <p>After one update, <span class="math inline">\(q_1(1)\)</span> is <span class="math inline">\(0.8\)</span>. The average in <a href="#/thm-mean-field-update" class="quarto-xref">Theorem&nbsp;2</a> has only the term with <span class="math inline">\(z_2 = 1\)</span>. The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf">joint probability</a> <span class="math inline">\({\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a> times a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant">constant</a>, so</p>
-<p><span id="eq-sol-first-mean-field-update"><span class="math display">\[q_1(0) \propto {\operatorname{exp}\mathopen{}\left\{\ln 0.1\right\}\mathclose{}} = 0.1, \qquad q_1(1) \propto {\operatorname{exp}\mathopen{}\left\{\ln 0.4\right\}\mathclose{}} = 0.4. \tag{15}\]</span></span></p>
+<p><span id="eq-sol-first-mean-field-update"><span class="math display">\[q_1(0) \propto {\operatorname{exp}\mathopen{}\left\{\ln 0.1\right\}\mathclose{}} = 0.1, \qquad q_1(1) \propto {\operatorname{exp}\mathopen{}\left\{\ln 0.4\right\}\mathclose{}} = 0.4. \tag{17}\]</span></span></p>
 <p>Their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> is <span class="math inline">\(0.5\)</span>. Divided by it, they become <span class="math inline">\(0.2\)</span> and <span class="math inline">\(0.8\)</span>. These two numbers are the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> of <span class="math inline">\(z_1\)</span> given <span class="math inline">\(z_2 = 1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-independent-stand-in" class="theorem exercise">
@@ -652,7 +675,7 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/probability-basic
 &amp;\approx -0.235 + 0.458 \\
 &amp;= 0.223.
 \end{aligned}
-\tag{16}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 </section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
 <!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
@@ -1305,6 +1328,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:20:48 (PST)
+Last modified: 2026-12-28 08:29:51 (PST)
 
 An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and [Reed–Solomon codes](#def-reed-solomon-code), and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.
 
@@ -259,6 +259,15 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 
 > **NOTE:**
 >
+> **Example 6 (Codewords as values of a line and of a constant)**  
+>
+> Take $\mathbb{F}_{3}$, the [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) modulo 3, with $n = 3$ and the positions $0$, $1$, and $2$.
+>
+> - **Two symbols,** $k = 2$. The message $(1, 1)$ gives the line $f(t) = 1 + t$. Its values are $1$, $2$, and $3 \equiv 0$, so the [codeword](#def-block-code) is $(1, 2, 0)$.
+> - **One symbol,** $k = 1$. The message $(2)$ gives the constant $f(t) = 2$. Its codeword is $(2, 2, 2)$. With one symbol, the [Reed–Solomon code](#def-reed-solomon-code) repeats the message.
+
+> **NOTE:**
+>
 > **Theorem 3 (Reed–Solomon codes meet the Singleton bound)** The [Reed–Solomon code](#def-reed-solomon-code) is an ${\mathopen{}\left[n, k, n - k + 1\right]\mathclose{}}_{q}$ [linear code](#def-linear-code).
 
 > **NOTE:**
@@ -267,7 +276,7 @@ An error-correcting code adds redundancy to a message so that the receiver can s
 
 > **NOTE:**
 >
-> **Example 6 (A small Reed–Solomon code)** The field $\mathbb{F}_{5}$ is the [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) modulo 5. Take $q = n = 5$ and $k = 2$. The positions are the five [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the field, from $0$ to $4$. The message $m = (1, 2)$ gives the line $f_m(t) = 1 + 2t$, and
+> **Example 7 (A small Reed–Solomon code)** The field $\mathbb{F}_{5}$ is the [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) modulo 5. Take $q = n = 5$ and $k = 2$. The positions are the five [elements](https://morrison-lab.github.io/mcs/chapters/sets.html#def-element) of the field, from $0$ to $4$. The message $m = (1, 2)$ gives the line $f_m(t) = 1 + 2t$, and
 >
 > $$E(m) = (1, 3, 0, 2, 4), \tag{9}$$
 >
@@ -341,6 +350,20 @@ Complexity theory uses codes that can be decoded by reading only a few symbols o
 
 > **NOTE:**
 >
+> **Example 8 (One message of three bits)**  
+>
+> The [Hadamard code](#def-hadamard-code) with $k = 3$ sends the message $x = 101$ to the values of $x \cdot a = a_1 + a_3 \pmod 2$. [Table 2](#tbl-hadamard-code-one-message) shows each value.
+>
+> | Position $a$      | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+> |:------------------|----:|----:|----:|----:|----:|----:|----:|----:|
+> | Value $x \cdot a$ |   0 |   1 |   0 |   1 |   1 |   0 |   1 |   0 |
+>
+> Table 2: The [codeword](#def-block-code) of the message 101.
+>
+> The codeword is $01011010$. The three [bits](entropy.llms.md#def-bit) of the message become $2^3 = 8$ bits.
+
+> **NOTE:**
+>
 > **Theorem 4 (Minimum distance of the Hadamard code)** The [Hadamard code](#def-hadamard-code) is a [linear code](#def-linear-code) with [minimum distance](#def-hamming-distance) $2^{k-1}$.
 
 > **NOTE:**
@@ -349,7 +372,7 @@ Complexity theory uses codes that can be decoded by reading only a few symbols o
 
 > **NOTE:**
 >
-> **Example 7 (The Hadamard code with** $k = 2$) List the positions $a$ in the order $00, 01, 10, 11$. The [Hadamard code](#def-hadamard-code) sends the four messages to
+> **Example 9 (The Hadamard code with** $k = 2$) List the positions $a$ in the order $00, 01, 10, 11$. The [Hadamard code](#def-hadamard-code) sends the four messages to
 >
 > - $x = 00 \mapsto 0000$,
 > - $x = 01 \mapsto 0101$, since $x \cdot a = a_2$,
@@ -372,9 +395,9 @@ Complexity theory uses codes that can be decoded by reading only a few symbols o
 
 > **NOTE:**
 >
-> **Example 8 (Finding one digit after an error)**  
+> **Example 10 (Finding one digit after an error)**  
 >
-> In [Example 7](#exm-hadamard-code), the message $x = 10$ has the [codeword](#def-block-code) $0011$, with its positions in the order $00, 01, 10, 11$. An error in the first position changes it to $w = 1011$, so a fraction $\delta= 1/4$ of the positions is wrong. To find $x_1$, the decoder adds $w(a)$ and $w(a + 10)$.
+> In [Example 9](#exm-hadamard-code), the message $x = 10$ has the [codeword](#def-block-code) $0011$, with its positions in the order $00, 01, 10, 11$. An error in the first position changes it to $w = 1011$, so a fraction $\delta= 1/4$ of the positions is wrong. To find $x_1$, the decoder adds $w(a)$ and $w(a + 10)$.
 >
 > | $a$  | $a + 10$ | $w(a)$ | $w(a + 10)$ | Output |
 > |:-----|:---------|-------:|------------:|-------:|
@@ -383,9 +406,9 @@ Complexity theory uses codes that can be decoded by reading only a few symbols o
 > | $10$ | $00$     |    $1$ |         $1$ |    $0$ |
 > | $11$ | $01$     |    $1$ |         $0$ |    $1$ |
 >
-> Table 2: The output for each choice of $a$, with $x_1 = 1$.
+> Table 3: The output for each choice of $a$, with $x_1 = 1$.
 >
-> In [Table 2](#tbl-hadamard-local-decoding), two of the four choices of $a$ give the right digit, which is $1 - 2 \delta= 1/2$ of them. So the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Theorem 5](#thm-hadamard-local-decoding) is reached.
+> In [Table 3](#tbl-hadamard-local-decoding), two of the four choices of $a$ give the right digit, which is $1 - 2 \delta= 1/2$ of them. So the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Theorem 5](#thm-hadamard-local-decoding) is reached.
 
 > **NOTE:**
 >
@@ -393,7 +416,7 @@ Complexity theory uses codes that can be decoded by reading only a few symbols o
 
 > **NOTE:**
 >
-> **Example 9 (Two queries, however long the message)**  
+> **Example 11 (Two queries, however long the message)**  
 >
 > By [Theorem 5](#thm-hadamard-local-decoding), the [Hadamard code](#def-hadamard-code) finds any digit of the message from two symbols, with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at least $1 - 2\delta$. With at most $1/6$ of the positions wrong, the probability is at least
 >

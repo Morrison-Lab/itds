@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:20:48 (PST)
+Last modified: 2026-12-28 08:29:51 (PST)
 
 The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of an unobserved quantity is often too hard to compute. Variational inference replaces it with a simpler stand-in that is close to it, where closeness is measured by the [KL divergence](kl-divergence.llms.md).
 
@@ -32,29 +32,54 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 
 > **NOTE:**
 >
+> **Example 1 (Two coins and one toss)**  
+>
+> One of two coins is chosen, each with [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$, and tossed once. One coin is fair and the other has heads on both sides. The toss lands heads. This result is the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $x$, and the coin is the unobserved variable $z$. Their [joint probabilities](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) are
+>
+> $$\begin{aligned}
+> {\mathbb{p}\mathopen{}\left(x, \text{fair}\right)\mathclose{}} &= \tfrac{1}{2} \cdot \tfrac{1}{2}, \\
+> {\mathbb{p}\mathopen{}\left(x, \text{two-headed}\right)\mathclose{}} &= \tfrac{1}{2} \cdot 1.
+> \end{aligned}
+> \tag{3}$$
+>
+> Let $q$ give each coin probability $1/2$. With [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), the [ELBO](#def-evidence-lower-bound) of $q$ is
+>
+> $$\begin{aligned}
+> \mathrm{ELBO}(q)
+> &= \tfrac{1}{2} \mathopen{}\left(\ln \tfrac{1}{4} - \ln \tfrac{1}{2}\right)\mathclose{} && \text{(fair)} \\
+> &\quad + \tfrac{1}{2} \mathopen{}\left(\ln \tfrac{1}{2} - \ln \tfrac{1}{2}\right)\mathclose{} && \text{(other)} \\
+> &= \tfrac{1}{2} \ln \tfrac{1}{2} && \text{(combine)} \\
+> &\approx -0.347. && \text{(evaluate)}
+> \end{aligned}
+> \tag{4}$$
+>
+> The [evidence](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood) ${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}$ is the sum of the two joint probabilities, $3/4$. Its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is about $-0.288$, and the ELBO is below it.
+
+> **NOTE:**
+>
 > **Theorem 1 (The log evidence is the ELBO plus a divergence)** Let ${\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}$ and $q$ be as in [Definition 1](#def-evidence-lower-bound). Let ${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} = \sum_z {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}$ be the [evidence](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood) of the data, also called its [marginal likelihood](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood). The evidence is nonzero, because a data value $x$ was observed. Then the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the evidence is the [ELBO](#def-evidence-lower-bound) of $q$ plus the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior):
 >
-> $${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \mathrm{ELBO}(q) + {{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, {\mathbb{p}\mathopen{}\left(\cdot \mid x\right)\mathclose{}}\right)\mathclose{}}. \tag{3}$$
+> $${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \mathrm{ELBO}(q) + {{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, {\mathbb{p}\mathopen{}\left(\cdot \mid x\right)\mathclose{}}\right)\mathclose{}}. \tag{5}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $z$ be a value with $q(z) > 0$. Then ${\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}} \ne 0$, and ${\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}} = {\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}$. Apply $\operatorname{log}$ to both sides and rearrange:
 >
-> $${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}. \tag{4}$$
+> $${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}. \tag{6}$$
 >
 > Add and subtract ${\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}$ on the right:
 >
-> $${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right)\mathclose{} + \mathopen{}\left({\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}. \tag{5}$$
+> $${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right)\mathclose{} + \mathopen{}\left({\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}. \tag{7}$$
 >
 > Multiply both sides by $q(z)$, then sum over the values $z$ with $q(z) > 0$. The left side sums to ${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}}$, because $q$ sums to $1$:
 >
-> $${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right)\mathclose{} + \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}. \tag{6}$$
+> $${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right)\mathclose{} + \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}. \tag{8}$$
 >
 > The first sum is $\mathrm{ELBO}(q)$ by its definition. The second sum is ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, {\mathbb{p}\mathopen{}\left(\cdot \mid x\right)\mathclose{}}\right)\mathclose{}}$ by the definition of the divergence.
 
 > **NOTE:**
 >
-> **Example 1 (The ELBO and the divergence for a three-valued latent variable)**  
+> **Example 2 (The ELBO and the divergence for a three-valued latent variable)**  
 >
 > Let $z$ take the values $1, 2, 3$ with [prior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-prior) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5, 0.3, 0.2$. A data value $x$ is observed, and its probabilities given $z$ are $0.1, 0.4, 0.8$. The R chunk below finds the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior), then computes the [ELBO](#def-evidence-lower-bound) and the divergence for three choices of $q$, with [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 >
@@ -100,7 +125,7 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 
 > **NOTE:**
 >
-> **Example 2 (One bell curve for two peaks)**  
+> **Example 3 (One bell curve for two peaks)**  
 >
 > Let $z$ take the values $-6, -5.9, \ldots, 6$. Suppose that the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) given the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $x$ has two equal peaks, at $-2$ and $2$, and that every stand-in $q$ is a single bell curve on these values. Each curve has a center and a width that we may choose. [Figure 1](#fig-two-peaked-posterior) shows the best stand-in in each direction of the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
 >
@@ -174,13 +199,13 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 >
 > Let $z = (z_1, \ldots, z_m)$ be a list of unobserved [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv). The **mean-field family** is the set of all [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $q$ for $z$ that treat its parts as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt):
 >
-> $$q(z) = \prod_{j=1}^{m} q_j(z_j). \tag{7}$$
+> $$q(z) = \prod_{j=1}^{m} q_j(z_j). \tag{9}$$
 >
 > Here each $q_j$ is a probability mass function for $z_j$ alone ([Blei et al. 2017](#ref-blei2017variational)).
 
 > **NOTE:**
 >
-> **Example 3 (Two parts that usually agree)**  
+> **Example 4 (Two parts that usually agree)**  
 >
 > Let $z_1$ and $z_2$ be binary, with the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) in [Table 1](#tbl-two-binary-parts).
 >
@@ -199,7 +224,7 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 >
 > Let each part of $z$ take [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization), and let ${\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}$ be positive for every $z$. Fix every factor of a member of the [mean-field family](#def-mean-field-family) except $q_j$. Then the [ELBO](#def-evidence-lower-bound) is largest for exactly one $q_j$, which is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of an average:
 >
-> $$q_j(z_j) \propto {\operatorname{exp}\mathopen{}\left\{{\mathbb{E}_{-j}\mathopen{}\left[\ln {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right]\mathclose{}}\right\}\mathclose{}}. \tag{8}$$
+> $$q_j(z_j) \propto {\operatorname{exp}\mathopen{}\left\{{\mathbb{E}_{-j}\mathopen{}\left[\ln {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right]\mathclose{}}\right\}\mathclose{}}. \tag{10}$$
 >
 > The average ${\mathbb{E}_{-j}\mathopen{}\left[\cdot\right]\mathclose{}}$ is over the other parts of $z$, drawn from their fixed factors.
 
@@ -209,15 +234,15 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 >
 > The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of $q(z)$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the logarithms of its factors. Only the factor $q_j$ is free, so minus the sum of the [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the other logarithms is a [constant](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) $a$. The parts of $z$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) under $q$, so the average of $\ln {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}$ can be taken first over the other parts and then over $z_j$:
 >
-> $${\mathbb{E}_{q}\mathopen{}\left[\ln {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{E}_{q_j}\mathopen{}\left[g(z_j)\right]\mathclose{}}. \tag{9}$$
+> $${\mathbb{E}_{q}\mathopen{}\left[\ln {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{E}_{q_j}\mathopen{}\left[g(z_j)\right]\mathclose{}}. \tag{11}$$
 >
 > Together,
 >
-> $$\mathrm{ELBO}(q) = {\mathbb{E}_{q_j}\mathopen{}\left[g(z_j)\right]\mathclose{}} - {\mathbb{E}_{q_j}\mathopen{}\left[\ln q_j(z_j)\right]\mathclose{}} + a. \tag{10}$$
+> $$\mathrm{ELBO}(q) = {\mathbb{E}_{q_j}\mathopen{}\left[g(z_j)\right]\mathclose{}} - {\mathbb{E}_{q_j}\mathopen{}\left[\ln q_j(z_j)\right]\mathclose{}} + a. \tag{12}$$
 >
 > Add up ${\operatorname{exp}\mathopen{}\left\{g(z_j)\right\}\mathclose{}}$ for the [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $z_j$, call the result $c$, and let $r(z_j) = {\operatorname{exp}\mathopen{}\left\{g(z_j)\right\}\mathclose{}} / c$. These numbers are positive and sum to $1$, so $r$ is a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf). Take logarithms of $r(z_j) = {\operatorname{exp}\mathopen{}\left\{g(z_j)\right\}\mathclose{}} / c$, and solve for $g(z_j)$:
 >
-> $$g(z_j) = \ln r(z_j) + \ln c. \tag{11}$$
+> $$g(z_j) = \ln r(z_j) + \ln c. \tag{13}$$
 >
 > Substitute this value of $g(z_j)$ into the [ELBO](#def-evidence-lower-bound):
 >
@@ -227,7 +252,7 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 > &= -{\mathbb{E}_{q_j}\mathopen{}\left[\ln \frac{q_j(z_j)}{r(z_j)}\right]\mathclose{}} + \ln c + a \\
 > &= -{{D_{\mathrm{KL}}}\mathopen{}\left(q_j \,\Vert\, r\right)\mathclose{}} + \ln c + a.
 > \end{aligned}
-> \tag{12}$$
+> \tag{14}$$
 >
 > The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) is never negative, and it is $0$ only when the two [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) are equal. So the ELBO is largest when $q_j$ is $r$, and for no other $q_j$.
 
@@ -237,16 +262,16 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 
 > **NOTE:**
 >
-> **Example 4 (The best stand-in favors one value)**  
+> **Example 5 (The best stand-in favors one value)**  
 >
-> Take the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of [Example 3](#exm-mean-field-family). By [Theorem 2](#thm-mean-field-update), the best $q_1$ for a fixed $q_2$ has this [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of its two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+> Take the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of [Example 4](#exm-mean-field-family). By [Theorem 2](#thm-mean-field-update), the best $q_1$ for a fixed $q_2$ has this [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of its two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 >
 > $$\begin{aligned}
 > \ln \frac{q_1(1)}{q_1(0)}
 > &= {\mathopen{}\left(1 - q_2(1)\right)\mathclose{}} \ln \frac{0.05}{0.45} + q_2(1) \ln \frac{0.45}{0.05} \\
 > &= \mathopen{}\left(2 \, q_2(1) - 1\right)\mathclose{} \ln 9.
 > \end{aligned}
-> \tag{13}$$
+> \tag{15}$$
 >
 > The rule for $q_2$ is the same with the parts exchanged. [Figure 2](#fig-mean-field-update) follows $q_1(1)$ from five starting values.
 >
@@ -308,7 +333,7 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 > &\approx -0.203 + 0.347 \\
 > &= 0.144.
 > \end{aligned}
-> \tag{14}$$
+> \tag{16}$$
 >
 > The two sides computed on their own agree: the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the evidence is $\ln 0.4 \approx -0.916$, and the [ELBO](#def-evidence-lower-bound) is $\tfrac{1}{2} \ln \frac{0.3}{0.5} + \tfrac{1}{2} \ln \frac{0.1}{0.5} \approx -1.060$.
 
@@ -326,7 +351,7 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 >
 > After one update, $q_1(1)$ is $0.8$. The average in [Theorem 2](#thm-mean-field-update) has only the term with $z_2 = 1$. The [joint probability](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) ${\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}$ is the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) times a [constant](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant), so
 >
-> $$q_1(0) \propto {\operatorname{exp}\mathopen{}\left\{\ln 0.1\right\}\mathclose{}} = 0.1, \qquad q_1(1) \propto {\operatorname{exp}\mathopen{}\left\{\ln 0.4\right\}\mathclose{}} = 0.4. \tag{15}$$
+> $$q_1(0) \propto {\operatorname{exp}\mathopen{}\left\{\ln 0.1\right\}\mathclose{}} = 0.1, \qquad q_1(1) \propto {\operatorname{exp}\mathopen{}\left\{\ln 0.4\right\}\mathclose{}} = 0.4. \tag{17}$$
 >
 > Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is $0.5$. Divided by it, they become $0.2$ and $0.8$. These two numbers are the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $z_1$ given $z_2 = 1$.
 
@@ -349,7 +374,7 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 > &\approx -0.235 + 0.458 \\
 > &= 0.223.
 > \end{aligned}
-> \tag{16}$$
+> \tag{18}$$
 
 ## Further reading
 

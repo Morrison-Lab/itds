@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 07:20:50 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 08:29:53 (PST)</p>
 </section><section class="slide level2"><p>This page builds on the definitions of <a href="https://morrison-lab.github.io/pds/entropy.html#sec-entropy">entropy, cross-entropy and Kullback–Leibler divergence</a> in <em><a href="https://morrison-lab.github.io/pds/">Probability for Data Science</a></em>.</p>
 </section><section id="sec-surprisal" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Surprisal</h2>
@@ -479,7 +479,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/entropy.html#def-surp
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="entropy_files/figure-revealjs/surprisal-one-unit-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Surprisal of a value for three bases, with a dot where each curve reaches 1."><img data-src="entropy_files/figure-revealjs/surprisal-one-unit-1.svg" alt="Line chart of surprisal against probability for logarithms with base 2, 6 and 10. Each curve falls steeply near probability 0 and reaches 0 at probability 1. The base 2 curve is the highest and the base 10 curve is the lowest. A dashed horizontal line at surprisal 1 meets the curves at probabilities one half, one sixth and one tenth." width="672"></a></p>
+<figure><p><a href="entropy_files/figure-html/surprisal-one-unit-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Surprisal of a value for three bases, with a dot where each curve reaches 1."><img data-src="entropy_files/figure-html/surprisal-one-unit-1.svg" alt="Line chart of surprisal against probability for logarithms with base 2, 6 and 10. Each curve falls steeply near probability 0 and reaches 0 at probability 1. The base 2 curve is the highest and the base 10 curve is the lowest. A dashed horizontal line at surprisal 1 meets the curves at probabilities one half, one sixth and one tenth." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -910,7 +910,7 @@ Figure&nbsp;2: Two tosses of a coin that lands heads with <a href="https://morri
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="entropy_files/figure-revealjs/collision-coin-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Two tosses of a coin that lands heads with probability 3/4. Each part’s area is its probability, and the shaded parts are the matches."><img data-src="entropy_files/figure-revealjs/collision-coin-1.svg" alt="A square split by a vertical line and a horizontal line, each three quarters of the way along. The large lower left part, heads then heads, and the small upper right part, tails then tails, are shaded and labeled 9/16 and 1/16. The other two parts are unshaded and labeled 3/16." width="480"></a></p>
+<figure><p><a href="entropy_files/figure-html/collision-coin-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Two tosses of a coin that lands heads with probability 3/4. Each part’s area is its probability, and the shaded parts are the matches."><img data-src="entropy_files/figure-html/collision-coin-1.svg" alt="A square split by a vertical line and a horizontal line, each three quarters of the way along. The large lower left part, heads then heads, and the small upper right part, tails then tails, are shaded and labeled 9/16 and 1/16. The other two parts are unshaded and labeled 3/16." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -1125,7 +1125,7 @@ Figure&nbsp;3: The three <a href="https://morrison-lab.github.io/mcs/chapters/ca
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="entropy_files/figure-revealjs/joint-entropy-two-tosses-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The three pairs of values (x, y). Each box’s area is the probability of its pair."><img data-src="entropy_files/figure-revealjs/joint-entropy-two-tosses-1.svg" alt="A square of area 1 split into a left half and a right half, for the two values of X. The left half is one box, the pair 0, 0, with probability 1/2 and surprisal 1 bit. The right half is split into two boxes of equal height, the pairs 1, 0 and 1, 1, each with probability 1/4 and surprisal 2 bits." width="672"></a></p>
+<figure><p><a href="entropy_files/figure-html/joint-entropy-two-tosses-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The three pairs of values (x, y). Each box’s area is the probability of its pair."><img data-src="entropy_files/figure-html/joint-entropy-two-tosses-1.svg" alt="A square of area 1 split into a left half and a right half, for the two values of X. The left half is one box, the pair 0, 0, with probability 1/2 and surprisal 1 bit. The right half is split into two boxes of equal height, the pairs 1, 0 and 1, 1, each with probability 1/4 and surprisal 2 bits." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2057,41 +2057,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
