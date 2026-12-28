@@ -12,4 +12,51 @@ The [Hadamard code](#def-hadamard-code) sends the four messages to
 Every nonzero codeword has [weight](#def-weight) 2, which is $2^{k-1}$,
 as @thm-hadamard-distance says.
 
+@fig-hadamard-code shows the four [codewords](#def-block-code) as [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row).
+Any two rows differ in exactly two of the four positions.
+
+::: {#fig-hadamard-code}
+
+```{r}
+#| label: hadamard-code
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 6
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   A grid with four rows, the messages 00, 01, 10 and 11, and four columns,
+#|   the positions 00, 01, 10 and 11. Digits of 1 are in dark cells and digits
+#|   of 0 are in white cells. The rows are 0000, 0101, 0011 and 0110. Every row
+#|   except the first has two dark cells.
+# each row is a codeword: products of message and position, modulo 2
+binary_pairs <- cbind(first = c(0, 0, 1, 1), second = c(0, 1, 0, 1))
+pair_labels <- c("00", "01", "10", "11")
+codewords <- (binary_pairs %*% t(binary_pairs)) %% 2
+old_par <- par(mar = c(0.5, 4.5, 4, 0.5), las = 1)
+image(
+  x = 1:4,
+  y = 1:4,
+  z = t(codewords),
+  col = c("white", "#0072B2"),
+  ylim = c(4.5, 0.5),
+  axes = FALSE,
+  xlab = "",
+  ylab = "Message"
+)
+abline(h = 0.5 + 0:4, v = 0.5 + 0:4, col = "gray60")
+text(
+  x = col(codewords),
+  y = row(codewords),
+  labels = codewords,
+  col = ifelse(codewords == 1, yes = "white", no = "black")
+)
+axis(side = 2, at = 1:4, labels = pair_labels, tick = FALSE)
+axis(side = 3, at = 1:4, labels = pair_labels, tick = FALSE)
+mtext(text = "Position", side = 3, line = 2.5)
+par(old_par)
+```
+
+The [codewords](#def-block-code) of the [Hadamard code](#def-hadamard-code) for messages of two digits.
+:::
+
 :::
