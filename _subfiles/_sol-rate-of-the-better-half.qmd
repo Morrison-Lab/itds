@@ -19,7 +19,7 @@ $$
 $$ {#eq-sol-rate-of-the-better-half}
 
 [bits](entropy.qmd#def-bit) per channel use.
-The cost [tends to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$ as $n$ grows,
+This drop in rate [tends to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$ as $n$ grows,
 so long codes can reach the same rates as before.
 
 :::

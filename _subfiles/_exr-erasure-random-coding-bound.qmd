@@ -7,6 +7,6 @@
 Use the [binary erasure channel](channel-capacity.qmd#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$ ten times,
 with [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) [inputs](channel-capacity.qmd#def-channel).
 
-Compute the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of @thm-random-coding-bound for $M = 4$ messages and $t = 5$.
+Compute the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of @thm-random-coding-bound for $M = 4$ messages and the threshold $t = 5$ on the [information density](#def-information-density).
 
 :::

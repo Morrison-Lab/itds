@@ -6,7 +6,8 @@
 <!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
 
 An [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) is $4\bar{\lambda}$.
-Let $\lambda_w$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder is wrong when message $w$ is sent.
+Let $\lambda_w$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder is wrong
+when message $w$ is sent.
 Suppose that more than $M$ of the $4M$ messages had $\lambda_w > 4\bar{\lambda}$.
 Then
 
@@ -17,6 +18,6 @@ So no more than $M$ messages have $\lambda_w > 4\bar{\lambda}$. <!-- hybrid-ok: 
 The $M$ dropped messages include all of them.
 
 Keeping more messages weakens the guarantee:
-the upper bound for the better half is $2\bar{\lambda}$.
+the [lemma about the better half of a code](#lem-better-half-of-a-code) has the upper bound $2\bar{\lambda}$.
 
 :::

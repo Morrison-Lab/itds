@@ -1,5 +1,5 @@
 :::{#exr-rate-of-the-better-half}
-#### The rate that the better half gives up
+#### The rate of the better half
 
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
@@ -7,6 +7,6 @@
 The proof of part 1 of the [noisy-channel coding theorem](channel-capacity.qmd#thm-channel-coding) draws a [channel code](channel-capacity.qmd#def-channel-code) with $2M_n$ messages.
 It keeps the better $M_n$ of them.
 
-How much [rate](channel-capacity.qmd#def-code-rate) does dropping the other half cost?
+By how much does dropping the other half lower the [rate](channel-capacity.qmd#def-code-rate)? <!-- check-term-links: allow: the verb "to lower", not the order relation -->
 
 :::
