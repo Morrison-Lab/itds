@@ -9,7 +9,8 @@ the second roll matches it with [probability](https://morrison-lab.github.io/pds
 So the [collision probability](#def-collision-probability) of one roll $\Rvar$ is $1/6$.
 
 Every value of $\Rvar$ has probability $1/6$,
-so $\Pf{\Rvar}$ is always $1/6$, and so is its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+so $\Pf{\Rvar}$ is always $1/6$,
+and so is its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 The [collision entropy](#def-renyi-entropy) of the roll is
 
 $$

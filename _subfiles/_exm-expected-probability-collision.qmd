@@ -3,13 +3,13 @@
 
 A coin lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $3/4$.
 Let $\Rvar$ be the result of one toss.
-The probability of the side that lands up is $3/4$ when that side is heads
-and $1/4$ when it is tails,
+The value of $\Pf{\Rvar}$ is $3/4$ for heads
+and $1/4$ for tails,
 so its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is
 
 $$
 \begin{aligned}
-\E{\P(\Rvar)}
+\E{\Pf{\Rvar}}
 &= \tfrac{3}{4} \cdot \tfrac{3}{4} + \tfrac{1}{4} \cdot \tfrac{1}{4} \\
 &= \tfrac{5}{8}.
 \end{aligned}
@@ -67,7 +67,8 @@ par(old_par)
 ```
 
 Two tosses of a coin that lands heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $3/4$.
-Each part's area is its probability, and the shaded parts are the matches.
+Each part's area is its probability,
+and the shaded parts are the matches.
 :::
 
 :::

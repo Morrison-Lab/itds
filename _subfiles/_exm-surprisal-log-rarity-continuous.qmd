@@ -16,7 +16,8 @@ $$
 \end{aligned}
 $$ {#eq-exm-surprisal-log-rarity-continuous}
 
-On an interval of length $8$ the density is $1/8$ and the rarity is $8$,
+On an interval of length $8$ the density is $1/8$
+and the rarity is $8$,
 so the surprisal is $\log_2 8 = 3$ [bits](#def-bit).
 For a [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform), the rarity is the length of the interval,
 and the surprisal is negative when that length is below $1$.

@@ -5,7 +5,8 @@
 
 For the two tosses of @exm-joint-entropy-two-tosses,
 the inner [conditional expectation](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) in @thm-conditional-entropy-iterated is a function of $\Rvar$.
-It is $0$ [bits](#def-bit) when $\Rvar = 0$ and $1$ bit when $\Rvar = 1$,
+It is $0$ [bits](#def-bit) when $\Rvar = 0$
+and $1$ bit when $\Rvar = 1$,
 as @exm-entropy-given-value-two-tosses computes.
 These values are the values of $\Rvar$ itself,
 so the outer [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is
