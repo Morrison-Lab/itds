@@ -1,0 +1,8 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @rainforth2024modern [section 2]: the [expected information gain](experimental-design.qmd#def-expected-information-gain) of a [design](experimental-design.qmd#def-experimental-design), and designs that adapt after each measurement.
+  A free copy is on [arXiv](https://arxiv.org/abs/2302.14545).
+- @huan2024optimal: a long survey of criteria for a [design](experimental-design.qmd#def-experimental-design), and of ways to compute and optimize them.
+  A free copy is on [arXiv](https://arxiv.org/abs/2407.16212).
+:::

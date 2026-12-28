@@ -183,6 +183,10 @@ the most [informative](https://morrison-lab.github.io/sds/bayesian-inference.htm
 
 {{< include ids/_subfiles/_sol-weighings-per-bit.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-experimental-design.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

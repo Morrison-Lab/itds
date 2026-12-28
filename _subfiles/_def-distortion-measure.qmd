@@ -3,8 +3,9 @@
 
 <!-- check-literal-math-letters: ignore-file -->
 <!-- letters: x-hat is the copy; d the distortion measure. No macro names them. -->
+<!-- dropped-crossref-ok: mcs has no def-nonnegative, and no site defines the word (itds#313) -->
 
-A **distortion measure** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $d$ that gives a [nonnegative](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative) number
+A **distortion measure** is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $d$ that gives a nonnegative number
 to each [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ and each copy $\hat{x}$ of it:
 
 $$d(x, \hat{x}) \ge 0.$$ {#eq-distortion-measure}

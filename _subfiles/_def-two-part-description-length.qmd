@@ -12,8 +12,10 @@ The **two-part description length** of $\vx$ under a model $p_j$ is
 
 $$\codelenf{p_j} + \surprisalunderf{p_j}{\vx}.$$ {#eq-def-two-part-description-length}
 
+A [code](source-coding.qmd#def-code) that states the model first and then the data is called a two-part code
+[@wikipedia_minimum_description_length].
 The first part is the length of the codeword that names the model.
 The second part is the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) $\log_2 \frac{1}{p_j(\vx)}$ of $\vx$ under the model,
-which is the length in bits of a [code](source-coding.qmd#def-code) for $\vx$ built from the model.
+which is the length in bits of a code for $\vx$ built from the model.
 
 :::

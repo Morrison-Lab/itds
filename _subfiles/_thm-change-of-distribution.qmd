@@ -6,7 +6,7 @@
 Let $p$ and $q$ be [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\set{1, \ldots, K}$,
 where $q$ is positive for every [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
 Let $g$ be a function that gives a number to each outcome.
-Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $g$ under $p$ has an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) that uses the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $p$ from $q$:
+Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $g$ under $p$ has an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) that uses the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from $p$:
 
 $$
 \sumto{k}{K} p(k) g(k) \le \kldivf{p}{q} + \lnf{\sumto{k}{K} q(k) \expf{g(k)}}.
