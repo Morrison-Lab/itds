@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 14:05:19 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 14:22:16 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./channel-capacity.html#thm-channel-coding">noisy-channel coding theorem</a> says that <a href="./channel-capacity.html#def-channel-code">channel codes</a> with a small <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of error exist at every <a href="./channel-capacity.html#def-code-rate">rate</a> below <a href="./channel-capacity.html#def-channel-capacity">capacity</a>. The proof of that part does not construct a good one. Instead it shows that a <a href="./channel-capacity.html#def-channel-code">code</a> drawn <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice">at random</a> is good on average, so at least one is good.</p>
 </section><section><section id="sec-information-density" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Information density</h1>
@@ -525,7 +525,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
 <p>Use the <a href="./channel-capacity.html#def-binary-erasure-channel">binary erasure channel</a> with erasure <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.2\)</span> ten times, with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a> <a href="./channel-capacity.html#def-channel">inputs</a>.</p>
-<p>Compute the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> of <a href="#/thm-random-coding-bound" class="quarto-xref">Theorem&nbsp;1</a> for <span class="math inline">\(M = 4\)</span> messages and <span class="math inline">\(t = 5\)</span>.</p>
+<p>Compute the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> of <a href="#/thm-random-coding-bound" class="quarto-xref">Theorem&nbsp;1</a> for <span class="math inline">\(M = 4\)</span> messages and the threshold <span class="math inline">\(t = 5\)</span> on the <a href="#/def-information-density">information density</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-erasure-random-coding-bound" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span></p>
@@ -578,7 +578,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.
 <p>An <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> is <span class="math inline">\(4\bar{\lambda}\)</span>. Let <span class="math inline">\(\lambda_w\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that the decoder is wrong when message <span class="math inline">\(w\)</span> is sent. Suppose that more than <span class="math inline">\(M\)</span> of the <span class="math inline">\(4M\)</span> messages had <span class="math inline">\(\lambda_w &gt; 4\bar{\lambda}\)</span>. Then</p>
 <p><span id="eq-sol-best-three-quarters"><span class="math display">\[\sum_{w=1}^{4M} \lambda_w &gt; M \cdot 4\bar{\lambda} = 4M\bar{\lambda}, \tag{14}\]</span></span></p>
 <p>but the sum is exactly <span class="math inline">\(4M\bar{\lambda}\)</span>. So no more than <span class="math inline">\(M\)</span> messages have <span class="math inline">\(\lambda_w &gt; 4\bar{\lambda}\)</span>. <!-- hybrid-ok: M is the count that the lemma's proof uses --> The <span class="math inline">\(M\)</span> dropped messages include all of them.</p>
-<p>Keeping more messages weakens the guarantee: the upper bound for the better half is <span class="math inline">\(2\bar{\lambda}\)</span>.</p>
+<p>Keeping more messages weakens the guarantee: the <a href="#/lem-better-half-of-a-code">lemma about the better half of a code</a> has the upper bound <span class="math inline">\(2\bar{\lambda}\)</span>.</p>
 </div>
 </section></section><section><section id="sec-codes-below-capacity" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Codes below capacity</h1>
@@ -609,11 +609,11 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.
 <p>A <a href="https://morrison-lab.github.io/pds/notation.html#def-random">random</a> <a href="./channel-capacity.html#def-channel-code">code</a> shows that good codes exist, and it does not give a practical one: its decoder compares the outputs with every codeword, and the number of codewords grows exponentially with <span class="math inline">\(n\)</span>. <a href="./ldpc-codes.html#def-ldpc-code">LDPC codes</a> have decoders that take far fewer steps.</p>
 </div>
 </section><section class="slide level2"><div id="exr-rate-of-the-better-half" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (The rate that the better half gives up)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 4 (The rate of the better half)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
 <p>The proof of part 1 of the <a href="./channel-capacity.html#thm-channel-coding">noisy-channel coding theorem</a> draws a <a href="./channel-capacity.html#def-channel-code">channel code</a> with <span class="math inline">\(2M_n\)</span> messages. It keeps the better <span class="math inline">\(M_n\)</span> of them.</p>
-<p>How much <a href="./channel-capacity.html#def-code-rate">rate</a> does dropping the other half cost?</p>
+<p>By how much does dropping the other half lower the <a href="./channel-capacity.html#def-code-rate">rate</a>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-rate-of-the-better-half" class="proof solution">
 <p><span class="proof-title"><em>Solution 4</em>. </span></p>
@@ -630,7 +630,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.
 &amp;&amp; \text{(subtract)}
 \end{aligned}
 \tag{17}\]</span></span></p>
-<p><a href="./entropy.html#def-bit">bits</a> per channel use. The cost <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit">tends to</a> <span class="math inline">\(0\)</span> as <span class="math inline">\(n\)</span> grows, so long codes can reach the same rates as before.</p>
+<p><a href="./entropy.html#def-bit">bits</a> per channel use. This drop in rate <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit">tends to</a> <span class="math inline">\(0\)</span> as <span class="math inline">\(n\)</span> grows, so long codes can reach the same rates as before.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

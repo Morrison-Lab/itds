@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 14:05:07 (PST)
+Last modified: 2026-12-28 14:22:10 (PST)
 
 The [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding) says that [channel codes](channel-capacity.llms.md#def-channel-code) with a small [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of error exist at every [rate](channel-capacity.llms.md#def-code-rate) below [capacity](channel-capacity.llms.md#def-channel-capacity). The proof of that part does not construct a good one. Instead it shows that a [code](channel-capacity.llms.md#def-channel-code) drawn [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) is good on average, so at least one is good.
 
@@ -223,7 +223,7 @@ The [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding) 
 >
 > Use the [binary erasure channel](channel-capacity.llms.md#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$ ten times, with [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) [inputs](channel-capacity.llms.md#def-channel).
 >
-> Compute the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of [Theorem 1](#thm-random-coding-bound) for $M = 4$ messages and $t = 5$.
+> Compute the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of [Theorem 1](#thm-random-coding-bound) for $M = 4$ messages and the threshold $t = 5$ on the [information density](#def-information-density).
 
 > **NOTE:**
 >
@@ -286,7 +286,7 @@ The [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding) 
 >
 > but the sum is exactly $4M\bar{\lambda}$. So no more than $M$ messages have $\lambda_w > 4\bar{\lambda}$. The $M$ dropped messages include all of them.
 >
-> Keeping more messages weakens the guarantee: the upper bound for the better half is $2\bar{\lambda}$.
+> Keeping more messages weakens the guarantee: the [lemma about the better half of a code](#lem-better-half-of-a-code) has the upper bound $2\bar{\lambda}$.
 
 # 4 Codes below capacity
 
@@ -326,11 +326,11 @@ Three results combine into a proof of part 1 of the [noisy-channel coding theore
 
 > **NOTE:**
 >
-> **Exercise 4 (The rate that the better half gives up)**  
+> **Exercise 4 (The rate of the better half)**  
 >
 > The proof of part 1 of the [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding) draws a [channel code](channel-capacity.llms.md#def-channel-code) with $2M_n$ messages. It keeps the better $M_n$ of them.
 >
-> How much [rate](channel-capacity.llms.md#def-code-rate) does dropping the other half cost?
+> By how much does dropping the other half lower the [rate](channel-capacity.llms.md#def-code-rate)?
 
 > **NOTE:**
 >
@@ -347,7 +347,7 @@ Three results combine into a proof of part 1 of the [noisy-channel coding theore
 > \end{aligned}
 > \tag{17}$$
 >
-> [bits](entropy.llms.md#def-bit) per channel use. The cost [tends to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$ as $n$ grows, so long codes can reach the same rates as before.
+> [bits](entropy.llms.md#def-bit) per channel use. This drop in rate [tends to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$ as $n$ grows, so long codes can reach the same rates as before.
 
 # References
 
