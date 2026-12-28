@@ -34,8 +34,8 @@ signif(
 )
 ```
 
-Every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) that, averaged over the $16$ lists, is at least `error_bound`.
-The estimator that always says $0.525$ for each treatment has the error `middle_error`,
+Every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) has a [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) that, averaged over the $16$ lists, is at least `r format(signif(error_bound, 2), scientific = FALSE)`.
+The estimator that always gives $0.525$ for each treatment has the error `r signif(middle_error, 2)`,
 about `r round(middle_error / error_bound)` times as large.
 
 :::
