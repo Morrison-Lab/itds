@@ -1,0 +1,23 @@
+:::{#sol-best-three-quarters}
+
+<!-- no-figure: the solution is one inequality -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+An [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) is $4\bar{\lambda}$.
+Let $\lambda_w$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder is wrong
+when message $w$ is sent.
+Suppose that more than $M$ of the $4M$ messages had $\lambda_w > 4\bar{\lambda}$.
+Then
+
+$$\sumto{w}{4M} \lambda_w > M \cdot 4\bar{\lambda} = 4M\bar{\lambda},$$ {#eq-sol-best-three-quarters}
+
+but the sum is exactly $4M\bar{\lambda}$.
+So no more than $M$ messages have $\lambda_w > 4\bar{\lambda}$. <!-- hybrid-ok: M is the count that the lemma's proof uses -->
+The $M$ dropped messages include all of them.
+
+Keeping more messages weakens the guarantee:
+the [lemma about the better half of a code](#lem-better-half-of-a-code) has the upper bound $2\bar{\lambda}$.
+
+:::

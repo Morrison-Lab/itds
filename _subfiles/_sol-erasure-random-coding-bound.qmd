@@ -1,0 +1,27 @@
+:::{#sol-erasure-random-coding-bound}
+
+<!-- no-figure: the solution is one number -->
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+By @sol-erasure-information-density, <!-- check-solution-citations: allow -->
+each digit that arrives adds $1$ to the sum of the [information densities](#def-information-density),
+and each erased digit adds $0$.
+The sum is therefore the number of digits that arrive.
+That number is [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with $10$ trials and success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$.
+
+```{r}
+#| label: erasure-random-coding-bound
+low_score <- pbinom(5, size = 10, prob = 0.8)
+other_codewords <- (4 - 1) * 2^(-5)
+c(low_score, other_codewords, low_score + other_codewords)
+```
+
+The first number is the probability that at most $5$ digits arrive.
+The second is the term for the three other [codewords](channel-capacity.qmd#def-channel-code).
+Their sum is the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+Some [channel code](channel-capacity.qmd#def-channel-code) with four messages and ten uses is therefore wrong at most about `r round(100 * (low_score + other_codewords))`% of the time.
+That percentage is an [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) over its messages.
+
+:::

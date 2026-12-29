@@ -1,0 +1,11 @@
+:::{#exr-erasure-information-density}
+#### Information density through an erasure channel
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
+
+Send a [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digit $X$ through the [binary erasure channel](channel-capacity.qmd#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$.
+
+Compute the [information density](#def-information-density) of the digit with each output that can follow it.
+
+:::
