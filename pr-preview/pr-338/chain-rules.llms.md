@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 19:00:35 (PST)
+Last modified: 2026-12-28 19:31:55 (PST)
 
 The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the entropy of a pair of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable). The same [argument](https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument) extends to longer lists of variables and to [mutual information](mutual-information.llms.md#def-mutual-information).
 
