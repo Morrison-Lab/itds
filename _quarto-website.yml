@@ -24,7 +24,7 @@ project:
 
 website:
   title: "Information Theory for Data Science"
-  site-url: https://morrison-lab.github.io/ids/
+  site-url: https://morrison-lab.github.io/itds/
   description: "Information theory for data science courses"
   # https://quarto.org/docs/websites/website-llms.html --- use `llms-txt:`, not `llms:` (schema error)
   llms-txt: true
@@ -246,6 +246,9 @@ format:
     # Word math cannot show \vecf's under-tilde (\smash, \raise, \hbox), so
     # this filter rewrites each vector with an over-tilde for Word (ids#216).
     filters:
+      # A handout is read away from the site: this gives each link to another
+      # page its published address. From the qwx extension (qwx#54).
+      - _extensions/Morrison-Lab/qwx/cross-page-refs.lua
       - latex-macros/docx-vecf.lua
     number-sections: true
     number-depth: 3
