@@ -89,6 +89,15 @@
       "source_url": "https://github.com/Morrison-Lab/qwt/blob/a21ab7d34533b36bfd76b27ac72c27972aa227a5/tabset-code-in-tabs.html",
       "source_repo": "Morrison-Lab/qwt",
       "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/cross-page-refs.lua",
+      "source_path": "_extensions/qwx/cross-page-refs.lua",
+      "commit": "f992ad0e313ee5e0a777229e91e799ae2e6e29af",
+      "sha256": "442a338a566ada27406358b863865b5c1d480cc56a211542e04ac286fb43b4fe",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/f992ad0e313ee5e0a777229e91e799ae2e6e29af/_extensions/qwx/cross-page-refs.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
     }
   ]
 }
