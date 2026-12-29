@@ -28,6 +28,7 @@ jobs:
       source-repo: Morrison-Lab/qwt
       dest-files: |
         tabset-code-in-tabs.html=tabset-code-in-tabs.html
+        Morrison-Lab/qwx:_extensions/qwx/cross-page-refs.lua=_extensions/Morrison-Lab/qwx/cross-page-refs.lua
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:
