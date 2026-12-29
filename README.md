@@ -27,7 +27,7 @@ so clone it with submodules:
 
 ```sh
 git clone --recurse-submodules https://github.com/Morrison-Lab/itds.git
-cd ids
+cd itds
 quarto preview
 ```
 
