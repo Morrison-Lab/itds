@@ -23,6 +23,7 @@ on:  # zizmor: ignore[dangerous-triggers] -- the job checks out nothing and runs
       - Check junk files
       - Check Non-Standard Characters
       - Check Quarto links
+      - Check template identity
       - Check for secrets
       - Spellcheck
       - Clean up PR Previews

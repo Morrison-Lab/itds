@@ -11,8 +11,8 @@ Information theory for data science courses, written as Quarto fragments that co
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/Morrison-Lab/ids}
-  \item Report bugs at \url{https://github.com/Morrison-Lab/ids/issues}
+  \item \url{https://github.com/Morrison-Lab/itds}
+  \item Report bugs at \url{https://github.com/Morrison-Lab/itds/issues}
 }
 
 }

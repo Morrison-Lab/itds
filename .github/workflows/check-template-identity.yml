@@ -1,0 +1,25 @@
+# Fails while a config file still holds the template's address or title,
+# or while site-url or repo-url in _quarto-website.yml names another repository,
+# as both did here after the repository was renamed from ids to itds.
+name: Check template identity
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-template-identity.yml@v3
+    with:
+      template: Morrison-Lab/qwt
+      strings: |
+        Quarto Website Template
+        Your Name
+        your.email@example.com

@@ -37,7 +37,7 @@ website:
   # Ctrl/Cmd-F (find in page) and Ctrl/Cmd-S (save). Keep only "/".
   search:
     keyboard-shortcut: ["/"]
-  repo-url: https://github.com/Morrison-Lab/ids
+  repo-url: https://github.com/Morrison-Lab/itds
   repo-actions: [edit, issue, source]
   navbar:
     # Each menu's page list is written here once, under a YAML anchor
@@ -97,7 +97,7 @@ website:
           - feature-selection.qmd
     right:
       - icon: github
-        href: https://github.com/Morrison-Lab/ids
+        href: https://github.com/Morrison-Lab/itds
         aria-label: GitHub
   sidebar:
     # Topic pages in reading order, grouped into sections, each group
