@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 12:24:04 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 12:39:48 (PST)</p>
 </section><section class="slide level2"><p>A model that fits the data well gives the data a short <a href="./source-coding.html#def-code">code</a>, but a model that is itself long to describe costs <a href="./entropy.html#def-bit">bits</a> of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.</p>
 </section><section id="sec-description-length" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Description length</h2>
@@ -398,7 +398,7 @@ Figure&nbsp;1: <a href="#/def-two-part-description-length">Two-part description 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="minimum-description-length_files/figure-html/two-part-description-length-bars-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Two-part description lengths of 70 heads in 100 flips, for nine models."><img data-src="minimum-description-length_files/figure-html/two-part-description-length-bars-1.svg" alt="Stacked bar chart of description length in bits for nine models of a coin, with probability of heads from 0.1 to 0.9. The part that names the model is the same thin slice, about 3 bits, at the bottom of every bar. The part for the data falls from about 237 bits at 0.1 to about 88 bits at 0.7, then rises to about 110 bits at 0.9." width="672"></a></p>
+<figure><p><a href="minimum-description-length_files/figure-revealjs/two-part-description-length-bars-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Two-part description lengths of 70 heads in 100 flips, for nine models."><img data-src="minimum-description-length_files/figure-revealjs/two-part-description-length-bars-1.svg" alt="Stacked bar chart of description length in bits for nine models of a coin, with probability of heads from 0.1 to 0.9. The part that names the model is the same thin slice, about 3 bits, at the bottom of every bar. The part for the data falls from about 237 bits at 0.1 to about 88 bits at 0.7, then rises to about 110 bits at 0.9." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -465,10 +465,23 @@ Figure&nbsp;1: <a href="#/def-two-part-description-length">Two-part description 
 \tag{2}\]</span></span></p>
 <p>The second is smaller when <span class="math inline">\(1 + n &gt; 3 + 0.152 \, n\)</span>, that is, when <span class="math inline">\(n &gt; 2 / 0.848 \approx 2.36\)</span>. After two heads the lengths are <span class="math inline">\(3\)</span> and about <span class="math inline">\(3.30\)</span> bits, so the principle keeps the fair coin. After three they are <span class="math inline">\(4\)</span> and about <span class="math inline">\(3.46\)</span> bits, so it chooses the second model.</p>
 </div>
+</section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+<div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, chap. 14</a>)</span>: the shortest description of a message, and <a href="./minimum-description-length.html#def-minimum-description-length">minimum description length</a>.</li>
+<li>
+<span class="citation" data-cites="mackay2003information">MacKay (<a href="#/references" role="doc-biblioref" onclick="">2003, sec. 28.3</a>)</span>: <a href="./minimum-description-length.html#def-minimum-description-length">minimum description length</a> and its link to Bayesian model comparison.</li>
+</ul>
+</div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-cover2006elements" class="csl-entry" role="listitem">
 Cover, Thomas M., and Joy A. Thomas. 2006. <em>Elements of Information Theory</em>. 2nd ed. Wiley-Interscience. <a href="https://doi.org/10.1002/047174882X">https://doi.org/10.1002/047174882X</a>.
+</div>
+<div id="ref-mackay2003information" class="csl-entry" role="listitem">
+MacKay, David J. C. 2003. <em>Information Theory, Inference, and Learning Algorithms</em>. Cambridge University Press.
 </div>
 <div id="ref-wikipedia_minimum_description_length" class="csl-entry" role="listitem">
 Wikipedia contributors. 2026. <em>Minimum Description Length — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Minimum_description_length">https://en.wikipedia.org/wiki/Minimum_description_length</a>.
@@ -1177,6 +1190,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:24:04 (PST)
+Last modified: 2026-12-30 12:39:54 (PST)
 
 A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) recovers the message when fewer than $d / 2$ symbols are corrupted, where $d$ is its [minimum distance](error-correcting-codes.llms.md#def-hamming-distance). Past that point a received word can be near several codewords, and a decoder can return all of them as a list.
 
@@ -151,7 +151,16 @@ A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) re
 >
 > so at most two codewords. The theorem gives the better answer at larger distances: within distance $4$, the [minimum distance](error-correcting-codes.llms.md#def-hamming-distance) gives no such answer, and the theorem still allows at most $\binom{7}{2} / \binom{3}{2} = 7$ codewords.
 
+## Further reading
+
+> **NOTE:**
+>
+> - Arora and Barak ([2009, chap. 19](#ref-arora2009computational)): [Reed–Solomon codes](error-correcting-codes.llms.md#def-reed-solomon-code) and [list decoding](reed-solomon-codes.llms.md#def-list-decodable-code).
+> - Guruswami and Sudan ([1999](#ref-guruswami1999improved)): a [list decoder](reed-solomon-codes.llms.md#def-list-decodable-code) that corrects more errors than earlier ones.
+
 ## References
+
+Arora, Sanjeev, and Boaz Barak. 2009. *Computational Complexity: A Modern Approach*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511804090>.
 
 Guruswami, Venkatesan, and Madhu Sudan. 1999. “Improved Decoding of Reed–Solomon and Algebraic-Geometry Codes.” *IEEE Transactions on Information Theory* 45 (6): 1757–67. <https://doi.org/10.1109/18.782097>.
 

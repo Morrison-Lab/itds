@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 12:24:04 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 12:39:48 (PST)</p>
 </section><section class="slide level2"><p>A radio, a wire, and a measuring instrument all send numbers, and each adds some <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a>. If the numbers could be as large as we like, widely spaced values would get through almost any noise. When their size is restricted, the noise decides how many <a href="./entropy.html#def-bit">bits</a> get through.</p>
 </section><section><section id="sec-gaussian-channel" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Adding noise to a number</h1>
@@ -388,7 +388,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/random-variables.
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="gaussian-channel_files/figure-html/gaussian-channel-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The density of the output for each voltage, and the overall density."><img data-src="gaussian-channel_files/figure-html/gaussian-channel-1.svg" alt="Three density curves against the output, from minus 5 to 5. A blue dashed bell is centered at minus 1, and an orange dotted bell is centered at 1. The two bells overlap a great deal. A black solid curve, the average of the two bells, is lower and wider, with a flat top around 0." width="672"></a></p>
+<figure><p><a href="gaussian-channel_files/figure-revealjs/gaussian-channel-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The density of the output for each voltage, and the overall density."><img data-src="gaussian-channel_files/figure-revealjs/gaussian-channel-1.svg" alt="Three density curves against the output, from minus 5 to 5. A blue dashed bell is centered at minus 1, and an orange dotted bell is centered at 1. The two bells overlap a great deal. A black solid curve, the average of the two bells, is lower and wider, with a flat top around 0." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -572,7 +572,7 @@ Figure&nbsp;2: The <a href="#/def-gaussian-channel-capacity">capacity of a Gauss
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="gaussian-channel_files/figure-html/gaussian-channel-capacity-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The capacity of a Gaussian channel, and the information that two voltages carry."><img data-src="gaussian-channel_files/figure-html/gaussian-channel-capacity-1.svg" alt="Two curves of bits per use against the signal-to-noise ratio, from 0.1 to 20. Both start near 0.07 bits and are close together up to a ratio of about 1. The capacity keeps rising, to about 2.2 bits at a ratio of 20. The curve for two voltages levels off just below 1 bit from a ratio of about 8." width="672"></a></p>
+<figure><p><a href="gaussian-channel_files/figure-revealjs/gaussian-channel-capacity-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The capacity of a Gaussian channel, and the information that two voltages carry."><img data-src="gaussian-channel_files/figure-revealjs/gaussian-channel-capacity-1.svg" alt="Two curves of bits per use against the signal-to-noise ratio, from 0.1 to 20. Both start near 0.07 bits and are close together up to a ratio of about 1. The capacity keeps rising, to about 2.2 bits at a ratio of 20. The curve for two voltages levels off just below 1 bit from a ratio of about 8." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -625,11 +625,24 @@ P' &amp;= 4 P + 3.
 <p>where <span class="math inline">\(h\)</span> is the <a href="./channel-capacity.html#def-binary-entropy">binary entropy function</a>.</p>
 <p>The outputs before rounding carry about <span class="math inline">\(0.49\)</span> <a href="./entropy.html#def-bit">bits</a>, by <a href="#/exm-two-voltages-information" class="quarto-xref">Example&nbsp;3</a>, so about a quarter of the <a href="#/def-gaussian-channel-information">information</a> is lost by keeping only the sign.</p>
 </div>
+</section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
+
+</section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, chap. 9</a>)</span>: the <a href="./gaussian-channel.html#def-gaussian-channel">Gaussian channel</a>.</li>
+<li>
+<span class="citation" data-cites="mackay2003information">MacKay (<a href="#/references" role="doc-biblioref" onclick="">2003, secs. 11.1–11.3</a>)</span>: the <a href="./gaussian-channel.html#def-gaussian-channel">Gaussian channel</a> and its <a href="./channel-capacity.html#def-channel-capacity">capacity</a>.</li>
+</ul>
+</div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-cover2006elements" class="csl-entry" role="listitem">
 Cover, Thomas M., and Joy A. Thomas. 2006. <em>Elements of Information Theory</em>. 2nd ed. Wiley-Interscience. <a href="https://doi.org/10.1002/047174882X">https://doi.org/10.1002/047174882X</a>.
+</div>
+<div id="ref-mackay2003information" class="csl-entry" role="listitem">
+MacKay, David J. C. 2003. <em>Information Theory, Inference, and Learning Algorithms</em>. Cambridge University Press.
 </div>
 </div>
 
@@ -1335,6 +1348,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

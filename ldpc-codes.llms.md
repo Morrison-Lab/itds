@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:24:04 (PST)
+Last modified: 2026-12-30 12:39:54 (PST)
 
 A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by a [parity-check matrix](error-correcting-codes.llms.md#def-linear-code). When it has few ones, each check involves only a few positions of the word.
 
@@ -199,6 +199,13 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 > *Solution 2*. The decoder changes the digit for the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) ${\mathopen{}\left\{1, 3\right\}\mathclose{}}$, which corrects the error. The [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of $H$ are the items, and the changed digit takes part in the checks for items $1$ and $3$ only, so those two checks are unsatisfied and the other two are not.
 >
 > The digit for ${\mathopen{}\left\{1, 3\right\}\mathclose{}}$ is joined to both unsatisfied checks. Every other pair holds at most one of the items $1$ and $3$, so its digit is joined to at most one of them. The [bit-flipping decoder](#def-bit-flipping-decoder) changes the digit with the largest count.
+
+## Further reading
+
+> **NOTE:**
+>
+> - MacKay ([2003, chap. 47](#ref-mackay2003information)): [low-density parity-check codes](ldpc-codes.llms.md#def-ldpc-code) and their decoding.
+> - Gallager ([1962](#ref-gallager1962low)): the paper that introduced [these codes](ldpc-codes.llms.md#def-ldpc-code).
 
 ## References
 

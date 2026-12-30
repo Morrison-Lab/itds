@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:24:04 (PST)
+Last modified: 2026-12-30 12:39:54 (PST)
 
 The [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding) says that [channel codes](channel-capacity.llms.md#def-channel-code) with a small [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of error exist at every [rate](channel-capacity.llms.md#def-code-rate) below [capacity](channel-capacity.llms.md#def-channel-capacity). The proof of that part does not construct a good one. Instead it shows that a [code](channel-capacity.llms.md#def-channel-code) drawn [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) is good on average, so at least one is good.
 
@@ -349,9 +349,18 @@ Three results combine into a proof of part 1 of the [noisy-channel coding theore
 >
 > [bits](entropy.llms.md#def-bit) per channel use. This drop in rate [tends to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$ as $n$ grows, so long codes can reach the same rates as before.
 
+# Further reading
+
+> **NOTE:**
+>
+> - Cover and Thomas ([2006, chap. 7](#ref-cover2006elements)): a proof of the [channel coding theorem](channel-capacity.llms.md#thm-channel-coding) that draws the [code](source-coding.llms.md#def-code) [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
+> - MacKay ([2003, chap. 10](#ref-mackay2003information)): a proof of the [channel coding theorem](channel-capacity.llms.md#thm-channel-coding) by the same method.
+
 # References
 
 Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
+
+MacKay, David J. C. 2003. *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press.
 
 Shannon, Claude E. 1957. “Certain Results in Coding Theory for Noisy Channels.” *Information and Control* 1 (1): 6–25. <https://doi.org/10.1016/S0019-9958(57)90039-6>.
 

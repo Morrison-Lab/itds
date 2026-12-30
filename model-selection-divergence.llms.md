@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:24:04 (PST)
+Last modified: 2026-12-30 12:39:54 (PST)
 
 Fit a small model and a [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) that contains it by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle). The larger model always fits the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) at least as well. The larger model can still be worse for new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). This page compares models by their [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the data, and shows how much too good a [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) looks on its own sample. The correction gives the [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 
@@ -392,6 +392,12 @@ Fit a small model and a [larger model](https://morrison-lab.github.io/sds/r-squa
 > \tag{16}$$
 >
 > The [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Z^2$ does not depend on $n$, and ${\ln\mathopen{}\left(n\right)\mathclose{}}$ tends to infinity, so this probability tends to zero.
+
+# Further reading
+
+> **NOTE:**
+>
+> - Hastie et al. ([2009, secs. 7.4–7.7](#ref-hastie2009elements)): [optimism](model-selection-divergence.llms.md#thm-optimism-two-parts), [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic). A free copy is on [the authors’ website](https://hastie.su.domains/ElemStatLearn/).
 
 # References
 

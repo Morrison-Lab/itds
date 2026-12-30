@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:24:04 (PST)
+Last modified: 2026-12-30 12:39:54 (PST)
 
 A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the [mutual information](mutual-information.llms.md#sec-mutual-information) between what goes in and what comes out.
 
@@ -629,6 +629,13 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > *Remark 4* (Reliable communication at a positive rate). [Example 7](#exm-repetition-code) makes fewer decoding mistakes, at a smaller [rate](#def-code-rate), and repetition alone drives the chance of a mistake to $0$ only as the rate falls to $0$. [Theorem 2](#thm-channel-coding) says that this trade-off is not forced: over the channel of [Example 6](#exm-bsc-capacity), long enough codes send about $0.53$ [bits](entropy.llms.md#def-bit) per channel use with a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of decoding mistakes as small as we like. Above [capacity](channel-capacity.llms.md#def-channel-capacity), no code can.
 >
 > Shannon ([1948](#ref-shannon1948mathematical)) stated this result and sketched its proof. The [Random codes](random-codes.llms.md) page proves part 1. Cover and Thomas ([2006, sec. 7.7](#ref-cover2006elements)) also prove it by choosing codewords randomly. [Fano’s inequality](fano-inequality.llms.md#sec-fano-channel) gives part 2, as in Cover and Thomas ([2006, sec. 7.9](#ref-cover2006elements)). MacKay ([2003, chap. 9](#ref-mackay2003information) and 10) gives another account.
+
+## Further reading
+
+> **NOTE:**
+>
+> - Cover and Thomas ([2006, chap. 7](#ref-cover2006elements)): [channel capacity](channel-capacity.llms.md#def-channel-capacity) and the [channel coding theorem](channel-capacity.llms.md#thm-channel-coding).
+> - MacKay ([2003, chap. 9](#ref-mackay2003information)): [channel capacity](channel-capacity.llms.md#def-channel-capacity), with many small examples of a [channel](channel-capacity.llms.md#def-channel).
 
 ## References
 

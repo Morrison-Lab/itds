@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:24:04 (PST)
+Last modified: 2026-12-30 12:39:54 (PST)
 
 The [concentration inequalities](concentration-inequalities.llms.md) say how far one [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) can be from its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation). An [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) often uses many sample means. For example, a [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) estimator compares the average [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of every parameter value. This page [bounds](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) the largest of these errors, and then uses the bound for estimators that minimize an average [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function). The number of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) enters only through its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), which is a number of [nats](entropy.llms.md#def-nat). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are in [nats](entropy.llms.md#def-nat).
 
@@ -561,6 +561,12 @@ The [concentration inequalities](concentration-inequalities.llms.md) say how far
 > \tag{35}$$
 >
 > It is the same as the [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) in the two-sided Hoeffding’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, secs. 5.1 and 5.3](#ref-duchi2026information)): [Rademacher complexity](uniform-laws.llms.md#def-rademacher-complexity), [metric entropy](uniform-laws.llms.md#def-metric-entropy), and [M-estimators](uniform-laws.llms.md#def-m-estimator). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
 
 # References
 

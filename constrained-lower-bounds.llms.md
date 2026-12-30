@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:24:04 (PST)
+Last modified: 2026-12-30 12:39:54 (PST)
 
 Many studies do not see the full [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of each person. A long questionnaire is split, so that each person gets only a few of the questions. A sensor sends a short summary to save its battery. A person gives a [randomized response](differential-privacy.llms.md#def-randomized-response) in place of the true reply. In each case the investigator sees one message from each person, and the message contains a limited amount of [information](mutual-information.llms.md#def-mutual-information). This page turns the largest possible amount of information into a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for the error of every [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator), and compares it with simple [designs](experimental-design.llms.md#def-experimental-design). With enough people and a small privacy parameter, these designs reach the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) up to a constant factor. It uses [Assouad’s method](assouad-method.llms.md#cor-assouad-neighbors). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so information and [divergences](https://morrison-lab.github.io/pds/entropy.html#def-divergence) are in [nats](entropy.llms.md#def-nat).
 
@@ -414,6 +414,13 @@ Many studies do not see the full [data](https://morrison-lab.github.io/sds/model
 > *Remark 2* (Sources, and messages that depend on earlier messages). Section 10.4 of Duchi ([2026](#ref-duchi2026information)) proves such [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for more general studies, where people send several messages and can see the earlier messages of other people. [Corollary 1](#cor-short-messages) corresponds to result 10.4.6 there, and [Corollary 2](#cor-private-messages) corresponds to result 10.4.11. The book’s [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) for private messages is stronger for a large privacy parameter, because it decreases like $1 / \varepsilon$ there. The proofs there use a strong [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) processing [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) for the whole conversation. The proofs here need [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) messages, which makes them shorter and gives explicit constants.
 >
 > Section 10.2 of that book has more lower bounds for one parameter with private reports, and Duchi et al. ([2018](#ref-duchi2018minimax)) study private reports for many other problems.
+
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, secs. 10.2–10.4](#ref-duchi2026information)): [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for studies that must keep each record private or send only short messages. A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Duchi et al. ([2018](#ref-duchi2018minimax)): how privacy for each record raises the least error of an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), in many examples.
 
 # References
 

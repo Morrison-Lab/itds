@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:24:04 (PST)
+Last modified: 2026-12-30 12:39:54 (PST)
 
 A radio, a wire, and a measuring instrument all send numbers, and each adds some [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise). If the numbers could be as large as we like, widely spaced values would get through almost any noise. When their size is restricted, the noise decides how many [bits](entropy.llms.md#def-bit) get through.
 
@@ -328,8 +328,17 @@ A radio, a wire, and a measuring instrument all send numbers, and each adds some
 >
 > The outputs before rounding carry about $0.49$ [bits](entropy.llms.md#def-bit), by [Example 3](#exm-two-voltages-information), so about a quarter of the [information](#def-gaussian-channel-information) is lost by keeping only the sign.
 
+# Further reading
+
+> **NOTE:**
+>
+> - Cover and Thomas ([2006, chap. 9](#ref-cover2006elements)): the [Gaussian channel](gaussian-channel.llms.md#def-gaussian-channel).
+> - MacKay ([2003, secs. 11.1–11.3](#ref-mackay2003information)): the [Gaussian channel](gaussian-channel.llms.md#def-gaussian-channel) and its [capacity](channel-capacity.llms.md#def-channel-capacity).
+
 # References
 
 Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
+
+MacKay, David J. C. 2003. *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press.
 
 Back to top

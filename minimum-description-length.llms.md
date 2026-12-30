@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:24:04 (PST)
+Last modified: 2026-12-30 12:39:54 (PST)
 
 A model that fits the data well gives the data a short [code](source-coding.llms.md#def-code), but a model that is itself long to describe costs [bits](entropy.llms.md#def-bit) of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.
 
@@ -160,9 +160,18 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 >
 > The second is smaller when $1 + n > 3 + 0.152 \, n$, that is, when $n > 2 / 0.848 \approx 2.36$. After two heads the lengths are $3$ and about $3.30$ bits, so the principle keeps the fair coin. After three they are $4$ and about $3.46$ bits, so it chooses the second model.
 
+## Further reading
+
+> **NOTE:**
+>
+> - Cover and Thomas ([2006, chap. 14](#ref-cover2006elements)): the shortest description of a message, and [minimum description length](minimum-description-length.llms.md#def-minimum-description-length).
+> - MacKay ([2003, sec. 28.3](#ref-mackay2003information)): [minimum description length](minimum-description-length.llms.md#def-minimum-description-length) and its link to Bayesian model comparison.
+
 ## References
 
 Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
+
+MacKay, David J. C. 2003. *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press.
 
 Wikipedia contributors. 2026. *Minimum Description Length — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Minimum_description_length>.
 

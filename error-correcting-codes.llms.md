@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:24:04 (PST)
+Last modified: 2026-12-30 12:39:54 (PST)
 
 An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and [Reed–Solomon codes](#def-reed-solomon-code), and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.
 
@@ -563,6 +563,13 @@ Complexity theory uses codes that can be decoded by reading only a few symbols o
 > *Solution 2*. The [minimum distance](#def-hamming-distance) is $2$. The codewords are the [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of four binary digits whose [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) modulo $2$ is $0$, which is a [linear code](#def-linear-code) with [parity-check matrix](#def-linear-code) $(1 \; 1 \; 1 \; 1)$. By [Remark 2](#rem-linear-code-weight) its minimum distance is the smallest [weight](#def-weight) of a nonzero codeword. A string with one $1$ has sum $1$, so it is not a codeword, and $1100$ is a codeword with weight $2$.
 >
 > By [Theorem 1](#thm-distance-corrects-errors) the receiver detects any single changed digit. The receiver cannot correct the change: the string $1000$ is one digit away from the codewords $0000$, $1100$, $1010$, and $1001$.
+
+## Further reading
+
+> **NOTE:**
+>
+> - MacKay ([2003, chap. 13](#ref-mackay2003information)): the [Hamming distance](error-correcting-codes.llms.md#def-hamming-distance) in binary [channel codes](channel-capacity.llms.md#def-channel-code).
+> - Arora and Barak ([2009, chap. 19](#ref-arora2009computational)): [Hadamard codes](error-correcting-codes.llms.md#def-hadamard-code), [Reed–Solomon codes](error-correcting-codes.llms.md#def-reed-solomon-code), and [local decoding](error-correcting-codes.llms.md#def-locally-decodable).
 
 ## References
 
