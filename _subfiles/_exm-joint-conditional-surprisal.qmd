@@ -8,7 +8,7 @@ it equals $X$ with [probability](https://morrison-lab.github.io/pds/probability-
 Take the pair of values $x = 0$ and $y = 1$.
 The joint [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is $\P(X=0, Y=1) = 0.1$,
 the probability of $X=0$ is $0.5$,
-and the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) is $\P(Y=1 \mid X=0) = 0.2$.
+and the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) is $\P(Y=1 \given X=0) = 0.2$.
 The chunk computes the three [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), in [bits](#def-bit).
 
 ```{r}
@@ -21,6 +21,6 @@ c(s_xy = s_xy, s_x = s_x, s_y_given_x = s_y_given_x)
 
 The [joint surprisal](#def-joint-surprisal) is $\surprisalf{0, 1} = `r round(s_xy, 3)`$ bits,
 the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $x = 0$ alone is $\surprisalf{0} = `r round(s_x, 3)`$ [bit](#def-bit),
-and the [conditional surprisal](#def-conditional-surprisal) is $\surprisalf{1 \mid 0} = `r round(s_y_given_x, 3)`$ bits.
+and the [conditional surprisal](#def-conditional-surprisal) is $\surprisalf{1 \given 0} = `r round(s_y_given_x, 3)`$ bits.
 
 :::

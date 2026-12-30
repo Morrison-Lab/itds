@@ -21,10 +21,10 @@ c(sum = s_x1 + s_x2_given_x1 + s_x3_given_x12, joint = s_joint)
 The first term of the sum is $\surprisalf{0} = `r round(s_x1, 3)`$ [bit](entropy.qmd#def-bit).
 The second is the [conditional surprisal](entropy.qmd#def-conditional-surprisal) of $x_2 = 0$ given $x_1 = 0$,
 a copy that keeps its value,
-so $\surprisalf{0 \mid 0} = `r round(s_x2_given_x1, 3)`$ bits.
+so $\surprisalf{0 \given 0} = `r round(s_x2_given_x1, 3)`$ bits.
 The third is the conditional surprisal of $x_3 = 1$ given $(x_1, x_2) = (0, 0)$,
 a copy that flips,
-so $\surprisalf{1 \mid 0, 0} = `r round(s_x3_given_x12, 3)`$ bits.
+so $\surprisalf{1 \given 0, 0} = `r round(s_x3_given_x12, 3)`$ bits.
 The sum is $`r round(s_x1 + s_x2_given_x1 + s_x3_given_x12, 3)`$ bits,
 which equals $\surprisalf{0, 0, 1} = `r round(s_joint, 3)`$ bits.
 The rare flip from $X_2$ to $X_3$ carries most of the surprisal.

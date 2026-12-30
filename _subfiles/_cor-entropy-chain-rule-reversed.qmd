@@ -2,8 +2,10 @@
 #### Chain rule for entropy, other order
 
 For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$,
+the [joint entropy](#def-joint-entropy) is the [conditional entropy](#def-conditional-entropy) of $X$ given $Y$
+plus the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$:
 
-$$\entropyf{X, Y} = \entropyf{X \mid Y} + \entropyf{Y}.$$ {#eq-entropy-chain-rule-reversed}
+$$\entropyf{X, Y} = \entropyf{X \given Y} + \entropyf{Y}.$$ {#eq-entropy-chain-rule-reversed}
 
 :::
 
@@ -19,7 +21,7 @@ The [chain rule](#thm-entropy-chain-rule),
 applied with the roles of $X$ and $Y$ exchanged,
 gives
 
-$$\entropyf{Y, X} = \entropyf{Y} + \entropyf{X \mid Y}.$$ {#eq-entropy-chain-rule-reversed-3}
+$$\entropyf{Y, X} = \entropyf{Y} + \entropyf{X \given Y}.$$ {#eq-entropy-chain-rule-reversed-3}
 
 Combining the two displays gives the claim.
 

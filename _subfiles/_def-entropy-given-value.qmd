@@ -4,8 +4,8 @@
 For $X$ and $Y$ as in @def-joint-surprisal,
 the **entropy of $Y$ given $X=x$**, for a value $x$ with $\P(X=x) > 0$, is
 the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) given $X=x$
-of $\surprisalf{Y \mid x}$, the [conditional surprisal](#def-conditional-surprisal) of $Y$ given $x$:
+of $\surprisalf{Y \given x}$, the [conditional surprisal](#def-conditional-surprisal) of $Y$ given $x$:
 
-$$\entropyf{Y \mid X=x} \eqdef \Expfc{Y \mid X=x}{\surprisalf{Y \mid x} \given X=x}.$$ {#eq-entropy-given-value}
+$$\entropyf{Y \given X=x} \eqdef \Expfc{Y \given X=x}{\surprisalf{Y \given x} \given X=x}.$$ {#eq-entropy-given-value}
 
 :::

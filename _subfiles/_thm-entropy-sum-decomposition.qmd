@@ -3,8 +3,11 @@
 
 For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$
 with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+the sum of the entropies
+is the sum of the two [conditional entropies](entropy.qmd#def-conditional-entropy)
+plus twice the [mutual information](#def-mutual-information):
 
-$$\entropyf{X} + \entropyf{Y} = \entropyf{X \mid Y} + 2 \, \mutinfof{X}{Y} + \entropyf{Y \mid X}.$$ {#eq-entropy-sum-decomposition}
+$$\entropyf{X} + \entropyf{Y} = \entropyf{X \given Y} + 2 \, \mutinfof{X}{Y} + \entropyf{Y \given X}.$$ {#eq-entropy-sum-decomposition}
 
 :::
 
@@ -12,7 +15,7 @@ $$\entropyf{X} + \entropyf{Y} = \entropyf{X \mid Y} + 2 \, \mutinfof{X}{Y} + \en
 
 Rearranging @thm-mutual-information-joint-minus-conditionals gives
 
-$$\entropyf{X, Y} = \mutinfof{X}{Y} + \entropyf{X \mid Y} + \entropyf{Y \mid X}.$$ {#eq-entropy-sum-decomposition-2}
+$$\entropyf{X, Y} = \mutinfof{X}{Y} + \entropyf{X \given Y} + \entropyf{Y \given X}.$$ {#eq-entropy-sum-decomposition-2}
 
 Rearranging @def-mutual-information gives
 
@@ -23,8 +26,8 @@ Substituting the first display into the second gives
 $$
 \begin{aligned}
 \entropyf{X} + \entropyf{Y}
-&= \mutinfof{X}{Y} + \sb{\mutinfof{X}{Y} + \entropyf{X \mid Y} + \entropyf{Y \mid X}} \\
-&= \entropyf{X \mid Y} + 2 \, \mutinfof{X}{Y} + \entropyf{Y \mid X}.
+&= \mutinfof{X}{Y} + \sb{\mutinfof{X}{Y} + \entropyf{X \given Y} + \entropyf{Y \given X}} \\
+&= \entropyf{X \given Y} + 2 \, \mutinfof{X}{Y} + \entropyf{Y \given X}.
 \end{aligned}
 $$ {#eq-entropy-sum-decomposition-4}
 

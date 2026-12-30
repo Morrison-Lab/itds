@@ -1,5 +1,7 @@
 ::: {#sol-reversed-text-total-entropy}
 
+<!-- restated-ok: the exercise states the result as an equation, and no later div uses it -->
+
 Listing the same variables in another order does not change their [joint entropy](entropy.qmd#def-joint-entropy),
 because the reordered vector takes each reordered value with the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
 as in the proof of the [chain rule in the other order](entropy.qmd#cor-entropy-chain-rule-reversed).
@@ -7,7 +9,7 @@ For the same reason,
 reordering the variables in a condition does not change a [conditional entropy](entropy.qmd#def-conditional-entropy).
 The [chain rule](#thm-entropy-chain-rule-n), with the variables in their usual order, gives
 
-$$\entropyf{X_1, \ldots, X_n} = \sum_{t=1}^{n} \entropyf{X_t \mid X_1, \ldots, X_{t-1}}.$$ {#eq-sol-reversed-text-total-entropy}
+$$\entropyf{\dsn{X}} = \sumto{t}{n} \entropyf{X_t \given X_1, \ldots, X_{t-1}}.$$ {#eq-sol-reversed-text-total-entropy}
 
 With the variables listed as $X_n, X_{n-1}, \ldots, X_1$,
 the $i$th variable is $X_{n+1-i}$,
@@ -16,19 +18,15 @@ So
 
 $$
 \begin{aligned}
-\entropyf{X_1, \ldots, X_n}
-&= \entropyf{X_n, \ldots, X_1} \\
-&= \sum_{i=1}^{n} \entropyf{X_{n+1-i} \mid X_n, \ldots, X_{n+2-i}} \\
-&= \sum_{t=1}^{n} \entropyf{X_t \mid X_n, \ldots, X_{t+1}} \\
-&= \sum_{t=1}^{n} \entropyf{X_t \mid X_{t+1}, \ldots, X_n}.
+\entropyf{\dsn{X}}
+&= \entropyf{X_n, \ldots, X_1} && \text{(same variables)} \\
+&= \sumto{i}{n} \entropyf{X_{n+1-i} \given X_n, \ldots, X_{n+2-i}} && \text{(chain rule)} \\
+&= \sumto{t}{n} \entropyf{X_t \given X_n, \ldots, X_{t+1}} && \text{($t = n + 1 - i$)} \\
+&= \sumto{t}{n} \entropyf{X_t \given X_{t+1}, \ldots, X_n}. && \text{(same condition)}
 \end{aligned}
 $$ {#eq-sol-reversed-text-total-entropy-2}
 
-The first line reorders the joint entropy,
-the second is the chain rule,
-the third substitutes $t = n + 1 - i$,
-and the fourth reorders each condition.
-Both sums equal $\entropyf{X_1, \ldots, X_n}$,
+Both [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) equal $\entropyf{\dsn{X}}$,
 so they equal each other.
 
 :::

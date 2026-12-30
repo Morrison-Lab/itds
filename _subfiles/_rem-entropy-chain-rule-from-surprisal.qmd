@@ -12,7 +12,7 @@ $$
 \begin{aligned}
 \entropyf{X, Y} &= \Expfc{X, Y}{\surprisalf{X, Y}} \\
 \entropyf{X} &= \Expfc{X}{\surprisalf{X}} \\
-\entropyf{Y \mid X} &= \Expfc{X, Y}{\surprisalf{Y \mid X}}.
+\entropyf{Y \given X} &= \Expfc{X, Y}{\surprisalf{Y \given X}}.
 \end{aligned}
 $$ {#eq-entropy-chain-rule-from-surprisal}
 

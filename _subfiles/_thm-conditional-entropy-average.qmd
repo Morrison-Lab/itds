@@ -2,11 +2,14 @@
 #### Conditional entropy as an average of entropies given a value
 
 For $X$ and $Y$ as in @def-joint-surprisal,
+the [conditional entropy](#def-conditional-entropy) of $Y$ given $X$
+adds up the [entropy of $Y$ given each value](#def-entropy-given-value) of $X$,
+weighted by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p(x)$ of that value:
 
-$$\entropyf{Y \mid X} = \sum_{x} p(x) \, \entropyf{Y \mid X=x},$$ {#eq-conditional-entropy-average}
+$$\entropyf{Y \given X} = \sum_{x} p(x) \, \entropyf{Y \given X=x},$$ {#eq-conditional-entropy-average}
 
 where $p(x) \eqdef \P(X=x)$,
-and the sum runs over the values $x$ with $p(x) > 0$.
+and the sum runs over the values $x$ whose probability $p(x)$ is positive.
 
 :::
 
@@ -14,10 +17,10 @@ and the sum runs over the values $x$ with $p(x) > 0$.
 
 $$
 \begin{aligned}
-\entropyf{Y \mid X}
-&= \Expfc{X}{\Expfc{Y \mid X}{\surprisalf{Y \mid X} \given X}} \\
-&= \sum_{x} p(x) \, \Expfc{Y \mid X=x}{\surprisalf{Y \mid x} \given X=x} \\
-&= \sum_{x} p(x) \, \entropyf{Y \mid X=x}.
+\entropyf{Y \given X}
+&= \Expfc{X}{\Expfc{Y \given X}{\surprisalf{Y \given X} \given X}} && \text{(iterated expectation)} \\
+&= \sum_{x} p(x) \, \Expfc{Y \given X=x}{\surprisalf{Y \given x} \given X=x} && \text{(expectation over $x$)} \\
+&= \sum_{x} p(x) \, \entropyf{Y \given X=x}. && \text{(entropy given a value)}
 \end{aligned}
 $$ {#eq-conditional-entropy-average-2}
 

@@ -3,8 +3,10 @@
 
 For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$
 with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+the [conditional entropy](#def-conditional-entropy) of $X$ given $Y$
+is their [joint entropy](#def-joint-entropy) minus the entropy of $Y$:
 
-$$\entropyf{X \mid Y} = \entropyf{X, Y} - \entropyf{Y}.$$ {#eq-conditional-entropy-difference}
+$$\entropyf{X \given Y} = \entropyf{X, Y} - \entropyf{Y}.$$ {#eq-conditional-entropy-difference}
 
 :::
 
@@ -15,8 +17,8 @@ Subtract $\entropyf{Y}$ from both sides of @cor-entropy-chain-rule-reversed:
 $$
 \begin{aligned}
 \entropyf{X, Y} - \entropyf{Y}
-&= \entropyf{X \mid Y} + \entropyf{Y} - \entropyf{Y} \\
-&= \entropyf{X \mid Y}.
+&= \entropyf{X \given Y} + \entropyf{Y} - \entropyf{Y} \\
+&= \entropyf{X \given Y}.
 \end{aligned}
 $$ {#eq-conditional-entropy-difference-2}
 

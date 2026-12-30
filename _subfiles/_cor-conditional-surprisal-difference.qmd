@@ -2,8 +2,10 @@
 #### Conditional surprisal as a difference
 
 For $X$, $Y$, $x$ and $y$ as in @thm-surprisal-chain-rule,
+the [conditional surprisal](#def-conditional-surprisal) of $y$ given $x$
+is their [joint surprisal](#def-joint-surprisal) minus the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $x$:
 
-$$\surprisalf{y \mid x} = \surprisalf{x, y} - \surprisalf{x}.$$ {#eq-conditional-surprisal-difference}
+$$\surprisalf{y \given x} = \surprisalf{x, y} - \surprisalf{x}.$$ {#eq-conditional-surprisal-difference}
 
 :::
 
@@ -14,8 +16,8 @@ Subtract $\surprisalf{x}$ from both sides of @thm-surprisal-chain-rule:
 $$
 \begin{aligned}
 \surprisalf{x, y} - \surprisalf{x}
-&= \surprisalf{x} + \surprisalf{y \mid x} - \surprisalf{x} \\
-&= \surprisalf{y \mid x}.
+&= \surprisalf{x} + \surprisalf{y \given x} - \surprisalf{x} \\
+&= \surprisalf{y \given x}.
 \end{aligned}
 $$ {#eq-conditional-surprisal-difference-2}
 
