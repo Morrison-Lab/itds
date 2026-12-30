@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:54:11 (PST)
+Last modified: 2026-12-30 12:24:04 (PST)
 
 The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the entropy of a pair of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable). The same [argument](https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument) extends to longer lists of variables and to [mutual information](mutual-information.llms.md#def-mutual-information).
 
@@ -645,9 +645,19 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > People find the backward game harder because their guesses are worse, not because the text holds more information. A reader who guesses with a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $g$ in place of the true [conditional probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) $f$ spends ${\mathbb{H}\mathopen{}\left(f, g\right)\mathclose{}}$ [bits](entropy.llms.md#def-bit) per character on average, which exceeds ${\mathbb{H}\mathopen{}\left(f\right)\mathclose{}}$ by ${{D_{\mathrm{KL}}}\mathopen{}\left(f \,\Vert\, g\right)\mathclose{}}$, by the [decomposition of cross-entropy](source-coding.llms.md#thm-cross-entropy-decomposition). Years of reading forward make $g$ close to $f$ for forward guessing, and no such practice makes it close backward.
 
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, secs. 2.1.2 and 2.1.3](#ref-duchi2026information)): chain rules for [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [mutual information](mutual-information.llms.md#def-mutual-information), and the [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Cover and Thomas ([2006, chap. 2](#ref-cover2006elements)): the chain rules and the [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality).
+> - MacKay ([2003, chap. 8](#ref-mackay2003information)): the chain rules, and the [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality) as an exercise with a solution.
+
 # References
 
 Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
+
+Duchi, John. 2026. *Information Theory, Learning, and Statistics*. <https://web.stanford.edu/~jduchi/projects/Duchi27.pdf>.
 
 MacKay, David J. C. 2003. *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press.
 

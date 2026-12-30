@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:54:11 (PST)
+Last modified: 2026-12-30 12:24:04 (PST)
 
 A [binary code](#def-code) writes each value of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) in [bits](entropy.llms.md#def-bit). This page asks how few bits a [code](#def-code) can use [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation). The [source coding theorem](#thm-source-coding) shows that a code that can be read in only one way needs at least the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), and that some code comes within one bit of it. [Coding with the wrong distribution](#sec-wrong-code) counts the extra bits that a code costs when it was built for a different [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
 
@@ -307,9 +307,21 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 > = 0.25.
 > \tag{18}$$
 
+## Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 2.4](#ref-duchi2026information)): the link from [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) to the length of a [code](source-coding.llms.md#def-code), for statisticians. A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Cover and Thomas ([2006, chap. 5](#ref-cover2006elements)): how short a [code](source-coding.llms.md#def-code) can be.
+> - MacKay ([2003, chap. 5](#ref-mackay2003information)): [codes](source-coding.llms.md#def-code) for single symbols.
+
 ## References
 
 Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
+
+Duchi, John. 2026. *Information Theory, Learning, and Statistics*. <https://web.stanford.edu/~jduchi/projects/Duchi27.pdf>.
+
+MacKay, David J. C. 2003. *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press.
 
 Shannon, C. E. 1948. “A Mathematical Theory of Communication.” *Bell System Technical Journal* 27 (3): 379–423. <https://doi.org/10.1002/j.1538-7305.1948.tb01338.x>.
 

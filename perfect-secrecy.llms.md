@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:54:11 (PST)
+Last modified: 2026-12-30 12:24:04 (PST)
 
 A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mutual information](mutual-information.llms.md#def-mutual-information) says exactly how much the ciphertext can reveal, and so how much key a cipher needs.
 
@@ -179,7 +179,16 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 >
 > An eavesdropper can see where the bits come from: the key cancels in the exclusive or of the two ciphertexts, which leaves the exclusive or of the two messages.
 
+## Further reading
+
+> **NOTE:**
+>
+> - Arora and Barak ([2009, chap. 9](#ref-arora2009computational)): the [one-time pad](perfect-secrecy.llms.md#exm-perfect-secrecy), and why no pad should be used twice.
+> - Shannon ([1949](#ref-shannon1949communication)): the paper that defined [perfect secrecy](perfect-secrecy.llms.md#def-perfect-secrecy).
+
 ## References
+
+Arora, Sanjeev, and Boaz Barak. 2009. *Computational Complexity: A Modern Approach*. Cambridge University Press. <https://doi.org/10.1017/CBO9780511804090>.
 
 Shannon, C. E. 1949. “Communication Theory of Secrecy Systems.” *Bell System Technical Journal* 28 (4): 656–715. <https://doi.org/10.1002/j.1538-7305.1949.tb00928.x>.
 

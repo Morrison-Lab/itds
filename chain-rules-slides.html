@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 11:54:10 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 12:24:04 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule for entropy</a> splits the entropy of a pair of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>. The same <a href="https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument">argument</a> extends to longer lists of variables and to <a href="./mutual-information.html#def-mutual-information">mutual information</a>.</p>
 </section><section><section id="sec-chain-rules" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Chain rules</h1>
@@ -641,7 +641,7 @@ Figure&nbsp;1: The <a href="./mutual-information.html#def-mutual-information">mu
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="chain-rules_files/figure-html/data-processing-inequality-noisy-copies-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The mutual information of the first variable with the last one in a chain of noisy copies."><img data-src="chain-rules_files/figure-html/data-processing-inequality-noisy-copies-figure-1.svg" alt="Bar chart of bits about the first variable against the number of noisy copies, from 0 to 10. The bars fall quickly: 1 bit with no copy, 0.278 after one, 0.096 after two, 0.034 after three, and almost nothing after five." width="672"></a></p>
+<figure><p><a href="chain-rules_files/figure-revealjs/data-processing-inequality-noisy-copies-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The mutual information of the first variable with the last one in a chain of noisy copies."><img data-src="chain-rules_files/figure-revealjs/data-processing-inequality-noisy-copies-figure-1.svg" alt="Bar chart of bits about the first variable against the number of noisy copies, from 0 to 10. The bars fall quickly: 1 bit with no copy, 0.278 after one, 0.096 after two, 0.034 after three, and almost nothing after five." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -849,11 +849,26 @@ p(x_t \mid x_{t+1}, \ldots, x_n)
 <p><span class="proof-title"><em>Solution 5</em>. </span><a href="#/exr-forward-n-gram-conditional-entropy" class="quarto-xref">Exercise&nbsp;2</a> and <a href="#/exr-backward-n-gram-conditional-entropy" class="quarto-xref">Exercise&nbsp;4</a> give each character away from the ends of the text the same <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> forward and backward, and <a href="#/exr-reversed-text-total-entropy" class="quarto-xref">Exercise&nbsp;1</a> gives the whole text the same sum of conditional entropies forward and backward. So the reversed text carries no more information per character than the text read forward. The two games tie only on average: in English, “q” is almost always followed by “u”, but “u” is rarely preceded by “q”, so a single guess can be easy one way and hard the other.</p>
 <p>People find the backward game harder because their guesses are worse, not because the text holds more information. A reader who guesses with a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> <span class="math inline">\(g\)</span> in place of the true <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf">conditional probability mass function</a> <span class="math inline">\(f\)</span> spends <span class="math inline">\({\mathbb{H}\mathopen{}\left(f, g\right)\mathclose{}}\)</span> <a href="./entropy.html#def-bit">bits</a> per character on average, which exceeds <span class="math inline">\({\mathbb{H}\mathopen{}\left(f\right)\mathclose{}}\)</span> by <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(f \,\Vert\, g\right)\mathclose{}}\)</span>, by the <a href="./source-coding.html#thm-cross-entropy-decomposition">decomposition of cross-entropy</a>. Years of reading forward make <span class="math inline">\(g\)</span> close to <span class="math inline">\(f\)</span> for forward guessing, and no such practice makes it close backward.</p>
 </div>
+</section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
+
+</section><section class="slide level2"><!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. --><div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026, secs. 2.1.2 and 2.1.3</a>)</span>: chain rules for <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> and <a href="./mutual-information.html#def-mutual-information">mutual information</a>, and the <a href="./chain-rules.html#thm-data-processing-inequality">data processing inequality</a>. A free copy is on <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">the author’s website</a>.</li>
+<li>
+<span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, chap. 2</a>)</span>: the chain rules and the <a href="./chain-rules.html#thm-data-processing-inequality">data processing inequality</a>.</li>
+<li>
+<span class="citation" data-cites="mackay2003information">MacKay (<a href="#/references" role="doc-biblioref" onclick="">2003, chap. 8</a>)</span>: the chain rules, and the <a href="./chain-rules.html#thm-data-processing-inequality">data processing inequality</a> as an exercise with a solution.</li>
+</ul>
+</div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-cover2006elements" class="csl-entry" role="listitem">
 Cover, Thomas M., and Joy A. Thomas. 2006. <em>Elements of Information Theory</em>. 2nd ed. Wiley-Interscience. <a href="https://doi.org/10.1002/047174882X">https://doi.org/10.1002/047174882X</a>.
+</div>
+<div id="ref-duchi2026information" class="csl-entry" role="listitem">
+Duchi, John. 2026. <em>Information Theory, Learning, and Statistics</em>. <a href="https://web.stanford.edu/~jduchi/projects/Duchi27.pdf">https://web.stanford.edu/~jduchi/projects/Duchi27.pdf</a>.
 </div>
 <div id="ref-mackay2003information" class="csl-entry" role="listitem">
 MacKay, David J. C. 2003. <em>Information Theory, Inference, and Learning Algorithms</em>. Cambridge University Press.
@@ -1562,6 +1577,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

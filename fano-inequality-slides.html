@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 11:54:10 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 12:24:04 (PST)</p>
 </section><section class="slide level2"><p>Suppose that one of many possibilities is true, such as which one of <span class="math inline">\(1024\)</span> treatments works, and that we <a href="#/def-guess">guess</a> which one from some <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>. If the observations carry little <a href="./mutual-information.html#def-mutual-information">information</a> about it, the guess is often wrong, whatever method we use. Fano’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> gives a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on how often. <a href="./testing-two-distributions.html">Testing between two distributions</a> covers the case of two possibilities. <!-- check-title-references: allow --></p>
 </section><section><section id="sec-guesses" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Guesses and their errors</h1>
@@ -470,7 +470,7 @@ Figure&nbsp;1: Fano’s <a href="https://morrison-lab.github.io/mcs/chapters/sub
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="fano-inequality_files/figure-html/fano-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Fano’s bound on the conditional entropy of a variable with 8 values, given a guess with each error probability."><img data-src="fano-inequality_files/figure-html/fano-1.svg" width="672"></a></p>
+<figure><p><a href="fano-inequality_files/figure-revealjs/fano-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Fano’s bound on the conditional entropy of a variable with 8 values, given a guess with each error probability."><img data-src="fano-inequality_files/figure-revealjs/fano-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -684,7 +684,7 @@ Figure&nbsp;2: <a href="#/def-guess-error">Error probability</a> of the best <a 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="fano-inequality_files/figure-html/fano-sample-size-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Error probability of the best guess of which coin is biased, and the lower bound on it from Fano’s inequality. Where the formula for the bound is negative, the figure shows 0."><img data-src="fano-inequality_files/figure-html/fano-sample-size-1.svg" width="672"></a></p>
+<figure><p><a href="fano-inequality_files/figure-revealjs/fano-sample-size-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Error probability of the best guess of which coin is biased, and the lower bound on it from Fano’s inequality. Where the formula for the bound is negative, the figure shows 0."><img data-src="fano-inequality_files/figure-revealjs/fano-sample-size-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -867,7 +867,7 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mds/algebra-convexity
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="fano-inequality_files/figure-html/codes-above-capacity-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The lower bound of Theorem&nbsp;3 on the average probability of error. Where the formula is negative, the figure shows 0."><img data-src="fano-inequality_files/figure-html/codes-above-capacity-1.svg" alt="Line chart of a lower bound on the average error against the rate, from 0 to 1. A vertical dotted line marks the capacity, about 0.53. The curve for 1000 uses is 0 up to the capacity and then rises to about 0.47 at rate 1. The curve for 20 uses starts to rise a little later, at rate 0.58, and reaches about 0.42." width="672"></a></p>
+<figure><p><a href="fano-inequality_files/figure-revealjs/codes-above-capacity-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The lower bound of Theorem&nbsp;3 on the average probability of error. Where the formula is negative, the figure shows 0."><img data-src="fano-inequality_files/figure-revealjs/codes-above-capacity-1.svg" alt="Line chart of a lower bound on the average error against the rate, from 0 to 1. A vertical dotted line marks the capacity, about 0.53. The curve for 1000 uses is 0 up to the capacity and then rises to about 0.47 at rate 1. The curve for 20 uses starts to rise a little later, at rate 0.58, and reaches about 0.42." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1630,6 +1630,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

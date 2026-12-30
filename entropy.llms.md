@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:54:11 (PST)
+Last modified: 2026-12-30 12:24:04 (PST)
 
 This page builds on the definitions of [entropy, cross-entropy and Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#sec-entropy) in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
@@ -1348,9 +1348,20 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 
 The next page covers [mutual information](mutual-information.llms.md#def-mutual-information). The page after it covers [chain rules](chain-rules.llms.md#sec-chain-rules).
 
+## Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 2.1.1](#ref-duchi2026information)): [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence), defined together. A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Cover and Thomas ([2006, chap. 2](#ref-cover2006elements)): [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and its relatives, with proofs of their properties.
+> - MacKay ([2003, secs. 2.4 and 4.1](#ref-mackay2003information)): [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), with weighing puzzles.
+> - Leinster ([2021, secs. 2.2 and 2.4](#ref-leinster2021entropy)): the properties of [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), and its use as a measure of diversity. A free copy is on [arXiv](https://arxiv.org/abs/2012.02113).
+
 ## References
 
 Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
+
+Duchi, John. 2026. *Information Theory, Learning, and Statistics*. <https://web.stanford.edu/~jduchi/projects/Duchi27.pdf>.
 
 Grinstead, Charles M., and J. Laurie Snell. 1997. *Introduction to Probability*. 2nd ed. American Mathematical Society.
 
@@ -1359,6 +1370,8 @@ International Electrotechnical Commission. 2008. *Quantities and Units — Part 
 Jelinek, F., R. L. Mercer, L. R. Bahl, and J. K. Baker. 1977. “Perplexity—a Measure of the Difficulty of Speech Recognition Tasks.” *The Journal of the Acoustical Society of America* 62 (S1): S63. <https://doi.org/10.1121/1.2016299>.
 
 Leinster, Tom. 2021. *Entropy and Diversity: The Axiomatic Approach*. Cambridge University Press. <https://doi.org/10.1017/9781108963558>.
+
+MacKay, David J. C. 2003. *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press.
 
 Rényi, Alfréd. 1961. “On Measures of Entropy and Information.” In *Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability, Volume 1: Contributions to the Theory of Statistics*, edited by Jerzy Neyman. University of California Press. <https://projecteuclid.org/euclid.bsmsp/1200512181>.
 

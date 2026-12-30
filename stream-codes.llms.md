@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:54:11 (PST)
+Last modified: 2026-12-30 12:24:04 (PST)
 
 A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whole number of [bits](entropy.llms.md#def-bit), so its [expected length](source-coding.llms.md#def-expected-length) can exceed the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.
 
@@ -385,8 +385,17 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 >
 > *Solution 2*. The [incremental parsing](#def-lempel-ziv-parsing) cuts the message into four phrases: $a$, $aa$, $aaa$, and $aaaa$. Each phrase is the shortest [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) that is not an earlier phrase, so each is one letter longer than the last. Together they use up the message, since $1 + 2 + 3 + 4 = 10$.
 
+## Further reading
+
+> **NOTE:**
+>
+> - Cover and Thomas ([2006, chap. 13](#ref-cover2006elements)): [arithmetic codes](stream-codes.llms.md#def-arithmetic-code) and [Lempel–Ziv codes](stream-codes.llms.md#def-lempel-ziv-code).
+> - MacKay ([2003, chap. 6](#ref-mackay2003information)): [arithmetic codes](stream-codes.llms.md#def-arithmetic-code) and [Lempel–Ziv codes](stream-codes.llms.md#def-lempel-ziv-code).
+
 ## References
 
 Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
+
+MacKay, David J. C. 2003. *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press.
 
 Back to top

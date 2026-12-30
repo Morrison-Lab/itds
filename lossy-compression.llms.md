@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:54:11 (PST)
+Last modified: 2026-12-30 12:24:04 (PST)
 
 Photos, songs, and videos are stored as copies that are close to the original, not equal to it. A copy without mistakes needs at least the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), as the [source coding theorem](source-coding.llms.md#thm-source-coding) shows. Rough copies need fewer [bits](entropy.llms.md#def-bit), and [mutual information](mutual-information.llms.md#def-mutual-information) says how many.
 
@@ -442,6 +442,12 @@ Photos, songs, and videos are stored as copies that are close to the original, n
 > \tag{33}$$
 >
 > The last line is an equality when every copy is one of the six faces. So the smallest $D$ is $5/6$.
+
+# Further reading
+
+> **NOTE:**
+>
+> - Cover and Thomas ([2006, chap. 10](#ref-cover2006elements)): the [rate-distortion function](lossy-compression.llms.md#def-rate-distortion-function).
 
 # References
 

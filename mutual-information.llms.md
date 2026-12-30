@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:54:11 (PST)
+Last modified: 2026-12-30 12:24:04 (PST)
 
 The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncertainty that is left in one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) once we know another. The uncertainty that is removed is the [mutual information](#def-mutual-information) of the two variables. It also tells us which questions are worth asking.
 
@@ -1042,9 +1042,19 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >
 > Three weighings have at most $27$ possible results. They can carry up to $\log_2 27 \approx 4.75$ bits, so the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) does not rule three out. Three are in fact enough ([MacKay 2003, fig. 4.2](#ref-mackay2003information)).
 
+# Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 2.1.1](#ref-duchi2026information)): [mutual information](mutual-information.llms.md#def-mutual-information), defined as the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence) between a [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) and the product of its [marginal distributions](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Cover and Thomas ([2006, chap. 2](#ref-cover2006elements)): [mutual information](mutual-information.llms.md#def-mutual-information) and its links to [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence).
+> - MacKay ([2003, sec. 8.1](#ref-mackay2003information)): [mutual information](mutual-information.llms.md#def-mutual-information), with a bar diagram of the parts of an [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+
 # References
 
 Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
+
+Duchi, John. 2026. *Information Theory, Learning, and Statistics*. <https://web.stanford.edu/~jduchi/projects/Duchi27.pdf>.
 
 Groenendijk, Jeroen, and Martin Stokhof. 1984. “Studies on the Semantics of Questions and the Pragmatics of Answers.” PhD thesis, University of Amsterdam.
 

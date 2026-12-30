@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:54:11 (PST)
+Last modified: 2026-12-30 12:24:04 (PST)
 
 The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) its [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal). Other summaries of its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) answer other questions. This page adds the smallest of them, the [min-entropy](#def-min-entropy), to the [collision entropy](entropy.llms.md#def-renyi-entropy).
 
@@ -240,7 +240,15 @@ The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a 
 >
 > Two users of the system in [Exercise 1](#exr-min-entropy-common-password) choose their passwords [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt). Each password has a [min-entropy](#def-min-entropy) of $1$ [bit](entropy.llms.md#def-bit), so by [Proposition 1](#prp-min-entropy-independent) the pair has a min-entropy of $1 + 1 = 2$ bits. An attacker who [guesses](fano-inequality.llms.md#def-guess) both passwords at once is right with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at most $2^{-2} = 1/4$. Guessing the default password for both users reaches that limit.
 
+## Further reading
+
+> **NOTE:**
+>
+> - Leinster ([2021, sec. 4.3](#ref-leinster2021entropy)): [Rényi entropies](entropy.llms.md#def-renyi-entropy), and what each one measures about a community of species. A free copy is on [arXiv](https://arxiv.org/abs/2012.02113).
+
 ## References
+
+Leinster, Tom. 2021. *Entropy and Diversity: The Axiomatic Approach*. Cambridge University Press. <https://doi.org/10.1017/9781108963558>.
 
 Rényi, Alfréd. 1961. “On Measures of Entropy and Information.” In *Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability, Volume 1: Contributions to the Theory of Statistics*, edited by Jerzy Neyman. University of California Press. <https://projecteuclid.org/euclid.bsmsp/1200512181>.
 

@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 11:54:10 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 12:24:04 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">averages</a> its <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisal</a>. Other summaries of its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> answer other questions. This page adds the smallest of them, the <a href="#/def-min-entropy">min-entropy</a>, to the <a href="./entropy.html#def-renyi-entropy">collision entropy</a>.</p>
 </section><section id="sec-min-entropy" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Min-entropy</h2>
@@ -438,7 +438,7 @@ Figure&nbsp;1: Three <a href="https://morrison-lab.github.io/pds/entropy.html#de
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="min-entropy_files/figure-html/three-entropies-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Three entropies of a three-valued random variable, with a dot on each curve for the one in Example&nbsp;1."><img data-src="min-entropy_files/figure-html/three-entropies-1.svg" alt="Line chart of three entropies in bits against the largest probability of a three-valued random variable, from one third to 1. All three curves start at about 1.58 bits and end at 0. In between, the entropy is the highest curve, the collision entropy is in the middle, and the min-entropy is the lowest. Points at a largest probability of 0.5 mark 1.5, about 1.42, and 1 bit." width="672"></a></p>
+<figure><p><a href="min-entropy_files/figure-revealjs/three-entropies-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Three entropies of a three-valued random variable, with a dot on each curve for the one in Example&nbsp;1."><img data-src="min-entropy_files/figure-revealjs/three-entropies-1.svg" alt="Line chart of three entropies in bits against the largest probability of a three-valued random variable, from one third to 1. All three curves start at about 1.58 bits and end at 0. In between, the entropy is the highest curve, the collision entropy is in the middle, and the min-entropy is the lowest. Points at a largest probability of 0.5 mark 1.5, about 1.42, and 1 bit." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -523,8 +523,19 @@ Figure&nbsp;1: Three <a href="https://morrison-lab.github.io/pds/entropy.html#de
 <!-- no-figure: the example adds two numbers, with nothing to plot -->
 <p>Two users of the system in <a href="#/exr-min-entropy-common-password" class="quarto-xref">Exercise&nbsp;1</a> choose their passwords <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independently</a>. Each password has a <a href="#/def-min-entropy">min-entropy</a> of <span class="math inline">\(1\)</span> <a href="./entropy.html#def-bit">bit</a>, so by <a href="#/prp-min-entropy-independent" class="quarto-xref">Proposition&nbsp;1</a> the pair has a min-entropy of <span class="math inline">\(1 + 1 = 2\)</span> bits. An attacker who <a href="./fano-inequality.html#def-guess">guesses</a> both passwords at once is right with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> at most <span class="math inline">\(2^{-2} = 1/4\)</span>. Guessing the default password for both users reaches that limit. <!-- check-term-links: allow: an everyday use, the largest possible value, not the limit of a sequence or function --></p>
 </div>
+</section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+<div class="reading">
+<ul>
+<li>
+<span class="citation" data-cites="leinster2021entropy">Leinster (<a href="#/references" role="doc-biblioref" onclick="">2021, sec. 4.3</a>)</span>: <a href="./entropy.html#def-renyi-entropy">Rényi entropies</a>, and what each one measures about a community of species. A free copy is on <a href="https://arxiv.org/abs/2012.02113">arXiv</a>.</li>
+</ul>
+</div>
 </section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-leinster2021entropy" class="csl-entry" role="listitem">
+Leinster, Tom. 2021. <em>Entropy and Diversity: The Axiomatic Approach</em>. Cambridge University Press. <a href="https://doi.org/10.1017/9781108963558">https://doi.org/10.1017/9781108963558</a>.
+</div>
 <div id="ref-renyi1961measures" class="csl-entry" role="listitem">
 Rényi, Alfréd. 1961. <span>“On Measures of Entropy and Information.”</span> In <em>Proceedings of the Fourth <span>Berkeley</span> Symposium on Mathematical Statistics and Probability, Volume 1: Contributions to the Theory of Statistics</em>, edited by Jerzy Neyman. University of California Press. <a href="https://projecteuclid.org/euclid.bsmsp/1200512181">https://projecteuclid.org/euclid.bsmsp/1200512181</a>.
 </div>
@@ -1232,6 +1243,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

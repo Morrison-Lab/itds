@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:54:11 (PST)
+Last modified: 2026-12-30 12:24:04 (PST)
 
 Flip a coin $100$ times. There are $2^{100}$ possible [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence) of heads and tails. If the coin is biased, almost all of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is on a tiny fraction of them. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of one flip tells us roughly how many are in this fraction, so it also tells us how many [bits](entropy.llms.md#def-bit) we need to store each flip of a long sequence. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page have base $2$, so entropies and [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) are in bits.
 
@@ -567,6 +567,13 @@ Flip a coin $100$ times. There are $2^{100}$ possible [sequences](https://morris
 > \tag{20}$$
 >
 > Dividing both sides by $2^{-n\mathopen{}\left({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - \varepsilon\right)\mathclose{}}$ gives the claim. So the size of the [typical set](#def-typical-set) is between $1 - \delta$ times $2^{n\mathopen{}\left({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - \varepsilon\right)\mathclose{}}$ and, by [Theorem 3](#thm-typical-set-size), $2^{n\mathopen{}\left({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + \varepsilon\right)\mathclose{}}$.
+
+# Further reading
+
+> **NOTE:**
+>
+> - Cover and Thomas ([2006, chap. 3](#ref-cover2006elements)): [typical sets](typical-sets.llms.md#def-typical-set) and their use to compress messages.
+> - MacKay ([2003, secs. 4.3 and 4.4](#ref-mackay2003information)): lossy compression and [typical sets](typical-sets.llms.md#def-typical-set), with many figures.
 
 # References
 

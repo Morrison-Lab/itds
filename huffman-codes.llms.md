@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:54:11 (PST)
+Last modified: 2026-12-30 12:24:04 (PST)
 
 [Source coding](source-coding.llms.md) shows that the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a source is the least average length of a [code](source-coding.llms.md#def-code) for it, up to one [bit](entropy.llms.md#def-bit). This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.
 
@@ -398,9 +398,19 @@ Last modified: 2026-12-30 11:54:11 (PST)
 >
 > A Huffman code for one flip at a time needs a whole bit for each, because no codeword is shorter than one digit. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is about $0.469$ bits per flip, so coding in pairs cuts the waste from $0.531$ to $0.176$ bits per flip.
 
+## Further reading
+
+> **NOTE:**
+>
+> - Duchi ([2026, sec. 2.4.2](#ref-duchi2026information)): [Kraft’s inequality](huffman-codes.llms.md#thm-kraft-inequality) and [its converse](huffman-codes.llms.md#thm-kraft-converse). A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Cover and Thomas ([2006, chap. 5](#ref-cover2006elements)): [prefix codes](huffman-codes.llms.md#def-prefix-code), [Kraft’s inequality](huffman-codes.llms.md#thm-kraft-inequality), and [Huffman codes](huffman-codes.llms.md#def-huffman-code).
+> - MacKay ([2003, chap. 5](#ref-mackay2003information)): [prefix codes](huffman-codes.llms.md#def-prefix-code) and [Huffman codes](huffman-codes.llms.md#def-huffman-code), with their weaknesses.
+
 ## References
 
 Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
+
+Duchi, John. 2026. *Information Theory, Learning, and Statistics*. <https://web.stanford.edu/~jduchi/projects/Duchi27.pdf>.
 
 MacKay, David J. C. 2003. *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press.
 

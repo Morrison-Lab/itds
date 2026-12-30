@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:54:11 (PST)
+Last modified: 2026-12-30 12:24:04 (PST)
 
 The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of one model from another is the number of [bits](entropy.llms.md#def-bit) per value that a code built for the model wastes, by the [cross-entropy decomposition](source-coding.llms.md#thm-cross-entropy-decomposition). This page applies that to data, and shows that the model a [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) picks is the model with the least waste.
 
@@ -250,10 +250,10 @@ The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.h
 
 > **NOTE:**
 >
-> - Duchi ([2026, sec. 2.1](#ref-duchi2026information)): the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and its basic properties. A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
-> - Cover and Thomas ([2006, secs. 2.3 and 2.6](#ref-cover2006elements)): the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), there called [relative entropy](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
-> - MacKay ([2003, sec. 2.6](#ref-mackay2003information)): the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and Gibbs’ [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
-> - Murphy ([2022, sec. 6.2](#ref-murphy2022probabilistic)): the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), and the effect of exchanging its two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). A free copy is on [the author’s book page](https://probml.github.io/pml-book/book1.html).
+> - Duchi ([2026, sec. 2.1](#ref-duchi2026information)): the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence) and its basic properties. A free copy is on [the author’s website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+> - Cover and Thomas ([2006, secs. 2.3 and 2.6](#ref-cover2006elements)): the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence), there called [relative entropy](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence).
+> - MacKay ([2003, sec. 2.6](#ref-mackay2003information)): the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence) and Gibbs’ [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+> - Murphy ([2022, sec. 6.2](#ref-murphy2022probabilistic)): the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence), its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), and the effect of exchanging its two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). A free copy is on [the author’s book page](https://probml.github.io/pml-book/book1.html).
 
 ## References
 
