@@ -5684,6 +5684,16 @@
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-chain-rule-events"
   },
   {
+   "id": "pds/probability-basics#thm-law-conditional-prob",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "thm-law-conditional-prob",
+   "kind": "thm",
+   "title": "law conditional prob",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-law-conditional-prob"
+  },
+  {
    "id": "pds/probability-basics#thm-total-prob",
    "site": "pds",
    "page": "probability-basics",
@@ -7032,6 +7042,10 @@
   [
    "itds/chain-rules#thm-surprisal-chain-rule-n",
    "itds/entropy#thm-surprisal-chain-rule"
+  ],
+  [
+   "itds/chain-rules#thm-surprisal-chain-rule-n",
+   "pds/entropy#def-surprisal"
   ],
   [
    "itds/chain-rules#thm-surprisal-chain-rule-n",
@@ -8983,6 +8997,14 @@
   ],
   [
    "itds/entropy#cor-conditional-entropy-difference",
+   "itds/entropy#def-conditional-entropy"
+  ],
+  [
+   "itds/entropy#cor-conditional-entropy-difference",
+   "itds/entropy#def-joint-entropy"
+  ],
+  [
+   "itds/entropy#cor-conditional-entropy-difference",
    "pds/entropy#def-entropy"
   ],
   [
@@ -8991,11 +9013,35 @@
   ],
   [
    "itds/entropy#cor-conditional-surprisal-difference",
+   "itds/entropy#def-conditional-surprisal"
+  ],
+  [
+   "itds/entropy#cor-conditional-surprisal-difference",
+   "itds/entropy#def-joint-surprisal"
+  ],
+  [
+   "itds/entropy#cor-conditional-surprisal-difference",
    "itds/entropy#thm-surprisal-chain-rule"
+  ],
+  [
+   "itds/entropy#cor-conditional-surprisal-difference",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "itds/entropy#cor-entropy-chain-rule-reversed",
+   "itds/entropy#def-conditional-entropy"
+  ],
+  [
+   "itds/entropy#cor-entropy-chain-rule-reversed",
+   "itds/entropy#def-joint-entropy"
   ],
   [
    "itds/entropy#cor-entropy-chain-rule-reversed",
    "itds/entropy#thm-entropy-chain-rule"
+  ],
+  [
+   "itds/entropy#cor-entropy-chain-rule-reversed",
+   "pds/entropy#def-entropy"
   ],
   [
    "itds/entropy#cor-entropy-chain-rule-reversed",
@@ -9271,7 +9317,19 @@
   ],
   [
    "itds/entropy#lem-surprisal-chain-rule-reversed",
+   "itds/entropy#def-conditional-surprisal"
+  ],
+  [
+   "itds/entropy#lem-surprisal-chain-rule-reversed",
+   "itds/entropy#def-joint-surprisal"
+  ],
+  [
+   "itds/entropy#lem-surprisal-chain-rule-reversed",
    "itds/entropy#thm-surprisal-chain-rule"
+  ],
+  [
+   "itds/entropy#lem-surprisal-chain-rule-reversed",
+   "pds/entropy#def-surprisal"
   ],
   [
    "itds/entropy#lem-surprisal-chain-rule-reversed",
@@ -9343,6 +9401,10 @@
   ],
   [
    "itds/entropy#thm-conditional-entropy-average",
+   "itds/entropy#def-conditional-entropy"
+  ],
+  [
+   "itds/entropy#thm-conditional-entropy-average",
    "itds/entropy#def-entropy-given-value"
   ],
   [
@@ -9356,6 +9418,10 @@
   [
    "itds/entropy#thm-conditional-entropy-average",
    "pds/expectation#def-expectation"
+  ],
+  [
+   "itds/entropy#thm-conditional-entropy-average",
+   "pds/probability-basics#def-probability"
   ],
   [
    "itds/entropy#thm-conditional-entropy-iterated",
@@ -9415,6 +9481,10 @@
   ],
   [
    "itds/entropy#thm-entropy-chain-rule",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "itds/entropy#thm-entropy-chain-rule",
    "pds/expectation#def-expectation"
   ],
   [
@@ -9460,6 +9530,30 @@
   [
    "itds/entropy#thm-perplexity-geometric-mean",
    "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "itds/entropy#thm-surprisal-chain-rule",
+   "itds/entropy#def-conditional-surprisal"
+  ],
+  [
+   "itds/entropy#thm-surprisal-chain-rule",
+   "itds/entropy#def-joint-surprisal"
+  ],
+  [
+   "itds/entropy#thm-surprisal-chain-rule",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "itds/entropy#thm-surprisal-chain-rule",
+   "pds/joint-conditional#def-joint-pmf"
+  ],
+  [
+   "itds/entropy#thm-surprisal-chain-rule",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "itds/entropy#thm-surprisal-chain-rule",
+   "pds/probability-basics#thm-law-conditional-prob"
   ],
   [
    "itds/entropy#thm-surprisal-chain-rule",
@@ -13648,6 +13742,10 @@
   [
    "itds/mutual-information#thm-entropy-at-most-log-values",
    "pds/random-variables#def-uniform-set"
+  ],
+  [
+   "itds/mutual-information#thm-entropy-sum-decomposition",
+   "itds/entropy#def-conditional-entropy"
   ],
   [
    "itds/mutual-information#thm-entropy-sum-decomposition",

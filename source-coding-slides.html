@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 13:14:08 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 13:34:56 (PST)</p>
 </section><section class="slide level2"><p>A <a href="#/def-code">binary code</a> writes each value of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> in <a href="./entropy.html#def-bit">bits</a>. This page asks how few bits a <a href="#/def-code">code</a> can use <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">on average</a>. The <a href="#/thm-source-coding">source coding theorem</a> shows that a code that can be read in only one way needs at least the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, and that some code comes within one bit of it. <a href="#/sec-wrong-code">Coding with the wrong distribution</a> counts the extra bits that a code costs <!-- check-title-references: allow --> when it was built for a different <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a>.</p>
 </section><section id="sec-codes" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Codes</h2>
@@ -562,7 +562,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/entropy.html#def-
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="source-coding_files/figure-revealjs/cross-entropy-decomposition-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The cross-entropy for each choice of the first probability (solid), with a dot at the uniform choice."><img data-src="source-coding_files/figure-revealjs/cross-entropy-decomposition-figure-1.svg" alt="Line chart of cross-entropy in bits against the probability assigned to the first value, from 0.02 to 0.98. The curve is a valley. It touches a dashed horizontal line, the entropy of 1.5 bits, at one half. A dot at one third is a little above the line, at 1.585 bits." width="672"></a></p>
+<figure><p><a href="source-coding_files/figure-html/cross-entropy-decomposition-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The cross-entropy for each choice of the first probability (solid), with a dot at the uniform choice."><img data-src="source-coding_files/figure-html/cross-entropy-decomposition-figure-1.svg" alt="Line chart of cross-entropy in bits against the probability assigned to the first value, from 0.02 to 0.98. The curve is a valley. It touches a dashed horizontal line, the entropy of 1.5 bits, at one half. A dot at one third is a little above the line, at 1.585 bits." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1337,41 +1337,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 13:14:06 (PST)
+Last modified: 2026-12-30 13:34:51 (PST)
 
 The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncertainty that is left in one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) once we know another. The uncertainty that is removed is the [mutual information](#def-mutual-information) of the two variables. It also tells us which questions are worth asking.
 
@@ -242,7 +242,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 
 > **NOTE:**
 >
-> **Theorem 4 (Decomposition of the sum of entropies)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+> **Theorem 4 (Decomposition of the sum of entropies)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy), the sum of the entropies is the sum of the two [conditional entropies](entropy.llms.md#def-conditional-entropy) plus twice the [mutual information](#def-mutual-information):
 >
 > $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + 2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{15}$$
 

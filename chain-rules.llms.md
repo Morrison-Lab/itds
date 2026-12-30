@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 13:14:06 (PST)
+Last modified: 2026-12-30 13:34:51 (PST)
 
 The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the entropy of a pair of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable). The same [argument](https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument) extends to longer lists of variables and to [mutual information](mutual-information.llms.md#def-mutual-information).
 
@@ -22,7 +22,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
-> **Theorem 1 (Chain rule for surprisal, many variables)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X_1, \ldots, X_n$ and [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x_1, \ldots, x_n$ with $\mathbb{P}(X_1=x_1, \ldots, X_n=x_n) > 0$,
+> **Theorem 1 (Chain rule for surprisal, many variables)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X_1, \ldots, X_n$ and [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x_1, \ldots, x_n$ with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\mathbb{P}(X_1=x_1, \ldots, X_n=x_n)$, the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of all the values together is the sum of the surprisal of each value given the ones before it:
 >
 > $${\mathbb{s}\mathopen{}\left(x_1, \ldots, x_n\right)\mathclose{}} = \sum_{i=1}^{n} {\mathbb{s}\mathopen{}\left(x_i \mid x_1, \ldots, x_{i-1}\right)\mathclose{}}, \tag{1}$$
 >
@@ -40,8 +40,8 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > $$\begin{aligned}
 > {\mathbb{s}\mathopen{}\left(x_1, \ldots, x_n\right)\mathclose{}}
-> &= \sum_{i=1}^{n-1} {\mathbb{s}\mathopen{}\left(x_i \mid x_1, \ldots, x_{i-1}\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(x_n \mid x_1, \ldots, x_{n-1}\right)\mathclose{}} \\
-> &= \sum_{i=1}^{n} {\mathbb{s}\mathopen{}\left(x_i \mid x_1, \ldots, x_{i-1}\right)\mathclose{}}.
+> &= \sum_{i=1}^{n-1} {\mathbb{s}\mathopen{}\left(x_i \mid x_1, \ldots, x_{i-1}\right)\mathclose{}} + {\mathbb{s}\mathopen{}\left(x_n \mid x_1, \ldots, x_{n-1}\right)\mathclose{}} && \text{(claim for $n - 1$)} \\
+> &= \sum_{i=1}^{n} {\mathbb{s}\mathopen{}\left(x_i \mid x_1, \ldots, x_{i-1}\right)\mathclose{}}. && \text{(last term joins the sum)}
 > \end{aligned}
 > \tag{3}$$
 
@@ -67,7 +67,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
-> **Theorem 2 (Chain rule for entropy, many variables)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X_1, \ldots, X_n$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+> **Theorem 2 (Chain rule for entropy, many variables)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X_1, \ldots, X_n$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy), the [joint entropy](entropy.llms.md#def-joint-entropy) is the sum of the entropy of each variable given the ones before it:
 >
 > $${\mathbb{H}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}} = \sum_{i=1}^{n} {\mathbb{H}\mathopen{}\left(X_i \mid X_1, \ldots, X_{i-1}\right)\mathclose{}}, \tag{4}$$
 >
@@ -83,9 +83,9 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}}\right]\mathclose{}} \\
-> &= \sum_{i=1}^{n} {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X_i \mid X_1, \ldots, X_{i-1}\right)\mathclose{}}\right]\mathclose{}} \\
-> &= \sum_{i=1}^{n} {\mathbb{H}\mathopen{}\left(X_i \mid X_1, \ldots, X_{i-1}\right)\mathclose{}}.
+> &= {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}}\right]\mathclose{}} && \text{(joint entropy)} \\
+> &= \sum_{i=1}^{n} {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X_i \mid X_1, \ldots, X_{i-1}\right)\mathclose{}}\right]\mathclose{}} && \text{(expectation of a sum)} \\
+> &= \sum_{i=1}^{n} {\mathbb{H}\mathopen{}\left(X_i \mid X_1, \ldots, X_{i-1}\right)\mathclose{}}. && \text{(conditional entropy)}
 > \end{aligned}
 > \tag{6}$$
 >
@@ -462,17 +462,21 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
-> **Exercise 1 (The whole text costs the same in both orders)** Let $X_1, \ldots, X_n$ be [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv). Use the [chain rule for entropy](#thm-entropy-chain-rule-n), with the variables listed in each of two orders, to show that
+> **Exercise 1 (The whole text has the same entropy in both orders)** Let $X_1, \ldots, X_n$ be [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv). Read the variables forward, and add up the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of each one given those before it. Then read them backward and do the same:
 >
 > $$\sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}
-> = \sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}},
+> = \sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}}.
 > \tag{29}$$
 >
-> where the term for $t = 1$ on the left and the term for $t = n$ on the right are unconditional [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+> The term for $t = 1$ on the left and the term for $t = n$ on the right have no condition.
+>
+> Show that the two [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) are equal, using the [chain rule for entropy](#thm-entropy-chain-rule-n).
 
 > **NOTE:**
 >
-> *Solution 1*. Listing the same variables in another order does not change their [joint entropy](entropy.llms.md#def-joint-entropy), because the reordered vector takes each reordered value with the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), as in the proof of the [chain rule in the other order](entropy.llms.md#cor-entropy-chain-rule-reversed). For the same reason, reordering the variables in a condition does not change a [conditional entropy](entropy.llms.md#def-conditional-entropy). The [chain rule](#thm-entropy-chain-rule-n), with the variables in their usual order, gives
+> *Solution 1*.
+>
+> Listing the same variables in another order does not change their [joint entropy](entropy.llms.md#def-joint-entropy), because the reordered vector takes each reordered value with the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), as in the proof of the [chain rule in the other order](entropy.llms.md#cor-entropy-chain-rule-reversed). For the same reason, reordering the variables in a condition does not change a [conditional entropy](entropy.llms.md#def-conditional-entropy). The [chain rule](#thm-entropy-chain-rule-n), with the variables in their usual order, gives
 >
 > $${\mathbb{H}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}} = \sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}. \tag{30}$$
 >
@@ -480,14 +484,14 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}}
-> &= {\mathbb{H}\mathopen{}\left(X_n, \ldots, X_1\right)\mathclose{}} \\
-> &= \sum_{i=1}^{n} {\mathbb{H}\mathopen{}\left(X_{n+1-i} \mid X_n, \ldots, X_{n+2-i}\right)\mathclose{}} \\
-> &= \sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_n, \ldots, X_{t+1}\right)\mathclose{}} \\
-> &= \sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}}.
+> &= {\mathbb{H}\mathopen{}\left(X_n, \ldots, X_1\right)\mathclose{}} && \text{(same variables)} \\
+> &= \sum_{i=1}^{n} {\mathbb{H}\mathopen{}\left(X_{n+1-i} \mid X_n, \ldots, X_{n+2-i}\right)\mathclose{}} && \text{(chain rule)} \\
+> &= \sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_n, \ldots, X_{t+1}\right)\mathclose{}} && \text{($t = n + 1 - i$)} \\
+> &= \sum_{t=1}^{n} {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}}. && \text{(same condition)}
 > \end{aligned}
 > \tag{31}$$
 >
-> The first line reorders the joint entropy, the second is the chain rule, the third substitutes $t = n + 1 - i$, and the fourth reorders each condition. Both sums equal ${\mathbb{H}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}}$, so they equal each other.
+> Both [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) equal ${\mathbb{H}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}}$, so they equal each other.
 
 > **NOTE:**
 >
