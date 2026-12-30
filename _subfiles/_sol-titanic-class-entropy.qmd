@@ -23,7 +23,7 @@ round(survival_bits, 3)
 
 Overall, `r round(100 * overall_survival)`% of the people survived.
 In first class `r round(100 * class_survival[["1st"]])`% did,
-and in second class`r round(100 * class_survival[["2nd"]])`%.
+and in second class `r round(100 * class_survival[["2nd"]])`%.
 Both percentages are closer to 50%,
 so whether a person survived is harder to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) there (@fig-titanic-class-entropy).
 
