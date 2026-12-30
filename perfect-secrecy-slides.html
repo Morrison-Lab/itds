@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 14:12:02 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 14:23:56 (PST)</p>
 </section><section class="slide level2"><p>A cipher hides a message from an eavesdropper who sees only the ciphertext. <a href="./mutual-information.html#def-mutual-information">Mutual information</a> says exactly how much the ciphertext can reveal, and so how much key a cipher needs.</p>
 </section><section id="sec-perfect-secrecy" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Perfect secrecy</h2>
@@ -372,16 +372,41 @@
 <p><span id="eq-thm-perfect-secrecy-key-entropy"><span class="math display">\[{\mathbb{H}\mathopen{}\left(K\right)\mathclose{}} \ge {\mathbb{H}\mathopen{}\left(M\right)\mathclose{}}. \tag{2}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/def-perfect-secrecy" class="quarto-xref">Definition&nbsp;1</a>, <span class="math inline">\({\mathbb{I}\mathopen{}\left(M ; C\right)\mathclose{}} = 0\)</span>, so <span class="math inline">\(M\)</span> and <span class="math inline">\(C\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>, and the equality case of <a href="./mutual-information.html#cor-conditioning-reduces-entropy">conditioning reduces entropy</a> gives the first step:</p>
+<p><span class="proof-title"><em>Proof</em>. </span><a href="#/def-perfect-secrecy">Perfect secrecy</a> makes the <a href="./mutual-information.html#def-mutual-information">mutual information</a> of the message and the ciphertext zero. <a href="./mutual-information.html#thm-mutual-information-nonnegative">Zero mutual information makes them independent</a>, so <a href="./mutual-information.html#cor-conditioning-reduces-entropy">conditioning on the ciphertext leaves the entropy of the message unchanged</a>:</p>
 <p><span id="eq-thm-perfect-secrecy-key-entropy-2"><span class="math display">\[{\mathbb{H}\mathopen{}\left(M\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}}. \tag{3}\]</span></span></p>
 <p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule</a> expands both <a href="./entropy.html#def-conditional-entropy">conditional entropies</a> below:</p>
-<p><span id="eq-thm-perfect-secrecy-key-entropy-3"><span class="math display">\[{\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(M, C\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(C\right)\mathclose{}}, \qquad {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(K, C\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(C\right)\mathclose{}}. \tag{4}\]</span></span></p>
+<p><span id="eq-thm-perfect-secrecy-key-entropy-3"><span class="math display">\[
+\begin{aligned}
+{\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} &amp;= {\mathbb{H}\mathopen{}\left(M, C\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(C\right)\mathclose{}} \\
+{\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} &amp;= {\mathbb{H}\mathopen{}\left(K, C\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(C\right)\mathclose{}}.
+\end{aligned}
+\tag{4}\]</span></span></p>
 <p>Apply the chain rule to <span class="math inline">\((M, C)\)</span> and <span class="math inline">\(K\)</span> jointly in two orders:</p>
-<p><span id="eq-thm-perfect-secrecy-key-entropy-4"><span class="math display">\[{\mathbb{H}\mathopen{}\left(M, C, K\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(C, K\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(M \mid C, K\right)\mathclose{}}, \qquad {\mathbb{H}\mathopen{}\left(M, C, K\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(M, C\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(K \mid M, C\right)\mathclose{}}. \tag{5}\]</span></span></p>
-<p>The key and the ciphertext determine the message, so <span class="math inline">\({\mathbb{H}\mathopen{}\left(M \mid C, K\right)\mathclose{}} = 0\)</span>. A conditional entropy is nonnegative, so <span class="math inline">\({\mathbb{H}\mathopen{}\left(K \mid M, C\right)\mathclose{}} \ge 0\)</span>. Equating the two expansions then gives <span class="math inline">\({\mathbb{H}\mathopen{}\left(M, C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(C, K\right)\mathclose{}}\)</span>. Subtract <span class="math inline">\({\mathbb{H}\mathopen{}\left(C\right)\mathclose{}}\)</span> from both sides:</p>
-<p><span id="eq-thm-perfect-secrecy-key-entropy-5"><span class="math display">\[{\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}}. \tag{6}\]</span></span></p>
-<p>By <a href="./mutual-information.html#cor-conditioning-reduces-entropy">conditioning reduces entropy</a> again, <span class="math inline">\({\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K\right)\mathclose{}}\)</span>. Chain the three comparisons:</p>
-<p><span id="eq-thm-perfect-secrecy-key-entropy-6"><span class="math display">\[{\mathbb{H}\mathopen{}\left(M\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K\right)\mathclose{}}. \tag{7}\]</span></span></p>
+<p><span id="eq-thm-perfect-secrecy-key-entropy-4"><span class="math display">\[
+\begin{aligned}
+{\mathbb{H}\mathopen{}\left(M, C, K\right)\mathclose{}} &amp;= {\mathbb{H}\mathopen{}\left(C, K\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(M \mid C, K\right)\mathclose{}} \\
+{\mathbb{H}\mathopen{}\left(M, C, K\right)\mathclose{}} &amp;= {\mathbb{H}\mathopen{}\left(M, C\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(K \mid M, C\right)\mathclose{}}.
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p>The key and the ciphertext determine the message:</p>
+<p><span id="eq-thm-perfect-secrecy-key-entropy-7"><span class="math display">\[{\mathbb{H}\mathopen{}\left(M \mid C, K\right)\mathclose{}} = 0. \tag{6}\]</span></span></p>
+<p>A conditional entropy is nonnegative:</p>
+<p><span id="eq-thm-perfect-secrecy-key-entropy-8"><span class="math display">\[{\mathbb{H}\mathopen{}\left(K \mid M, C\right)\mathclose{}} \ge 0. \tag{7}\]</span></span></p>
+<p>Equating the two expansions then gives</p>
+<p><span id="eq-thm-perfect-secrecy-key-entropy-9"><span class="math display">\[{\mathbb{H}\mathopen{}\left(M, C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K, C\right)\mathclose{}}. \tag{8}\]</span></span></p>
+<p>Subtract <span class="math inline">\({\mathbb{H}\mathopen{}\left(C\right)\mathclose{}}\)</span> from both sides:</p>
+<p><span id="eq-thm-perfect-secrecy-key-entropy-5"><span class="math display">\[{\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}}. \tag{9}\]</span></span></p>
+<p><a href="./mutual-information.html#cor-conditioning-reduces-entropy">Conditioning reduces entropy</a> for the key too:</p>
+<p><span id="eq-thm-perfect-secrecy-key-entropy-10"><span class="math display">\[{\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K\right)\mathclose{}}. \tag{10}\]</span></span></p>
+<p>The three comparisons together give</p>
+<p><span id="eq-thm-perfect-secrecy-key-entropy-6"><span class="math display">\[
+\begin{aligned}
+{\mathbb{H}\mathopen{}\left(M\right)\mathclose{}}
+&amp;= {\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} &amp;&amp; \text{(perfect secrecy)} \\
+&amp;\le {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} &amp;&amp; \text{(the key fixes the message)} \\
+&amp;\le {\mathbb{H}\mathopen{}\left(K\right)\mathclose{}} &amp;&amp; \text{(conditioning reduces entropy)}.
+\end{aligned}
+\tag{11}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-perfect-secrecy-key-entropy" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (The key of a one-time pad is as long as the message)</strong></span> The R chunk below computes the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of the message and of the key of <a href="#/exm-perfect-secrecy" class="quarto-xref">Example&nbsp;1</a>.</p>
@@ -432,7 +457,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/probability-basic
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="perfect-secrecy_files/figure-html/perfect-secrecy-key-entropy-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The probability of each message before and after the ciphertext 0 is seen."><img data-src="perfect-secrecy_files/figure-html/perfect-secrecy-key-entropy-figure-1.svg" alt="Grouped bars for the four messages 0, 1, 2 and 3. Before the ciphertext is seen, their probabilities are 0.4, 0.3, 0.2 and 0.1. With the two-digit key they stay the same after it is seen. With the one-digit key they become 0.8, 0, 0 and 0.2." width="672"></a></p>
+<figure><p><a href="perfect-secrecy_files/figure-revealjs/perfect-secrecy-key-entropy-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The probability of each message before and after the ciphertext 0 is seen."><img data-src="perfect-secrecy_files/figure-revealjs/perfect-secrecy-key-entropy-figure-1.svg" alt="Grouped bars for the four messages 0, 1, 2 and 3. Before the ciphertext is seen, their probabilities are 0.4, 0.3, 0.2 and 0.1. With the two-digit key they stay the same after it is seen. With the one-digit key they become 0.8, 0, 0 and 0.2." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -463,7 +488,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/probability-basic
 <p>For a known key, the <span class="math inline">\(2^{200}\)</span> possible <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pairs</a> of messages give <span class="math inline">\(2^{200}\)</span> different pairs of ciphertexts. So the pair of ciphertexts is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a> whatever the key is, and its <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> is <span class="math inline">\(200\)</span> bits.</p>
 <p>For known messages, each key gives a different pair of ciphertexts. So the <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> of the ciphertexts given the messages is the entropy of the key, which is <span class="math inline">\(100\)</span> bits.</p>
 <p>By <a href="./mutual-information.html#thm-mutual-information-reduction">the entropy form of mutual information</a>, the <a href="./mutual-information.html#def-mutual-information">mutual information</a> is the difference:</p>
-<p><span id="eq-sol-pad-used-twice"><span class="math display">\[200 - 100 = 100 \text{ bits}. \tag{8}\]</span></span></p>
+<p><span id="eq-sol-pad-used-twice"><span class="math display">\[200 - 100 = 100 \text{ bits}. \tag{12}\]</span></span></p>
 <p>An eavesdropper can see where the bits come from: the key cancels in the exclusive or of the two ciphertexts, which leaves the exclusive or of the two messages.</p>
 </div>
 </section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
@@ -1188,6 +1213,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

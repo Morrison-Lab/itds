@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 14:12:04 (PST)
+Last modified: 2026-12-30 14:23:56 (PST)
 
 The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncertainty that is left in one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) once we know another. The uncertainty that is removed is the [mutual information](#def-mutual-information) of the two variables. It also tells us which questions are worth asking.
 
@@ -73,9 +73,14 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 
 > **NOTE:**
 >
-> **Theorem 2 (Mutual information as a reduction in entropy)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy), the [mutual information](#def-mutual-information) is the reduction in the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of either variable from learning the other:
+> **Theorem 2 (Mutual information as a reduction in entropy)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy), the [mutual information](#def-mutual-information) is the reduction in the entropy of either variable from learning the other:
 >
-> $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}. \tag{6}$$
+> $$\begin{aligned}
+> {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}
+> &= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \\
+> &= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}.
+> \end{aligned}
+> \tag{6}$$
 
 > **NOTE:**
 >
@@ -93,7 +98,13 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > \end{aligned}
 > \tag{8}$$
 >
-> The [chain rule](entropy.llms.md#thm-entropy-chain-rule) also gives ${\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}$, so exchanging $X$ and $Y$ in the aligned display above gives ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}$.
+> The [chain rule](entropy.llms.md#thm-entropy-chain-rule) in the other order gives
+>
+> $${\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{9}$$
+>
+> The same substitution then gives
+>
+> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}. \tag{10}$$
 
 > **NOTE:**
 >
@@ -105,7 +116,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\mid X\right)\mathclose{}} &\approx 0.811 - 0.5, \\
 > {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}} &\approx 1 - 0.689.
 > \end{aligned}
-> \tag{9}$$
+> \tag{11}$$
 >
 > Each difference is $0.311$ bits.
 
@@ -166,7 +177,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > &= 0.178 \text{ bits}.
 > && \;\text{(subtract)}
 > \end{alignedat}
-> \tag{10}$$
+> \tag{12}$$
 >
 > The mutual information is also [the entropy that learning](#thm-mutual-information-reduction) $X$ removes from $Y$. Learning the hair color removes about 10% of the entropy of the eye color. [Figure 1](#fig-hair-eye) shows why the percentage is small. Every eye color stays possible for every hair color, although blue is far more common beside blond hair than beside black hair.
 >
@@ -203,9 +214,9 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 
 > **NOTE:**
 >
-> **Theorem 3 (Mutual information from the conditional entropies)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+> **Theorem 3 (Mutual information from the conditional entropies)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy), the [mutual information](#def-mutual-information) is the [joint entropy](entropy.llms.md#def-joint-entropy) minus the two [conditional entropies](entropy.llms.md#def-conditional-entropy):
 >
-> $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}. \tag{11}$$
+> $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}. \tag{13}$$
 
 > **NOTE:**
 >
@@ -215,7 +226,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \\
 > {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}.
 > \end{aligned}
-> \tag{12}$$
+> \tag{14}$$
 >
 > Substituting both into [Definition 1](#def-mutual-information) gives
 >
@@ -225,7 +236,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > &= \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{} + \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}\right]\mathclose{} - {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} \\
 > &= {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}.
 > \end{aligned}
-> \tag{13}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
@@ -238,23 +249,23 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > &\approx 1.5 - \mathopen{}\left[0.689 + 0.5\right]\mathclose{} \\
 > &= 0.311 \text{ bits}.
 > \end{aligned}
-> \tag{14}$$
+> \tag{16}$$
 
 > **NOTE:**
 >
 > **Theorem 4 (Decomposition of the sum of entropies)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy), the sum of the entropies is the sum of the two [conditional entropies](entropy.llms.md#def-conditional-entropy) plus twice the [mutual information](#def-mutual-information):
 >
-> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + 2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{15}$$
+> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + 2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{17}$$
 
 > **NOTE:**
 >
 > *Proof*. Rearranging [Theorem 3](#thm-mutual-information-joint-minus-conditionals) gives
 >
-> $${\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{16}$$
+> $${\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{18}$$
 >
 > Rearranging [Definition 1](#def-mutual-information) gives
 >
-> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}}. \tag{17}$$
+> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}}. \tag{19}$$
 >
 > Substituting the first display into the second gives
 >
@@ -263,38 +274,38 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > &= {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + \mathopen{}\left[{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{} \\
 > &= {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + 2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}.
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
 > **Example 5 (The shared part of two tosses counts twice)**  
 >
-> For the coin tosses of [Example 1](#exm-mutual-information-two-tosses), the two [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) add to $1 + 0.811 = 1.811$ [bits](entropy.llms.md#def-bit), up to rounding. The right side of [Equation 15](#eq-entropy-sum-decomposition) gives the same number:
+> For the coin tosses of [Example 1](#exm-mutual-information-two-tosses), the two [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) add to $1 + 0.811 = 1.811$ [bits](entropy.llms.md#def-bit), up to rounding. The right side of [Equation 17](#eq-entropy-sum-decomposition) gives the same number:
 >
 > $$\begin{aligned}
 > &{\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}} + 2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\mid X\right)\mathclose{}} \\
 > &\quad \approx 0.689 + 2 (0.311) + 0.5 \\
 > &\quad = 1.811 \text{ bits}.
 > \end{aligned}
-> \tag{19}$$
+> \tag{21}$$
 >
 > The sum is larger than the [joint entropy](entropy.llms.md#def-joint-entropy), $1.5$ bits, because it counts the shared $0.311$ bits once for each toss.
 
 > **NOTE:**
 >
-> **Theorem 5 (Twice the mutual information)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+> **Theorem 5 (Twice the mutual information)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy), twice the [mutual information](#def-mutual-information) is the sum of the two reductions in entropy from learning the other variable:
 >
-> $$2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}\right]\mathclose{} + \mathopen{}\left[{\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}. \tag{20}$$
+> $$2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}\right]\mathclose{} + \mathopen{}\left[{\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}. \tag{22}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 2](#thm-mutual-information-reduction),
+> *Proof*. [Mutual information is the reduction in the entropy of either variable](#thm-mutual-information-reduction):
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} &= {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \\
 > {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} &= {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}.
 > \end{aligned}
-> \tag{21}$$
+> \tag{23}$$
 >
 > Adding the two displays gives
 >
@@ -303,7 +314,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > &= {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \\
 > &= 2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}.
 > \end{aligned}
-> \tag{22}$$
+> \tag{24}$$
 
 > **NOTE:**
 >
@@ -394,7 +405,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >
 > **Theorem 6 (Mutual information as a divergence)** Let $X$ and $Y$ be [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) $p(x, y)$ and [marginal](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p(x)$ and $p(y)$. If their [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are finite, then their [mutual information](#def-mutual-information) is the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the product of the [marginals](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) from the [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution):
 >
-> $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = \sum_{x, y} p(x, y) \log \frac{p(x, y)}{p(x) \, p(y)}, \tag{23}$$
+> $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = \sum_{x, y} p(x, y) \log \frac{p(x, y)}{p(x) \, p(y)}, \tag{25}$$
 >
 > where the sum runs over the pairs with $p(x, y) > 0$.
 
@@ -410,7 +421,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > &= {\mathbb{E}\mathopen{}\left[\log \frac{p(X, Y)}{p(X) \, p(Y)}\right]\mathclose{}} \\
 > &= \sum_{x, y} p(x, y) \log \frac{p(x, y)}{p(x) \, p(y)}.
 > \end{aligned}
-> \tag{24}$$
+> \tag{26}$$
 >
 > The last line is the [definition of expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) over the pairs with $p(x, y) > 0$. It is the divergence of $p(x) \, p(y)$ from $p(x, y)$ by the [discrete formula](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-discrete).
 
@@ -418,7 +429,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >
 > **Example 8 (Mutual information of a noisy copy)**  
 >
-> Let $X$ be a fair coin toss, coded $0$ or $1$. Let $Y$ equal $X$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$ and the other value with probability $0.2$. The [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) gives probability $0.4$ to $(0, 0)$ and $(1, 1)$ and $0.1$ to $(0, 1)$ and $(1, 0)$. The chunk computes the [mutual information](#def-mutual-information) in [bits](entropy.llms.md#def-bit) from the divergence formula in [Theorem 6](#thm-mutual-information-kl).
+> Let $X$ be a fair coin toss, coded $0$ or $1$. Let $Y$ equal $X$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$ and the other value with probability $0.2$. The [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) gives probability $0.4$ to $(0, 0)$ and $(1, 1)$ and $0.1$ to $(0, 1)$ and $(1, 0)$. The chunk computes the [mutual information](#def-mutual-information) in [bits](entropy.llms.md#def-bit) from the divergence formula in [Theorem 6](#thm-mutual-information-kl).
 >
 > Show code
 >
@@ -443,11 +454,11 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >
 > **Theorem 7 (The divergence is nonnegative)** Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the values $x_1, x_2, \ldots$, with $q(x)$ positive wherever $p(x)$ is positive, and suppose that
 >
-> $$\sum_x p(x) \, \mathopen{}\left|\log_2 \mathopen{}\left(p(x) / q(x)\right)\mathclose{}\right|\mathclose{} < \infty. \tag{25}$$
+> $$\sum_x p(x) \, \mathopen{}\left|\log_2 \mathopen{}\left(p(x) / q(x)\right)\mathclose{}\right|\mathclose{} < \infty. \tag{27}$$
 >
 > Then the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), satisfies
 >
-> $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0, \tag{26}$$
+> $${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0, \tag{28}$$
 >
 > with ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0$ exactly when $q = p$.
 
@@ -456,14 +467,14 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > *Proof*. Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) here runs over the values $x$ with $p(x) > 0$. For every $t > 0$, [the logarithm lies below its tangent line](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent): $\ln t \le t - 1$, with equality exactly when $t = 1$. Apply $\ln t \le t - 1$ with $t = q(x) / p(x)$, and multiply by $p(x) > 0$, as in the proof of [Gibbs’ inequality](https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative) for [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) values:
 >
 > $$p(x) \ln \frac{q(x)}{p(x)} \le q(x) - p(x),
-> \tag{27}$$
+> \tag{29}$$
 >
 > with equality exactly when $q(x) = p(x)$. Both sides are summable over $x$. The left side does by the assumption in the statement, and the right side does because $\sum_x p(x) = 1$ and $\sum_x q(x) \le 1$. So the relation holds for the totals over $x$:
 >
 > $$\sum_x p(x) \ln \frac{q(x)}{p(x)}
 > \le \sum_x q(x) - 1
 > \le 0.
-> \tag{28}$$
+> \tag{30}$$
 >
 > The left side is $-\ln 2 \cdot {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$, because the divergence uses base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), so ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0$.
 >
@@ -495,7 +506,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >
 > **Theorem 8 (Entropy is at most the logarithm of the number of values)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with exactly $k$ [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), for a [positive integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-positive-integer) $k$. With base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ is at most $\log_2 k$:
 >
-> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le \log_2 k, \tag{29}$$
+> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le \log_2 k, \tag{31}$$
 >
 > with equality exactly when $X$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on those $k$ values.
 
@@ -508,7 +519,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > &= -\log_2 \tfrac{1}{k} \\
 > &= \log_2 k.
 > \end{aligned}
-> \tag{30}$$
+> \tag{32}$$
 >
 > The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from $p$ is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the surprisal measured by $q$ minus the surprisal measured by $p$:
 >
@@ -519,7 +530,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > &= \log_2 k - {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \\
 > &= \log_2 k - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.
 > \end{aligned}
-> \tag{31}$$
+> \tag{33}$$
 >
 > The sum in [Theorem 7](#thm-kl-divergence-nonnegative) has [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) terms, so it is finite, and [Theorem 7](#thm-kl-divergence-nonnegative) then gives ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0$, with equality exactly when $q = p$. Hence $\log_2 k - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \ge 0$, with equality exactly when $p$ is uniform on its $k$ values.
 
@@ -539,13 +550,13 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >   &\approx 0.500 + 0.311 \\
 >   &\approx 0.811 \text{ bits}.
 >   \end{aligned}
->   \tag{32}$$
+>   \tag{34}$$
 
 > **NOTE:**
 >
 > **Theorem 9 (Mutual information is nonnegative)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
 >
-> $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \ge 0. \tag{33}$$
+> $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \ge 0. \tag{35}$$
 >
 > Equality holds exactly when $X$ and $Y$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 
@@ -587,7 +598,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >
 > **Corollary 1 (Conditioning reduces entropy)** For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
 >
-> $${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{34}$$
+> $${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{36}$$
 >
 > Equality holds exactly when $X$ and $Y$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 
@@ -595,7 +606,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >
 > *Proof*. By [Theorem 2](#thm-mutual-information-reduction),
 >
-> $${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}. \tag{35}$$
+> $${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}. \tag{37}$$
 >
 > By [Theorem 9](#thm-mutual-information-nonnegative), the right side is nonnegative, and it is $0$ exactly when $X$ and $Y$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 
@@ -692,37 +703,41 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 
 > **NOTE:**
 >
-> *Remark 2* (Mutual information as a divergence). Cover and Thomas ([2006, sec. 2.3](#ref-cover2006elements)) define [mutual information](#def-mutual-information) as the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of the product of the [marginals](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) of $(X, Y)$ from their [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution). [Theorem 6](#thm-mutual-information-kl) proves that this divergence equals ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}$ ([Cover and Thomas 2006, sec. 2.4](#ref-cover2006elements)), and [Theorem 9](#thm-mutual-information-nonnegative) proves that ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \ge 0$ ([Cover and Thomas 2006, sec. 2.6](#ref-cover2006elements)). Learning $X$ never raises the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$ on average ([Corollary 1](#cor-conditioning-reduces-entropy)).
+> *Remark 2* (Mutual information as a divergence). Cover and Thomas ([2006, sec. 2.3](#ref-cover2006elements)) define [mutual information](#def-mutual-information) as the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence) of the product of the [marginals](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) of $(X, Y)$ from their [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution). [Theorem 6](#thm-mutual-information-kl) proves that mutual information defined this way equals ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}$ ([Cover and Thomas 2006, sec. 2.4](#ref-cover2006elements)), and [Theorem 9](#thm-mutual-information-nonnegative) proves that ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \ge 0$ ([Cover and Thomas 2006, sec. 2.6](#ref-cover2006elements)). Learning $X$ never raises the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$ on average ([Corollary 1](#cor-conditioning-reduces-entropy)).
 
 > **NOTE:**
 >
-> **Theorem 10 (Mutual information of a variable with itself)** For a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ with finite [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+> **Theorem 10 (Mutual information of a variable with itself)** For a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ with finite [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), the [mutual information](#def-mutual-information) of the variable with itself is its entropy:
 >
-> $${\mathbb{I}\mathopen{}\left(X ; X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{36}$$
+> $${\mathbb{I}\mathopen{}\left(X ; X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{38}$$
 
 > **NOTE:**
 >
-> *Proof*. Given $X=x$, the variable $X$ equals $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$, so $p(x \mid x) = 1$. Hence $-\log p(X \mid x) = -\log 1 = 0$ given $X=x$, and the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of this constant is $0$:
+> *Proof*. A known value of $X$ is certain:
 >
-> $${\mathbb{H}\mathopen{}\left(X \mid X=x\right)\mathclose{}} = 0. \tag{37}$$
+> $$\mathbb{P}(X = x \mid X = x) = 1. \tag{39}$$
+>
+> The [conditional surprisal](entropy.llms.md#def-conditional-surprisal) of a certain value is zero. Its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is the [entropy given one value](entropy.llms.md#def-entropy-given-value):
+>
+> $${\mathbb{H}\mathopen{}\left(X \mid X=x\right)\mathclose{}} = 0. \tag{40}$$
 >
 > The [average of the entropies given each value](entropy.llms.md#thm-conditional-entropy-average) gives
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X \mid X\right)\mathclose{}}
-> &= \sum_{x} p(x) \, {\mathbb{H}\mathopen{}\left(X \mid X=x\right)\mathclose{}} \\
+> &= \sum_{x} \mathbb{P}(X=x) \, {\mathbb{H}\mathopen{}\left(X \mid X=x\right)\mathclose{}} \\
 > &= 0.
 > \end{aligned}
-> \tag{38}$$
+> \tag{41}$$
 >
-> By [Theorem 2](#thm-mutual-information-reduction) with $Y = X$,
+> [Mutual information is a reduction in entropy](#thm-mutual-information-reduction):
 >
 > $$\begin{aligned}
 > {\mathbb{I}\mathopen{}\left(X ; X\right)\mathclose{}}
 > &= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid X\right)\mathclose{}} \\
 > &= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.
 > \end{aligned}
-> \tag{39}$$
+> \tag{42}$$
 
 > **NOTE:**
 >
@@ -740,80 +755,102 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 
 > **NOTE:**
 >
-> **Exercise 3 (Choosing between two splits)** A node holds $20$ points, $10$ red and $10$ green. Two candidate splits each send the points into two branches:
+> **Exercise 3 (Information gain of a split)** A node holds $10$ red items and $10$ green items. Split A sends the items into two branches, as in [Table 1](#tbl-information-gain-split-a).
 >
-> | split | branch | red | green |
-> |-------|--------|-----|-------|
-> | A     | yes    | $4$ | $0$   |
-> |       | no     | $6$ | $10$  |
-> | B     | yes    | $5$ | $10$  |
-> |       | no     | $5$ | $0$   |
+> | Branch | Red | Green |
+> |:-------|----:|------:|
+> | yes    | $4$ |   $0$ |
+> | no     | $6$ |  $10$ |
 >
-> Draw one point from the node, each equally likely, let $Y$ be its color, and let $X$ be the branch it falls into ([Remark 3](#rem-information-gain)). The [information gain](#def-information-gain) of each split is then ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}$. Use base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) throughout.
+> Table 1: The colors in each branch of split A.
 >
-> 1.  Compute ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}$.
->
-> 2.  For each split, compute ${\mathbb{H}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}$ for both branches, and then ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}$.
->
-> 3.  Compute the information gain ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}$ for each split. Which split has the larger gain?
+> Find the [information gain](#def-information-gain) of split A in [bits](entropy.llms.md#def-bit).
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 3*. Draw one item from the node, with every item equally likely. Let $Y$ be its color, and let $X$ be the branch it falls into. Half of the $20$ items are red:
 >
-> 1.  Half the points are red, so
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}
+> &= -\tfrac{1}{2} \log_2 \tfrac{1}{2} - \tfrac{1}{2} \log_2 \tfrac{1}{2} \\
+> &= 1 \text{ bit}.
+> \end{aligned}
+> \tag{43}$$
 >
->     $$\begin{aligned}
->     {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}
->     &= -\tfrac{1}{2} \log_2 \tfrac{1}{2} - \tfrac{1}{2} \log_2 \tfrac{1}{2} \\
->     &= 1 \text{ bit}.
->     \end{aligned}
->     \tag{40}$$
+> The “yes” branch holds one color only, so its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $0$. The “no” branch holds $6$ red and $10$ green items of $16$:
 >
-> 2.  A branch holding one color only has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $0$. For split A, the “no” branch holds $6$ red and $10$ green points of $16$:
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(Y \mid X = \text{no}\right)\mathclose{}}
+> &= -\tfrac{6}{16} \log_2 \tfrac{6}{16} - \tfrac{10}{16} \log_2 \tfrac{10}{16} \\
+> &\approx 0.531 + 0.424 \\
+> &\approx 0.954 \text{ bits}.
+> \end{aligned}
+> \tag{44}$$
 >
->     $$\begin{aligned}
->     {\mathbb{H}\mathopen{}\left(Y \mid X = \text{no}\right)\mathclose{}}
->     &= -\tfrac{6}{16} \log_2 \tfrac{6}{16} - \tfrac{10}{16} \log_2 \tfrac{10}{16} \\
->     &\approx 0.531 + 0.424 \\
->     &\approx 0.954 \text{ bits}.
->     \end{aligned}
->     \tag{41}$$
+> The “yes” branch holds $4$ of the $20$ items, and the “no” branch holds $16$:
 >
->     The “yes” branch holds $4$ of the $20$ points and the “no” branch $16$, so
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}
+> &\approx \tfrac{4}{20} \cdot 0 + \tfrac{16}{20} \cdot 0.954 \\
+> &\approx 0.764 \text{ bits}.
+> \end{aligned}
+> \tag{45}$$
 >
->     $$\begin{aligned}
->     {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}
->     &= \tfrac{4}{20} \cdot 0 + \tfrac{16}{20} \cdot 0.954 \\
->     &\approx 0.764 \text{ bits}.
->     \end{aligned}
->     \tag{42}$$
+> The [information gain](#def-information-gain) is [the mutual information of the color and the branch](#rem-information-gain), which is [a reduction in entropy](#thm-mutual-information-reduction):
 >
->     For split B, the “yes” branch holds $5$ red and $10$ green points of $15$:
+> $$\begin{aligned}
+> {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}
+> &= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \\
+> &\approx 1 - 0.764 \\
+> &= 0.236 \text{ bits}.
+> \end{aligned}
+> \tag{46}$$
+
+> **NOTE:**
 >
->     $$\begin{aligned}
->     {\mathbb{H}\mathopen{}\left(Y \mid X = \text{yes}\right)\mathclose{}}
->     &= -\tfrac{1}{3} \log_2 \tfrac{1}{3} - \tfrac{2}{3} \log_2 \tfrac{2}{3} \\
->     &\approx 0.528 + 0.390 \\
->     &\approx 0.918 \text{ bits}.
->     \end{aligned}
->     \tag{43}$$
+> **Exercise 4 (Choosing between two splits)** Split B sends the $20$ items of [Exercise 3](#exr-information-gain) into two other branches, as in [Table 2](#tbl-information-gain-split-b).
 >
->     The “yes” branch holds $15$ of the $20$ points and the “no” branch $5$, so
+> | Branch | Red | Green |
+> |:-------|----:|------:|
+> | yes    | $5$ |  $10$ |
+> | no     | $5$ |   $0$ |
 >
->     $$\begin{aligned}
->     {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}
->     &= \tfrac{15}{20} \cdot 0.918 + \tfrac{5}{20} \cdot 0 \\
->     &\approx 0.689 \text{ bits}.
->     \end{aligned}
->     \tag{44}$$
+> Table 2: The colors in each branch of split B.
 >
-> 3.  By [Theorem 2](#thm-mutual-information-reduction), the gain is ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}$:
+> Which split has the larger [information gain](#def-information-gain), A or B?
+
+> **NOTE:**
 >
->     - split A: $1 - 0.764 = 0.236$ [bits](entropy.llms.md#def-bit)
->     - split B: $1 - 0.689 = 0.311$ bits
+> *Solution 4*. Let $Y$ be the color of an item drawn from the node, and let $X$ be the branch of split B it falls into. The “no” branch holds one color only, so its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $0$. The “yes” branch holds $5$ red and $10$ green items of $15$:
 >
->     Split B has the larger gain. Both splits isolate a branch of one color, so the gain depends on the other, mixed branch. B’s mixed branch, $5$ red against $10$ green, is more lopsided than A’s $6$ against $10$, so it has less entropy, and it also holds fewer of the points, $15$ against $16$, so its entropy counts for less.
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(Y \mid X = \text{yes}\right)\mathclose{}}
+> &= -\tfrac{1}{3} \log_2 \tfrac{1}{3} - \tfrac{2}{3} \log_2 \tfrac{2}{3} \\
+> &\approx 0.528 + 0.390 \\
+> &\approx 0.918 \text{ bits}.
+> \end{aligned}
+> \tag{47}$$
+>
+> The “yes” branch holds $15$ of the $20$ items, and the “no” branch holds $5$:
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}
+> &\approx \tfrac{15}{20} \cdot 0.918 + \tfrac{5}{20} \cdot 0 \\
+> &\approx 0.689 \text{ bits}.
+> \end{aligned}
+> \tag{48}$$
+>
+> The entropy at the node is still $1$ [bit](entropy.llms.md#def-bit), and the [information gain](#def-information-gain) is again [the mutual information of the color and the branch](#rem-information-gain):
+>
+> $$\begin{aligned}
+> {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}
+> &= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \\
+> &\approx 1 - 0.689 \\
+> &= 0.311 \text{ bits}.
+> \end{aligned}
+> \tag{49}$$
+>
+> Split A gives only $0.236$ bits by [Equation 46](#eq-sol-information-gain-4), so split B has the larger information gain. Each split has one branch of a single color, so the comparison depends on the mixed branches. The mixed branch of split B has less entropy than the mixed branch of split A, and it holds fewer of the items.
 
 # 2 Questions and answers
 
@@ -833,7 +870,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >
 > **Definition 5 (Answer)** For a [question](#def-question) about $X$, write $a(x)$ for the [possible answer](#def-possible-answer) that holds the value $x$. The **answer** to the question is the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
 >
-> $$A \stackrel{\text{def}}{=}a(X). \tag{45}$$
+> $$A \stackrel{\text{def}}{=}a(X). \tag{50}$$
 
 > **NOTE:**
 >
@@ -880,13 +917,17 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >
 > **Theorem 11 (The information in an answer is its entropy)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), and let $A$ be the [answer](#def-answer) to a [question](#def-question) about $X$. If $X$ and $A$ have finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy), then the [mutual information](#def-mutual-information) between $X$ and the answer is the entropy of the answer:
 >
-> $${\mathbb{I}\mathopen{}\left(X ; A\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(A\right)\mathclose{}}. \tag{46}$$
+> $${\mathbb{I}\mathopen{}\left(X ; A\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(A\right)\mathclose{}}. \tag{51}$$
 
 > **NOTE:**
 >
-> *Proof*. Given $X=x$, the answer $A = a(X)$ equals $a(x)$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$, so $\mathbb{P}(A = a(x) \mid X = x) = 1$. Hence the [conditional surprisal](entropy.llms.md#def-conditional-surprisal) of the answer $a(x)$ given $x$ is $-\log 1 = 0$, and its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) given $X=x$ is $0$:
+> *Proof*. Any [answer](#def-answer) is a function $A = a(X)$, so the value of $X$ makes it certain:
 >
-> $${\mathbb{H}\mathopen{}\left(A \mid X=x\right)\mathclose{}} = 0. \tag{47}$$
+> $$\mathbb{P}(A = a(x) \mid X = x) = 1. \tag{52}$$
+>
+> The [conditional surprisal](entropy.llms.md#def-conditional-surprisal) of a certain value is zero. Its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is the [entropy given one value](entropy.llms.md#def-entropy-given-value):
+>
+> $${\mathbb{H}\mathopen{}\left(A \mid X=x\right)\mathclose{}} = 0. \tag{53}$$
 >
 > The [average of the entropies given each value](entropy.llms.md#thm-conditional-entropy-average) gives
 >
@@ -895,16 +936,16 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > &= \sum_{x} p(x) \, {\mathbb{H}\mathopen{}\left(A \mid X=x\right)\mathclose{}} \\
 > &= 0,
 > \end{aligned}
-> \tag{48}$$
+> \tag{54}$$
 >
-> where $p(x) \stackrel{\text{def}}{=}\mathbb{P}(X=x)$. By [Theorem 2](#thm-mutual-information-reduction) with $Y = A$,
+> where $p(x) \stackrel{\text{def}}{=}\mathbb{P}(X=x)$. [Mutual information is a reduction in entropy](#thm-mutual-information-reduction):
 >
 > $$\begin{aligned}
 > {\mathbb{I}\mathopen{}\left(X ; A\right)\mathclose{}}
 > &= {\mathbb{H}\mathopen{}\left(A\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(A \mid X\right)\mathclose{}} \\
 > &= {\mathbb{H}\mathopen{}\left(A\right)\mathclose{}}.
 > \end{aligned}
-> \tag{49}$$
+> \tag{55}$$
 
 > **NOTE:**
 >
@@ -922,7 +963,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >   &\approx 0.094 + 0.022 \\
 >   &\approx 0.116 \text{ bits}.
 >   \end{aligned}
->   \tag{50}$$
+>   \tag{56}$$
 >
 >   By [Theorem 11](#thm-answer-information), the answer carries about $0.116$ bits about $X$.
 >
@@ -932,7 +973,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >
 > **Corollary 2 (An answer carries at most the logarithm of the number of possible answers)** Let $A$ be the [answer](#def-answer) to a [question](#def-question) with [finitely many](https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set) [possible answers](#def-possible-answer), $k$ of them, about a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ with finite [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy). With base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), the [mutual information](#def-mutual-information) between $X$ and the answer is at most $\log_2 k$ [bits](entropy.llms.md#def-bit):
 >
-> $${\mathbb{I}\mathopen{}\left(X ; A\right)\mathclose{}} \le \log_2 k, \tag{51}$$
+> $${\mathbb{I}\mathopen{}\left(X ; A\right)\mathclose{}} \le \log_2 k, \tag{57}$$
 >
 > with equality exactly when the $k$ possible answers are equally likely. For a [polar question](#def-polar-question), $k = 2$, so the answer carries at most $1$ bit about $X$.
 
@@ -945,7 +986,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > &= {\mathbb{H}\mathopen{}\left(A\right)\mathclose{}} \\
 > &\le \log_2 k,
 > \end{aligned}
-> \tag{52}$$
+> \tag{58}$$
 >
 > with equality exactly when $A$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on its $k$ values. A [polar question](#def-polar-question) has $k = 2$ possible answers, and $\log_2 2 = 1$.
 
@@ -968,7 +1009,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 
 > **NOTE:**
 >
-> **Exercise 4 (The best first weighing of twelve coins)**  
+> **Exercise 5 (The best first weighing of twelve coins)**  
 >
 > Eleven of twelve coins weigh the same. The other coin is either heavier or lighter. Let $X$ say which coin it is, and whether it is heavy or light. The $24$ values of $X$ are equally likely.
 >
@@ -978,7 +1019,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 
 > **NOTE:**
 >
-> *Solution 4*.
+> *Solution 5*.
 >
 > With $k$ coins on each side, the left side is heavier for $2k$ of the $24$ values of $X$: a heavy coin among the $k$ on the left, or a light coin among the $k$ on the right. The right side is heavier for another $2k$ values. The two sides are equal for the values that name one of the other $12 - 2k$ coins. The three [possible answers](#def-possible-answer) therefore have the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)
 >
@@ -987,7 +1028,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 > \frac{k}{12},
 > \qquad
 > \frac{12 - 2k}{12}.
-> \tag{53}$$
+> \tag{59}$$
 >
 > [An answer with three possible values carries at most](#cor-question-information-bound) $\log_2 3 \approx 1.585$ [bits](entropy.llms.md#def-bit). It carries that much only if the three are equally likely. The equation $k = 12 - 2k$ gives $k = 4$.
 >
@@ -1024,19 +1065,19 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 
 > **NOTE:**
 >
-> **Exercise 5 (Two weighings of twelve coins)**  
+> **Exercise 6 (Two weighings of twelve coins)**  
 >
-> Take the coins and the balance of [Exercise 4](#exr-first-weighing). The second weighing may depend on the result of the first.
+> Take the coins and the balance of [Exercise 5](#exr-first-weighing). The second weighing may depend on the result of the first.
 >
 > Show that two weighings cannot always identify $X$.
 
 > **NOTE:**
 >
-> *Solution 5*.
+> *Solution 6*.
 >
 > Two weighings give a [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of results. There are at most $3 \cdot 3 = 9$ possible pairs. The pair is therefore the [answer](#def-answer) to a [question](#def-question) about $X$ with at most nine [possible answers](#def-possible-answer). [It carries at most](#cor-question-information-bound)
 >
-> $$\log_2 9 \approx 3.17 \text{ bits}. \tag{54}$$
+> $$\log_2 9 \approx 3.17 \text{ bits}. \tag{60}$$
 >
 > Identifying $X$ takes all of its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), $\log_2 24 \approx 4.58$ [bits](entropy.llms.md#def-bit).
 >

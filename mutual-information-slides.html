@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 14:12:02 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 14:23:56 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> is the uncertainty that is left in one <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> once we know another. The uncertainty that is removed is the <a href="#/def-mutual-information">mutual information</a> of the two variables. It also tells us which questions are worth asking.</p>
 </section><section><section id="sec-mutual-information" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Mutual information</h1>
@@ -382,8 +382,14 @@
 <p>The number settles the parity, and the parity leaves two numbers possible. The two still tell the same amount, <span class="math inline">\(1\)</span> bit, about each other.</p>
 </div>
 </section><section class="slide level2"><div id="thm-mutual-information-reduction" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Mutual information as a reduction in entropy)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a>, the <a href="#/def-mutual-information">mutual information</a> is the reduction in the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of either variable from learning the other:</p>
-<p><span id="eq-mutual-information-reduction"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}. \tag{6}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 2 (Mutual information as a reduction in entropy)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a>, the <a href="#/def-mutual-information">mutual information</a> is the reduction in the entropy of either variable from learning the other:</p>
+<p><span id="eq-mutual-information-reduction"><span class="math display">\[
+\begin{aligned}
+{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}
+&amp;= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \\
+&amp;= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}.
+\end{aligned}
+\tag{6}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Subtract <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> from both sides of the <a href="./entropy.html#thm-entropy-chain-rule">chain rule</a>:</p>
@@ -397,7 +403,10 @@
 &amp;= {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}.
 \end{aligned}
 \tag{8}\]</span></span></p>
-<p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule</a> also gives <span class="math inline">\({\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}\)</span>, so exchanging <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> in the aligned display above gives <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}\)</span>.</p>
+<p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule</a> in the other order gives</p>
+<p><span id="eq-mutual-information-reduction-4"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{9}\]</span></span></p>
+<p>The same substitution then gives</p>
+<p><span id="eq-mutual-information-reduction-5"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}. \tag{10}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-mutual-information-reduction-two-tosses" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Two reductions of the same size)</strong></span> &nbsp;</p>
@@ -408,7 +417,7 @@
 {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y\mid X\right)\mathclose{}} &amp;\approx 0.811 - 0.5, \\
 {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}} &amp;\approx 1 - 0.689.
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p>Each difference is <span class="math inline">\(0.311\)</span> bits.</p>
 </div>
 </section><section class="slide level2"><div id="exr-hair-eye-information" class="theorem exercise">
@@ -459,7 +468,7 @@
 &amp;= 0.178 \text{ bits}.
 &amp;&amp; \;\text{(subtract)}
 \end{alignedat}
-\tag{10}\]</span></span></p>
+\tag{12}\]</span></span></p>
 <p>The mutual information is also <a href="#/thm-mutual-information-reduction">the entropy that learning <span class="math inline">\(X\)</span> removes from <span class="math inline">\(Y\)</span></a>. Learning the hair color removes about 10% of the entropy of the eye color. <a href="#/fig-hair-eye" class="quarto-xref">Figure&nbsp;1</a> shows why the percentage is small. Every eye color stays possible for every hair color, although blue is far more common beside blond hair than beside black hair.</p>
 <div class="cell">
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>eye_percent <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">t</span>(hair_eye <span class="sc">/</span> <span class="fu">rowSums</span>(hair_eye))</span>
@@ -489,7 +498,7 @@
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hair-eye-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The percentage of students with each eye color, for each hair color.
 </figcaption><div aria-describedby="fig-hair-eye-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="mutual-information_files/figure-html/fig-hair-eye-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The percentage of students with each eye color, for each hair color."><img data-src="mutual-information_files/figure-html/fig-hair-eye-1.png" alt="Four stacked horizontal bars, one for each hair color, split by eye color. Brown eyes fill about 63 percent of the bar for black hair and 6 percent of the bar for blond hair. Blue eyes fill about 19 percent of the bar for black hair and 74 percent of the bar for blond hair. Hazel and green eyes appear in every bar." width="672"></a>
+<a href="mutual-information_files/figure-revealjs/fig-hair-eye-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The percentage of students with each eye color, for each hair color."><img data-src="mutual-information_files/figure-revealjs/fig-hair-eye-1.png" alt="Four stacked horizontal bars, one for each hair color, split by eye color. Brown eyes fill about 63 percent of the bar for black hair and 6 percent of the bar for blond hair. Blue eyes fill about 19 percent of the bar for black hair and 74 percent of the bar for blond hair. Hazel and green eyes appear in every bar." width="672"></a>
 </div>
 </figure>
 </div>
@@ -497,8 +506,8 @@ Figure&nbsp;1: The percentage of students with each eye color, for each hair col
 </div>
 </div>
 </section><section class="slide level2"><div id="thm-mutual-information-joint-minus-conditionals" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (Mutual information from the conditional entropies)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a>,</p>
-<p><span id="eq-mutual-information-joint-minus-conditionals"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}. \tag{11}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 3 (Mutual information from the conditional entropies)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a>, the <a href="#/def-mutual-information">mutual information</a> is the <a href="./entropy.html#def-joint-entropy">joint entropy</a> minus the two <a href="./entropy.html#def-conditional-entropy">conditional entropies</a>:</p>
+<p><span id="eq-mutual-information-joint-minus-conditionals"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}. \tag{13}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By the formula for <a href="./entropy.html#cor-conditional-entropy-difference">conditional entropy as a difference of entropies</a> and the <a href="./entropy.html#thm-entropy-chain-rule">chain rule</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of each variable is the <a href="./entropy.html#def-joint-entropy">joint entropy</a> minus a <a href="./entropy.html#def-conditional-entropy">conditional entropy</a>:</p>
@@ -507,7 +516,7 @@ Figure&nbsp;1: The percentage of students with each eye color, for each hair col
 {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} &amp;= {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \\
 {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} &amp;= {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}.
 \end{aligned}
-\tag{12}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>Substituting both into <a href="#/def-mutual-information" class="quarto-xref">Definition&nbsp;1</a> gives</p>
 <p><span id="eq-mutual-information-joint-minus-conditionals-3"><span class="math display">\[
 \begin{aligned}
@@ -516,7 +525,7 @@ Figure&nbsp;1: The percentage of students with each eye color, for each hair col
 &amp;= \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{} + \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}\right]\mathclose{} - {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} \\
 &amp;= {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} - \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}.
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{15}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-mutual-information-joint-minus-conditionals-two-tosses" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Removing the unshared parts of two tosses)</strong></span> &nbsp;</p>
@@ -528,17 +537,17 @@ Figure&nbsp;1: The percentage of students with each eye color, for each hair col
 &amp;\approx 1.5 - \mathopen{}\left[0.689 + 0.5\right]\mathclose{} \\
 &amp;= 0.311 \text{ bits}.
 \end{aligned}
-\tag{14}\]</span></span></p>
+\tag{16}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-entropy-sum-decomposition" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Decomposition of the sum of entropies)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a>, the sum of the entropies is the sum of the two <a href="./entropy.html#def-conditional-entropy">conditional entropies</a> plus twice the <a href="#/def-mutual-information">mutual information</a>:</p>
-<p><span id="eq-entropy-sum-decomposition"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + 2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{15}\]</span></span></p>
+<p><span id="eq-entropy-sum-decomposition"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + 2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{17}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Rearranging <a href="#/thm-mutual-information-joint-minus-conditionals" class="quarto-xref">Theorem&nbsp;3</a> gives</p>
-<p><span id="eq-entropy-sum-decomposition-2"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{16}\]</span></span></p>
+<p><span id="eq-entropy-sum-decomposition-2"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{18}\]</span></span></p>
 <p>Rearranging <a href="#/def-mutual-information" class="quarto-xref">Definition&nbsp;1</a> gives</p>
-<p><span id="eq-entropy-sum-decomposition-3"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}}. \tag{17}\]</span></span></p>
+<p><span id="eq-entropy-sum-decomposition-3"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X, Y\right)\mathclose{}}. \tag{19}\]</span></span></p>
 <p>Substituting the first display into the second gives</p>
 <p><span id="eq-entropy-sum-decomposition-4"><span class="math display">\[
 \begin{aligned}
@@ -546,33 +555,33 @@ Figure&nbsp;1: The percentage of students with each eye color, for each hair col
 &amp;= {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + \mathopen{}\left[{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{} \\
 &amp;= {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} + 2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}.
 \end{aligned}
-\tag{18}\]</span></span></p>
+\tag{20}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-entropy-sum-decomposition-two-tosses" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (The shared part of two tosses counts twice)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is one sum -->
-<p>For the coin tosses of <a href="#/exm-mutual-information-two-tosses" class="quarto-xref">Example&nbsp;1</a>, the two <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> add to <span class="math inline">\(1 + 0.811 = 1.811\)</span> <a href="./entropy.html#def-bit">bits</a>, up to rounding. The right side of <a href="#/eq-entropy-sum-decomposition" class="quarto-xref">Equation&nbsp;15</a> gives the same number:</p>
+<p>For the coin tosses of <a href="#/exm-mutual-information-two-tosses" class="quarto-xref">Example&nbsp;1</a>, the two <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> add to <span class="math inline">\(1 + 0.811 = 1.811\)</span> <a href="./entropy.html#def-bit">bits</a>, up to rounding. The right side of <a href="#/eq-entropy-sum-decomposition" class="quarto-xref">Equation&nbsp;17</a> gives the same number:</p>
 <p><span id="eq-exm-entropy-sum-decomposition-two-tosses"><span class="math display">\[
 \begin{aligned}
 &amp;{\mathbb{H}\mathopen{}\left(X\mid Y\right)\mathclose{}} + 2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y\mid X\right)\mathclose{}} \\
 &amp;\quad \approx 0.689 + 2 (0.311) + 0.5 \\
 &amp;\quad = 1.811 \text{ bits}.
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <p>The sum is larger than the <a href="./entropy.html#def-joint-entropy">joint entropy</a>, <span class="math inline">\(1.5\)</span> bits, because it counts the shared <span class="math inline">\(0.311\)</span> bits once for each toss.</p>
 </div>
 </section><section class="slide level2"><div id="thm-twice-mutual-information" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Twice the mutual information)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a>,</p>
-<p><span id="eq-twice-mutual-information"><span class="math display">\[2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}\right]\mathclose{} + \mathopen{}\left[{\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}. \tag{20}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 5 (Twice the mutual information)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a>, twice the <a href="#/def-mutual-information">mutual information</a> is the sum of the two reductions in entropy from learning the other variable:</p>
+<p><span id="eq-twice-mutual-information"><span class="math display">\[2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = \mathopen{}\left[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}}\right]\mathclose{} + \mathopen{}\left[{\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\right]\mathclose{}. \tag{22}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-mutual-information-reduction" class="quarto-xref">Theorem&nbsp;2</a>,</p>
+<p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-mutual-information-reduction">Mutual information is the reduction in the entropy of either variable</a>:</p>
 <p><span id="eq-twice-mutual-information-2"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid Y\right)\mathclose{}} &amp;= {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \\
 {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} &amp;= {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}.
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{23}\]</span></span></p>
 <p>Adding the two displays gives</p>
 <p><span id="eq-twice-mutual-information-3"><span class="math display">\[
 \begin{aligned}
@@ -580,7 +589,7 @@ Figure&nbsp;1: The percentage of students with each eye color, for each hair col
 &amp;= {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \\
 &amp;= 2 \, {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}.
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{24}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-mutual-information-identities-noisy-copy" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Mutual information identities with a noisy copy)</strong></span> &nbsp;</p>
@@ -655,7 +664,7 @@ Figure&nbsp;1: The percentage of students with each eye color, for each hair col
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mutual-information-bars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The entropies of a fair coin <span class="math inline">\(X\)</span> and its noisy copy <span class="math inline">\(Y\)</span>, in bits, as bars. The bottom row splits the joint entropy into the two conditional entropies and the mutual information. Adapted from the bar diagram of <span class="citation" data-cites="mackay2003information">(<a href="#/references" role="doc-biblioref" onclick="">MacKay 2003, fig. 8.1</a>)</span>.
 </figcaption><div aria-describedby="fig-mutual-information-bars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="mutual-information_files/figure-html/fig-mutual-information-bars-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The entropies of a fair coin X and its noisy copy Y, in bits, as bars. The bottom row splits the joint entropy into the two conditional entropies and the mutual information. Adapted from the bar diagram of [@mackay2003information, Figure 8.1]."><img data-src="mutual-information_files/figure-html/fig-mutual-information-bars-1.svg" alt="Four rows of horizontal bars on a common axis in bits. The top bar, the joint entropy of X and Y, runs from 0 to about 1.72. The second, the entropy of X, runs from 0 to 1. The third, the entropy of Y, runs from about 0.72 to 1.72. The bottom row splits the top bar into three pieces: the conditional entropy of X given Y from 0 to about 0.72, the mutual information from about 0.72 to 1, and the conditional entropy of Y given X from 1 to about 1.72." width="672"></a>
+<a href="mutual-information_files/figure-revealjs/fig-mutual-information-bars-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The entropies of a fair coin X and its noisy copy Y, in bits, as bars. The bottom row splits the joint entropy into the two conditional entropies and the mutual information. Adapted from the bar diagram of [@mackay2003information, Figure 8.1]."><img data-src="mutual-information_files/figure-revealjs/fig-mutual-information-bars-1.svg" alt="Four rows of horizontal bars on a common axis in bits. The top bar, the joint entropy of X and Y, runs from 0 to about 1.72. The second, the entropy of X, runs from 0 to 1. The third, the entropy of Y, runs from about 0.72 to 1.72. The bottom row splits the top bar into three pieces: the conditional entropy of X given Y from 0 to about 0.72, the mutual information from about 0.72 to 1, and the conditional entropy of Y given X from 1 to about 1.72." width="672"></a>
 </div>
 </figure>
 </div>
@@ -665,7 +674,7 @@ Figure&nbsp;2: The entropies of a fair coin <span class="math inline">\(X\)</spa
 </div>
 </section><section class="slide level2"><div id="thm-mutual-information-kl" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Mutual information as a divergence)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf">joint probability mass function</a> <span class="math inline">\(p(x, y)\)</span> and <a href="https://morrison-lab.github.io/pds/random-variables.html#def-marginal">marginal</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> <span class="math inline">\(p(x)\)</span> and <span class="math inline">\(p(y)\)</span>. If their <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> are finite, then their <a href="#/def-mutual-information">mutual information</a> is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of the product of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-marginal">marginals</a> from the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution">joint distribution</a>:</p>
-<p><span id="eq-thm-mutual-information-kl"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = \sum_{x, y} p(x, y) \log \frac{p(x, y)}{p(x) \, p(y)}, \tag{23}\]</span></span></p>
+<p><span id="eq-thm-mutual-information-kl"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = \sum_{x, y} p(x, y) \log \frac{p(x, y)}{p(x) \, p(y)}, \tag{25}\]</span></span></p>
 <p>where the sum runs over the pairs with <span class="math inline">\(p(x, y) &gt; 0\)</span>.</p>
 </div>
 <div class="proof">
@@ -679,13 +688,13 @@ Figure&nbsp;2: The entropies of a fair coin <span class="math inline">\(X\)</spa
 &amp;= {\mathbb{E}\mathopen{}\left[\log \frac{p(X, Y)}{p(X) \, p(Y)}\right]\mathclose{}} \\
 &amp;= \sum_{x, y} p(x, y) \log \frac{p(x, y)}{p(x) \, p(y)}.
 \end{aligned}
-\tag{24}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>The last line is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">definition of expectation</a> over the pairs with <span class="math inline">\(p(x, y) &gt; 0\)</span>. It is the divergence of <span class="math inline">\(p(x) \, p(y)\)</span> from <span class="math inline">\(p(x, y)\)</span> by the <a href="https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-discrete">discrete formula</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-mutual-information-noisy-copy" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Mutual information of a noisy copy)</strong></span> &nbsp;</p>
 <!-- no-figure: the example reports a handful of numbers, with nothing to plot -->
-<p>Let <span class="math inline">\(X\)</span> be a fair coin toss, coded <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>. Let <span class="math inline">\(Y\)</span> equal <span class="math inline">\(X\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.8\)</span> and the other value with probability <span class="math inline">\(0.2\)</span>. The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution">joint distribution</a> gives probability <span class="math inline">\(0.4\)</span> to <span class="math inline">\((0, 0)\)</span> and <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\(0.1\)</span> to <span class="math inline">\((0, 1)\)</span> and <span class="math inline">\((1, 0)\)</span>. The chunk computes the <a href="#/def-mutual-information">mutual information</a> in <a href="./entropy.html#def-bit">bits</a> from the divergence formula in <a href="#/thm-mutual-information-kl" class="quarto-xref">Theorem&nbsp;6</a>.</p>
+<p>Let <span class="math inline">\(X\)</span> be a fair coin toss, coded <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>. Let <span class="math inline">\(Y\)</span> equal <span class="math inline">\(X\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.8\)</span> and the other value with probability <span class="math inline">\(0.2\)</span>. The <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution">joint distribution</a> gives probability <span class="math inline">\(0.4\)</span> to <span class="math inline">\((0, 0)\)</span> and <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\(0.1\)</span> to <span class="math inline">\((0, 1)\)</span> and <span class="math inline">\((1, 0)\)</span>. The chunk computes the <a href="#/def-mutual-information">mutual information</a> in <a href="./entropy.html#def-bit">bits</a> from the divergence formula in <a href="#/thm-mutual-information-kl" class="quarto-xref">Theorem&nbsp;6</a>.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>joint <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
 <span id="cb6-2"><a aria-label="2"></a>  <span class="at">data =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.4</span>),</span>
@@ -705,9 +714,9 @@ Figure&nbsp;2: The entropies of a fair coin <span class="math inline">\(X\)</spa
 </div>
 </section><section class="slide level2"><div id="thm-kl-divergence-nonnegative" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (The divergence is nonnegative)</strong></span> Let <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> on the values <span class="math inline">\(x_1, x_2, \ldots\)</span>, with <span class="math inline">\(q(x)\)</span> positive wherever <span class="math inline">\(p(x)\)</span> is positive, and suppose that</p>
-<p><span id="eq-thm-kl-divergence-nonnegative"><span class="math display">\[\sum_x p(x) \, \mathopen{}\left|\log_2 \mathopen{}\left(p(x) / q(x)\right)\mathclose{}\right|\mathclose{} &lt; \infty. \tag{25}\]</span></span></p>
+<p><span id="eq-thm-kl-divergence-nonnegative"><span class="math display">\[\sum_x p(x) \, \mathopen{}\left|\log_2 \mathopen{}\left(p(x) / q(x)\right)\mathclose{}\right|\mathclose{} &lt; \infty. \tag{27}\]</span></span></p>
 <p>Then the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>, with base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>, satisfies</p>
-<p><span id="eq-thm-kl-divergence-nonnegative-2"><span class="math display">\[{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0, \tag{26}\]</span></span></p>
+<p><span id="eq-thm-kl-divergence-nonnegative-2"><span class="math display">\[{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0, \tag{28}\]</span></span></p>
 <p>with <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0\)</span> exactly when <span class="math inline">\(q = p\)</span>.</p>
 <!-- local-definition-ok: extends pds's Gibbs' inequality from finitely many values to infinitely many, when the sum in the statement is finite -->
 </div>
@@ -715,13 +724,13 @@ Figure&nbsp;2: The entropies of a fair coin <span class="math inline">\(X\)</spa
 <p><span class="proof-title"><em>Proof</em>. </span>Every <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> here runs over the values <span class="math inline">\(x\)</span> with <span class="math inline">\(p(x) &gt; 0\)</span>. For every <span class="math inline">\(t &gt; 0\)</span>, <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent">the logarithm lies below its tangent line</a>: <span class="math inline">\(\ln t \le t - 1\)</span>, with equality exactly when <span class="math inline">\(t = 1\)</span>. Apply <span class="math inline">\(\ln t \le t - 1\)</span> with <span class="math inline">\(t = q(x) / p(x)\)</span>, and multiply by <span class="math inline">\(p(x) &gt; 0\)</span>, as in the proof of <a href="https://morrison-lab.github.io/pds/entropy.html#thm-kl-divergence-nonnegative">Gibbs’ inequality</a> for <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set">finitely many</a> values:</p>
 <p><span id="eq-thm-kl-divergence-nonnegative-3"><span class="math display">\[
 p(x) \ln \frac{q(x)}{p(x)} \le q(x) - p(x),
-\tag{27}\]</span></span></p>
+\tag{29}\]</span></span></p>
 <p>with equality exactly when <span class="math inline">\(q(x) = p(x)\)</span>. Both sides are summable over <span class="math inline">\(x\)</span>. The left side does by the assumption in the statement, and the right side does because <span class="math inline">\(\sum_x p(x) = 1\)</span> and <span class="math inline">\(\sum_x q(x) \le 1\)</span>. So the relation holds for the totals over <span class="math inline">\(x\)</span>:</p>
 <p><span id="eq-thm-kl-divergence-nonnegative-4"><span class="math display">\[
 \sum_x p(x) \ln \frac{q(x)}{p(x)}
 \le \sum_x q(x) - 1
 \le 0.
-\tag{28}\]</span></span></p>
+\tag{30}\]</span></span></p>
 <p>The left side is <span class="math inline">\(-\ln 2 \cdot {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\)</span>, because the divergence uses base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>, so <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0\)</span>.</p>
 <p>If <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} = 0\)</span>, both relations hold with equality. The first forces <span class="math inline">\(q(x) = p(x)\)</span> at every <span class="math inline">\(x\)</span> with <span class="math inline">\(p(x) &gt; 0\)</span>. The second then gives <span class="math inline">\(\sum_x q(x) = 1\)</span>, so <span class="math inline">\(q\)</span> has no mass where <span class="math inline">\(p\)</span> has none, and <span class="math inline">\(q = p\)</span>. Conversely, <span class="math inline">\(q = p\)</span> gives <span class="math inline">\(\log_2 (p(x)/q(x)) = 0\)</span> for every <span class="math inline">\(x\)</span>.</p>
 </div>
@@ -745,7 +754,7 @@ p(x) \ln \frac{q(x)}{p(x)} \le q(x) - p(x),
 </div>
 </section><section class="slide level2"><div id="thm-entropy-at-most-log-values" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 8 (Entropy is at most the logarithm of the number of values)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> with exactly <span class="math inline">\(k\)</span> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">values</a> of positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, for a <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-positive-integer">positive integer</a> <span class="math inline">\(k\)</span>. With base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of <span class="math inline">\(X\)</span> is at most <span class="math inline">\(\log_2 k\)</span>:</p>
-<p><span id="eq-thm-entropy-at-most-log-values"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le \log_2 k, \tag{29}\]</span></span></p>
+<p><span id="eq-thm-entropy-at-most-log-values"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le \log_2 k, \tag{31}\]</span></span></p>
 <p>with equality exactly when <span class="math inline">\(X\)</span> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a> on those <span class="math inline">\(k\)</span> values.</p>
 </div>
 <div class="proof">
@@ -756,7 +765,7 @@ p(x) \ln \frac{q(x)}{p(x)} \le q(x) - p(x),
 &amp;= -\log_2 \tfrac{1}{k} \\
 &amp;= \log_2 k.
 \end{aligned}
-\tag{30}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of <span class="math inline">\(q\)</span> from <span class="math inline">\(p\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of the surprisal measured by <span class="math inline">\(q\)</span> minus the surprisal measured by <span class="math inline">\(p\)</span>:</p>
 <p><span id="eq-thm-entropy-at-most-log-values-3"><span class="math display">\[
 \begin{aligned}
@@ -766,7 +775,7 @@ p(x) \ln \frac{q(x)}{p(x)} \le q(x) - p(x),
 &amp;= \log_2 k - {\mathbb{E}\mathopen{}\left[{\mathbb{s}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} \\
 &amp;= \log_2 k - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.
 \end{aligned}
-\tag{31}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p>The sum in <a href="#/thm-kl-divergence-nonnegative" class="quarto-xref">Theorem&nbsp;7</a> has <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set">finitely many</a> terms, so it is finite, and <a href="#/thm-kl-divergence-nonnegative" class="quarto-xref">Theorem&nbsp;7</a> then gives <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} \ge 0\)</span>, with equality exactly when <span class="math inline">\(q = p\)</span>. Hence <span class="math inline">\(\log_2 k - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \ge 0\)</span>, with equality exactly when <span class="math inline">\(p\)</span> is uniform on its <span class="math inline">\(k\)</span> values.</p>
 </div>
 </section><section class="slide level2"><div id="exm-entropy-at-most-log-values" class="theorem example">
@@ -784,13 +793,13 @@ p(x) \ln \frac{q(x)}{p(x)} \le q(x) - p(x),
 &amp;\approx 0.500 + 0.311 \\
 &amp;\approx 0.811 \text{ bits}.
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{34}\]</span></span></p>
 </li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="thm-mutual-information-nonnegative" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 9 (Mutual information is nonnegative)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a>,</p>
-<p><span id="eq-mutual-information-nonnegative"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \ge 0. \tag{33}\]</span></span></p>
+<p><span id="eq-mutual-information-nonnegative"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \ge 0. \tag{35}\]</span></span></p>
 <p>Equality holds exactly when <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>.</p>
 </div>
 <div class="proof">
@@ -824,12 +833,12 @@ p(x) \ln \frac{q(x)}{p(x)} \le q(x) - p(x),
 </div>
 </section><section class="slide level2"><div id="cor-conditioning-reduces-entropy" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Conditioning reduces entropy)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a>,</p>
-<p><span id="eq-cor-conditioning-reduces-entropy"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{34}\]</span></span></p>
+<p><span id="eq-cor-conditioning-reduces-entropy"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}. \tag{36}\]</span></span></p>
 <p>Equality holds exactly when <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-mutual-information-reduction" class="quarto-xref">Theorem&nbsp;2</a>,</p>
-<p><span id="eq-cor-conditioning-reduces-entropy-2"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}. \tag{35}\]</span></span></p>
+<p><span id="eq-cor-conditioning-reduces-entropy-2"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}. \tag{37}\]</span></span></p>
 <p>By <a href="#/thm-mutual-information-nonnegative" class="quarto-xref">Theorem&nbsp;9</a>, the right side is nonnegative, and it is <span class="math inline">\(0\)</span> exactly when <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-conditioning-reduces-entropy" class="theorem example">
@@ -904,7 +913,7 @@ p(x) \ln \frac{q(x)}{p(x)} \le q(x) - p(x),
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-titanic-class-entropy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: The entropy of survival within each class. The dashed line is the entropy with the class unknown, and the dotted line is the conditional entropy given the class.
 </figcaption><div aria-describedby="fig-titanic-class-entropy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="mutual-information_files/figure-html/fig-titanic-class-entropy-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The entropy of survival within each class. The dashed line is the entropy with the class unknown, and the dotted line is the conditional entropy given the class."><img data-src="mutual-information_files/figure-html/fig-titanic-class-entropy-1.png" alt="Four bars. First class at about 0.95 bits and second class at about 0.98 bits rise above the dashed line at about 0.91 bits. Third class at about 0.81 bits and the crew at about 0.79 bits stay below the dashed line and below the dotted line at about 0.85 bits." width="576"></a>
+<a href="mutual-information_files/figure-revealjs/fig-titanic-class-entropy-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The entropy of survival within each class. The dashed line is the entropy with the class unknown, and the dotted line is the conditional entropy given the class."><img data-src="mutual-information_files/figure-revealjs/fig-titanic-class-entropy-1.png" alt="Four bars. First class at about 0.95 bits and second class at about 0.98 bits rise above the dashed line at about 0.91 bits. Third class at about 0.81 bits and the crew at about 0.79 bits stay below the dashed line and below the dotted line at about 0.85 bits." width="576"></a>
 </div>
 </figure>
 </div>
@@ -913,31 +922,33 @@ Figure&nbsp;3: The entropy of survival within each class. The dashed line is the
 <p><a href="#/cor-conditioning-reduces-entropy">Learning <span class="math inline">\(X\)</span> still cannot raise the entropy of <span class="math inline">\(Y\)</span> on average</a>. That result is about the <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\)</span>, <!-- check-bare-mid: allow: the macros have no conditional entropy --> which is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> of the four bars. Each bar has the fraction of people in its passenger class as its <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight">weight</a>. The average is 0.848 <a href="./entropy.html#def-bit">bits</a>, below <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} \approx 0.908\)</span> bits.</p>
 </div>
 </section><section class="slide level2"><div id="rem-mutual-information-kl" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Mutual information as a divergence). </span><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 2.3</a>)</span> define <a href="#/def-mutual-information">mutual information</a> as the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of the product of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-marginal">marginals</a> of <span class="math inline">\((X, Y)\)</span> from their <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution">joint distribution</a>. <a href="#/thm-mutual-information-kl" class="quarto-xref">Theorem&nbsp;6</a> proves that this divergence equals <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\)</span> <span class="citation" data-cites="cover2006elements">(<a href="#/references" role="doc-biblioref" onclick="">Cover and Thomas 2006, sec. 2.4</a>)</span>, and <a href="#/thm-mutual-information-nonnegative" class="quarto-xref">Theorem&nbsp;9</a> proves that <span class="math inline">\({\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \ge 0\)</span> <span class="citation" data-cites="cover2006elements">(<a href="#/references" role="doc-biblioref" onclick="">Cover and Thomas 2006, sec. 2.6</a>)</span>. Learning <span class="math inline">\(X\)</span> never raises the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of <span class="math inline">\(Y\)</span> on average (<a href="#/cor-conditioning-reduces-entropy" class="quarto-xref">Corollary&nbsp;1</a>).</p>
+<p><span class="proof-title"><em>Remark 2</em> (Mutual information as a divergence). </span><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 2.3</a>)</span> define <a href="#/def-mutual-information">mutual information</a> as the <a href="https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of the product of the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal">marginals</a> of <span class="math inline">\((X, Y)\)</span> from their <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution">joint distribution</a>. <a href="#/thm-mutual-information-kl" class="quarto-xref">Theorem&nbsp;6</a> proves that mutual information defined this way equals <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\)</span> <span class="citation" data-cites="cover2006elements">(<a href="#/references" role="doc-biblioref" onclick="">Cover and Thomas 2006, sec. 2.4</a>)</span>, and <a href="#/thm-mutual-information-nonnegative" class="quarto-xref">Theorem&nbsp;9</a> proves that <span class="math inline">\({\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} \ge 0\)</span> <span class="citation" data-cites="cover2006elements">(<a href="#/references" role="doc-biblioref" onclick="">Cover and Thomas 2006, sec. 2.6</a>)</span>. Learning <span class="math inline">\(X\)</span> never raises the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of <span class="math inline">\(Y\)</span> on average (<a href="#/cor-conditioning-reduces-entropy" class="quarto-xref">Corollary&nbsp;1</a>).</p>
 </div>
 </section><section class="slide level2"><div id="thm-mutual-information-self" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 10 (Mutual information of a variable with itself)</strong></span> For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>,</p>
-<p><span id="eq-thm-mutual-information-self"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{36}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 10 (Mutual information of a variable with itself)</strong></span> For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, the <a href="#/def-mutual-information">mutual information</a> of the variable with itself is its entropy:</p>
+<p><span id="eq-thm-mutual-information-self"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; X\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{38}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Given <span class="math inline">\(X=x\)</span>, the variable <span class="math inline">\(X\)</span> equals <span class="math inline">\(x\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span>, so <span class="math inline">\(p(x \mid x) = 1\)</span>. Hence <span class="math inline">\(-\log p(X \mid x) = -\log 1 = 0\)</span> given <span class="math inline">\(X=x\)</span>, and the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of this constant is <span class="math inline">\(0\)</span>:</p>
-<p><span id="eq-thm-mutual-information-self-2"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X \mid X=x\right)\mathclose{}} = 0. \tag{37}\]</span></span></p>
+<p><span class="proof-title"><em>Proof</em>. </span>A known value of <span class="math inline">\(X\)</span> is certain:</p>
+<p><span id="eq-thm-mutual-information-self-5"><span class="math display">\[\mathbb{P}(X = x \mid X = x) = 1. \tag{39}\]</span></span></p>
+<p>The <a href="./entropy.html#def-conditional-surprisal">conditional surprisal</a> of a certain value is zero. Its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> is the <a href="./entropy.html#def-entropy-given-value">entropy given one value</a>:</p>
+<p><span id="eq-thm-mutual-information-self-2"><span class="math display">\[{\mathbb{H}\mathopen{}\left(X \mid X=x\right)\mathclose{}} = 0. \tag{40}\]</span></span></p>
 <p>The <a href="./entropy.html#thm-conditional-entropy-average">average of the entropies given each value</a> gives</p>
 <p><span id="eq-thm-mutual-information-self-3"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(X \mid X\right)\mathclose{}}
-&amp;= \sum_{x} p(x) \, {\mathbb{H}\mathopen{}\left(X \mid X=x\right)\mathclose{}} \\
+&amp;= \sum_{x} \mathbb{P}(X=x) \, {\mathbb{H}\mathopen{}\left(X \mid X=x\right)\mathclose{}} \\
 &amp;= 0.
 \end{aligned}
-\tag{38}\]</span></span></p>
-<p>By <a href="#/thm-mutual-information-reduction" class="quarto-xref">Theorem&nbsp;2</a> with <span class="math inline">\(Y = X\)</span>,</p>
+\tag{41}\]</span></span></p>
+<p><a href="#/thm-mutual-information-reduction">Mutual information is a reduction in entropy</a>:</p>
 <p><span id="eq-thm-mutual-information-self-4"><span class="math display">\[
 \begin{aligned}
 {\mathbb{I}\mathopen{}\left(X ; X\right)\mathclose{}}
 &amp;= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid X\right)\mathclose{}} \\
 &amp;= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}.
 \end{aligned}
-\tag{39}\]</span></span></p>
+\tag{42}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-mutual-information-self" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (A fair coin is fully informative about itself)</strong></span> &nbsp;</p>
@@ -950,64 +961,46 @@ Figure&nbsp;3: The entropy of survival within each class. The dashed line is the
 </section><section class="slide level2"><div id="rem-information-gain" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Information gain is mutual information). </span>Draw one point from the node of <a href="#/def-information-gain" class="quarto-xref">Definition&nbsp;2</a>, and let <span class="math inline">\(Y\)</span> be its class and <span class="math inline">\(X\)</span> the branch it falls into. Then the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> at the node is <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}\)</span>, the weighted entropy left in the branches is <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\)</span>, and the <a href="#/def-information-gain">information gain</a> is the <a href="#/def-mutual-information">mutual information</a> <span class="math inline">\({\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}\)</span>.</p>
 </div>
-</section><section class="slide level2 scrollable"><div id="exr-information-gain" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Choosing between two splits)</strong></span> A node holds <span class="math inline">\(20\)</span> points, <span class="math inline">\(10\)</span> red and <span class="math inline">\(10\)</span> green. Two candidate splits each send the points into two branches:</p>
+</section><section class="slide level2"><div id="exr-information-gain" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Information gain of a split)</strong></span> A node holds <span class="math inline">\(10\)</span> red items and <span class="math inline">\(10\)</span> green items. Split A sends the items into two branches, as in <a href="#/tbl-information-gain-split-a" class="quarto-xref">Table&nbsp;1</a>.</p>
+<div id="tbl-information-gain-split-a" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-information-gain-split-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The colors in each branch of split A.
+</figcaption><div aria-describedby="tbl-information-gain-split-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">
-<th>split</th>
-<th>branch</th>
-<th>red</th>
-<th>green</th>
+<th style="text-align: left;">Branch</th>
+<th style="text-align: right;">Red</th>
+<th style="text-align: right;">Green</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>A</td>
-<td>yes</td>
-<td><span class="math inline">\(4\)</span></td>
-<td><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
 </tr>
 <tr class="even">
-<td></td>
-<td>no</td>
-<td><span class="math inline">\(6\)</span></td>
-<td><span class="math inline">\(10\)</span></td>
-</tr>
-<tr class="odd">
-<td>B</td>
-<td>yes</td>
-<td><span class="math inline">\(5\)</span></td>
-<td><span class="math inline">\(10\)</span></td>
-</tr>
-<tr class="even">
-<td></td>
-<td>no</td>
-<td><span class="math inline">\(5\)</span></td>
-<td><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;">no</td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>Draw one point from the node, each equally likely, let <span class="math inline">\(Y\)</span> be its color, and let <span class="math inline">\(X\)</span> be the branch it falls into (<a href="#/rem-information-gain" class="quarto-xref">Remark&nbsp;3</a>). The <a href="#/def-information-gain">information gain</a> of each split is then <span class="math inline">\({\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}\)</span>. Use base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> throughout.</p>
-<ol type="1">
-<li><p>Compute <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}\)</span>.</p></li>
-<li><p>For each split, compute <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y \mid X = x\right)\mathclose{}}\)</span> for both branches, and then <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\)</span>.</p></li>
-<li><p>Compute the information gain <span class="math inline">\({\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}\)</span> for each split. Which split has the larger gain?</p></li>
-</ol>
 </div>
-</section><section class="slide level2 scrollable"><div id="sol-information-gain" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span></p>
-<ol type="1">
-<li>
-<p>Half the points are red, so</p>
+</figure>
+</div>
+<p>Find the <a href="#/def-information-gain">information gain</a> of split A in <a href="./entropy.html#def-bit">bits</a>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-information-gain" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>Draw one item from the node, with every item equally likely. Let <span class="math inline">\(Y\)</span> be its color, and let <span class="math inline">\(X\)</span> be the branch it falls into. Half of the <span class="math inline">\(20\)</span> items are red:</p>
 <p><span id="eq-sol-information-gain"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}
 &amp;= -\tfrac{1}{2} \log_2 \tfrac{1}{2} - \tfrac{1}{2} \log_2 \tfrac{1}{2} \\
 &amp;= 1 \text{ bit}.
 \end{aligned}
-\tag{40}\]</span></span></p>
-</li>
-<li>
-<p>A branch holding one color only has <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> <span class="math inline">\(0\)</span>. For split A, the “no” branch holds <span class="math inline">\(6\)</span> red and <span class="math inline">\(10\)</span> green points of <span class="math inline">\(16\)</span>:</p>
+\tag{43}\]</span></span></p>
+<p>The “yes” branch holds one color only, so its <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> is <span class="math inline">\(0\)</span>. The “no” branch holds <span class="math inline">\(6\)</span> red and <span class="math inline">\(10\)</span> green items of <span class="math inline">\(16\)</span>:</p>
 <p><span id="eq-sol-information-gain-2"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(Y \mid X = \text{no}\right)\mathclose{}}
@@ -1015,43 +1008,83 @@ Figure&nbsp;3: The entropy of survival within each class. The dashed line is the
 &amp;\approx 0.531 + 0.424 \\
 &amp;\approx 0.954 \text{ bits}.
 \end{aligned}
-\tag{41}\]</span></span></p>
-<p>The “yes” branch holds <span class="math inline">\(4\)</span> of the <span class="math inline">\(20\)</span> points and the “no” branch <span class="math inline">\(16\)</span>, so</p>
+\tag{44}\]</span></span></p>
+<p>The “yes” branch holds <span class="math inline">\(4\)</span> of the <span class="math inline">\(20\)</span> items, and the “no” branch holds <span class="math inline">\(16\)</span>:</p>
 <p><span id="eq-sol-information-gain-3"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}
-&amp;= \tfrac{4}{20} \cdot 0 + \tfrac{16}{20} \cdot 0.954 \\
+&amp;\approx \tfrac{4}{20} \cdot 0 + \tfrac{16}{20} \cdot 0.954 \\
 &amp;\approx 0.764 \text{ bits}.
 \end{aligned}
-\tag{42}\]</span></span></p>
-<p>For split B, the “yes” branch holds <span class="math inline">\(5\)</span> red and <span class="math inline">\(10\)</span> green points of <span class="math inline">\(15\)</span>:</p>
+\tag{45}\]</span></span></p>
+<p>The <a href="#/def-information-gain">information gain</a> is <a href="#/rem-information-gain">the mutual information of the color and the branch</a>, which is <a href="#/thm-mutual-information-reduction">a reduction in entropy</a>:</p>
 <p><span id="eq-sol-information-gain-4"><span class="math display">\[
+\begin{aligned}
+{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}
+&amp;= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \\
+&amp;\approx 1 - 0.764 \\
+&amp;= 0.236 \text{ bits}.
+\end{aligned}
+\tag{46}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-larger-information-gain" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Choosing between two splits)</strong></span> Split B sends the <span class="math inline">\(20\)</span> items of <a href="#/exr-information-gain" class="quarto-xref">Exercise&nbsp;3</a> into two other branches, as in <a href="#/tbl-information-gain-split-b" class="quarto-xref">Table&nbsp;2</a>.</p>
+<div id="tbl-information-gain-split-b" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-information-gain-split-b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: The colors in each branch of split B.
+</figcaption><div aria-describedby="tbl-information-gain-split-b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Branch</th>
+<th style="text-align: right;">Red</th>
+<th style="text-align: right;">Green</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">yes</td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">no</td>
+<td style="text-align: right;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Which split has the larger <a href="#/def-information-gain">information gain</a>, A or B?</p>
+</div>
+</section><section class="slide level2"><div id="sol-larger-information-gain" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>Let <span class="math inline">\(Y\)</span> be the color of an item drawn from the node, and let <span class="math inline">\(X\)</span> be the branch of split B it falls into. The “no” branch holds one color only, so its <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> is <span class="math inline">\(0\)</span>. The “yes” branch holds <span class="math inline">\(5\)</span> red and <span class="math inline">\(10\)</span> green items of <span class="math inline">\(15\)</span>:</p>
+<p><span id="eq-sol-larger-information-gain"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(Y \mid X = \text{yes}\right)\mathclose{}}
 &amp;= -\tfrac{1}{3} \log_2 \tfrac{1}{3} - \tfrac{2}{3} \log_2 \tfrac{2}{3} \\
 &amp;\approx 0.528 + 0.390 \\
 &amp;\approx 0.918 \text{ bits}.
 \end{aligned}
-\tag{43}\]</span></span></p>
-<p>The “yes” branch holds <span class="math inline">\(15\)</span> of the <span class="math inline">\(20\)</span> points and the “no” branch <span class="math inline">\(5\)</span>, so</p>
-<p><span id="eq-sol-information-gain-5"><span class="math display">\[
+\tag{47}\]</span></span></p>
+<p>The “yes” branch holds <span class="math inline">\(15\)</span> of the <span class="math inline">\(20\)</span> items, and the “no” branch holds <span class="math inline">\(5\)</span>:</p>
+<p><span id="eq-sol-larger-information-gain-2"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}
-&amp;= \tfrac{15}{20} \cdot 0.918 + \tfrac{5}{20} \cdot 0 \\
+&amp;\approx \tfrac{15}{20} \cdot 0.918 + \tfrac{5}{20} \cdot 0 \\
 &amp;\approx 0.689 \text{ bits}.
 \end{aligned}
-\tag{44}\]</span></span></p>
-</li>
-<li>
-<p>By <a href="#/thm-mutual-information-reduction" class="quarto-xref">Theorem&nbsp;2</a>, the gain is <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\)</span>:</p>
-<ul>
-<li>split A: <span class="math inline">\(1 - 0.764 = 0.236\)</span> <a href="./entropy.html#def-bit">bits</a>
-</li>
-<li>split B: <span class="math inline">\(1 - 0.689 = 0.311\)</span> bits</li>
-</ul>
-<p>Split B has the larger gain. Both splits isolate a branch of one color, so the gain depends on the other, mixed branch. B’s mixed branch, <span class="math inline">\(5\)</span> red against <span class="math inline">\(10\)</span> green, is more lopsided than A’s <span class="math inline">\(6\)</span> against <span class="math inline">\(10\)</span>, so it has less entropy, and it also holds fewer of the points, <span class="math inline">\(15\)</span> against <span class="math inline">\(16\)</span>, so its entropy counts for less.</p>
-</li>
-</ol>
+\tag{48}\]</span></span></p>
+<p>The entropy at the node is still <span class="math inline">\(1\)</span> <a href="./entropy.html#def-bit">bit</a>, and the <a href="#/def-information-gain">information gain</a> is again <a href="#/rem-information-gain">the mutual information of the color and the branch</a>:</p>
+<p><span id="eq-sol-larger-information-gain-3"><span class="math display">\[
+\begin{aligned}
+{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}
+&amp;= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \\
+&amp;\approx 1 - 0.689 \\
+&amp;= 0.311 \text{ bits}.
+\end{aligned}
+\tag{49}\]</span></span></p>
+<p>Split A gives only <span class="math inline">\(0.236\)</span> bits by <a href="#/eq-sol-information-gain-4" class="quarto-xref">Equation&nbsp;46</a>, so split B has the larger information gain. Each split has one branch of a single color, so the comparison depends on the mixed branches. The mixed branch of split B has less entropy than the mixed branch of split A, and it holds fewer of the items.</p>
 </div>
 </section></section><section><section id="sec-questions" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Questions and answers</h1>
@@ -1067,7 +1100,7 @@ Figure&nbsp;3: The entropy of survival within each class. The dashed line is the
 </div>
 </section><section class="slide level2"><div id="def-answer" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Answer)</strong></span> For a <a href="#/def-question">question</a> about <span class="math inline">\(X\)</span>, write <span class="math inline">\(a(x)\)</span> for the <a href="#/def-possible-answer">possible answer</a> that holds the value <span class="math inline">\(x\)</span>. The <strong>answer</strong> to the question is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a></p>
-<p><span id="eq-answer"><span class="math display">\[A \stackrel{\text{def}}{=}a(X). \tag{45}\]</span></span></p>
+<p><span id="eq-answer"><span class="math display">\[A \stackrel{\text{def}}{=}a(X). \tag{50}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-polar-question" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Polar question, yes-no question)</strong></span> A <strong>polar question</strong>, or <strong>yes-no question</strong>, about <span class="math inline">\(X\)</span> is a <a href="#/def-question">question</a> with exactly two <a href="#/def-possible-answer">possible answers</a>: the values of <span class="math inline">\(X\)</span> for which some statement holds, labeled “yes”, and the values for which it fails, labeled “no”.</p>
@@ -1106,11 +1139,13 @@ Figure&nbsp;3: The entropy of survival within each class. The dashed line is the
 </div>
 </section><section class="slide level2"><div id="thm-answer-information" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 11 (The information in an answer is its entropy)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a>, and let <span class="math inline">\(A\)</span> be the <a href="#/def-answer">answer</a> to a <a href="#/def-question">question</a> about <span class="math inline">\(X\)</span>. If <span class="math inline">\(X\)</span> and <span class="math inline">\(A\)</span> have finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a>, then the <a href="#/def-mutual-information">mutual information</a> between <span class="math inline">\(X\)</span> and the answer is the entropy of the answer:</p>
-<p><span id="eq-thm-answer-information"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; A\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(A\right)\mathclose{}}. \tag{46}\]</span></span></p>
+<p><span id="eq-thm-answer-information"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; A\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(A\right)\mathclose{}}. \tag{51}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Given <span class="math inline">\(X=x\)</span>, the answer <span class="math inline">\(A = a(X)\)</span> equals <span class="math inline">\(a(x)\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1\)</span>, so <span class="math inline">\(\mathbb{P}(A = a(x) \mid X = x) = 1\)</span>. Hence the <a href="./entropy.html#def-conditional-surprisal">conditional surprisal</a> of the answer <span class="math inline">\(a(x)\)</span> given <span class="math inline">\(x\)</span> is <span class="math inline">\(-\log 1 = 0\)</span>, and its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> given <span class="math inline">\(X=x\)</span> is <span class="math inline">\(0\)</span>:</p>
-<p><span id="eq-thm-answer-information-2"><span class="math display">\[{\mathbb{H}\mathopen{}\left(A \mid X=x\right)\mathclose{}} = 0. \tag{47}\]</span></span></p>
+<p><span class="proof-title"><em>Proof</em>. </span>Any <a href="#/def-answer">answer</a> is a function <span class="math inline">\(A = a(X)\)</span>, so the value of <span class="math inline">\(X\)</span> makes it certain:</p>
+<p><span id="eq-thm-answer-information-5"><span class="math display">\[\mathbb{P}(A = a(x) \mid X = x) = 1. \tag{52}\]</span></span></p>
+<p>The <a href="./entropy.html#def-conditional-surprisal">conditional surprisal</a> of a certain value is zero. Its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> is the <a href="./entropy.html#def-entropy-given-value">entropy given one value</a>:</p>
+<p><span id="eq-thm-answer-information-2"><span class="math display">\[{\mathbb{H}\mathopen{}\left(A \mid X=x\right)\mathclose{}} = 0. \tag{53}\]</span></span></p>
 <p>The <a href="./entropy.html#thm-conditional-entropy-average">average of the entropies given each value</a> gives</p>
 <p><span id="eq-thm-answer-information-3"><span class="math display">\[
 \begin{aligned}
@@ -1118,15 +1153,15 @@ Figure&nbsp;3: The entropy of survival within each class. The dashed line is the
 &amp;= \sum_{x} p(x) \, {\mathbb{H}\mathopen{}\left(A \mid X=x\right)\mathclose{}} \\
 &amp;= 0,
 \end{aligned}
-\tag{48}\]</span></span></p>
-<p>where <span class="math inline">\(p(x) \stackrel{\text{def}}{=}\mathbb{P}(X=x)\)</span>. By <a href="#/thm-mutual-information-reduction" class="quarto-xref">Theorem&nbsp;2</a> with <span class="math inline">\(Y = A\)</span>,</p>
+\tag{54}\]</span></span></p>
+<p>where <span class="math inline">\(p(x) \stackrel{\text{def}}{=}\mathbb{P}(X=x)\)</span>. <a href="#/thm-mutual-information-reduction">Mutual information is a reduction in entropy</a>:</p>
 <p><span id="eq-thm-answer-information-4"><span class="math display">\[
 \begin{aligned}
 {\mathbb{I}\mathopen{}\left(X ; A\right)\mathclose{}}
 &amp;= {\mathbb{H}\mathopen{}\left(A\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(A \mid X\right)\mathclose{}} \\
 &amp;= {\mathbb{H}\mathopen{}\left(A\right)\mathclose{}}.
 \end{aligned}
-\tag{49}\]</span></span></p>
+\tag{55}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-answer-information" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (Two polar questions about the same number)</strong></span> &nbsp;</p>
@@ -1143,7 +1178,7 @@ Figure&nbsp;3: The entropy of survival within each class. The dashed line is the
 &amp;\approx 0.094 + 0.022 \\
 &amp;\approx 0.116 \text{ bits}.
 \end{aligned}
-\tag{50}\]</span></span></p>
+\tag{56}\]</span></span></p>
 <p>By <a href="#/thm-answer-information" class="quarto-xref">Theorem&nbsp;11</a>, the answer carries about <span class="math inline">\(0.116\)</span> bits about <span class="math inline">\(X\)</span>.</p>
 </li>
 </ul>
@@ -1151,7 +1186,7 @@ Figure&nbsp;3: The entropy of survival within each class. The dashed line is the
 </div>
 </section><section class="slide level2"><div id="cor-question-information-bound" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 2 (An answer carries at most the logarithm of the number of possible answers)</strong></span> Let <span class="math inline">\(A\)</span> be the <a href="#/def-answer">answer</a> to a <a href="#/def-question">question</a> with <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-finite-set">finitely many</a> <a href="#/def-possible-answer">possible answers</a>, <span class="math inline">\(k\)</span> of them, about a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> with finite <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>. With base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>, the <a href="#/def-mutual-information">mutual information</a> between <span class="math inline">\(X\)</span> and the answer is at most <span class="math inline">\(\log_2 k\)</span> <a href="./entropy.html#def-bit">bits</a>:</p>
-<p><span id="eq-question-information-bound"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; A\right)\mathclose{}} \le \log_2 k, \tag{51}\]</span></span></p>
+<p><span id="eq-question-information-bound"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X ; A\right)\mathclose{}} \le \log_2 k, \tag{57}\]</span></span></p>
 <p>with equality exactly when the <span class="math inline">\(k\)</span> possible answers are equally likely. For a <a href="#/def-polar-question">polar question</a>, <span class="math inline">\(k = 2\)</span>, so the answer carries at most <span class="math inline">\(1\)</span> bit about <span class="math inline">\(X\)</span>.</p>
 </div>
 <div class="proof">
@@ -1162,7 +1197,7 @@ Figure&nbsp;3: The entropy of survival within each class. The dashed line is the
 &amp;= {\mathbb{H}\mathopen{}\left(A\right)\mathclose{}} \\
 &amp;\le \log_2 k,
 \end{aligned}
-\tag{52}\]</span></span></p>
+\tag{58}\]</span></span></p>
 <p>with equality exactly when <span class="math inline">\(A\)</span> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a> on its <span class="math inline">\(k\)</span> values. A <a href="#/def-polar-question">polar question</a> has <span class="math inline">\(k = 2\)</span> possible answers, and <span class="math inline">\(\log_2 2 = 1\)</span>.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="exm-sixty-three" class="theorem example">
@@ -1181,14 +1216,14 @@ Figure&nbsp;3: The entropy of survival within each class. The dashed line is the
 <p>The single <a href="#/rem-question-types">variable question</a> “What is <span class="math inline">\(X\)</span>?” has <span class="math inline">\(64\)</span> equally likely <a href="#/def-possible-answer">possible answers</a>, so by <a href="#/cor-question-information-bound" class="quarto-xref">Corollary&nbsp;2</a> its answer carries all <span class="math inline">\(\log_2 64 = 6\)</span> bits at once.</p>
 </div>
 </section><section class="slide level2"><div id="exr-first-weighing" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (The best first weighing of twelve coins)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 5 (The best first weighing of twelve coins)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X, Y and k are the variables and the count of this page -->
 <p>Eleven of twelve coins weigh the same. The other coin is either heavier or lighter. Let <span class="math inline">\(X\)</span> say which coin it is, and whether it is heavy or light. The <span class="math inline">\(24\)</span> values of <span class="math inline">\(X\)</span> are equally likely.</p>
 <p>A balance compares two groups of coins. Its answer is “left is heavier”, “right is heavier”, or “equal”. Put <span class="math inline">\(k\)</span> coins on each side, for a whole number <span class="math inline">\(k\)</span> from <span class="math inline">\(1\)</span> to <span class="math inline">\(6\)</span>. The puzzle is exercise 4.1 of <span class="citation" data-cites="mackay2003information">MacKay (<a href="#/references" role="doc-biblioref" onclick="">2003</a>)</span>.</p>
 <p>Which <span class="math inline">\(k\)</span> makes the <a href="#/def-mutual-information">mutual information</a> of <span class="math inline">\(X\)</span> and the <a href="#/def-answer">answer</a> largest?</p>
 </div>
 </section><section class="slide level2"><div id="sol-first-weighing" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span></p>
+<p><span class="proof-title"><em>Solution 5</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file: X, Y and k are the variables and the count of this page -->
 <p>With <span class="math inline">\(k\)</span> coins on each side, the left side is heavier for <span class="math inline">\(2k\)</span> of the <span class="math inline">\(24\)</span> values of <span class="math inline">\(X\)</span>: a heavy coin among the <span class="math inline">\(k\)</span> on the left, or a light coin among the <span class="math inline">\(k\)</span> on the right. The right side is heavier for another <span class="math inline">\(2k\)</span> values. The two sides are equal for the values that name one of the other <span class="math inline">\(12 - 2k\)</span> coins. The three <a href="#/def-possible-answer">possible answers</a> therefore have the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a></p>
 <p><span id="eq-sol-first-weighing"><span class="math display">\[
@@ -1197,7 +1232,7 @@ Figure&nbsp;3: The entropy of survival within each class. The dashed line is the
 \frac{k}{12},
 \qquad
 \frac{12 - 2k}{12}.
-\tag{53}\]</span></span></p>
+\tag{59}\]</span></span></p>
 <p><a href="#/cor-question-information-bound">An answer with three possible values carries at most</a> <span class="math inline">\(\log_2 3 \approx 1.585\)</span> <a href="./entropy.html#def-bit">bits</a>. It carries that much only if the three are equally likely. The equation <span class="math inline">\(k = 12 - 2k\)</span> gives <span class="math inline">\(k = 4\)</span>.</p>
 <p><a href="#/fig-first-weighing" class="quarto-xref">Figure&nbsp;4</a> shows the <a href="#/def-mutual-information">mutual information</a> for every <span class="math inline">\(k\)</span>. With six coins on each side, no coin is left out. The two sides are then never equal. The answer has two possible values, and it carries only <span class="math inline">\(1\)</span> bit.</p>
 <div class="cell">
@@ -1226,7 +1261,7 @@ Figure&nbsp;3: The entropy of survival within each class. The dashed line is the
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-first-weighing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: The mutual information of the odd coin and the answer of the first weighing. The dashed line is the most that three possible answers can carry.
 </figcaption><div aria-describedby="fig-first-weighing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="mutual-information_files/figure-html/fig-first-weighing-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The mutual information of the odd coin and the answer of the first weighing. The dashed line is the most that three possible answers can carry."><img data-src="mutual-information_files/figure-html/fig-first-weighing-1.png" alt="Six points, for 1 to 6 coins on each side. The mutual information rises from about 0.82 bits at 1 coin to the dashed line at about 1.58 bits at 4 coins, and falls to 1 bit at 6 coins." width="576"></a>
+<a href="mutual-information_files/figure-revealjs/fig-first-weighing-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The mutual information of the odd coin and the answer of the first weighing. The dashed line is the most that three possible answers can carry."><img data-src="mutual-information_files/figure-revealjs/fig-first-weighing-1.png" alt="Six points, for 1 to 6 coins on each side. The mutual information rises from about 0.82 bits at 1 coin to the dashed line at about 1.58 bits at 4 coins, and falls to 1 bit at 6 coins." width="576"></a>
 </div>
 </figure>
 </div>
@@ -1234,18 +1269,18 @@ Figure&nbsp;4: The mutual information of the odd coin and the answer of the firs
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-weighings-needed" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Two weighings of twelve coins)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 6 (Two weighings of twelve coins)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file: X, Y and k are the variables and the count of this page -->
-<p>Take the coins and the balance of <a href="#/exr-first-weighing" class="quarto-xref">Exercise&nbsp;4</a>. The second weighing may depend on the result of the first.</p>
+<p>Take the coins and the balance of <a href="#/exr-first-weighing" class="quarto-xref">Exercise&nbsp;5</a>. The second weighing may depend on the result of the first.</p>
 <p>Show that two weighings cannot always identify <span class="math inline">\(X\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-weighings-needed" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span></p>
+<p><span class="proof-title"><em>Solution 6</em>. </span></p>
 <!-- no-figure: the solution compares two numbers -->
 <!-- restated-ok: the solution is one use of the corollary, for one puzzle -->
 <!-- check-literal-math-letters: ignore-file: X, Y and k are the variables and the count of this page -->
 <p>Two weighings give a <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pair</a> of results. There are at most <span class="math inline">\(3 \cdot 3 = 9\)</span> possible pairs. The pair is therefore the <a href="#/def-answer">answer</a> to a <a href="#/def-question">question</a> about <span class="math inline">\(X\)</span> with at most nine <a href="#/def-possible-answer">possible answers</a>. <a href="#/cor-question-information-bound">It carries at most</a></p>
-<p><span id="eq-sol-weighings-needed"><span class="math display">\[\log_2 9 \approx 3.17 \text{ bits}. \tag{54}\]</span></span></p>
+<p><span id="eq-sol-weighings-needed"><span class="math display">\[\log_2 9 \approx 3.17 \text{ bits}. \tag{60}\]</span></span></p>
 <p>Identifying <span class="math inline">\(X\)</span> takes all of its <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, <span class="math inline">\(\log_2 24 \approx 4.58\)</span> <a href="./entropy.html#def-bit">bits</a>.</p>
 <p>Three weighings have at most <span class="math inline">\(27\)</span> possible results. They can carry up to <span class="math inline">\(\log_2 27 \approx 4.75\)</span> bits, so the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> does not rule three out. Three are in fact enough <span class="citation" data-cites="mackay2003information">(<a href="#/references" role="doc-biblioref" onclick="">MacKay 2003, fig. 4.2</a>)</span>.</p>
 </div>
@@ -1992,6 +2027,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

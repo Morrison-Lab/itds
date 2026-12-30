@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 14:12:04 (PST)
+Last modified: 2026-12-30 14:23:56 (PST)
 
 A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mutual information](mutual-information.llms.md#def-mutual-information) says exactly how much the ciphertext can reveal, and so how much key a cipher needs.
 
@@ -64,25 +64,55 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 
 > **NOTE:**
 >
-> *Proof*. By [Definition 1](#def-perfect-secrecy), ${\mathbb{I}\mathopen{}\left(M ; C\right)\mathclose{}} = 0$, so $M$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and the equality case of [conditioning reduces entropy](mutual-information.llms.md#cor-conditioning-reduces-entropy) gives the first step:
+> *Proof*. [Perfect secrecy](#def-perfect-secrecy) makes the [mutual information](mutual-information.llms.md#def-mutual-information) of the message and the ciphertext zero. [Zero mutual information makes them independent](mutual-information.llms.md#thm-mutual-information-nonnegative), so [conditioning on the ciphertext leaves the entropy of the message unchanged](mutual-information.llms.md#cor-conditioning-reduces-entropy):
 >
 > $${\mathbb{H}\mathopen{}\left(M\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}}. \tag{3}$$
 >
 > The [chain rule](entropy.llms.md#thm-entropy-chain-rule) expands both [conditional entropies](entropy.llms.md#def-conditional-entropy) below:
 >
-> $${\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(M, C\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(C\right)\mathclose{}}, \qquad {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(K, C\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(C\right)\mathclose{}}. \tag{4}$$
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(M, C\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(C\right)\mathclose{}} \\
+> {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(K, C\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(C\right)\mathclose{}}.
+> \end{aligned}
+> \tag{4}$$
 >
 > Apply the chain rule to $(M, C)$ and $K$ jointly in two orders:
 >
-> $${\mathbb{H}\mathopen{}\left(M, C, K\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(C, K\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(M \mid C, K\right)\mathclose{}}, \qquad {\mathbb{H}\mathopen{}\left(M, C, K\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(M, C\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(K \mid M, C\right)\mathclose{}}. \tag{5}$$
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(M, C, K\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(C, K\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(M \mid C, K\right)\mathclose{}} \\
+> {\mathbb{H}\mathopen{}\left(M, C, K\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(M, C\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(K \mid M, C\right)\mathclose{}}.
+> \end{aligned}
+> \tag{5}$$
 >
-> The key and the ciphertext determine the message, so ${\mathbb{H}\mathopen{}\left(M \mid C, K\right)\mathclose{}} = 0$. A conditional entropy is nonnegative, so ${\mathbb{H}\mathopen{}\left(K \mid M, C\right)\mathclose{}} \ge 0$. Equating the two expansions then gives ${\mathbb{H}\mathopen{}\left(M, C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(C, K\right)\mathclose{}}$. Subtract ${\mathbb{H}\mathopen{}\left(C\right)\mathclose{}}$ from both sides:
+> The key and the ciphertext determine the message:
 >
-> $${\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}}. \tag{6}$$
+> $${\mathbb{H}\mathopen{}\left(M \mid C, K\right)\mathclose{}} = 0. \tag{6}$$
 >
-> By [conditioning reduces entropy](mutual-information.llms.md#cor-conditioning-reduces-entropy) again, ${\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K\right)\mathclose{}}$. Chain the three comparisons:
+> A conditional entropy is nonnegative:
 >
-> $${\mathbb{H}\mathopen{}\left(M\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K\right)\mathclose{}}. \tag{7}$$
+> $${\mathbb{H}\mathopen{}\left(K \mid M, C\right)\mathclose{}} \ge 0. \tag{7}$$
+>
+> Equating the two expansions then gives
+>
+> $${\mathbb{H}\mathopen{}\left(M, C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K, C\right)\mathclose{}}. \tag{8}$$
+>
+> Subtract ${\mathbb{H}\mathopen{}\left(C\right)\mathclose{}}$ from both sides:
+>
+> $${\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}}. \tag{9}$$
+>
+> [Conditioning reduces entropy](mutual-information.llms.md#cor-conditioning-reduces-entropy) for the key too:
+>
+> $${\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} \le {\mathbb{H}\mathopen{}\left(K\right)\mathclose{}}. \tag{10}$$
+>
+> The three comparisons together give
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(M\right)\mathclose{}}
+> &= {\mathbb{H}\mathopen{}\left(M \mid C\right)\mathclose{}} && \text{(perfect secrecy)} \\
+> &\le {\mathbb{H}\mathopen{}\left(K \mid C\right)\mathclose{}} && \text{(the key fixes the message)} \\
+> &\le {\mathbb{H}\mathopen{}\left(K\right)\mathclose{}} && \text{(conditioning reduces entropy)}.
+> \end{aligned}
+> \tag{11}$$
 
 > **NOTE:**
 >
@@ -175,7 +205,7 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 >
 > By [the entropy form of mutual information](mutual-information.llms.md#thm-mutual-information-reduction), the [mutual information](mutual-information.llms.md#def-mutual-information) is the difference:
 >
-> $$200 - 100 = 100 \text{ bits}. \tag{8}$$
+> $$200 - 100 = 100 \text{ bits}. \tag{12}$$
 >
 > An eavesdropper can see where the bits come from: the key cancels in the exclusive or of the two ciphertexts, which leaves the exclusive or of the two messages.
 

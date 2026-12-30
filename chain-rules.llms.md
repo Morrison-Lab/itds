@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 14:12:04 (PST)
+Last modified: 2026-12-30 14:23:56 (PST)
 
 The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the entropy of a pair of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable). The same [argument](https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument) extends to longer lists of variables and to [mutual information](mutual-information.llms.md#def-mutual-information).
 
@@ -430,10 +430,12 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
-> **Definition 4 (**$N$-gram model) An $N$-gram model, for an [integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers) $N \ge 1$, is a [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) $X_1, X_2, \ldots$ of [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) in which each variable depends on the earlier ones only through the $N - 1$ variables just before it: for every $t > N$ and all values $x_1, \ldots, x_t$ with $\mathbb{P}(X_1 = x_1, \ldots, X_{t-1} = x_{t-1}) > 0$,
+> **Definition 4 (**$N$-gram model) An $N$-gram model, for an [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $N \ge 1$, is a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) $X_1, X_2, \ldots$ of [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) in which each variable depends on the earlier ones only through the $N - 1$ variables just before it: for every $t > N$ and all values $x_1, \ldots, x_t$ with $\mathbb{P}(X_1 = x_1, \ldots, X_{t-1} = x_{t-1}) > 0$,
 >
-> $$\mathbb{P}(X_t = x_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1})
-> = \mathbb{P}(X_t = x_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}).
+> $$\begin{aligned}
+> &\mathbb{P}(X_t = x_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1}) \\
+> &\quad = \mathbb{P}(X_t = x_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}).
+> \end{aligned}
 > \tag{26}$$
 
 > **NOTE:**
@@ -446,7 +448,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > **Example 12 (A sequence that repeats every second value)**  
 >
-> Let $X_1$ and $X_2$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) fair coin tosses, coded $0$ or $1$, and let $X_t = X_{t-2}$ for each $t \ge 3$. The [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) is not a 2-gram model ([Definition 4](#def-n-gram-model)). Given both earlier tosses, $X_3$ is fixed:
+> Let $X_1$ and $X_2$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) fair coin tosses, coded $0$ or $1$, and let $X_t = X_{t-2}$ for each $t \ge 3$. The [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) is not a 2-gram model ([Definition 4](#def-n-gram-model)). Given both earlier tosses, $X_3$ is fixed:
 >
 > $$\mathbb{P}(X_3 = 0 \mid X_1 = 0, X_2 = 0) = 1. \tag{27}$$
 >
@@ -495,7 +497,9 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
-> **Exercise 2 (Conditional entropy of an** $N$-gram model read forward) Let $X_1, X_2, \ldots$ be a [stationary sequence](#def-stationary-sequence) that is also an $N$-gram model with $N \ge 2$. For every $t > N$, show that the forward [conditional entropy](entropy.llms.md#def-conditional-entropy) of $X_t$ is
+> **Exercise 2 (Conditional entropy of an** $N$-gram model read forward) Let $X_1, X_2, \ldots$ be a [stationary sequence](#def-stationary-sequence) that is also an $N$-gram model with $N \ge 2$, and let $t > N$.
+>
+> Show that the forward [conditional entropy](entropy.llms.md#def-conditional-entropy) of $X_t$ is
 >
 > $${\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}
 > = {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_N\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_{N-1}\right)\mathclose{}}.
@@ -503,40 +507,42 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
-> *Solution 2*. To shorten the displays, write $p(x_a, \ldots, x_b)$ for $\mathbb{P}(X_a = x_a, \ldots, X_b = x_b)$, and $p(x_a \mid x_c, \ldots, x_d)$ for $\mathbb{P}(X_a = x_a \mid X_c = x_c, \ldots, X_d = x_d)$. Each value’s subscript says which variable takes it.
+> *Solution 2*. To shorten the displays, let $X_{a:b}$ be the variables $X_a, \ldots, X_b$, and let $x_{a:b}$ be values of them. Let $p(x_{a:b}) \stackrel{\text{def}}{=}\mathbb{P}(X_{a:b} = x_{a:b})$.
 >
-> For values $x_1, \ldots, x_{t-1}$ with $p(x_1, \ldots, x_{t-1}) > 0$, The [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) [entropy given one value](entropy.llms.md#def-entropy-given-value) makes ${\mathbb{H}\mathopen{}\left(X_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}}$ a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the [conditional probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) $p(\cdot \mid x_1, \ldots, x_{t-1})$ alone. The $N$-gram model makes that conditional probability mass function equal to $p(\cdot \mid x_{t-N+1}, \ldots, x_{t-1})$, so
+> Take values $x_{1:t-1}$ with $p(x_{1:t-1}) > 0$. The [entropy given one value](entropy.llms.md#def-entropy-given-value) depends only on the [conditional probability mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf) of $X_t$. The $N$-gram model says that the last $N - 1$ values fix this conditional probability mass function:
 >
-> $${\mathbb{H}\mathopen{}\left(X_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}}
-> = {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}}.
+> $${\mathbb{H}\mathopen{}\left(X_t \mid X_{1:t-1} = x_{1:t-1}\right)\mathclose{}}
+> = {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1:t-1} = x_{t-N+1:t-1}\right)\mathclose{}}.
 > \tag{33}$$
 >
-> Then
+> The [conditional entropy is an average](entropy.llms.md#thm-conditional-entropy-average) of these [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy):
 >
 > $$\begin{aligned}
-> {\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}
-> &= \sum_{x_1, \ldots, x_{t-1}} p(x_1, \ldots, x_{t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}} \\
-> &= \sum_{x_1, \ldots, x_{t-1}} p(x_1, \ldots, x_{t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}} \\
-> &= \sum_{x_{t-N+1}, \ldots, x_{t-1}} p(x_{t-N+1}, \ldots, x_{t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}} \\
-> &= {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}.
+> {\mathbb{H}\mathopen{}\left(X_t \mid X_{1:t-1}\right)\mathclose{}}
+> &= \sum_{x_{1:t-1}} p(x_{1:t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{1:t-1} = x_{1:t-1}\right)\mathclose{}} \\
+> &= \sum_{x_{1:t-1}} p(x_{1:t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1:t-1} = x_{t-N+1:t-1}\right)\mathclose{}} \\
+> &= \sum_{x_{t-N+1:t-1}} p(x_{t-N+1:t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1:t-1} = x_{t-N+1:t-1}\right)\mathclose{}} \\
+> &= {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1:t-1}\right)\mathclose{}}.
 > \end{aligned}
 > \tag{34}$$
 >
-> The first line writes the [conditional entropy as an average](entropy.llms.md#thm-conditional-entropy-average), with $(X_1, \ldots, X_{t-1})$ as the conditioning variable. The second line uses the display above. The third line sums over $x_1, \ldots, x_{t-N}$ first: the second factor of each term does not depend on them, and summing $p(x_1, \ldots, x_{t-1})$ over them gives the [marginal](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) $p(x_{t-N+1}, \ldots, x_{t-1})$. The fourth line is the [average over conditions](entropy.llms.md#thm-conditional-entropy-average) again.
+> The second line uses [Equation 33](#eq-sol-forward-n-gram-conditional-entropy). The third line adds over $x_{1:t-N}$ first. The entropy in each term does not depend on these values, so adding the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) gives the [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) $p(x_{t-N+1:t-1})$. The fourth line is the average again.
 >
-> The two-variable [chain rule](entropy.llms.md#thm-entropy-chain-rule), with $(X_{t-N+1}, \ldots, X_{t-1})$ as its first variable and $X_t$ as its second, gives
+> The [chain rule](entropy.llms.md#thm-entropy-chain-rule) for the variables $X_{t-N+1:t-1}$ and $X_t$ gives
 >
-> $${\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_t\right)\mathclose{}}
-> = {\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}.
+> $${\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1:t-1}\right)\mathclose{}}
+> = {\mathbb{H}\mathopen{}\left(X_{t-N+1:t}\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_{t-N+1:t-1}\right)\mathclose{}}.
 > \tag{35}$$
 >
-> Subtracting ${\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}$ from both sides gives
+> An entropy depends only on the [joint probability mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pmf). A shift by $t - N$ leaves the joint probability mass functions of a [stationary sequence](#def-stationary-sequence) unchanged:
 >
-> $${\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}
-> = {\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_t\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}.
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(X_{t-N+1:t}\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(X_{1:N}\right)\mathclose{}} \\
+> {\mathbb{H}\mathopen{}\left(X_{t-N+1:t-1}\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(X_{1:N-1}\right)\mathclose{}}.
+> \end{aligned}
 > \tag{36}$$
 >
-> An [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) depends only on the [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf). The [stationary sequence](#def-stationary-sequence) with shift $s = t - N$ gives $(X_{t-N+1}, \ldots, X_t)$ the same joint probability mass function as $(X_1, \ldots, X_N)$, and $(X_{t-N+1}, \ldots, X_{t-1})$ the same one as $(X_1, \ldots, X_{N-1})$. So
+> Substituting the shifted entropies gives
 >
 > $${\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}
 > = {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_N\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_{N-1}\right)\mathclose{}}.
@@ -546,13 +552,15 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 >
 > **Exercise 3 (An** $N$-gram model read backward) Let $X_1, X_2, \ldots$ be an $N$-gram model with $N \ge 2$, let $n \ge N$, and let $1 \le t \le n - N + 1$. Show that given all the later variables, $X_t$ depends only on the $N - 1$ variables just after it: for every choice of values $x_t, \ldots, x_n$ with $\mathbb{P}(X_{t+1} = x_{t+1}, \ldots, X_n = x_n) > 0$,
 >
-> $$\mathbb{P}(X_t = x_t \mid X_{t+1} = x_{t+1}, \ldots, X_n = x_n)
-> = \mathbb{P}(X_t = x_t \mid X_{t+1} = x_{t+1}, \ldots, X_{t+N-1} = x_{t+N-1}).
+> $$\begin{aligned}
+> &\mathbb{P}(X_t = x_t \mid X_{t+1} = x_{t+1}, \ldots, X_n = x_n) \\
+> &\quad = \mathbb{P}(X_t = x_t \mid X_{t+1} = x_{t+1}, \ldots, X_{t+N-1} = x_{t+N-1}).
+> \end{aligned}
 > \tag{38}$$
 
 > **NOTE:**
 >
-> *Solution 3*. To shorten the displays, write $p(x_a, \ldots, x_b)$ for $\mathbb{P}(X_a = x_a, \ldots, X_b = x_b)$, and $p(x_a \mid x_c, \ldots, x_d)$ for $\mathbb{P}(X_a = x_a \mid X_c = x_c, \ldots, X_d = x_d)$. Each value’s subscript says which variable takes it.
+> *Solution 3*. To shorten the displays, let $p(x_a, \ldots, x_b) \stackrel{\text{def}}{=}\mathbb{P}(X_a = x_a, \ldots, X_b = x_b)$, and let $p(x_a \mid x_c, \ldots, x_d) \stackrel{\text{def}}{=}\mathbb{P}(X_a = x_a \mid X_c = x_c, \ldots, X_d = x_d)$. Each value’s subscript says which variable takes it.
 >
 > First, for each $s$ with $t + N \le s \le n$, the condition on $X_t, \ldots, X_{s-1}$ can be cut to the $N - 1$ variables just before $X_s$: for values with $p(x_t, \ldots, x_{s-1}) > 0$,
 >
@@ -565,11 +573,11 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 > \end{aligned}
 > \tag{39}$$
 >
-> The first line is the [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob-conditional), given $X_t, \ldots, X_{s-1}$. The second line is the $N$-gram model, which applies because $s > N$. The third line takes the factor that does not depend on $x_1, \ldots, x_{t-1}$ out of the sum. The fourth line uses that a [conditional probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf) sums to $1$. Because $s - N + 1 \ge t + 1$, the same holds with $t + 1$ in place of $t$.
+> The first line is the [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob-conditional), given $X_t, \ldots, X_{s-1}$. The second line is the $N$-gram model, which applies because $s > N$. The third line takes the factor that does not depend on $x_1, \ldots, x_{t-1}$ out of the sum. The fourth line uses that a [conditional probability mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf) sums to $1$. Because $s - N + 1 \ge t + 1$, the same holds with $t + 1$ in place of $t$.
 >
-> Write $R$ for the product of these factors:
+> Let $R$ be the product of these factors:
 >
-> $$R = \prod_{s=t+N}^{n} p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}). \tag{40}$$
+> $$R \stackrel{\text{def}}{=}\prod_{s=t+N}^{n} p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}). \tag{40}$$
 >
 > The product is empty, and $R$ is $1$, when $n = t + N - 1$. No factor involves $x_t$, because each starts at $x_{s-N+1}$ with $s - N + 1 \ge t + 1$. Applying the [multiplication rule](https://morrison-lab.github.io/pds/probability-basics.html#thm-law-conditional-prob) once for each $s$ from $t + N$ to $n$, and then the cut above to each factor, gives
 >
@@ -604,7 +612,9 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
-> **Exercise 4 (Conditional entropy of an** $N$-gram model read backward) Let $X_1, X_2, \ldots$ be a [stationary sequence](#def-stationary-sequence) that is also an $N$-gram model with $N \ge 2$, let $n \ge N$, and let $1 \le t \le n - N + 1$. Use [Exercise 3](#exr-reversed-n-gram-model) to show that the backward [conditional entropy](entropy.llms.md#def-conditional-entropy) of $X_t$ is
+> **Exercise 4 (Conditional entropy of an** $N$-gram model read backward) Let $X_1, X_2, \ldots$ be a [stationary sequence](#def-stationary-sequence) that is also an $N$-gram model with $N \ge 2$, let $n \ge N$, and let $1 \le t \le n - N + 1$. [Exercise 3](#exr-reversed-n-gram-model) cuts the condition to the $N - 1$ variables just after $X_t$.
+>
+> Show that the backward [conditional entropy](entropy.llms.md#def-conditional-entropy) of $X_t$ is
 >
 > $${\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}}
 > = {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_N\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_{N-1}\right)\mathclose{}}.
@@ -612,32 +622,40 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
-> *Solution 4*. To shorten the displays, write $p(x_a, \ldots, x_b)$ for $\mathbb{P}(X_a = x_a, \ldots, X_b = x_b)$. Each value’s subscript says which variable takes it.
+> *Solution 4*. To shorten the displays, let $X_{a:b}$ be the variables $X_a, \ldots, X_b$, and let $x_{a:b}$ be values of them. Let $p(x_{a:b}) \stackrel{\text{def}}{=}\mathbb{P}(X_{a:b} = x_{a:b})$.
 >
-> The reasoning of [Solution 2](#sol-forward-n-gram-conditional-entropy) carries over, with the later variables in place of the earlier ones and [Exercise 3](#exr-reversed-n-gram-model) in place of the $N$-gram model:
+> [Solution 2](#sol-forward-n-gram-conditional-entropy) carries over with the later variables in place of the earlier ones, and with [Exercise 3](#exr-reversed-n-gram-model) in place of the $N$-gram model:
 >
 > $$\begin{aligned}
-> {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}}
-> &= \sum_{x_{t+1}, \ldots, x_n} p(x_{t+1}, \ldots, x_n) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1} = x_{t+1}, \ldots, X_n = x_n\right)\mathclose{}} \\
-> &= \sum_{x_{t+1}, \ldots, x_n} p(x_{t+1}, \ldots, x_n) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1} = x_{t+1}, \ldots, X_{t+N-1} = x_{t+N-1}\right)\mathclose{}} \\
-> &= \sum_{x_{t+1}, \ldots, x_{t+N-1}} p(x_{t+1}, \ldots, x_{t+N-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1} = x_{t+1}, \ldots, X_{t+N-1} = x_{t+N-1}\right)\mathclose{}} \\
-> &= {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_{t+N-1}\right)\mathclose{}}.
+> {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1:n}\right)\mathclose{}}
+> &= \sum_{x_{t+1:n}} p(x_{t+1:n}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1:n} = x_{t+1:n}\right)\mathclose{}} \\
+> &= \sum_{x_{t+1:n}} p(x_{t+1:n}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1:t+N-1} = x_{t+1:t+N-1}\right)\mathclose{}} \\
+> &= \sum_{x_{t+1:t+N-1}} p(x_{t+1:t+N-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1:t+N-1} = x_{t+1:t+N-1}\right)\mathclose{}} \\
+> &= {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1:t+N-1}\right)\mathclose{}}.
 > \end{aligned}
 > \tag{45}$$
 >
-> The first and fourth lines write the [conditional entropy as an average](entropy.llms.md#thm-conditional-entropy-average). The second line uses [Exercise 3](#exr-reversed-n-gram-model) and the [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) [entropy given one value](entropy.llms.md#def-entropy-given-value). The third line sums over $x_{t+N}, \ldots, x_n$ first, which gives the [marginal](https://morrison-lab.github.io/pds/random-variables.html#def-marginal) $p(x_{t+1}, \ldots, x_{t+N-1})$.
+> The first and fourth lines write the [conditional entropy as an average](entropy.llms.md#thm-conditional-entropy-average). The second line uses [Exercise 3](#exr-reversed-n-gram-model). The third line adds over $x_{t+N:n}$ first, which gives the [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) $p(x_{t+1:t+N-1})$.
 >
-> The [chain rule](entropy.llms.md#thm-entropy-chain-rule), with $(X_{t+1}, \ldots, X_{t+N-1})$ as its first variable, then gives
+> The [chain rule](entropy.llms.md#thm-entropy-chain-rule) for the variables $X_{t+1:t+N-1}$ and $X_t$ gives
 >
-> $${\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_{t+N-1}\right)\mathclose{}}
-> = {\mathbb{H}\mathopen{}\left(X_t, \ldots, X_{t+N-1}\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_{t+1}, \ldots, X_{t+N-1}\right)\mathclose{}}.
+> $${\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1:t+N-1}\right)\mathclose{}}
+> = {\mathbb{H}\mathopen{}\left(X_{t:t+N-1}\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_{t+1:t+N-1}\right)\mathclose{}}.
 > \tag{46}$$
 >
-> The [stationary sequence](#def-stationary-sequence) with shift $s = t - 1$ gives $(X_t, \ldots, X_{t+N-1})$ the same [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) as $(X_1, \ldots, X_N)$, and with shift $s = t$ it gives $(X_{t+1}, \ldots, X_{t+N-1})$ the same one as $(X_1, \ldots, X_{N-1})$. So
+> Shifts leave the [joint probability mass functions](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pmf) of a [stationary sequence](#def-stationary-sequence) unchanged:
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(X_{t:t+N-1}\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(X_{1:N}\right)\mathclose{}} && \text{(shift by } t - 1 \text{)} \\
+> {\mathbb{H}\mathopen{}\left(X_{t+1:t+N-1}\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(X_{1:N-1}\right)\mathclose{}} && \text{(shift by } t \text{)}.
+> \end{aligned}
+> \tag{47}$$
+>
+> Substituting the shifted [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) gives
 >
 > $${\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}}
 > = {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_N\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_{N-1}\right)\mathclose{}}.
-> \tag{47}$$
+> \tag{48}$$
 
 > **NOTE:**
 >

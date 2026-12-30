@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 14:12:02 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 14:23:56 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule for entropy</a> splits the entropy of a pair of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>. The same <a href="https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument">argument</a> extends to longer lists of variables and to <a href="./mutual-information.html#def-mutual-information">mutual information</a>.</p>
 </section><section><section id="sec-chain-rules" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Chain rules</h1>
@@ -641,7 +641,7 @@ Figure&nbsp;1: The <a href="./mutual-information.html#def-mutual-information">mu
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="chain-rules_files/figure-html/data-processing-inequality-noisy-copies-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The mutual information of the first variable with the last one in a chain of noisy copies."><img data-src="chain-rules_files/figure-html/data-processing-inequality-noisy-copies-figure-1.svg" alt="Bar chart of bits about the first variable against the number of noisy copies, from 0 to 10. The bars fall quickly: 1 bit with no copy, 0.278 after one, 0.096 after two, 0.034 after three, and almost nothing after five." width="672"></a></p>
+<figure><p><a href="chain-rules_files/figure-revealjs/data-processing-inequality-noisy-copies-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The mutual information of the first variable with the last one in a chain of noisy copies."><img data-src="chain-rules_files/figure-revealjs/data-processing-inequality-noisy-copies-figure-1.svg" alt="Bar chart of bits about the first variable against the number of noisy copies, from 0 to 10. The bars fall quickly: 1 bit with no copy, 0.278 after one, 0.096 after two, 0.034 after three, and almost nothing after five." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -674,10 +674,12 @@ Figure&nbsp;1: The <a href="./mutual-information.html#def-mutual-information">mu
 <p><span id="eq-not-stationary-sequence-2"><span class="math display">\[\mathbb{P}(X_1 = 0) = 1. \tag{25}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-n-gram-model" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (<span class="math inline">\(N\)</span>-gram model)</strong></span> An <strong><span class="math inline">\(N\)</span>-gram model</strong>, for an <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers">integer</a> <span class="math inline">\(N \ge 1\)</span>, is a <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence">sequence</a> <span class="math inline">\(X_1, X_2, \ldots\)</span> of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> in which each variable depends on the earlier ones only through the <span class="math inline">\(N - 1\)</span> variables just before it: for every <span class="math inline">\(t &gt; N\)</span> and all values <span class="math inline">\(x_1, \ldots, x_t\)</span> with <span class="math inline">\(\mathbb{P}(X_1 = x_1, \ldots, X_{t-1} = x_{t-1}) &gt; 0\)</span>,</p>
+<p><span class="theorem-title"><strong>Definition 4 (<span class="math inline">\(N\)</span>-gram model)</strong></span> An <strong><span class="math inline">\(N\)</span>-gram model</strong>, for an <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers">integer</a> <span class="math inline">\(N \ge 1\)</span>, is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence">sequence</a> <span class="math inline">\(X_1, X_2, \ldots\)</span> of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a> in which each variable depends on the earlier ones only through the <span class="math inline">\(N - 1\)</span> variables just before it: for every <span class="math inline">\(t &gt; N\)</span> and all values <span class="math inline">\(x_1, \ldots, x_t\)</span> with <span class="math inline">\(\mathbb{P}(X_1 = x_1, \ldots, X_{t-1} = x_{t-1}) &gt; 0\)</span>,</p>
 <p><span id="eq-def-n-gram-model"><span class="math display">\[
-\mathbb{P}(X_t = x_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1})
-= \mathbb{P}(X_t = x_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}).
+\begin{aligned}
+&amp;\mathbb{P}(X_t = x_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1}) \\
+&amp;\quad = \mathbb{P}(X_t = x_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}).
+\end{aligned}
 \tag{26}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-n-gram-model" class="theorem example">
@@ -688,7 +690,7 @@ Figure&nbsp;1: The <a href="./mutual-information.html#def-mutual-information">mu
 </section><section class="slide level2"><div id="exm-not-n-gram-model" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (A sequence that repeats every second value)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a short argument with no data to plot -->
-<p>Let <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> fair coin tosses, coded <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, and let <span class="math inline">\(X_t = X_{t-2}\)</span> for each <span class="math inline">\(t \ge 3\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence">sequence</a> is not a 2-gram model (<a href="#/def-n-gram-model" class="quarto-xref">Definition&nbsp;4</a>). Given both earlier tosses, <span class="math inline">\(X_3\)</span> is fixed:</p>
+<p>Let <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> fair coin tosses, coded <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, and let <span class="math inline">\(X_t = X_{t-2}\)</span> for each <span class="math inline">\(t \ge 3\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence">sequence</a> is not a 2-gram model (<a href="#/def-n-gram-model" class="quarto-xref">Definition&nbsp;4</a>). Given both earlier tosses, <span class="math inline">\(X_3\)</span> is fixed:</p>
 <p><span id="eq-not-n-gram-model"><span class="math display">\[\mathbb{P}(X_3 = 0 \mid X_1 = 0, X_2 = 0) = 1. \tag{27}\]</span></span></p>
 <p>Given <span class="math inline">\(X_2\)</span> alone, <span class="math inline">\(X_3 = X_1\)</span> is still a fair coin, because <span class="math inline">\(X_1\)</span> is independent of <span class="math inline">\(X_2\)</span>:</p>
 <p><span id="eq-not-n-gram-model-2"><span class="math display">\[\mathbb{P}(X_3 = 0 \mid X_2 = 0) = \frac{1}{2}. \tag{28}\]</span></span></p>
@@ -724,41 +726,44 @@ Figure&nbsp;1: The <a href="./mutual-information.html#def-mutual-information">mu
 <p>Both <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sums</a> equal <span class="math inline">\({\mathbb{H}\mathopen{}\left(X_1, \ldots, X_n\right)\mathclose{}}\)</span>, so they equal each other.</p>
 </div>
 </section><section class="slide level2"><div id="exr-forward-n-gram-conditional-entropy" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Conditional entropy of an <span class="math inline">\(N\)</span>-gram model read forward)</strong></span> Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be a <a href="#/def-stationary-sequence">stationary sequence</a> that is also an <a href="#/def-n-gram-model"><span class="math inline">\(N\)</span>-gram model</a> with <span class="math inline">\(N \ge 2\)</span>. For every <span class="math inline">\(t &gt; N\)</span>, show that the forward <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> of <span class="math inline">\(X_t\)</span> is</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Conditional entropy of an <span class="math inline">\(N\)</span>-gram model read forward)</strong></span> Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be a <a href="#/def-stationary-sequence">stationary sequence</a> that is also an <a href="#/def-n-gram-model"><span class="math inline">\(N\)</span>-gram model</a> with <span class="math inline">\(N \ge 2\)</span>, and let <span class="math inline">\(t &gt; N\)</span>.</p>
+<p>Show that the forward <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> of <span class="math inline">\(X_t\)</span> is</p>
 <p><span id="eq-exr-forward-n-gram-conditional-entropy"><span class="math display">\[
 {\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}
 = {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_N\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_{N-1}\right)\mathclose{}}.
 \tag{32}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="sol-forward-n-gram-conditional-entropy" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>To shorten the displays, write <span class="math inline">\(p(x_a, \ldots, x_b)\)</span> for <span class="math inline">\(\mathbb{P}(X_a = x_a, \ldots, X_b = x_b)\)</span>, and <span class="math inline">\(p(x_a \mid x_c, \ldots, x_d)\)</span> for <span class="math inline">\(\mathbb{P}(X_a = x_a \mid X_c = x_c, \ldots, X_d = x_d)\)</span>. Each value’s subscript says which variable takes it.</p>
-<p>For values <span class="math inline">\(x_1, \ldots, x_{t-1}\)</span> with <span class="math inline">\(p(x_1, \ldots, x_{t-1}) &gt; 0\)</span>, The <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition">definition of</a> <a href="./entropy.html#def-entropy-given-value">entropy given one value</a> makes <span class="math inline">\({\mathbb{H}\mathopen{}\left(X_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}}\)</span> a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf">conditional probability mass function</a> <span class="math inline">\(p(\cdot \mid x_1, \ldots, x_{t-1})\)</span> alone. The <a href="#/def-n-gram-model"><span class="math inline">\(N\)</span>-gram model</a> makes that conditional probability mass function equal to <span class="math inline">\(p(\cdot \mid x_{t-N+1}, \ldots, x_{t-1})\)</span>, so</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>To shorten the displays, let <span class="math inline">\(X_{a:b}\)</span> be the variables <span class="math inline">\(X_a, \ldots, X_b\)</span>, and let <span class="math inline">\(x_{a:b}\)</span> be values of them. Let <span class="math inline">\(p(x_{a:b}) \stackrel{\text{def}}{=}\mathbb{P}(X_{a:b} = x_{a:b})\)</span>.</p>
+<p>Take values <span class="math inline">\(x_{1:t-1}\)</span> with <span class="math inline">\(p(x_{1:t-1}) &gt; 0\)</span>. The <a href="./entropy.html#def-entropy-given-value">entropy given one value</a> depends only on the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf">conditional probability mass function</a> of <span class="math inline">\(X_t\)</span>. The <a href="#/def-n-gram-model"><span class="math inline">\(N\)</span>-gram model</a> says that the last <span class="math inline">\(N - 1\)</span> values fix this conditional probability mass function:</p>
 <p><span id="eq-sol-forward-n-gram-conditional-entropy"><span class="math display">\[
-{\mathbb{H}\mathopen{}\left(X_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}}
-= {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}}.
+{\mathbb{H}\mathopen{}\left(X_t \mid X_{1:t-1} = x_{1:t-1}\right)\mathclose{}}
+= {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1:t-1} = x_{t-N+1:t-1}\right)\mathclose{}}.
 \tag{33}\]</span></span></p>
-<p>Then</p>
+<p>The <a href="./entropy.html#thm-conditional-entropy-average">conditional entropy is an average</a> of these <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a>:</p>
 <p><span id="eq-sol-forward-n-gram-conditional-entropy-2"><span class="math display">\[
 \begin{aligned}
-{\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}
-&amp;= \sum_{x_1, \ldots, x_{t-1}} p(x_1, \ldots, x_{t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}} \\
-&amp;= \sum_{x_1, \ldots, x_{t-1}} p(x_1, \ldots, x_{t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}} \\
-&amp;= \sum_{x_{t-N+1}, \ldots, x_{t-1}} p(x_{t-N+1}, \ldots, x_{t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}\right)\mathclose{}} \\
-&amp;= {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}.
+{\mathbb{H}\mathopen{}\left(X_t \mid X_{1:t-1}\right)\mathclose{}}
+&amp;= \sum_{x_{1:t-1}} p(x_{1:t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{1:t-1} = x_{1:t-1}\right)\mathclose{}} \\
+&amp;= \sum_{x_{1:t-1}} p(x_{1:t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1:t-1} = x_{t-N+1:t-1}\right)\mathclose{}} \\
+&amp;= \sum_{x_{t-N+1:t-1}} p(x_{t-N+1:t-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1:t-1} = x_{t-N+1:t-1}\right)\mathclose{}} \\
+&amp;= {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1:t-1}\right)\mathclose{}}.
 \end{aligned}
 \tag{34}\]</span></span></p>
-<p>The first line writes the <a href="./entropy.html#thm-conditional-entropy-average">conditional entropy as an average</a>, with <span class="math inline">\((X_1, \ldots, X_{t-1})\)</span> as the conditioning variable. The second line uses the display above. The third line sums over <span class="math inline">\(x_1, \ldots, x_{t-N}\)</span> first: the second factor of each term does not depend on them, and summing <span class="math inline">\(p(x_1, \ldots, x_{t-1})\)</span> over them gives the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-marginal">marginal</a> <span class="math inline">\(p(x_{t-N+1}, \ldots, x_{t-1})\)</span>. The fourth line is the <a href="./entropy.html#thm-conditional-entropy-average">average over conditions</a> again.</p>
-<p>The two-variable <a href="./entropy.html#thm-entropy-chain-rule">chain rule</a>, with <span class="math inline">\((X_{t-N+1}, \ldots, X_{t-1})\)</span> as its first variable and <span class="math inline">\(X_t\)</span> as its second, gives</p>
+<p>The second line uses <a href="#/eq-sol-forward-n-gram-conditional-entropy" class="quarto-xref">Equation&nbsp;33</a>. The third line adds over <span class="math inline">\(x_{1:t-N}\)</span> first. The entropy in each term does not depend on these values, so adding the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> gives the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal">marginal</a> <span class="math inline">\(p(x_{t-N+1:t-1})\)</span>. The fourth line is the average again.</p>
+<p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule</a> for the variables <span class="math inline">\(X_{t-N+1:t-1}\)</span> and <span class="math inline">\(X_t\)</span> gives</p>
 <p><span id="eq-sol-forward-n-gram-conditional-entropy-3"><span class="math display">\[
-{\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_t\right)\mathclose{}}
-= {\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}.
+{\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1:t-1}\right)\mathclose{}}
+= {\mathbb{H}\mathopen{}\left(X_{t-N+1:t}\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_{t-N+1:t-1}\right)\mathclose{}}.
 \tag{35}\]</span></span></p>
-<p>Subtracting <span class="math inline">\({\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}\)</span> from both sides gives</p>
+<p>An entropy depends only on the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pmf">joint probability mass function</a>. A shift by <span class="math inline">\(t - N\)</span> leaves the joint probability mass functions of a <a href="#/def-stationary-sequence">stationary sequence</a> unchanged:</p>
 <p><span id="eq-sol-forward-n-gram-conditional-entropy-4"><span class="math display">\[
-{\mathbb{H}\mathopen{}\left(X_t \mid X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}
-= {\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_t\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_{t-N+1}, \ldots, X_{t-1}\right)\mathclose{}}.
+\begin{aligned}
+{\mathbb{H}\mathopen{}\left(X_{t-N+1:t}\right)\mathclose{}} &amp;= {\mathbb{H}\mathopen{}\left(X_{1:N}\right)\mathclose{}} \\
+{\mathbb{H}\mathopen{}\left(X_{t-N+1:t-1}\right)\mathclose{}} &amp;= {\mathbb{H}\mathopen{}\left(X_{1:N-1}\right)\mathclose{}}.
+\end{aligned}
 \tag{36}\]</span></span></p>
-<p>An <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> depends only on the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf">joint probability mass function</a>. The <a href="#/def-stationary-sequence">stationary sequence</a> with shift <span class="math inline">\(s = t - N\)</span> gives <span class="math inline">\((X_{t-N+1}, \ldots, X_t)\)</span> the same joint probability mass function as <span class="math inline">\((X_1, \ldots, X_N)\)</span>, and <span class="math inline">\((X_{t-N+1}, \ldots, X_{t-1})\)</span> the same one as <span class="math inline">\((X_1, \ldots, X_{N-1})\)</span>. So</p>
+<p>Substituting the shifted entropies gives</p>
 <p><span id="eq-sol-forward-n-gram-conditional-entropy-5"><span class="math display">\[
 {\mathbb{H}\mathopen{}\left(X_t \mid X_1, \ldots, X_{t-1}\right)\mathclose{}}
 = {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_N\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_{N-1}\right)\mathclose{}}.
@@ -767,12 +772,14 @@ Figure&nbsp;1: The <a href="./mutual-information.html#def-mutual-information">mu
 </section><section class="slide level2"><div id="exr-reversed-n-gram-model" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (An <span class="math inline">\(N\)</span>-gram model read backward)</strong></span> Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be an <a href="#/def-n-gram-model"><span class="math inline">\(N\)</span>-gram model</a> with <span class="math inline">\(N \ge 2\)</span>, let <span class="math inline">\(n \ge N\)</span>, and let <span class="math inline">\(1 \le t \le n - N + 1\)</span>. Show that given all the later variables, <span class="math inline">\(X_t\)</span> depends only on the <span class="math inline">\(N - 1\)</span> variables just after it: for every choice of values <span class="math inline">\(x_t, \ldots, x_n\)</span> with <span class="math inline">\(\mathbb{P}(X_{t+1} = x_{t+1}, \ldots, X_n = x_n) &gt; 0\)</span>,</p>
 <p><span id="eq-exr-reversed-n-gram-model"><span class="math display">\[
-\mathbb{P}(X_t = x_t \mid X_{t+1} = x_{t+1}, \ldots, X_n = x_n)
-= \mathbb{P}(X_t = x_t \mid X_{t+1} = x_{t+1}, \ldots, X_{t+N-1} = x_{t+N-1}).
+\begin{aligned}
+&amp;\mathbb{P}(X_t = x_t \mid X_{t+1} = x_{t+1}, \ldots, X_n = x_n) \\
+&amp;\quad = \mathbb{P}(X_t = x_t \mid X_{t+1} = x_{t+1}, \ldots, X_{t+N-1} = x_{t+N-1}).
+\end{aligned}
 \tag{38}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="sol-reversed-n-gram-model" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>To shorten the displays, write <span class="math inline">\(p(x_a, \ldots, x_b)\)</span> for <span class="math inline">\(\mathbb{P}(X_a = x_a, \ldots, X_b = x_b)\)</span>, and <span class="math inline">\(p(x_a \mid x_c, \ldots, x_d)\)</span> for <span class="math inline">\(\mathbb{P}(X_a = x_a \mid X_c = x_c, \ldots, X_d = x_d)\)</span>. Each value’s subscript says which variable takes it.</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>To shorten the displays, let <span class="math inline">\(p(x_a, \ldots, x_b) \stackrel{\text{def}}{=}\mathbb{P}(X_a = x_a, \ldots, X_b = x_b)\)</span>, and let <span class="math inline">\(p(x_a \mid x_c, \ldots, x_d) \stackrel{\text{def}}{=}\mathbb{P}(X_a = x_a \mid X_c = x_c, \ldots, X_d = x_d)\)</span>. Each value’s subscript says which variable takes it.</p>
 <p>First, for each <span class="math inline">\(s\)</span> with <span class="math inline">\(t + N \le s \le n\)</span>, the condition on <span class="math inline">\(X_t, \ldots, X_{s-1}\)</span> can be cut to the <span class="math inline">\(N - 1\)</span> variables just before <span class="math inline">\(X_s\)</span>: for values with <span class="math inline">\(p(x_t, \ldots, x_{s-1}) &gt; 0\)</span>,</p>
 <p><span id="eq-sol-reversed-n-gram-model"><span class="math display">\[
 \begin{aligned}
@@ -783,9 +790,9 @@ p(x_s \mid x_t, \ldots, x_{s-1})
 &amp;= p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}).
 \end{aligned}
 \tag{39}\]</span></span></p>
-<p>The first line is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob-conditional">law of total probability</a>, given <span class="math inline">\(X_t, \ldots, X_{s-1}\)</span>. The second line is the <a href="#/def-n-gram-model"><span class="math inline">\(N\)</span>-gram model</a>, which applies because <span class="math inline">\(s &gt; N\)</span>. The third line takes the factor that does not depend on <span class="math inline">\(x_1, \ldots, x_{t-1}\)</span> out of the sum. The fourth line uses that a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cond-pmf">conditional probability mass function</a> sums to <span class="math inline">\(1\)</span>. Because <span class="math inline">\(s - N + 1 \ge t + 1\)</span>, the same holds with <span class="math inline">\(t + 1\)</span> in place of <span class="math inline">\(t\)</span>.</p>
-<p>Write <span class="math inline">\(R\)</span> for the product of these factors:</p>
-<p><span id="eq-sol-reversed-n-gram-model-2"><span class="math display">\[R = \prod_{s=t+N}^{n} p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}). \tag{40}\]</span></span></p>
+<p>The first line is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob-conditional">law of total probability</a>, given <span class="math inline">\(X_t, \ldots, X_{s-1}\)</span>. The second line is the <a href="#/def-n-gram-model"><span class="math inline">\(N\)</span>-gram model</a>, which applies because <span class="math inline">\(s &gt; N\)</span>. The third line takes the factor that does not depend on <span class="math inline">\(x_1, \ldots, x_{t-1}\)</span> out of the sum. The fourth line uses that a <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pmf">conditional probability mass function</a> sums to <span class="math inline">\(1\)</span>. Because <span class="math inline">\(s - N + 1 \ge t + 1\)</span>, the same holds with <span class="math inline">\(t + 1\)</span> in place of <span class="math inline">\(t\)</span>.</p>
+<p>Let <span class="math inline">\(R\)</span> be the product of these factors:</p>
+<p><span id="eq-sol-reversed-n-gram-model-2"><span class="math display">\[R \stackrel{\text{def}}{=}\prod_{s=t+N}^{n} p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}). \tag{40}\]</span></span></p>
 <p>The product is empty, and <span class="math inline">\(R\)</span> is <span class="math inline">\(1\)</span>, when <span class="math inline">\(n = t + N - 1\)</span>. No factor involves <span class="math inline">\(x_t\)</span>, because each starts at <span class="math inline">\(x_{s-N+1}\)</span> with <span class="math inline">\(s - N + 1 \ge t + 1\)</span>. Applying the <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-law-conditional-prob">multiplication rule</a> once for each <span class="math inline">\(s\)</span> from <span class="math inline">\(t + N\)</span> to <span class="math inline">\(n\)</span>, and then the cut above to each factor, gives</p>
 <p><span id="eq-sol-reversed-n-gram-model-3"><span class="math display">\[
 \begin{aligned}
@@ -815,35 +822,43 @@ p(x_t \mid x_{t+1}, \ldots, x_n)
 <p>The second line substitutes the two displays above, the third cancels <span class="math inline">\(R\)</span>, and the fourth is the definition of conditional probability again.</p>
 </div>
 </section><section class="slide level2"><div id="exr-backward-n-gram-conditional-entropy" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Conditional entropy of an <span class="math inline">\(N\)</span>-gram model read backward)</strong></span> Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be a <a href="#/def-stationary-sequence">stationary sequence</a> that is also an <a href="#/def-n-gram-model"><span class="math inline">\(N\)</span>-gram model</a> with <span class="math inline">\(N \ge 2\)</span>, let <span class="math inline">\(n \ge N\)</span>, and let <span class="math inline">\(1 \le t \le n - N + 1\)</span>. Use <a href="#/exr-reversed-n-gram-model" class="quarto-xref">Exercise&nbsp;3</a> to show that the backward <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> of <span class="math inline">\(X_t\)</span> is</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Conditional entropy of an <span class="math inline">\(N\)</span>-gram model read backward)</strong></span> Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be a <a href="#/def-stationary-sequence">stationary sequence</a> that is also an <a href="#/def-n-gram-model"><span class="math inline">\(N\)</span>-gram model</a> with <span class="math inline">\(N \ge 2\)</span>, let <span class="math inline">\(n \ge N\)</span>, and let <span class="math inline">\(1 \le t \le n - N + 1\)</span>. <a href="#/exr-reversed-n-gram-model" class="quarto-xref">Exercise&nbsp;3</a> cuts the condition to the <span class="math inline">\(N - 1\)</span> variables just after <span class="math inline">\(X_t\)</span>.</p>
+<p>Show that the backward <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> of <span class="math inline">\(X_t\)</span> is</p>
 <p><span id="eq-exr-backward-n-gram-conditional-entropy"><span class="math display">\[
 {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}}
 = {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_N\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_{N-1}\right)\mathclose{}}.
 \tag{44}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="sol-backward-n-gram-conditional-entropy" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>To shorten the displays, write <span class="math inline">\(p(x_a, \ldots, x_b)\)</span> for <span class="math inline">\(\mathbb{P}(X_a = x_a, \ldots, X_b = x_b)\)</span>. Each value’s subscript says which variable takes it.</p>
-<p>The reasoning of <a href="#/sol-forward-n-gram-conditional-entropy" class="quarto-xref">Solution&nbsp;2</a> carries over, with the later variables in place of the earlier ones and <a href="#/exr-reversed-n-gram-model" class="quarto-xref">Exercise&nbsp;3</a> in place of the <a href="#/def-n-gram-model"><span class="math inline">\(N\)</span>-gram model</a>:</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>To shorten the displays, let <span class="math inline">\(X_{a:b}\)</span> be the variables <span class="math inline">\(X_a, \ldots, X_b\)</span>, and let <span class="math inline">\(x_{a:b}\)</span> be values of them. Let <span class="math inline">\(p(x_{a:b}) \stackrel{\text{def}}{=}\mathbb{P}(X_{a:b} = x_{a:b})\)</span>.</p>
+<p><a href="#/sol-forward-n-gram-conditional-entropy" class="quarto-xref">Solution&nbsp;2</a> carries over with the later variables in place of the earlier ones, and with <a href="#/exr-reversed-n-gram-model" class="quarto-xref">Exercise&nbsp;3</a> in place of the <a href="#/def-n-gram-model"><span class="math inline">\(N\)</span>-gram model</a>:</p>
 <p><span id="eq-sol-backward-n-gram-conditional-entropy"><span class="math display">\[
 \begin{aligned}
-{\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}}
-&amp;= \sum_{x_{t+1}, \ldots, x_n} p(x_{t+1}, \ldots, x_n) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1} = x_{t+1}, \ldots, X_n = x_n\right)\mathclose{}} \\
-&amp;= \sum_{x_{t+1}, \ldots, x_n} p(x_{t+1}, \ldots, x_n) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1} = x_{t+1}, \ldots, X_{t+N-1} = x_{t+N-1}\right)\mathclose{}} \\
-&amp;= \sum_{x_{t+1}, \ldots, x_{t+N-1}} p(x_{t+1}, \ldots, x_{t+N-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1} = x_{t+1}, \ldots, X_{t+N-1} = x_{t+N-1}\right)\mathclose{}} \\
-&amp;= {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_{t+N-1}\right)\mathclose{}}.
+{\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1:n}\right)\mathclose{}}
+&amp;= \sum_{x_{t+1:n}} p(x_{t+1:n}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1:n} = x_{t+1:n}\right)\mathclose{}} \\
+&amp;= \sum_{x_{t+1:n}} p(x_{t+1:n}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1:t+N-1} = x_{t+1:t+N-1}\right)\mathclose{}} \\
+&amp;= \sum_{x_{t+1:t+N-1}} p(x_{t+1:t+N-1}) \, {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1:t+N-1} = x_{t+1:t+N-1}\right)\mathclose{}} \\
+&amp;= {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1:t+N-1}\right)\mathclose{}}.
 \end{aligned}
 \tag{45}\]</span></span></p>
-<p>The first and fourth lines write the <a href="./entropy.html#thm-conditional-entropy-average">conditional entropy as an average</a>. The second line uses <a href="#/exr-reversed-n-gram-model" class="quarto-xref">Exercise&nbsp;3</a> and the <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition">definition of</a> <a href="./entropy.html#def-entropy-given-value">entropy given one value</a>. The third line sums over <span class="math inline">\(x_{t+N}, \ldots, x_n\)</span> first, which gives the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-marginal">marginal</a> <span class="math inline">\(p(x_{t+1}, \ldots, x_{t+N-1})\)</span>.</p>
-<p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule</a>, with <span class="math inline">\((X_{t+1}, \ldots, X_{t+N-1})\)</span> as its first variable, then gives</p>
+<p>The first and fourth lines write the <a href="./entropy.html#thm-conditional-entropy-average">conditional entropy as an average</a>. The second line uses <a href="#/exr-reversed-n-gram-model" class="quarto-xref">Exercise&nbsp;3</a>. The third line adds over <span class="math inline">\(x_{t+N:n}\)</span> first, which gives the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal">marginal</a> <span class="math inline">\(p(x_{t+1:t+N-1})\)</span>.</p>
+<p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule</a> for the variables <span class="math inline">\(X_{t+1:t+N-1}\)</span> and <span class="math inline">\(X_t\)</span> gives</p>
 <p><span id="eq-sol-backward-n-gram-conditional-entropy-2"><span class="math display">\[
-{\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_{t+N-1}\right)\mathclose{}}
-= {\mathbb{H}\mathopen{}\left(X_t, \ldots, X_{t+N-1}\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_{t+1}, \ldots, X_{t+N-1}\right)\mathclose{}}.
+{\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1:t+N-1}\right)\mathclose{}}
+= {\mathbb{H}\mathopen{}\left(X_{t:t+N-1}\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_{t+1:t+N-1}\right)\mathclose{}}.
 \tag{46}\]</span></span></p>
-<p>The <a href="#/def-stationary-sequence">stationary sequence</a> with shift <span class="math inline">\(s = t - 1\)</span> gives <span class="math inline">\((X_t, \ldots, X_{t+N-1})\)</span> the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf">joint probability mass function</a> as <span class="math inline">\((X_1, \ldots, X_N)\)</span>, and with shift <span class="math inline">\(s = t\)</span> it gives <span class="math inline">\((X_{t+1}, \ldots, X_{t+N-1})\)</span> the same one as <span class="math inline">\((X_1, \ldots, X_{N-1})\)</span>. So</p>
+<p>Shifts leave the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pmf">joint probability mass functions</a> of a <a href="#/def-stationary-sequence">stationary sequence</a> unchanged:</p>
 <p><span id="eq-sol-backward-n-gram-conditional-entropy-3"><span class="math display">\[
+\begin{aligned}
+{\mathbb{H}\mathopen{}\left(X_{t:t+N-1}\right)\mathclose{}} &amp;= {\mathbb{H}\mathopen{}\left(X_{1:N}\right)\mathclose{}} &amp;&amp; \text{(shift by } t - 1 \text{)} \\
+{\mathbb{H}\mathopen{}\left(X_{t+1:t+N-1}\right)\mathclose{}} &amp;= {\mathbb{H}\mathopen{}\left(X_{1:N-1}\right)\mathclose{}} &amp;&amp; \text{(shift by } t \text{)}.
+\end{aligned}
+\tag{47}\]</span></span></p>
+<p>Substituting the shifted <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> gives</p>
+<p><span id="eq-sol-backward-n-gram-conditional-entropy-4"><span class="math display">\[
 {\mathbb{H}\mathopen{}\left(X_t \mid X_{t+1}, \ldots, X_n\right)\mathclose{}}
 = {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_N\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X_1, \ldots, X_{N-1}\right)\mathclose{}}.
-\tag{47}\]</span></span></p>
+\tag{48}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-reversed-text-information" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Which guessing game is harder?)</strong></span> Use <a href="#/exr-reversed-text-total-entropy" class="quarto-xref">Exercise&nbsp;1</a>, <a href="#/exr-forward-n-gram-conditional-entropy" class="quarto-xref">Exercise&nbsp;2</a> and <a href="#/exr-backward-n-gram-conditional-entropy" class="quarto-xref">Exercise&nbsp;4</a> to compare the information per character in a reversed text and in the text read forward, and use that comparison to explain the difference in difficulty described in <a href="#/rem-reversed-text-guessing" class="quarto-xref">Remark&nbsp;1</a>.</p>
@@ -1580,6 +1595,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

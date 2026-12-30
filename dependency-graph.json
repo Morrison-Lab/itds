@@ -13665,6 +13665,10 @@
   ],
   [
    "itds/mutual-information#thm-answer-information",
+   "itds/entropy#def-entropy-given-value"
+  ],
+  [
+   "itds/mutual-information#thm-answer-information",
    "itds/entropy#thm-conditional-entropy-average"
   ],
   [
@@ -13690,10 +13694,6 @@
   [
    "itds/mutual-information#thm-answer-information",
    "pds/expectation#def-expectation"
-  ],
-  [
-   "itds/mutual-information#thm-answer-information",
-   "pds/probability-basics#def-probability"
   ],
   [
    "itds/mutual-information#thm-answer-information",
@@ -13917,7 +13917,19 @@
   ],
   [
    "itds/mutual-information#thm-mutual-information-self",
+   "itds/entropy#def-conditional-surprisal"
+  ],
+  [
+   "itds/mutual-information#thm-mutual-information-self",
+   "itds/entropy#def-entropy-given-value"
+  ],
+  [
+   "itds/mutual-information#thm-mutual-information-self",
    "itds/entropy#thm-conditional-entropy-average"
+  ],
+  [
+   "itds/mutual-information#thm-mutual-information-self",
+   "itds/mutual-information#def-mutual-information"
   ],
   [
    "itds/mutual-information#thm-mutual-information-self",
@@ -13930,10 +13942,6 @@
   [
    "itds/mutual-information#thm-mutual-information-self",
    "pds/expectation#def-expectation"
-  ],
-  [
-   "itds/mutual-information#thm-mutual-information-self",
-   "pds/probability-basics#def-probability"
   ],
   [
    "itds/mutual-information#thm-mutual-information-self",
@@ -13954,6 +13962,10 @@
   [
    "itds/mutual-information#thm-mutual-information-symmetric",
    "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "itds/mutual-information#thm-twice-mutual-information",
+   "itds/mutual-information#def-mutual-information"
   ],
   [
    "itds/mutual-information#thm-twice-mutual-information",
@@ -14729,15 +14741,19 @@
   ],
   [
    "itds/perfect-secrecy#thm-perfect-secrecy-key-entropy",
+   "itds/mutual-information#def-mutual-information"
+  ],
+  [
+   "itds/perfect-secrecy#thm-perfect-secrecy-key-entropy",
+   "itds/mutual-information#thm-mutual-information-nonnegative"
+  ],
+  [
+   "itds/perfect-secrecy#thm-perfect-secrecy-key-entropy",
    "itds/perfect-secrecy#def-perfect-secrecy"
   ],
   [
    "itds/perfect-secrecy#thm-perfect-secrecy-key-entropy",
    "pds/entropy#def-entropy"
-  ],
-  [
-   "itds/perfect-secrecy#thm-perfect-secrecy-key-entropy",
-   "pds/independence#def-indpt"
   ],
   [
    "itds/proper-scoring-rules#cor-brier-logarithmic",
