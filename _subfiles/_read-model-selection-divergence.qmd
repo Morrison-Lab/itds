@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @hastie2009elements [sections 7.4--7.7]: [optimism](model-selection-divergence.qmd#thm-optimism-two-parts), [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic).
+  A free copy is on [the authors' website](https://hastie.su.domains/ElemStatLearn/).
+:::

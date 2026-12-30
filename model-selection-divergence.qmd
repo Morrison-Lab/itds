@@ -135,6 +135,10 @@ The correction gives the [Akaike information criterion](https://morrison-lab.git
 
 {{< include ids/_subfiles/_sol-bic-last-mean.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-model-selection-divergence.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

@@ -164,6 +164,10 @@ library covers the complexity classes these results are about.
 
 {{< include ids/_subfiles/_sol-single-parity-check.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-error-correcting-codes.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

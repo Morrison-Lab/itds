@@ -58,6 +58,10 @@ and chooses the model that makes the sum shortest.
 
 {{< include ids/_subfiles/_sol-heads-in-a-row.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-minimum-description-length.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

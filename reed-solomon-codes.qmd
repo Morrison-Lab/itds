@@ -51,6 +51,10 @@ and a decoder can return all of them as a list.
 
 {{< include ids/_subfiles/_sol-list-within-two.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-reed-solomon-codes.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

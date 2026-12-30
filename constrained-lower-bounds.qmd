@@ -127,6 +127,10 @@ so information and [divergences](https://morrison-lab.github.io/pds/entropy.html
 
 {{< include ids/_subfiles/_rem-constrained-sources.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-constrained-lower-bounds.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

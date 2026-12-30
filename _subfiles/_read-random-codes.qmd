@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cover2006elements [chapter 7]: a proof of the [channel coding theorem](channel-capacity.qmd#thm-channel-coding) that draws the [code](source-coding.qmd#def-code) [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
+- @mackay2003information [chapter 10]: a proof of the [channel coding theorem](channel-capacity.qmd#thm-channel-coding) by the same method.
+:::

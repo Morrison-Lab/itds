@@ -117,6 +117,14 @@ resources:
         locator: section 2.4.2
         covers: >-
           [Kraft's inequality](huffman-codes.qmd#thm-kraft-inequality) and [its converse](huffman-codes.qmd#thm-kraft-converse).
+      constrained-lower-bounds:
+        locator: sections 10.2--10.4
+        covers: >-
+          [lower bounds](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) for studies that must keep each record private or send only short messages.
+      uniform-laws:
+        locator: sections 5.1 and 5.3
+        covers: >-
+          [Rademacher complexity](uniform-laws.qmd#def-rademacher-complexity), [metric entropy](uniform-laws.qmd#def-metric-entropy), and [M-estimators](uniform-laws.qmd#def-m-estimator).
 
   - cite: cover2006elements
     pages:
@@ -176,6 +184,22 @@ resources:
         locator: chapter 10
         covers: >-
           the [rate-distortion function](lossy-compression.qmd#def-rate-distortion-function).
+      channel-capacity:
+        locator: chapter 7
+        covers: >-
+          [channel capacity](channel-capacity.qmd#def-channel-capacity) and the [channel coding theorem](channel-capacity.qmd#thm-channel-coding).
+      random-codes:
+        locator: chapter 7
+        covers: >-
+          a proof of the [channel coding theorem](channel-capacity.qmd#thm-channel-coding) that draws the [code](source-coding.qmd#def-code) [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
+      gaussian-channel:
+        locator: chapter 9
+        covers: >-
+          the [Gaussian channel](gaussian-channel.qmd#def-gaussian-channel).
+      minimum-description-length:
+        locator: chapter 14
+        covers: >-
+          the shortest description of a message, and [minimum description length](minimum-description-length.qmd#def-minimum-description-length).
 
   - cite: mackay2003information
     pages:
@@ -219,6 +243,30 @@ resources:
         locator: chapter 6
         covers: >-
           [arithmetic codes](stream-codes.qmd#def-arithmetic-code) and [Lempel--Ziv codes](stream-codes.qmd#def-lempel-ziv-code).
+      channel-capacity:
+        locator: chapter 9
+        covers: >-
+          [channel capacity](channel-capacity.qmd#def-channel-capacity), with many small examples of a [channel](channel-capacity.qmd#def-channel).
+      random-codes:
+        locator: chapter 10
+        covers: >-
+          a proof of the [channel coding theorem](channel-capacity.qmd#thm-channel-coding) by the same method.
+      error-correcting-codes:
+        locator: chapter 13
+        covers: >-
+          the [Hamming distance](error-correcting-codes.qmd#def-hamming-distance) in binary [channel codes](channel-capacity.qmd#def-channel-code).
+      ldpc-codes:
+        locator: chapter 47
+        covers: >-
+          [low-density parity-check codes](ldpc-codes.qmd#def-ldpc-code) and their decoding.
+      gaussian-channel:
+        locator: sections 11.1--11.3
+        covers: >-
+          the [Gaussian channel](gaussian-channel.qmd#def-gaussian-channel) and its [capacity](channel-capacity.qmd#def-channel-capacity).
+      minimum-description-length:
+        locator: section 28.3
+        covers: >-
+          [minimum description length](minimum-description-length.qmd#def-minimum-description-length) and its link to Bayesian model comparison.
 
   - cite: murphy2022probabilistic
     free:
@@ -317,9 +365,45 @@ resources:
         locator: chapter 9
         covers: >-
           the [one-time pad](perfect-secrecy.qmd#exm-perfect-secrecy), and why no pad should be used twice.
+      error-correcting-codes:
+        locator: chapter 19
+        covers: >-
+          [Hadamard codes](error-correcting-codes.qmd#def-hadamard-code), [Reed--Solomon codes](error-correcting-codes.qmd#def-reed-solomon-code), and [local decoding](error-correcting-codes.qmd#def-locally-decodable).
+      reed-solomon-codes:
+        locator: chapter 19
+        covers: >-
+          [Reed--Solomon codes](error-correcting-codes.qmd#def-reed-solomon-code) and [list decoding](reed-solomon-codes.qmd#def-list-decodable-code).
 
   - cite: shannon1949communication
     pages:
       perfect-secrecy:
         covers: >-
           the paper that defined [perfect secrecy](perfect-secrecy.qmd#def-perfect-secrecy).
+
+  - cite: hastie2009elements
+    free:
+      url: https://hastie.su.domains/ElemStatLearn/
+      text: the authors' website
+    pages:
+      model-selection-divergence:
+        locator: sections 7.4--7.7
+        covers: >-
+          [optimism](model-selection-divergence.qmd#thm-optimism-two-parts), [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic).
+
+  - cite: guruswami1999improved
+    pages:
+      reed-solomon-codes:
+        covers: >-
+          a [list decoder](reed-solomon-codes.qmd#def-list-decodable-code) that corrects more errors than earlier ones.
+
+  - cite: gallager1962low
+    pages:
+      ldpc-codes:
+        covers: >-
+          the paper that introduced [these codes](ldpc-codes.qmd#def-ldpc-code).
+
+  - cite: duchi2018minimax
+    pages:
+      constrained-lower-bounds:
+        covers: >-
+          how privacy for each record raises the least error of an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), in many examples.

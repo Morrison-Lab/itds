@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @arora2009computational [chapter 19]: [Reed--Solomon codes](error-correcting-codes.qmd#def-reed-solomon-code) and [list decoding](reed-solomon-codes.qmd#def-list-decodable-code).
+- @guruswami1999improved: a [list decoder](reed-solomon-codes.qmd#def-list-decodable-code) that corrects more errors than earlier ones.
+:::
