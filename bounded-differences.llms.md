@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:28:31 (PST)
+Last modified: 2026-12-30 11:54:11 (PST)
 
 The [concentration inequalities](concentration-inequalities.llms.md) for a [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) use the [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Two extensions use the same method. The first replaces the [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) terms of a sum by terms that can depend on the past. The second replaces the sum by any function that changes little when one observation changes. The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the [sample fractions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) is one of these [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so entropies are in [nats](entropy.llms.md#def-nat).
 
@@ -262,7 +262,7 @@ The [concentration inequalities](concentration-inequalities.llms.md) for a [samp
 
 > **NOTE:**
 >
-> *Solution 1*. Birthdays are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so a given day is the birthday of nobody with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\mathopen{}\left(364 / 365\right)\mathclose{}^{100} \approx 0.760$. The number $Y$ is a sum of $365$ [indicators](https://morrison-lab.github.io/pds/random-variables.html#def-indicator), one for each day that is the birthday of somebody. The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the sum is the sum of their probabilities:
+> *Solution 1*. Birthdays are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so a given day is the birthday of nobody with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\mathopen{}\left(364 / 365\right)\mathclose{}^{100} \approx 0.760$. The number $Y$ is a sum of $365$ [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-predicate-indicator), one for each day that is the birthday of somebody. The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the sum is the sum of their probabilities:
 >
 > $${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = 365 \times\mathopen{}\left(1 - \mathopen{}\left(364 / 365\right)\mathclose{}^{100}\right)\mathclose{} \approx 87.6.
 > \tag{13}$$

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:28:31 (PST)
+Last modified: 2026-12-30 11:54:11 (PST)
 
 Photos, songs, and videos are stored as copies that are close to the original, not equal to it. A copy without mistakes needs at least the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), as the [source coding theorem](source-coding.llms.md#thm-source-coding) shows. Rough copies need fewer [bits](entropy.llms.md#def-bit), and [mutual information](mutual-information.llms.md#def-mutual-information) says how many.
 
@@ -201,7 +201,7 @@ Photos, songs, and videos are stored as copies that are close to the original, n
 >
 > **Lemma 1 (The rate-distortion function is convex)**  
 >
-> The [rate-distortion function](#def-rate-distortion-function) $R$ of $X$ with a [distortion measure](#def-distortion-measure) $d$ is [convex](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function). For allowed distortions $D_1, \ldots, D_m$ at which $R$ is defined, and for numbers $w_1, \ldots, w_m$ in $[0, 1]$ that add up to $1$:
+> The [rate-distortion function](#def-rate-distortion-function) $R$ of $X$ with a [distortion measure](#def-distortion-measure) $d$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function). For allowed distortions $D_1, \ldots, D_m$ at which $R$ is defined, and for numbers $w_1, \ldots, w_m$ in $[0, 1]$ that add up to $1$:
 >
 > $$R\mathopen{}\left(\sum_{j=1}^{m} w_j D_j\right)\mathclose{} \le \sum_{j=1}^{m} w_j R(D_j). \tag{13}$$
 
@@ -218,7 +218,7 @@ Photos, songs, and videos are stored as copies that are close to the original, n
 > \end{aligned}
 > \tag{14}$$
 >
-> The second and third lines use the [chain rule for mutual information](chain-rules.llms.md#thm-mutual-information-chain-rule) and the fact that [conditional mutual information](chain-rules.llms.md#def-conditional-mutual-information) is [never negative](chain-rules.llms.md#thm-conditional-mutual-information-nonnegative). With $m = 2$, [Equation 13](#eq-rate-distortion-convex) says that $R$ is [convex](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function).
+> The second and third lines use the [chain rule for mutual information](chain-rules.llms.md#thm-mutual-information-chain-rule) and the fact that [conditional mutual information](chain-rules.llms.md#def-conditional-mutual-information) is [never negative](chain-rules.llms.md#thm-conditional-mutual-information-nonnegative). With $m = 2$, [Equation 13](#eq-rate-distortion-convex) says that $R$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function).
 
 > **NOTE:**
 >
@@ -323,7 +323,7 @@ Photos, songs, and videos are stored as copies that are close to the original, n
 > \end{aligned}
 > \tag{25}$$
 >
-> The second line holds because a [convex](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function) curve lies under its [chords](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord): it compares $u \mapsto {\operatorname{exp}\mathopen{}\left\{-M \, 2^{-t} u\right\}\mathclose{}}$ with its chord from $u = 0$ to $u = 1$.
+> The second line holds because a [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) curve lies under its [chords](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord): it compares $u \mapsto {\operatorname{exp}\mathopen{}\left\{-M \, 2^{-t} u\right\}\mathclose{}}$ with its chord from $u = 0$ to $u = 1$.
 >
 > **One code.** Average over $x$. The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $1 - p_x$ is $\delta$, so the probability that no drawn list is good enough is at most $\delta + {\operatorname{exp}\mathopen{}\left\{-M \, 2^{-t}\right\}\mathclose{}}$. The average distortion is at most $D$ when some list is good enough, and at most $d_{\max}$ always. Because $D$ is not negative, its mean is at most [Equation 23](#eq-random-lossy-code). The mean distortion is an average over the [random](https://morrison-lab.github.io/pds/notation.html#def-random) codes, so at least one code is no worse.
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:28:31 (PST)
+Last modified: 2026-12-30 11:54:11 (PST)
 
 A published number can reveal something about one person in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). [Differential privacy](#def-differential-privacy) requires that the published output has nearly the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) when one person’s reply changes. So an output that depends on the sample must be partly [random](https://morrison-lab.github.io/pds/notation.html#def-random). For the two [mechanisms](#def-mechanism) on this page, more privacy gives a less accurate result. Privacy also gives an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between the outputs for two similar samples, and on the [information](mutual-information.llms.md#def-mutual-information) that the output contains about the sample. So a [test](testing-two-distributions.llms.md#def-two-distribution-test) that uses private replies needs more [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so divergences are in [nats](entropy.llms.md#def-nat).
 
@@ -676,7 +676,7 @@ A published number can reveal something about one person in the [sample](https:/
 >
 > [![](differential-privacy_files/figure-html/local-privacy-sample-size-1.svg)](differential-privacy_files/figure-html/local-privacy-sample-size-1.svg "Figure 4: Number of people for a test with total error 0.5 between populations where 20\% and 25\% of the people smoke. The numbers for randomized response and for true replies use a normal approximation. The lower bound is the one in Equation 36. It continues below the plot.")
 >
-> Figure 4: Number of people for a [test](testing-two-distributions.llms.md#def-two-distribution-test) with [total error](testing-two-distributions.llms.md#def-total-testing-error) $0.5$ between [populations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) where $20\%$ and $25\%$ of the people smoke. The numbers for [randomized response](#def-randomized-response) and for true replies use a [normal](https://morrison-lab.github.io/pds/distributions.html#def-gaussian) approximation. The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is the one in [Equation 36](#eq-local-privacy-sample-size). It continues below the plot.
+> Figure 4: Number of people for a [test](testing-two-distributions.llms.md#def-two-distribution-test) with [total error](testing-two-distributions.llms.md#def-total-testing-error) $0.5$ between [populations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) where $20\%$ and $25\%$ of the people smoke. The numbers for [randomized response](#def-randomized-response) and for true replies use a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) approximation. The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is the one in [Equation 36](#eq-local-privacy-sample-size). It continues below the plot.
 
 # 7 Sources and exercises
 

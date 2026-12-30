@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:28:31 (PST)
+Last modified: 2026-12-30 11:54:11 (PST)
 
 A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the [mutual information](mutual-information.llms.md#sec-mutual-information) between what goes in and what comes out.
 
@@ -556,7 +556,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > The [binary symmetric channel](#def-binary-symmetric-channel) of [Example 6](#exm-bsc-capacity) has [capacity](#def-channel-capacity) about $0.531$ [bits](entropy.llms.md#def-bit) per use.
 >
 > - At [rate](#def-code-rate) $0.5$, part 1 of [Theorem 2](#thm-channel-coding) applies. Long [codes](#def-channel-code) can send $500$ digits in every $1000$ uses, with as small a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a mistake as we like.
-> - At rate $0.6$, part 2 applies. No [sequence](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence) of codes has a [maximal probability of error](#def-maximal-probability-of-error) that tends to $0$.
+> - At rate $0.6$, part 2 applies. No [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of codes has a [maximal probability of error](#def-maximal-probability-of-error) that tends to $0$.
 >
 > The repetition code of [Example 7](#exm-repetition-code) has rate $1/3$ and is wrong with probability $0.028$. Long enough codes have a smaller probability of a mistake at a larger rate.
 

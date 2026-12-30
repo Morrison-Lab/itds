@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 11:28:34 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 11:54:10 (PST)</p>
 </section><section class="slide level2"><p>Photos, songs, and videos are stored as copies that are close to the original, not equal to it. A copy without mistakes needs at least the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, as the <a href="./source-coding.html#thm-source-coding">source coding theorem</a> shows. <!-- check-title-references: allow --> Rough copies need fewer <a href="./entropy.html#def-bit">bits</a>, and <a href="./mutual-information.html#def-mutual-information">mutual information</a> says how many.</p>
 </section><section><section id="sec-scoring-a-copy" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Scoring a copy</h1>
@@ -472,7 +472,7 @@ Figure&nbsp;1: The <a href="#/def-rate-distortion-function">rate-distortion func
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="lossy-compression_files/figure-html/binary-rate-distortion-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The rate-distortion function of a binary digit with the Hamming distortion."><img data-src="lossy-compression_files/figure-html/binary-rate-distortion-1.svg" alt="Two falling curves of bits per digit against the allowed share of wrong digits, from 0 to 0.5. The curve for uniform digits starts at 1, falls steeply at first, and reaches 0 at 0.5. The curve for digits that are 1 with probability 0.2 starts at about 0.72 and reaches 0 at 0.2. A point labeled majority of three is at 0.25 and one third, above the curve for uniform digits." width="672"></a></p>
+<figure><p><a href="lossy-compression_files/figure-revealjs/binary-rate-distortion-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The rate-distortion function of a binary digit with the Hamming distortion."><img data-src="lossy-compression_files/figure-revealjs/binary-rate-distortion-1.svg" alt="Two falling curves of bits per digit against the allowed share of wrong digits, from 0 to 0.5. The curve for uniform digits starts at 1, falls steeply at first, and reaches 0 at 0.5. The curve for digits that are 1 with probability 0.2 starts at about 0.72 and reaches 0 at 0.2. A point labeled majority of three is at 0.25 and one third, above the curve for uniform digits." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -515,7 +515,7 @@ Figure&nbsp;1: The <a href="#/def-rate-distortion-function">rate-distortion func
 <p><span class="theorem-title"><strong>Lemma 1 (The rate-distortion function is convex)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- letters: X is the source value; x-hat its copy; d the distortion measure; D an allowed distortion; R the rate-distortion function; m the number of terms. No macro names them. -->
-<p>The <a href="#/def-rate-distortion-function">rate-distortion function</a> <span class="math inline">\(R\)</span> of <span class="math inline">\(X\)</span> with a <a href="#/def-distortion-measure">distortion measure</a> <span class="math inline">\(d\)</span> is <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function">convex</a>. For allowed distortions <span class="math inline">\(D_1, \ldots, D_m\)</span> at which <span class="math inline">\(R\)</span> is defined, and for numbers <span class="math inline">\(w_1, \ldots, w_m\)</span> in <span class="math inline">\([0, 1]\)</span> that add up to <span class="math inline">\(1\)</span>:</p>
+<p>The <a href="#/def-rate-distortion-function">rate-distortion function</a> <span class="math inline">\(R\)</span> of <span class="math inline">\(X\)</span> with a <a href="#/def-distortion-measure">distortion measure</a> <span class="math inline">\(d\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function">convex</a>. For allowed distortions <span class="math inline">\(D_1, \ldots, D_m\)</span> at which <span class="math inline">\(R\)</span> is defined, and for numbers <span class="math inline">\(w_1, \ldots, w_m\)</span> in <span class="math inline">\([0, 1]\)</span> that add up to <span class="math inline">\(1\)</span>:</p>
 <p><span id="eq-rate-distortion-convex"><span class="math display">\[R\mathopen{}\left(\sum_{j=1}^{m} w_j D_j\right)\mathclose{} \le \sum_{j=1}^{m} w_j R(D_j). \tag{13}\]</span></span></p>
 </div>
 <div class="proof">
@@ -529,7 +529,7 @@ R\mathopen{}\left(\sum_{j=1}^{m} w_j D_j\right)\mathclose{}
 &amp;= 0 + \sum_{j=1}^{m} w_j R(D_j). &amp;&amp; \text{(choice of } J \text{ and of the copies)}
 \end{aligned}
 \tag{14}\]</span></span></p>
-<p>The second and third lines use the <a href="./chain-rules.html#thm-mutual-information-chain-rule">chain rule for mutual information</a> and the fact that <!-- check-title-references: allow --> <a href="./chain-rules.html#def-conditional-mutual-information">conditional mutual information</a> is <a href="./chain-rules.html#thm-conditional-mutual-information-nonnegative">never negative</a>. With <span class="math inline">\(m = 2\)</span>, <a href="#/eq-rate-distortion-convex" class="quarto-xref">Equation&nbsp;13</a> says that <span class="math inline">\(R\)</span> is <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function">convex</a>.</p>
+<p>The second and third lines use the <a href="./chain-rules.html#thm-mutual-information-chain-rule">chain rule for mutual information</a> and the fact that <!-- check-title-references: allow --> <a href="./chain-rules.html#def-conditional-mutual-information">conditional mutual information</a> is <a href="./chain-rules.html#thm-conditional-mutual-information-nonnegative">never negative</a>. With <span class="math inline">\(m = 2\)</span>, <a href="#/eq-rate-distortion-convex" class="quarto-xref">Equation&nbsp;13</a> says that <span class="math inline">\(R\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function">convex</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-rate-distortion-convex" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Keeping every second digit)</strong></span> &nbsp;</p>
@@ -615,7 +615,7 @@ R\mathopen{}\left(\sum_{j=1}^{m} w_j D_j\right)\mathclose{}
 &amp;\le 1 - p_x + {\operatorname{exp}\mathopen{}\left\{-M \, 2^{-t}\right\}\mathclose{}}.
 \end{aligned}
 \tag{25}\]</span></span></p>
-<p>The second line holds because a <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function">convex</a> curve lies under its <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord">chords</a>: it compares <span class="math inline">\(u \mapsto {\operatorname{exp}\mathopen{}\left\{-M \, 2^{-t} u\right\}\mathclose{}}\)</span> with its chord from <span class="math inline">\(u = 0\)</span> to <span class="math inline">\(u = 1\)</span>.</p>
+<p>The second line holds because a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function">convex</a> curve lies under its <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord">chords</a>: it compares <span class="math inline">\(u \mapsto {\operatorname{exp}\mathopen{}\left\{-M \, 2^{-t} u\right\}\mathclose{}}\)</span> with its chord from <span class="math inline">\(u = 0\)</span> to <span class="math inline">\(u = 1\)</span>.</p>
 <p><strong>One code.</strong> Average over <span class="math inline">\(x\)</span>. The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of <span class="math inline">\(1 - p_x\)</span> is <span class="math inline">\(\delta\)</span>, so the probability that no drawn list is good enough is at most <span class="math inline">\(\delta + {\operatorname{exp}\mathopen{}\left\{-M \, 2^{-t}\right\}\mathclose{}}\)</span>. The average distortion is at most <span class="math inline">\(D\)</span> when some list is good enough, and at most <span class="math inline">\(d_{\max}\)</span> always. Because <span class="math inline">\(D\)</span> is not negative, its mean is at most <a href="#/eq-random-lossy-code" class="quarto-xref">Equation&nbsp;23</a>. The mean distortion is an average over the <a href="https://morrison-lab.github.io/pds/notation.html#def-random">random</a> codes, so at least one code is no worse.</p>
 </div>
 </section><section class="slide level2"><div id="exm-random-lossy-code" class="theorem example">
@@ -1425,6 +1425,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

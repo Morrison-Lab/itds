@@ -6314,16 +6314,6 @@
    "url": "https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-log-below-tangent"
   },
   {
-   "id": "vcods/optimization-convexity#def-convex-function",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "def-convex-function",
-   "kind": "def",
-   "title": "convex function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function"
-  },
-  {
    "id": "vcods/optimization-optimality#thm-taylor-1d",
    "site": "vcods",
    "page": "optimization-optimality",
@@ -11967,6 +11957,10 @@
   ],
   [
    "itds/lossy-compression#lem-random-lossy-code",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "itds/lossy-compression#lem-random-lossy-code",
    "mds/algebra-exponentials#def-logarithm"
   ],
   [
@@ -12006,10 +12000,6 @@
    "pds/random-variables#def-realization"
   ],
   [
-   "itds/lossy-compression#lem-random-lossy-code",
-   "vcods/optimization-convexity#def-convex-function"
-  ],
-  [
    "itds/lossy-compression#lem-rate-distortion-convex",
    "itds/chain-rules#def-conditional-mutual-information"
   ],
@@ -12035,6 +12025,10 @@
   ],
   [
    "itds/lossy-compression#lem-rate-distortion-convex",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "itds/lossy-compression#lem-rate-distortion-convex",
    "pds/expectation#def-expectation"
   ],
   [
@@ -12044,10 +12038,6 @@
   [
    "itds/lossy-compression#lem-rate-distortion-convex",
    "pds/probability-basics#def-probability"
-  ],
-  [
-   "itds/lossy-compression#lem-rate-distortion-convex",
-   "vcods/optimization-convexity#def-convex-function"
   ],
   [
    "itds/lossy-compression#thm-binary-rate-distortion",
