@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 14:23:56 (PST)
+Last modified: 2026-12-30 14:40:42 (PST)
 
 This page builds on the definitions of [entropy, cross-entropy and Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#sec-entropy) in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
@@ -1110,11 +1110,11 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 
 > **NOTE:**
 >
-> **Theorem 9 (Conditional entropy as an average of entropies given a value)** For $X$ and $Y$ as in [Definition 8](#def-joint-surprisal), the [conditional entropy](#def-conditional-entropy) of $Y$ given $X$ adds up the [entropy of](#def-entropy-given-value) $Y$ given each value of $X$, weighted by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p(x)$ of that value:
+> **Theorem 9 (Conditional entropy as an average of entropies given a value)** Take $X$ and $Y$ as in [Definition 8](#def-joint-surprisal), and let $p(x) \stackrel{\text{def}}{=}\mathbb{P}(X=x)$. The [conditional entropy](#def-conditional-entropy) of $Y$ given $X$ adds up the [entropy of](#def-entropy-given-value) $Y$ given each value of $X$, weighted by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p(x)$ of that value:
 >
 > $${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = \sum_{x} p(x) \, {\mathbb{H}\mathopen{}\left(Y \mid X=x\right)\mathclose{}}, \tag{64}$$
 >
-> where $p(x) \stackrel{\text{def}}{=}\mathbb{P}(X=x)$, and the sum runs over the values $x$ whose probability $p(x)$ is positive.
+> where the sum runs over the values $x$ whose probability $p(x)$ is positive.
 
 > **NOTE:**
 >

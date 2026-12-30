@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 14:23:56 (PST)
+Last modified: 2026-12-30 14:40:42 (PST)
 
 A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the [mutual information](mutual-information.llms.md#sec-mutual-information) between what goes in and what comes out.
 
@@ -22,7 +22,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
-> **Definition 1 (Discrete memoryless channel)** A **discrete channel** has a finite *[input](#def-channel) alphabet* $\mathcal{X}$, a finite *output alphabet* $\mathcal{Y}$, and, for each [input](#def-channel) $x \in \mathcal{X}$, a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p(y \mid x)$ on $\mathcal{Y}$: the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the channel outputs $y$ when it is sent $x$. The channel is **memoryless** if, over $n$ uses, each output depends only on the input sent at that use:
+> **Definition 1 (Discrete memoryless channel)** A **discrete memoryless channel** is a [collection](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-collection) of [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p(y \mid x)$ on a finite *output alphabet* $\mathcal{Y}$, one for each [input](#def-channel) $x$ in a finite *input alphabet* $\mathcal{X}$. The value $p(y \mid x)$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the channel outputs $y$ when it is sent $x$. It is *memoryless*: over $n$ uses, each output depends only on the input sent at that use:
 >
 > $$\mathbb{P}(Y_1 = y_1, \dots, Y_n = y_n \mid X_1 = x_1, \dots, X_n = x_n)
 > = \prod_{i=1}^{n} p(y_i \mid x_i).
@@ -34,7 +34,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > **Example 1 (A keyboard with sticky keys)**  
 >
-> A keyboard has three keys, A, B, and C. Half of the time a key prints its own letter, and half of the time it prints the next one, with A after C. The keyboard is a [discrete channel](#def-channel), and [Table 1](#tbl-channel) gives its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+> A keyboard has three keys, A, B, and C. Half of the time a key prints its own letter, and half of the time it prints the next one, with A after C. The keyboard is a [channel](#def-channel), and [Table 1](#tbl-channel) gives its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 >
 > | Key pressed | A printed | B printed | C printed |
 > |:------------|----------:|----------:|----------:|
@@ -48,12 +48,12 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
-> **Definition 2 (Binary symmetric channel)** The **binary symmetric channel** with *crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)* $\epsilon \in [0, 1]$ is the [discrete memoryless channel](#def-channel) with $\mathcal{X} = \mathcal{Y} = \{0, 1\}$ that flips its [input](#def-channel) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$:
+> **Definition 2 (Binary symmetric channel)** The **binary symmetric channel** with *crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)* $\epsilon\in [0, 1]$ is the [discrete memoryless channel](#def-channel) with $\mathcal{X}= \{0, 1\}$ and $\mathcal{Y} = \{0, 1\}$ that flips its [input](#def-channel) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$:
 >
 > $$p(y \mid x) =
 > \begin{cases}
-> 1 - \epsilon & \text{if } y = x, \\
-> \epsilon & \text{if } y \ne x.
+> 1 - \epsilon& \text{if } y = x, \\
+> \epsilon& \text{if } y \ne x.
 > \end{cases}
 > \tag{2}$$
 
@@ -168,7 +168,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
-> **Definition 3 (Binary erasure channel)** The **binary erasure channel** with *erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)* $\alpha \in [0, 1]$ is the [discrete memoryless channel](#def-channel) with $\mathcal{X} = \{0, 1\}$ and $\mathcal{Y} = \{0, \mathrm{e}, 1\}$ that delivers its [input](#def-channel) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \alpha$ and otherwise outputs the erasure symbol $\mathrm{e}$:
+> **Definition 3 (Binary erasure channel)** The **binary erasure channel** with *erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)* $\alpha \in [0, 1]$ is the [discrete memoryless channel](#def-channel) with $\mathcal{X}= \{0, 1\}$ and $\mathcal{Y} = \{0, \mathrm{e}, 1\}$ that delivers its [input](#def-channel) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \alpha$ and otherwise outputs the erasure symbol $\mathrm{e}$:
 >
 > $$p(y \mid x) =
 > \begin{cases}
@@ -213,7 +213,9 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
-> **Definition 4 (Channel capacity)** Send one [input](#def-channel) $X$ through a [discrete memoryless channel](#def-channel), and let $Y$ be the output. The [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) of $(X, Y)$ is $\mathbb{P}(X = x, Y = y) = \mathbb{P}(X = x) \, p(y \mid x)$, so the [mutual information](mutual-information.llms.md#def-mutual-information) ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}$ depends on the channel and on the input [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf). The **capacity** of the channel is the largest mutual information any choice of $X$ achieves:
+> **Definition 4 (Channel capacity)**  
+>
+> Send one [input](#def-channel) $X$ through a [discrete memoryless channel](#def-channel), and let $Y$ be the output. The [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) of $(X, Y)$ is $\mathbb{P}(X = x, Y = y) = \mathbb{P}(X = x) \, p(y \mid x)$, so the [mutual information](mutual-information.llms.md#def-mutual-information) ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}$ depends on the channel and on the input [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf). The **capacity** of the channel is the largest mutual information any choice of $X$ achieves:
 >
 > $$C \stackrel{\text{def}}{=}\max_{\mathbb{P}(X = \cdot)} {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}, \tag{7}$$
 >
@@ -289,8 +291,8 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > $$\begin{aligned}
 > \mathbb{P}(Y = 1)
-> &= \mathbb{P}(X = 0) \, \epsilon + \mathbb{P}(X = 1) \, (1 - \epsilon) \\
-> &= \tfrac{1}{2} \epsilon + \tfrac{1}{2} (1 - \epsilon) \\
+> &= \mathbb{P}(X = 0) \, \epsilon+ \mathbb{P}(X = 1) \, (1 - \epsilon) \\
+> &= \tfrac{1}{2} \epsilon+ \tfrac{1}{2} (1 - \epsilon) \\
 > &= \tfrac{1}{2},
 > \end{aligned}
 > \tag{14}$$
@@ -299,7 +301,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
-> **Example 6 (A channel that flips one bit in ten)** For a [binary symmetric channel](#def-binary-symmetric-channel) with $\epsilon = 0.1$,
+> **Example 6 (A channel that flips one bit in ten)** For a [binary symmetric channel](#def-binary-symmetric-channel) with $\epsilon= 0.1$,
 >
 > $$\begin{aligned}
 > h(0.1)
@@ -313,9 +315,9 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > $$C \approx 1 - 0.469 = 0.531 \text{ bits per channel use}. \tag{16}$$
 >
-> Each use carries one [bit](entropy.llms.md#def-bit), but on average only about half a bit of it gets through. At $\epsilon = 1/2$, $h(1/2) = 1$ and $C = 0$: the output is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [input](#def-channel). At $\epsilon = 1$, $C = 1$ again, since the receiver can flip every bit back.
+> Each use carries one [bit](entropy.llms.md#def-bit), but on average only about half a bit of it gets through. At a crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $1/2$, the capacity is $0$: the output is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [input](#def-channel). At a crossover probability of $1$, the capacity is $1$ bit per use again, since the receiver can flip every bit back.
 >
-> [Figure 4](#fig-bsc-capacity) shows the capacity at every crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+> [Figure 4](#fig-bsc-capacity) shows the capacity at every crossover probability.
 >
 > Show code
 >
@@ -350,53 +352,116 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
-> **Exercise 2 (Capacity of the binary erasure channel)** Send $X$ through the [binary erasure channel](#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha$, where $0 < \alpha < 1$, and write $\pi \stackrel{\text{def}}{=}\mathbb{P}(X = 1)$. Let $E$ be $1$ if the output $Y$ is the erasure symbol $\mathrm{e}$, and $0$ otherwise. Use base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) and the [binary entropy function](#def-binary-entropy) $h$.
+> **Exercise 2 (Entropy left in the output of the binary erasure channel)** Send $X$ through the [binary erasure channel](#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha$, and let $Y$ be the output. Let $h$ be the [binary entropy function](#def-binary-entropy).
 >
-> 1.  Show that ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = h(\alpha)$.
->
-> 2.  $E$ is a function of $Y$. Use the [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule), expanded in both orders, to show that ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid E\right)\mathclose{}}$.
->
-> 3.  Show that ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = h(\alpha) + (1 - \alpha) \, h(\pi)$.
->
-> 4.  Conclude that the [capacity](channel-capacity.llms.md#def-channel-capacity) is $C = 1 - \alpha$ [bits](entropy.llms.md#def-bit) per channel use.
+> Show that the [conditional entropy](entropy.llms.md#def-conditional-entropy) of $Y$ given $X$ is ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = h(\alpha)$.
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 2*. Given $X = x$, the output takes two values: it is $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \alpha$, and it is $\mathrm{e}$ with probability $\alpha$. The [binary entropy function](#def-binary-entropy) gives the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of two such values:
 >
-> 1.  Given $X = x$, the output is $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \alpha$ and $\mathrm{e}$ with probability $\alpha$, so ${\mathbb{H}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} = h(\alpha)$ for both values of $x$, and averaging over $x$ gives ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = h(\alpha)$.
+> $${\mathbb{H}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} = h(\alpha). \tag{17}$$
 >
-> 2.  The chain rule gives
+> The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the [average of the entropies given each value](entropy.llms.md#thm-conditional-entropy-average):
 >
->     $${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(E \mid Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y, E\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid E\right)\mathclose{}}. \tag{17}$$
->
->     Each value $y$ of $Y$ fixes $E$, so ${\mathbb{H}\mathopen{}\left(E \mid Y = y\right)\mathclose{}} = 0$ for every $y$, and ${\mathbb{H}\mathopen{}\left(E \mid Y\right)\mathclose{}} = 0$. Hence ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid E\right)\mathclose{}}$.
->
-> 3.  The channel erases with probability $\alpha$ whatever the [input](#def-channel), so $E$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $X$ and ${\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} = h(\alpha)$. Given $E = 1$, $Y = \mathrm{e}$ for certain, so ${\mathbb{H}\mathopen{}\left(Y \mid E = 1\right)\mathclose{}} = 0$. Given $E = 0$, $Y = X$, and since $E$ is independent of $X$, $\mathbb{P}(Y = 1 \mid E = 0) = \mathbb{P}(X = 1) = \pi$, so ${\mathbb{H}\mathopen{}\left(Y \mid E = 0\right)\mathclose{}} = h(\pi)$. Therefore
->
->     $$\begin{aligned}
->     {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}
->     &= {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + \mathbb{P}(E = 1) \, {\mathbb{H}\mathopen{}\left(Y \mid E = 1\right)\mathclose{}} + \mathbb{P}(E = 0) \, {\mathbb{H}\mathopen{}\left(Y \mid E = 0\right)\mathclose{}} \\
->     &= h(\alpha) + \alpha \cdot 0 + (1 - \alpha) \, h(\pi) \\
->     &= h(\alpha) + (1 - \alpha) \, h(\pi).
->     \end{aligned}
->     \tag{18}$$
->
-> 4.  Combining parts 1 and 3,
->
->     $$\begin{aligned}
->     {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}
->     &= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \\
->     &= h(\alpha) + (1 - \alpha) \, h(\pi) - h(\alpha) \\
->     &= (1 - \alpha) \, h(\pi).
->     \end{aligned}
->     \tag{19}$$
->
->     Since $h(\pi) \le 1$, with equality at $\pi = 1/2$, the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) over input [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) is $C = 1 - \alpha$. The receiver loses a share $\alpha$ of the [bits](entropy.llms.md#def-bit) and learns the rest exactly; Cover and Thomas ([2006, sec. 7.1](#ref-cover2006elements)) reach the same [capacity](channel-capacity.llms.md#def-channel-capacity).
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}
+> &= \sum_{x} \mathbb{P}(X = x) \, {\mathbb{H}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} \\
+> &= \sum_{x} \mathbb{P}(X = x) \, h(\alpha) \\
+> &= h(\alpha) && \text{(probabilities sum to 1)}.
+> \end{aligned}
+> \tag{18}$$
 
 > **NOTE:**
 >
-> **Exercise 3 (A rapid test as a channel)**  
+> **Exercise 3 (Entropy of the output of the binary erasure channel)** Send $X$ through the [binary erasure channel](#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha \in (0, 1)$. Let $\pi\stackrel{\text{def}}{=}\mathbb{P}(X = 1)$, let $Y$ be the output, and let $h$ be the [binary entropy function](#def-binary-entropy). Let $E$ be $1$ if $Y$ is the erasure symbol $\mathrm{e}$, and $0$ otherwise. The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) applies to $(Y, E)$ in both orders.
+>
+> Show that the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the output is
+>
+> $${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = h(\alpha) + (1 - \alpha) \, h(\pi). \tag{19}$$
+
+> **NOTE:**
+>
+> *Solution 3*. The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) in both orders gives
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(Y, E\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(E \mid Y\right)\mathclose{}} \\
+> {\mathbb{H}\mathopen{}\left(Y, E\right)\mathclose{}} &= {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid E\right)\mathclose{}}.
+> \end{aligned}
+> \tag{20}$$
+>
+> The output shows whether an erasure happened:
+>
+> $${\mathbb{H}\mathopen{}\left(E \mid Y\right)\mathclose{}} = 0. \tag{21}$$
+>
+> Equating the two expansions then gives
+>
+> $${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid E\right)\mathclose{}}. \tag{22}$$
+>
+> An erasure has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha$ for every [input](#def-channel):
+>
+> $${\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} = h(\alpha). \tag{23}$$
+>
+> After an erasure, the output is certain:
+>
+> $${\mathbb{H}\mathopen{}\left(Y \mid E = 1\right)\mathclose{}} = 0. \tag{24}$$
+>
+> The erasure probability is the same for every input, so the erasure is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the input. Without an erasure, the output equals the input:
+>
+> $$\begin{aligned}
+> \mathbb{P}(Y = 1 \mid E = 0)
+> &= \mathbb{P}(X = 1 \mid E = 0) \\
+> &= \mathbb{P}(X = 1) && \text{(independence)} \\
+> &= \pi.
+> \end{aligned}
+> \tag{25}$$
+>
+> The output then has the entropy of the input:
+>
+> $${\mathbb{H}\mathopen{}\left(Y \mid E = 0\right)\mathclose{}} = h(\pi). \tag{26}$$
+>
+> Substituting the entropies into [Equation 22](#eq-sol-bec-output-entropy-3) gives
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}
+> &= {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + \mathbb{P}(E = 1) \, {\mathbb{H}\mathopen{}\left(Y \mid E = 1\right)\mathclose{}} + \mathbb{P}(E = 0) \, {\mathbb{H}\mathopen{}\left(Y \mid E = 0\right)\mathclose{}} \\
+> &= h(\alpha) + \alpha \cdot 0 + (1 - \alpha) \, h(\pi) \\
+> &= h(\alpha) + (1 - \alpha) \, h(\pi).
+> \end{aligned}
+> \tag{27}$$
+
+> **NOTE:**
+>
+> **Exercise 4 (Capacity of the binary erasure channel)** The [binary erasure channel](#def-binary-erasure-channel) of [Exercise 3](#exr-bec-output-entropy) has erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha \in (0, 1)$.
+>
+> Find the [capacity](channel-capacity.llms.md#def-channel-capacity) of this [channel](#def-channel) in [bits](entropy.llms.md#def-bit) per use.
+
+> **NOTE:**
+>
+> *Solution 4*. Let $X$ be the [input](#def-channel), let $Y$ be the output, and let $\pi\stackrel{\text{def}}{=}\mathbb{P}(X = 1)$. Let $h$ be the [binary entropy function](#def-binary-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm). [Exercise 3](#exr-bec-output-entropy) and [Exercise 2](#exr-bec-conditional-entropy) give the two [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) in the [mutual information](mutual-information.llms.md#def-mutual-information):
+>
+> $$\begin{aligned}
+> {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}
+> &= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \\
+> &= h(\alpha) + (1 - \alpha) \, h(\pi) - h(\alpha) \\
+> &= (1 - \alpha) \, h(\pi).
+> \end{aligned}
+> \tag{28}$$
+>
+> The binary entropy function is at most $1$, and it equals $1$ at $\pi= 1/2$. The [capacity](channel-capacity.llms.md#def-channel-capacity) is the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) over all $\pi$:
+>
+> $$\begin{aligned}
+> C
+> &= \max_{\pi} \, (1 - \alpha) \, h(\pi) \\
+> &= 1 - \alpha.
+> \end{aligned}
+> \tag{29}$$
+>
+> The receiver loses a share $\alpha$ of the [bits](entropy.llms.md#def-bit) and learns the rest exactly. Cover and Thomas ([2006, sec. 7.1](#ref-cover2006elements)) find the same capacity.
+
+> **NOTE:**
+>
+> **Exercise 5 (A rapid test as a channel)**  
 >
 > Pray et al. ([2021](#ref-pray2021performance)) compared a rapid antigen [test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test) for the coronavirus with a laboratory test. The table counts the results of $227$ people with symptoms at two universities:
 >
@@ -424,14 +489,14 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
-> *Solution 3*.
+> *Solution 5*.
 >
-> Dividing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of the counts in [Exercise 3](#exr-antigen-test-capacity) by its sum gives the [channel](#def-channel). A positive laboratory result gives a positive rapid result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $a = 32 / 40$. A negative laboratory result gives one with probability $b = 2 / 187$. Let $\pi$ be the probability that the laboratory result is positive. Then the rapid result is positive with probability $r = \pi a + (1 - \pi) b$.
+> Dividing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of the counts in [Exercise 5](#exr-antigen-test-capacity) by its sum gives the [channel](#def-channel). A positive laboratory result gives a positive rapid result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $a = 32 / 40$. A negative laboratory result gives one with probability $b = 2 / 187$. Let $\pi$ be the probability that the laboratory result is positive. Then the rapid result is positive with probability $r = \pi a + (1 - \pi) b$.
 >
 > Let $h$ be the [binary entropy function](#def-binary-entropy). The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$ is $h(r)$. The [conditional entropy](entropy.llms.md#def-conditional-entropy) ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}$ is $\pi h(a) + (1 - \pi) h(b)$. [The mutual information is their difference](mutual-information.llms.md#thm-mutual-information-reduction):
 >
 > $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = h(r) - \pi h(a) - (1 - \pi) h(b).
-> \tag{20}$$
+> \tag{30}$$
 >
 > The function [`optimize()`](https://rdrr.io/r/stats/optimize.html) finds the $\pi$ that makes this largest:
 >
@@ -460,7 +525,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > #>     0.447     0.576
 > ```
 >
-> The [capacity](#def-channel-capacity) is about 0.58 [bits](entropy.llms.md#def-bit), and $\pi \approx 0.45$ achieves it. [Figure 5](#fig-antigen-test-capacity) marks both numbers with a triangle.
+> The [capacity](#def-channel-capacity) is about 0.58 [bits](entropy.llms.md#def-bit), and $\pi\approx 0.45$ achieves it. [Figure 5](#fig-antigen-test-capacity) marks both numbers with a triangle.
 >
 > In this study, 18% of the people had a positive laboratory result. At that $\pi$ one rapid result gives about 0.41 bits.
 >
@@ -517,7 +582,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > **Definition 7 (Rate of a channel code)** The **rate** of an $(M, n)$ [channel code](#def-channel-code) is
 >
-> $$R \stackrel{\text{def}}{=}\frac{\log_2 M}{n} \text{ bits per channel use}. \tag{21}$$
+> $$R \stackrel{\text{def}}{=}\frac{\log_2 M}{n} \text{ bits per channel use}. \tag{31}$$
 >
 > It is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) in the general sense of a [quotient](https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient) of two quantities. Cover and Thomas ([2006, sec. 7.5](#ref-cover2006elements)) use the same formula for the rate.
 
@@ -529,7 +594,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > **Example 7 (Sending each bit three times)**  
 >
-> To send one [bit](entropy.llms.md#def-bit) over the [binary symmetric channel](#def-binary-symmetric-channel) with $\epsilon = 0.1$, send it three times and decode by majority vote. Together these two steps form a $(2, 3)$ [channel code](#def-channel-code), with [rate](#def-code-rate) $R = 1/3$. The decoder is wrong when two or three of the copies are flipped, so the [maximal probability of error](#def-maximal-probability-of-error) is
+> To send one [bit](entropy.llms.md#def-bit) over the [binary symmetric channel](#def-binary-symmetric-channel) with $\epsilon= 0.1$, send it three times and decode by majority vote. Together these two steps form a $(2, 3)$ [channel code](#def-channel-code), with [rate](#def-code-rate) $R = 1/3$. The decoder is wrong when two or three of the copies are flipped, so the [maximal probability of error](#def-maximal-probability-of-error) is
 >
 > $$\begin{aligned}
 > \lambda^{(3)}
@@ -537,7 +602,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > &= 3 (0.01)(0.9) + 0.001 \\
 > &= 0.028,
 > \end{aligned}
-> \tag{22}$$
+> \tag{32}$$
 >
 > down from $0.1$ for sending the bit once. Repeating more often lowers the error further, but the rate falls toward $0$ as it does. MacKay ([2003, chap. 1](#ref-mackay2003information)) works through this code.
 
@@ -562,22 +627,22 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
-> **Exercise 4 (Channels that allow a rate of one half)**  
+> **Exercise 6 (Channels that allow a rate of one half)**  
 >
 > For which crossover [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$ does the [noisy-channel coding theorem](#thm-channel-coding) give [codes](#def-channel-code) of [rate](#def-code-rate) $1/2$ for the [binary symmetric channel](#def-binary-symmetric-channel) whose [maximal probability of error](#def-maximal-probability-of-error) [tends to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$?
 
 > **NOTE:**
 >
-> *Solution 4*.
+> *Solution 6*.
 >
 > Part 1 of [Theorem 2](#thm-channel-coding) needs the [rate](#def-code-rate) to be below the [capacity](#def-channel-capacity) $C$. [The capacity of this channel is](#thm-bsc-capacity) $1 - h(\epsilon)$, where $h$ is the [binary entropy function](#def-binary-entropy). So the condition is
 >
 > $$\frac{1}{2} < 1 - h(\epsilon),
 > \quad\text{that is,}\quad
 > h(\epsilon) < \frac{1}{2}.
-> \tag{23}$$
+> \tag{33}$$
 >
-> The function $h$ rises from $0$ at $\epsilon = 0$ to $1$ at $\epsilon = 1/2$. The function [`uniroot()`](https://rdrr.io/r/stats/uniroot.html) finds where it crosses $1/2$ on the way up:
+> The function $h$ rises from $0$ at $\epsilon= 0$ to $1$ at $\epsilon= 1/2$. The function [`uniroot()`](https://rdrr.io/r/stats/uniroot.html) finds where it crosses $1/2$ on the way up:
 >
 > Show code
 >
