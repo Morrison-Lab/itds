@@ -1,0 +1,57 @@
+:::{#sol-first-likely-flip}
+
+<!-- check-literal-math-letters: ignore-file: X, Y, C and n are the variables, the capacity and the count of this page -->
+
+The [channel is memoryless](#def-channel),
+so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that all $n$ digits arrive without a flip is $0.9^n$.
+At least one flip is more likely than none when $0.9^n < 0.5$.
+Take [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of both sides,
+and divide by the negative number $\log 0.9$:
+
+$$
+n > \frac{\log 0.5}{\log 0.9} \approx 6.58.
+$$ {#eq-sol-first-likely-flip}
+
+The smallest such whole number is $n = 7$.
+Seven digits arrive without a flip with probability $0.9^7 \approx 0.478$,
+and six digits with probability $0.9^6 \approx 0.531$.
+@fig-first-likely-flip shows both.
+
+```{r}
+#| label: fig-first-likely-flip
+#| fig-cap: >-
+#|   The probability that every digit arrives without a flip, for a channel
+#|   that flips one digit in ten. The dashed line is at one half.
+#| fig-alt: >-
+#|   Twenty points that fall from 0.9 for 1 digit to about 0.12 for 20
+#|   digits. The points for 1 to 6 digits are above the dashed line at 0.5.
+#|   The point for 7 digits is just below it, at about 0.48.
+#| fig-width: 6
+#| fig-height: 3.8
+#| code-fold: true
+digits_sent <- 1:20
+no_flip_prob <- 0.9^digits_sent
+is_likely <- no_flip_prob > 0.5
+old_par <- par(mar = c(4, 4, 1, 1))
+plot(
+  digits_sent,
+  no_flip_prob,
+  pch = ifelse(is_likely, yes = 19, no = 17),
+  col = ifelse(is_likely, yes = "#0072B2", no = "#D55E00"),
+  las = 1,
+  ylim = c(0, 1),
+  xlab = "Digits sent",
+  ylab = "Probability of no flip"
+)
+abline(h = 0.5, lty = "dashed")
+legend(
+  "topright",
+  legend = c("no flip more likely", "a flip more likely"),
+  pch = c(19, 17),
+  col = c("#0072B2", "#D55E00"),
+  bty = "n"
+)
+par(old_par)
+```
+
+:::

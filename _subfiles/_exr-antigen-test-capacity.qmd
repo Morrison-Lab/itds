@@ -1,0 +1,29 @@
+:::{#exr-antigen-test-capacity}
+#### A rapid test as a channel
+
+<!-- check-literal-math-letters: ignore-file: X, Y, C and n are the variables, the capacity and the count of this page -->
+
+@pray2021performance compared a rapid antigen [test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test) for the coronavirus with a laboratory test.
+The table counts the results of $227$ people with symptoms at two universities:
+
+```{r}
+#| label: antigen-counts
+#| code-fold: show
+antigen <- matrix(
+  c(32, 8, 2, 185),
+  nrow = 2,
+  dimnames = list(
+    rapid = c("positive", "negative"),
+    laboratory = c("positive", "negative")
+  )
+)
+antigen
+```
+
+Treat the rapid test as a [channel](#def-channel).
+Its [input](#def-channel) $X$ is the laboratory result.
+Its output $Y$ is the rapid result.
+
+Compute the [capacity](#def-channel-capacity) of this channel in [bits](entropy.qmd#def-bit).
+
+:::

@@ -1,0 +1,10 @@
+:::{#exr-first-likely-flip}
+#### The first length where a flip is likely
+
+<!-- check-literal-math-letters: ignore-file: X, Y, C and n are the variables, the capacity and the count of this page -->
+
+Send $n$ digits through the [binary symmetric channel](#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$.
+
+What is the smallest $n$ for which at least one flip is more likely than none?
+
+:::
