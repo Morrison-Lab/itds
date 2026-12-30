@@ -3,6 +3,7 @@
 
 For a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$
 with finite [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+the [mutual information](#def-mutual-information) of the variable with itself is its entropy:
 
 $$\mutinfof{X}{X} = \entropyf{X}.$$ {#eq-thm-mutual-information-self}
 
@@ -10,29 +11,31 @@ $$\mutinfof{X}{X} = \entropyf{X}.$$ {#eq-thm-mutual-information-self}
 
 ::: {.proof}
 
-Given $X=x$, the variable $X$ equals $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$,
-so $p(x \mid x) = 1$.
-Hence $-\log p(X \mid x) = -\log 1 = 0$ given $X=x$,
-and the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of this constant is $0$:
+A known value of $X$ is certain:
 
-$$\entropyf{X \mid X=x} = 0.$$ {#eq-thm-mutual-information-self-2}
+$$\P(X = x \given X = x) = 1.$$ {#eq-thm-mutual-information-self-5}
+
+The [conditional surprisal](entropy.qmd#def-conditional-surprisal) of a certain value is zero.
+Its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is the [entropy given one value](entropy.qmd#def-entropy-given-value):
+
+$$\entropyf{X \given X=x} = 0.$$ {#eq-thm-mutual-information-self-2}
 
 The [average of the entropies given each value](entropy.qmd#thm-conditional-entropy-average) gives
 
 $$
 \begin{aligned}
-\entropyf{X \mid X}
-&= \sum_{x} p(x) \, \entropyf{X \mid X=x} \\
+\entropyf{X \given X}
+&= \sum_{x} \P(X=x) \, \entropyf{X \given X=x} \\
 &= 0.
 \end{aligned}
 $$ {#eq-thm-mutual-information-self-3}
 
-By @thm-mutual-information-reduction with $Y = X$,
+[Mutual information is a reduction in entropy](#thm-mutual-information-reduction):
 
 $$
 \begin{aligned}
 \mutinfof{X}{X}
-&= \entropyf{X} - \entropyf{X \mid X} \\
+&= \entropyf{X} - \entropyf{X \given X} \\
 &= \entropyf{X}.
 \end{aligned}
 $$ {#eq-thm-mutual-information-self-4}

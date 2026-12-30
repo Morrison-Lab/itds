@@ -11,7 +11,7 @@ The bar for $\entropyf{X}$ starts at the left end of the bar for the [joint entr
 and the bar for $\entropyf{Y}$ ends at its right end.
 The two bars overlap by the [mutual information](#def-mutual-information) $\mutinfof{X}{Y}$,
 and the parts outside the overlap are the [conditional entropies](entropy.qmd#def-conditional-entropy)
-$\entropyf{X \mid Y}$ and $\entropyf{Y \mid X}$.
+$\entropyf{X \given Y}$ and $\entropyf{Y \given X}$.
 
 ```{r}
 #| label: fig-mutual-information-bars

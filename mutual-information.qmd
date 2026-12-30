@@ -162,6 +162,14 @@ It also tells us which questions are worth asking.
 
 {{< include ids/_subfiles/_sol-information-gain.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-larger-information-gain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-larger-information-gain.qmd >}}
+
 # Questions and answers {#sec-questions}
 
 <!-- No slidebreak here: the heading shares its slide with the def-question div. -->

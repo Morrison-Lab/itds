@@ -5,10 +5,12 @@ Let $X_1, X_2, \ldots$ be a [stationary sequence](#def-stationary-sequence)
 that is also an [$N$-gram model](#def-n-gram-model) with $N \ge 2$,
 let $n \ge N$,
 and let $1 \le t \le n - N + 1$.
-Use @exr-reversed-n-gram-model to show that the backward [conditional entropy](entropy.qmd#def-conditional-entropy) of $X_t$ is
+@exr-reversed-n-gram-model cuts the condition to the $N - 1$ variables just after $X_t$.
+
+Show that the backward [conditional entropy](entropy.qmd#def-conditional-entropy) of $X_t$ is
 
 $$
-\entropyf{X_t \mid X_{t+1}, \ldots, X_n}
+\entropyf{X_t \given X_{t+1}, \ldots, X_n}
 = \entropyf{X_1, \ldots, X_N} - \entropyf{X_1, \ldots, X_{N-1}}.
 $$ {#eq-exr-backward-n-gram-conditional-entropy}
 

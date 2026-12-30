@@ -3,10 +3,16 @@
 
 For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$
 with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
-the [mutual information](#def-mutual-information) is the reduction in the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of either variable
+the [mutual information](#def-mutual-information) is the reduction in the entropy of either variable
 from learning the other:
 
-$$\mutinfof{X}{Y} = \entropyf{Y} - \entropyf{Y \mid X} = \entropyf{X} - \entropyf{X \mid Y}.$$ {#eq-mutual-information-reduction}
+$$
+\begin{aligned}
+\mutinfof{X}{Y}
+&= \entropyf{Y} - \entropyf{Y \given X} \\
+&= \entropyf{X} - \entropyf{X \given Y}.
+\end{aligned}
+$$ {#eq-mutual-information-reduction}
 
 :::
 
@@ -14,21 +20,25 @@ $$\mutinfof{X}{Y} = \entropyf{Y} - \entropyf{Y \mid X} = \entropyf{X} - \entropy
 
 Subtract $\entropyf{X}$ from both sides of the [chain rule](entropy.qmd#thm-entropy-chain-rule):
 
-$$\entropyf{Y \mid X} = \entropyf{X, Y} - \entropyf{X}.$$ {#eq-mutual-information-reduction-2}
+$$\entropyf{Y \given X} = \entropyf{X, Y} - \entropyf{X}.$$ {#eq-mutual-information-reduction-2}
 
 Substituting into @def-mutual-information gives
 
 $$
 \begin{aligned}
-\entropyf{Y} - \entropyf{Y \mid X}
+\entropyf{Y} - \entropyf{Y \given X}
 &= \entropyf{Y} - \sb{\entropyf{X, Y} - \entropyf{X}} \\
 &= \entropyf{X} + \entropyf{Y} - \entropyf{X, Y} \\
 &= \mutinfof{X}{Y}.
 \end{aligned}
 $$ {#eq-mutual-information-reduction-3}
 
-The [chain rule](entropy.qmd#thm-entropy-chain-rule) also gives $\entropyf{X \mid Y} = \entropyf{X, Y} - \entropyf{Y}$,
-so exchanging $X$ and $Y$ in the aligned display above
-gives $\entropyf{X} - \entropyf{X \mid Y} = \mutinfof{X}{Y}$.
+The [chain rule](entropy.qmd#thm-entropy-chain-rule) in the other order gives
+
+$$\entropyf{X \given Y} = \entropyf{X, Y} - \entropyf{Y}.$$ {#eq-mutual-information-reduction-4}
+
+The same substitution then gives
+
+$$\entropyf{X} - \entropyf{X \given Y} = \mutinfof{X}{Y}.$$ {#eq-mutual-information-reduction-5}
 
 :::

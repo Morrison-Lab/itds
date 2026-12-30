@@ -11,32 +11,59 @@ $$\entropyf{K} \ge \entropyf{M}.$$ {#eq-thm-perfect-secrecy-key-entropy}
 
 ::: proof
 
-By @def-perfect-secrecy, $\mutinfof{M}{C} = 0$,
-so $M$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
-and the equality case of [conditioning reduces entropy](mutual-information.qmd#cor-conditioning-reduces-entropy) gives the first step:
+[Perfect secrecy](#def-perfect-secrecy) makes the [mutual information](mutual-information.qmd#def-mutual-information) of the message and the ciphertext zero.
+[Zero mutual information makes them independent](mutual-information.qmd#thm-mutual-information-nonnegative),
+so [conditioning on the ciphertext leaves the entropy of the message unchanged](mutual-information.qmd#cor-conditioning-reduces-entropy):
 
-$$\entropyf{M} = \entropyf{M \mid C}.$$ {#eq-thm-perfect-secrecy-key-entropy-2}
+$$\entropyf{M} = \entropyf{M \given C}.$$ {#eq-thm-perfect-secrecy-key-entropy-2}
 
 The [chain rule](entropy.qmd#thm-entropy-chain-rule) expands both [conditional entropies](entropy.qmd#def-conditional-entropy) below:
 
-$$\entropyf{M \mid C} = \entropyf{M, C} - \entropyf{C}, \qquad \entropyf{K \mid C} = \entropyf{K, C} - \entropyf{C}.$$ {#eq-thm-perfect-secrecy-key-entropy-3}
+$$
+\begin{aligned}
+\entropyf{M \given C} &= \entropyf{M, C} - \entropyf{C} \\
+\entropyf{K \given C} &= \entropyf{K, C} - \entropyf{C}.
+\end{aligned}
+$$ {#eq-thm-perfect-secrecy-key-entropy-3}
 
 Apply the chain rule to $(M, C)$ and $K$ jointly in two orders:
 
-$$\entropyf{M, C, K} = \entropyf{C, K} + \entropyf{M \mid C, K}, \qquad \entropyf{M, C, K} = \entropyf{M, C} + \entropyf{K \mid M, C}.$$ {#eq-thm-perfect-secrecy-key-entropy-4}
+$$
+\begin{aligned}
+\entropyf{M, C, K} &= \entropyf{C, K} + \entropyf{M \given C, K} \\
+\entropyf{M, C, K} &= \entropyf{M, C} + \entropyf{K \given M, C}.
+\end{aligned}
+$$ {#eq-thm-perfect-secrecy-key-entropy-4}
 
-The key and the ciphertext determine the message,
-so $\entropyf{M \mid C, K} = 0$.
-A conditional entropy is nonnegative,
-so $\entropyf{K \mid M, C} \ge 0$.
-Equating the two expansions then gives $\entropyf{M, C} \le \entropyf{C, K}$.
+The key and the ciphertext determine the message:
+
+$$\entropyf{M \given C, K} = 0.$$ {#eq-thm-perfect-secrecy-key-entropy-7}
+
+A conditional entropy is nonnegative:
+
+$$\entropyf{K \given M, C} \ge 0.$$ {#eq-thm-perfect-secrecy-key-entropy-8}
+
+Equating the two expansions then gives
+
+$$\entropyf{M, C} \le \entropyf{K, C}.$$ {#eq-thm-perfect-secrecy-key-entropy-9}
+
 Subtract $\entropyf{C}$ from both sides:
 
-$$\entropyf{M \mid C} \le \entropyf{K \mid C}.$$ {#eq-thm-perfect-secrecy-key-entropy-5}
+$$\entropyf{M \given C} \le \entropyf{K \given C}.$$ {#eq-thm-perfect-secrecy-key-entropy-5}
 
-By [conditioning reduces entropy](mutual-information.qmd#cor-conditioning-reduces-entropy) again, $\entropyf{K \mid C} \le \entropyf{K}$.
-Chain the three comparisons:
+[Conditioning reduces entropy](mutual-information.qmd#cor-conditioning-reduces-entropy) for the key too:
 
-$$\entropyf{M} = \entropyf{M \mid C} \le \entropyf{K \mid C} \le \entropyf{K}.$$ {#eq-thm-perfect-secrecy-key-entropy-6}
+$$\entropyf{K \given C} \le \entropyf{K}.$$ {#eq-thm-perfect-secrecy-key-entropy-10}
+
+The three comparisons together give
+
+$$
+\begin{aligned}
+\entropyf{M}
+&= \entropyf{M \given C} && \text{(perfect secrecy)} \\
+&\le \entropyf{K \given C} && \text{(the key fixes the message)} \\
+&\le \entropyf{K} && \text{(conditioning reduces entropy)}.
+\end{aligned}
+$$ {#eq-thm-perfect-secrecy-key-entropy-6}
 
 :::

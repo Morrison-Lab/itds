@@ -13,30 +13,33 @@ $$\mutinfof{X}{A} = \entropyf{A}.$$ {#eq-thm-answer-information}
 
 ::: {.proof}
 
-Given $X=x$, the answer $A = a(X)$ equals $a(x)$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$,
-so $\P(A = a(x) \mid X = x) = 1$.
-Hence the [conditional surprisal](entropy.qmd#def-conditional-surprisal) of the answer $a(x)$ given $x$ is $-\log 1 = 0$,
-and its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) given $X=x$ is $0$:
+Any [answer](#def-answer) is a function $A = a(X)$,
+so the value of $X$ makes it certain:
 
-$$\entropyf{A \mid X=x} = 0.$$ {#eq-thm-answer-information-2}
+$$\P(A = a(x) \given X = x) = 1.$$ {#eq-thm-answer-information-5}
+
+The [conditional surprisal](entropy.qmd#def-conditional-surprisal) of a certain value is zero.
+Its [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is the [entropy given one value](entropy.qmd#def-entropy-given-value):
+
+$$\entropyf{A \given X=x} = 0.$$ {#eq-thm-answer-information-2}
 
 The [average of the entropies given each value](entropy.qmd#thm-conditional-entropy-average) gives
 
 $$
 \begin{aligned}
-\entropyf{A \mid X}
-&= \sum_{x} p(x) \, \entropyf{A \mid X=x} \\
+\entropyf{A \given X}
+&= \sum_{x} p(x) \, \entropyf{A \given X=x} \\
 &= 0,
 \end{aligned}
 $$ {#eq-thm-answer-information-3}
 
 where $p(x) \eqdef \P(X=x)$.
-By @thm-mutual-information-reduction with $Y = A$,
+[Mutual information is a reduction in entropy](#thm-mutual-information-reduction):
 
 $$
 \begin{aligned}
 \mutinfof{X}{A}
-&= \entropyf{A} - \entropyf{A \mid X} \\
+&= \entropyf{A} - \entropyf{A \given X} \\
 &= \entropyf{A}.
 \end{aligned}
 $$ {#eq-thm-answer-information-4}

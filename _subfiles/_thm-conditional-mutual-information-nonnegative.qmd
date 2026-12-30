@@ -13,15 +13,15 @@ $$\cmutinfof{X}{Y}{Z} \ge 0.$$ {#eq-thm-conditional-mutual-information-nonnegati
 For each value $z$ with $\P(Z=z) > 0$,
 let $\mutinfoatf{z}{X}{Y}$ be the [mutual information](mutual-information.qmd#def-mutual-information) of $X$ and $Y$
 computed from their joint [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) given $Z=z$,
-so that $\mutinfoatf{z}{X}{Y} = \entropyf{Y \mid Z=z} - \entropyf{Y \mid X, Z=z}$.
+so that $\mutinfoatf{z}{X}{Y} = \entropyf{Y \given Z=z} - \entropyf{Y \given X, Z=z}$.
 Applying the [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) [conditional entropy](entropy.qmd#def-conditional-entropy) to $\entropyf{Y \given Z}$ and to $\entropyf{Y \given X, Z}$
 expands each over the values $z$ of $Z$:
 
 $$
 \begin{aligned}
 \cmutinfof{X}{Y}{Z}
-&= \entropyf{Y \mid Z} - \entropyf{Y \mid X, Z} \\
-&= \sum_z \P(Z=z) \sb{\entropyf{Y \mid Z=z} - \entropyf{Y \mid X, Z=z}} \\
+&= \entropyf{Y \given Z} - \entropyf{Y \given X, Z} \\
+&= \sum_z \P(Z=z) \sb{\entropyf{Y \given Z=z} - \entropyf{Y \given X, Z=z}} \\
 &= \sum_z \P(Z=z) \, \mutinfoatf{z}{X}{Y}.
 \end{aligned}
 $$ {#eq-thm-conditional-mutual-information-nonnegative-2}
