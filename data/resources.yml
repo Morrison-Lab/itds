@@ -20,7 +20,7 @@ resources:
       kl-divergence:
         locator: section 2.1
         covers: >-
-          the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and its basic properties.
+          the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence) and its basic properties.
       testing-two-distributions:
         locator: section 2.3.1
         covers: >-
@@ -88,7 +88,7 @@ resources:
       divergence-lower-bounds:
         locator: section 6.1
         covers: >-
-          the variational form of the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+          the variational form of the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence).
       concentration-inequalities:
         locator: section 4.1
         covers: >-
@@ -100,11 +100,11 @@ resources:
       entropy:
         locator: section 2.1.1
         covers: >-
-          [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), defined together.
+          [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence), defined together.
       mutual-information:
         locator: section 2.1.1
         covers: >-
-          [mutual information](mutual-information.qmd#def-mutual-information), defined as the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between a [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) and the product of its [marginal distributions](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal).
+          [mutual information](mutual-information.qmd#def-mutual-information), defined as the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence) between a [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) and the product of its [marginal distributions](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal).
       chain-rules:
         locator: sections 2.1.2 and 2.1.3
         covers: >-
@@ -123,7 +123,7 @@ resources:
       kl-divergence:
         locator: sections 2.3 and 2.6
         covers: >-
-          the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), there called [relative entropy](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+          the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence), there called [relative entropy](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence).
       testing-two-distributions:
         locator: sections 11.7--11.9
         covers: >-
@@ -151,7 +151,7 @@ resources:
       mutual-information:
         locator: chapter 2
         covers: >-
-          [mutual information](mutual-information.qmd#def-mutual-information) and its links to [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+          [mutual information](mutual-information.qmd#def-mutual-information) and its links to [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence).
       chain-rules:
         locator: chapter 2
         covers: >-
@@ -182,7 +182,7 @@ resources:
       kl-divergence:
         locator: section 2.6
         covers: >-
-          the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and Gibbs' [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+          the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence) and Gibbs' [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
       variational-inference:
         locator: sections 33.1--33.5
         covers: >-
@@ -228,7 +228,7 @@ resources:
       kl-divergence:
         locator: section 6.2
         covers: >-
-          the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), and the effect of exchanging its two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+          the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence), its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), and the effect of exchanging its two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
       feature-selection:
         locator: section 6.3
         covers: >-
