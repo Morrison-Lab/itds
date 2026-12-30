@@ -3,7 +3,7 @@
 
 Let $\codelen_i$, for $i = 1, 2, \ldots, n$,
 be [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) in nondecreasing order
-that satisfy [Kraft's inequality](#thm-kraft-inequality):
+for which the formula in [Kraft's inequality](#thm-kraft-inequality) holds:
 
 $$\sumto{i}{n} 2^{-\codelen_i} \le 1.$$ {#eq-kraft-converse}
 
@@ -30,7 +30,8 @@ It is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation
 
 $$N_i = \sumof{j < i} 2^{\codelen_i - \codelen_j},$$ {#eq-kraft-converse-3}
 
-and each term is an integer because $\codelen_j \le \codelen_i$.
+and each term is an integer
+because $\codelen_j \le \codelen_i$.
 The sum has no terms when $i = 1$,
 which makes $N_1 = 0$.
 By the assumption,

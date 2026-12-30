@@ -24,7 +24,8 @@ So for each such $x$
 
 $$\codelenf{x} \ge -\log_2 q(x) \quad \text{and} \quad \codelenf{x} < -\log_2 q(x) + 1.$$ {#eq-wrong-code-2}
 
-Take each of these [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) times $p(x)$ and add over $x$.
+Take each of these [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) times $p(x)$,
+and add over $x$.
 The left sides add up to the [expected length](#thm-expected-length-sum) $\expcodelen$.
 On the right sides, the terms with a [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm)
 add up to the [cross-entropy](https://morrison-lab.github.io/pds/cross-entropy.html#def-cross-entropy):
