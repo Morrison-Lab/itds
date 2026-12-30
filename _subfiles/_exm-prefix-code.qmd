@@ -10,7 +10,7 @@ The code $0, 01, 011, 111$ has the same lengths,
 but the codeword $01$ starts with the codeword $0$,
 so it is not a prefix code.
 The code below tests the definition on every pair of codewords,
-and adds up $2^{-\ell(x)}$ for each code,
+and adds up $2^{-\codelenf{x}}$ for each code,
 as in @thm-kraft-inequality.
 
 ```{r}
@@ -38,7 +38,7 @@ data.frame(
 )
 ```
 
-Both codes have $\sumof{x} 2^{-\ell(x)} = `r kraft_sum(prefix_code)`$,
+Both codes have $\sumof{x} 2^{-\codelenf{x}} = `r kraft_sum(prefix_code)`$,
 the largest value @thm-kraft-inequality allows.
 The sum depends on the lengths alone,
 so it is the same for the second code,

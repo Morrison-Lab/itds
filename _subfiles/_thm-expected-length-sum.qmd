@@ -5,32 +5,35 @@ Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/rando
 with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p(x) \eqdef \P(X=x)$.
 The [expected length](#def-expected-length) of a [binary code](#def-code) for $X$ is
 
-$$L = \sum_{x} p(x) \, \ell(x).$$ {#eq-thm-expected-length-sum}
+$$\expcodelen = \sum_{x} p(x) \, \codelenf{x}.$$ {#eq-thm-expected-length-sum}
 
 :::
 
 ::: {.proof}
 
-The [codeword length](#def-code) $\ell(X)$ is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
-whose possible values are the [codeword lengths](#def-code) $\ell(x)$.
+The [codeword length](#def-code) $\codelenf{X}$ is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
+whose possible values are the [codeword lengths](#def-code) $\codelenf{x}$.
 By the [definition of expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
 
-$$L = \sum_{k} k \, \P(\ell(X) = k).$$ {#eq-thm-expected-length-sum-2}
+$$\expcodelen = \sum_{k} k \, \P(\codelenf{X} = k).$$ {#eq-thm-expected-length-sum-2}
 
-The [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $\ell(X) = k$
+The [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $\codelenf{X} = k$
 is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union)
 of the [disjoint](https://morrison-lab.github.io/pds/probability-basics.html#def-mutually-exclusive)
 [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $X = x$
-over the values $x$ with $\ell(x) = k$.
-So $\P(\ell(X) = k) = \sum_{x : \ell(x) = k} p(x)$,
-and
+over the values $x$ whose [codeword](#def-code) has length $k$.
+So its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over those values:
 
-$$L = \sum_{k} \sum_{x : \ell(x) = k} k \, p(x).$$ {#eq-thm-expected-length-sum-3}
+$$\P(\codelenf{X} = k) = \sum_{x : \codelenf{x} = k} p(x).$$ {#eq-thm-expected-length-sum-probability}
 
-On the inner sum $k = \ell(x)$.
+With these probabilities, @eq-thm-expected-length-sum-2 becomes
+
+$$\expcodelen = \sum_{k} \sum_{x : \codelenf{x} = k} k \, p(x).$$ {#eq-thm-expected-length-sum-3}
+
+On the inner sum $k = \codelenf{x}$.
 Every value $x$ lies in exactly one inner sum,
 so the double sum runs once over each value:
 
-$$L = \sum_{x} \ell(x) \, p(x).$$ {#eq-thm-expected-length-sum-4}
+$$\expcodelen = \sum_{x} \codelenf{x} \, p(x).$$ {#eq-thm-expected-length-sum-4}
 
 :::

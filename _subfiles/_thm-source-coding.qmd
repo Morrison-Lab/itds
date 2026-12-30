@@ -8,10 +8,14 @@ and let $\entropyf{X}$ be its
 with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 
 1. Every [uniquely decodable](#def-uniquely-decodable) [binary code](#def-code) for $X$
-   has [expected length](#def-expected-length) $L \ge \entropyf{X}$.
+   has an [expected length](#def-expected-length) no less than the entropy:
 
-2. Some uniquely decodable binary code for $X$ has expected length
-   $L < \entropyf{X} + 1$.
+   $$\expcodelen \ge \entropyf{X}.$$ {#eq-source-coding-every-code}
+
+2. Some uniquely decodable binary code for $X$
+   has an expected length less than $1$ above the entropy:
+
+   $$\expcodelen < \entropyf{X} + 1.$$ {#eq-source-coding-some-code}
 
 3. Coding $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of $X$ at a time,
    some uniquely decodable binary code spends, on average,
