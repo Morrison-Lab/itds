@@ -15,6 +15,6 @@ class_counts
 Let $X$ be the passenger class of one of these people, [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
 Let $Y$ be "yes" if that person survived, and "no" otherwise.
 
-For which passenger classes $x$ is $\entropyf{Y \given X = x}$ larger than $\entropyf{Y}$? <!-- check-bare-mid: allow: the macros have no conditional entropy -->
+For which passenger classes $x$ is $\entropyf{Y \given X = x}$ larger than $\entropyf{Y}$?
 
 :::

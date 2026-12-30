@@ -2,7 +2,7 @@
 #### A channel that flips one bit in ten
 
 For a [binary symmetric channel](#def-binary-symmetric-channel)
-with $\epsilon = 0.1$,
+with $\flipprob = 0.1$,
 
 $$
 \begin{aligned}
@@ -19,12 +19,12 @@ $$C \approx 1 - 0.469 = 0.531 \text{ bits per channel use}.$$ {#eq-exm-bsc-capac
 
 Each use carries one [bit](entropy.qmd#def-bit),
 but on average only about half a bit of it gets through.
-At $\epsilon = 1/2$, $h(1/2) = 1$ and $C = 0$:
+At a crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $1/2$, the capacity is $0$:
 the output is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [input](#def-channel).
-At $\epsilon = 1$, $C = 1$ again,
+At a crossover probability of $1$, the capacity is $1$ bit per use again,
 since the receiver can flip every bit back.
 
-@fig-bsc-capacity shows the capacity at every crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+@fig-bsc-capacity shows the capacity at every crossover probability.
 
 ::: {#fig-bsc-capacity}
 

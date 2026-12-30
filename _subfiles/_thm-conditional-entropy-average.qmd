@@ -1,15 +1,15 @@
 :::{#thm-conditional-entropy-average}
 #### Conditional entropy as an average of entropies given a value
 
-For $X$ and $Y$ as in @def-joint-surprisal,
-the [conditional entropy](#def-conditional-entropy) of $Y$ given $X$
+Take $X$ and $Y$ as in @def-joint-surprisal,
+and let $p(x) \eqdef \P(X=x)$.
+The [conditional entropy](#def-conditional-entropy) of $Y$ given $X$
 adds up the [entropy of $Y$ given each value](#def-entropy-given-value) of $X$,
 weighted by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p(x)$ of that value:
 
 $$\entropyf{Y \given X} = \sum_{x} p(x) \, \entropyf{Y \given X=x},$$ {#eq-conditional-entropy-average}
 
-where $p(x) \eqdef \P(X=x)$,
-and the sum runs over the values $x$ whose probability $p(x)$ is positive.
+where the sum runs over the values $x$ whose probability $p(x)$ is positive.
 
 :::
 

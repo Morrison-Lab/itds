@@ -5,19 +5,19 @@
 Dividing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of the counts in @exr-antigen-test-capacity by its sum gives the [channel](#def-channel).
 A positive laboratory result gives a positive rapid result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $a = 32 / 40$.
 A negative laboratory result gives one with probability $b = 2 / 187$.
-Let $\pi$ be the probability that the laboratory result is positive.
-Then the rapid result is positive with probability $r = \pi a + (1 - \pi) b$.
+Let $\prob$ be the probability that the laboratory result is positive.
+Then the rapid result is positive with probability $r = \prob a + (1 - \prob) b$.
 
 Let $h$ be the [binary entropy function](#def-binary-entropy).
 The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$ is $h(r)$.
-The [conditional entropy](entropy.qmd#def-conditional-entropy) $\entropyf{Y \mid X}$ is $\pi h(a) + (1 - \pi) h(b)$. <!-- check-bare-mid: allow: the macros have no conditional entropy -->
+The [conditional entropy](entropy.qmd#def-conditional-entropy) $\entropyf{Y \given X}$ is $\prob h(a) + (1 - \prob) h(b)$.
 [The mutual information is their difference](mutual-information.qmd#thm-mutual-information-reduction):
 
 $$
-\mutinfof{X}{Y} = h(r) - \pi h(a) - (1 - \pi) h(b).
+\mutinfof{X}{Y} = h(r) - \prob h(a) - (1 - \prob) h(b).
 $$ {#eq-sol-antigen-test-capacity}
 
-The function `optimize()` finds the $\pi$ that makes this largest:
+The function `optimize()` finds the $\prob$ that makes this largest:
 
 ```{r}
 #| label: antigen-capacity
@@ -43,11 +43,11 @@ round(unlist(best_share), 3)
 ```
 
 The [capacity](#def-channel-capacity) is about `r sprintf("%.2f", best_share$objective)` [bits](entropy.qmd#def-bit),
-and $\pi \approx `r sprintf("%.2f", best_share$maximum)`$ achieves it.
+and $\prob \approx `r sprintf("%.2f", best_share$maximum)`$ achieves it.
 @fig-antigen-test-capacity marks both numbers with a triangle.
 
 In this study, `r round(100 * study_share)`% of the people had a positive laboratory result.
-At that $\pi$ one rapid result gives about `r sprintf("%.2f", rapid_bits(study_share))` bits.
+At that $\prob$ one rapid result gives about `r sprintf("%.2f", rapid_bits(study_share))` bits.
 
 ```{r}
 #| label: fig-antigen-test-capacity
