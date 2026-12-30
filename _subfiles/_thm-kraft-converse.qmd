@@ -1,13 +1,14 @@
 :::{#thm-kraft-converse}
 #### Prefix codes exist for lengths that satisfy Kraft's inequality
 
-Let $\ell_1 \le \ell_2 \le \cdots \le \ell_n$
-be [positive integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-positive-integer)s with
+Let $\codelen_i$, for $i = 1, 2, \ldots, n$,
+be [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) in nondecreasing order
+for which the formula in [Kraft's inequality](#thm-kraft-inequality) holds:
 
-$$\sumto{i}{n} 2^{-\ell_i} \le 1.$$ {#eq-kraft-converse}
+$$\sumto{i}{n} 2^{-\codelen_i} \le 1.$$ {#eq-kraft-converse}
 
 Then some [prefix code](#def-prefix-code) on $n$ values
-has [codeword length](source-coding.qmd#def-code)s $\ell_1, \ldots, \ell_n$.
+has these numbers as its [codeword lengths](source-coding.qmd#def-code).
 
 :::
 
@@ -15,35 +16,57 @@ has [codeword length](source-coding.qmd#def-code)s $\ell_1, \ldots, \ell_n$.
 
 For each $i$, let
 
-$$a_i = \sumof{j < i} 2^{-\ell_j},$$ {#eq-kraft-converse-2}
+$$a_i = \sumof{j < i} 2^{-\codelen_j},$$ {#eq-kraft-converse-2}
 
 so that $a_1 = 0$.
-Let the codeword $c_i$ be the $\ell_i$ [bits](entropy.qmd#def-bit)
-that spell $N_i = 2^{\ell_i} a_i$ as a base-2 number,
-with zeros added at the front to reach $\ell_i$ digits.
+Let $N_i = 2^{\codelen_i} a_i$.
+Let the [codeword](source-coding.qmd#def-code) $c_i$ be the $\codelen_i$ [bits](entropy.qmd#def-bit)
+that spell $N_i$ as a base-2 number,
+with zeros added at the front to reach $\codelen_i$ digits.
 
-The codeword $c_i$ is well defined if $N_i$ is an [integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers)
-with $0 \le N_i < 2^{\ell_i}$.
-Each term of $N_i = \sumof{j < i} 2^{\ell_i - \ell_j}$ is an integer,
-because $\ell_j \le \ell_i$.
+This choice needs $N_i$ to be an [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers)
+that is at least $0$ and at most $2^{\codelen_i} - 1$.
+It is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of positive terms,
+
+$$N_i = \sumof{j < i} 2^{\codelen_i - \codelen_j},$$ {#eq-kraft-converse-3}
+
+and each term is an integer
+because $\codelen_j \le \codelen_i$.
+The sum has no terms when $i = 1$,
+which makes $N_1 = 0$.
 By the assumption,
-$a_i + 2^{-\ell_i} \le \sumof{j \le i} 2^{-\ell_j} \le 1$,
-so $N_i \le 2^{\ell_i} - 1 < 2^{\ell_i}$.
+
+$$a_i + 2^{-\codelen_i} = \sumof{j \le i} 2^{-\codelen_j} \le 1.$$ {#eq-kraft-converse-4}
+
+Both sides times $2^{\codelen_i}$, minus $1$, give
+
+$$N_i \le 2^{\codelen_i} - 1.$$ {#eq-kraft-converse-5}
 
 Suppose that $c_i$ were the beginning of $c_k$ for some $i < k$.
-The first $\ell_i$ digits of $c_k$ are the base-2 digits
-of the integer part of $N_k / 2^{\ell_k - \ell_i} = 2^{\ell_i} a_k$.
+The first $\codelen_i$ digits of $c_k$ are the base-2 digits
+of the integer part of $N_k / 2^{\codelen_k - \codelen_i} = 2^{\codelen_i} a_k$.
 Because $c_i$ is these digits,
 this integer part is $N_i$.
 
-But $a_k = a_i + \sumof{i \le j < k} 2^{-\ell_j} \ge a_i + 2^{-\ell_i}$,
-so $2^{\ell_i} a_k \ge N_i + 1$,
-which makes the integer part of $2^{\ell_i} a_k$ at least $N_i + 1$, not $N_i$.
+But $a_k$ is the sum of $a_i$ and the terms from $j = i$ to $j = k - 1$.
+The term at $j = i$ is $2^{-\codelen_i}$,
+so
+
+$$a_k \ge a_i + 2^{-\codelen_i}.$$ {#eq-kraft-converse-6}
+
+Both sides times $2^{\codelen_i}$ give
+
+$$2^{\codelen_i} a_k \ge N_i + 1.$$ {#eq-kraft-converse-7}
+
+So the integer part of $2^{\codelen_i} a_k$ is at least $N_i + 1$, not $N_i$.
 This [contradiction](https://morrison-lab.github.io/mcs/chapters/equivalence-negation.html#def-contradiction)
 shows that no $c_i$ with $i < k$ begins $c_k$.
-Nor can $c_k$ be the beginning of $c_i$ with $i < k$:
-that would give $\ell_k \le \ell_i$,
-so $\ell_k = \ell_i$ and $c_k = c_i$,
+
+Nor can $c_k$ be the beginning of $c_i$ with $i < k$.
+If it were,
+$c_k$ would be no longer than $c_i$.
+The lengths are in nondecreasing order,
+so the two codewords would have the same length and be equal,
 which the first case excludes.
 
 :::

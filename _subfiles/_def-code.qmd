@@ -1,8 +1,10 @@
 :::{#def-code}
 #### Binary code
 
+<!-- def-prose-ok: a code is a rule that assigns strings, so it has no formula -->
+
 Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv).
 A **binary code** for $X$ assigns each value $x$ a *codeword*,
-a string of $\ell(x)$ [bits](entropy.qmd#def-bit).
+a [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of $\codelenf{x}$ [bits](entropy.qmd#def-bit).
 
 :::

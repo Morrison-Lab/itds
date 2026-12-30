@@ -4,9 +4,9 @@
 Let $X$ have five values with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (0.4, 0.2, 0.2, 0.1, 0.1)$.
 The code below carries out the construction of @def-huffman-code,
 breaking ties in favor of the node listed first.
-It then computes the [expected length](source-coding.qmd#def-expected-length) $L$ of the code,
+It then computes the [expected length](source-coding.qmd#def-expected-length) $\expcodelen$ of the code,
 the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) $\entropyf{X}$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm),
-and the sum $\sumof{x} 2^{-\ell(x)}$ of @thm-kraft-inequality.
+and the sum $\sumof{x} 2^{-\codelenf{x}}$ of @thm-kraft-inequality.
 
 ```{r}
 #| label: huffman-code
@@ -42,10 +42,10 @@ data.frame(p = p, codeword = codewords, length = len)
 c(expected_length = expected_length, entropy = entropy, kraft_sum = kraft_sum)
 ```
 
-The code has expected length $L = `r expected_length`$ [bits](entropy.qmd#def-bit)
+The code has expected length $\expcodelen = `r expected_length`$ [bits](entropy.qmd#def-bit)
 and the source has entropy $\entropyf{X} = `r round(entropy, 3)`$ bits,
-so $L - \entropyf{X} = `r round(expected_length - entropy, 3)`$ bits.
-The sum $\sumof{x} 2^{-\ell(x)} = `r kraft_sum`$ is the largest value @thm-kraft-inequality allows,
+so $\expcodelen - \entropyf{X} = `r round(expected_length - entropy, 3)`$ bits.
+The sum $\sumof{x} 2^{-\codelenf{x}} = `r kraft_sum`$ is the largest value @thm-kraft-inequality allows,
 and no codeword is the beginning of another, as @thm-huffman-prefix-code says.
 
 @fig-huffman-code draws the code as a tree.

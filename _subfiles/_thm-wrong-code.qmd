@@ -1,37 +1,41 @@
 :::{#thm-wrong-code}
-#### The cost of coding with the wrong distribution
+#### A code built for the wrong distribution has an expected length near the cross-entropy
 
-Let $X$ take a finite number of values, with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$,
-and let $q$ be such a function,
-possibly different from $p$, with $q(x) > 0$ wherever $p(x) > 0$.
-Suppose a code gives each value $x$ with $p(x) > 0$
-the length $\ell(x) = \lceil -\log_2 q(x) \rceil$.
-Then its [expected length](#def-expected-length) $L$ under $p$ satisfies
+Let $X$ take a finite number of values, with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$.
+Let $q$ be a probability mass function on the same values, possibly different from $p$,
+that is positive at every value where $p$ is positive.
+Suppose a [binary code](#def-code) gives each value $x$ with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p(x)$
+the length $\codelenf{x} = \lceil -\log_2 q(x) \rceil$.
+Then its [expected length](#def-expected-length) $\expcodelen$ under $p$
+is at least the [cross-entropy](https://morrison-lab.github.io/pds/cross-entropy.html#def-cross-entropy) $\crossentropyf{p}{q}$ of $q$ relative to $p$,
+and less than $1$ above it:
 
-$$\crossentropyf{p}{q} \le L < \crossentropyf{p}{q} + 1,$$ {#eq-wrong-code}
+$$\expcodelen \in [\crossentropyf{p}{q}, \crossentropyf{p}{q} + 1).$$ {#eq-wrong-code}
 
-where $\crossentropyf{p}{q}$ is the
-[cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy)
-of $q$ relative to $p$, with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
+The cross-entropy here uses base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 
 :::
 
 ::: {.proof}
 
-Every sum here runs over the values $x$ with $p(x) > 0$.
-Rounding up adds less than one binary digit, so for each such $x$
+Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) here runs over the values $x$ with $p(x) > 0$.
+Rounding a number up adds at least $0$ and less than $1$.
+So for each such $x$
 
-$$-\log_2 q(x) \le \ell(x) < -\log_2 q(x) + 1.$$ {#eq-wrong-code-2}
+$$\codelenf{x} \ge -\log_2 q(x) \quad \text{and} \quad \codelenf{x} < -\log_2 q(x) + 1.$$ {#eq-wrong-code-2}
 
-Multiply each part by $p(x) > 0$ and sum.
-Since $\sum_{x} p(x) = 1$,
+Take each of these [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) times $p(x)$,
+and add over $x$.
+The left sides add up to the [expected length](#thm-expected-length-sum) $\expcodelen$.
+On the right sides, the terms with a [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm)
+add up to the [cross-entropy](https://morrison-lab.github.io/pds/cross-entropy.html#def-cross-entropy):
 
-$$
--\sum_{x} p(x) \log_2 q(x)
-\le \sum_{x} p(x) \, \ell(x)
-< -\sum_{x} p(x) \log_2 q(x) + 1.
-$$ {#eq-wrong-code-3}
+$$-\sum_{x} p(x) \log_2 q(x) = \crossentropyf{p}{q}.$$ {#eq-wrong-code-3}
 
-The middle sum is $L$ by @thm-expected-length-sum, and the outer sums are $\crossentropyf{p}{q}$.
+The term $1$ in the second inequality adds up to $1$,
+because the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p(x)$ do.
+So the two inequalities give
+
+$$\expcodelen \ge \crossentropyf{p}{q} \quad \text{and} \quad \expcodelen < \crossentropyf{p}{q} + 1.$$ {#eq-wrong-code-4}
 
 :::
