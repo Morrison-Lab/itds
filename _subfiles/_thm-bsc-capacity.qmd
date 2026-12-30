@@ -2,10 +2,10 @@
 #### Capacity of the binary symmetric channel
 
 The [binary symmetric channel](#def-binary-symmetric-channel)
-with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$
+with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\flipprob$
 has [capacity](channel-capacity.qmd#def-channel-capacity)
 
-$$C = 1 - h(\epsilon) \text{ bits per channel use},$$ {#eq-thm-bsc-capacity}
+$$C = 1 - h(\flipprob) \text{ bits per channel use},$$ {#eq-thm-bsc-capacity}
 
 where $h$ is the [binary entropy function](#def-binary-entropy).
 A uniform [input](#def-channel) achieves it.
@@ -17,14 +17,14 @@ A uniform [input](#def-channel) achieves it.
 Fix any [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) for $X$.
 By [mutual information as a reduction in entropy](mutual-information.qmd#thm-mutual-information-reduction),
 
-$$\mutinfof{X}{Y} = \entropyf{Y} - \entropyf{Y \mid X}.$$ {#eq-thm-bsc-capacity-2}
+$$\mutinfof{X}{Y} = \entropyf{Y} - \entropyf{Y \given X}.$$ {#eq-thm-bsc-capacity-2}
 
-Given $X = x$, the output equals $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \epsilon$
-and differs from it with probability $\epsilon$,
+Given $X = x$, the output equals $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \flipprob$
+and differs from it with probability $\flipprob$,
 so the [entropy of $Y$ given $X = x$](entropy.qmd#def-entropy-given-value)
-is $h(\epsilon)$ for both values of $x$.
+is $h(\flipprob)$ for both values of $x$.
 Averaging over $x$, the [conditional entropy](entropy.qmd#def-conditional-entropy)
-is $\entropyf{Y \mid X} = h(\epsilon)$, whatever $X$ is.
+is $\entropyf{Y \given X} = h(\flipprob)$, whatever $X$ is.
 
 $Y$ takes two values, so $\entropyf{Y} \le \log_2 2 = 1$ [bit](entropy.qmd#def-bit)
 [@cover2006elements, section 2.6].
@@ -33,8 +33,8 @@ Therefore
 $$
 \begin{aligned}
 \mutinfof{X}{Y}
-&= \entropyf{Y} - h(\epsilon) \\
-&\le 1 - h(\epsilon).
+&= \entropyf{Y} - h(\flipprob) \\
+&\le 1 - h(\flipprob).
 \end{aligned}
 $$ {#eq-thm-bsc-capacity-3}
 
@@ -43,13 +43,13 @@ If $X$ is uniform on $\{0, 1\}$, then
 $$
 \begin{aligned}
 \P(Y = 1)
-&= \P(X = 0) \, \epsilon + \P(X = 1) \, (1 - \epsilon) \\
-&= \tfrac{1}{2} \epsilon + \tfrac{1}{2} (1 - \epsilon) \\
+&= \P(X = 0) \, \flipprob + \P(X = 1) \, (1 - \flipprob) \\
+&= \tfrac{1}{2} \flipprob + \tfrac{1}{2} (1 - \flipprob) \\
 &= \tfrac{1}{2},
 \end{aligned}
 $$ {#eq-thm-bsc-capacity-4}
 
-so $\entropyf{Y} = 1$ bit and $\mutinfof{X}{Y} = 1 - h(\epsilon)$.
+so $\entropyf{Y} = 1$ bit and $\mutinfof{X}{Y} = 1 - h(\flipprob)$.
 This value is attained, so it is the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) $C$.
 
 :::

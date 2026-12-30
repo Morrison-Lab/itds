@@ -1,0 +1,56 @@
+::: {#sol-bec-output-entropy}
+
+The [chain rule for entropy](entropy.qmd#thm-entropy-chain-rule) in both orders gives
+
+$$
+\begin{aligned}
+\entropyf{Y, E} &= \entropyf{Y} + \entropyf{E \given Y} \\
+\entropyf{Y, E} &= \entropyf{E} + \entropyf{Y \given E}.
+\end{aligned}
+$$ {#eq-sol-bec-output-entropy}
+
+The output shows whether an erasure happened:
+
+$$\entropyf{E \given Y} = 0.$$ {#eq-sol-bec-output-entropy-2}
+
+Equating the two expansions then gives
+
+$$\entropyf{Y} = \entropyf{E} + \entropyf{Y \given E}.$$ {#eq-sol-bec-output-entropy-3}
+
+An erasure has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha$ for every [input](#def-channel):
+
+$$\entropyf{E} = h(\alpha).$$ {#eq-sol-bec-output-entropy-4}
+
+After an erasure, the output is certain:
+
+$$\entropyf{Y \given E = 1} = 0.$$ {#eq-sol-bec-output-entropy-5}
+
+The erasure probability is the same for every input,
+so the erasure is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the input.
+Without an erasure, the output equals the input:
+
+$$
+\begin{aligned}
+\P(Y = 1 \given E = 0)
+&= \P(X = 1 \given E = 0) \\
+&= \P(X = 1) && \text{(independence)} \\
+&= \prob.
+\end{aligned}
+$$ {#eq-sol-bec-output-entropy-6}
+
+The output then has the entropy of the input:
+
+$$\entropyf{Y \given E = 0} = h(\prob).$$ {#eq-sol-bec-output-entropy-7}
+
+Substituting the entropies into @eq-sol-bec-output-entropy-3 gives
+
+$$
+\begin{aligned}
+\entropyf{Y}
+&= \entropyf{E} + \P(E = 1) \, \entropyf{Y \given E = 1} + \P(E = 0) \, \entropyf{Y \given E = 0} \\
+&= h(\alpha) + \alpha \cdot 0 + (1 - \alpha) \, h(\prob) \\
+&= h(\alpha) + (1 - \alpha) \, h(\prob).
+\end{aligned}
+$$ {#eq-sol-bec-output-entropy-8}
+
+:::

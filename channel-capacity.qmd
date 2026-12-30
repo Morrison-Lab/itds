@@ -94,6 +94,22 @@ between what goes in and what comes out.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exr-bec-conditional-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-bec-conditional-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-bec-output-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-bec-output-entropy.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_exr-bec-capacity.qmd >}}
 
 {{< slidebreak >}}

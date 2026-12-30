@@ -1,22 +1,9 @@
 ::: {#exr-bec-capacity}
 #### Capacity of the binary erasure channel
 
-Send $X$ through the [binary erasure channel](#def-binary-erasure-channel)
-with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha$, where $0 < \alpha < 1$,
-and write $\pi \eqdef \P(X = 1)$.
-Let $E$ be $1$ if the output $Y$ is the erasure symbol $\mathrm{e}$, and $0$ otherwise.
-Use base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) and the
-[binary entropy function](#def-binary-entropy) $h$.
+The [binary erasure channel](#def-binary-erasure-channel) of @exr-bec-output-entropy
+has erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha \in (0, 1)$.
 
-1. Show that $\entropyf{Y \mid X} = h(\alpha)$.
-
-2. $E$ is a function of $Y$.
-   Use the [chain rule for entropy](entropy.qmd#thm-entropy-chain-rule),
-   expanded in both orders, to show that $\entropyf{Y} = \entropyf{E} + \entropyf{Y \mid E}$.
-
-3. Show that $\entropyf{Y} = h(\alpha) + (1 - \alpha) \, h(\pi)$.
-
-4. Conclude that the [capacity](channel-capacity.qmd#def-channel-capacity) is
-   $C = 1 - \alpha$ [bits](entropy.qmd#def-bit) per channel use.
+Find the [capacity](channel-capacity.qmd#def-channel-capacity) of this [channel](#def-channel) in [bits](entropy.qmd#def-bit) per use.
 
 :::

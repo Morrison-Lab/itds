@@ -1,0 +1,11 @@
+::: {#exr-bec-conditional-entropy}
+#### Entropy left in the output of the binary erasure channel
+
+Send $X$ through the [binary erasure channel](#def-binary-erasure-channel)
+with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha$,
+and let $Y$ be the output.
+Let $h$ be the [binary entropy function](#def-binary-entropy).
+
+Show that the [conditional entropy](entropy.qmd#def-conditional-entropy) of $Y$ given $X$ is $\entropyf{Y \given X} = h(\alpha)$.
+
+:::
