@@ -32,6 +32,9 @@ format:
       - _extensions/Morrison-Lab/qwx/cross-page-refs.lua
       - sun123zxy/callouty-theorem
       - coatless-quarto/custom-callout
+      # Prints characters that the PDF font lacks, such as the entropy symbol in
+      # code; LaTeX otherwise leaves them out (psw#395). From the qwx extension.
+      - _extensions/Morrison-Lab/qwx/handout-symbols.lua
     include-in-header:
       text: |
         \usepackage{needspace}

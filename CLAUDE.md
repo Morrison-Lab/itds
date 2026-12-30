@@ -48,6 +48,8 @@ Authoritative style guides:
 - `_extensions/` --- vendored Quarto extensions
 - `_extensions/Morrison-Lab/qwx/cross-page-refs.lua` --- filter from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) that gives each link to another page its published address, in PDF and Word handouts.
   Do not edit it here: the weekly site-scaffolding sync copies it.
+- `_extensions/Morrison-Lab/qwx/handout-symbols.lua` --- filter from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) that prints characters the PDF font lacks, such as `ℍ` in code.
+  The same sync copies it.
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography
