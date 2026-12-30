@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 19:46:58 (PST)
+Last modified: 2026-12-29 20:03:37 (PST)
 
 A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the [mutual information](mutual-information.llms.md#sec-mutual-information) between what goes in and what comes out.
 
@@ -426,7 +426,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > *Solution 3*.
 >
-> Dividing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of the table by its sum gives the [channel](#def-channel). A positive laboratory result gives a positive rapid result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $a = 32 / 40$. A negative laboratory result gives one with probability $b = 2 / 187$. Let $\pi$ be the probability that the laboratory result is positive. Then the rapid result is positive with probability $r = \pi a + (1 - \pi) b$.
+> Dividing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of the counts in [Exercise 3](#exr-antigen-test-capacity) by its sum gives the [channel](#def-channel). A positive laboratory result gives a positive rapid result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $a = 32 / 40$. A negative laboratory result gives one with probability $b = 2 / 187$. Let $\pi$ be the probability that the laboratory result is positive. Then the rapid result is positive with probability $r = \pi a + (1 - \pi) b$.
 >
 > Let $h$ be the [binary entropy function](#def-binary-entropy). The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$ is $h(r)$. The [conditional entropy](entropy.llms.md#def-conditional-entropy) ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}$ is $\pi h(a) + (1 - \pi) h(b)$. [The mutual information is their difference](mutual-information.llms.md#thm-mutual-information-reduction):
 >
@@ -577,7 +577,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > h(\epsilon) < \frac{1}{2}.
 > \tag{23}$$
 >
-> The function $h$ rises from $0$ at $\epsilon = 0$ to $1$ at $\epsilon = 1/2$. R finds where it crosses $1/2$ on the way up:
+> The function $h$ rises from $0$ at $\epsilon = 0$ to $1$ at $\epsilon = 1/2$. The function [`uniroot()`](https://rdrr.io/r/stats/uniroot.html) finds where it crosses $1/2$ on the way up:
 >
 > Show code
 >

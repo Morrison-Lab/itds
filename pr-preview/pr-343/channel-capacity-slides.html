@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 19:47:00 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 20:03:50 (PST)</p>
 </section><section class="slide level2"><p>A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the <a href="./mutual-information.html#sec-mutual-information">mutual information</a> between what goes in and what comes out.</p>
 </section><section id="sec-channels" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Channels</h2>
@@ -741,7 +741,7 @@ Figure&nbsp;4: <a href="#/def-channel-capacity">Capacity</a> of the <a href="#/d
 </section><section class="slide level2"><div id="sol-antigen-test-capacity" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file: X, Y, C and n are the variables, the capacity and the count of this page -->
-<p>Dividing each <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column">column</a> of the table by its sum gives the <a href="#/def-channel">channel</a>. A positive laboratory result gives a positive rapid result with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(a = 32 / 40\)</span>. A negative laboratory result gives one with probability <span class="math inline">\(b = 2 / 187\)</span>. Let <span class="math inline">\(\pi\)</span> be the probability that the laboratory result is positive. Then the rapid result is positive with probability <span class="math inline">\(r = \pi a + (1 - \pi) b\)</span>.</p>
+<p>Dividing each <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column">column</a> of the counts in <a href="#/exr-antigen-test-capacity" class="quarto-xref">Exercise&nbsp;3</a> by its sum gives the <a href="#/def-channel">channel</a>. A positive laboratory result gives a positive rapid result with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(a = 32 / 40\)</span>. A negative laboratory result gives one with probability <span class="math inline">\(b = 2 / 187\)</span>. Let <span class="math inline">\(\pi\)</span> be the probability that the laboratory result is positive. Then the rapid result is positive with probability <span class="math inline">\(r = \pi a + (1 - \pi) b\)</span>.</p>
 <p>Let <span class="math inline">\(h\)</span> be the <a href="#/def-binary-entropy">binary entropy function</a>. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of <span class="math inline">\(Y\)</span> is <span class="math inline">\(h(r)\)</span>. The <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}\)</span> is <span class="math inline">\(\pi h(a) + (1 - \pi) h(b)\)</span>. <!-- check-bare-mid: allow: the macros have no conditional entropy --> <a href="./mutual-information.html#thm-mutual-information-reduction">The mutual information is their difference</a>:</p>
 <p><span id="eq-sol-antigen-test-capacity"><span class="math display">\[
 {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = h(r) - \pi h(a) - (1 - \pi) h(b).
@@ -879,7 +879,7 @@ Figure&nbsp;5: The mutual information of the laboratory result and the rapid res
 \quad\text{that is,}\quad
 h(\epsilon) &lt; \frac{1}{2}.
 \tag{23}\]</span></span></p>
-<p>The function <span class="math inline">\(h\)</span> rises from <span class="math inline">\(0\)</span> at <span class="math inline">\(\epsilon = 0\)</span> to <span class="math inline">\(1\)</span> at <span class="math inline">\(\epsilon = 1/2\)</span>. R finds where it crosses <span class="math inline">\(1/2\)</span> on the way up:</p>
+<p>The function <span class="math inline">\(h\)</span> rises from <span class="math inline">\(0\)</span> at <span class="math inline">\(\epsilon = 0\)</span> to <span class="math inline">\(1\)</span> at <span class="math inline">\(\epsilon = 1/2\)</span>. The function <code><a href="https://rdrr.io/r/stats/uniroot.html">uniroot()</a></code> finds where it crosses <span class="math inline">\(1/2\)</span> on the way up:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>flip_entropy <span class="ot">&lt;-</span> <span class="cf">function</span>(prob) {</span>
 <span id="cb8-2"><a aria-label="2"></a>  <span class="sc">-</span>(prob <span class="sc">*</span> <span class="fu">log2</span>(prob) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> prob) <span class="sc">*</span> <span class="fu">log2</span>(<span class="dv">1</span> <span class="sc">-</span> prob))</span>
