@@ -2,7 +2,7 @@ project:
   type: website
   output-dir: _site
   # Writes dependency-graph.json: the prerequisite graph of the definitions and results (#20).
-  pre-render: python3 tools/build_dependency_graph.py --site ids --pages . --out dependency-graph.json
+  pre-render: python3 tools/build_dependency_graph.py --site itds --pages . --out dependency-graph.json
   # Writes _site/anchor-index.json, which page holds each id. The course sites
   # that link here, such as lds, read it to check and repoint their links.
   post-render:
