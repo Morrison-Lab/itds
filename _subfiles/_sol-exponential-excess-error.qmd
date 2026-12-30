@@ -1,0 +1,27 @@
+:::{#sol-exponential-excess-error}
+
+<!-- no-figure: the solution is one short calculation, and @fig-wrong-sign-costs draws the cost that it uses -->
+
+The [excess error](#def-excess-error) is at most about $0.199$.
+@sol-exponential-loss-cost gives the [cost of the wrong sign](#def-wrong-sign-cost),
+$1 - \sqrt{1 - \probgap^2}$.
+This cost is $0$ at $\probgap = 0$.
+It is also [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on),
+because its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\probgap / \sqrt{1 - \probgap^2}$ increases with $\probgap$.
+So @thm-surrogate-bound applies with $\comparefnf{\probgap} = 1 - \sqrt{1 - \probgap^2}$.
+It gives a [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) on the excess error $\popriskf{\predfn} - \leastrisk$:
+
+$$
+1 - \sqrt{1 - \paren{\popriskf{\predfn} - \leastrisk}^2} \le 0.02.
+$$ {#eq-sol-exponential-excess-error-bound}
+
+Solve for the excess error:
+
+$$
+\popriskf{\predfn} - \leastrisk \le \sqrt{1 - 0.98^2} \approx 0.199.
+$$ {#eq-sol-exponential-excess-error-value}
+
+An [excess margin risk](#def-margin-risk) of $0.02$ allows an excess error about ten times as large.
+Under the [hinge loss](#exm-margin-losses), @exm-surrogate-bound allows an excess error of only $0.02$.
+
+:::
