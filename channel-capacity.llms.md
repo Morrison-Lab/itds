@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-30 01:57:36 (PST)
+Last modified: 2026-12-30 08:13:17 (PST)
 
 A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the [mutual information](mutual-information.llms.md#sec-mutual-information) between what goes in and what comes out.
 
@@ -107,6 +117,57 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
+> **Exercise 1 (The first length where a flip is likely)**  
+>
+> Send $n$ digits through the [binary symmetric channel](#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$.
+>
+> What is the smallest $n$ for which at least one flip is more likely than none?
+
+> **NOTE:**
+>
+> *Solution 1*.
+>
+> The [channel is memoryless](#def-channel), so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that all $n$ digits arrive without a flip is $0.9^n$. At least one flip is more likely than none when $0.9^n < 0.5$. Take [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of both sides, and divide by the negative number $\log 0.9$:
+>
+> $$n > \frac{\log 0.5}{\log 0.9} \approx 6.58.
+> \tag{4}$$
+>
+> The smallest such whole number is $n = 7$. Seven digits arrive without a flip with probability $0.9^7 \approx 0.478$, and six digits with probability $0.9^6 \approx 0.531$. [Figure 2](#fig-first-likely-flip) shows both.
+>
+> Show code
+>
+> ``` downlit
+> digits_sent <- 1:20
+> no_flip_prob <- 0.9^digits_sent
+> is_likely <- no_flip_prob > 0.5
+> old_par <- par(mar = c(4, 4, 1, 1))
+> plot(
+>   digits_sent,
+>   no_flip_prob,
+>   pch = ifelse(is_likely, yes = 19, no = 17),
+>   col = ifelse(is_likely, yes = "#0072B2", no = "#D55E00"),
+>   las = 1,
+>   ylim = c(0, 1),
+>   xlab = "Digits sent",
+>   ylab = "Probability of no flip"
+> )
+> abline(h = 0.5, lty = "dashed")
+> legend(
+>   "topright",
+>   legend = c("no flip more likely", "a flip more likely"),
+>   pch = c(19, 17),
+>   col = c("#0072B2", "#D55E00"),
+>   bty = "n"
+> )
+> par(old_par)
+> ```
+>
+> [![Twenty points that fall from 0.9 for 1 digit to about 0.12 for 20 digits. The points for 1 to 6 digits are above the dashed line at 0.5. The point for 7 digits is just below it, at about 0.48.](channel-capacity_files/figure-html/fig-first-likely-flip-1.png)](channel-capacity_files/figure-html/fig-first-likely-flip-1.png "Figure 2: The probability that every digit arrives without a flip, for a channel that flips one digit in ten. The dashed line is at one half.")
+>
+> Figure 2: The probability that every digit arrives without a flip, for a channel that flips one digit in ten. The dashed line is at one half.
+
+> **NOTE:**
+>
 > **Definition 3 (Binary erasure channel)** The **binary erasure channel** with *erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)* $\alpha \in [0, 1]$ is the [discrete memoryless channel](#def-channel) with $\mathcal{X} = \{0, 1\}$ and $\mathcal{Y} = \{0, \mathrm{e}, 1\}$ that delivers its [input](#def-channel) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \alpha$ and otherwise outputs the erasure symbol $\mathrm{e}$:
 >
 > $$p(y \mid x) =
@@ -115,13 +176,13 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > \alpha & \text{if } y = \mathrm{e}, \\
 > 0 & \text{otherwise}.
 > \end{cases}
-> \tag{4}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
-> **Example 3 (Four digits, one erased)** Send the digits $0110$ through the [binary erasure channel](#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$, drawn in [Figure 2](#fig-binary-erasure-channel). The second digit is erased, and the others arrive, with probability
+> **Example 3 (Four digits, one erased)** Send the digits $0110$ through the [binary erasure channel](#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$, drawn in [Figure 3](#fig-binary-erasure-channel). The second digit is erased, and the others arrive, with probability
 >
-> $$0.8 \cdot 0.2 \cdot 0.8 \cdot 0.8 = 0.1024. \tag{5}$$
+> $$0.8 \cdot 0.2 \cdot 0.8 \cdot 0.8 = 0.1024. \tag{6}$$
 >
 > The receiver sees which digit is missing, so only $0010$ and $0110$ are possible.
 >
@@ -140,9 +201,9 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > par(old_par)
 > ```
 >
-> [![Two dots on the left, the inputs 0 and 1, and three on the right, the outputs 0, e, and 1. Solid arrows from each input to the same output are labeled 0.8. Dashed arrows from both inputs to e are labeled 0.2.](channel-capacity_files/figure-html/binary-erasure-channel-1.svg)](channel-capacity_files/figure-html/binary-erasure-channel-1.svg "Figure 2: The binary erasure channel with erasure probability 0.2.")
+> [![Two dots on the left, the inputs 0 and 1, and three on the right, the outputs 0, e, and 1. Solid arrows from each input to the same output are labeled 0.8. Dashed arrows from both inputs to e are labeled 0.2.](channel-capacity_files/figure-html/binary-erasure-channel-1.svg)](channel-capacity_files/figure-html/binary-erasure-channel-1.svg "Figure 3: The binary erasure channel with erasure probability 0.2.")
 >
-> Figure 2: The [binary erasure channel](#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$.
+> Figure 3: The [binary erasure channel](#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.2$.
 
 > **NOTE:**
 >
@@ -154,7 +215,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > **Definition 4 (Channel capacity)** Send one [input](#def-channel) $X$ through a [discrete memoryless channel](#def-channel), and let $Y$ be the output. The [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) of $(X, Y)$ is $\mathbb{P}(X = x, Y = y) = \mathbb{P}(X = x) \, p(y \mid x)$, so the [mutual information](mutual-information.llms.md#def-mutual-information) ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}$ depends on the channel and on the input [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf). The **capacity** of the channel is the largest mutual information any choice of $X$ achieves:
 >
-> $$C \stackrel{\text{def}}{=}\max_{\mathbb{P}(X = \cdot)} {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}, \tag{6}$$
+> $$C \stackrel{\text{def}}{=}\max_{\mathbb{P}(X = \cdot)} {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}, \tag{7}$$
 >
 > where the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) runs over all [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on $\mathcal{X}$ ([Cover and Thomas 2006, chap. 7](#ref-cover2006elements)). With base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), $C$ is measured in [bits](entropy.llms.md#def-bit) per channel use.
 
@@ -164,7 +225,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > Press a key on the keyboard of [Example 1](#exm-channel). Given the key, the printed letter is one of two equally likely letters, so its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $1$ [bit](entropy.llms.md#def-bit). Before the key is known, the entropy of the letter is [at most the logarithm of the number of values](mutual-information.llms.md#thm-entropy-at-most-log-values), $\log_2 3$. By the [reduction formula for mutual information](mutual-information.llms.md#thm-mutual-information-reduction), the mutual information is at most
 >
-> $$\log_2 3 - 1 \approx 0.585 \text{ bits}. \tag{7}$$
+> $$\log_2 3 - 1 \approx 0.585 \text{ bits}. \tag{8}$$
 >
 > A [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) choice of key makes the three letters equally likely, and reaches this number. So $\log_2 3 - 1$ bits is the [capacity](#def-channel-capacity) of the keyboard.
 
@@ -176,7 +237,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > **Definition 5 (Binary entropy function)** The **binary entropy function** is
 >
-> $$h(\epsilon) \stackrel{\text{def}}{=}-\epsilon \log_2 \epsilon - (1 - \epsilon) \log_2 (1 - \epsilon) \tag{8}$$
+> $$h(\epsilon) \stackrel{\text{def}}{=}-\epsilon \log_2 \epsilon - (1 - \epsilon) \log_2 (1 - \epsilon) \tag{9}$$
 >
 > for $0 < \epsilon < 1$, with $h(0) = h(1) \stackrel{\text{def}}{=}0$.
 
@@ -191,7 +252,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > &\approx 0.5 + 0.311 \\
 > &= 0.811 \text{ bits}.
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 >
 > This number is the value of the [binary entropy function](#def-binary-entropy) at $0.25$. Its value at $0.75$ is the same, because exchanging heads and tails only swaps the two terms of the sum.
 
@@ -203,7 +264,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > **Theorem 1 (Capacity of the binary symmetric channel)** The [binary symmetric channel](#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$ has [capacity](channel-capacity.llms.md#def-channel-capacity)
 >
-> $$C = 1 - h(\epsilon) \text{ bits per channel use}, \tag{10}$$
+> $$C = 1 - h(\epsilon) \text{ bits per channel use}, \tag{11}$$
 >
 > where $h$ is the [binary entropy function](#def-binary-entropy). A uniform [input](#def-channel) achieves it.
 
@@ -211,7 +272,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > *Proof*. Fix any [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) for $X$. By [mutual information as a reduction in entropy](mutual-information.llms.md#thm-mutual-information-reduction),
 >
-> $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{11}$$
+> $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{12}$$
 >
 > Given $X = x$, the output equals $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \epsilon$ and differs from it with probability $\epsilon$, so the [entropy of](entropy.llms.md#def-entropy-given-value) $Y$ given $X = x$ is $h(\epsilon)$ for both values of $x$. Averaging over $x$, the [conditional entropy](entropy.llms.md#def-conditional-entropy) is ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = h(\epsilon)$, whatever $X$ is.
 >
@@ -222,7 +283,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > &= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - h(\epsilon) \\
 > &\le 1 - h(\epsilon).
 > \end{aligned}
-> \tag{12}$$
+> \tag{13}$$
 >
 > If $X$ is uniform on $\{0, 1\}$, then
 >
@@ -232,7 +293,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > &= \tfrac{1}{2} \epsilon + \tfrac{1}{2} (1 - \epsilon) \\
 > &= \tfrac{1}{2},
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 >
 > so ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = 1$ bit and ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = 1 - h(\epsilon)$. This value is attained, so it is the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) $C$.
 
@@ -246,15 +307,15 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > &\approx 0.332 + 0.137 \\
 > &\approx 0.469 \text{ bits},
 > \end{aligned}
-> \tag{14}$$
+> \tag{15}$$
 >
 > so by [Theorem 1](#thm-bsc-capacity) the [capacity](channel-capacity.llms.md#def-channel-capacity) is
 >
-> $$C \approx 1 - 0.469 = 0.531 \text{ bits per channel use}. \tag{15}$$
+> $$C \approx 1 - 0.469 = 0.531 \text{ bits per channel use}. \tag{16}$$
 >
 > Each use carries one [bit](entropy.llms.md#def-bit), but on average only about half a bit of it gets through. At $\epsilon = 1/2$, $h(1/2) = 1$ and $C = 0$: the output is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [input](#def-channel). At $\epsilon = 1$, $C = 1$ again, since the receiver can flip every bit back.
 >
-> [Figure 3](#fig-bsc-capacity) shows the capacity at every crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+> [Figure 4](#fig-bsc-capacity) shows the capacity at every crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 >
 > Show code
 >
@@ -283,13 +344,13 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > par(old_par)
 > ```
 >
-> [![Line chart of capacity in bits per use against the crossover probability from 0 to 1. The curve is a symmetric valley. It starts at 1, falls to 0 at one half, and climbs back to 1. A dot marks about 0.53 bits at a crossover probability of 0.1.](channel-capacity_files/figure-html/bsc-capacity-figure-1.svg)](channel-capacity_files/figure-html/bsc-capacity-figure-1.svg "Figure 3: Capacity of the binary symmetric channel, with a dot at the channel of this example.")
+> [![Line chart of capacity in bits per use against the crossover probability from 0 to 1. The curve is a symmetric valley. It starts at 1, falls to 0 at one half, and climbs back to 1. A dot marks about 0.53 bits at a crossover probability of 0.1.](channel-capacity_files/figure-html/bsc-capacity-figure-1.svg)](channel-capacity_files/figure-html/bsc-capacity-figure-1.svg "Figure 4: Capacity of the binary symmetric channel, with a dot at the channel of this example.")
 >
-> Figure 3: [Capacity](#def-channel-capacity) of the [binary symmetric channel](#def-binary-symmetric-channel), with a dot at the channel of this example.
+> Figure 4: [Capacity](#def-channel-capacity) of the [binary symmetric channel](#def-binary-symmetric-channel), with a dot at the channel of this example.
 
 > **NOTE:**
 >
-> **Exercise 1 (Capacity of the binary erasure channel)** Send $X$ through the [binary erasure channel](#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha$, where $0 < \alpha < 1$, and write $\pi \stackrel{\text{def}}{=}\mathbb{P}(X = 1)$. Let $E$ be $1$ if the output $Y$ is the erasure symbol $\mathrm{e}$, and $0$ otherwise. Use base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) and the [binary entropy function](#def-binary-entropy) $h$.
+> **Exercise 2 (Capacity of the binary erasure channel)** Send $X$ through the [binary erasure channel](#def-binary-erasure-channel) with erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha$, where $0 < \alpha < 1$, and write $\pi \stackrel{\text{def}}{=}\mathbb{P}(X = 1)$. Let $E$ be $1$ if the output $Y$ is the erasure symbol $\mathrm{e}$, and $0$ otherwise. Use base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) and the [binary entropy function](#def-binary-entropy) $h$.
 >
 > 1.  Show that ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = h(\alpha)$.
 >
@@ -301,13 +362,13 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 2*.
 >
 > 1.  Given $X = x$, the output is $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \alpha$ and $\mathrm{e}$ with probability $\alpha$, so ${\mathbb{H}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} = h(\alpha)$ for both values of $x$, and averaging over $x$ gives ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = h(\alpha)$.
 >
 > 2.  The chain rule gives
 >
->     $${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(E \mid Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y, E\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid E\right)\mathclose{}}. \tag{16}$$
+>     $${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(E \mid Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y, E\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid E\right)\mathclose{}}. \tag{17}$$
 >
 >     Each value $y$ of $Y$ fixes $E$, so ${\mathbb{H}\mathopen{}\left(E \mid Y = y\right)\mathclose{}} = 0$ for every $y$, and ${\mathbb{H}\mathopen{}\left(E \mid Y\right)\mathclose{}} = 0$. Hence ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid E\right)\mathclose{}}$.
 >
@@ -319,7 +380,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >     &= h(\alpha) + \alpha \cdot 0 + (1 - \alpha) \, h(\pi) \\
 >     &= h(\alpha) + (1 - \alpha) \, h(\pi).
 >     \end{aligned}
->     \tag{17}$$
+>     \tag{18}$$
 >
 > 4.  Combining parts 1 and 3,
 >
@@ -329,9 +390,117 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >     &= h(\alpha) + (1 - \alpha) \, h(\pi) - h(\alpha) \\
 >     &= (1 - \alpha) \, h(\pi).
 >     \end{aligned}
->     \tag{18}$$
+>     \tag{19}$$
 >
 >     Since $h(\pi) \le 1$, with equality at $\pi = 1/2$, the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) over input [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) is $C = 1 - \alpha$. The receiver loses a share $\alpha$ of the [bits](entropy.llms.md#def-bit) and learns the rest exactly; Cover and Thomas ([2006, sec. 7.1](#ref-cover2006elements)) reach the same [capacity](channel-capacity.llms.md#def-channel-capacity).
+
+> **NOTE:**
+>
+> **Exercise 3 (A rapid test as a channel)**  
+>
+> Pray et al. ([2021](#ref-pray2021performance)) compared a rapid antigen [test](https://morrison-lab.github.io/sds/classification.html#def-diagnostic-test) for the coronavirus with a laboratory test. The table counts the results of $227$ people with symptoms at two universities:
+>
+> Show code
+>
+> ``` downlit
+> antigen <- matrix(
+>   c(32, 8, 2, 185),
+>   nrow = 2,
+>   dimnames = list(
+>     rapid = c("positive", "negative"),
+>     laboratory = c("positive", "negative")
+>   )
+> )
+> antigen
+> #>           laboratory
+> #> rapid      positive negative
+> #>   positive       32        2
+> #>   negative        8      185
+> ```
+>
+> Treat the rapid test as a [channel](#def-channel). Its [input](#def-channel) $X$ is the laboratory result. Its output $Y$ is the rapid result.
+>
+> Compute the [capacity](#def-channel-capacity) of this channel in [bits](entropy.llms.md#def-bit).
+
+> **NOTE:**
+>
+> *Solution 3*.
+>
+> Dividing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of the counts in [Exercise 3](#exr-antigen-test-capacity) by its sum gives the [channel](#def-channel). A positive laboratory result gives a positive rapid result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $a = 32 / 40$. A negative laboratory result gives one with probability $b = 2 / 187$. Let $\pi$ be the probability that the laboratory result is positive. Then the rapid result is positive with probability $r = \pi a + (1 - \pi) b$.
+>
+> Let $h$ be the [binary entropy function](#def-binary-entropy). The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$ is $h(r)$. The [conditional entropy](entropy.llms.md#def-conditional-entropy) ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}$ is $\pi h(a) + (1 - \pi) h(b)$. [The mutual information is their difference](mutual-information.llms.md#thm-mutual-information-reduction):
+>
+> $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = h(r) - \pi h(a) - (1 - \pi) h(b).
+> \tag{20}$$
+>
+> The function [`optimize()`](https://rdrr.io/r/stats/optimize.html) finds the $\pi$ that makes this largest:
+>
+> Show code
+>
+> ``` downlit
+> entropy_bits <- function(prob) {
+>   -(prob * log2(prob) + (1 - prob) * log2(1 - prob))
+> }
+> positive_rate <- antigen["positive", ] / colSums(antigen)
+> rapid_bits <- function(share) {
+>   output_prob <- share * positive_rate[["positive"]] +
+>     (1 - share) * positive_rate[["negative"]]
+>   entropy_bits(output_prob) -
+>     share * entropy_bits(positive_rate[["positive"]]) -
+>     (1 - share) * entropy_bits(positive_rate[["negative"]])
+> }
+> best_share <- optimize(
+>   rapid_bits,
+>   interval = c(0.001, 0.999),
+>   maximum = TRUE
+> )
+> study_share <- sum(antigen[, "positive"]) / sum(antigen)
+> round(unlist(best_share), 3)
+> #>   maximum objective 
+> #>     0.447     0.576
+> ```
+>
+> The [capacity](#def-channel-capacity) is about 0.58 [bits](entropy.llms.md#def-bit), and $\pi \approx 0.45$ achieves it. [Figure 5](#fig-antigen-test-capacity) marks both numbers with a triangle.
+>
+> In this study, 18% of the people had a positive laboratory result. At that $\pi$ one rapid result gives about 0.41 bits.
+>
+> Show code
+>
+> ``` downlit
+> share_grid <- seq(0.001, 0.999, length.out = 400)
+> old_par <- par(mar = c(4, 4, 1, 1))
+> plot(
+>   share_grid,
+>   rapid_bits(share_grid),
+>   type = "l",
+>   lwd = 2.5,
+>   las = 1,
+>   ylim = c(0, 0.7),
+>   xlab = "Probability of a positive laboratory result",
+>   ylab = "Mutual information (bits)"
+> )
+> marked_share <- c(best_share$maximum, study_share)
+> mark_color <- c("#0072B2", "#D55E00")
+> points(
+>   marked_share,
+>   rapid_bits(marked_share),
+>   pch = c(17, 19),
+>   cex = 1.4,
+>   col = mark_color
+> )
+> legend(
+>   "topright",
+>   legend = c("capacity", "this study"),
+>   pch = c(17, 19),
+>   col = mark_color,
+>   bty = "n"
+> )
+> par(old_par)
+> ```
+>
+> [![A curve that rises from 0 bits at probability 0 to a peak of about 0.58 bits at probability 0.45, marked with a triangle, and falls back to 0 at probability 1. A dot on the rising side marks the study, at probability 0.18 and about 0.41 bits.](channel-capacity_files/figure-html/fig-antigen-test-capacity-1.png)](channel-capacity_files/figure-html/fig-antigen-test-capacity-1.png "Figure 5: The mutual information of the laboratory result and the rapid result, for each probability of a positive laboratory result.")
+>
+> Figure 5: The mutual information of the laboratory result and the rapid result, for each probability of a positive laboratory result.
 
 ## 3 The noisy-channel coding theorem
 
@@ -348,7 +517,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > **Definition 7 (Rate of a channel code)** The **rate** of an $(M, n)$ [channel code](#def-channel-code) is
 >
-> $$R \stackrel{\text{def}}{=}\frac{\log_2 M}{n} \text{ bits per channel use}. \tag{19}$$
+> $$R \stackrel{\text{def}}{=}\frac{\log_2 M}{n} \text{ bits per channel use}. \tag{21}$$
 >
 > It is a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) in the general sense of a [quotient](https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient) of two quantities. Cover and Thomas ([2006, sec. 7.5](#ref-cover2006elements)) use the same formula for the rate.
 
@@ -368,7 +537,7 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > &= 3 (0.01)(0.9) + 0.001 \\
 > &= 0.028,
 > \end{aligned}
-> \tag{20}$$
+> \tag{22}$$
 >
 > down from $0.1$ for sending the bit once. Repeating more often lowers the error further, but the rate falls toward $0$ as it does. MacKay ([2003, chap. 1](#ref-mackay2003information)) works through this code.
 
@@ -393,6 +562,70 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
+> **Exercise 4 (Channels that allow a rate of one half)**  
+>
+> For which crossover [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$ does the [noisy-channel coding theorem](#thm-channel-coding) give [codes](#def-channel-code) of [rate](#def-code-rate) $1/2$ for the [binary symmetric channel](#def-binary-symmetric-channel) whose [maximal probability of error](#def-maximal-probability-of-error) [tends to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$?
+
+> **NOTE:**
+>
+> *Solution 4*.
+>
+> Part 1 of [Theorem 2](#thm-channel-coding) needs the [rate](#def-code-rate) to be below the [capacity](#def-channel-capacity) $C$. [The capacity of this channel is](#thm-bsc-capacity) $1 - h(\epsilon)$, where $h$ is the [binary entropy function](#def-binary-entropy). So the condition is
+>
+> $$\frac{1}{2} < 1 - h(\epsilon),
+> \quad\text{that is,}\quad
+> h(\epsilon) < \frac{1}{2}.
+> \tag{23}$$
+>
+> The function $h$ rises from $0$ at $\epsilon = 0$ to $1$ at $\epsilon = 1/2$. The function [`uniroot()`](https://rdrr.io/r/stats/uniroot.html) finds where it crosses $1/2$ on the way up:
+>
+> Show code
+>
+> ``` downlit
+> flip_entropy <- function(prob) {
+>   -(prob * log2(prob) + (1 - prob) * log2(1 - prob))
+> }
+> entropy_gap <- function(prob) flip_entropy(prob) - 0.5
+> crossing <- uniroot(entropy_gap, interval = c(0.001, 0.5), tol = 1e-8)
+> round(crossing$root, 3)
+> #> [1] 0.11
+> ```
+>
+> Swapping $\epsilon$ and $1 - \epsilon$ does not change $h$, so $h$ also crosses $1/2$ near $0.890$ on the way down. [Theorem 2](#thm-channel-coding) therefore gives [codes](#def-channel-code) of rate $1/2$ for $\epsilon$ below about $0.110$ and for $\epsilon$ above about $0.890$, the shaded parts of [Figure 6](#fig-crossover-for-rate-half). Between the two crossings the capacity is below $1/2$, and part 2 rules such codes out.
+>
+> Show code
+>
+> ``` downlit
+> flip_grid <- seq(0.001, 0.999, length.out = 400)
+> old_par <- par(mar = c(4, 4, 1, 1))
+> plot(
+>   x = NULL,
+>   xlim = c(0, 1),
+>   ylim = c(0, 1),
+>   las = 1,
+>   xlab = "Crossover probability",
+>   ylab = "Capacity (bits per use)"
+> )
+> rect(
+>   xleft = c(0, 1 - crossing$root),
+>   ybottom = 0,
+>   xright = c(crossing$root, 1),
+>   ytop = 1,
+>   col = "#cfe3f2",
+>   border = NA
+> )
+> lines(flip_grid, 1 - flip_entropy(flip_grid), lwd = 2.5, col = "#0072B2")
+> abline(h = 0.5, lty = "dashed")
+> box()
+> par(old_par)
+> ```
+>
+> [![A curve of the capacity against the crossover probability. It falls from 1 at probability 0 to 0 at probability one half, and climbs back to 1. The dashed line at one half meets the curve near 0.11 and 0.89. The regions left of 0.11 and right of 0.89 are shaded.](channel-capacity_files/figure-html/fig-crossover-for-rate-half-1.png)](channel-capacity_files/figure-html/fig-crossover-for-rate-half-1.png "Figure 6: The capacity of the binary symmetric channel. The dashed line is a rate of one half, and the shaded parts are where the capacity is above it.")
+>
+> Figure 6: The capacity of the binary symmetric channel. The dashed line is a rate of one half, and the shaded parts are where the capacity is above it.
+
+> **NOTE:**
+>
 > *Remark 4* (Reliable communication at a positive rate). [Example 7](#exm-repetition-code) makes fewer decoding mistakes, at a smaller [rate](#def-code-rate), and repetition alone drives the chance of a mistake to $0$ only as the rate falls to $0$. [Theorem 2](#thm-channel-coding) says that this trade-off is not forced: over the channel of [Example 6](#exm-bsc-capacity), long enough codes send about $0.53$ [bits](entropy.llms.md#def-bit) per channel use with a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of decoding mistakes as small as we like. Above [capacity](channel-capacity.llms.md#def-channel-capacity), no code can.
 >
 > Shannon ([1948](#ref-shannon1948mathematical)) stated this result and sketched its proof. The [Random codes](random-codes.llms.md) page proves part 1. Cover and Thomas ([2006, sec. 7.7](#ref-cover2006elements)) also prove it by choosing codewords randomly. [Fano’s inequality](fano-inequality.llms.md#sec-fano-channel) gives part 2, as in Cover and Thomas ([2006, sec. 7.9](#ref-cover2006elements)). MacKay ([2003, chap. 9](#ref-mackay2003information) and 10) gives another account.
@@ -402,6 +635,8 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 Cover, Thomas M., and Joy A. Thomas. 2006. *Elements of Information Theory*. 2nd ed. Wiley-Interscience. <https://doi.org/10.1002/047174882X>.
 
 MacKay, David J. C. 2003. *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press.
+
+Pray, Ian W., Laura Ford, Devlin Cole, et al. 2021. “Performance of an Antigen-Based Test for Asymptomatic and Symptomatic SARS-CoV-2 Testing at Two University Campuses — Wisconsin, September–October 2020.” *MMWR. Morbidity and Mortality Weekly Report* 69 (5152): 1642–47. <https://doi.org/10.15585/mmwr.mm695152a3>.
 
 Shannon, C. E. 1948. “A Mathematical Theory of Communication.” *Bell System Technical Journal* 27 (3): 379–423. <https://doi.org/10.1002/j.1538-7305.1948.tb01338.x>.
 

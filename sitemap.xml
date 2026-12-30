@@ -2,178 +2,178 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://morrison-lab.github.io/itds/variational-inference.html</loc>
-    <lastmod>2026-12-30T09:57:36.649Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.689Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/uniform-laws.html</loc>
-    <lastmod>2026-12-30T09:57:36.649Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.689Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/testing-two-distributions.html</loc>
-    <lastmod>2026-12-30T09:57:36.648Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/strong-data-processing.html</loc>
-    <lastmod>2026-12-30T09:57:36.647Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/source-coding.html</loc>
-    <lastmod>2026-12-30T09:57:36.647Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/random-codes.html</loc>
-    <lastmod>2026-12-30T09:57:36.647Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/perfect-secrecy.html</loc>
-    <lastmod>2026-12-30T09:57:36.647Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/online-learning.html</loc>
-    <lastmod>2026-12-30T09:57:36.647Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/model-selection-divergence.html</loc>
-    <lastmod>2026-12-30T09:57:36.646Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/minimax-lower-bounds.html</loc>
-    <lastmod>2026-12-30T09:57:36.646Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/maximum-entropy.html</loc>
-    <lastmod>2026-12-30T09:57:36.646Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/loss-functions-and-entropy.html</loc>
-    <lastmod>2026-12-30T09:57:36.646Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/kl-divergence.html</loc>
-    <lastmod>2026-12-30T09:57:36.646Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/huffman-codes.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/feature-selection.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/f-divergences.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/experimental-design.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/entropy.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/divergence-inequalities.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/constrained-lower-bounds.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.686Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/channel-capacity.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.686Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/bounded-differences.html</loc>
-    <lastmod>2026-12-30T09:57:36.644Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.686Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/assouad-method.html</loc>
-    <lastmod>2026-12-30T09:57:36.644Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.686Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/chain-rules.html</loc>
-    <lastmod>2026-12-30T09:57:36.644Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.686Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/concentration-inequalities.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.686Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/differential-privacy.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/divergence-lower-bounds.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/error-correcting-codes.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/exponential-weights.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/fano-inequality.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/gaussian-channel.html</loc>
-    <lastmod>2026-12-30T09:57:36.645Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/index.html</loc>
-    <lastmod>2026-12-30T09:57:36.646Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/ldpc-codes.html</loc>
-    <lastmod>2026-12-30T09:57:36.646Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/lossy-compression.html</loc>
-    <lastmod>2026-12-30T09:57:36.646Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/min-entropy.html</loc>
-    <lastmod>2026-12-30T09:57:36.646Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/minimum-description-length.html</loc>
-    <lastmod>2026-12-30T09:57:36.646Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.687Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/mutual-information.html</loc>
-    <lastmod>2026-12-30T09:57:36.647Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/pac-bayes-bounds.html</loc>
-    <lastmod>2026-12-30T09:57:36.647Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/proper-scoring-rules.html</loc>
-    <lastmod>2026-12-30T09:57:36.647Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/reed-solomon-codes.html</loc>
-    <lastmod>2026-12-30T09:57:36.647Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/stream-codes.html</loc>
-    <lastmod>2026-12-30T09:57:36.647Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/surrogate-losses.html</loc>
-    <lastmod>2026-12-30T09:57:36.648Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.688Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/typical-sets.html</loc>
-    <lastmod>2026-12-30T09:57:36.649Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.689Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/itds/van-trees-inequality.html</loc>
-    <lastmod>2026-12-30T09:57:36.649Z</lastmod>
+    <lastmod>2026-12-30T16:13:17.689Z</lastmod>
   </url>
 </urlset>
