@@ -9,8 +9,10 @@ $X_t$ depends only on the $N - 1$ variables just after it:
 for every choice of values $x_t, \ldots, x_n$ with $\P(X_{t+1} = x_{t+1}, \ldots, X_n = x_n) > 0$,
 
 $$
-\P(X_t = x_t \mid X_{t+1} = x_{t+1}, \ldots, X_n = x_n)
-= \P(X_t = x_t \mid X_{t+1} = x_{t+1}, \ldots, X_{t+N-1} = x_{t+N-1}).
+\begin{aligned}
+&\P(X_t = x_t \given X_{t+1} = x_{t+1}, \ldots, X_n = x_n) \\
+&\quad = \P(X_t = x_t \given X_{t+1} = x_{t+1}, \ldots, X_{t+N-1} = x_{t+N-1}).
+\end{aligned}
 $$ {#eq-exr-reversed-n-gram-model}
 
 :::

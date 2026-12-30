@@ -3,8 +3,10 @@
 
 For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$
 with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+the [mutual information](#def-mutual-information) is the [joint entropy](entropy.qmd#def-joint-entropy)
+minus the two [conditional entropies](entropy.qmd#def-conditional-entropy):
 
-$$\mutinfof{X}{Y} = \entropyf{X, Y} - \sb{\entropyf{X \mid Y} + \entropyf{Y \mid X}}.$$ {#eq-mutual-information-joint-minus-conditionals}
+$$\mutinfof{X}{Y} = \entropyf{X, Y} - \sb{\entropyf{X \given Y} + \entropyf{Y \given X}}.$$ {#eq-mutual-information-joint-minus-conditionals}
 
 :::
 
@@ -17,8 +19,8 @@ minus a [conditional entropy](entropy.qmd#def-conditional-entropy):
 
 $$
 \begin{aligned}
-\entropyf{X} &= \entropyf{X, Y} - \entropyf{Y \mid X} \\
-\entropyf{Y} &= \entropyf{X, Y} - \entropyf{X \mid Y}.
+\entropyf{X} &= \entropyf{X, Y} - \entropyf{Y \given X} \\
+\entropyf{Y} &= \entropyf{X, Y} - \entropyf{X \given Y}.
 \end{aligned}
 $$ {#eq-mutual-information-joint-minus-conditionals-2}
 
@@ -28,8 +30,8 @@ $$
 \begin{aligned}
 \mutinfof{X}{Y}
 &= \entropyf{X} + \entropyf{Y} - \entropyf{X, Y} \\
-&= \sb{\entropyf{X, Y} - \entropyf{Y \mid X}} + \sb{\entropyf{X, Y} - \entropyf{X \mid Y}} - \entropyf{X, Y} \\
-&= \entropyf{X, Y} - \sb{\entropyf{X \mid Y} + \entropyf{Y \mid X}}.
+&= \sb{\entropyf{X, Y} - \entropyf{Y \given X}} + \sb{\entropyf{X, Y} - \entropyf{X \given Y}} - \entropyf{X, Y} \\
+&= \entropyf{X, Y} - \sb{\entropyf{X \given Y} + \entropyf{Y \given X}}.
 \end{aligned}
 $$ {#eq-mutual-information-joint-minus-conditionals-3}
 

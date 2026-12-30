@@ -7,6 +7,6 @@ with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entr
 is the reduction in the [conditional entropy](entropy.qmd#def-conditional-entropy) of $Y$ given $Z$
 from also learning $X$:
 
-$$\cmutinfof{X}{Y}{Z} \eqdef \entropyf{Y \mid Z} - \entropyf{Y \mid X, Z}.$$ {#eq-def-conditional-mutual-information}
+$$\cmutinfof{X}{Y}{Z} \eqdef \entropyf{Y \given Z} - \entropyf{Y \given X, Z}.$$ {#eq-def-conditional-mutual-information}
 
 :::

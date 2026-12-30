@@ -2,7 +2,7 @@
 
 To shorten the displays,
 write $p(x_a, \ldots, x_b)$ for $\P(X_a = x_a, \ldots, X_b = x_b)$,
-and $p(x_a \mid x_c, \ldots, x_d)$ for $\P(X_a = x_a \mid X_c = x_c, \ldots, X_d = x_d)$.
+and $p(x_a \given x_c, \ldots, x_d)$ for $\P(X_a = x_a \given X_c = x_c, \ldots, X_d = x_d)$.
 Each value's subscript says which variable takes it.
 
 First, for each $s$ with $t + N \le s \le n$,
@@ -11,11 +11,11 @@ for values with $p(x_t, \ldots, x_{s-1}) > 0$,
 
 $$
 \begin{aligned}
-p(x_s \mid x_t, \ldots, x_{s-1})
-&= \sum_{x_1, \ldots, x_{t-1}} p(x_1, \ldots, x_{t-1} \mid x_t, \ldots, x_{s-1}) \, p(x_s \mid x_1, \ldots, x_{s-1}) \\
-&= \sum_{x_1, \ldots, x_{t-1}} p(x_1, \ldots, x_{t-1} \mid x_t, \ldots, x_{s-1}) \, p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}) \\
-&= p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}) \sum_{x_1, \ldots, x_{t-1}} p(x_1, \ldots, x_{t-1} \mid x_t, \ldots, x_{s-1}) \\
-&= p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}).
+p(x_s \given x_t, \ldots, x_{s-1})
+&= \sum_{x_1, \ldots, x_{t-1}} p(x_1, \ldots, x_{t-1} \given x_t, \ldots, x_{s-1}) \, p(x_s \given x_1, \ldots, x_{s-1}) \\
+&= \sum_{x_1, \ldots, x_{t-1}} p(x_1, \ldots, x_{t-1} \given x_t, \ldots, x_{s-1}) \, p(x_s \given x_{s-N+1}, \ldots, x_{s-1}) \\
+&= p(x_s \given x_{s-N+1}, \ldots, x_{s-1}) \sum_{x_1, \ldots, x_{t-1}} p(x_1, \ldots, x_{t-1} \given x_t, \ldots, x_{s-1}) \\
+&= p(x_s \given x_{s-N+1}, \ldots, x_{s-1}).
 \end{aligned}
 $$ {#eq-sol-reversed-n-gram-model}
 
@@ -30,7 +30,7 @@ the same holds with $t + 1$ in place of $t$.
 
 Write $R$ for the product of these factors:
 
-$$R = \prod_{s=t+N}^{n} p(x_s \mid x_{s-N+1}, \ldots, x_{s-1}).$$ {#eq-sol-reversed-n-gram-model-2}
+$$R = \prod_{s=t+N}^{n} p(x_s \given x_{s-N+1}, \ldots, x_{s-1}).$$ {#eq-sol-reversed-n-gram-model-2}
 
 The product is empty, and $R$ is $1$,
 when $n = t + N - 1$.
@@ -43,7 +43,7 @@ gives
 $$
 \begin{aligned}
 p(x_t, \ldots, x_n)
-&= p(x_t, \ldots, x_{t+N-1}) \prod_{s=t+N}^{n} p(x_s \mid x_t, \ldots, x_{s-1}) \\
+&= p(x_t, \ldots, x_{t+N-1}) \prod_{s=t+N}^{n} p(x_s \given x_t, \ldots, x_{s-1}) \\
 &= p(x_t, \ldots, x_{t+N-1}) \, R.
 \end{aligned}
 $$ {#eq-sol-reversed-n-gram-model-3}
@@ -53,7 +53,7 @@ The same two steps, starting from $x_{t+1}$, give
 $$
 \begin{aligned}
 p(x_{t+1}, \ldots, x_n)
-&= p(x_{t+1}, \ldots, x_{t+N-1}) \prod_{s=t+N}^{n} p(x_s \mid x_{t+1}, \ldots, x_{s-1}) \\
+&= p(x_{t+1}, \ldots, x_{t+N-1}) \prod_{s=t+N}^{n} p(x_s \given x_{t+1}, \ldots, x_{s-1}) \\
 &= p(x_{t+1}, \ldots, x_{t+N-1}) \, R.
 \end{aligned}
 $$ {#eq-sol-reversed-n-gram-model-4}
@@ -64,11 +64,11 @@ By the definition of [conditional probability](https://morrison-lab.github.io/pd
 
 $$
 \begin{aligned}
-p(x_t \mid x_{t+1}, \ldots, x_n)
+p(x_t \given x_{t+1}, \ldots, x_n)
 &= \frac{p(x_t, \ldots, x_n)}{p(x_{t+1}, \ldots, x_n)} \\
 &= \frac{p(x_t, \ldots, x_{t+N-1}) \, R}{p(x_{t+1}, \ldots, x_{t+N-1}) \, R} \\
 &= \frac{p(x_t, \ldots, x_{t+N-1})}{p(x_{t+1}, \ldots, x_{t+N-1})} \\
-&= p(x_t \mid x_{t+1}, \ldots, x_{t+N-1}).
+&= p(x_t \given x_{t+1}, \ldots, x_{t+N-1}).
 \end{aligned}
 $$ {#eq-sol-reversed-n-gram-model-5}
 

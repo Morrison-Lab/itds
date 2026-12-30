@@ -14,8 +14,8 @@ By the formula for [mutual information as a drop in entropy](mutual-information.
 
 $$
 \begin{aligned}
-\mutinfof{X, Z}{Y} &= \entropyf{Y} - \entropyf{Y \mid X, Z} \\
-\mutinfof{Z}{Y} &= \entropyf{Y} - \entropyf{Y \mid Z}.
+\mutinfof{X, Z}{Y} &= \entropyf{Y} - \entropyf{Y \given X, Z} \\
+\mutinfof{Z}{Y} &= \entropyf{Y} - \entropyf{Y \given Z}.
 \end{aligned}
 $$ {#eq-mutual-information-chain-rule-2}
 
@@ -24,7 +24,7 @@ Subtracting the second display from the first gives
 $$
 \begin{aligned}
 \mutinfof{X, Z}{Y} - \mutinfof{Z}{Y}
-&= \entropyf{Y \mid Z} - \entropyf{Y \mid X, Z} \\
+&= \entropyf{Y \given Z} - \entropyf{Y \given X, Z} \\
 &= \cmutinfof{X}{Y}{Z},
 \end{aligned}
 $$ {#eq-mutual-information-chain-rule-3}

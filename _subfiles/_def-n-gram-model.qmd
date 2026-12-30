@@ -9,8 +9,10 @@ for every $t > N$ and all values $x_1, \ldots, x_t$
 with $\P(X_1 = x_1, \ldots, X_{t-1} = x_{t-1}) > 0$,
 
 $$
-\P(X_t = x_t \mid X_1 = x_1, \ldots, X_{t-1} = x_{t-1})
-= \P(X_t = x_t \mid X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}).
+\begin{aligned}
+&\P(X_t = x_t \given X_1 = x_1, \ldots, X_{t-1} = x_{t-1}) \\
+&\quad = \P(X_t = x_t \given X_{t-N+1} = x_{t-N+1}, \ldots, X_{t-1} = x_{t-1}).
+\end{aligned}
 $$ {#eq-def-n-gram-model}
 
 :::

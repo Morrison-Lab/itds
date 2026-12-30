@@ -1,0 +1,18 @@
+::: {#exr-larger-information-gain}
+#### Choosing between two splits
+
+Split B sends the $20$ items of @exr-information-gain into two other branches, as in @tbl-information-gain-split-b.
+
+::: {#tbl-information-gain-split-b}
+
+| Branch | Red | Green |
+|:--|--:|--:|
+| yes | $5$ | $10$ |
+| no | $5$ | $0$ |
+
+The colors in each branch of split B.
+:::
+
+Which split has the larger [information gain](#def-information-gain), A or B?
+
+:::

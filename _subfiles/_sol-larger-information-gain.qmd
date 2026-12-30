@@ -1,0 +1,48 @@
+::: {#sol-larger-information-gain}
+
+Let $Y$ be the color of an item drawn from the node,
+and let $X$ be the branch of split B it falls into.
+The "no" branch holds one color only,
+so its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $0$.
+The "yes" branch holds $5$ red and $10$ green items of $15$:
+
+$$
+\begin{aligned}
+\entropyf{Y \given X = \text{yes}}
+&= -\tfrac{1}{3} \log_2 \tfrac{1}{3} - \tfrac{2}{3} \log_2 \tfrac{2}{3} \\
+&\approx 0.528 + 0.390 \\
+&\approx 0.918 \text{ bits}.
+\end{aligned}
+$$ {#eq-sol-larger-information-gain}
+
+The "yes" branch holds $15$ of the $20$ items,
+and the "no" branch holds $5$:
+
+$$
+\begin{aligned}
+\entropyf{Y \given X}
+&\approx \tfrac{15}{20} \cdot 0.918 + \tfrac{5}{20} \cdot 0 \\
+&\approx 0.689 \text{ bits}.
+\end{aligned}
+$$ {#eq-sol-larger-information-gain-2}
+
+The entropy at the node is still $1$ [bit](entropy.qmd#def-bit),
+and the [information gain](#def-information-gain) is again [the mutual information of the color and the branch](#rem-information-gain):
+
+$$
+\begin{aligned}
+\mutinfof{X}{Y}
+&= \entropyf{Y} - \entropyf{Y \given X} \\
+&\approx 1 - 0.689 \\
+&= 0.311 \text{ bits}.
+\end{aligned}
+$$ {#eq-sol-larger-information-gain-3}
+
+Split A gives only $0.236$ bits by @eq-sol-information-gain-4,
+so split B has the larger information gain.
+Each split has one branch of a single color,
+so the comparison depends on the mixed branches.
+The mixed branch of split B has less entropy than the mixed branch of split A,
+and it holds fewer of the items.
+
+:::
