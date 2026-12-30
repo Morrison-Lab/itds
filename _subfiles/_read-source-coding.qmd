@@ -1,0 +1,8 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [section 2.4]: the link from [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) to the length of a [code](source-coding.qmd#def-code), for statisticians.
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @cover2006elements [chapter 5]: how short a [code](source-coding.qmd#def-code) can be.
+- @mackay2003information [chapter 5]: [codes](source-coding.qmd#def-code) for single symbols.
+:::

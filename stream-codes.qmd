@@ -103,6 +103,10 @@ so that the waste is shared among all of its values.
 
 {{< include ids/_subfiles/_sol-parsing-one-letter.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-stream-codes.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

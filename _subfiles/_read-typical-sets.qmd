@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cover2006elements [chapter 3]: [typical sets](typical-sets.qmd#def-typical-set) and their use to compress messages.
+- @mackay2003information [{sections 4.3 and 4.4}]: lossy compression and [typical sets](typical-sets.qmd#def-typical-set), with many figures.
+:::

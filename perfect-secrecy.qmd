@@ -57,6 +57,10 @@ and so how much key a cipher needs.
 
 {{< include ids/_subfiles/_sol-pad-used-twice.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-perfect-secrecy.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

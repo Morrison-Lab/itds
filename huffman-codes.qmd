@@ -109,6 +109,10 @@ and how long such a code must be.
 
 {{< include ids/_subfiles/_sol-huffman-pairs.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-huffman-codes.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

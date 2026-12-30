@@ -236,6 +236,10 @@ It also tells us which questions are worth asking.
 
 {{< include ids/_subfiles/_sol-weighings-needed.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-mutual-information.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

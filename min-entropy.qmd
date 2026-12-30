@@ -75,6 +75,10 @@ to the [collision entropy](entropy.qmd#def-renyi-entropy).
 
 {{< include ids/_subfiles/_exm-min-entropy-independent.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-min-entropy.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

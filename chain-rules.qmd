@@ -155,6 +155,10 @@ and to [mutual information](mutual-information.qmd#def-mutual-information).
 
 {{< include ids/_subfiles/_sol-reversed-text-information.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-chain-rules.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

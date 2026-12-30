@@ -120,6 +120,10 @@ and [mutual information](mutual-information.qmd#def-mutual-information) says how
 
 {{< include ids/_subfiles/_sol-guess-everything.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-lossy-compression.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

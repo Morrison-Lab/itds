@@ -20,7 +20,7 @@ resources:
       kl-divergence:
         locator: section 2.1
         covers: >-
-          the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and its basic properties.
+          the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence) and its basic properties.
       testing-two-distributions:
         locator: section 2.3.1
         covers: >-
@@ -88,7 +88,7 @@ resources:
       divergence-lower-bounds:
         locator: section 6.1
         covers: >-
-          the variational form of the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+          the variational form of the [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence).
       concentration-inequalities:
         locator: section 4.1
         covers: >-
@@ -97,13 +97,33 @@ resources:
         locator: section 4.2
         covers: >-
           [martingales](bounded-differences.qmd#def-martingale) and [bounded differences](bounded-differences.qmd#def-bounded-differences).
+      entropy:
+        locator: section 2.1.1
+        covers: >-
+          [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence), defined together.
+      mutual-information:
+        locator: section 2.1.1
+        covers: >-
+          [mutual information](mutual-information.qmd#def-mutual-information), defined as the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence) between a [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) and the product of its [marginal distributions](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal).
+      chain-rules:
+        locator: sections 2.1.2 and 2.1.3
+        covers: >-
+          chain rules for [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [mutual information](mutual-information.qmd#def-mutual-information), and the [data processing inequality](chain-rules.qmd#thm-data-processing-inequality).
+      source-coding:
+        locator: section 2.4
+        covers: >-
+          the link from [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) to the length of a [code](source-coding.qmd#def-code), for statisticians.
+      huffman-codes:
+        locator: section 2.4.2
+        covers: >-
+          [Kraft's inequality](huffman-codes.qmd#thm-kraft-inequality) and [its converse](huffman-codes.qmd#thm-kraft-converse).
 
   - cite: cover2006elements
     pages:
       kl-divergence:
         locator: sections 2.3 and 2.6
         covers: >-
-          the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), there called [relative entropy](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+          the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence), there called [relative entropy](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence).
       testing-two-distributions:
         locator: sections 11.7--11.9
         covers: >-
@@ -124,13 +144,45 @@ resources:
         locator: sections 13.1 and 13.2
         covers: >-
           the [redundancy](online-learning.qmd#def-redundancy) of [codes](source-coding.qmd#def-code), and a [mixture](online-learning.qmd#def-mixture-forecaster) for binary [sequences](https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence).
+      entropy:
+        locator: chapter 2
+        covers: >-
+          [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and its relatives, with proofs of their properties.
+      mutual-information:
+        locator: chapter 2
+        covers: >-
+          [mutual information](mutual-information.qmd#def-mutual-information) and its links to [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence).
+      chain-rules:
+        locator: chapter 2
+        covers: >-
+          the chain rules and the [data processing inequality](chain-rules.qmd#thm-data-processing-inequality).
+      typical-sets:
+        locator: chapter 3
+        covers: >-
+          [typical sets](typical-sets.qmd#def-typical-set) and their use to compress messages.
+      source-coding:
+        locator: chapter 5
+        covers: >-
+          how short a [code](source-coding.qmd#def-code) can be.
+      huffman-codes:
+        locator: chapter 5
+        covers: >-
+          [prefix codes](huffman-codes.qmd#def-prefix-code), [Kraft's inequality](huffman-codes.qmd#thm-kraft-inequality), and [Huffman codes](huffman-codes.qmd#def-huffman-code).
+      stream-codes:
+        locator: chapter 13
+        covers: >-
+          [arithmetic codes](stream-codes.qmd#def-arithmetic-code) and [Lempel--Ziv codes](stream-codes.qmd#def-lempel-ziv-code).
+      lossy-compression:
+        locator: chapter 10
+        covers: >-
+          the [rate-distortion function](lossy-compression.qmd#def-rate-distortion-function).
 
   - cite: mackay2003information
     pages:
       kl-divergence:
         locator: section 2.6
         covers: >-
-          the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) and Gibbs' [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
+          the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence) and Gibbs' [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality).
       variational-inference:
         locator: sections 33.1--33.5
         covers: >-
@@ -139,6 +191,34 @@ resources:
         locator: exercise 22.13
         covers: >-
           an exercise on [maximum entropy distributions](maximum-entropy.qmd#def-maximum-entropy-distribution) and [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) in [exponential families](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family), with warnings about some uses of the first.
+      entropy:
+        locator: sections 2.4 and 4.1
+        covers: >-
+          [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), with weighing puzzles.
+      mutual-information:
+        locator: section 8.1
+        covers: >-
+          [mutual information](mutual-information.qmd#def-mutual-information), with a bar diagram of the parts of an [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+      chain-rules:
+        locator: chapter 8
+        covers: >-
+          the chain rules, and the [data processing inequality](chain-rules.qmd#thm-data-processing-inequality) as an exercise with a solution.
+      typical-sets:
+        locator: sections 4.3 and 4.4
+        covers: >-
+          lossy compression and [typical sets](typical-sets.qmd#def-typical-set), with many figures.
+      source-coding:
+        locator: chapter 5
+        covers: >-
+          [codes](source-coding.qmd#def-code) for single symbols.
+      huffman-codes:
+        locator: chapter 5
+        covers: >-
+          [prefix codes](huffman-codes.qmd#def-prefix-code) and [Huffman codes](huffman-codes.qmd#def-huffman-code), with their weaknesses.
+      stream-codes:
+        locator: chapter 6
+        covers: >-
+          [arithmetic codes](stream-codes.qmd#def-arithmetic-code) and [Lempel--Ziv codes](stream-codes.qmd#def-lempel-ziv-code).
 
   - cite: murphy2022probabilistic
     free:
@@ -148,7 +228,7 @@ resources:
       kl-divergence:
         locator: section 6.2
         covers: >-
-          the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), and the effect of exchanging its two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+          the [divergence](https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence), its link to [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), and the effect of exchanging its two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
       feature-selection:
         locator: section 6.3
         covers: >-
@@ -216,3 +296,30 @@ resources:
       experimental-design:
         covers: >-
           a long survey of criteria for a [design](experimental-design.qmd#def-experimental-design), and of ways to compute and optimize them.
+
+  - cite: leinster2021entropy
+    free:
+      url: https://arxiv.org/abs/2012.02113
+      text: arXiv
+    pages:
+      entropy:
+        locator: sections 2.2 and 2.4
+        covers: >-
+          the properties of [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), and its use as a measure of diversity.
+      min-entropy:
+        locator: section 4.3
+        covers: >-
+          [Rényi entropies](entropy.qmd#def-renyi-entropy), and what each one measures about a community of species.
+
+  - cite: arora2009computational
+    pages:
+      perfect-secrecy:
+        locator: chapter 9
+        covers: >-
+          the [one-time pad](perfect-secrecy.qmd#exm-perfect-secrecy), and why no pad should be used twice.
+
+  - cite: shannon1949communication
+    pages:
+      perfect-secrecy:
+        covers: >-
+          the paper that defined [perfect secrecy](perfect-secrecy.qmd#def-perfect-secrecy).
