@@ -29,6 +29,7 @@ jobs:
       dest-files: |
         tabset-code-in-tabs.html=tabset-code-in-tabs.html
         Morrison-Lab/qwx:_extensions/qwx/cross-page-refs.lua=_extensions/Morrison-Lab/qwx/cross-page-refs.lua
+        Morrison-Lab/qwx:_extensions/qwx/handout-symbols.lua=_extensions/Morrison-Lab/qwx/handout-symbols.lua
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:
