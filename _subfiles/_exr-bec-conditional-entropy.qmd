@@ -6,6 +6,6 @@ with erasure [probability](https://morrison-lab.github.io/pds/probability-basics
 and let $Y$ be the output.
 Let $h$ be the [binary entropy function](#def-binary-entropy).
 
-Show that the output has the [conditional entropy](entropy.qmd#def-conditional-entropy) $\entropyf{Y \given X} = h(\alpha)$.
+Show that the [conditional entropy](entropy.qmd#def-conditional-entropy) of $Y$ given $X$ is $\entropyf{Y \given X} = h(\alpha)$.
 
 :::

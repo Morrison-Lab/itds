@@ -3,8 +3,8 @@
 
 The **binary symmetric channel** with *crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)* $\flipprob \in [0, 1]$
 is the [discrete memoryless channel](#def-channel)
-with $\srcalph = \mathcal{Y} = \{0, 1\}$ that
-flips its [input](#def-channel) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\flipprob$:
+with $\srcalph = \{0, 1\}$ and $\mathcal{Y} = \{0, 1\}$
+that flips its [input](#def-channel) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\flipprob$:
 
 $$
 p(y \given x) =

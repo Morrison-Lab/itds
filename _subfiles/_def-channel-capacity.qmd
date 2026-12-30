@@ -1,7 +1,7 @@
 :::{#def-channel-capacity}
 #### Channel capacity
 
-<!-- local-definition-ok: @def-gaussian-channel-capacity covers a channel with real inputs and a power limit -->
+<!-- local-definition-ok: the Gaussian channel page defines the capacity of a channel with real inputs and a power limit -->
 
 Send one [input](#def-channel) $X$ through a [discrete memoryless channel](#def-channel),
 and let $Y$ be the output.

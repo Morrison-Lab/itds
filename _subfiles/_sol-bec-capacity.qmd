@@ -1,6 +1,7 @@
 ::: {#sol-bec-capacity}
 
-Let $X$ be the [input](#def-channel), let $Y$ be the output,
+Let $X$ be the [input](#def-channel),
+let $Y$ be the output,
 and let $\prob \eqdef \P(X = 1)$.
 Let $h$ be the [binary entropy function](#def-binary-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 @exr-bec-output-entropy and @exr-bec-conditional-entropy give the two [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) in the [mutual information](mutual-information.qmd#def-mutual-information):
