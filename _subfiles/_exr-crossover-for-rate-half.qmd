@@ -1,0 +1,10 @@
+:::{#exr-crossover-for-rate-half}
+#### Channels that allow a rate of one half
+
+<!-- check-literal-math-letters: ignore-file: X, Y, C and n are the variables, the capacity and the count of this page -->
+
+For which crossover [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$ does the [noisy-channel coding theorem](#thm-channel-coding) give [codes](#def-channel-code) of [rate](#def-code-rate) $1/2$
+for the [binary symmetric channel](#def-binary-symmetric-channel)
+whose [maximal probability of error](#def-maximal-probability-of-error) [tends to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$?
+
+:::

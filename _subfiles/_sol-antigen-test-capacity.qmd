@@ -1,0 +1,96 @@
+:::{#sol-antigen-test-capacity}
+
+<!-- check-literal-math-letters: ignore-file: X, Y, C and n are the variables, the capacity and the count of this page -->
+
+Dividing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of the counts in @exr-antigen-test-capacity by its sum gives the [channel](#def-channel).
+A positive laboratory result gives a positive rapid result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $a = 32 / 40$.
+A negative laboratory result gives one with probability $b = 2 / 187$.
+Let $\pi$ be the probability that the laboratory result is positive.
+Then the rapid result is positive with probability $r = \pi a + (1 - \pi) b$.
+
+Let $h$ be the [binary entropy function](#def-binary-entropy).
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$ is $h(r)$.
+The [conditional entropy](entropy.qmd#def-conditional-entropy) $\entropyf{Y \mid X}$ is $\pi h(a) + (1 - \pi) h(b)$. <!-- check-bare-mid: allow: the macros have no conditional entropy -->
+[The mutual information is their difference](mutual-information.qmd#thm-mutual-information-reduction):
+
+$$
+\mutinfof{X}{Y} = h(r) - \pi h(a) - (1 - \pi) h(b).
+$$ {#eq-sol-antigen-test-capacity}
+
+The function `optimize()` finds the $\pi$ that makes this largest:
+
+```{r}
+#| label: antigen-capacity
+#| code-fold: show
+entropy_bits <- function(prob) {
+  -(prob * log2(prob) + (1 - prob) * log2(1 - prob))
+}
+positive_rate <- antigen["positive", ] / colSums(antigen)
+rapid_bits <- function(share) {
+  output_prob <- share * positive_rate[["positive"]] +
+    (1 - share) * positive_rate[["negative"]]
+  entropy_bits(output_prob) -
+    share * entropy_bits(positive_rate[["positive"]]) -
+    (1 - share) * entropy_bits(positive_rate[["negative"]])
+}
+best_share <- optimize(
+  rapid_bits,
+  interval = c(0.001, 0.999),
+  maximum = TRUE
+)
+study_share <- sum(antigen[, "positive"]) / sum(antigen)
+round(unlist(best_share), 3)
+```
+
+The [capacity](#def-channel-capacity) is about `r sprintf("%.2f", best_share$objective)` [bits](entropy.qmd#def-bit),
+and $\pi \approx `r sprintf("%.2f", best_share$maximum)`$ achieves it.
+@fig-antigen-test-capacity marks both numbers with a triangle.
+
+In this study, `r round(100 * study_share)`% of the people had a positive laboratory result.
+At that $\pi$ one rapid result gives about `r sprintf("%.2f", rapid_bits(study_share))` bits.
+
+```{r}
+#| label: fig-antigen-test-capacity
+#| fig-cap: >-
+#|   The mutual information of the laboratory result and the rapid result,
+#|   for each probability of a positive laboratory result.
+#| fig-alt: >-
+#|   A curve that rises from 0 bits at probability 0 to a peak of about 0.58
+#|   bits at probability 0.45, marked with a triangle, and falls back to 0 at
+#|   probability 1. A dot on the rising side marks the study, at probability
+#|   0.18 and about 0.41 bits.
+#| fig-width: 6
+#| fig-height: 3.8
+#| code-fold: true
+share_grid <- seq(0.001, 0.999, length.out = 400)
+old_par <- par(mar = c(4, 4, 1, 1))
+plot(
+  share_grid,
+  rapid_bits(share_grid),
+  type = "l",
+  lwd = 2.5,
+  las = 1,
+  ylim = c(0, 0.7),
+  xlab = "Probability of a positive laboratory result",
+  ylab = "Mutual information (bits)"
+)
+marked_share <- c(best_share$maximum, study_share)
+mark_color <- c("#0072B2", "#D55E00")
+points(
+  marked_share,
+  rapid_bits(marked_share),
+  pch = c(17, 19),
+  cex = 1.4,
+  col = mark_color
+)
+legend(
+  "topright",
+  legend = c("capacity", "this study"),
+  pch = c(17, 19),
+  col = mark_color,
+  bty = "n"
+)
+par(old_par)
+```
+
+:::
