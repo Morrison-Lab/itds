@@ -1,0 +1,20 @@
+:::{#exr-titanic-class-entropy}
+#### Learning a passenger's class
+
+<!-- check-literal-math-letters: ignore-file: X, Y and k are the variables and the count of this page -->
+
+R's `Titanic` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) count the people on board the *Titanic* by class and by survival:
+
+```{r}
+#| label: titanic-class-counts
+#| code-fold: show
+class_counts <- apply(Titanic, c("Class", "Survived"), sum)
+class_counts
+```
+
+Let $X$ be the class of one of these people, [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
+Let $Y$ be "yes" if that person survived, and "no" otherwise.
+
+For which classes $x$ is $\entropyf{Y \mid X = x}$ larger than $\entropyf{Y}$? <!-- check-bare-mid: allow: the macros have no conditional entropy -->
+
+:::

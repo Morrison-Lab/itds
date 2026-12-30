@@ -1,0 +1,11 @@
+:::{#exr-weighings-needed}
+#### Two weighings of twelve coins
+
+<!-- check-literal-math-letters: ignore-file: X, Y and k are the variables and the count of this page -->
+
+Take the coins and the balance of @exr-first-weighing.
+The second weighing may depend on the result of the first.
+
+Show that two weighings cannot always identify $X$.
+
+:::

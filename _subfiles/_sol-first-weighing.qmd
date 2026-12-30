@@ -1,0 +1,63 @@
+:::{#sol-first-weighing}
+
+<!-- check-literal-math-letters: ignore-file: X, Y and k are the variables and the count of this page -->
+
+With $k$ coins on each side, the left side is heavier for $2k$ of the $24$ values of $X$:
+a heavy coin among the $k$ on the left, or a light coin among the $k$ on the right.
+The right side is heavier for another $2k$ values.
+The two sides are equal for the values that name one of the other $12 - 2k$ coins.
+The three [possible answers](#def-possible-answer) therefore have the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)
+
+$$
+\frac{2k}{24} = \frac{k}{12},
+\qquad
+\frac{k}{12},
+\qquad
+\frac{12 - 2k}{12}.
+$$ {#eq-sol-first-weighing}
+
+[An answer with three possible values carries at most](#cor-question-information-bound) $\log_2 3 \approx 1.585$ [bits](entropy.qmd#def-bit).
+It carries that much only if the three are equally likely.
+The solution of $k = 12 - 2k$ is $k = 4$.
+
+@fig-first-weighing shows the [mutual information](#def-mutual-information) for every $k$.
+With six coins on each side, no coin is left out.
+The two sides are then never equal.
+The answer has two possible values, and it carries only $1$ bit.
+
+```{r}
+#| label: fig-first-weighing
+#| fig-cap: >-
+#|   The mutual information of the odd coin and the answer of the first
+#|   weighing. The dashed line is the most that three possible answers can
+#|   carry.
+#| fig-alt: >-
+#|   Six points, for 1 to 6 coins on each side. The mutual information rises
+#|   from about 0.82 bits at 1 coin to the dashed line at about 1.58 bits at
+#|   4 coins, and falls to 1 bit at 6 coins.
+#| fig-width: 6
+#| fig-height: 3.8
+#| code-fold: true
+coins_per_side <- 1:6
+weighing_bits <- function(k) {
+  p <- c(k, k, 12 - 2 * k) / 12
+  p <- p[p > 0]
+  -sum(p * log2(p))
+}
+bits_by_side <- vapply(coins_per_side, weighing_bits, numeric(1))
+old_par <- par(mar = c(4, 4, 1, 1))
+plot(
+  coins_per_side,
+  bits_by_side,
+  type = "b",
+  pch = 19,
+  las = 1,
+  ylim = c(0, 1.7),
+  xlab = "Coins on each side",
+  ylab = "Mutual information (bits)"
+)
+abline(h = log2(3), lty = "dashed")
+par(old_par)
+```
+
+:::

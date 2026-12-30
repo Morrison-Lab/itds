@@ -1,0 +1,21 @@
+:::{#sol-weighings-needed}
+<!-- no-figure: the solution compares two numbers -->
+<!-- restated-ok: the solution is one use of the corollary, for one puzzle -->
+
+<!-- check-literal-math-letters: ignore-file: X, Y and k are the variables and the count of this page -->
+
+Two weighings give a [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of results.
+There are at most $3 \cdot 3 = 9$ possible pairs.
+The pair is therefore the [answer](#def-answer) to a [question](#def-question) about $X$ with at most nine [possible answers](#def-possible-answer).
+[It carries at most](#cor-question-information-bound)
+
+$$\log_2 9 \approx 3.17 \text{ bits}.$$ {#eq-sol-weighings-needed}
+
+Identifying $X$ takes all of its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), $\log_2 24 \approx 4.58$ [bits](entropy.qmd#def-bit).
+
+Three weighings have at most $27$ possible results.
+They can carry up to $\log_2 27 \approx 4.75$ bits,
+so the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) does not rule three out.
+Three are in fact enough [@mackay2003information, Figure 4.2].
+
+:::

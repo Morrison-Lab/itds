@@ -48,6 +48,14 @@ It also tells us which questions are worth asking.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_exr-hair-eye-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-hair-eye-information.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-mutual-information-joint-minus-conditionals.qmd >}}
 
 {{< slidebreak >}}
@@ -117,6 +125,14 @@ It also tells us which questions are worth asking.
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_exm-conditioning-reduces-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-titanic-class-entropy.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-titanic-class-entropy.qmd >}}
 
 {{< slidebreak >}}
 
@@ -203,6 +219,22 @@ It also tells us which questions are worth asking.
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_exm-sixty-three.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-first-weighing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-first-weighing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-weighings-needed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-weighings-needed.qmd >}}
 
 # References {.unnumbered}
 

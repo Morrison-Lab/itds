@@ -1,0 +1,19 @@
+:::{#exr-hair-eye-information}
+#### Hair color and eye color
+
+<!-- check-literal-math-letters: ignore-file: X, Y and k are the variables and the count of this page -->
+
+R's `HairEyeColor` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) give the hair and eye colors of $592$ students in [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) courses [@snee1974graphical]:
+
+```{r}
+#| label: hair-eye-counts
+#| code-fold: show
+hair_eye <- apply(HairEyeColor, c("Hair", "Eye"), sum)
+hair_eye
+```
+
+Let $X$ be the hair color and $Y$ the eye color of one of these students, [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
+
+Compute the [mutual information](#def-mutual-information) $\mutinfof{X}{Y}$ in [bits](entropy.qmd#def-bit).
+
+:::
