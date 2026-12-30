@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @leinster2021entropy [section 4.3]: [Rényi entropies](entropy.qmd#def-renyi-entropy), and what each one measures about a community of species.
+  A free copy is on [arXiv](https://arxiv.org/abs/2012.02113).
+:::

@@ -153,6 +153,10 @@ so entropies and [surprisals](https://morrison-lab.github.io/pds/entropy.html#de
 
 {{< include ids/_subfiles/_sol-typical-set-lower-size.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-typical-sets.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

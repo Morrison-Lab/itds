@@ -1,0 +1,8 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [section 2.1.1]: [mutual information](mutual-information.qmd#def-mutual-information), defined as the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) between a [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) and the product of its [marginal distributions](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @cover2006elements [chapter 2]: [mutual information](mutual-information.qmd#def-mutual-information) and its links to [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence).
+- @mackay2003information [section 8.1]: [mutual information](mutual-information.qmd#def-mutual-information), with a bar diagram of the parts of an [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+:::

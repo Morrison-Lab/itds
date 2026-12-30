@@ -1,0 +1,10 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [section 2.1.1]: [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and the [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), defined together.
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @cover2006elements [chapter 2]: [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and its relatives, with proofs of their properties.
+- @mackay2003information [{sections 2.4 and 4.1}]: [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), with weighing puzzles.
+- @leinster2021entropy [{sections 2.2 and 2.4}]: the properties of [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), and its use as a measure of diversity.
+  A free copy is on [arXiv](https://arxiv.org/abs/2012.02113).
+:::

@@ -1,0 +1,5 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cover2006elements [chapter 10]: the [rate-distortion function](lossy-compression.qmd#def-rate-distortion-function).
+:::

@@ -1,0 +1,8 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [section 2.4.2]: [Kraft's inequality](huffman-codes.qmd#thm-kraft-inequality) and [its converse](huffman-codes.qmd#thm-kraft-converse).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+- @cover2006elements [chapter 5]: [prefix codes](huffman-codes.qmd#def-prefix-code), [Kraft's inequality](huffman-codes.qmd#thm-kraft-inequality), and [Huffman codes](huffman-codes.qmd#def-huffman-code).
+- @mackay2003information [chapter 5]: [prefix codes](huffman-codes.qmd#def-prefix-code) and [Huffman codes](huffman-codes.qmd#def-huffman-code), with their weaknesses.
+:::

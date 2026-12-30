@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cover2006elements [chapter 13]: [arithmetic codes](stream-codes.qmd#def-arithmetic-code) and [Lempel--Ziv codes](stream-codes.qmd#def-lempel-ziv-code).
+- @mackay2003information [chapter 6]: [arithmetic codes](stream-codes.qmd#def-arithmetic-code) and [Lempel--Ziv codes](stream-codes.qmd#def-lempel-ziv-code).
+:::

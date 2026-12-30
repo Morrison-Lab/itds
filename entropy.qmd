@@ -333,6 +333,10 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 The next page covers [mutual information](mutual-information.qmd#def-mutual-information).
 The page after it covers [chain rules](chain-rules.qmd#sec-chain-rules).
 
+## Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-entropy.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}
