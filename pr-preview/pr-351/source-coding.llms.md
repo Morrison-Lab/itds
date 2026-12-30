@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:45:17 (PST)
+Last modified: 2026-12-30 12:54:54 (PST)
 
 A [binary code](#def-code) writes each value of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) in [bits](entropy.llms.md#def-bit). This page asks how few bits a [code](#def-code) can use [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation). The [source coding theorem](#thm-source-coding) shows that a code that can be read in only one way needs at least the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), and that some code comes within one bit of it. [Coding with the wrong distribution](#sec-wrong-code) counts the extra bits that a code costs when it was built for a different [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
 
@@ -166,7 +166,7 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 >
 > $${\ell\mathopen{}\left(x\right)\mathclose{}} \ge -\log_2 q(x) \quad \text{and} \quad {\ell\mathopen{}\left(x\right)\mathclose{}} < -\log_2 q(x) + 1. \tag{12}$$
 >
-> Take each of these [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) times $p(x)$ and add over $x$. The left sides add up to the [expected length](#thm-expected-length-sum) $L$. On the right sides, the terms with a [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) add up to the [cross-entropy](https://morrison-lab.github.io/pds/cross-entropy.html#def-cross-entropy):
+> Take each of these [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) times $p(x)$, and add over $x$. The left sides add up to the [expected length](#thm-expected-length-sum) $L$. On the right sides, the terms with a [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) add up to the [cross-entropy](https://morrison-lab.github.io/pds/cross-entropy.html#def-cross-entropy):
 >
 > $$-\sum_{x} p(x) \log_2 q(x) = {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}. \tag{13}$$
 >

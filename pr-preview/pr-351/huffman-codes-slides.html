@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 12:45:29 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 12:55:04 (PST)</p>
 </section><section class="slide level2"><p><a href="./source-coding.html">Source coding</a> shows that the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of a source is the least average length of a <a href="./source-coding.html#def-code">code</a> for it, up to one <a href="./entropy.html#def-bit">bit</a>. This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.</p>
 </section><section id="sec-prefix-codes" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Prefix codes</h2>
@@ -366,7 +366,7 @@
 <p>The sum is already the largest that <a href="#/thm-kraft-inequality" class="quarto-xref">Theorem&nbsp;1</a> allows. A codeword for a fourth drink would push it over <span class="math inline">\(1\)</span>. So a <a href="#/def-prefix-code">prefix code</a> for four drinks needs a longer codeword for at least one of the first three.</p>
 </div>
 </section><section class="slide level2"><div id="thm-kraft-converse" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Prefix codes exist for lengths that satisfy Kraft’s inequality)</strong></span> Let <span class="math inline">\(\ell_i\)</span>, for <span class="math inline">\(i = 1, 2, \ldots, n\)</span>, be <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer">positive integers</a> in nondecreasing order that satisfy <a href="#/thm-kraft-inequality">Kraft’s inequality</a>:</p>
+<p><span class="theorem-title"><strong>Theorem 2 (Prefix codes exist for lengths that satisfy Kraft’s inequality)</strong></span> Let <span class="math inline">\(\ell_i\)</span>, for <span class="math inline">\(i = 1, 2, \ldots, n\)</span>, be <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer">positive integers</a> in nondecreasing order for which the formula in <a href="#/thm-kraft-inequality">Kraft’s inequality</a> holds:</p>
 <p><span id="eq-kraft-converse"><span class="math display">\[\sum_{i=1}^{n} 2^{-\ell_i} \le 1. \tag{4}\]</span></span></p>
 <p>Then some <a href="#/def-prefix-code">prefix code</a> on <span class="math inline">\(n\)</span> values has these numbers as its <a href="./source-coding.html#def-code">codeword lengths</a>.</p>
 </div>

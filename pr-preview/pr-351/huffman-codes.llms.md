@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:45:17 (PST)
+Last modified: 2026-12-30 12:54:54 (PST)
 
 [Source coding](source-coding.llms.md) shows that the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a source is the least average length of a [code](source-coding.llms.md#def-code) for it, up to one [bit](entropy.llms.md#def-bit). This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.
 
@@ -62,7 +62,7 @@ Last modified: 2026-12-30 12:45:17 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Prefix codes exist for lengths that satisfy Kraft’s inequality)** Let $\ell_i$, for $i = 1, 2, \ldots, n$, be [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) in nondecreasing order that satisfy [Kraft’s inequality](#thm-kraft-inequality):
+> **Theorem 2 (Prefix codes exist for lengths that satisfy Kraft’s inequality)** Let $\ell_i$, for $i = 1, 2, \ldots, n$, be [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) in nondecreasing order for which the formula in [Kraft’s inequality](#thm-kraft-inequality) holds:
 >
 > $$\sum_{i=1}^{n} 2^{-\ell_i} \le 1. \tag{4}$$
 >
