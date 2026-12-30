@@ -1,0 +1,64 @@
+:::{#sol-learning-rate-for-weight}
+
+The [exponential weight](#def-exponential-weights) of the first [expert](online-learning.qmd#def-expert) is
+
+$$
+\frac{\expf{-\learnrate}}{\expf{-\learnrate} + \expf{-3\learnrate}}
+= \frac{1}{1 + \expf{-2\learnrate}}.
+$$ {#eq-sol-learning-rate-weight}
+
+It is $0.9$ when $1 + \expf{-2\learnrate} = 10 / 9$,
+which is the same as $\expf{-2\learnrate} = 1 / 9$.
+Take [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm):
+
+$$
+\learnrate = \frac{\lnf{9}}{2} \approx 1.10.
+$$ {#eq-sol-learning-rate-value}
+
+@fig-learning-rate-for-weight shows this [learning rate](#def-exponential-weights).
+With a learning rate close to $0$, the past hardly matters,
+and both [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) are close to $0.5$.
+As the learning rate grows, the weight of the first expert approaches $1$.
+
+::: {#fig-learning-rate-for-weight}
+
+```{r}
+#| label: learning-rate-for-weight
+#| dev: !expr if (knitr::is_latex_output()) "cairo_pdf" else "svg"
+#| echo: !expr (!knitr::is_latex_output())
+#| fig-width: 6
+#| fig-height: 3.6
+#| fig-alt: >-
+#|   A curve of the first expert's weight against the learning rate from 0 to
+#|   3. It rises from 0.5 at rate 0 and levels off just below 1. Dashed lines
+#|   mark the weight 0.9 at a rate of about 1.1.
+rate <- seq(0, 3, by = 0.02)
+target_rate <- log(9) / 2
+old_par <- par(mar = c(4.5, 4.5, 1, 1), las = 1)
+plot(
+  x = rate,
+  y = 1 / (1 + exp(-2 * rate)),
+  type = "l",
+  lwd = 2,
+  col = "#0072B2",
+  ylim = c(0.5, 1),
+  xlab = "Learning rate",
+  ylab = "Weight of the first expert"
+)
+segments(
+  x0 = c(target_rate, 0),
+  y0 = c(0.5, 0.9),
+  x1 = target_rate,
+  y1 = 0.9,
+  lty = 2
+)
+points(x = target_rate, y = 0.9, pch = 19)
+par(old_par)
+```
+
+The [exponential weight](#def-exponential-weights) of the first [expert](online-learning.qmd#def-expert) against the [learning rate](#def-exponential-weights).
+The dot marks the [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $0.9$.
+
+:::
+
+:::

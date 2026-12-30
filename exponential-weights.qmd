@@ -58,11 +58,19 @@ All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#de
 
 {{< include ids/_subfiles/_exm-online-to-batch.qmd >}}
 
-# Sources and an exercise {#sec-exponential-weights-exercise}
+# Sources and exercises {#sec-exponential-weights-exercise}
 
 <!-- No slidebreak here: the heading shares its slide with the rem-exponential-weights-sources div. -->
 
 {{< include ids/_subfiles/_rem-exponential-weights-sources.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-learning-rate-for-weight.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-learning-rate-for-weight.qmd >}}
 
 {{< slidebreak >}}
 
