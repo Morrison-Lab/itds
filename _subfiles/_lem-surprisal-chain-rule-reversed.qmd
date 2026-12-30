@@ -2,9 +2,12 @@
 #### Chain rule for surprisal with the conditioning reversed
 
 For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$
-and [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $x$ and $y$ with $\P(X=x, Y=y) > 0$,
+and [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $x$ and $y$
+with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\P(X=x, Y=y)$,
+the [joint surprisal](#def-joint-surprisal) is the [conditional surprisal](#def-conditional-surprisal) of $x$ given $y$
+plus the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $y$:
 
-$$\surprisalf{x, y} = \surprisalf{x \mid y} + \surprisalf{y}.$$ {#eq-surprisal-chain-rule-reversed}
+$$\surprisalf{x, y} = \surprisalf{x \given y} + \surprisalf{y}.$$ {#eq-surprisal-chain-rule-reversed}
 
 :::
 
@@ -12,7 +15,7 @@ $$\surprisalf{x, y} = \surprisalf{x \mid y} + \surprisalf{y}.$$ {#eq-surprisal-c
 
 Applying @thm-surprisal-chain-rule with the roles of $X$ and $Y$ swapped gives
 
-$$\surprisalf{y, x} = \surprisalf{y} + \surprisalf{x \mid y}.$$ {#eq-surprisal-chain-rule-reversed-2}
+$$\surprisalf{y, x} = \surprisalf{y} + \surprisalf{x \given y}.$$ {#eq-surprisal-chain-rule-reversed-2}
 
 Both $\P(Y=y, X=x)$ and $\P(X=x, Y=y)$ are the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the same pair of values,
 so $\surprisalf{y, x} = \surprisalf{x, y}$.

@@ -28,14 +28,16 @@ h_y <- entropy(p_y)
 c(h_xy = h_xy, h_x_given_y = h_x_given_y, h_y = h_y)
 ```
 
-The chunk computes $\entropyf{X \mid Y}$ as the average of the [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) given each value of $Y$,
+The chunk computes $\entropyf{X \given Y}$ as the average of the [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) given each value of $Y$,
 as in @thm-conditional-entropy-average with $X$ and $Y$ exchanged.
 Here $\entropyf{X, Y} = `r round(h_xy, 3)`$ bits,
-$\entropyf{X \mid Y} = `r round(h_x_given_y, 3)`$ bits
+$\entropyf{X \given Y} = `r round(h_x_given_y, 3)`$ bits
 and $\entropyf{Y} = `r round(h_y, 3)`$ bits.
-So $\entropyf{X \mid Y} + \entropyf{Y} = `r round(h_x_given_y + h_y, 3)`$ bits
-agrees with $\entropyf{X, Y}$ (@cor-entropy-chain-rule-reversed),
-and $\entropyf{X, Y} - \entropyf{Y} = `r round(h_xy - h_y, 3)`$ bits
-agrees with $\entropyf{X \mid Y}$ (@cor-conditional-entropy-difference).
+The same numbers agree with two other results, again in bits:
+
+- $\entropyf{X \given Y} + \entropyf{Y} = `r round(h_x_given_y + h_y, 3)`$,
+  which is $\entropyf{X, Y}$ by @cor-entropy-chain-rule-reversed.
+- $\entropyf{X, Y} - \entropyf{Y} = `r round(h_xy - h_y, 3)`$,
+  which is $\entropyf{X \given Y}$ by @cor-conditional-entropy-difference.
 
 :::

@@ -2,23 +2,25 @@
 #### Chain rule for surprisal
 
 For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$
-and [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ and $y$ with $\P(X=x, Y=y) > 0$,
+and [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ and $y$ with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\P(X=x, Y=y)$,
+the [joint surprisal](#def-joint-surprisal) is the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of $x$
+plus the [conditional surprisal](#def-conditional-surprisal) of $y$ given $x$:
 
-$$\surprisalf{x, y} = \surprisalf{x} + \surprisalf{y \mid x}.$$ {#eq-surprisal-chain-rule}
+$$\surprisalf{x, y} = \surprisalf{x} + \surprisalf{y \given x}.$$ {#eq-surprisal-chain-rule}
 
 :::
 
 ::: {.proof}
 
-Since $\P(X=x, Y=y) = \P(X=x) \, \P(Y=y \mid X=x)$,
+The [joint probability](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pmf) of $x$ and $y$ factors by the [multiplication rule](https://morrison-lab.github.io/pds/probability-basics.html#thm-law-conditional-prob):
 
 $$
 \begin{aligned}
 \surprisalf{x, y}
-&= -\log \P(X=x, Y=y) \\
-&= -\log \sb{\P(X=x) \, \P(Y=y \mid X=x)} \\
-&= -\log \P(X=x) - \log \P(Y=y \mid X=x) \\
-&= \surprisalf{x} + \surprisalf{y \mid x}.
+&= -\log \P(X=x, Y=y) && \text{(joint surprisal)} \\
+&= -\log \sb{\P(X=x) \, \P(Y=y \given X=x)} && \text{(multiplication rule)} \\
+&= -\log \P(X=x) - \log \P(Y=y \given X=x) && \text{(log of a product)} \\
+&= \surprisalf{x} + \surprisalf{y \given x}. && \text{(both surprisals)}
 \end{aligned}
 $$ {#eq-surprisal-chain-rule-2}
 

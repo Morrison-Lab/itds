@@ -1,11 +1,19 @@
 ::: {#rem-surprisal-fisher-information}
 #### Surprisal and the Fisher information
 
-When the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) depend on a parameter $\param$,
-the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$ is $-\log \p(x \mid \param)$,
-which is minus the log-likelihood:
+<!-- one-point-remark-ok: every paragraph is a step from the surprisal to the Fisher information -->
 
-$$\surprisal_{\param}(x) = -\log \p(x \mid \param) = -\llik(\param).$$ {#eq-surprisal-fisher-information}
+When the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) depend on a parameter $\param$,
+the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x$
+is minus the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
+
+$$
+\begin{aligned}
+\surprisal_{\param}(x)
+&= -\log \p(x \given \param) \\
+&= -\llik(\param).
+\end{aligned}
+$$ {#eq-surprisal-fisher-information}
 
 Its [derivative with respect to](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\param$ is minus the
 [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score):

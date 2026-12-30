@@ -1,10 +1,12 @@
 :::{#thm-entropy-chain-rule-n}
 #### Chain rule for entropy, many variables
 
-For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X_1, \ldots, X_n$
+For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $\dsn{X}$
 with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+the [joint entropy](entropy.qmd#def-joint-entropy)
+is the sum of the entropy of each variable given the ones before it:
 
-$$\entropyf{X_1, \ldots, X_n} = \sum_{i=1}^{n} \entropyf{X_i \mid X_1, \ldots, X_{i-1}},$$ {#eq-entropy-chain-rule-n}
+$$\entropyf{\dsn{X}} = \sumto{i}{n} \entropyf{X_i \given X_1, \ldots, X_{i-1}},$$ {#eq-entropy-chain-rule-n}
 
 where the term for $i = 1$ is $\entropyf{X_1}$.
 
@@ -12,20 +14,20 @@ where the term for $i = 1$ is $\entropyf{X_1}$.
 
 ::: {.proof}
 
-With [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$, the tuple $(X_1, \ldots, X_n)$ takes a value $(x_1, \ldots, x_n)$ with $\P(X_1=x_1, \ldots, X_n=x_n) > 0$,
-so @thm-surprisal-chain-rule-n applies at $(x_1, \ldots, x_n) = (X_1, \ldots, X_n)$:
+With [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$, the tuple $(\dsn{X})$ takes a value $(\dsn{x})$ with $\P(X_1=x_1, \ldots, X_n=x_n) > 0$,
+so @thm-surprisal-chain-rule-n applies at $(\dsn{x}) = (\dsn{X})$:
 
-$$\surprisalf{X_1, \ldots, X_n} = \sum_{i=1}^{n} \surprisalf{X_i \mid X_1, \ldots, X_{i-1}}.$$ {#eq-entropy-chain-rule-n-2}
+$$\surprisalf{\dsn{X}} = \sumto{i}{n} \surprisalf{X_i \given X_1, \ldots, X_{i-1}}.$$ {#eq-entropy-chain-rule-n-2}
 
 Every term on the right is nonnegative, since [no surprisal of a discrete value is negative](https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative),
 so the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the sum is the sum of the expectation of each term:
 
 $$
 \begin{aligned}
-\entropyf{X_1, \ldots, X_n}
-&= \E{\surprisalf{X_1, \ldots, X_n}} \\
-&= \sum_{i=1}^{n} \E{\surprisalf{X_i \mid X_1, \ldots, X_{i-1}}} \\
-&= \sum_{i=1}^{n} \entropyf{X_i \mid X_1, \ldots, X_{i-1}}.
+\entropyf{\dsn{X}}
+&= \E{\surprisalf{\dsn{X}}} && \text{(joint entropy)} \\
+&= \sumto{i}{n} \E{\surprisalf{X_i \given X_1, \ldots, X_{i-1}}} && \text{(expectation of a sum)} \\
+&= \sumto{i}{n} \entropyf{X_i \given X_1, \ldots, X_{i-1}}. && \text{(conditional entropy)}
 \end{aligned}
 $$ {#eq-entropy-chain-rule-n-3}
 

@@ -56,7 +56,7 @@ par(old_par)
 ```
 
 [Learning $X$ still cannot raise the entropy of $Y$ on average](#cor-conditioning-reduces-entropy).
-That result is about the [conditional entropy](entropy.qmd#def-conditional-entropy) $\entropyf{Y \mid X}$, <!-- check-bare-mid: allow: the macros have no conditional entropy -->
+That result is about the [conditional entropy](entropy.qmd#def-conditional-entropy) $\entropyf{Y \given X}$, <!-- check-bare-mid: allow: the macros have no conditional entropy -->
 which is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the four bars.
 Each bar has the fraction of people in its passenger class as its [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight).
 The average is `r round(average_bits, 3)` [bits](entropy.qmd#def-bit), below $\entropyf{Y} \approx `r round(overall_bits, 3)`$ bits.

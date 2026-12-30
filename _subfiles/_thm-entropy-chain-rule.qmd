@@ -2,8 +2,10 @@
 #### Chain rule for entropy
 
 For [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ and $Y$,
+the [joint entropy](#def-joint-entropy) is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$
+plus the [conditional entropy](#def-conditional-entropy) of $Y$ given $X$:
 
-$$\entropyf{X, Y} = \entropyf{X} + \entropyf{Y \mid X}.$$ {#eq-entropy-chain-rule}
+$$\entropyf{X, Y} = \entropyf{X} + \entropyf{Y \given X}.$$ {#eq-entropy-chain-rule}
 
 :::
 
@@ -12,7 +14,7 @@ $$\entropyf{X, Y} = \entropyf{X} + \entropyf{Y \mid X}.$$ {#eq-entropy-chain-rul
 With [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1$, the pair $(X, Y)$ takes a value $(x, y)$ with $\P(X=x, Y=y) > 0$,
 so @thm-surprisal-chain-rule applies at $(x, y) = (X, Y)$:
 
-$$\surprisalf{X, Y} = \surprisalf{X} + \surprisalf{Y \mid X}.$$ {#eq-entropy-chain-rule-2}
+$$\surprisalf{X, Y} = \surprisalf{X} + \surprisalf{Y \given X}.$$ {#eq-entropy-chain-rule-2}
 
 Both terms on the right are nonnegative, since [no surprisal of a discrete value is negative](https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative), <!-- check-term-links: allow: no lab site defines nonnegative, and itds#313 tracks the broken link that made it a term -->
 so the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the sum is the sum of the expectation of each term:
@@ -20,9 +22,9 @@ so the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-exp
 $$
 \begin{aligned}
 \entropyf{X, Y}
-&= \Expfc{X, Y}{\surprisalf{X, Y}} \\
-&= \Expfc{X}{\surprisalf{X}} + \Expfc{X, Y}{\surprisalf{Y \mid X}} \\
-&= \entropyf{X} + \entropyf{Y \mid X}.
+&= \Expfc{X, Y}{\surprisalf{X, Y}} && \text{(joint entropy)} \\
+&= \Expfc{X}{\surprisalf{X}} + \Expfc{X, Y}{\surprisalf{Y \given X}} && \text{(expectation of a sum)} \\
+&= \entropyf{X} + \entropyf{Y \given X}. && \text{(both entropies)}
 \end{aligned}
 $$ {#eq-entropy-chain-rule-3}
 
