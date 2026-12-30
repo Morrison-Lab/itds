@@ -67,6 +67,25 @@ put `{#eq-...}` after the closing `$$`, named after the subfile, as in `$$ ... $
 The `equation-anchors` filter adds a permalink only to a labeled equation,
 and `check-equation-labels.yml` fails on an unlabeled one.
 
+## Information theory: pds or itds
+
+[pds](https://github.com/Morrison-Lab/pds) defines what one distribution, or two distributions on the same values, have:
+
+- surprisal, entropy, and cross-entropy
+- the Kullback--Leibler, Jensen--Shannon, Rényi, and Bregman divergences
+- the total variation and Wasserstein distances
+
+itds links those definitions and holds every other information-theory term and result, such as:
+
+- mutual information and conditional entropy
+- the general f-divergence, the chi-squared divergence, and the Hellinger distance
+- codes, channels, and bounds
+
+Before you add a definition, look for its id in both sites' `anchor-index.json`
+([pds](https://morrison-lab.github.io/pds/anchor-index.json), [itds](https://morrison-lab.github.io/itds/anchor-index.json)).
+When itds needs a more general version of a pds definition, as `def-bregman-divergence` does,
+say in the definition what it adds and link the pds one (itds#186).
+
 ## Code Chunks
 
 ### Code Folding
