@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @mackay2003information [chapter 47]: [low-density parity-check codes](ldpc-codes.qmd#def-ldpc-code) and their decoding.
+- @gallager1962low: the paper that introduced [these codes](ldpc-codes.qmd#def-ldpc-code).
+:::

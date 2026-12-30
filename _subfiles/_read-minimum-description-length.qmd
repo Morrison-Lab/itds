@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cover2006elements [chapter 14]: the shortest description of a message, and [minimum description length](minimum-description-length.qmd#def-minimum-description-length).
+- @mackay2003information [section 28.3]: [minimum description length](minimum-description-length.qmd#def-minimum-description-length) and its link to Bayesian model comparison.
+:::

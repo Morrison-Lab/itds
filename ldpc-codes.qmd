@@ -73,6 +73,10 @@ each check involves only a few positions of the word.
 
 {{< include ids/_subfiles/_sol-first-flip.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-ldpc-codes.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

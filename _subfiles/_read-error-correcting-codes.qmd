@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @mackay2003information [chapter 13]: the [Hamming distance](error-correcting-codes.qmd#def-hamming-distance) in binary [channel codes](channel-capacity.qmd#def-channel-code).
+- @arora2009computational [chapter 19]: [Hadamard codes](error-correcting-codes.qmd#def-hadamard-code), [Reed--Solomon codes](error-correcting-codes.qmd#def-reed-solomon-code), and [local decoding](error-correcting-codes.qmd#def-locally-decodable).
+:::

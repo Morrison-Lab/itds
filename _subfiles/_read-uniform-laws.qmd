@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @duchi2026information [{sections 5.1 and 5.3}]: [Rademacher complexity](uniform-laws.qmd#def-rademacher-complexity), [metric entropy](uniform-laws.qmd#def-metric-entropy), and [M-estimators](uniform-laws.qmd#def-m-estimator).
+  A free copy is on [the author's website](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf).
+:::

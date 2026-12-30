@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cover2006elements [chapter 9]: the [Gaussian channel](gaussian-channel.qmd#def-gaussian-channel).
+- @mackay2003information [sections 11.1--11.3]: the [Gaussian channel](gaussian-channel.qmd#def-gaussian-channel) and its [capacity](channel-capacity.qmd#def-channel-capacity).
+:::

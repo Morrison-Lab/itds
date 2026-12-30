@@ -113,6 +113,10 @@ Three results combine into a proof of part 1 of the [noisy-channel coding theore
 
 {{< include ids/_subfiles/_sol-rate-of-the-better-half.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-random-codes.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

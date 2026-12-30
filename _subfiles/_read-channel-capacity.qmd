@@ -1,0 +1,6 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cover2006elements [chapter 7]: [channel capacity](channel-capacity.qmd#def-channel-capacity) and the [channel coding theorem](channel-capacity.qmd#thm-channel-coding).
+- @mackay2003information [chapter 9]: [channel capacity](channel-capacity.qmd#def-channel-capacity), with many small examples of a [channel](channel-capacity.qmd#def-channel).
+:::

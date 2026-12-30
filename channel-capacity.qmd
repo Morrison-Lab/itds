@@ -146,6 +146,10 @@ between what goes in and what comes out.
 
 {{< include ids/_subfiles/_rem-channel-coding-meaning.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-channel-capacity.qmd >}}
+
 ## References {.unnumbered}
 
 ::: {#refs}

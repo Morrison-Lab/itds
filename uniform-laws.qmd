@@ -179,6 +179,10 @@ so [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) are 
 
 {{< include ids/_subfiles/_sol-mean-rate.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-uniform-laws.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

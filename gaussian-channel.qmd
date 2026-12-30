@@ -90,6 +90,10 @@ the noise decides how many [bits](entropy.qmd#def-bit) get through.
 
 {{< include ids/_subfiles/_sol-rounding-the-output.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-gaussian-channel.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}
