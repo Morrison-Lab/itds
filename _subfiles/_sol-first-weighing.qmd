@@ -18,7 +18,7 @@ $$ {#eq-sol-first-weighing}
 
 [An answer with three possible values carries at most](#cor-question-information-bound) $\log_2 3 \approx 1.585$ [bits](entropy.qmd#def-bit).
 It carries that much only if the three are equally likely.
-The solution of $k = 12 - 2k$ is $k = 4$.
+The equation $k = 12 - 2k$ gives $k = 4$.
 
 @fig-first-weighing shows the [mutual information](#def-mutual-information) for every $k$.
 With six coins on each side, no coin is left out.

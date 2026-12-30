@@ -2,7 +2,7 @@
 
 <!-- check-literal-math-letters: ignore-file: X, Y and k are the variables and the count of this page -->
 
-Two classes do: first and second.
+First class and second class.
 
 ```{r}
 #| label: titanic-class-entropy
@@ -24,7 +24,7 @@ round(survival_bits, 3)
 Overall, `r round(100 * overall_survival)`% of the people survived.
 In first class `r round(100 * class_survival[["1st"]])`% did, and in second class `r round(100 * class_survival[["2nd"]])`%.
 Both percentages are closer to 50%,
-so survival is harder to predict in those two classes (@fig-titanic-class-entropy).
+so whether a person survived is harder to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) there (@fig-titanic-class-entropy).
 
 ```{r}
 #| label: fig-titanic-class-entropy
@@ -57,7 +57,7 @@ par(old_par)
 [Learning $X$ still cannot raise the entropy of $Y$ on average](#cor-conditioning-reduces-entropy).
 That result is about the [conditional entropy](entropy.qmd#def-conditional-entropy) $\entropyf{Y \mid X}$, <!-- check-bare-mid: allow: the macros have no conditional entropy -->
 which is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the four bars.
-Each bar has the fraction of people in its class as its [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight).
+Each bar has the fraction of people in its passenger class as its [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight).
 The average is `r round(average_bits, 3)` [bits](entropy.qmd#def-bit), below $\entropyf{Y} \approx `r round(overall_bits, 3)`$ bits.
 
 :::

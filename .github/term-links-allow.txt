@@ -19,3 +19,7 @@ sums
 term
 terms
 lower the
+passenger class
+passenger classes
+first class
+second class
