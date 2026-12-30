@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:39:54 (PST)
+Last modified: 2026-12-30 13:14:06 (PST)
 
 The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncertainty that is left in one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) once we know another. The uncertainty that is removed is the [mutual information](#def-mutual-information) of the two variables. It also tells us which questions are worth asking.
 
@@ -443,7 +443,7 @@ The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncert
 >
 > **Theorem 7 (The divergence is nonnegative)** Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the values $x_1, x_2, \ldots$, with $q(x)$ positive wherever $p(x)$ is positive, and suppose that
 >
-> $$\sum_x p(x) \, \bigl\lvert \log_2 \bigl( p(x) / q(x) \bigr) \bigr\rvert < \infty. \tag{25}$$
+> $$\sum_x p(x) \, \mathopen{}\left|\log_2 \mathopen{}\left(p(x) / q(x)\right)\mathclose{}\right|\mathclose{} < \infty. \tag{25}$$
 >
 > Then the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), satisfies
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:39:54 (PST)
+Last modified: 2026-12-30 13:14:06 (PST)
 
 A [binary code](#def-code) writes each value of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) in [bits](entropy.llms.md#def-bit). This page asks how few bits a [code](#def-code) can use [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation). The [source coding theorem](#thm-source-coding) shows that a code that can be read in only one way needs at least the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), and that some code comes within one bit of it. [Coding with the wrong distribution](#sec-wrong-code) counts the extra bits that a code costs when it was built for a different [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
 
@@ -22,7 +22,9 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 
 > **NOTE:**
 >
-> **Definition 1 (Binary code)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv). A **binary code** for $X$ assigns each value $x$ a *codeword*, a string of $\ell(x)$ [bits](entropy.llms.md#def-bit).
+> **Definition 1 (Binary code)**  
+>
+> Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv). A **binary code** for $X$ assigns each value $x$ a *codeword*, a [string](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of ${\ell\mathopen{}\left(x\right)\mathclose{}}$ [bits](entropy.llms.md#def-bit).
 
 > **NOTE:**
 >
@@ -54,7 +56,7 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 >
 > **Definition 3 (Expected length)** The **expected length** of a [binary code](#def-code) for a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$ is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of its [codeword length](#def-code):
 >
-> $$L \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\ell(X)\right]\mathclose{}}. \tag{1}$$
+> $$L\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\ell\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}. \tag{1}$$
 
 > **NOTE:**
 >
@@ -68,27 +70,31 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 >
 > **Theorem 1 (Expected length as a sum over values)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p(x) \stackrel{\text{def}}{=}\mathbb{P}(X=x)$. The [expected length](#def-expected-length) of a [binary code](#def-code) for $X$ is
 >
-> $$L = \sum_{x} p(x) \, \ell(x). \tag{3}$$
+> $$L= \sum_{x} p(x) \, {\ell\mathopen{}\left(x\right)\mathclose{}}. \tag{3}$$
 
 > **NOTE:**
 >
-> *Proof*. The [codeword length](#def-code) $\ell(X)$ is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) whose possible values are the [codeword lengths](#def-code) $\ell(x)$. By the [definition of expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
+> *Proof*. The [codeword length](#def-code) ${\ell\mathopen{}\left(X\right)\mathclose{}}$ is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) whose possible values are the [codeword lengths](#def-code) ${\ell\mathopen{}\left(x\right)\mathclose{}}$. By the [definition of expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
 >
-> $$L = \sum_{k} k \, \mathbb{P}(\ell(X) = k). \tag{4}$$
+> $$L= \sum_{k} k \, \mathbb{P}({\ell\mathopen{}\left(X\right)\mathclose{}} = k). \tag{4}$$
 >
-> The [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $\ell(X) = k$ is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the [disjoint](https://morrison-lab.github.io/pds/probability-basics.html#def-mutually-exclusive) [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $X = x$ over the values $x$ with $\ell(x) = k$. So $\mathbb{P}(\ell(X) = k) = \sum_{x : \ell(x) = k} p(x)$, and
+> The [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) ${\ell\mathopen{}\left(X\right)\mathclose{}} = k$ is the [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) of the [disjoint](https://morrison-lab.github.io/pds/probability-basics.html#def-mutually-exclusive) [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $X = x$ over the values $x$ whose [codeword](#def-code) has length $k$. So its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over those values:
 >
-> $$L = \sum_{k} \sum_{x : \ell(x) = k} k \, p(x). \tag{5}$$
+> $$\mathbb{P}({\ell\mathopen{}\left(X\right)\mathclose{}} = k) = \sum_{x : {\ell\mathopen{}\left(x\right)\mathclose{}} = k} p(x). \tag{5}$$
 >
-> On the inner sum $k = \ell(x)$. Every value $x$ lies in exactly one inner sum, so the double sum runs once over each value:
+> With these probabilities, [Equation 4](#eq-thm-expected-length-sum-2) becomes
 >
-> $$L = \sum_{x} \ell(x) \, p(x). \tag{6}$$
+> $$L= \sum_{k} \sum_{x : {\ell\mathopen{}\left(x\right)\mathclose{}} = k} k \, p(x). \tag{6}$$
+>
+> On the inner sum $k = {\ell\mathopen{}\left(x\right)\mathclose{}}$. Every value $x$ lies in exactly one inner sum, so the double sum runs once over each value:
+>
+> $$L= \sum_{x} {\ell\mathopen{}\left(x\right)\mathclose{}} \, p(x). \tag{7}$$
 
 > **NOTE:**
 >
 > **Example 4 (Expected length of a code for a three-valued variable)**  
 >
-> Let $X$ have [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (1/2, 1/4, 1/4)$, and let a [binary code](#def-code) for $X$ have [codeword lengths](#def-code) $\ell = (1, 2, 2)$. The code below computes the [expected length](#def-expected-length) from its definition, as the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\ell(X)$, and as the sum in [Theorem 1](#thm-expected-length-sum).
+> Let $X$ have [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (1/2, 1/4, 1/4)$, and let a [binary code](#def-code) for $X$ have [codeword lengths](#def-code) $\ell= (1, 2, 2)$. The code below computes the [expected length](#def-expected-length) from its definition, as the [expectation of](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\ell\mathopen{}\left(X\right)\mathclose{}}$, and as the sum in [Theorem 1](#thm-expected-length-sum).
 >
 > Show code
 >
@@ -108,11 +114,11 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 > #>             1.5             1.5
 > ```
 >
-> Both give $L = 1.5$ [bits](entropy.llms.md#def-bit), as [Theorem 1](#thm-expected-length-sum) states.
+> Both give $L= 1.5$ [bits](entropy.llms.md#def-bit), as [Theorem 1](#thm-expected-length-sum) states.
 
 > **NOTE:**
 >
-> *Remark 1* (Short codewords for common values). A code with a small [expected length](#def-expected-length) gives frequent values short codewords and rare values long ones, since each value’s $\ell(x)$ counts in $L$ weighted by its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+> *Remark 1* (Short codewords for common values). A code with a small [expected length](#def-expected-length) gives frequent values short codewords and rare values long ones, since each value’s ${\ell\mathopen{}\left(x\right)\mathclose{}}$ counts in $L$ weighted by its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 
 ## 2 The source coding theorem
 
@@ -120,9 +126,13 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 >
 > **Theorem 2 (Source coding theorem)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes a finite number of values, at least two of them with nonzero [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and let ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ be its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 >
-> 1.  Every [uniquely decodable](#def-uniquely-decodable) [binary code](#def-code) for $X$ has [expected length](#def-expected-length) $L \ge {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$.
+> 1.  Every [uniquely decodable](#def-uniquely-decodable) [binary code](#def-code) for $X$ has an [expected length](#def-expected-length) no less than the entropy:
 >
-> 2.  Some uniquely decodable binary code for $X$ has expected length $L < {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 1$.
+>     $$L\ge {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{8}$$
+>
+> 2.  Some uniquely decodable binary code for $X$ has an expected length less than $1$ above the entropy:
+>
+>     $$L< {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 1. \tag{9}$$
 >
 > 3.  Coding $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) copies of $X$ at a time, some uniquely decodable binary code spends, on average, fewer than ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 1/n$ [bits](entropy.llms.md#def-bit) per copy.
 
@@ -132,38 +142,37 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 >
 > The order of [Example 1](#exm-code) has [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy)
 >
-> $$-0.7 \log_2 0.7 - 0.2 \log_2 0.2 - 0.1 \log_2 0.1 \approx 1.157 \text{ bits}. \tag{7}$$
+> $$-0.7 \log_2 0.7 - 0.2 \log_2 0.2 - 0.1 \log_2 0.1 \approx 1.157 \text{ bits}. \tag{10}$$
 >
 > By part 1 of [Theorem 2](#thm-source-coding), no [uniquely decodable code](#def-uniquely-decodable) has a smaller [expected length](#def-expected-length). The [code](#def-code) of [Example 1](#exm-code) has expected length $1.3$, which is less than the $1.157 + 1$ of part 2. Coding two [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) orders at a time can bring the average down to $1.17$ [bits](entropy.llms.md#def-bit) per order, with a [Huffman code](huffman-codes.llms.md#def-huffman-code) for the nine [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) of drinks.
 
 > **NOTE:**
 >
-> *Remark 2* (Where the theorem comes from). Shannon ([1948](#ref-shannon1948mathematical)) proved that no compression of the output of a source can beat its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy). Cover and Thomas ([2006, sec. 5.3](#ref-cover2006elements) to 5.5) prove each part of [Theorem 2](#thm-source-coding). For part 2, they give each value $x$ with $p(x) > 0$ the length $\ell(x) = \lceil -\log_2 p(x) \rceil$, its [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) in [bits](entropy.llms.md#def-bit) rounded up; Kraft’s condition ([Cover and Thomas 2006, sec. 5.2](#ref-cover2006elements)) guarantees that there is a code with these lengths.
+> *Remark 2* (Where the theorem comes from). Shannon ([1948](#ref-shannon1948mathematical)) proved that no compression of the output of a source can beat its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy). Cover and Thomas ([2006, sec. 5.3](#ref-cover2006elements) to 5.5) prove each part of [Theorem 2](#thm-source-coding). For part 2, they give each value $x$ with $p(x) > 0$ the length ${\ell\mathopen{}\left(x\right)\mathclose{}} = \lceil -\log_2 p(x) \rceil$, its [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) in [bits](entropy.llms.md#def-bit) rounded up. Kraft’s condition ([Cover and Thomas 2006, sec. 5.2](#ref-cover2006elements)) guarantees that there is a code with these lengths.
 
 ## 3 Coding with the wrong distribution
 
 > **NOTE:**
 >
-> **Theorem 3 (The cost of coding with the wrong distribution)** Let $X$ take a finite number of values, with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$, and let $q$ be such a function, possibly different from $p$, with $q(x) > 0$ wherever $p(x) > 0$. Suppose a code gives each value $x$ with $p(x) > 0$ the length $\ell(x) = \lceil -\log_2 q(x) \rceil$. Then its [expected length](#def-expected-length) $L$ under $p$ satisfies
+> **Theorem 3 (A code built for the wrong distribution has an expected length near the cross-entropy)** Let $X$ take a finite number of values, with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p$. Let $q$ be a probability mass function on the same values, possibly different from $p$, that is positive at every value where $p$ is positive. Suppose a [binary code](#def-code) gives each value $x$ with a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p(x)$ the length ${\ell\mathopen{}\left(x\right)\mathclose{}} = \lceil -\log_2 q(x) \rceil$. Then its [expected length](#def-expected-length) $L$ under $p$ is at least the [cross-entropy](https://morrison-lab.github.io/pds/cross-entropy.html#def-cross-entropy) ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ of $q$ relative to $p$, and less than $1$ above it:
 >
-> $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} \le L < {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} + 1, \tag{8}$$
+> $$L\in [{\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}, {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} + 1). \tag{11}$$
 >
-> where ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ is the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) of $q$ relative to $p$, with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
+> The cross-entropy here uses base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 
 > **NOTE:**
 >
-> *Proof*. Every sum here runs over the values $x$ with $p(x) > 0$. Rounding up adds less than one binary digit, so for each such $x$
+> *Proof*. Every [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) here runs over the values $x$ with $p(x) > 0$. Rounding a number up adds at least $0$ and less than $1$. So for each such $x$
 >
-> $$-\log_2 q(x) \le \ell(x) < -\log_2 q(x) + 1. \tag{9}$$
+> $${\ell\mathopen{}\left(x\right)\mathclose{}} \ge -\log_2 q(x) \quad \text{and} \quad {\ell\mathopen{}\left(x\right)\mathclose{}} < -\log_2 q(x) + 1. \tag{12}$$
 >
-> Multiply each part by $p(x) > 0$ and sum. Since $\sum_{x} p(x) = 1$,
+> Take each of these [inequalities](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) times $p(x)$, and add over $x$. The left sides add up to the [expected length](#thm-expected-length-sum) $L$. On the right sides, the terms with a [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) add up to the [cross-entropy](https://morrison-lab.github.io/pds/cross-entropy.html#def-cross-entropy):
 >
-> $$-\sum_{x} p(x) \log_2 q(x)
-> \le \sum_{x} p(x) \, \ell(x)
-> < -\sum_{x} p(x) \log_2 q(x) + 1.
-> \tag{10}$$
+> $$-\sum_{x} p(x) \log_2 q(x) = {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}. \tag{13}$$
 >
-> The middle sum is $L$ by [Theorem 1](#thm-expected-length-sum), and the outer sums are ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$.
+> The term $1$ in the second inequality adds up to $1$, because the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p(x)$ do. So the two inequalities give
+>
+> $$L\ge {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} \quad \text{and} \quad L< {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} + 1. \tag{14}$$
 
 > **NOTE:**
 >
@@ -176,11 +185,11 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 > {\mathopen{}\left\lceil-\log_2 0.2\right\rceil\mathclose{}} &= 3, \\
 > {\mathopen{}\left\lceil-\log_2 0.7\right\rceil\mathclose{}} &= 1.
 > \end{aligned}
-> \tag{11}$$
+> \tag{15}$$
 >
 > In the first cafe the [expected length](#def-expected-length) of that code is
 >
-> $$0.7 \cdot 4 + 0.2 \cdot 3 + 0.1 \cdot 1 = 3.5 \text{ bits}. \tag{12}$$
+> $$0.7 \cdot 4 + 0.2 \cdot 3 + 0.1 \cdot 1 = 3.5 \text{ bits}. \tag{16}$$
 >
 > The [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) is about $2.841$ [bits](entropy.llms.md#def-bit), and $3.5$ is between it and $3.841$, as [Theorem 3](#thm-wrong-code) says.
 
@@ -188,7 +197,7 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 >
 > **Theorem 4 (Cross-entropy is entropy plus divergence)** Let $p$ and $q$ be [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) on the values $x_1, \ldots, x_n$, with $q(x) > 0$ wherever $p(x) > 0$. Write ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}$ for the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $p$, ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$ for the [cross-entropy](https://morrison-lab.github.io/pds/entropy.html#def-cross-entropy) of $q$ relative to $p$, and ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$ for the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from $p$, all with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm). Then
 >
-> $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(p\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}. \tag{13}$$
+> $${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(p\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}. \tag{17}$$
 
 > **NOTE:**
 >
@@ -196,15 +205,15 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 >
 > $$-\log_2 q(x)
 > = -\log_2 p(x) + \log_2 \frac{p(x)}{q(x)}.
-> \tag{14}$$
+> \tag{18}$$
 >
 > Multiply by $p(x)$ and add over $x$:
 >
 > $$-\sum_x p(x) \log_2 q(x)
 > = -\sum_x p(x) \log_2 p(x) + \sum_x p(x) \log_2 \frac{p(x)}{q(x)}.
-> \tag{15}$$
+> \tag{19}$$
 >
-> From left to right, the three [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Equation 15](#eq-thm-cross-entropy-decomposition-3) are ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$, ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}$, and ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$.
+> From left to right, the three [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Equation 19](#eq-thm-cross-entropy-decomposition-3) are ${\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}$, ${\mathbb{H}\mathopen{}\left(p\right)\mathclose{}}$, and ${{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -294,18 +303,18 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 >
 > *Solution 2*. Under the true [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) this [code](#def-code) has [expected length](#def-expected-length)
 >
-> $$\tfrac{1}{2} \cdot 2 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 1 = 1.75. \tag{16}$$
+> $$\tfrac{1}{2} \cdot 2 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 1 = 1.75. \tag{20}$$
 >
 > The [surprisals](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of the true probabilities are $1$, $2$, and $2$ [bits](entropy.llms.md#def-bit), and a code with those lengths has expected length
 >
-> $$\tfrac{1}{2} \cdot 1 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 2 = 1.5. \tag{17}$$
+> $$\tfrac{1}{2} \cdot 1 + \tfrac{1}{4} \cdot 2 + \tfrac{1}{4} \cdot 2 = 1.5. \tag{21}$$
 >
 > So the code wastes $0.25$ bits per value. [Theorem 4](#thm-cross-entropy-decomposition) says that the waste is a [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), from the true probabilities to the ones that fit the code:
 >
 > $$\tfrac{1}{2} \log_2 \frac{1/2}{1/4} + \tfrac{1}{4} \log_2 \frac{1/4}{1/4} + \tfrac{1}{4} \log_2 \frac{1/4}{1/2}
 > = \tfrac{1}{2} + 0 - \tfrac{1}{4}
 > = 0.25.
-> \tag{18}$$
+> \tag{22}$$
 
 ## Further reading
 

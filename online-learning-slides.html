@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 12:39:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 13:14:08 (PST)</p>
 </section><section class="slide level2"><p>A forecaster sees <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcomes</a> one at a time, and gives a <a href="./proper-scoring-rules.html#def-probability-forecast">forecast</a> before each one. Most of this page assumes nothing about how the outcomes arise. It only compares the forecaster with a set of <a href="#/def-expert">experts</a>, and asks how much worse than the best expert it can do. For the <a href="./proper-scoring-rules.html#def-logarithmic-score">logarithmic score</a>, a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average">weighted average</a> of the experts does almost as well as the best of them, on every <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence">finite sequence</a>. Only the <a href="#/def-redundancy">redundancy</a> lets one of the experts make the outcomes. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, except where another base is given.</p>
 </section><section><section id="sec-sequential-forecasts" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Forecasts one at a time</h1>
@@ -590,7 +590,7 @@ Figure&nbsp;1: Each curve is the <a href="https://morrison-lab.github.io/lads/li
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="online-learning_files/figure-revealjs/mixture-weights-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Each curve is the weight of one of three experts that forecast long and short eruptions of Old Faithful."><img data-src="online-learning_files/figure-revealjs/mixture-weights-1.svg" width="672"></a></p>
+<figure><p><a href="online-learning_files/figure-html/mixture-weights-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Each curve is the weight of one of three experts that forecast long and short eruptions of Old Faithful."><img data-src="online-learning_files/figure-html/mixture-weights-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -717,7 +717,7 @@ Figure&nbsp;2: The dashed and solid curves are the largest <a href="#/def-regret
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="online-learning_files/figure-revealjs/shtarkov-regret-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The dashed and solid curves are the largest regret against all coins, for the add-one rule and for the forecaster of Theorem&nbsp;5. The dotted curve is the logarithm of the approximation in Equation&nbsp;30."><img data-src="online-learning_files/figure-revealjs/shtarkov-regret-1.svg" width="672"></a></p>
+<figure><p><a href="online-learning_files/figure-html/shtarkov-regret-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The dashed and solid curves are the largest regret against all coins, for the add-one rule and for the forecaster of Theorem&nbsp;5. The dotted curve is the logarithm of the approximation in Equation&nbsp;30."><img data-src="online-learning_files/figure-html/shtarkov-regret-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1542,41 +1542,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

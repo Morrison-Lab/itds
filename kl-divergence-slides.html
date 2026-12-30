@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 12:39:48 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 13:14:08 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> of one model from another is the number of <a href="./entropy.html#def-bit">bits</a> per value that a code built for the model wastes, by the <a href="./source-coding.html#thm-cross-entropy-decomposition">cross-entropy decomposition</a>. This page applies that to data, and shows that the model a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> picks is the model with the least waste.</p>
 </section><section id="sec-maximum-likelihood-kl" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maximum likelihood</h2>
@@ -425,7 +425,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-d
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="kl-divergence_files/figure-revealjs/maximum-likelihood-kl-divergence-plot-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Divergence of each coin model from the empirical distribution of 70 heads in 100 flips, and average log-likelihood of the model. The dotted line marks the fraction of heads. The dashed curve continues below the plot."><img data-src="kl-divergence_files/figure-revealjs/maximum-likelihood-kl-divergence-plot-1.svg" width="672"></a></p>
+<figure><p><a href="kl-divergence_files/figure-html/maximum-likelihood-kl-divergence-plot-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Divergence of each coin model from the empirical distribution of 70 heads in 100 flips, and average log-likelihood of the model. The dotted line marks the fraction of heads. The dashed curve continues below the plot."><img data-src="kl-divergence_files/figure-html/maximum-likelihood-kl-divergence-plot-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -488,7 +488,7 @@ Figure&nbsp;2: <a href="./entropy.html#def-bit">Bits</a> in favor of the true mo
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="kl-divergence_files/figure-revealjs/data-favor-the-true-model-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Bits in favor of the true model for six simulated coins, and a dashed line that rises by the divergence at each flip."><img data-src="kl-divergence_files/figure-revealjs/data-favor-the-true-model-1.svg" alt="Six jagged lines over 2000 flips. The height is the number of bits of evidence for the fair coin. All six start near 0 and some dip below it in the first few hundred flips. Later they rise around a dashed straight line, which reaches about 59 bits at 2000 flips." width="672"></a></p>
+<figure><p><a href="kl-divergence_files/figure-html/data-favor-the-true-model-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Bits in favor of the true model for six simulated coins, and a dashed line that rises by the divergence at each flip."><img data-src="kl-divergence_files/figure-html/data-favor-the-true-model-1.svg" alt="Six jagged lines over 2000 flips. The height is the number of bits of evidence for the fair coin. All six start near 0 and some dip below it in the first few hundred flips. Later they rise around a dashed straight line, which reaches about 59 bits at 2000 flips." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1276,41 +1276,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

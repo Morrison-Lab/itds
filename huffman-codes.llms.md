@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 12:39:54 (PST)
+Last modified: 2026-12-30 13:14:06 (PST)
 
 [Source coding](source-coding.llms.md) shows that the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a source is the least average length of a [code](source-coding.llms.md#def-code) for it, up to one [bit](entropy.llms.md#def-bit). This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.
 
@@ -32,21 +32,21 @@ Last modified: 2026-12-30 12:39:54 (PST)
 
 > **NOTE:**
 >
-> **Theorem 1 (Kraft’s inequality)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes a finite number of values, and let a [prefix code](#def-prefix-code) for $X$ have [codeword length](source-coding.llms.md#def-code)s $\ell(x)$. Then
+> **Theorem 1 (Kraft’s inequality)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes a finite number of values, and let a [prefix code](#def-prefix-code) for $X$ have [codeword length](source-coding.llms.md#def-code)s ${\ell\mathopen{}\left(x\right)\mathclose{}}$. Then the numbers $2^{-{\ell\mathopen{}\left(x\right)\mathclose{}}}$ add up to at most $1$:
 >
-> $${s_{x}} 2^{-\ell(x)} \le 1. \tag{1}$$
+> $${s_{x}} 2^{-{\ell\mathopen{}\left(x\right)\mathclose{}}} \le 1. \tag{1}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $m$ be the largest [codeword length](source-coding.llms.md#def-code). It is finite because $X$ takes a finite number of values.
 >
-> For each value $x$, the strings of $m$ [bits](entropy.llms.md#def-bit) that start with the codeword $c(x)$ are those that choose the remaining $m - \ell(x)$ bits freely. So there are $2^{m - \ell(x)}$ of them.
+> For each value $x$, the strings of $m$ [bits](entropy.llms.md#def-bit) that start with the codeword $c(x)$ are those that choose the remaining $m - {\ell\mathopen{}\left(x\right)\mathclose{}}$ bits freely. So there are $2^{m - {\ell\mathopen{}\left(x\right)\mathclose{}}}$ of them.
 >
-> No string of $m$ bits starts with two different codewords. If it started with $c(x)$ and with $c(x')$, where $\ell(x) \le \ell(x')$, then $c(x)$ would be the first $\ell(x)$ bits of $c(x')$, which the [prefix code](#def-prefix-code) forbids. So the strings that start with different codewords form groups with no string in two groups.
+> No string of $m$ bits starts with two different codewords. If it started with $c(x)$ and with $c(x')$, where ${\ell\mathopen{}\left(x\right)\mathclose{}} \le {\ell\mathopen{}\left(x'\right)\mathclose{}}$, then $c(x)$ would be the first ${\ell\mathopen{}\left(x\right)\mathclose{}}$ bits of $c(x')$, which the [prefix code](#def-prefix-code) forbids. So the strings that start with different codewords form groups with no string in two groups.
 >
 > There are $2^m$ strings of $m$ bits in all, so the groups together hold at most that many:
 >
-> $${s_{x}} 2^{m - \ell(x)} \le 2^m. \tag{2}$$
+> $${s_{x}} 2^{m - {\ell\mathopen{}\left(x\right)\mathclose{}}} \le 2^m. \tag{2}$$
 >
 > Dividing both sides by $2^m$ gives the claim.
 
@@ -62,11 +62,11 @@ Last modified: 2026-12-30 12:39:54 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Prefix codes exist for lengths that satisfy Kraft’s inequality)** Let $\ell_1 \le \ell_2 \le \cdots \le \ell_n$ be [positive integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-positive-integer)s with
+> **Theorem 2 (Prefix codes exist for lengths that satisfy Kraft’s inequality)** Let $\ell_i$, for $i = 1, 2, \ldots, n$, be [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) in nondecreasing order for which the formula in [Kraft’s inequality](#thm-kraft-inequality) holds:
 >
 > $$\sum_{i=1}^{n} 2^{-\ell_i} \le 1. \tag{4}$$
 >
-> Then some [prefix code](#def-prefix-code) on $n$ values has [codeword length](source-coding.llms.md#def-code)s $\ell_1, \ldots, \ell_n$.
+> Then some [prefix code](#def-prefix-code) on $n$ values has these numbers as its [codeword lengths](source-coding.llms.md#def-code).
 
 > **NOTE:**
 >
@@ -74,19 +74,39 @@ Last modified: 2026-12-30 12:39:54 (PST)
 >
 > $$a_i = {s_{j < i}} 2^{-\ell_j}, \tag{5}$$
 >
-> so that $a_1 = 0$. Let the codeword $c_i$ be the $\ell_i$ [bits](entropy.llms.md#def-bit) that spell $N_i = 2^{\ell_i} a_i$ as a base-2 number, with zeros added at the front to reach $\ell_i$ digits.
+> so that $a_1 = 0$. Let $N_i = 2^{\ell_i} a_i$. Let the [codeword](source-coding.llms.md#def-code) $c_i$ be the $\ell_i$ [bits](entropy.llms.md#def-bit) that spell $N_i$ as a base-2 number, with zeros added at the front to reach $\ell_i$ digits.
 >
-> The codeword $c_i$ is well defined if $N_i$ is an [integer](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-integers) with $0 \le N_i < 2^{\ell_i}$. Each term of $N_i = {s_{j < i}} 2^{\ell_i - \ell_j}$ is an integer, because $\ell_j \le \ell_i$. By the assumption, $a_i + 2^{-\ell_i} \le {s_{j \le i}} 2^{-\ell_j} \le 1$, so $N_i \le 2^{\ell_i} - 1 < 2^{\ell_i}$.
+> This choice needs $N_i$ to be an [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) that is at least $0$ and at most $2^{\ell_i} - 1$. It is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of positive terms,
+>
+> $$N_i = {s_{j < i}} 2^{\ell_i - \ell_j}, \tag{6}$$
+>
+> and each term is an integer because $\ell_j \le \ell_i$. The sum has no terms when $i = 1$, which makes $N_1 = 0$. By the assumption,
+>
+> $$a_i + 2^{-\ell_i} = {s_{j \le i}} 2^{-\ell_j} \le 1. \tag{7}$$
+>
+> Both sides times $2^{\ell_i}$, minus $1$, give
+>
+> $$N_i \le 2^{\ell_i} - 1. \tag{8}$$
 >
 > Suppose that $c_i$ were the beginning of $c_k$ for some $i < k$. The first $\ell_i$ digits of $c_k$ are the base-2 digits of the integer part of $N_k / 2^{\ell_k - \ell_i} = 2^{\ell_i} a_k$. Because $c_i$ is these digits, this integer part is $N_i$.
 >
-> But $a_k = a_i + {s_{i \le j < k}} 2^{-\ell_j} \ge a_i + 2^{-\ell_i}$, so $2^{\ell_i} a_k \ge N_i + 1$, which makes the integer part of $2^{\ell_i} a_k$ at least $N_i + 1$, not $N_i$. This [contradiction](https://morrison-lab.github.io/mcs/chapters/equivalence-negation.html#def-contradiction) shows that no $c_i$ with $i < k$ begins $c_k$. Nor can $c_k$ be the beginning of $c_i$ with $i < k$: that would give $\ell_k \le \ell_i$, so $\ell_k = \ell_i$ and $c_k = c_i$, which the first case excludes.
+> But $a_k$ is the sum of $a_i$ and the terms from $j = i$ to $j = k - 1$. The term at $j = i$ is $2^{-\ell_i}$, so
+>
+> $$a_k \ge a_i + 2^{-\ell_i}. \tag{9}$$
+>
+> Both sides times $2^{\ell_i}$ give
+>
+> $$2^{\ell_i} a_k \ge N_i + 1. \tag{10}$$
+>
+> So the integer part of $2^{\ell_i} a_k$ is at least $N_i + 1$, not $N_i$. This [contradiction](https://morrison-lab.github.io/mcs/chapters/equivalence-negation.html#def-contradiction) shows that no $c_i$ with $i < k$ begins $c_k$.
+>
+> Nor can $c_k$ be the beginning of $c_i$ with $i < k$. If it were, $c_k$ would be no longer than $c_i$. The lengths are in nondecreasing order, so the two codewords would have the same length and be equal, which the first case excludes.
 
 > **NOTE:**
 >
 > **Example 3 (A prefix code and a code that is not)**  
 >
-> Take four values with the [codeword length](source-coding.llms.md#def-code)s $(1, 2, 3, 3)$. The code $0, 10, 110, 111$ is a [prefix code](#def-prefix-code). The code $0, 01, 011, 111$ has the same lengths, but the codeword $01$ starts with the codeword $0$, so it is not a prefix code. The code below tests the definition on every pair of codewords, and adds up $2^{-\ell(x)}$ for each code, as in [Theorem 1](#thm-kraft-inequality).
+> Take four values with the [codeword length](source-coding.llms.md#def-code)s $(1, 2, 3, 3)$. The code $0, 10, 110, 111$ is a [prefix code](#def-prefix-code). The code $0, 01, 011, 111$ has the same lengths, but the codeword $01$ starts with the codeword $0$, so it is not a prefix code. The code below tests the definition on every pair of codewords, and adds up $2^{-{\ell\mathopen{}\left(x\right)\mathclose{}}}$ for each code, as in [Theorem 1](#thm-kraft-inequality).
 >
 > Show code
 >
@@ -114,7 +134,7 @@ Last modified: 2026-12-30 12:39:54 (PST)
 > )
 > ```
 >
-> Both codes have ${s_{x}} 2^{-\ell(x)} = 1$, the largest value [Theorem 1](#thm-kraft-inequality) allows. The sum depends on the lengths alone, so it is the same for the second code, which is not a prefix code. [Theorem 2](#thm-kraft-converse) gives a prefix code with these lengths, and the first code is one.
+> Both codes have ${s_{x}} 2^{-{\ell\mathopen{}\left(x\right)\mathclose{}}} = 1$, the largest value [Theorem 1](#thm-kraft-inequality) allows. The sum depends on the lengths alone, so it is the same for the second code, which is not a prefix code. [Theorem 2](#thm-kraft-converse) gives a prefix code with these lengths, and the first code is one.
 
 > **NOTE:**
 >
@@ -155,7 +175,7 @@ Last modified: 2026-12-30 12:39:54 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (A Huffman code for a five-valued variable)** Let $X$ have five values with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (0.4, 0.2, 0.2, 0.1, 0.1)$. The code below carries out the construction of [Definition 2](#def-huffman-code), breaking ties in favor of the node listed first. It then computes the [expected length](source-coding.llms.md#def-expected-length) $L$ of the code, the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), and the sum ${s_{x}} 2^{-\ell(x)}$ of [Theorem 1](#thm-kraft-inequality).
+> **Example 5 (A Huffman code for a five-valued variable)** Let $X$ have five values with [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p = (0.4, 0.2, 0.2, 0.1, 0.1)$. The code below carries out the construction of [Definition 2](#def-huffman-code), breaking ties in favor of the node listed first. It then computes the [expected length](source-coding.llms.md#def-expected-length) $L$ of the code, the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm), and the sum ${s_{x}} 2^{-{\ell\mathopen{}\left(x\right)\mathclose{}}}$ of [Theorem 1](#thm-kraft-inequality).
 >
 > Show code
 >
@@ -199,7 +219,7 @@ Last modified: 2026-12-30 12:39:54 (PST)
 > #>        2.200000        2.121928        1.000000
 > ```
 >
-> The code has expected length $L = 2.2$ [bits](entropy.llms.md#def-bit) and the source has entropy ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 2.122$ bits, so $L - {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 0.078$ bits. The sum ${s_{x}} 2^{-\ell(x)} = 1$ is the largest value [Theorem 1](#thm-kraft-inequality) allows, and no codeword is the beginning of another, as [Theorem 3](#thm-huffman-prefix-code) says.
+> The code has expected length $L= 2.2$ [bits](entropy.llms.md#def-bit) and the source has entropy ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 2.122$ bits, so $L- {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} = 0.078$ bits. The sum ${s_{x}} 2^{-{\ell\mathopen{}\left(x\right)\mathclose{}}} = 1$ is the largest value [Theorem 1](#thm-kraft-inequality) allows, and no codeword is the beginning of another, as [Theorem 3](#thm-huffman-prefix-code) says.
 >
 > [Figure 1](#fig-huffman-code) draws the code as a tree. The digits on the way down from the top to a value spell its codeword.
 >
@@ -282,7 +302,7 @@ Last modified: 2026-12-30 12:39:54 (PST)
 >
 > Next, let $X'$ be the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that merges $x$ and $y$ into one value $z$ with $\mathbb{p}'\mathopen{}\left(z\right)\mathclose{} = {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{p}\mathopen{}\left(y\right)\mathclose{}}$ and keeps every other value and probability. Any prefix code for $X$ in which $x$ and $y$ are siblings turns into a prefix code for $X'$ by deleting the last bit of their common codeword to make the codeword of $z$. The two codes differ only in the lengths of $x$, $y$ and $z$, so their expected lengths satisfy
 >
-> $$L= L' + {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{p}\mathopen{}\left(y\right)\mathclose{}}. \tag{6}$$
+> $$L= L' + {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} + {\mathbb{p}\mathopen{}\left(y\right)\mathclose{}}. \tag{11}$$
 >
 > The Huffman code for $X$ is built from a Huffman code for $X'$ by replacing the codeword of $z$ with two codewords, one that ends in $0$ and one that ends in $1$. By the induction hypothesis, a Huffman code for $X'$ has the least expected length $L'$ among prefix codes for $X'$. So no prefix code for $X$ in which $x$ and $y$ are siblings has an expected length below that of the Huffman code for $X$. By the first part, some prefix code with the least expected length has $x$ and $y$ as siblings, so the Huffman code has the least expected length among all prefix codes.
 
@@ -313,7 +333,7 @@ Last modified: 2026-12-30 12:39:54 (PST)
 >
 > **Theorem 5 (A Huffman code is within one bit of the entropy)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes $n \ge 2$ values, each with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} > 0$. Then a [Huffman code](#def-huffman-code) for $X$ has [expected length](source-coding.llms.md#def-expected-length) $L$ with
 >
-> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le L< {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 1, \tag{7}$$
+> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le L< {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 1, \tag{12}$$
 >
 > where ${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 
@@ -353,7 +373,7 @@ Last modified: 2026-12-30 12:39:54 (PST)
 >
 > *Solution 1*. No [prefix code](#def-prefix-code) has these lengths. By [Theorem 1](#thm-kraft-inequality) the sum below would have to be at most $1$, and it is not:
 >
-> $$\tfrac{1}{2} + \tfrac{1}{4} + \tfrac{1}{4} + \tfrac{1}{8} = \tfrac{9}{8} > 1. \tag{8}$$
+> $$\tfrac{1}{2} + \tfrac{1}{4} + \tfrac{1}{4} + \tfrac{1}{8} = \tfrac{9}{8} > 1. \tag{13}$$
 
 > **NOTE:**
 >
@@ -371,7 +391,7 @@ Last modified: 2026-12-30 12:39:54 (PST)
 >
 > The value with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ joins in the last step only, so its codeword has one digit. The value with probability $0.25$ joins in the last two steps, so its codeword has two digits, and the other two values join in all three. One [Huffman code](#def-huffman-code) is $0$, $10$, $110$, $111$. Its [expected length](source-coding.llms.md#def-expected-length) in [bits](entropy.llms.md#def-bit) is
 >
-> $$0.5 \cdot 1 + 0.25 \cdot 2 + 0.15 \cdot 3 + 0.1 \cdot 3 = 1.75. \tag{9}$$
+> $$0.5 \cdot 1 + 0.25 \cdot 2 + 0.15 \cdot 3 + 0.1 \cdot 3 = 1.75. \tag{14}$$
 >
 > The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is about $1.743$ bits, so the [code](source-coding.llms.md#def-code) is within one bit of it, as [Theorem 5](#thm-huffman-entropy-bound) promises.
 
@@ -392,7 +412,7 @@ Last modified: 2026-12-30 12:39:54 (PST)
 >
 > The [Huffman code](#def-huffman-code) merges the pair of tails with one of the $0.09$ pairs, then the result with the other, and then with the pair of heads. The codewords have lengths $1$, $2$, $3$, and $3$, so the [expected length](source-coding.llms.md#def-expected-length) is
 >
-> $$0.81 \cdot 1 + 0.09 \cdot 2 + 0.09 \cdot 3 + 0.01 \cdot 3 = 1.29 \tag{10}$$
+> $$0.81 \cdot 1 + 0.09 \cdot 2 + 0.09 \cdot 3 + 0.01 \cdot 3 = 1.29 \tag{15}$$
 >
 > [bits](entropy.llms.md#def-bit) per pair, which is $0.645$ bits per flip.
 >

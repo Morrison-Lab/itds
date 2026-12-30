@@ -3429,7 +3429,7 @@
    "page": "source-coding",
    "div": "thm-wrong-code",
    "kind": "thm",
-   "title": "The cost of coding with the wrong distribution",
+   "title": "A code built for the wrong distribution has an expected length near the cross-entropy",
    "external": false,
    "position": 5
   },
@@ -5132,6 +5132,16 @@
    "title": "almost everywhere",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/measures-measure-spaces.html#def-almost-everywhere"
+  },
+  {
+   "id": "pds/cross-entropy#def-cross-entropy",
+   "site": "pds",
+   "page": "cross-entropy",
+   "div": "def-cross-entropy",
+   "kind": "def",
+   "title": "cross entropy",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/cross-entropy.html#def-cross-entropy"
   },
   {
    "id": "pds/distributions#def-bernoulli",
@@ -11429,7 +11439,15 @@
   ],
   [
    "itds/huffman-codes#thm-kraft-converse",
+   "itds/huffman-codes#thm-kraft-inequality"
+  ],
+  [
+   "itds/huffman-codes#thm-kraft-converse",
    "itds/source-coding#def-code"
+  ],
+  [
+   "itds/huffman-codes#thm-kraft-converse",
+   "mds/algebra-sums#def-summation"
   ],
   [
    "itds/huffman-codes#thm-kraft-inequality",
@@ -15333,6 +15351,10 @@
   ],
   [
    "itds/source-coding#thm-expected-length-sum",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "itds/source-coding#thm-expected-length-sum",
    "pds/expectation#def-expectation"
   ],
   [
@@ -15342,6 +15364,10 @@
   [
    "itds/source-coding#thm-expected-length-sum",
    "pds/probability-basics#def-mutually-exclusive"
+  ],
+  [
+   "itds/source-coding#thm-expected-length-sum",
+   "pds/probability-basics#def-probability"
   ],
   [
    "itds/source-coding#thm-expected-length-sum",
@@ -15393,6 +15419,10 @@
   ],
   [
    "itds/source-coding#thm-wrong-code",
+   "itds/source-coding#def-code"
+  ],
+  [
+   "itds/source-coding#thm-wrong-code",
    "itds/source-coding#def-expected-length"
   ],
   [
@@ -15405,7 +15435,15 @@
   ],
   [
    "itds/source-coding#thm-wrong-code",
-   "pds/entropy#def-cross-entropy"
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "itds/source-coding#thm-wrong-code",
+   "pds/cross-entropy#def-cross-entropy"
+  ],
+  [
+   "itds/source-coding#thm-wrong-code",
+   "pds/probability-basics#def-probability"
   ],
   [
    "itds/source-coding#thm-wrong-code",
