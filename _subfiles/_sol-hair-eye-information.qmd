@@ -1,0 +1,81 @@
+:::{#sol-hair-eye-information}
+
+<!-- check-literal-math-letters: ignore-file: X, Y and k are the variables and the count of this page -->
+
+Dividing each count by $592$ gives the [joint distribution](https://morrison-lab.github.io/pds/random-variables.html#def-joint-distribution) of $X$ and $Y$.
+Its [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) are the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $X$.
+Its [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) sums are the distribution of $Y$.
+
+```{r}
+#| label: hair-eye-information
+#| code-fold: show
+joint_hair_eye <- hair_eye / sum(hair_eye)
+bits_of <- function(p) -sum(p * log2(p))
+h_hair <- bits_of(rowSums(joint_hair_eye))
+h_eye <- bits_of(colSums(joint_hair_eye))
+h_both <- bits_of(joint_hair_eye)
+mi_hair_eye <- h_hair + h_eye - h_both
+hair_eye_bits <- c(
+  hair = h_hair, eye = h_eye, both = h_both, mutual = mi_hair_eye
+)
+round(hair_eye_bits, 3)
+```
+
+The [mutual information](#def-mutual-information) is therefore
+
+$$
+\begin{alignedat}{2}
+&\mutinfof{X}{Y} \\
+&= \entropyf{X} + \entropyf{Y} - \entropyf{X, Y}
+&& \;\text{(definition)} \\
+&\approx `r sprintf("%.3f", h_hair)` + `r sprintf("%.3f", h_eye)` - `r sprintf("%.3f", h_both)`
+&& \;\text{(data)} \\
+&= `r sprintf("%.3f", mi_hair_eye)` \text{ bits}.
+&& \;\text{(subtract)}
+\end{alignedat}
+$$ {#eq-sol-hair-eye-information}
+
+The mutual information is also [the entropy that learning $X$ removes from $Y$](#thm-mutual-information-reduction).
+Learning the hair color removes about `r round(100 * mi_hair_eye / h_eye)`% of the entropy of the eye color.
+@fig-hair-eye shows why the percentage is small.
+Every eye color stays possible for every hair color,
+although blue is far more common beside blond hair than beside black hair.
+
+```{r}
+#| label: fig-hair-eye
+#| fig-cap: >-
+#|   The percentage of students with each eye color, for each hair color.
+#| fig-alt: >-
+#|   Four stacked horizontal bars, one for each hair color, split by eye
+#|   color. Brown eyes fill about 63 percent of the bar for black hair and 6
+#|   percent of the bar for blond hair. Blue eyes fill about 19 percent of
+#|   the bar for black hair and 74 percent of the bar for blond hair. Hazel
+#|   and green eyes appear in every bar.
+#| fig-width: 7
+#| fig-height: 4
+#| code-fold: true
+eye_percent <- 100 * t(hair_eye / rowSums(hair_eye))
+eye_fill <- c("#8c510a", "#80b1d3", "#d8b365", "#7fbf7b")
+old_par <- par(mar = c(4, 6, 3.5, 1))
+barplot(
+  eye_percent[, c("Blond", "Red", "Brown", "Black")],
+  horiz = TRUE,
+  las = 1,
+  col = eye_fill,
+  xlab = "Students (%)"
+)
+title(ylab = "Hair color", line = 4)
+legend(
+  "top",
+  legend = rownames(eye_percent),
+  fill = eye_fill,
+  title = "Eye color",
+  horiz = TRUE,
+  bty = "n",
+  inset = c(0, -0.26),
+  xpd = TRUE
+)
+par(old_par)
+```
+
+:::

@@ -1,0 +1,18 @@
+:::{#exr-first-weighing}
+#### The best first weighing of twelve coins
+
+<!-- check-literal-math-letters: ignore-file: X, Y and k are the variables and the count of this page -->
+
+Eleven of twelve coins weigh the same.
+The other coin is either heavier or lighter.
+Let $X$ say which coin it is, and whether it is heavy or light.
+The $24$ values of $X$ are equally likely.
+
+A balance compares two groups of coins.
+Its answer is "left is heavier", "right is heavier", or "equal".
+Put $k$ coins on each side, for a whole number $k$ from $1$ to $6$.
+The puzzle is exercise 4.1 of @mackay2003information.
+
+Which $k$ makes the [mutual information](#def-mutual-information) of $X$ and the [answer](#def-answer) largest?
+
+:::
