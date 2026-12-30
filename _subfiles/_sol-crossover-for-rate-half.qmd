@@ -14,7 +14,7 @@ h(\epsilon) < \frac{1}{2}.
 $$ {#eq-sol-crossover-for-rate-half}
 
 The function $h$ rises from $0$ at $\epsilon = 0$ to $1$ at $\epsilon = 1/2$.
-R finds where it crosses $1/2$ on the way up:
+The function `uniroot()` finds where it crosses $1/2$ on the way up:
 
 ```{r}
 #| label: crossover-for-rate-half

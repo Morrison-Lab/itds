@@ -2,7 +2,7 @@
 
 <!-- check-literal-math-letters: ignore-file: X, Y, C and n are the variables, the capacity and the count of this page -->
 
-Dividing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of the table by its sum gives the [channel](#def-channel).
+Dividing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of the counts in @exr-antigen-test-capacity by its sum gives the [channel](#def-channel).
 A positive laboratory result gives a positive rapid result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $a = 32 / 40$.
 A negative laboratory result gives one with probability $b = 2 / 187$.
 Let $\pi$ be the probability that the laboratory result is positive.
