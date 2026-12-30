@@ -4,7 +4,7 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- letters: X is the source value; x-hat its copy; d the distortion measure; D an allowed distortion; R the rate-distortion function; m the number of terms. No macro names them. -->
 
-The [rate-distortion function](#def-rate-distortion-function) $R$ of $X$ with a [distortion measure](#def-distortion-measure) $d$ is [convex](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function).
+The [rate-distortion function](#def-rate-distortion-function) $R$ of $X$ with a [distortion measure](#def-distortion-measure) $d$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function).
 For allowed distortions $D_1, \ldots, D_m$ at which $R$ is defined,
 and for numbers $w_1, \ldots, w_m$ in $[0, 1]$ that add up to $1$:
 
@@ -34,6 +34,6 @@ $$ {#eq-rate-distortion-convex-2}
 
 The second and third lines use the [chain rule for mutual information](chain-rules.qmd#thm-mutual-information-chain-rule) and the fact that <!-- check-title-references: allow -->
 [conditional mutual information](chain-rules.qmd#def-conditional-mutual-information) is [never negative](chain-rules.qmd#thm-conditional-mutual-information-nonnegative).
-With $m = 2$, @eq-rate-distortion-convex says that $R$ is [convex](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function).
+With $m = 2$, @eq-rate-distortion-convex says that $R$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function).
 
 :::

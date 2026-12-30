@@ -88,7 +88,7 @@ par(old_par)
 ```
 
 Number of people for a [test](testing-two-distributions.qmd#def-two-distribution-test) with [total error](testing-two-distributions.qmd#def-total-testing-error) $0.5$ between [populations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) where $20\%$ and $25\%$ of the people smoke.
-The numbers for [randomized response](#def-randomized-response) and for true replies use a [normal](https://morrison-lab.github.io/pds/distributions.html#def-gaussian) approximation.
+The numbers for [randomized response](#def-randomized-response) and for true replies use a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) approximation.
 The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) is the one in @eq-local-privacy-sample-size.
 It continues below the plot.
 

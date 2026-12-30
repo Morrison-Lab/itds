@@ -59,7 +59,7 @@ $$
 \ea
 $$ {#eq-random-lossy-code-none}
 
-The second line holds because a [convex](https://morrison-lab.github.io/vcods/optimization-convexity.html#def-convex-function) curve lies under its [chords](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord):
+The second line holds because a [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) curve lies under its [chords](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord):
 it compares $u \mapsto \expf{-M \, 2^{-t} u}$ with its chord from $u = 0$ to $u = 1$.
 
 **One code.**
