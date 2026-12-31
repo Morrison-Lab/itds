@@ -8,13 +8,13 @@ A negative laboratory result gives one with probability $b = 2 / 187$.
 Let $\prob$ be the probability that the laboratory result is positive.
 Then the rapid result is positive with probability $r = \prob a + (1 - \prob) b$.
 
-Let $h$ be the [binary entropy function](#def-binary-entropy).
-The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$ is $h(r)$.
-The [conditional entropy](entropy.qmd#def-conditional-entropy) $\entropyf{Y \given X}$ is $\prob h(a) + (1 - \prob) h(b)$.
+Let $\binentropy$ be the [binary entropy function](#def-binary-entropy).
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$ is $\binentropyf{r}$.
+The [conditional entropy](entropy.qmd#def-conditional-entropy) $\entropyf{Y \given X}$ is $\prob \binentropyf{a} + (1 - \prob) \binentropyf{b}$.
 [The mutual information is their difference](mutual-information.qmd#thm-mutual-information-reduction):
 
 $$
-\mutinfof{X}{Y} = h(r) - \prob h(a) - (1 - \prob) h(b).
+\mutinfof{X}{Y} = \binentropyf{r} - \prob \binentropyf{a} - (1 - \prob) \binentropyf{b}.
 $$ {#eq-sol-antigen-test-capacity}
 
 The function `optimize()` finds the $\prob$ that makes this largest:

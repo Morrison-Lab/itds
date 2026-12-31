@@ -59,10 +59,10 @@ The [conditional entropy](entropy.qmd#def-conditional-entropy) of the setting is
 $$
 \ba
 \entropyf{X \given \est{X}}
-&= -0.6 \log_2 0.6 - 7 \cdot \tfrac{0.4}{7} \log_2 \tfrac{0.4}{7} \\
-&= -0.6 \log_2 0.6 - 0.4 \log_2 0.4 + 0.4 \log_2 7 \\
-&= h(0.4) + 0.4 \log_2 7 \\
-&\approx `r round(gauge_bound, 2)` \text{ bits}.
+&= -0.6 \log_2 0.6 - 7 \cdot \tfrac{0.4}{7} \log_2 \tfrac{0.4}{7} && \text{(entropy)} \\
+&= -0.6 \log_2 0.6 - 0.4 \log_2 0.4 + 0.4 \log_2 7 && \text{(log of a ratio)} \\
+&= \binentropyf{0.4} + 0.4 \log_2 7 && \text{(definition of } \binentropy \text{)} \\
+&\approx `r round(gauge_bound, 2)` \text{ bits}. && \text{(evaluate)}
 \ea
 $$ {#eq-exm-fano}
 

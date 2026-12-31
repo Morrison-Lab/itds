@@ -28,15 +28,15 @@ $$
 &\le \log_2 m - \mutinfof{X}{\est{X}} && \text{(data processing inequality)} \\
 &= \entropyf{X} - \mutinfof{X}{\est{X}} && \text{(} X \text{ is uniform)} \\
 &= \entropyf{X \given \est{X}} && \text{(information as a reduction in entropy)} \\
-&\le h(\failprob) + \failprob \log_2 (m - 1) && \text{(Fano's inequality)} \\
-&\le 1 + \failprob \log_2 m. && \text{(} h(\failprob) \le 1 \text{ and } m - 1 \le m \text{)}
+&\le \binentropyf{\failprob} + \failprob \log_2 (m - 1) && \text{(Fano's inequality)} \\
+&\le 1 + \failprob \log_2 m. && \text{(} \binentropyf{\failprob} \le 1 \text{ and } m - 1 \le m \text{)}
 \ea
 $$ {#eq-fano-uniform-proof}
 
 The first step is the [data processing inequality](chain-rules.qmd#thm-data-processing-inequality),
 the third is the [reduction formula for mutual information](mutual-information.qmd#thm-mutual-information-reduction),
 and the fourth is @thm-fano.
-In the last step, $h(\failprob)$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a variable with at most two values,
+In the last step, $\binentropyf{\failprob}$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a variable with at most two values,
 so it is at most $\log_2 2 = 1$.
 Subtract $1$ from both ends of the chain,
 and divide by $\log_2 m$,

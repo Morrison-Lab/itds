@@ -5,9 +5,9 @@ The [binary symmetric channel](#def-binary-symmetric-channel)
 with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\flipprob$
 has [capacity](channel-capacity.qmd#def-channel-capacity)
 
-$$C = 1 - h(\flipprob) \text{ bits per channel use},$$ {#eq-thm-bsc-capacity}
+$$C = 1 - \binentropyf{\flipprob} \text{ bits per channel use},$$ {#eq-thm-bsc-capacity}
 
-where $h$ is the [binary entropy function](#def-binary-entropy).
+where $\binentropy$ is the [binary entropy function](#def-binary-entropy).
 A uniform [input](#def-channel) achieves it.
 
 :::
@@ -22,9 +22,9 @@ $$\mutinfof{X}{Y} = \entropyf{Y} - \entropyf{Y \given X}.$$ {#eq-thm-bsc-capacit
 Given $X = x$, the output equals $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \flipprob$
 and differs from it with probability $\flipprob$,
 so the [entropy of $Y$ given $X = x$](entropy.qmd#def-entropy-given-value)
-is $h(\flipprob)$ for both values of $x$.
+is $\binentropyf{\flipprob}$ for both values of $x$.
 Averaging over $x$, the [conditional entropy](entropy.qmd#def-conditional-entropy)
-is $\entropyf{Y \given X} = h(\flipprob)$, whatever $X$ is.
+is $\entropyf{Y \given X} = \binentropyf{\flipprob}$, whatever $X$ is.
 
 $Y$ takes two values, so $\entropyf{Y} \le \log_2 2 = 1$ [bit](entropy.qmd#def-bit)
 [@cover2006elements, section 2.6].
@@ -33,8 +33,8 @@ Therefore
 $$
 \begin{aligned}
 \mutinfof{X}{Y}
-&= \entropyf{Y} - h(\flipprob) \\
-&\le 1 - h(\flipprob).
+&= \entropyf{Y} - \binentropyf{\flipprob} \\
+&\le 1 - \binentropyf{\flipprob}.
 \end{aligned}
 $$ {#eq-thm-bsc-capacity-3}
 
@@ -49,7 +49,7 @@ $$
 \end{aligned}
 $$ {#eq-thm-bsc-capacity-4}
 
-so $\entropyf{Y} = 1$ bit and $\mutinfof{X}{Y} = 1 - h(\flipprob)$.
+so $\entropyf{Y} = 1$ bit and $\mutinfof{X}{Y} = 1 - \binentropyf{\flipprob}$.
 This value is attained, so it is the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) $C$.
 
 :::

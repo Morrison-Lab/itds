@@ -4,11 +4,11 @@
 Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes one of $m \ge 2$ values,
 and let $a$ be one of those values.
 Let $\failprob$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\Pf{X \ne a}$ of the other values together.
-With $h$ the [binary entropy function](channel-capacity.qmd#def-binary-entropy),
+With $\binentropy$ the [binary entropy function](channel-capacity.qmd#def-binary-entropy),
 the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ in [bits](entropy.qmd#def-bit) satisfies
 
 $$
-\entropyf{X} \le h(\failprob) + \failprob \log_2 (m - 1).
+\entropyf{X} \le \binentropyf{\failprob} + \failprob \log_2 (m - 1).
 $$ {#eq-entropy-one-value}
 
 :::
@@ -20,7 +20,7 @@ which is $1$ with [probability](https://morrison-lab.github.io/pds/probability-b
 Its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is
 
 $$
-\entropyf{Z} = h(\failprob).
+\entropyf{Z} = \binentropyf{\failprob}.
 $$ {#eq-entropy-one-value-indicator}
 
 The value of $X$ determines $Z$,
@@ -38,7 +38,7 @@ $$
 &= \entropyf{X} + \entropyf{Z \given X} && \text{(} \entropyf{Z \given X} = 0 \text{)} \\
 &= \entropyf{X, Z} && \text{(chain rule)} \\
 &= \entropyf{Z} + \entropyf{X \given Z} && \text{(chain rule, other order)} \\
-&= h(\failprob) + \entropyf{X \given Z}. && \text{(entropy of } Z \text{)}
+&= \binentropyf{\failprob} + \entropyf{X \given Z}. && \text{(entropy of } Z \text{)}
 \ea
 $$ {#eq-entropy-one-value-chain}
 

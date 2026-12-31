@@ -3,17 +3,17 @@
 <!-- check-literal-math-letters: ignore-file: X, Y, C and n are the variables, the capacity and the count of this page -->
 
 Part 1 of @thm-channel-coding needs the [rate](#def-code-rate) to be below the [capacity](#def-channel-capacity) $C$.
-[The capacity of this channel is $1 - h(\flipprob)$](#thm-bsc-capacity),
-where $h$ is the [binary entropy function](#def-binary-entropy).
+[The capacity of this channel is $1 - \binentropyf{\flipprob}$](#thm-bsc-capacity),
+where $\binentropy$ is the [binary entropy function](#def-binary-entropy).
 So the condition is
 
 $$
-\frac{1}{2} < 1 - h(\flipprob),
+\frac{1}{2} < 1 - \binentropyf{\flipprob},
 \quad\text{that is,}\quad
-h(\flipprob) < \frac{1}{2}.
+\binentropyf{\flipprob} < \frac{1}{2}.
 $$ {#eq-sol-crossover-for-rate-half}
 
-The function $h$ rises from $0$ at $\flipprob = 0$ to $1$ at $\flipprob = 1/2$.
+The function $\binentropy$ rises from $0$ at $\flipprob = 0$ to $1$ at $\flipprob = 1/2$.
 The function `uniroot()` finds where it crosses $1/2$ on the way up:
 
 ```{r}
@@ -27,8 +27,8 @@ crossing <- uniroot(entropy_gap, interval = c(0.001, 0.5), tol = 1e-8)
 round(crossing$root, 3)
 ```
 
-Swapping $\flipprob$ and $1 - \flipprob$ does not change $h$,
-so $h$ also crosses $1/2$ near $0.890$ on the way down.
+Swapping $\flipprob$ and $1 - \flipprob$ does not change $\binentropy$,
+so $\binentropy$ also crosses $1/2$ near $0.890$ on the way down.
 @thm-channel-coding therefore gives [codes](#def-channel-code) of rate $1/2$ for $\flipprob$ below about $0.110$ and for $\flipprob$ above about $0.890$,
 the shaded parts of @fig-crossover-for-rate-half.
 Between the two crossings the capacity is below $1/2$,

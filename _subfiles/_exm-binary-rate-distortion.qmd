@@ -8,7 +8,7 @@ The rule of @exm-hamming-distortion stores $1/3$ of a [bit](entropy.qmd#def-bit)
 and gets a quarter of the digits wrong.
 For [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) digits, @thm-binary-rate-distortion gives
 
-$$R(0.25) = 1 - h(0.25) \approx 0.189$$ {#eq-exm-binary-rate-distortion}
+$$R(0.25) = 1 - \binentropyf{0.25} \approx 0.189$$ {#eq-exm-binary-rate-distortion}
 
 bits per digit.
 @fig-binary-rate-distortion shows the whole curve.

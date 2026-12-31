@@ -10,10 +10,10 @@ and let the copy also be $0$ or $1$, with the [Hamming distortion](#def-hamming-
 For an allowed distortion $D$ from $0$ to $p$,
 the [rate-distortion function](#def-rate-distortion-function) is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ minus the entropy of a digit that is $1$ with probability $D$, in [bits](entropy.qmd#def-bit):
 
-$$R(D) = h(p) - h(D).$$ {#eq-binary-rate-distortion}
+$$R(D) = \binentropyf{p} - \binentropyf{D}.$$ {#eq-binary-rate-distortion}
 
 For $D \ge p$ it is $0$.
-Here $h$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
+Here $\binentropy$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
 
 :::
 
@@ -36,10 +36,10 @@ $$
 \ba
 \mutinfof{X}{\hat{X}}
 &= \entropyf{X} - \entropyf{X \given \hat{X}} && \text{(information as a reduction in entropy)} \\
-&= h(p) - \entropyf{E \given \hat{X}} && \text{(the same uncertainty)} \\
-&\ge h(p) - \entropyf{E} && \text{(conditioning reduces entropy)} \\
-&= h(p) - h(q) && \text{(probability of a mistake)} \\
-&\ge h(p) - h(D). && \text{(} h \text{ grows up to } 1/2 \text{)}
+&= \binentropyf{p} - \entropyf{E \given \hat{X}} && \text{(the same uncertainty)} \\
+&\ge \binentropyf{p} - \entropyf{E} && \text{(conditioning reduces entropy)} \\
+&= \binentropyf{p} - \binentropyf{q} && \text{(probability of a mistake)} \\
+&\ge \binentropyf{p} - \binentropyf{D}. && \text{(} \binentropy \text{ grows up to } 1/2 \text{)}
 \ea
 $$ {#eq-binary-rate-distortion-lower}
 
@@ -61,7 +61,13 @@ because $D < p$ and $p \le 1/2$.
 The mistakes are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the copy,
 so knowing the copy leaves their entropy unchanged:
 
-$$\entropyf{E \given \hat{X}} = \entropyf{E} = h(D).$$ {#eq-binary-rate-distortion-mistakes}
+$$
+\ba
+\entropyf{E \given \hat{X}}
+&= \entropyf{E} && \text{(independence)} \\
+&= \binentropyf{D}. && \text{(probability of a mistake)}
+\ea
+$$ {#eq-binary-rate-distortion-mistakes}
 
 So every step of @eq-binary-rate-distortion-lower is an equality.
 

@@ -6,10 +6,10 @@ with $\flipprob = 0.1$,
 
 $$
 \begin{aligned}
-h(0.1)
-&= -0.1 \log_2 0.1 - 0.9 \log_2 0.9 \\
-&\approx 0.332 + 0.137 \\
-&\approx 0.469 \text{ bits},
+\binentropyf{0.1}
+&= -0.1 \log_2 0.1 - 0.9 \log_2 0.9 && \text{(definition of } \binentropy \text{)} \\
+&\approx 0.332 + 0.137 && \text{(evaluate)} \\
+&\approx 0.469 \text{ bits}, && \text{(add)}
 \end{aligned}
 $$ {#eq-exm-bsc-capacity}
 

@@ -1,10 +1,10 @@
 ::: {#rem-binary-entropy}
 #### Binary entropy is the entropy of a coin
 
-$h(\epsilon)$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
+$\binentropyf{\prob}$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy),
 in [bits](entropy.qmd#def-bit), of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that takes one of two values,
-one of them with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$.
+one of them with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\prob$.
 It is $0$
-when the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is certain and largest, $1$ [bit](entropy.qmd#def-bit), at $\epsilon = 1/2$.
+when the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is certain and largest, $1$ [bit](entropy.qmd#def-bit), at $\prob = 1/2$.
 
 :::

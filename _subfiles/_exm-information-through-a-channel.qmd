@@ -21,7 +21,7 @@ $$
 $$ {#eq-exm-information-through-a-channel}
 
 The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the list is about $1.680$ bits.
-Given the digit, each output has entropy $h(0.1) \approx 0.469$ bits,
+Given the digit, each output has entropy $\binentropyf{0.1} \approx 0.469$ bits,
 so the [mutual information](mutual-information.qmd#def-mutual-information) is about $1.680 - 2 \cdot 0.469 = 0.742$ bits.
 
 :::
