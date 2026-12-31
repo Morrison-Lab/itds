@@ -4,10 +4,10 @@
 #
 # Blocking, because both tools report zero findings against this repo's
 # workflows once this file is added (intended findings are suppressed in place
-# with a `zizmor: ignore` comment), so a new finding means a new
-# problem rather than a backlog. `.github/zizmor.yml` accepts any `@ref` pin (and
-# `.github/dependabot.yml` keeps tag pins current), so a branch pin such as
-# `@main` is not flagged and is left to code review (see that file).
+# with a `zizmor: ignore` comment), so a new finding means a new problem
+# rather than a backlog. `.github/zizmor.yml` accepts a tag only on the lab's
+# own workflows and actions. Every other action must name a full commit, which
+# `.github/dependabot.yml` keeps current.
 name: Lint Workflows
 
 on:
