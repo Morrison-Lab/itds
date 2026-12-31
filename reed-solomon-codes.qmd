@@ -51,6 +51,14 @@ and a decoder can return all of them as a list.
 
 {{< include ids/_subfiles/_sol-list-within-two.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-ten-codewords.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-ten-codewords.qmd >}}
+
 ## Further reading {.unnumbered}
 
 {{< include ids/_subfiles/_read-reed-solomon-codes.qmd >}}

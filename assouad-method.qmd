@@ -117,7 +117,7 @@ so divergences are in [nats](entropy.qmd#def-nat).
 
 {{< include ids/_subfiles/_exm-curve-rate.qmd >}}
 
-# Exercise and sources {#sec-assouad-exercises}
+# Exercises and sources {#sec-assouad-exercises}
 
 <!-- No slidebreak here: the heading shares its slide with the exr-curve-sample-size div. -->
 
@@ -126,6 +126,14 @@ so divergences are in [nats](entropy.qmd#def-nat).
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_sol-curve-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-logistic-units.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-logistic-units.qmd >}}
 
 {{< slidebreak >}}
 

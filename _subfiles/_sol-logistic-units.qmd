@@ -1,0 +1,21 @@
+:::{#sol-logistic-units}
+
+An age in decades is one tenth of the age in years,
+so each value $\predvar_{\iobs \compidx}$ is divided by $10$.
+The term for the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) becomes
+
+$$
+\ba
+\frac{1}{4 \sumto{\iobs}{\nobs} \sqf{\predvar_{\iobs \compidx} / 10}}
+&= \frac{1}{4 \cd \tfrac{1}{100} \sumto{\iobs}{\nobs} \predvar_{\iobs \compidx}^2} && \text{(factor)} \\
+&= 100 \cd \frac{1}{4 \sumto{\iobs}{\nobs} \predvar_{\iobs \compidx}^2}. && \text{(divide)}
+\ea
+$$ {#eq-sol-logistic-units}
+
+The term is $100$ times as large.
+The [coefficient](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) is now the change in the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) for ten years of age,
+which is ten times the change for one year.
+Its errors are ten times as large,
+and their [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) are $100$ times as large.
+
+:::

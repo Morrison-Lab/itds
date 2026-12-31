@@ -1,0 +1,11 @@
+:::{#exr-ten-codewords}
+#### A list of at most ten codewords
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n, k, and e are the letters of the theorem this exercise uses -->
+
+Take a [Reed--Solomon code](error-correcting-codes.qmd#def-reed-solomon-code) with length $n = 15$ and $k = 3$ message symbols.
+
+What is the largest [distance](error-correcting-codes.qmd#def-hamming-distance) $e$ at which @thm-reed-solomon-list-size gives at most ten [codewords](error-correcting-codes.qmd#def-block-code)?
+
+:::

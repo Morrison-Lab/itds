@@ -1,0 +1,9 @@
+:::{#exr-logistic-units}
+#### Ages in decades
+
+A [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in @thm-logistic-lower-bound is a person's age in years.
+We record the same ages in decades instead.
+
+By what factor does the term for this covariate in @eq-logistic-lower-bound change?
+
+:::

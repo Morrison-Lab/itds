@@ -1,0 +1,13 @@
+:::{#exr-defective-items}
+#### The number of defective items in a box
+
+A box has ten items,
+and five of them are defective.
+An inspector draws one item [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice)
+and sees whether it is defective.
+The parameter is the number of defective items in the box,
+which can be any whole number from $0$ to $10$.
+
+Compare five defective items with six in @eq-chapman-robbins to give a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of every [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of this parameter.
+
+:::

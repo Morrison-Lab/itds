@@ -1,0 +1,27 @@
+:::{#sol-ten-codewords}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n, k, and e are the letters of the theorem this solution uses -->
+
+@thm-reed-solomon-list-size gives $\binomial{15}{3} / \binomial{15 - e}{3}$,
+and $\binomial{15}{3} = 455$.
+At [distances](error-correcting-codes.qmd#def-hamming-distance) $7$ and $8$ the values are
+
+$$
+\ba
+\frac{455}{\binomial{8}{3}} &\approx 8.1 && (e = 7), \\
+\frac{455}{\binomial{7}{3}} &= 13 && (e = 8).
+\ea
+$$ {#eq-sol-ten-codewords}
+
+The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) gets smaller as $e$ increases,
+so every distance above $8$ gives more than $13$.
+The largest distance is therefore $e = 7$.
+
+The [minimum distance](error-correcting-codes.qmd#def-hamming-distance) of this [code](error-correcting-codes.qmd#def-block-code) is $15 - 3 + 1 = 13$.
+A decoder that returns one [codeword](error-correcting-codes.qmd#def-block-code) can correct any $6$ corrupted symbols,
+because $6$ is less than $13 / 2$.
+A decoder that returns all codewords within distance $7$ returns at most $8$ of them,
+and the right one is there after $7$ corrupted symbols.
+
+:::

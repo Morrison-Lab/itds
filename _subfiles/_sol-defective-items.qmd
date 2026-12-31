@@ -1,0 +1,28 @@
+:::{#sol-defective-items}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p is the notation of pds for a mass function -->
+
+Let $p_6$ and $p_5$ be the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) for six and for five defective items.
+The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a defective item and of a good one are $(0.6, 0.4)$ with six defective items,
+and $(0.5, 0.5)$ with five.
+The [chi-squared divergence](f-divergences.qmd#def-chi-squared-divergence) is
+
+$$
+\ba
+\chisqdivf{p_6}{p_5}
+&= \frac{\devof{0.6}{0.5}^2}{0.5} + \frac{\devof{0.4}{0.5}^2}{0.5} && \text{(definition)} \\
+&= 0.04. && \text{(add)}
+\ea
+$$ {#eq-sol-defective-items}
+
+The two values of the parameter differ by $1$,
+so the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is at least $1^2 / 0.04 = 25$
+when five items are defective.
+
+One [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) reaches this [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound).
+It is $10$ if the item is defective and $0$ if it is good.
+With five defective items,
+its variance is $10^2 \cd 0.5 \cd 0.5 = 25$.
+
+:::
