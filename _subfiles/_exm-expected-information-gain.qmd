@@ -12,7 +12,7 @@ The result is negative with [probability](https://morrison-lab.github.io/pds/pro
 so
 
 $$
-G(k) = h\paren{0.9^k} \text{ bits},
+G(k) = \binentropyf{0.9^k} \text{ bits},
 $$ {#eq-pool-information}
 
 where $\binentropy$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).

@@ -6,6 +6,6 @@ the **binary entropy function** $\binentropy$ is, for $\prob \in (0, 1)$,
 
 $$\binentropyf{\prob} \eqdef -\prob \log_2 \prob - (1 - \prob) \log_2 (1 - \prob).$$ {#eq-def-binary-entropy}
 
-Its value is $0$ at $\prob = 0$ and at $\prob = 1$.
+Its value is defined to be $0$ at $\prob = 0$ and at $\prob = 1$.
 
 :::
