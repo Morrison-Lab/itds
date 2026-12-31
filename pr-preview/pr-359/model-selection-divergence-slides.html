@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 20:04:57 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 20:29:05 (PST)</p>
 </section><section class="slide level2"><p>Fit a small model and a <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models">larger model</a> that contains it by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a>. The larger model always fits the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> at least as well. The larger model can still be worse for new <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>. This page compares models by their <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> from the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> of the data, and shows how much too good a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted model</a> looks on its own sample. The correction gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">Akaike information criterion</a>.</p>
 </section><section><section id="sec-expected-log-loss" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Loss on a sample and loss on new data</h1>
@@ -751,18 +751,18 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <p><span class="theorem-title"><strong>Exercise 2 (The sample size at which AIC keeps a small mean)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- d is the number of means, as in the rest of this page -->
-<p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> in the <a href="#/def-first-means-model">leading-means models</a> is <span class="math inline">\(1\)</span>. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> of number <span class="math inline">\(d\)</span> is <span class="math inline">\(0.15\)</span>.</p>
-<p>What is the smallest <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> size for which the model with <span class="math inline">\(d\)</span> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> has a smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a> than the model with <span class="math inline">\(d - 1\)</span>?</p>
+<p>Let <span class="math inline">\(d\)</span> be the number of <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> in the larger of two <a href="#/def-first-means-model">leading-means models</a>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> in both models is <span class="math inline">\(1\)</span>. The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> of number <span class="math inline">\(d\)</span> is <span class="math inline">\(0.15\)</span>.</p>
+<p>What is the smallest <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> size for which the model with <span class="math inline">\(d\)</span> means has a smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a> than the model with <span class="math inline">\(d - 1\)</span>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-aic-sample-size" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- d is the number of means, as in the rest of this page -->
-<p><a href="#/prp-aic-last-mean" class="quarto-xref">Proposition&nbsp;3</a> says that the model with <span class="math inline">\(d\)</span> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> has the smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a> exactly when</p>
+<p>The exercise compares models with <span class="math inline">\(d\)</span> and <span class="math inline">\(d - 1\)</span> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a>. <a href="#/prp-aic-last-mean" class="quarto-xref">Proposition&nbsp;3</a> says that the model with <span class="math inline">\(d\)</span> means has the smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a> exactly when</p>
 <p><span id="eq-sol-aic-sample-size"><span class="math display">\[
-n\cdot 0.15^2 &gt; 2.
+\frac{n\cdot 0.15^2}{1} &gt; 2.
 \tag{17}\]</span></span></p>
-<p>Dividing both sides by <span class="math inline">\(0.15^2 = 0.0225\)</span> gives <span class="math inline">\(n&gt; 88.9\)</span>. So the smallest <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> size is <span class="math inline">\(89\)</span>.</p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a>. Dividing both sides by <span class="math inline">\(0.15^2 = 0.0225\)</span> gives <span class="math inline">\(n&gt; 88.9\)</span>. So the smallest <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> size is <span class="math inline">\(89\)</span>.</p>
 </div>
 </section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
 

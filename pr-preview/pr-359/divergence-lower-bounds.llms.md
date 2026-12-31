@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 20:04:47 (PST)
+Last modified: 2026-12-30 20:29:07 (PST)
 
 An [f-divergence](f-divergences.llms.md#def-f-divergence) compares two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) by the [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). This page compares them by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of one function of the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) instead. Every such function gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the f-divergence, and for a [generator](f-divergences.llms.md#def-divergence-generator) with a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), the best function gives the f-divergence itself. For the [chi-squared divergence](f-divergences.llms.md#def-chi-squared-divergence), this idea leads to a lower bound on the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased).
 
@@ -442,7 +442,7 @@ An [f-divergence](f-divergences.llms.md#def-f-divergence) compares two [distribu
 
 > **NOTE:**
 >
-> **Exercise 2 (The number of defective items in a box)** A box has ten items, and five of them are defective. An inspector draws one item [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) and sees whether it is defective. The parameter is the number of defective items in the box.
+> **Exercise 2 (The number of defective items in a box)** A box has ten items, and five of them are defective. An inspector draws one item [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) and sees whether it is defective. The parameter is the number of defective items in the box, which can be any whole number from $0$ to $10$.
 >
 > Compare five defective items with six in [Equation 18](#eq-chapman-robbins) to give a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of every [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of this parameter.
 
@@ -459,9 +459,9 @@ An [f-divergence](f-divergences.llms.md#def-f-divergence) compares two [distribu
 > \end{aligned}
 > \tag{22}$$
 >
-> The two values of the parameter differ by $1$, so the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is at least $1^2 / 0.04 = 25$.
+> The two values of the parameter differ by $1$, so the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is at least $1^2 / 0.04 = 25$ when five items are defective.
 >
-> One [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) reaches this [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound). It is $10$ if the item is defective and $0$ if it is good. Its variance is $10^2 \cdot 0.5 \cdot 0.5 = 25$.
+> One [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) reaches this [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound). It is $10$ if the item is defective and $0$ if it is good. With five defective items, its variance is $10^2 \cdot 0.5 \cdot 0.5 = 25$.
 
 > **NOTE:**
 >

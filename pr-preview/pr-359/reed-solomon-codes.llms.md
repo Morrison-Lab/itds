@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 20:04:47 (PST)
+Last modified: 2026-12-30 20:29:07 (PST)
 
 A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) recovers the message when fewer than $d / 2$ symbols are corrupted, where $d$ is its [minimum distance](error-correcting-codes.llms.md#def-hamming-distance). Past that point a received word can be near several codewords, and a decoder can return all of them as a list.
 
@@ -163,11 +163,11 @@ A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) re
 >
 > *Solution 2*.
 >
-> [Theorem 1](#thm-reed-solomon-list-size) gives $\binom{15}{3} / \binom{15 - e}{3}$, and $\binom{15}{3} = 455$. At [distances](error-correcting-codes.llms.md#def-hamming-distance) $7$ and $8$ the values are
+> [Theorem 1](#thm-reed-solomon-list-size) gives ${\binom{15}{3}} / {\binom{15 - e}{3}}$, and ${\binom{15}{3}} = 455$. At [distances](error-correcting-codes.llms.md#def-hamming-distance) $7$ and $8$ the values are
 >
 > $$\begin{aligned}
-> \frac{455}{\binom{8}{3}} &\approx 8.1 && (e = 7), \\
-> \frac{455}{\binom{7}{3}} &= 13 && (e = 8).
+> \frac{455}{{\binom{8}{3}}} &\approx 8.1 && (e = 7), \\
+> \frac{455}{{\binom{7}{3}}} &= 13 && (e = 8).
 > \end{aligned}
 > \tag{4}$$
 >
