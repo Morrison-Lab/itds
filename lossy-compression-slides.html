@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 10:00:13 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 14:39:32 (PST)</p>
 </section><section class="slide level2"><p>Photos, songs, and videos are stored as copies that are close to the original, not equal to it. A copy without mistakes needs at least the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, as the <a href="./source-coding.html#thm-source-coding">source coding theorem</a> shows. <!-- check-title-references: allow --> Rough copies need fewer <a href="./entropy.html#def-bit">bits</a>, and <a href="./mutual-information.html#def-mutual-information">mutual information</a> says how many.</p>
 </section><section><section id="sec-scoring-a-copy" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Scoring a copy</h1>
@@ -478,7 +478,7 @@ Figure&nbsp;1: The <a href="#/def-rate-distortion-function">rate-distortion func
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="lossy-compression_files/figure-revealjs/binary-rate-distortion-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The rate-distortion function of a binary digit with the Hamming distortion."><img data-src="lossy-compression_files/figure-revealjs/binary-rate-distortion-1.svg" alt="Two falling curves of bits per digit against the allowed share of wrong digits, from 0 to 0.5. The curve for uniform digits starts at 1, falls steeply at first, and reaches 0 at 0.5. The curve for digits that are 1 with probability 0.2 starts at about 0.72 and reaches 0 at 0.2. A point labeled majority of three is at 0.25 and one third, above the curve for uniform digits." width="672"></a></p>
+<figure><p><a href="lossy-compression_files/figure-html/binary-rate-distortion-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The rate-distortion function of a binary digit with the Hamming distortion."><img data-src="lossy-compression_files/figure-html/binary-rate-distortion-1.svg" alt="Two falling curves of bits per digit against the allowed share of wrong digits, from 0 to 0.5. The curve for uniform digits starts at 1, falls steeply at first, and reaches 0 at 0.5. The curve for digits that are 1 with probability 0.2 starts at about 0.72 and reaches 0 at 0.2. A point labeled majority of three is at 0.25 and one third, above the curve for uniform digits." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1164,41 +1164,6 @@ Cover, Thomas M., and Joy A. Thomas. 2006. <em>Elements of Information Theory</e
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
