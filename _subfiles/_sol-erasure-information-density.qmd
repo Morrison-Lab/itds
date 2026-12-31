@@ -8,14 +8,14 @@
 A digit $x$ arrives unchanged with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8$,
 and it is erased with probability $0.2$.
 The output equals a given digit with probability $0.5 \cdot 0.8 = 0.4$ overall.
-The output is the erasure symbol $\mathrm{e}$ with probability $0.2$.
+The output is the erasure symbol $\erasure$ with probability $0.2$.
 The [information density](#def-information-density) is therefore
 
 $$
 i(x; y) =
 \begin{cases}
 \log_2 \dfrac{0.8}{0.4} = 1 & \text{if } y = x, \\[1.5ex]
-\log_2 \dfrac{0.2}{0.2} = 0 & \text{if } y = \mathrm{e}.
+\log_2 \dfrac{0.2}{0.2} = 0 & \text{if } y = \erasure.
 \end{cases}
 $$ {#eq-sol-erasure-information-density}
 

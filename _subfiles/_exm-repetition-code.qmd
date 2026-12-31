@@ -13,10 +13,10 @@ so the [maximal probability of error](#def-maximal-probability-of-error) is
 
 $$
 \begin{aligned}
-\lambda^{(3)}
-&= 3 \flipprob^2 (1 - \flipprob) + \flipprob^3 \\
-&= 3 (0.01)(0.9) + 0.001 \\
-&= 0.028,
+\maxmsgerr{3}
+&= 3 \flipprob^2 (1 - \flipprob) + \flipprob^3 && \text{(two flips, or three)} \\
+&= 3 (0.01)(0.9) + 0.001 && \text{(substitute } \flipprob = 0.1 \text{)} \\
+&= 0.028, && \text{(arithmetic)}
 \end{aligned}
 $$ {#eq-repetition-code}
 

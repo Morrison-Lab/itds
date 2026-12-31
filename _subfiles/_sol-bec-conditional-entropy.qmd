@@ -1,20 +1,22 @@
 ::: {#sol-bec-conditional-entropy}
 
+<!-- restated-ok: the capacity exercise uses this value, and no later page does -->
+
 Given $X = x$, the output takes two values:
-it is $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \alpha$,
-and it is $\mathrm{e}$ with probability $\alpha$.
+it is $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \eraseprob$,
+and it is $\erasure$ with probability $\eraseprob$.
 The [binary entropy function](#def-binary-entropy) gives the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of two such values:
 
-$$\entropyf{Y \given X = x} = h(\alpha).$$ {#eq-sol-bec-conditional-entropy}
+$$\entropyf{Y \given X = x} = \binentropyf{\eraseprob}.$$ {#eq-sol-bec-conditional-entropy}
 
 The [conditional entropy](entropy.qmd#def-conditional-entropy) is the [average of the entropies given each value](entropy.qmd#thm-conditional-entropy-average):
 
 $$
 \begin{aligned}
 \entropyf{Y \given X}
-&= \sum_{x} \P(X = x) \, \entropyf{Y \given X = x} \\
-&= \sum_{x} \P(X = x) \, h(\alpha) \\
-&= h(\alpha) && \text{(probabilities sum to 1)}.
+&= \sum_{x} \P(X = x) \, \entropyf{Y \given X = x} && \text{(average over the inputs)} \\
+&= \sum_{x} \P(X = x) \, \binentropyf{\eraseprob} && \text{(substitute the entropy)} \\
+&= \binentropyf{\eraseprob}. && \text{(probabilities sum to 1)}
 \end{aligned}
 $$ {#eq-sol-bec-conditional-entropy-2}
 

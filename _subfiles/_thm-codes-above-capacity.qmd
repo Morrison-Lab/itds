@@ -8,14 +8,14 @@ Let a [discrete memoryless channel](channel-capacity.qmd#def-channel) have [capa
 and let an $(M, n)$ [channel code](channel-capacity.qmd#def-channel-code) for it have a positive [rate](channel-capacity.qmd#def-code-rate) $R$.
 The larger the rate is, compared with the capacity, the larger the least possible [average probability of error](random-codes.qmd#def-average-probability-of-error):
 
-$$\bar{\lambda} \ge 1 - \frac{C}{R} - \frac{1}{nR}.$$ {#eq-codes-above-capacity}
+$$\avgmsgerr \ge 1 - \frac{C}{R} - \frac{1}{nR}.$$ {#eq-codes-above-capacity}
 
 :::
 
 ::: proof
 
 Let the message $W$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on the $M$ messages.
-Then the [average probability of error](random-codes.qmd#def-average-probability-of-error) $\bar{\lambda}$ is the [error probability](#def-guess-error) of the decoder's [guess](#def-guess) of $W$.
+Then the [average probability of error](random-codes.qmd#def-average-probability-of-error) $\avgmsgerr$ is the [error probability](#def-guess-error) of the decoder's [guess](#def-guess) of $W$.
 The [rate](channel-capacity.qmd#def-code-rate) of the [code](channel-capacity.qmd#def-channel-code) is positive,
 so there are at least two messages.
 Their number comes from the rate:
@@ -26,7 +26,7 @@ Then
 
 $$
 \ba
-\bar{\lambda}
+\avgmsgerr
 &\ge 1 - \frac{\mutinfof{W}{(Y_1, \ldots, Y_n)} + 1}{\log_2 M} && \text{(Fano's inequality)} \\
 &\ge 1 - \frac{nC + 1}{nR} && \text{(capacity per use)} \\
 &= 1 - \frac{C}{R} - \frac{1}{nR}. && \text{(split the fraction)}

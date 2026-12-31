@@ -3,15 +3,15 @@
 Let $X$ be the [input](#def-channel),
 let $Y$ be the output,
 and let $\prob \eqdef \P(X = 1)$.
-Let $h$ be the [binary entropy function](#def-binary-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
+Let $\binentropy$ be the [binary entropy function](#def-binary-entropy) with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm).
 @exr-bec-output-entropy and @exr-bec-conditional-entropy give the two [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) in the [mutual information](mutual-information.qmd#def-mutual-information):
 
 $$
 \begin{aligned}
 \mutinfof{X}{Y}
-&= \entropyf{Y} - \entropyf{Y \given X} \\
-&= h(\alpha) + (1 - \alpha) \, h(\prob) - h(\alpha) \\
-&= (1 - \alpha) \, h(\prob).
+&= \entropyf{Y} - \entropyf{Y \given X} && \text{(reduction in entropy)} \\
+&= \binentropyf{\eraseprob} + (1 - \eraseprob) \, \binentropyf{\prob} - \binentropyf{\eraseprob} && \text{(the two exercises)} \\
+&= (1 - \eraseprob) \, \binentropyf{\prob}. && \text{(cancel)}
 \end{aligned}
 $$ {#eq-sol-bec-capacity}
 
@@ -22,12 +22,12 @@ The [capacity](channel-capacity.qmd#def-channel-capacity) is the [maximum](https
 $$
 \begin{aligned}
 C
-&= \max_{\prob} \, (1 - \alpha) \, h(\prob) \\
-&= 1 - \alpha.
+&= \max_{\prob} \, (1 - \eraseprob) \, \binentropyf{\prob} && \text{(definition of capacity)} \\
+&= 1 - \eraseprob. && \text{(the largest binary entropy is 1)}
 \end{aligned}
 $$ {#eq-sol-bec-capacity-2}
 
-The receiver loses a share $\alpha$ of the [bits](entropy.qmd#def-bit)
+The receiver loses a [share](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) $\eraseprob$ of the [bits](entropy.qmd#def-bit)
 and learns the rest exactly.
 @cover2006elements [section 7.1] find the same capacity.
 

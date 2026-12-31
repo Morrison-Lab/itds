@@ -7,10 +7,13 @@ of a [discrete memoryless channel](#def-channel).
 1. For every [rate](#def-code-rate) $R < C$ there is a [sequence](https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence) of
    $(\lceil 2^{nR} \rceil, n)$ [channel codes](#def-channel-code),
    for $n = 1, 2, \dots$,
-   whose [maximal probability of error](#def-maximal-probability-of-error)
-   $\lambda^{(n)}$ tends to $0$.
+   whose [maximal probability of error](#def-maximal-probability-of-error) [tends to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$:
+
+   $$\maxmsgerr{n} \to 0.$$ {#eq-thm-channel-coding}
 
 2. Conversely, any sequence of $(\lceil 2^{nR} \rceil, n)$ codes
-   with $\lambda^{(n)} \to 0$ has $R \le C$.
+   whose maximal probability of error tends to $0$ has a rate that is at most the capacity:
+
+   $$R \le C.$$ {#eq-thm-channel-coding-2}
 
 :::

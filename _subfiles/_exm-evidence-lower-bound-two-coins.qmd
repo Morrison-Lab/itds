@@ -20,11 +20,11 @@ $$
 $$ {#eq-exm-evidence-lower-bound-two-coins}
 
 Let $q$ give each coin probability $1/2$.
-With [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), the [ELBO](#def-evidence-lower-bound) of $q$ is
+With [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), the [ELBO](#def-evidence-lower-bound) of $q$ is the sum in @lem-evidence-lower-bound-sum:
 
 $$
 \begin{aligned}
-\mathrm{ELBO}(q)
+\elbof{q}
 &= \tfrac{1}{2} \paren{\ln \tfrac{1}{4} - \ln \tfrac{1}{2}} && \text{(fair)} \\
 &\quad + \tfrac{1}{2} \paren{\ln \tfrac{1}{2} - \ln \tfrac{1}{2}} && \text{(other)} \\
 &= \tfrac{1}{2} \ln \tfrac{1}{2} && \text{(combine)} \\
