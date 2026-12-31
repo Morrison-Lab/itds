@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:04:39 (PST)
+Last modified: 2026-12-31 09:37:57 (PST)
 
 Suppose that one of many possibilities is true, such as which one of $1024$ treatments works, and that we [guess](#def-guess) which one from some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If the observations carry little [information](mutual-information.llms.md#def-mutual-information) about it, the guess is often wrong, whatever method we use. Fano’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on how often. [Testing between two distributions](testing-two-distributions.llms.md) covers the case of two possibilities.
 
@@ -535,18 +535,18 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > Let a [discrete memoryless channel](channel-capacity.llms.md#def-channel) have [capacity](channel-capacity.llms.md#def-channel-capacity) $C$, and let an $(M, n)$ [channel code](channel-capacity.llms.md#def-channel-code) for it have a positive [rate](channel-capacity.llms.md#def-code-rate) $R$. The larger the rate is, compared with the capacity, the larger the least possible [average probability of error](random-codes.llms.md#def-average-probability-of-error):
 >
-> $$\bar{\lambda} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{35}$$
+> $${\bar{\lambda}}\ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{35}$$
 
 > **NOTE:**
 >
-> *Proof*. Let the message $W$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on the $M$ messages. Then the [average probability of error](random-codes.llms.md#def-average-probability-of-error) $\bar{\lambda}$ is the [error probability](#def-guess-error) of the decoder’s [guess](#def-guess) of $W$. The [rate](channel-capacity.llms.md#def-code-rate) of the [code](channel-capacity.llms.md#def-channel-code) is positive, so there are at least two messages. Their number comes from the rate:
+> *Proof*. Let the message $W$ be [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) on the $M$ messages. Then the [average probability of error](random-codes.llms.md#def-average-probability-of-error) ${\bar{\lambda}}$ is the [error probability](#def-guess-error) of the decoder’s [guess](#def-guess) of $W$. The [rate](channel-capacity.llms.md#def-code-rate) of the [code](channel-capacity.llms.md#def-channel-code) is positive, so there are at least two messages. Their number comes from the rate:
 >
 > $$\log_2 M = nR. \tag{36}$$
 >
 > Then
 >
 > $$\begin{aligned}
-> \bar{\lambda}
+> {\bar{\lambda}}
 > &\ge 1 - \frac{{\mathbb{I}\mathopen{}\left(W ; (Y_1, \ldots, Y_n)\right)\mathclose{}} + 1}{\log_2 M} && \text{(Fano's inequality)} \\
 > &\ge 1 - \frac{nC + 1}{nR} && \text{(capacity per use)} \\
 > &= 1 - \frac{C}{R} - \frac{1}{nR}. && \text{(split the fraction)}
@@ -610,9 +610,9 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > Let $C$ be the [capacity](channel-capacity.llms.md#def-channel-capacity), and suppose that $R > C$. A [channel code](channel-capacity.llms.md#def-channel-code) with ${\mathopen{}\left\lceil 2^{nR}\right\rceil\mathclose{}}$ messages has a [rate](channel-capacity.llms.md#def-code-rate) of at least $R$, and the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) of [Theorem 3](#thm-codes-above-capacity) grows with the rate. The [maximal probability of error](channel-capacity.llms.md#def-maximal-probability-of-error) is at least the [average probability of error](random-codes.llms.md#def-average-probability-of-error), so
 >
-> $$\lambda^{(n)} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{38}$$
+> $$\lambda^{\mathopen{}\left(n\right)\mathclose{}} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{38}$$
 >
-> As $n$ grows, the right side tends to $1 - C / R$, which is positive. So $\lambda^{(n)}$ does not tend to $0$. [Codes](channel-capacity.llms.md#def-channel-code) whose maximal probability of error does tend to $0$ therefore have $R \le C$.
+> As $n$ grows, the right side tends to $1 - C / R$, which is positive. So $\lambda^{\mathopen{}\left(n\right)\mathclose{}}$ does not tend to $0$. [Codes](channel-capacity.llms.md#def-channel-code) whose maximal probability of error does tend to $0$ therefore have $R \le C$.
 
 > **NOTE:**
 >
@@ -629,7 +629,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > Put $R = 2C$ in the [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) of [Theorem 3](#thm-codes-above-capacity):
 >
 > $$\begin{aligned}
-> \bar{\lambda}
+> {\bar{\lambda}}
 > &\ge 1 - \frac{C}{2C} - \frac{1}{2nC} \\
 > &= \frac{1}{2} - \frac{1}{2nC}.
 > \end{aligned}

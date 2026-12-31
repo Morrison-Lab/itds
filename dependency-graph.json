@@ -4326,7 +4326,17 @@
    "kind": "def",
    "title": "Mean-field family",
    "external": false,
-   "position": 2
+   "position": 3
+  },
+  {
+   "id": "itds/variational-inference#lem-evidence-lower-bound-sum",
+   "site": "itds",
+   "page": "variational-inference",
+   "div": "lem-evidence-lower-bound-sum",
+   "kind": "lem",
+   "title": "The evidence lower bound is a sum over the values of the unobserved variable",
+   "external": false,
+   "position": 1
   },
   {
    "id": "itds/variational-inference#thm-evidence-lower-bound-decomposition",
@@ -4336,7 +4346,7 @@
    "kind": "thm",
    "title": "The log evidence is the ELBO plus a divergence",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "itds/variational-inference#thm-mean-field-update",
@@ -4346,7 +4356,7 @@
    "kind": "thm",
    "title": "The best factor is proportional to an exponential of an average",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "lads/linear-algebra-bases#def-dimension",
@@ -7283,6 +7293,10 @@
   [
    "itds/channel-capacity#thm-channel-coding",
    "itds/channel-capacity#def-maximal-probability-of-error"
+  ],
+  [
+   "itds/channel-capacity#thm-channel-coding",
+   "mds/algebra-polynomials#def-sequence-limit"
   ],
   [
    "itds/concentration-inequalities#cor-bernstein",
@@ -18209,8 +18223,32 @@
    "pds/random-variables#def-pmf"
   ],
   [
+   "itds/variational-inference#lem-evidence-lower-bound-sum",
+   "itds/variational-inference#def-evidence-lower-bound"
+  ],
+  [
+   "itds/variational-inference#lem-evidence-lower-bound-sum",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "itds/variational-inference#lem-evidence-lower-bound-sum",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "itds/variational-inference#lem-evidence-lower-bound-sum",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "itds/variational-inference#lem-evidence-lower-bound-sum",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
    "itds/variational-inference#thm-evidence-lower-bound-decomposition",
    "itds/variational-inference#def-evidence-lower-bound"
+  ],
+  [
+   "itds/variational-inference#thm-evidence-lower-bound-decomposition",
+   "itds/variational-inference#lem-evidence-lower-bound-sum"
   ],
   [
    "itds/variational-inference#thm-evidence-lower-bound-decomposition",

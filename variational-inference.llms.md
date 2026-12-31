@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:04:39 (PST)
+Last modified: 2026-12-31 09:37:57 (PST)
 
 The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of an unobserved quantity is often too hard to compute. Variational inference replaces it with a simpler stand-in that is close to it, where closeness is measured by the [KL divergence](kl-divergence.llms.md).
 
@@ -22,13 +22,23 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 
 > **NOTE:**
 >
-> **Definition 1 (Evidence lower bound (ELBO))** Let $x$ be observed data, and let $z$ be an unobserved [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), with [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) ${\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}$. Let $q$ be a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) for $z$. Require that $q$ gives [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) zero to every value $z$ where the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) ${\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}$ is zero. The **evidence lower bound** (**ELBO**) of $q$ is the average, over $z$ drawn from $q$, of the difference between the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of ${\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}$ and the logarithm of $q(z)$:
+> **Definition 1 (Evidence lower bound (ELBO))**  
 >
-> $$\mathrm{ELBO}(q) = {\mathbb{E}_{q}\mathopen{}\left[{\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right]\mathclose{}}. \tag{1}$$
+> Let $x$ be observed data, and let $z$ be an unobserved [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), with [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) ${\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}$. Let $q$ be a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) for $z$. Require that $q$ gives [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) zero to every value $z$ where the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) ${\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}$ is zero. The **evidence lower bound** (**ELBO**) of $q$ is the average, over $z$ drawn from $q$, of the difference between the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of ${\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}$ and the logarithm of $q(z)$:
 >
-> Written as a sum over the values $z$ with $q(z) > 0$, the average is
+> $${\operatorname{ELBO}\mathopen{}\left(q\right)\mathclose{}} = {\mathbb{E}_{q}\mathopen{}\left[{\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right]\mathclose{}}. \tag{1}$$
+
+> **NOTE:**
 >
-> $$\mathrm{ELBO}(q) = \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right)\mathclose{}. \tag{2}$$
+> **Lemma 1 (The evidence lower bound is a sum over the values of the unobserved variable)**  
+>
+> Let $x$, $z$, and $q$ be as in [Definition 1](#def-evidence-lower-bound). The [evidence lower bound](#def-evidence-lower-bound) of $q$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the values $z$ with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $q(z)$:
+>
+> $${\operatorname{ELBO}\mathopen{}\left(q\right)\mathclose{}} = \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right)\mathclose{}. \tag{2}$$
+
+> **NOTE:**
+>
+> *Proof*. The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a function of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) is the sum of its values, each multiplied by its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). In [Equation 1](#eq-evidence-lower-bound) the probability of $z$ is $q(z)$.
 
 > **NOTE:**
 >
@@ -42,10 +52,10 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 > \end{aligned}
 > \tag{3}$$
 >
-> Let $q$ give each coin probability $1/2$. With [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), the [ELBO](#def-evidence-lower-bound) of $q$ is
+> Let $q$ give each coin probability $1/2$. With [natural logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), the [ELBO](#def-evidence-lower-bound) of $q$ is the sum in [Lemma 1](#lem-evidence-lower-bound-sum):
 >
 > $$\begin{aligned}
-> \mathrm{ELBO}(q)
+> {\operatorname{ELBO}\mathopen{}\left(q\right)\mathclose{}}
 > &= \tfrac{1}{2} \mathopen{}\left(\ln \tfrac{1}{4} - \ln \tfrac{1}{2}\right)\mathclose{} && \text{(fair)} \\
 > &\quad + \tfrac{1}{2} \mathopen{}\left(\ln \tfrac{1}{2} - \ln \tfrac{1}{2}\right)\mathclose{} && \text{(other)} \\
 > &= \tfrac{1}{2} \ln \tfrac{1}{2} && \text{(combine)} \\
@@ -59,7 +69,7 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 >
 > **Theorem 1 (The log evidence is the ELBO plus a divergence)** Let ${\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}$ and $q$ be as in [Definition 1](#def-evidence-lower-bound). Let ${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} = \sum_z {\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}$ be the [evidence](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood) of the data, also called its [marginal likelihood](https://morrison-lab.github.io/sds/bayesian-inference.html#def-marginal-likelihood). The evidence is nonzero, because a data value $x$ was observed. Then the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the evidence is the [ELBO](#def-evidence-lower-bound) of $q$ plus the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) of $q$ from the [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior):
 >
-> $${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \mathrm{ELBO}(q) + {{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, {\mathbb{p}\mathopen{}\left(\cdot \mid x\right)\mathclose{}}\right)\mathclose{}}. \tag{5}$$
+> $${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = {\operatorname{ELBO}\mathopen{}\left(q\right)\mathclose{}} + {{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, {\mathbb{p}\mathopen{}\left(\cdot \mid x\right)\mathclose{}}\right)\mathclose{}}. \tag{5}$$
 
 > **NOTE:**
 >
@@ -75,7 +85,7 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 >
 > $${\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}}\right\}\mathclose{}} = \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(x, z\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}}\right)\mathclose{} + \sum_z q(z) \mathopen{}\left({\operatorname{log}\mathopen{}\left\{q(z)\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathbb{p}\mathopen{}\left(z \mid x\right)\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}. \tag{8}$$
 >
-> The first sum is $\mathrm{ELBO}(q)$ by its definition. The second sum is ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, {\mathbb{p}\mathopen{}\left(\cdot \mid x\right)\mathclose{}}\right)\mathclose{}}$ by the definition of the divergence.
+> The first sum is ${\operatorname{ELBO}\mathopen{}\left(q\right)\mathclose{}}$ by [Lemma 1](#lem-evidence-lower-bound-sum). The second sum is ${{D_{\mathrm{KL}}}\mathopen{}\left(q \,\Vert\, {\mathbb{p}\mathopen{}\left(\cdot \mid x\right)\mathclose{}}\right)\mathclose{}}$ by the definition of the divergence.
 
 > **NOTE:**
 >
@@ -238,7 +248,7 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 >
 > Together,
 >
-> $$\mathrm{ELBO}(q) = {\mathbb{E}_{q_j}\mathopen{}\left[g(z_j)\right]\mathclose{}} - {\mathbb{E}_{q_j}\mathopen{}\left[\ln q_j(z_j)\right]\mathclose{}} + a. \tag{12}$$
+> $${\operatorname{ELBO}\mathopen{}\left(q\right)\mathclose{}} = {\mathbb{E}_{q_j}\mathopen{}\left[g(z_j)\right]\mathclose{}} - {\mathbb{E}_{q_j}\mathopen{}\left[\ln q_j(z_j)\right]\mathclose{}} + a. \tag{12}$$
 >
 > Add up ${\operatorname{exp}\mathopen{}\left\{g(z_j)\right\}\mathclose{}}$ for the [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $z_j$, call the result $c$, and let $r(z_j) = {\operatorname{exp}\mathopen{}\left\{g(z_j)\right\}\mathclose{}} / c$. These numbers are positive and sum to $1$, so $r$ is a [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf). Take logarithms of $r(z_j) = {\operatorname{exp}\mathopen{}\left\{g(z_j)\right\}\mathclose{}} / c$, and solve for $g(z_j)$:
 >
@@ -247,10 +257,10 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 > Substitute this value of $g(z_j)$ into the [ELBO](#def-evidence-lower-bound):
 >
 > $$\begin{aligned}
-> \mathrm{ELBO}(q)
-> &= {\mathbb{E}_{q_j}\mathopen{}\left[\ln r(z_j)\right]\mathclose{}} + \ln c - {\mathbb{E}_{q_j}\mathopen{}\left[\ln q_j(z_j)\right]\mathclose{}} + a \\
-> &= -{\mathbb{E}_{q_j}\mathopen{}\left[\ln \frac{q_j(z_j)}{r(z_j)}\right]\mathclose{}} + \ln c + a \\
-> &= -{{D_{\mathrm{KL}}}\mathopen{}\left(q_j \,\Vert\, r\right)\mathclose{}} + \ln c + a.
+> {\operatorname{ELBO}\mathopen{}\left(q\right)\mathclose{}}
+> &= {\mathbb{E}_{q_j}\mathopen{}\left[\ln r(z_j)\right]\mathclose{}} + \ln c - {\mathbb{E}_{q_j}\mathopen{}\left[\ln q_j(z_j)\right]\mathclose{}} + a && \text{(substitute)} \\
+> &= -{\mathbb{E}_{q_j}\mathopen{}\left[\ln \frac{q_j(z_j)}{r(z_j)}\right]\mathclose{}} + \ln c + a && \text{(combine the logarithms)} \\
+> &= -{{D_{\mathrm{KL}}}\mathopen{}\left(q_j \,\Vert\, r\right)\mathclose{}} + \ln c + a. && \text{(definition of the divergence)}
 > \end{aligned}
 > \tag{14}$$
 >

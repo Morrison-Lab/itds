@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:04:39 (PST)
+Last modified: 2026-12-31 09:37:57 (PST)
 
 The [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding) says that [channel codes](channel-capacity.llms.md#def-channel-code) with a small [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of error exist at every [rate](channel-capacity.llms.md#def-code-rate) below [capacity](channel-capacity.llms.md#def-channel-capacity). The proof of that part does not construct a good one. Instead it shows that a [code](channel-capacity.llms.md#def-channel-code) drawn [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) is good on average, so at least one is good.
 
@@ -134,9 +134,9 @@ The [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding) 
 >
 > **Definition 2 (Average probability of error)**  
 >
-> For an $(M, n)$ [channel code](channel-capacity.llms.md#def-channel-code), let $\lambda_w$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder is wrong when message $w$ is sent. The **average probability of error** $\bar{\lambda}$ of the [code](channel-capacity.llms.md#def-channel-code) is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of these $M$ probabilities:
+> For an $(M, n)$ [channel code](channel-capacity.llms.md#def-channel-code), let $\lambda_{w}$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder is wrong when message $w$ is sent. The **average probability of error** ${\bar{\lambda}}$ of the [code](channel-capacity.llms.md#def-channel-code) is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of these $M$ probabilities:
 >
-> $$\bar{\lambda} \stackrel{\text{def}}{=}\frac{1}{M}\sum_{w=1}^{M} \lambda_w. \tag{9}$$
+> $${\bar{\lambda}}\stackrel{\text{def}}{=}\frac{1}{M}\sum_{w=1}^{M} \lambda_{w}. \tag{9}$$
 
 > **NOTE:**
 >
@@ -248,17 +248,17 @@ The [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding) 
 >
 > **Lemma 2 (The better half of a code has a small maximal error)**  
 >
-> Let a $(2M, n)$ [channel code](channel-capacity.llms.md#def-channel-code) have [average probability of error](#def-average-probability-of-error) $\bar{\lambda}$. Then the better half of its messages gives an $(M, n)$ channel code whose [maximal probability of error](channel-capacity.llms.md#def-maximal-probability-of-error) is at most twice as large as $\bar{\lambda}$:
+> Let a $(2M, n)$ [channel code](channel-capacity.llms.md#def-channel-code) have [average probability of error](#def-average-probability-of-error) ${\bar{\lambda}}$. Then the better half of its messages gives an $(M, n)$ channel code whose [maximal probability of error](channel-capacity.llms.md#def-maximal-probability-of-error) is at most twice as large as ${\bar{\lambda}}$:
 >
-> $$\lambda^{(n)} \le 2\bar{\lambda}. \tag{12}$$
+> $$\lambda^{\mathopen{}\left(n\right)\mathclose{}} \le 2{\bar{\lambda}}. \tag{12}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $\lambda_w$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder is wrong when message $w$ is sent. Suppose that more than $M$ of the $2M$ messages had $\lambda_w > 2\bar{\lambda}$. Then
+> *Proof*. Let $\lambda_{w}$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder is wrong when message $w$ is sent. Suppose that more than $M$ of the $2M$ messages had $\lambda_{w} > 2{\bar{\lambda}}$. Then
 >
-> $$\sum_{w=1}^{2M} \lambda_w > M \cdot 2\bar{\lambda} = 2M\bar{\lambda}, \tag{13}$$
+> $$\sum_{w=1}^{2M} \lambda_{w} > M \cdot 2{\bar{\lambda}}= 2M{\bar{\lambda}}, \tag{13}$$
 >
-> but the sum is exactly $2M\bar{\lambda}$, because $\bar{\lambda}$ is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of its $2M$ terms. So at least $M$ messages have $\lambda_w \le 2\bar{\lambda}$.
+> but the sum is exactly $2M{\bar{\lambda}}$, because ${\bar{\lambda}}$ is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of its $2M$ terms. So at least $M$ messages have $\lambda_{w} \le 2{\bar{\lambda}}$.
 >
 > Keep $M$ of those messages with their codewords, and keep the decoder, except that its [guess](fano-inequality.llms.md#def-guess) is some kept message whenever it used to be a dropped one. No kept message is decoded wrongly more often than before.
 
@@ -272,7 +272,7 @@ The [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding) 
 >
 > **Exercise 3 (The best three quarters of a code)**  
 >
-> A $(4M, n)$ [channel code](channel-capacity.llms.md#def-channel-code) has [average probability of error](#def-average-probability-of-error) $\bar{\lambda}$. Drop the $M$ messages that its decoder gets wrong most often, as [Lemma 2](#lem-better-half-of-a-code) drops half of them.
+> A $(4M, n)$ [channel code](channel-capacity.llms.md#def-channel-code) has [average probability of error](#def-average-probability-of-error) ${\bar{\lambda}}$. Drop the $M$ messages that its decoder gets wrong most often, as [Lemma 2](#lem-better-half-of-a-code) drops half of them.
 >
 > Find an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) on the [maximal probability of error](channel-capacity.llms.md#def-maximal-probability-of-error) of the remaining [channel code](channel-capacity.llms.md#def-channel-code).
 
@@ -280,13 +280,13 @@ The [noisy-channel coding theorem](channel-capacity.llms.md#thm-channel-coding) 
 >
 > *Solution 3*.
 >
-> An [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) is $4\bar{\lambda}$. Let $\lambda_w$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder is wrong when message $w$ is sent. Suppose that more than $M$ of the $4M$ messages had $\lambda_w > 4\bar{\lambda}$. Then
+> An [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) is $4{\bar{\lambda}}$. Let $\lambda_{w}$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder is wrong when message $w$ is sent. Suppose that more than $M$ of the $4M$ messages had $\lambda_{w} > 4{\bar{\lambda}}$. Then
 >
-> $$\sum_{w=1}^{4M} \lambda_w > M \cdot 4\bar{\lambda} = 4M\bar{\lambda}, \tag{14}$$
+> $$\sum_{w=1}^{4M} \lambda_{w} > M \cdot 4{\bar{\lambda}}= 4M{\bar{\lambda}}, \tag{14}$$
 >
-> but the sum is exactly $4M\bar{\lambda}$. So no more than $M$ messages have $\lambda_w > 4\bar{\lambda}$. The $M$ dropped messages include all of them.
+> but the sum is exactly $4M{\bar{\lambda}}$. So no more than $M$ messages have $\lambda_{w} > 4{\bar{\lambda}}$. The $M$ dropped messages include all of them.
 >
-> Keeping more messages weakens the guarantee: the [lemma about the better half of a code](#lem-better-half-of-a-code) has the upper bound $2\bar{\lambda}$.
+> Keeping more messages weakens the guarantee: the [lemma about the better half of a code](#lem-better-half-of-a-code) has the upper bound $2{\bar{\lambda}}$.
 
 # 4 Codes below capacity
 

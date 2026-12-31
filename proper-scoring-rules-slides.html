@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 02:04:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
 </section><section class="slide level2"><p>A weather forecaster says that the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of rain is <span class="math inline">\(0.7\)</span>, and it rains. A score says how good such a <a href="#/def-probability-forecast">forecast</a> was. A <a href="#/def-proper-scoring-rule">proper scoring rule</a> gives the best average score to a forecaster who reports the true probabilities. For the <a href="#/def-logarithmic-score">logarithmic score</a>, the average score of a wrong forecast is larger than the best average score by a <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a>. With extra knowledge, the best average score is smaller by a <a href="./mutual-information.html#def-mutual-information">mutual information</a>. The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> score is a sum of parts, and one part is zero exactly when the forecast is <a href="#/def-calibrated-forecast">calibrated</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-scoring-a-forecast" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Scoring a forecast</h1>
@@ -511,7 +511,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-ri
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="proper-scoring-rules_files/figure-html/expected-scores-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Expected loss of each forecast for a person who survives with probability 0.323, which the dotted line marks. The linear loss is 1 - {q\mathopen{}\left(y\right)\mathclose{}} for the forecast q and the outcome y. The solid curve continues above the plot."><img data-src="proper-scoring-rules_files/figure-html/expected-scores-1.svg" width="672"></a></p>
+<figure><p><a href="proper-scoring-rules_files/figure-revealjs/expected-scores-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Expected loss of each forecast for a person who survives with probability 0.323, which the dotted line marks. The linear loss is 1 - {q\mathopen{}\left(y\right)\mathclose{}} for the forecast q and the outcome y. The solid curve continues above the plot."><img data-src="proper-scoring-rules_files/figure-revealjs/expected-scores-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -594,7 +594,7 @@ Figure&nbsp;2: Excess <a href="https://morrison-lab.github.io/pds/expectation.ht
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="proper-scoring-rules_files/figure-html/brier-logarithmic-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Excess expected logarithmic score and Brier score of each forecast of a fair coin. The dots show the forecast that gives heads the probability 0.9. The solid curve continues above the plot."><img data-src="proper-scoring-rules_files/figure-html/brier-logarithmic-1.svg" width="672"></a></p>
+<figure><p><a href="proper-scoring-rules_files/figure-revealjs/brier-logarithmic-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Excess expected logarithmic score and Brier score of each forecast of a fair coin. The dots show the forecast that gives heads the probability 0.9. The solid curve continues above the plot."><img data-src="proper-scoring-rules_files/figure-revealjs/brier-logarithmic-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -734,7 +734,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/exploratory-descripti
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="proper-scoring-rules_files/figure-html/calibrated-forecast-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Proportion who survived the Titanic among the people with each forecast probability, for three forecasters. The marks of a calibrated forecast are on the dotted diagonal line."><img data-src="proper-scoring-rules_files/figure-html/calibrated-forecast-1.svg" width="528"></a></p>
+<figure><p><a href="proper-scoring-rules_files/figure-revealjs/calibrated-forecast-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Proportion who survived the Titanic among the people with each forecast probability, for three forecasters. The marks of a calibrated forecast are on the dotted diagonal line."><img data-src="proper-scoring-rules_files/figure-revealjs/calibrated-forecast-1.svg" width="528"></a></p>
 </figure>
 </div>
 </div>
@@ -950,7 +950,7 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/expectation.html#def-
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="proper-scoring-rules_files/figure-html/calibration-plug-in-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Mean of the estimated calibration error for the Brier score of a calibrated forecast for 1000 people. The people are in equal groups, and the forecasts of the groups are evenly spaced between 0 and 1. The dashed line marks the true calibration error, which is zero."><img data-src="proper-scoring-rules_files/figure-html/calibration-plug-in-1.svg" width="672"></a></p>
+<figure><p><a href="proper-scoring-rules_files/figure-revealjs/calibration-plug-in-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Mean of the estimated calibration error for the Brier score of a calibrated forecast for 1000 people. The people are in equal groups, and the forecasts of the groups are evenly spaced between 0 and 1. The dashed line marks the true calibration error, which is zero."><img data-src="proper-scoring-rules_files/figure-revealjs/calibration-plug-in-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1518,6 +1518,41 @@ Murphy, Allan H. 1973. <span>“A New Vector Partition of the Probability Score.
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

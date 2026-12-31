@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 02:04:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
 </section><section class="slide level2"><p>Suppose that one of many possibilities is true, such as which one of <span class="math inline">\(1024\)</span> treatments works, and that we <a href="#/def-guess">guess</a> which one from some <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>. If the observations carry little <a href="./mutual-information.html#def-mutual-information">information</a> about it, the guess is often wrong, whatever method we use. Fano’s <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> gives a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on how often. <a href="./testing-two-distributions.html">Testing between two distributions</a> covers the case of two possibilities. <!-- check-title-references: allow --></p>
 </section><section><section id="sec-guesses" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Guesses and their errors</h1>
@@ -470,7 +470,7 @@ Figure&nbsp;1: Fano’s <a href="https://morrison-lab.github.io/mcs/chapters/sub
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="fano-inequality_files/figure-html/fano-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Fano’s bound on the conditional entropy of a variable with 8 values, given a guess with each error probability."><img data-src="fano-inequality_files/figure-html/fano-1.svg" width="672"></a></p>
+<figure><p><a href="fano-inequality_files/figure-revealjs/fano-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Fano’s bound on the conditional entropy of a variable with 8 values, given a guess with each error probability."><img data-src="fano-inequality_files/figure-revealjs/fano-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -684,7 +684,7 @@ Figure&nbsp;2: <a href="#/def-guess-error">Error probability</a> of the best <a 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="fano-inequality_files/figure-html/fano-sample-size-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Error probability of the best guess of which coin is biased, and the lower bound on it from Fano’s inequality. Where the formula for the bound is negative, the figure shows 0."><img data-src="fano-inequality_files/figure-html/fano-sample-size-1.svg" width="672"></a></p>
+<figure><p><a href="fano-inequality_files/figure-revealjs/fano-sample-size-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Error probability of the best guess of which coin is biased, and the lower bound on it from Fano’s inequality. Where the formula for the bound is negative, the figure shows 0."><img data-src="fano-inequality_files/figure-revealjs/fano-sample-size-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -809,15 +809,15 @@ n\ge \frac{(1 - 0.1) \cdot 4 - 1}{1/17} = 17 \cdot 2.6 = 44.2.
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
 <p>Let a <a href="./channel-capacity.html#def-channel">discrete memoryless channel</a> have <a href="./channel-capacity.html#def-channel-capacity">capacity</a> <span class="math inline">\(C\)</span>, and let an <span class="math inline">\((M, n)\)</span> <a href="./channel-capacity.html#def-channel-code">channel code</a> for it have a positive <a href="./channel-capacity.html#def-code-rate">rate</a> <span class="math inline">\(R\)</span>. The larger the rate is, compared with the capacity, the larger the least possible <a href="./random-codes.html#def-average-probability-of-error">average probability of error</a>:</p>
-<p><span id="eq-codes-above-capacity"><span class="math display">\[\bar{\lambda} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{35}\]</span></span></p>
+<p><span id="eq-codes-above-capacity"><span class="math display">\[{\bar{\lambda}}\ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{35}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let the message <span class="math inline">\(W\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a> on the <span class="math inline">\(M\)</span> messages. Then the <a href="./random-codes.html#def-average-probability-of-error">average probability of error</a> <span class="math inline">\(\bar{\lambda}\)</span> is the <a href="#/def-guess-error">error probability</a> of the decoder’s <a href="#/def-guess">guess</a> of <span class="math inline">\(W\)</span>. The <a href="./channel-capacity.html#def-code-rate">rate</a> of the <a href="./channel-capacity.html#def-channel-code">code</a> is positive, so there are at least two messages. Their number comes from the rate:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let the message <span class="math inline">\(W\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set">uniform</a> on the <span class="math inline">\(M\)</span> messages. Then the <a href="./random-codes.html#def-average-probability-of-error">average probability of error</a> <span class="math inline">\({\bar{\lambda}}\)</span> is the <a href="#/def-guess-error">error probability</a> of the decoder’s <a href="#/def-guess">guess</a> of <span class="math inline">\(W\)</span>. The <a href="./channel-capacity.html#def-code-rate">rate</a> of the <a href="./channel-capacity.html#def-channel-code">code</a> is positive, so there are at least two messages. Their number comes from the rate:</p>
 <p><span id="eq-codes-above-capacity-messages"><span class="math display">\[\log_2 M = nR. \tag{36}\]</span></span></p>
 <p>Then</p>
 <p><span id="eq-codes-above-capacity-2"><span class="math display">\[
 \begin{aligned}
-\bar{\lambda}
+{\bar{\lambda}}
 &amp;\ge 1 - \frac{{\mathbb{I}\mathopen{}\left(W ; (Y_1, \ldots, Y_n)\right)\mathclose{}} + 1}{\log_2 M} &amp;&amp; \text{(Fano's inequality)} \\
 &amp;\ge 1 - \frac{nC + 1}{nR} &amp;&amp; \text{(capacity per use)} \\
 &amp;= 1 - \frac{C}{R} - \frac{1}{nR}. &amp;&amp; \text{(split the fraction)}
@@ -867,7 +867,7 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mds/algebra-convexity
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="fano-inequality_files/figure-html/codes-above-capacity-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The lower bound of Theorem&nbsp;3 on the average probability of error. Where the formula is negative, the figure shows 0."><img data-src="fano-inequality_files/figure-html/codes-above-capacity-1.svg" alt="Line chart of a lower bound on the average error against the rate, from 0 to 1. A vertical dotted line marks the capacity, about 0.53. The curve for 1000 uses is 0 up to the capacity and then rises to about 0.47 at rate 1. The curve for 20 uses starts to rise a little later, at rate 0.58, and reaches about 0.42." width="672"></a></p>
+<figure><p><a href="fano-inequality_files/figure-revealjs/codes-above-capacity-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The lower bound of Theorem&nbsp;3 on the average probability of error. Where the formula is negative, the figure shows 0."><img data-src="fano-inequality_files/figure-revealjs/codes-above-capacity-1.svg" alt="Line chart of a lower bound on the average error against the rate, from 0 to 1. A vertical dotted line marks the capacity, about 0.53. The curve for 1000 uses is 0 up to the capacity and then rises to about 0.47 at rate 1. The curve for 20 uses starts to rise a little later, at rate 0.58, and reaches about 0.42." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -883,8 +883,8 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mds/algebra-convexity
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y and p are the input, the output and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
 <p>Let <span class="math inline">\(C\)</span> be the <a href="./channel-capacity.html#def-channel-capacity">capacity</a>, and suppose that <span class="math inline">\(R &gt; C\)</span>. A <a href="./channel-capacity.html#def-channel-code">channel code</a> with <span class="math inline">\({\mathopen{}\left\lceil 2^{nR}\right\rceil\mathclose{}}\)</span> messages has a <a href="./channel-capacity.html#def-code-rate">rate</a> of at least <span class="math inline">\(R\)</span>, and the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> of <a href="#/thm-codes-above-capacity" class="quarto-xref">Theorem&nbsp;3</a> grows with the rate. The <a href="./channel-capacity.html#def-maximal-probability-of-error">maximal probability of error</a> is at least the <a href="./random-codes.html#def-average-probability-of-error">average probability of error</a>, so</p>
-<p><span id="eq-codes-above-capacity-3"><span class="math display">\[\lambda^{(n)} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{38}\]</span></span></p>
-<p>As <span class="math inline">\(n\)</span> grows, the right side tends to <span class="math inline">\(1 - C / R\)</span>, which is positive. So <span class="math inline">\(\lambda^{(n)}\)</span> does not tend to <span class="math inline">\(0\)</span>. <a href="./channel-capacity.html#def-channel-code">Codes</a> whose maximal probability of error does tend to <span class="math inline">\(0\)</span> therefore have <span class="math inline">\(R \le C\)</span>.</p>
+<p><span id="eq-codes-above-capacity-3"><span class="math display">\[\lambda^{\mathopen{}\left(n\right)\mathclose{}} \ge 1 - \frac{C}{R} - \frac{1}{nR}. \tag{38}\]</span></span></p>
+<p>As <span class="math inline">\(n\)</span> grows, the right side tends to <span class="math inline">\(1 - C / R\)</span>, which is positive. So <span class="math inline">\(\lambda^{\mathopen{}\left(n\right)\mathclose{}}\)</span> does not tend to <span class="math inline">\(0\)</span>. <a href="./channel-capacity.html#def-channel-code">Codes</a> whose maximal probability of error does tend to <span class="math inline">\(0\)</span> therefore have <span class="math inline">\(R \le C\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-code-at-twice-capacity" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (A code at twice the capacity)</strong></span> &nbsp;</p>
@@ -900,7 +900,7 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mds/algebra-convexity
 <p>Put <span class="math inline">\(R = 2C\)</span> in the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> of <a href="#/thm-codes-above-capacity" class="quarto-xref">Theorem&nbsp;3</a>:</p>
 <p><span id="eq-sol-code-at-twice-capacity"><span class="math display">\[
 \begin{aligned}
-\bar{\lambda}
+{\bar{\lambda}}
 &amp;\ge 1 - \frac{C}{2C} - \frac{1}{2nC} \\
 &amp;= \frac{1}{2} - \frac{1}{2nC}.
 \end{aligned}
@@ -1357,6 +1357,41 @@ Duchi, John. 2026. <em>Information Theory, Learning, and Statistics</em>. <a hre
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

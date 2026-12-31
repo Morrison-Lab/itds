@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 02:04:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
 </section><section class="slide level2"><p>Fit a small model and a <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models">larger model</a> that contains it by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a>. The larger model always fits the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> at least as well. The larger model can still be worse for new <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>. This page compares models by their <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> from the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> of the data, and shows how much too good a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted model</a> looks on its own sample. The correction gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">Akaike information criterion</a>.</p>
 </section><section><section id="sec-expected-log-loss" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Loss on a sample and loss on new data</h1>
@@ -579,7 +579,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/expectation.html#def-
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="model-selection-divergence_files/figure-html/optimism-means-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Means, over many samples of 20 patients, of the expected log loss and the average log loss of fitted models of ten blood measurements. Each model estimates the means of the first few measurements and sets the others to 0. The smallest possible expected log loss is subtracted from both."><img data-src="model-selection-divergence_files/figure-html/optimism-means-1.svg" alt="Two sets of connected points show mean losses against the number of estimated means, from 0 to 10. Both start at the same height, about 0.77 nats, at 0 means and fall steeply at first. The solid line for new observations is lowest at 4 means, at about 0.16 nats, and rises slowly to 0.25 at 10. The dashed line for the sample keeps falling, to about minus 0.25 at 10." width="672"></a></p>
+<figure><p><a href="model-selection-divergence_files/figure-revealjs/optimism-means-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Means, over many samples of 20 patients, of the expected log loss and the average log loss of fitted models of ten blood measurements. Each model estimates the means of the first few measurements and sets the others to 0. The smallest possible expected log loss is subtracted from both."><img data-src="model-selection-divergence_files/figure-revealjs/optimism-means-1.svg" alt="Two sets of connected points show mean losses against the number of estimated means, from 0 to 10. Both start at the same height, about 0.77 nats, at 0 means and fall steeply at first. The solid line for new observations is lowest at 4 means, at about 0.16 nats, and rises slowly to 0.25 at 10. The dashed line for the sample keeps falling, to about minus 0.25 at 10." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -595,16 +595,16 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/expectation.html#def-
 <p><span class="theorem-title"><strong>Corollary 1 (AIC divided by twice the number of observations is an unbiased estimate of the mean expected log loss)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- p is the distribution of the data, q is a model, and the other letters are local to this page -->
-<p>Fit the <a href="#/def-first-means-model">leading-means model</a> with <span class="math inline">\(d\)</span> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> to <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> as in <a href="#/thm-optimism-means" class="quarto-xref">Theorem&nbsp;2</a>, and call the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{q}\)</span>. Let <span class="math inline">\(\mathrm{AIC}\)</span> be its <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">Akaike information criterion</a>, which is minus twice the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> plus twice the number <span class="math inline">\(d\)</span> of <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> parameters. The mean of <span class="math inline">\(\mathrm{AIC} / (2 n)\)</span> is the mean of the <a href="#/def-expected-log-loss">expected log loss</a>:</p>
+<p>Fit the <a href="#/def-first-means-model">leading-means model</a> with <span class="math inline">\(d\)</span> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> to <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a> as in <a href="#/thm-optimism-means" class="quarto-xref">Theorem&nbsp;2</a>, and call the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{q}\)</span>. Let <span class="math inline">\(\operatorname{AIC}\)</span> be its <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">Akaike information criterion</a>, which is minus twice the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> plus twice the number <span class="math inline">\(d\)</span> of <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> parameters. The mean of <span class="math inline">\(\operatorname{AIC}/ (2 n)\)</span> is the mean of the <a href="#/def-expected-log-loss">expected log loss</a> <span class="math inline">\({R\mathopen{}\left(\hat{q}\right)\mathclose{}}\)</span>:</p>
 <p><span id="eq-aic-unbiased"><span class="math display">\[
-{\mathbb{E}\mathopen{}\left[\frac{\mathrm{AIC}}{2 n}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{R\mathopen{}\left(\hat{q}\right)\mathclose{}}\right]\mathclose{}}.
+{\mathbb{E}\mathopen{}\left[\frac{\operatorname{AIC}}{2 n}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{R\mathopen{}\left(\hat{q}\right)\mathclose{}}\right]\mathclose{}}.
 \tag{12}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted model</a> is <span class="math inline">\(- n\, \hat{R}(\hat{q})\)</span>. So <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a> gives</p>
 <p><span id="eq-aic-unbiased-proof"><span class="math display">\[
 \begin{aligned}
-\frac{\mathrm{AIC}}{2 n}
+\frac{\operatorname{AIC}}{2 n}
 &amp;= \frac{2 n\, \hat{R}(\hat{q}) + 2 d}{2 n} &amp;&amp; \text{(formula for AIC)} \\
 &amp;= \hat{R}(\hat{q}) + \frac{d}{n}. &amp;&amp; \text{(divide)}
 \end{aligned}
@@ -695,7 +695,7 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="model-selection-divergence_files/figure-html/aic-last-mean-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Probability that AIC keeps one more mean in a Gaussian model with variance 1, for a true mean of 0.2 and for a true mean of 0."><img data-src="model-selection-divergence_files/figure-html/aic-last-mean-1.svg" alt="Two curves of the probability of keeping the last mean against the number of observations, from 1 to 500. For a true mean of 0, a dashed line is flat at about 0.16. For a true mean of 0.2, a solid curve starts at about 0.17, passes one half near 50 observations, and is almost 1 from about 300." width="672"></a></p>
+<figure><p><a href="model-selection-divergence_files/figure-revealjs/aic-last-mean-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Probability that AIC keeps one more mean in a Gaussian model with variance 1, for a true mean of 0.2 and for a true mean of 0."><img data-src="model-selection-divergence_files/figure-revealjs/aic-last-mean-1.svg" alt="Two curves of the probability of keeping the last mean against the number of observations, from 1 to 500. For a true mean of 0, a dashed line is flat at about 0.16. For a true mean of 0.2, a solid curve starts at about 0.17, passes one half near 50 observations, and is almost 1 from about 300." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1212,6 +1212,41 @@ Hastie, Trevor, Robert Tibshirani, and Jerome Friedman. 2009. <em>The Elements o
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

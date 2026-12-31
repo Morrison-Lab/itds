@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 02:04:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of a long <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list">list</a> of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a> usually grows with the length of the list. This page finds how much each new variable adds in the long run.</p>
 </section><section><section id="sec-entropy-per-variable" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Entropy per variable</h1>
@@ -444,7 +444,7 @@ r \stackrel{\text{def}}{=}\lim_{n \to \infty} \frac{1}{n} \, {\mathbb{H}\mathope
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-next-reading-bits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The entropy of the next reading of the noisy sticky coin, for each number of earlier readings.
 </figcaption><div aria-describedby="fig-next-reading-bits-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="entropy-rate_files/figure-html/fig-next-reading-bits-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The entropy of the next reading of the noisy sticky coin, for each number of earlier readings."><img data-src="entropy-rate_files/figure-html/fig-next-reading-bits-1.png" alt="Ten points that never rise from left to right. The entropy is 1 bit with no earlier reading, about 0.80 bits with one, and about 0.77 bits with two or more." width="576"></a>
+<a href="entropy-rate_files/figure-revealjs/fig-next-reading-bits-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The entropy of the next reading of the noisy sticky coin, for each number of earlier readings."><img data-src="entropy-rate_files/figure-revealjs/fig-next-reading-bits-1.png" alt="Ten points that never rise from left to right. The entropy is 1 bit with no earlier reading, about 0.80 bits with one, and about 0.77 bits with two or more." width="576"></a>
 </div>
 </figure>
 </div>
@@ -520,7 +520,7 @@ r = \lim_{n \to \infty} {\mathbb{H}\mathopen{}\left(X_n \mid X_1, \ldots, X_{n-1
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-entropy-rate-noisy-coin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The entropy per reading and the entropy of the last reading given the earlier ones, for one to ten readings of the noisy sticky coin. With one reading, the two are the same point.
 </figcaption><div aria-describedby="fig-entropy-rate-noisy-coin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="entropy-rate_files/figure-html/fig-entropy-rate-noisy-coin-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The entropy per reading and the entropy of the last reading given the earlier ones, for one to ten readings of the noisy sticky coin. With one reading, the two are the same point."><img data-src="entropy-rate_files/figure-html/fig-entropy-rate-noisy-coin-1.png" alt="Two series of points that start together at 1 bit. The entropy of the last reading drops to about 0.77 bits by the third reading and stays there. The entropy per reading falls more slowly and is about 0.79 bits at ten readings." width="576"></a>
+<a href="entropy-rate_files/figure-revealjs/fig-entropy-rate-noisy-coin-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The entropy per reading and the entropy of the last reading given the earlier ones, for one to ten readings of the noisy sticky coin. With one reading, the two are the same point."><img data-src="entropy-rate_files/figure-revealjs/fig-entropy-rate-noisy-coin-1.png" alt="Two series of points that start together at 1 bit. The entropy of the last reading drops to about 0.77 bits by the third reading and stays there. The entropy per reading falls more slowly and is about 0.79 bits at ten readings." width="576"></a>
 </div>
 </figure>
 </div>
@@ -661,7 +661,7 @@ r
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-entropy-rate-storm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: The entropy per record of the storm model, for one to forty records. The dashed line is the entropy rate. The gray line is the entropy per record if the records were independent, with the same probabilities 7/11 and 4/11.
 </figcaption><div aria-describedby="fig-entropy-rate-storm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="entropy-rate_files/figure-html/fig-entropy-rate-storm-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The entropy per record of the storm model, for one to forty records. The dashed line is the entropy rate. The gray line is the entropy per record if the records were independent, with the same probabilities 7/11 and 4/11."><img data-src="entropy-rate_files/figure-html/fig-entropy-rate-storm-1.png" alt="Points fall from about 0.95 bits for one record toward a dashed line at about 0.29 bits, and are near 0.30 bits at forty records. A gray line stays level at about 0.95 bits." width="576"></a>
+<a href="entropy-rate_files/figure-revealjs/fig-entropy-rate-storm-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The entropy per record of the storm model, for one to forty records. The dashed line is the entropy rate. The gray line is the entropy per record if the records were independent, with the same probabilities 7/11 and 4/11."><img data-src="entropy-rate_files/figure-revealjs/fig-entropy-rate-storm-1.png" alt="Points fall from about 0.95 bits for one record toward a dashed line at about 0.29 bits, and are near 0.30 bits at forty records. A gray line stays level at about 0.95 bits." width="576"></a>
 </div>
 </figure>
 </div>
@@ -1120,6 +1120,41 @@ Wikipedia contributors. 2026b. <em>Monotone Convergence Theorem — <span>Wikipe
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

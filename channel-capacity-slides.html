@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 02:04:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
 </section><section class="slide level2"><p>A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the <a href="./mutual-information.html#sec-mutual-information">mutual information</a> between what goes in and what comes out.</p>
 </section><section id="sec-channels" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Channels</h2>
@@ -388,7 +388,7 @@ Table&nbsp;1: The <a href="https://morrison-lab.github.io/pds/probability-basics
 <p>Whether one press sticks is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of every other press, so the <a href="#/def-channel">channel</a> is memoryless. Pressing A and then B prints BB with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5 \cdot 0.5 = 0.25\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-binary-symmetric-channel" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Binary symmetric channel)</strong></span> The <strong>binary symmetric channel</strong> with <em>crossover <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a></em> <span class="math inline">\(\epsilon\in [0, 1]\)</span> is the <a href="#/def-channel">discrete memoryless channel</a> with <span class="math inline">\(\mathcal{X}= \{0, 1\}\)</span> and <span class="math inline">\(\mathcal{Y} = \{0, 1\}\)</span> that flips its <a href="#/def-channel">input</a> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\epsilon\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 2 (Binary symmetric channel)</strong></span> The <strong>binary symmetric channel</strong> with <em>crossover <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a></em> <span class="math inline">\(\epsilon\in [0, 1]\)</span> is the <a href="#/def-channel">discrete memoryless channel</a> with <span class="math inline">\(\mathcal{X}= \{0, 1\}\)</span> and <span class="math inline">\(\mathcal{Y}= \{0, 1\}\)</span> that flips its <a href="#/def-channel">input</a> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\epsilon\)</span>:</p>
 <p><span id="eq-binary-symmetric-channel"><span class="math display">\[
 p(y \mid x) =
 \begin{cases}
@@ -450,7 +450,7 @@ Figure&nbsp;1: The <a href="#/def-binary-symmetric-channel">binary symmetric cha
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="channel-capacity_files/figure-html/binary-symmetric-channel-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The binary symmetric channel with crossover probability 0.1."><img data-src="channel-capacity_files/figure-html/binary-symmetric-channel-1.svg" alt="Two dots on the left, the inputs 0 and 1, and two on the right, the outputs 0 and 1. Solid arrows from each input to the same output are labeled 0.9. Dashed arrows from each input to the other output are labeled 0.1." width="672"></a></p>
+<figure><p><a href="channel-capacity_files/figure-revealjs/binary-symmetric-channel-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The binary symmetric channel with crossover probability 0.1."><img data-src="channel-capacity_files/figure-revealjs/binary-symmetric-channel-1.svg" alt="Two dots on the left, the inputs 0 and 1, and two on the right, the outputs 0 and 1. Solid arrows from each input to the same output are labeled 0.9. Dashed arrows from each input to the other output are labeled 0.1." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -502,7 +502,7 @@ n &gt; \frac{\log 0.5}{\log 0.9} \approx 6.58.
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-first-likely-flip-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The probability that every digit arrives without a flip, for a channel that flips one digit in ten. The dashed line is at one half.
 </figcaption><div aria-describedby="fig-first-likely-flip-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="channel-capacity_files/figure-html/fig-first-likely-flip-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The probability that every digit arrives without a flip, for a channel that flips one digit in ten. The dashed line is at one half."><img data-src="channel-capacity_files/figure-html/fig-first-likely-flip-1.png" alt="Twenty points that fall from 0.9 for 1 digit to about 0.12 for 20 digits. The points for 1 to 6 digits are above the dashed line at 0.5. The point for 7 digits is just below it, at about 0.48." width="576"></a>
+<a href="channel-capacity_files/figure-revealjs/fig-first-likely-flip-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The probability that every digit arrives without a flip, for a channel that flips one digit in ten. The dashed line is at one half."><img data-src="channel-capacity_files/figure-revealjs/fig-first-likely-flip-1.png" alt="Twenty points that fall from 0.9 for 1 digit to about 0.12 for 20 digits. The points for 1 to 6 digits are above the dashed line at 0.5. The point for 7 digits is just below it, at about 0.48." width="576"></a>
 </div>
 </figure>
 </div>
@@ -510,12 +510,12 @@ Figure&nbsp;2: The probability that every digit arrives without a flip, for a ch
 </div>
 </div>
 </section><section class="slide level2"><div id="def-binary-erasure-channel" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Binary erasure channel)</strong></span> The <strong>binary erasure channel</strong> with <em>erasure <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a></em> <span class="math inline">\(\alpha \in [0, 1]\)</span> is the <a href="#/def-channel">discrete memoryless channel</a> with <span class="math inline">\(\mathcal{X}= \{0, 1\}\)</span> and <span class="math inline">\(\mathcal{Y} = \{0, \mathrm{e}, 1\}\)</span> that delivers its <a href="#/def-channel">input</a> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1 - \alpha\)</span> and otherwise outputs the erasure symbol <span class="math inline">\(\mathrm{e}\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 3 (Binary erasure channel)</strong></span> The <strong>binary erasure channel</strong> with <em>erasure <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a></em> <span class="math inline">\(\alpha\in [0, 1]\)</span> is the <a href="#/def-channel">discrete memoryless channel</a> with <span class="math inline">\(\mathcal{X}= \{0, 1\}\)</span> and <span class="math inline">\(\mathcal{Y}= \{0, \mathrm{e}, 1\}\)</span> that delivers its <a href="#/def-channel">input</a> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1 - \alpha\)</span> and otherwise outputs the erasure symbol <span class="math inline">\(\mathrm{e}\)</span>:</p>
 <p><span id="eq-binary-erasure-channel"><span class="math display">\[
 p(y \mid x) =
 \begin{cases}
-1 - \alpha &amp; \text{if } y = x, \\
-\alpha &amp; \text{if } y = \mathrm{e}, \\
+1 - \alpha&amp; \text{if } y = x, \\
+\alpha&amp; \text{if } y = \mathrm{e}, \\
 0 &amp; \text{otherwise}.
 \end{cases}
 \tag{5}\]</span></span></p>
@@ -541,7 +541,7 @@ Figure&nbsp;3: The <a href="#/def-binary-erasure-channel">binary erasure channel
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="channel-capacity_files/figure-html/binary-erasure-channel-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The binary erasure channel with erasure probability 0.2."><img data-src="channel-capacity_files/figure-html/binary-erasure-channel-1.svg" alt="Two dots on the left, the inputs 0 and 1, and three on the right, the outputs 0, e, and 1. Solid arrows from each input to the same output are labeled 0.8. Dashed arrows from both inputs to e are labeled 0.2." width="672"></a></p>
+<figure><p><a href="channel-capacity_files/figure-revealjs/binary-erasure-channel-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The binary erasure channel with erasure probability 0.2."><img data-src="channel-capacity_files/figure-revealjs/binary-erasure-channel-1.svg" alt="Two dots on the left, the inputs 0 and 1, and three on the right, the outputs 0, e, and 1. Solid arrows from each input to the same output are labeled 0.8. Dashed arrows from both inputs to e are labeled 0.2." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -665,7 +665,7 @@ Figure&nbsp;4: <a href="#/def-channel-capacity">Capacity</a> of the <a href="#/d
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="channel-capacity_files/figure-html/bsc-capacity-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Capacity of the binary symmetric channel, with a dot at the channel of this example."><img data-src="channel-capacity_files/figure-html/bsc-capacity-figure-1.svg" alt="Line chart of capacity in bits per use against the crossover probability from 0 to 1. The curve is a symmetric valley. It starts at 1, falls to 0 at one half, and climbs back to 1. A dot marks about 0.53 bits at a crossover probability of 0.1." width="672"></a></p>
+<figure><p><a href="channel-capacity_files/figure-revealjs/bsc-capacity-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Capacity of the binary symmetric channel, with a dot at the channel of this example."><img data-src="channel-capacity_files/figure-revealjs/bsc-capacity-figure-1.svg" alt="Line chart of capacity in bits per use against the crossover probability from 0 to 1. The curve is a symmetric valley. It starts at 1, falls to 0 at one half, and climbs back to 1. A dot marks about 0.53 bits at a crossover probability of 0.1." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -676,28 +676,32 @@ Figure&nbsp;4: <a href="#/def-channel-capacity">Capacity</a> of the <a href="#/d
 </div>
 </section><section class="slide level2"><div id="exr-bec-conditional-entropy" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Entropy left in the output of the binary erasure channel)</strong></span> Send <span class="math inline">\(X\)</span> through the <a href="#/def-binary-erasure-channel">binary erasure channel</a> with erasure <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\alpha\)</span>, and let <span class="math inline">\(Y\)</span> be the output. Let <span class="math inline">\(h\)</span> be the <a href="#/def-binary-entropy">binary entropy function</a>.</p>
-<p>Show that the <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span> is <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = h(\alpha)\)</span>.</p>
+<p>Show that the <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span> is <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = {h\mathopen{}\left(\alpha\right)\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-bec-conditional-entropy" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Given <span class="math inline">\(X = x\)</span>, the output takes two values: it is <span class="math inline">\(x\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1 - \alpha\)</span>, and it is <span class="math inline">\(\mathrm{e}\)</span> with probability <span class="math inline">\(\alpha\)</span>. The <a href="#/def-binary-entropy">binary entropy function</a> gives the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of two such values:</p>
-<p><span id="eq-sol-bec-conditional-entropy"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} = h(\alpha). \tag{17}\]</span></span></p>
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<!-- restated-ok: the capacity exercise uses this value, and no later page does -->
+<p>Given <span class="math inline">\(X = x\)</span>, the output takes two values: it is <span class="math inline">\(x\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(1 - \alpha\)</span>, and it is <span class="math inline">\(\mathrm{e}\)</span> with probability <span class="math inline">\(\alpha\)</span>. The <a href="#/def-binary-entropy">binary entropy function</a> gives the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of two such values:</p>
+<p><span id="eq-sol-bec-conditional-entropy"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} = {h\mathopen{}\left(\alpha\right)\mathclose{}}. \tag{17}\]</span></span></p>
 <p>The <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> is the <a href="./entropy.html#thm-conditional-entropy-average">average of the entropies given each value</a>:</p>
 <p><span id="eq-sol-bec-conditional-entropy-2"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}
-&amp;= \sum_{x} \mathbb{P}(X = x) \, {\mathbb{H}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} \\
-&amp;= \sum_{x} \mathbb{P}(X = x) \, h(\alpha) \\
-&amp;= h(\alpha) &amp;&amp; \text{(probabilities sum to 1)}.
+&amp;= \sum_{x} \mathbb{P}(X = x) \, {\mathbb{H}\mathopen{}\left(Y \mid X = x\right)\mathclose{}} &amp;&amp; \text{(average over the inputs)} \\
+&amp;= \sum_{x} \mathbb{P}(X = x) \, {h\mathopen{}\left(\alpha\right)\mathclose{}} &amp;&amp; \text{(substitute the entropy)} \\
+&amp;= {h\mathopen{}\left(\alpha\right)\mathclose{}}. &amp;&amp; \text{(probabilities sum to 1)}
 \end{aligned}
 \tag{18}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-bec-output-entropy" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Entropy of the output of the binary erasure channel)</strong></span> Send <span class="math inline">\(X\)</span> through the <a href="#/def-binary-erasure-channel">binary erasure channel</a> with erasure <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\alpha \in (0, 1)\)</span>. Let <span class="math inline">\(\pi\stackrel{\text{def}}{=}\mathbb{P}(X = 1)\)</span>, let <span class="math inline">\(Y\)</span> be the output, and let <span class="math inline">\(h\)</span> be the <a href="#/def-binary-entropy">binary entropy function</a>. Let <span class="math inline">\(E\)</span> be <span class="math inline">\(1\)</span> if <span class="math inline">\(Y\)</span> is the erasure symbol <span class="math inline">\(\mathrm{e}\)</span>, and <span class="math inline">\(0\)</span> otherwise. The <a href="./entropy.html#thm-entropy-chain-rule">chain rule for entropy</a> applies to <span class="math inline">\((Y, E)\)</span> in both orders.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Entropy of the output of the binary erasure channel)</strong></span> Send <span class="math inline">\(X\)</span> through the <a href="#/def-binary-erasure-channel">binary erasure channel</a> with erasure <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\alpha\in (0, 1)\)</span>. Let <span class="math inline">\(\pi\stackrel{\text{def}}{=}\mathbb{P}(X = 1)\)</span>, let <span class="math inline">\(Y\)</span> be the output, and let <span class="math inline">\(h\)</span> be the <a href="#/def-binary-entropy">binary entropy function</a>. Let <span class="math inline">\(E\)</span> be <span class="math inline">\(1\)</span> if <span class="math inline">\(Y\)</span> is the erasure symbol <span class="math inline">\(\mathrm{e}\)</span>, and <span class="math inline">\(0\)</span> otherwise. The <a href="./entropy.html#thm-entropy-chain-rule">chain rule for entropy</a> applies to <span class="math inline">\((Y, E)\)</span> in both orders.</p>
 <p>Show that the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of the output is</p>
-<p><span id="eq-exr-bec-output-entropy"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = h(\alpha) + (1 - \alpha) \, h(\pi). \tag{19}\]</span></span></p>
+<p><span id="eq-exr-bec-output-entropy"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {h\mathopen{}\left(\alpha\right)\mathclose{}} + (1 - \alpha) \, {h\mathopen{}\left(\pi\right)\mathclose{}}. \tag{19}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="sol-bec-output-entropy" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule for entropy</a> in both orders gives</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<!-- restated-ok: the capacity exercise uses this value, and no later page does -->
+<p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule for entropy</a> in both orders gives</p>
 <p><span id="eq-sol-bec-output-entropy"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(Y, E\right)\mathclose{}} &amp;= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(E \mid Y\right)\mathclose{}} \\
@@ -709,7 +713,7 @@ Figure&nbsp;4: <a href="#/def-channel-capacity">Capacity</a> of the <a href="#/d
 <p>Equating the two expansions then gives</p>
 <p><span id="eq-sol-bec-output-entropy-3"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Y \mid E\right)\mathclose{}}. \tag{22}\]</span></span></p>
 <p>An erasure has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\alpha\)</span> for every <a href="#/def-channel">input</a>:</p>
-<p><span id="eq-sol-bec-output-entropy-4"><span class="math display">\[{\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} = h(\alpha). \tag{23}\]</span></span></p>
+<p><span id="eq-sol-bec-output-entropy-4"><span class="math display">\[{\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} = {h\mathopen{}\left(\alpha\right)\mathclose{}}. \tag{23}\]</span></span></p>
 <p>After an erasure, the output is certain:</p>
 <p><span id="eq-sol-bec-output-entropy-5"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid E = 1\right)\mathclose{}} = 0. \tag{24}\]</span></span></p>
 <p>The erasure probability is the same for every input, so the erasure is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of the input. Without an erasure, the output equals the input:</p>
@@ -722,19 +726,19 @@ Figure&nbsp;4: <a href="#/def-channel-capacity">Capacity</a> of the <a href="#/d
 \end{aligned}
 \tag{25}\]</span></span></p>
 <p>The output then has the entropy of the input:</p>
-<p><span id="eq-sol-bec-output-entropy-7"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid E = 0\right)\mathclose{}} = h(\pi). \tag{26}\]</span></span></p>
+<p><span id="eq-sol-bec-output-entropy-7"><span class="math display">\[{\mathbb{H}\mathopen{}\left(Y \mid E = 0\right)\mathclose{}} = {h\mathopen{}\left(\pi\right)\mathclose{}}. \tag{26}\]</span></span></p>
 <p>Substituting the entropies into <a href="#/eq-sol-bec-output-entropy-3" class="quarto-xref">Equation&nbsp;22</a> gives</p>
 <p><span id="eq-sol-bec-output-entropy-8"><span class="math display">\[
 \begin{aligned}
 {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}}
-&amp;= {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + \mathbb{P}(E = 1) \, {\mathbb{H}\mathopen{}\left(Y \mid E = 1\right)\mathclose{}} + \mathbb{P}(E = 0) \, {\mathbb{H}\mathopen{}\left(Y \mid E = 0\right)\mathclose{}} \\
-&amp;= h(\alpha) + \alpha \cdot 0 + (1 - \alpha) \, h(\pi) \\
-&amp;= h(\alpha) + (1 - \alpha) \, h(\pi).
+&amp;= {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} + \mathbb{P}(E = 1) \, {\mathbb{H}\mathopen{}\left(Y \mid E = 1\right)\mathclose{}} + \mathbb{P}(E = 0) \, {\mathbb{H}\mathopen{}\left(Y \mid E = 0\right)\mathclose{}} &amp;&amp; \text{(average over } E \text{)} \\
+&amp;= {h\mathopen{}\left(\alpha\right)\mathclose{}} + \alpha\cdot 0 + (1 - \alpha) \, {h\mathopen{}\left(\pi\right)\mathclose{}} &amp;&amp; \text{(substitute)} \\
+&amp;= {h\mathopen{}\left(\alpha\right)\mathclose{}} + (1 - \alpha) \, {h\mathopen{}\left(\pi\right)\mathclose{}}. &amp;&amp; \text{(simplify)}
 \end{aligned}
 \tag{27}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-bec-capacity" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Capacity of the binary erasure channel)</strong></span> The <a href="#/def-binary-erasure-channel">binary erasure channel</a> of <a href="#/exr-bec-output-entropy" class="quarto-xref">Exercise&nbsp;3</a> has erasure <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\alpha \in (0, 1)\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Capacity of the binary erasure channel)</strong></span> The <a href="#/def-binary-erasure-channel">binary erasure channel</a> of <a href="#/exr-bec-output-entropy" class="quarto-xref">Exercise&nbsp;3</a> has erasure <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(\alpha\in (0, 1)\)</span>.</p>
 <p>Find the <a href="./channel-capacity.html#def-channel-capacity">capacity</a> of this <a href="#/def-channel">channel</a> in <a href="./entropy.html#def-bit">bits</a> per use.</p>
 </div>
 </section><section class="slide level2"><div id="sol-bec-capacity" class="proof solution">
@@ -742,20 +746,20 @@ Figure&nbsp;4: <a href="#/def-channel-capacity">Capacity</a> of the <a href="#/d
 <p><span id="eq-sol-bec-capacity"><span class="math display">\[
 \begin{aligned}
 {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}
-&amp;= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} \\
-&amp;= h(\alpha) + (1 - \alpha) \, h(\pi) - h(\alpha) \\
-&amp;= (1 - \alpha) \, h(\pi).
+&amp;= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} &amp;&amp; \text{(reduction in entropy)} \\
+&amp;= {h\mathopen{}\left(\alpha\right)\mathclose{}} + (1 - \alpha) \, {h\mathopen{}\left(\pi\right)\mathclose{}} - {h\mathopen{}\left(\alpha\right)\mathclose{}} &amp;&amp; \text{(the two exercises)} \\
+&amp;= (1 - \alpha) \, {h\mathopen{}\left(\pi\right)\mathclose{}}. &amp;&amp; \text{(cancel)}
 \end{aligned}
 \tag{28}\]</span></span></p>
 <p>The binary entropy function is at most <span class="math inline">\(1\)</span>, and it equals <span class="math inline">\(1\)</span> at <span class="math inline">\(\pi= 1/2\)</span>. The <a href="./channel-capacity.html#def-channel-capacity">capacity</a> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum">maximum</a> over all <span class="math inline">\(\pi\)</span>:</p>
 <p><span id="eq-sol-bec-capacity-2"><span class="math display">\[
 \begin{aligned}
 C
-&amp;= \max_{\pi} \, (1 - \alpha) \, h(\pi) \\
-&amp;= 1 - \alpha.
+&amp;= \max_{\pi} \, (1 - \alpha) \, {h\mathopen{}\left(\pi\right)\mathclose{}} &amp;&amp; \text{(definition of capacity)} \\
+&amp;= 1 - \alpha. &amp;&amp; \text{(the largest binary entropy is 1)}
 \end{aligned}
 \tag{29}\]</span></span></p>
-<p>The receiver loses a share <span class="math inline">\(\alpha\)</span> of the <a href="./entropy.html#def-bit">bits</a> and learns the rest exactly. <span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 7.1</a>)</span> find the same capacity.</p>
+<p>The receiver loses a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion">share</a> <span class="math inline">\(\alpha\)</span> of the <a href="./entropy.html#def-bit">bits</a> and learns the rest exactly. <span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 7.1</a>)</span> find the same capacity.</p>
 </div>
 </section><section class="slide level2"><div id="exr-antigen-test-capacity" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (A rapid test as a channel)</strong></span> &nbsp;</p>
@@ -849,7 +853,7 @@ C
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-antigen-test-capacity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: The mutual information of the laboratory result and the rapid result, for each probability of a positive laboratory result.
 </figcaption><div aria-describedby="fig-antigen-test-capacity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="channel-capacity_files/figure-html/fig-antigen-test-capacity-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: The mutual information of the laboratory result and the rapid result, for each probability of a positive laboratory result."><img data-src="channel-capacity_files/figure-html/fig-antigen-test-capacity-1.png" alt="A curve that rises from 0 bits at probability 0 to a peak of about 0.58 bits at probability 0.45, marked with a triangle, and falls back to 0 at probability 1. A dot on the rising side marks the study, at probability 0.18 and about 0.41 bits." width="576"></a>
+<a href="channel-capacity_files/figure-revealjs/fig-antigen-test-capacity-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: The mutual information of the laboratory result and the rapid result, for each probability of a positive laboratory result."><img data-src="channel-capacity_files/figure-revealjs/fig-antigen-test-capacity-1.png" alt="A curve that rises from 0 bits at probability 0 to a peak of about 0.58 bits at probability 0.45, marked with a triangle, and falls back to 0 at probability 1. A dot on the rising side marks the study, at probability 0.18 and about 0.41 bits." width="576"></a>
 </div>
 </figure>
 </div>
@@ -874,7 +878,12 @@ Figure&nbsp;5: The mutual information of the laboratory result and the rapid res
 <!-- local-definition-ok: a code's rate is bits of message per channel use, a special case of mds's quotient -->
 </div>
 </section><section class="slide level2"><div id="def-maximal-probability-of-error" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Maximal probability of error)</strong></span> The <strong>maximal probability of error</strong> <span class="math inline">\(\lambda^{(n)}\)</span> of an <span class="math inline">\((M, n)\)</span> <a href="#/def-channel-code">channel code</a> is the largest, over messages <span class="math inline">\(w\)</span>, of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that the decoder’s guess is wrong when <span class="math inline">\(w\)</span> is sent. <span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 7.5</a>)</span> define the maximal probability of error the same way.</p>
+<p><span class="theorem-title"><strong>Definition 8 (Maximal probability of error)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n, M and w are the block length, the number of messages and a message, as in @def-channel-code -->
+<p>For an <span class="math inline">\((M, n)\)</span> <a href="#/def-channel-code">channel code</a>, let <span class="math inline">\(\lambda_{w}\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that the decoder is wrong when message <span class="math inline">\(w\)</span> is sent. The <strong>maximal probability of error</strong> <span class="math inline">\(\lambda^{\mathopen{}\left(n\right)\mathclose{}}\)</span> of the <a href="#/def-channel-code">channel code</a> is the largest of these <span class="math inline">\(M\)</span> probabilities:</p>
+<p><span id="eq-def-maximal-probability-of-error"><span class="math display">\[\lambda^{\mathopen{}\left(n\right)\mathclose{}} \stackrel{\text{def}}{=}\max_w \lambda_{w}. \tag{32}\]</span></span></p>
+<p><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 7.5</a>)</span> define the maximal probability of error the same way.</p>
 </div>
 </section><section class="slide level2"><div id="exm-repetition-code" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Sending each bit three times)</strong></span> &nbsp;</p>
@@ -882,19 +891,25 @@ Figure&nbsp;5: The mutual information of the laboratory result and the rapid res
 <p>To send one <a href="./entropy.html#def-bit">bit</a> over the <a href="#/def-binary-symmetric-channel">binary symmetric channel</a> with <span class="math inline">\(\epsilon= 0.1\)</span>, send it three times and decode by majority vote. Together these two steps form a <span class="math inline">\((2, 3)\)</span> <a href="#/def-channel-code">channel code</a>, with <a href="#/def-code-rate">rate</a> <span class="math inline">\(R = 1/3\)</span>. The decoder is wrong when two or three of the copies are flipped, so the <a href="#/def-maximal-probability-of-error">maximal probability of error</a> is</p>
 <p><span id="eq-repetition-code"><span class="math display">\[
 \begin{aligned}
-\lambda^{(3)}
-&amp;= 3 \epsilon^2 (1 - \epsilon) + \epsilon^3 \\
-&amp;= 3 (0.01)(0.9) + 0.001 \\
-&amp;= 0.028,
+\lambda^{\mathopen{}\left(3\right)\mathclose{}}
+&amp;= 3 \epsilon^2 (1 - \epsilon) + \epsilon^3 &amp;&amp; \text{(two flips, or three)} \\
+&amp;= 3 (0.01)(0.9) + 0.001 &amp;&amp; \text{(substitute } \epsilon= 0.1 \text{)} \\
+&amp;= 0.028, &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p>down from <span class="math inline">\(0.1\)</span> for sending the bit once. Repeating more often lowers the error further, but the rate falls toward <span class="math inline">\(0\)</span> as it does. <span class="citation" data-cites="mackay2003information">MacKay (<a href="#/references" role="doc-biblioref" onclick="">2003, chap. 1</a>)</span> works through this code.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="thm-channel-coding" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Noisy-channel coding theorem)</strong></span> Let <span class="math inline">\(C\)</span> be the <a href="#/def-channel-capacity">capacity</a> of a <a href="#/def-channel">discrete memoryless channel</a>.</p>
 <ol type="1">
-<li><p>For every <a href="#/def-code-rate">rate</a> <span class="math inline">\(R &lt; C\)</span> there is a <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence">sequence</a> of <span class="math inline">\((\lceil 2^{nR} \rceil, n)\)</span> <a href="#/def-channel-code">channel codes</a>, for <span class="math inline">\(n = 1, 2, \dots\)</span>, whose <a href="#/def-maximal-probability-of-error">maximal probability of error</a> <span class="math inline">\(\lambda^{(n)}\)</span> tends to <span class="math inline">\(0\)</span>.</p></li>
-<li><p>Conversely, any sequence of <span class="math inline">\((\lceil 2^{nR} \rceil, n)\)</span> codes with <span class="math inline">\(\lambda^{(n)} \to 0\)</span> has <span class="math inline">\(R \le C\)</span>.</p></li>
+<li>
+<p>For every <a href="#/def-code-rate">rate</a> <span class="math inline">\(R &lt; C\)</span> there is a <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-sequence">sequence</a> of <span class="math inline">\((\lceil 2^{nR} \rceil, n)\)</span> <a href="#/def-channel-code">channel codes</a>, for <span class="math inline">\(n = 1, 2, \dots\)</span>, whose <a href="#/def-maximal-probability-of-error">maximal probability of error</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit">tends to</a> <span class="math inline">\(0\)</span>:</p>
+<p><span id="eq-thm-channel-coding"><span class="math display">\[\lambda^{\mathopen{}\left(n\right)\mathclose{}} \to 0. \tag{34}\]</span></span></p>
+</li>
+<li>
+<p>Conversely, any sequence of <span class="math inline">\((\lceil 2^{nR} \rceil, n)\)</span> codes whose maximal probability of error tends to <span class="math inline">\(0\)</span> has a rate that is at most the capacity:</p>
+<p><span id="eq-thm-channel-coding-2"><span class="math display">\[R \le C. \tag{35}\]</span></span></p>
+</li>
 </ol>
 </div>
 </section><section class="slide level2"><div id="exm-channel-coding" class="theorem example">
@@ -920,7 +935,7 @@ Figure&nbsp;5: The mutual information of the laboratory result and the rapid res
 \frac{1}{2} &lt; 1 - h(\epsilon),
 \quad\text{that is,}\quad
 h(\epsilon) &lt; \frac{1}{2}.
-\tag{33}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <p>The function <span class="math inline">\(h\)</span> rises from <span class="math inline">\(0\)</span> at <span class="math inline">\(\epsilon= 0\)</span> to <span class="math inline">\(1\)</span> at <span class="math inline">\(\epsilon= 1/2\)</span>. The function <code><a href="https://rdrr.io/r/stats/uniroot.html">uniroot()</a></code> finds where it crosses <span class="math inline">\(1/2\)</span> on the way up:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>flip_entropy <span class="ot">&lt;-</span> <span class="cf">function</span>(prob) {</span>
@@ -961,7 +976,7 @@ h(\epsilon) &lt; \frac{1}{2}.
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-crossover-for-rate-half-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: The capacity of the binary symmetric channel. The dashed line is a rate of one half, and the shaded parts are where the capacity is above it.
 </figcaption><div aria-describedby="fig-crossover-for-rate-half-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="channel-capacity_files/figure-html/fig-crossover-for-rate-half-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: The capacity of the binary symmetric channel. The dashed line is a rate of one half, and the shaded parts are where the capacity is above it."><img data-src="channel-capacity_files/figure-html/fig-crossover-for-rate-half-1.png" alt="A curve of the capacity against the crossover probability. It falls from 1 at probability 0 to 0 at probability one half, and climbs back to 1. The dashed line at one half meets the curve near 0.11 and 0.89. The regions left of 0.11 and right of 0.89 are shaded." width="576"></a>
+<a href="channel-capacity_files/figure-revealjs/fig-crossover-for-rate-half-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: The capacity of the binary symmetric channel. The dashed line is a rate of one half, and the shaded parts are where the capacity is above it."><img data-src="channel-capacity_files/figure-revealjs/fig-crossover-for-rate-half-1.png" alt="A curve of the capacity against the crossover probability. It falls from 1 at probability 0 to 0 at probability one half, and climbs back to 1. The dashed line at one half meets the curve near 0.11 and 0.89. The regions left of 0.11 and right of 0.89 are shaded." width="576"></a>
 </div>
 </figure>
 </div>
@@ -1427,6 +1442,41 @@ Shannon, C. E. 1948. <span>“A Mathematical Theory of Communication.”</span> 
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

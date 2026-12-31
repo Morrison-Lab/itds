@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 02:04:39 (PST)
+Last modified: 2026-12-31 09:37:57 (PST)
 
 Fit a small model and a [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) that contains it by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle). The larger model always fits the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) at least as well. The larger model can still be worse for new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). This page compares models by their [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the data, and shows how much too good a [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) looks on its own sample. The correction gives the [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 
@@ -242,9 +242,9 @@ Fit a small model and a [larger model](https://morrison-lab.github.io/sds/r-squa
 >
 > **Corollary 1 (AIC divided by twice the number of observations is an unbiased estimate of the mean expected log loss)**  
 >
-> Fit the [leading-means model](#def-first-means-model) with $d$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) to $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) as in [Theorem 2](#thm-optimism-means), and call the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) $\hat{q}$. Let $\mathrm{AIC}$ be its [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic), which is minus twice the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) plus twice the number $d$ of [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) parameters. The mean of $\mathrm{AIC} / (2 n)$ is the mean of the [expected log loss](#def-expected-log-loss):
+> Fit the [leading-means model](#def-first-means-model) with $d$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) to $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) as in [Theorem 2](#thm-optimism-means), and call the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) $\hat{q}$. Let $\operatorname{AIC}$ be its [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic), which is minus twice the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) plus twice the number $d$ of [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) parameters. The mean of $\operatorname{AIC}/ (2 n)$ is the mean of the [expected log loss](#def-expected-log-loss) ${R\mathopen{}\left(\hat{q}\right)\mathclose{}}$:
 >
-> $${\mathbb{E}\mathopen{}\left[\frac{\mathrm{AIC}}{2 n}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{R\mathopen{}\left(\hat{q}\right)\mathclose{}}\right]\mathclose{}}.
+> $${\mathbb{E}\mathopen{}\left[\frac{\operatorname{AIC}}{2 n}\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[{R\mathopen{}\left(\hat{q}\right)\mathclose{}}\right]\mathclose{}}.
 > \tag{12}$$
 
 > **NOTE:**
@@ -252,7 +252,7 @@ Fit a small model and a [larger model](https://morrison-lab.github.io/sds/r-squa
 > *Proof*. The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) is $- n\, \hat{R}(\hat{q})$. So [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) gives
 >
 > $$\begin{aligned}
-> \frac{\mathrm{AIC}}{2 n}
+> \frac{\operatorname{AIC}}{2 n}
 > &= \frac{2 n\, \hat{R}(\hat{q}) + 2 d}{2 n} && \text{(formula for AIC)} \\
 > &= \hat{R}(\hat{q}) + \frac{d}{n}. && \text{(divide)}
 > \end{aligned}

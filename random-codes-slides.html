@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 02:04:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./channel-capacity.html#thm-channel-coding">noisy-channel coding theorem</a> says that <a href="./channel-capacity.html#def-channel-code">channel codes</a> with a small <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of error exist at every <a href="./channel-capacity.html#def-code-rate">rate</a> below <a href="./channel-capacity.html#def-channel-capacity">capacity</a>. The proof of that part does not construct a good one. Instead it shows that a <a href="./channel-capacity.html#def-channel-code">code</a> drawn <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice">at random</a> is good on average, so at least one is good.</p>
 </section><section><section id="sec-information-density" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Information density</h1>
@@ -440,8 +440,8 @@ i(x; y) =
 <p><span class="theorem-title"><strong>Definition 2 (Average probability of error)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
-<p>For an <span class="math inline">\((M, n)\)</span> <a href="./channel-capacity.html#def-channel-code">channel code</a>, let <span class="math inline">\(\lambda_w\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that the decoder is wrong when message <span class="math inline">\(w\)</span> is sent. The <strong>average probability of error</strong> <span class="math inline">\(\bar{\lambda}\)</span> of the <a href="./channel-capacity.html#def-channel-code">code</a> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> of these <span class="math inline">\(M\)</span> probabilities:</p>
-<p><span id="eq-average-probability-of-error"><span class="math display">\[\bar{\lambda} \stackrel{\text{def}}{=}\frac{1}{M}\sum_{w=1}^{M} \lambda_w. \tag{9}\]</span></span></p>
+<p>For an <span class="math inline">\((M, n)\)</span> <a href="./channel-capacity.html#def-channel-code">channel code</a>, let <span class="math inline">\(\lambda_{w}\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that the decoder is wrong when message <span class="math inline">\(w\)</span> is sent. The <strong>average probability of error</strong> <span class="math inline">\({\bar{\lambda}}\)</span> of the <a href="./channel-capacity.html#def-channel-code">code</a> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> of these <span class="math inline">\(M\)</span> probabilities:</p>
+<p><span id="eq-average-probability-of-error"><span class="math display">\[{\bar{\lambda}}\stackrel{\text{def}}{=}\frac{1}{M}\sum_{w=1}^{M} \lambda_{w}. \tag{9}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-average-probability-of-error" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Four messages, one of them hard to decode)</strong></span> &nbsp;</p>
@@ -510,7 +510,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="random-codes_files/figure-html/random-coding-bound-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The bound of Theorem&nbsp;1 at two rates below the capacity of the channel."><img data-src="random-codes_files/figure-html/random-coding-bound-1.svg" alt="Line chart of an upper bound on the error against the number of channel uses, from 20 to 1000, for two rates. Both curves fall toward 0, with small rises on the way. The curve for rate 0.25 is below 0.05 by about 150 uses. The curve for rate 0.4 starts near 0.73, falls more slowly, and is still near 0.02 at 1000 uses." width="672"></a></p>
+<figure><p><a href="random-codes_files/figure-revealjs/random-coding-bound-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The bound of Theorem&nbsp;1 at two rates below the capacity of the channel."><img data-src="random-codes_files/figure-revealjs/random-coding-bound-1.svg" alt="Line chart of an upper bound on the error against the number of channel uses, from 20 to 1000, for two rates. Both curves fall toward 0, with small rises on the way. The curve for rate 0.25 is below 0.05 by about 150 uses. The curve for rate 0.4 starts near 0.73, falls more slowly, and is still near 0.02 at 1000 uses." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -549,13 +549,13 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.
 <p><span class="theorem-title"><strong>Lemma 2 (The better half of a code has a small maximal error)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
-<p>Let a <span class="math inline">\((2M, n)\)</span> <a href="./channel-capacity.html#def-channel-code">channel code</a> have <a href="#/def-average-probability-of-error">average probability of error</a> <span class="math inline">\(\bar{\lambda}\)</span>. Then the better half of its messages gives an <span class="math inline">\((M, n)\)</span> channel code whose <a href="./channel-capacity.html#def-maximal-probability-of-error">maximal probability of error</a> is at most twice as large as <span class="math inline">\(\bar{\lambda}\)</span>:</p>
-<p><span id="eq-better-half-of-a-code"><span class="math display">\[\lambda^{(n)} \le 2\bar{\lambda}. \tag{12}\]</span></span></p>
+<p>Let a <span class="math inline">\((2M, n)\)</span> <a href="./channel-capacity.html#def-channel-code">channel code</a> have <a href="#/def-average-probability-of-error">average probability of error</a> <span class="math inline">\({\bar{\lambda}}\)</span>. Then the better half of its messages gives an <span class="math inline">\((M, n)\)</span> channel code whose <a href="./channel-capacity.html#def-maximal-probability-of-error">maximal probability of error</a> is at most twice as large as <span class="math inline">\({\bar{\lambda}}\)</span>:</p>
+<p><span id="eq-better-half-of-a-code"><span class="math display">\[\lambda^{\mathopen{}\left(n\right)\mathclose{}} \le 2{\bar{\lambda}}. \tag{12}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\lambda_w\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that the decoder is wrong when message <span class="math inline">\(w\)</span> is sent. Suppose that more than <span class="math inline">\(M\)</span> of the <span class="math inline">\(2M\)</span> messages had <span class="math inline">\(\lambda_w &gt; 2\bar{\lambda}\)</span>. Then</p>
-<p><span id="eq-better-half-of-a-code-2"><span class="math display">\[\sum_{w=1}^{2M} \lambda_w &gt; M \cdot 2\bar{\lambda} = 2M\bar{\lambda}, \tag{13}\]</span></span></p>
-<p>but the sum is exactly <span class="math inline">\(2M\bar{\lambda}\)</span>, because <span class="math inline">\(\bar{\lambda}\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> of its <span class="math inline">\(2M\)</span> terms. So at least <span class="math inline">\(M\)</span> messages have <span class="math inline">\(\lambda_w \le 2\bar{\lambda}\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\lambda_{w}\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that the decoder is wrong when message <span class="math inline">\(w\)</span> is sent. Suppose that more than <span class="math inline">\(M\)</span> of the <span class="math inline">\(2M\)</span> messages had <span class="math inline">\(\lambda_{w} &gt; 2{\bar{\lambda}}\)</span>. Then</p>
+<p><span id="eq-better-half-of-a-code-2"><span class="math display">\[\sum_{w=1}^{2M} \lambda_{w} &gt; M \cdot 2{\bar{\lambda}}= 2M{\bar{\lambda}}, \tag{13}\]</span></span></p>
+<p>but the sum is exactly <span class="math inline">\(2M{\bar{\lambda}}\)</span>, because <span class="math inline">\({\bar{\lambda}}\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean">average</a> of its <span class="math inline">\(2M\)</span> terms. So at least <span class="math inline">\(M\)</span> messages have <span class="math inline">\(\lambda_{w} \le 2{\bar{\lambda}}\)</span>.</p>
 <p>Keep <span class="math inline">\(M\)</span> of those messages with their codewords, and keep the decoder, except that its <a href="./fano-inequality.html#def-guess">guess</a> is some kept message whenever it used to be a dropped one. No kept message is decoded wrongly more often than before.</p>
 </div>
 </section><section class="slide level2"><div id="exm-better-half-of-a-code" class="theorem example">
@@ -567,7 +567,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.
 <p><span class="theorem-title"><strong>Exercise 3 (The best three quarters of a code)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
-<p>A <span class="math inline">\((4M, n)\)</span> <a href="./channel-capacity.html#def-channel-code">channel code</a> has <a href="#/def-average-probability-of-error">average probability of error</a> <span class="math inline">\(\bar{\lambda}\)</span>. Drop the <span class="math inline">\(M\)</span> messages that its decoder gets wrong most often, as <a href="#/lem-better-half-of-a-code" class="quarto-xref">Lemma&nbsp;2</a> drops half of them.</p>
+<p>A <span class="math inline">\((4M, n)\)</span> <a href="./channel-capacity.html#def-channel-code">channel code</a> has <a href="#/def-average-probability-of-error">average probability of error</a> <span class="math inline">\({\bar{\lambda}}\)</span>. Drop the <span class="math inline">\(M\)</span> messages that its decoder gets wrong most often, as <a href="#/lem-better-half-of-a-code" class="quarto-xref">Lemma&nbsp;2</a> drops half of them.</p>
 <p>Find an <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> on the <a href="./channel-capacity.html#def-maximal-probability-of-error">maximal probability of error</a> of the remaining <a href="./channel-capacity.html#def-channel-code">channel code</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-best-three-quarters" class="proof solution">
@@ -575,10 +575,10 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.
 <!-- no-figure: the solution is one inequality -->
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
-<p>An <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> is <span class="math inline">\(4\bar{\lambda}\)</span>. Let <span class="math inline">\(\lambda_w\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that the decoder is wrong when message <span class="math inline">\(w\)</span> is sent. Suppose that more than <span class="math inline">\(M\)</span> of the <span class="math inline">\(4M\)</span> messages had <span class="math inline">\(\lambda_w &gt; 4\bar{\lambda}\)</span>. Then</p>
-<p><span id="eq-sol-best-three-quarters"><span class="math display">\[\sum_{w=1}^{4M} \lambda_w &gt; M \cdot 4\bar{\lambda} = 4M\bar{\lambda}, \tag{14}\]</span></span></p>
-<p>but the sum is exactly <span class="math inline">\(4M\bar{\lambda}\)</span>. So no more than <span class="math inline">\(M\)</span> messages have <span class="math inline">\(\lambda_w &gt; 4\bar{\lambda}\)</span>. <!-- hybrid-ok: M is the count that the lemma's proof uses --> The <span class="math inline">\(M\)</span> dropped messages include all of them.</p>
-<p>Keeping more messages weakens the guarantee: the <a href="#/lem-better-half-of-a-code">lemma about the better half of a code</a> has the upper bound <span class="math inline">\(2\bar{\lambda}\)</span>.</p>
+<p>An <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> is <span class="math inline">\(4{\bar{\lambda}}\)</span>. Let <span class="math inline">\(\lambda_{w}\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that the decoder is wrong when message <span class="math inline">\(w\)</span> is sent. Suppose that more than <span class="math inline">\(M\)</span> of the <span class="math inline">\(4M\)</span> messages had <span class="math inline">\(\lambda_{w} &gt; 4{\bar{\lambda}}\)</span>. Then</p>
+<p><span id="eq-sol-best-three-quarters"><span class="math display">\[\sum_{w=1}^{4M} \lambda_{w} &gt; M \cdot 4{\bar{\lambda}}= 4M{\bar{\lambda}}, \tag{14}\]</span></span></p>
+<p>but the sum is exactly <span class="math inline">\(4M{\bar{\lambda}}\)</span>. So no more than <span class="math inline">\(M\)</span> messages have <span class="math inline">\(\lambda_{w} &gt; 4{\bar{\lambda}}\)</span>. <!-- hybrid-ok: M is the count that the lemma's proof uses --> The <span class="math inline">\(M\)</span> dropped messages include all of them.</p>
+<p>Keeping more messages weakens the guarantee: the <a href="#/lem-better-half-of-a-code">lemma about the better half of a code</a> has the upper bound <span class="math inline">\(2{\bar{\lambda}}\)</span>.</p>
 </div>
 </section></section><section><section id="sec-codes-below-capacity" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Codes below capacity</h1>
@@ -1085,6 +1085,41 @@ Shannon, Claude E. 1957. <span>“Certain Results in Coding Theory for Noisy Cha
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
