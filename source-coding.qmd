@@ -116,6 +116,14 @@ when it was built for a different [distribution](https://morrison-lab.github.io/
 
 {{< include ids/_subfiles/_sol-wasted-bits.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-code-for-survivors.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-code-for-survivors.qmd >}}
+
 ## Further reading {.unnumbered}
 
 {{< include ids/_subfiles/_read-source-coding.qmd >}}
