@@ -120,7 +120,7 @@ so that a value of one of them gives a [bound](https://morrison-lab.github.io/mc
 
 {{< include ids/_subfiles/_exm-hellinger-sample-size.qmd >}}
 
-# Exercise {#sec-divergence-inequalities-exercise}
+# Exercises {#sec-divergence-inequalities-exercise}
 
 <!-- No slidebreak here: the heading shares its slide with the exr-chi-squared-n-fold div. -->
 
@@ -129,6 +129,14 @@ so that a value of one of them gives a [bound](https://morrison-lab.github.io/mc
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_sol-chi-squared-n-fold.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exr-flips-too-few.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-flips-too-few.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,0 +1,9 @@
+:::{#exr-learning-rate-for-weight}
+#### A learning rate that favors the better expert
+
+As in @exm-exponential-weights,
+the [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of two [experts](online-learning.qmd#def-expert) add to $1$ and $3$ so far.
+
+Find the [learning rate](#def-exponential-weights) $\learnrate$ that gives the first expert an [exponential weight](#def-exponential-weights) of $0.9$.
+
+:::

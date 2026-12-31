@@ -1,0 +1,24 @@
+:::{#sol-longest-model-codeword}
+
+<!-- no-figure: the solution compares two numbers -->
+
+The [codeword](source-coding.qmd#def-code) can have at most $6$ [bits](entropy.qmd#def-bit).
+Let the codeword of the second model have $\ell$ bits.
+The [two-part description lengths](#def-two-part-description-length) in bits are
+
+$$
+\begin{aligned}
+\text{fair coin}: \quad & 1 + 20 \log_2 2 = 21, \\
+\text{second model}: \quad & \ell + 16 \log_2 \frac{1}{0.8} + 4 \log_2 \frac{1}{0.2} \approx \ell + 14.44.
+\end{aligned}
+$$ {#eq-sol-longest-model-codeword}
+
+The [principle](#def-minimum-description-length) chooses the second model when $\ell + 14.44 < 21$,
+and this [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is the same as $\ell < 6.56$.
+The number of bits is an [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers),
+so it is at most $6$.
+
+The second model describes the flips with about $5.56$ fewer bits than the fair coin does,
+and its own codeword may use up to that many more bits than the codeword of the fair coin.
+
+:::

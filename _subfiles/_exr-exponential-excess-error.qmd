@@ -1,0 +1,9 @@
+:::{#exr-exponential-excess-error}
+#### Bounding the classification error through the exponential loss
+
+Let $\predfn$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that gives a [prediction](#def-real-valued-prediction) for each value of the [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature).
+Its [excess margin risk](#def-margin-risk) under the [exponential loss](#exm-margin-losses) is $0.02$.
+
+At most how large is the [excess error](#def-excess-error) of $\predfn$?
+
+:::

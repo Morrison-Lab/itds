@@ -1,0 +1,36 @@
+:::{#sol-flips-too-few}
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are the notation of pds for two mass functions -->
+<!-- no-figure: the solution is one short calculation, and @fig-testing-hellinger draws the least total error -->
+
+@cor-total-error-exponential rules out $78$ flips and every smaller number.
+Let $p$ be the fair coin and $q$ the other coin.
+The [Kullback--Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) for one flip is
+
+$$
+\ba
+\kldivf{p}{q}
+&= 0.5 \lnf{\frac{0.5}{0.6}} + 0.5 \lnf{\frac{0.5}{0.4}} \\
+&\approx 0.0204 \text{ nats}.
+\ea
+$$ {#eq-sol-flips-too-few-one}
+
+The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) for $\nobs$ flips is [$\nobs$ times as large](testing-two-distributions.qmd#thm-kl-divergence-n-fold).
+So @cor-total-error-exponential gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [total error](testing-two-distributions.qmd#def-total-testing-error) of every [test](testing-two-distributions.qmd#def-two-distribution-test):
+
+$$
+\hyptesterrf{\iidpmf{p}{\nobs}}{\iidpmf{q}{\nobs}}{\hyptest} \ge \tfrac{1}{2} \expf{-0.0204 \nobs}.
+$$ {#eq-sol-flips-too-few-bound}
+
+The right side is more than $0.1$
+as long as
+
+$$
+\nobs < \frac{\lnf{5}}{0.0204} \approx 78.9.
+$$ {#eq-sol-flips-too-few-number}
+
+@exm-hellinger-sample-size rules out more flips,
+because the [Bhattacharyya coefficient](#def-bhattacharyya-coefficient) gives a larger lower bound than the divergence does.
+
+:::
