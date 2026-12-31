@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 10:00:13 (PST)</p>
 </section><section class="slide level2"><p>A radio, a wire, and a measuring instrument all send numbers, and each adds some <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a>. If the numbers could be as large as we like, widely spaced values would get through almost any noise. When their size is restricted, the noise decides how many <a href="./entropy.html#def-bit">bits</a> get through.</p>
 </section><section><section id="sec-gaussian-channel" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Adding noise to a number</h1>
@@ -621,7 +621,7 @@ P' &amp;= 4 P + 3.
 <p>When the voltage is <span class="math inline">\(1\)</span>, the sign is wrong if <span class="math inline">\(1 + Z\)</span> is negative, which has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a></p>
 <p><span id="eq-sol-rounding-the-output"><span class="math display">\[{\mathbb{P}\mathopen{}\left(Z &lt; -1\right)\mathclose{}} = \Phi(-1) \approx 0.159, \tag{14}\]</span></span></p>
 <p>where <span class="math inline">\(\Phi\)</span> is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cdf">cumulative distribution function</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a> variable with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> <span class="math inline">\(0\)</span> and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <span class="math inline">\(1\)</span>. The <a href="#/def-gaussian-channel">noise</a> is as likely to be above <span class="math inline">\(1\)</span> as below <span class="math inline">\(-1\)</span>, so the probability is the same for the voltage <span class="math inline">\(-1\)</span>. The <a href="./channel-capacity.html#def-binary-symmetric-channel">binary symmetric channel</a> has crossover probability <span class="math inline">\(0.159\)</span>, and by the <a href="./channel-capacity.html#thm-bsc-capacity">formula for its capacity</a>,</p>
-<p><span id="eq-sol-rounding-the-output-2"><span class="math display">\[1 - h(0.159) \approx 0.37, \tag{15}\]</span></span></p>
+<p><span id="eq-sol-rounding-the-output-2"><span class="math display">\[1 - {h\mathopen{}\left(0.159\right)\mathclose{}} \approx 0.37, \tag{15}\]</span></span></p>
 <p>where <span class="math inline">\(h\)</span> is the <a href="./channel-capacity.html#def-binary-entropy">binary entropy function</a>.</p>
 <p>The outputs before rounding carry about <span class="math inline">\(0.49\)</span> <a href="./entropy.html#def-bit">bits</a>, by <a href="#/exm-two-voltages-information" class="quarto-xref">Example&nbsp;3</a>, so about a quarter of the <a href="#/def-gaussian-channel-information">information</a> is lost by keeping only the sign.</p>
 </div>

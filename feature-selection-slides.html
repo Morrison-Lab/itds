@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 10:00:13 (PST)</p>
 </section><section class="slide level2"><p>A <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data set</a> often has more <a href="https://morrison-lab.github.io/sds/model-validation.html#def-feature">features</a> than a <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">prediction</a> needs. The <a href="./mutual-information.html#def-mutual-information">mutual information</a> between some features and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> is the drop that they allow in the <a href="./proper-scoring-rules.html#thm-forecast-information">best expected logarithmic score</a>. So it compares sets of features before anyone chooses a model.</p>
 </section><section><section id="sec-what-each-feature-adds" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Adding features one by one</h1>
@@ -607,11 +607,8 @@ Figure&nbsp;2: The average <a href="#/def-plug-in-information">plug-in estimate<
 <p>Which feature does <a href="#/def-forward-selection">forward selection</a> choose first?</p>
 </div>
 </section><section class="slide level2"><div id="sol-lamp-with-a-hint" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
-<!-- check-literal-math-letters: ignore-file -->
-<!-- letters: h is the binary entropy function. No macro names them. -->
-<p>Each switch alone has <span class="math inline">\(0\)</span> <a href="./entropy.html#def-bit">bits</a> about the lamp. The photograph is the lamp’s state sent through a <a href="./channel-capacity.html#def-binary-symmetric-channel">binary symmetric channel</a>:</p>
-<p><span id="eq-sol-lamp-with-a-hint"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X_3 ; Y\right)\mathclose{}} = 1 - h(0.1) \approx 0.531. \tag{11}\]</span></span></p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>Each switch alone has <span class="math inline">\(0\)</span> <a href="./entropy.html#def-bit">bits</a> about the lamp. The photograph is the lamp’s state sent through a <a href="./channel-capacity.html#def-binary-symmetric-channel">binary symmetric channel</a>:</p>
+<p><span id="eq-sol-lamp-with-a-hint"><span class="math display">\[{\mathbb{I}\mathopen{}\left(X_3 ; Y\right)\mathclose{}} = 1 - {h\mathopen{}\left(0.1\right)\mathclose{}} \approx 0.531. \tag{11}\]</span></span></p>
 <p>Here <span class="math inline">\(h\)</span> is the <a href="./channel-capacity.html#def-binary-entropy">binary entropy function</a>. So <a href="#/def-forward-selection">forward selection</a> chooses the photograph first. The best <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair">pair</a> is the two switches, with <span class="math inline">\(1\)</span> bit, and the photograph is not in it.</p>
 </div>
 </section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>

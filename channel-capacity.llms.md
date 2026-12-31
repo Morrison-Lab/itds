@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:37:57 (PST)
+Last modified: 2026-12-31 10:00:16 (PST)
 
 A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the [mutual information](mutual-information.llms.md#sec-mutual-information) between what goes in and what comes out.
 
@@ -237,11 +237,11 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
-> **Definition 5 (Binary entropy function)** The **binary entropy function** is
+> **Definition 5 (Binary entropy function)** With [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to base 2, the **binary entropy function** $h$ is, for $\pi\in (0, 1)$,
 >
-> $$h(\epsilon) \stackrel{\text{def}}{=}-\epsilon \log_2 \epsilon - (1 - \epsilon) \log_2 (1 - \epsilon) \tag{9}$$
+> $${h\mathopen{}\left(\pi\right)\mathclose{}} \stackrel{\text{def}}{=}-\pi\log_2 \pi- (1 - \pi) \log_2 (1 - \pi). \tag{9}$$
 >
-> for $0 < \epsilon < 1$, with $h(0) = h(1) \stackrel{\text{def}}{=}0$.
+> Its value is defined to be $0$ at $\pi= 0$ and at $\pi= 1$.
 
 > **NOTE:**
 >
@@ -260,13 +260,13 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 
 > **NOTE:**
 >
-> *Remark 3* (Binary entropy is the entropy of a coin). $h(\epsilon)$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), in [bits](entropy.llms.md#def-bit), of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that takes one of two values, one of them with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$. It is $0$ when the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is certain and largest, $1$ [bit](entropy.llms.md#def-bit), at $\epsilon = 1/2$.
+> *Remark 3* (Binary entropy is the entropy of a coin). ${h\mathopen{}\left(\pi\right)\mathclose{}}$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), in [bits](entropy.llms.md#def-bit), of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that takes one of two values, one of them with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$. It is $0$ when the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is certain and largest, $1$ [bit](entropy.llms.md#def-bit), at $\pi= 1/2$.
 
 > **NOTE:**
 >
 > **Theorem 1 (Capacity of the binary symmetric channel)** The [binary symmetric channel](#def-binary-symmetric-channel) with crossover [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\epsilon$ has [capacity](channel-capacity.llms.md#def-channel-capacity)
 >
-> $$C = 1 - h(\epsilon) \text{ bits per channel use}, \tag{11}$$
+> $$C = 1 - {h\mathopen{}\left(\epsilon\right)\mathclose{}} \text{ bits per channel use}, \tag{11}$$
 >
 > where $h$ is the [binary entropy function](#def-binary-entropy). A uniform [input](#def-channel) achieves it.
 
@@ -276,14 +276,14 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}. \tag{12}$$
 >
-> Given $X = x$, the output equals $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \epsilon$ and differs from it with probability $\epsilon$, so the [entropy of](entropy.llms.md#def-entropy-given-value) $Y$ given $X = x$ is $h(\epsilon)$ for both values of $x$. Averaging over $x$, the [conditional entropy](entropy.llms.md#def-conditional-entropy) is ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = h(\epsilon)$, whatever $X$ is.
+> Given $X = x$, the output equals $x$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \epsilon$ and differs from it with probability $\epsilon$, so the [entropy of](entropy.llms.md#def-entropy-given-value) $Y$ given $X = x$ is ${h\mathopen{}\left(\epsilon\right)\mathclose{}}$ for both values of $x$. Averaging over $x$, the [conditional entropy](entropy.llms.md#def-conditional-entropy) is ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}} = {h\mathopen{}\left(\epsilon\right)\mathclose{}}$, whatever $X$ is.
 >
 > $Y$ takes two values, so ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} \le \log_2 2 = 1$ [bit](entropy.llms.md#def-bit) ([Cover and Thomas 2006, sec. 2.6](#ref-cover2006elements)). Therefore
 >
 > $$\begin{aligned}
 > {\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}}
-> &= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - h(\epsilon) \\
-> &\le 1 - h(\epsilon).
+> &= {\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} - {h\mathopen{}\left(\epsilon\right)\mathclose{}} \\
+> &\le 1 - {h\mathopen{}\left(\epsilon\right)\mathclose{}}.
 > \end{aligned}
 > \tag{13}$$
 >
@@ -297,17 +297,17 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 > \end{aligned}
 > \tag{14}$$
 >
-> so ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = 1$ bit and ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = 1 - h(\epsilon)$. This value is attained, so it is the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) $C$.
+> so ${\mathbb{H}\mathopen{}\left(Y\right)\mathclose{}} = 1$ bit and ${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = 1 - {h\mathopen{}\left(\epsilon\right)\mathclose{}}$. This value is attained, so it is the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) $C$.
 
 > **NOTE:**
 >
 > **Example 6 (A channel that flips one bit in ten)** For a [binary symmetric channel](#def-binary-symmetric-channel) with $\epsilon= 0.1$,
 >
 > $$\begin{aligned}
-> h(0.1)
-> &= -0.1 \log_2 0.1 - 0.9 \log_2 0.9 \\
-> &\approx 0.332 + 0.137 \\
-> &\approx 0.469 \text{ bits},
+> {h\mathopen{}\left(0.1\right)\mathclose{}}
+> &= -0.1 \log_2 0.1 - 0.9 \log_2 0.9 && \text{(definition of } h\text{)} \\
+> &\approx 0.332 + 0.137 && \text{(evaluate)} \\
+> &\approx 0.469 \text{ bits}, && \text{(add)}
 > \end{aligned}
 > \tag{15}$$
 >
@@ -497,9 +497,9 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > Dividing each [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of the counts in [Exercise 5](#exr-antigen-test-capacity) by its sum gives the [channel](#def-channel). A positive laboratory result gives a positive rapid result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $a = 32 / 40$. A negative laboratory result gives one with probability $b = 2 / 187$. Let $\pi$ be the probability that the laboratory result is positive. Then the rapid result is positive with probability $r = \pi a + (1 - \pi) b$.
 >
-> Let $h$ be the [binary entropy function](#def-binary-entropy). The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$ is $h(r)$. The [conditional entropy](entropy.llms.md#def-conditional-entropy) ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}$ is $\pi h(a) + (1 - \pi) h(b)$. [The mutual information is their difference](mutual-information.llms.md#thm-mutual-information-reduction):
+> Let $h$ be the [binary entropy function](#def-binary-entropy). The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $Y$ is ${h\mathopen{}\left(r\right)\mathclose{}}$. The [conditional entropy](entropy.llms.md#def-conditional-entropy) ${\mathbb{H}\mathopen{}\left(Y \mid X\right)\mathclose{}}$ is $\pi{h\mathopen{}\left(a\right)\mathclose{}} + (1 - \pi) {h\mathopen{}\left(b\right)\mathclose{}}$. [The mutual information is their difference](mutual-information.llms.md#thm-mutual-information-reduction):
 >
-> $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = h(r) - \pi h(a) - (1 - \pi) h(b).
+> $${\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} = {h\mathopen{}\left(r\right)\mathclose{}} - \pi{h\mathopen{}\left(a\right)\mathclose{}} - (1 - \pi) {h\mathopen{}\left(b\right)\mathclose{}}.
 > \tag{30}$$
 >
 > The function [`optimize()`](https://rdrr.io/r/stats/optimize.html) finds the $\pi$ that makes this largest:
@@ -649,11 +649,11 @@ A channel carries symbols from a sender to a receiver, and some of them are corr
 >
 > *Solution 6*.
 >
-> Part 1 of [Theorem 2](#thm-channel-coding) needs the [rate](#def-code-rate) to be below the [capacity](#def-channel-capacity) $C$. [The capacity of this channel is](#thm-bsc-capacity) $1 - h(\epsilon)$, where $h$ is the [binary entropy function](#def-binary-entropy). So the condition is
+> Part 1 of [Theorem 2](#thm-channel-coding) needs the [rate](#def-code-rate) to be below the [capacity](#def-channel-capacity) $C$. [The capacity of this channel is](#thm-bsc-capacity) $1 - {h\mathopen{}\left(\epsilon\right)\mathclose{}}$, where $h$ is the [binary entropy function](#def-binary-entropy). So the condition is
 >
-> $$\frac{1}{2} < 1 - h(\epsilon),
+> $$\frac{1}{2} < 1 - {h\mathopen{}\left(\epsilon\right)\mathclose{}},
 > \quad\text{that is,}\quad
-> h(\epsilon) < \frac{1}{2}.
+> {h\mathopen{}\left(\epsilon\right)\mathclose{}} < \frac{1}{2}.
 > \tag{36}$$
 >
 > The function $h$ rises from $0$ at $\epsilon= 0$ to $1$ at $\epsilon= 1/2$. The function [`uniroot()`](https://rdrr.io/r/stats/uniroot.html) finds where it crosses $1/2$ on the way up:

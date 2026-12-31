@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 10:00:13 (PST)</p>
 </section><section class="slide level2"><p>A <a href="./huffman-codes.html#def-huffman-code">Huffman code</a> gives each value a whole number of <a href="./entropy.html#def-bit">bits</a>, so its <a href="./source-coding.html#def-expected-length">expected length</a> can exceed the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.</p>
 </section><section id="sec-arithmetic-coding" class="slide level2 scrollable" data-number="1"><h2>
 <span class="header-section-number">1</span> Arithmetic coding</h2>
@@ -432,7 +432,7 @@ Figure&nbsp;1: The rounds of the <a href="#/def-arithmetic-code">arithmetic code
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="stream-codes_files/figure-revealjs/arithmetic-code-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The rounds of the arithmetic code for the message a, c, b, a, with the slice of the value sent filled in."><img data-src="stream-codes_files/figure-revealjs/arithmetic-code-figure-1.svg" alt="Four rows, one for each value of the message a, c, b, a. Each row is a bar split into slices for a, b and c, with widths 0.5, 0.3 and 0.2 of the bar, and the slice of the value sent is filled. Numbers at the two ends of each row give the interval that the row covers, which starts as 0 to 1 and shrinks in each round." width="672"></a></p>
+<figure><p><a href="stream-codes_files/figure-html/arithmetic-code-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The rounds of the arithmetic code for the message a, c, b, a, with the slice of the value sent filled in."><img data-src="stream-codes_files/figure-html/arithmetic-code-figure-1.svg" alt="Four rows, one for each value of the message a, c, b, a. Each row is a bar split into slices for a, b and c, with widths 0.5, 0.3 and 0.2 of the bar, and the slice of the value sent is filled. Numbers at the two ends of each row give the interval that the row covers, which starts as 0 to 1 and shrinks in each round." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -702,7 +702,7 @@ Figure&nbsp;2: The length of the <a href="#/def-lempel-ziv-code">Lempel–Ziv co
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="stream-codes_files/figure-revealjs/lempel-ziv-optimality-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The length of the Lempel–Ziv code per flip, for messages from one run of flips."><img data-src="stream-codes_files/figure-revealjs/lempel-ziv-optimality-1.svg" alt="Bits per flip against the number of flips, from 10 to 100,000 on a logarithmic scale. A solid jagged curve starts at 1.2, peaks near 1.5, crosses a dotted line at 1 before 100 flips, and then falls slowly overall. At 100,000 flips it is still above a dashed line that marks the entropy, 0.469." width="672"></a></p>
+<figure><p><a href="stream-codes_files/figure-html/lempel-ziv-optimality-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The length of the Lempel–Ziv code per flip, for messages from one run of flips."><img data-src="stream-codes_files/figure-html/lempel-ziv-optimality-1.svg" alt="Bits per flip against the number of flips, from 10 to 100,000 on a logarithmic scale. A solid jagged curve starts at 1.2, peaks near 1.5, crosses a dotted line at 1 before 100 flips, and then falls slowly overall. At 100,000 flips it is still above a dashed line that marks the entropy, 0.469." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1182,41 +1182,6 @@ MacKay, David J. C. 2003. <em>Information Theory, Inference, and Learning Algori
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

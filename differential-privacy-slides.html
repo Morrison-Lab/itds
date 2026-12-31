@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 10:00:13 (PST)</p>
 </section><section class="slide level2"><p>A published number can reveal something about one person in the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a>. <a href="#/def-differential-privacy">Differential privacy</a> requires that the published output has nearly the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> when one person’s reply changes. So an output that depends on the sample must be partly <a href="https://morrison-lab.github.io/pds/notation.html#def-random">random</a>. For the two <a href="#/def-mechanism">mechanisms</a> on this page, more privacy gives a less accurate result. Privacy also gives an <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> on the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between the outputs for two similar samples, and on the <a href="./mutual-information.html#def-mutual-information">information</a> that the output contains about the sample. So a <a href="./testing-two-distributions.html#def-two-distribution-test">test</a> that uses private replies needs more <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so divergences are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-privacy-definition" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Defining privacy</h1>
@@ -577,7 +577,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/variance-covariance.h
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="differential-privacy_files/figure-revealjs/privacy-noise-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Standard deviation that each mechanism adds to the proportion of smokers among 236 students. The dotted line is the standard deviation of the proportion among 236 independent draws from a population where 20\% smoke."><img data-src="differential-privacy_files/figure-revealjs/privacy-noise-1.svg" width="672"></a></p>
+<figure><p><a href="differential-privacy_files/figure-html/privacy-noise-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Standard deviation that each mechanism adds to the proportion of smokers among 236 students. The dotted line is the standard deviation of the proportion among 236 independent draws from a population where 20\% smoke."><img data-src="differential-privacy_files/figure-html/privacy-noise-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -686,7 +686,7 @@ Figure&nbsp;2: Least <a href="./testing-two-distributions.html#def-total-testing
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="differential-privacy_files/figure-revealjs/private-testing-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Least total error of a test that learns about one student, over every differentially private mechanism with the given parameter. The dot marks the privacy parameter {\ln\mathopen{}\left(3\right)\mathclose{}}."><img data-src="differential-privacy_files/figure-revealjs/private-testing-1.svg" width="672"></a></p>
+<figure><p><a href="differential-privacy_files/figure-html/private-testing-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Least total error of a test that learns about one student, over every differentially private mechanism with the given parameter. The dot marks the privacy parameter {\ln\mathopen{}\left(3\right)\mathclose{}}."><img data-src="differential-privacy_files/figure-html/private-testing-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -773,7 +773,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="differential-privacy_files/figure-revealjs/private-divergence-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Sum of the two divergences between the reports of a smoker and a nonsmoker in randomized response, and the upper bound in Theorem&nbsp;7."><img data-src="differential-privacy_files/figure-revealjs/private-divergence-1.svg" width="672"></a></p>
+<figure><p><a href="differential-privacy_files/figure-html/private-divergence-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Sum of the two divergences between the reports of a smoker and a nonsmoker in randomized response, and the upper bound in Theorem&nbsp;7."><img data-src="differential-privacy_files/figure-html/private-divergence-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -969,7 +969,7 @@ Figure&nbsp;4: Number of people for a <a href="./testing-two-distributions.html#
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="differential-privacy_files/figure-revealjs/local-privacy-sample-size-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Number of people for a test with total error 0.5 between populations where 20\% and 25\% of the people smoke. The numbers for randomized response and for true replies use a normal approximation. The lower bound is the one in Equation&nbsp;36. It continues below the plot."><img data-src="differential-privacy_files/figure-revealjs/local-privacy-sample-size-1.svg" width="672"></a></p>
+<figure><p><a href="differential-privacy_files/figure-html/local-privacy-sample-size-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Number of people for a test with total error 0.5 between populations where 20\% and 25\% of the people smoke. The numbers for randomized response and for true replies use a normal approximation. The lower bound is the one in Equation&nbsp;36. It continues below the plot."><img data-src="differential-privacy_files/figure-html/local-privacy-sample-size-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1503,41 +1503,6 @@ Wikipedia contributors. 2026b. <em>Randomized Response — <span>Wikipedia</span
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

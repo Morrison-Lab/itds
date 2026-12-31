@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 10:00:13 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior">posterior</a> of an unobserved quantity is often too hard to compute. Variational inference replaces it with a simpler stand-in that is close to it, where closeness is measured by the <a href="./kl-divergence.html">KL divergence</a>.</p>
 </section><section id="sec-evidence-lower-bound" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The evidence lower bound</h2>
@@ -490,7 +490,7 @@ Figure&nbsp;1: A two-peaked <a href="https://morrison-lab.github.io/sds/bayesian
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="variational-inference_files/figure-revealjs/two-peaked-posterior-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: A two-peaked posterior and the bell curve that is closest to it in each direction."><img data-src="variational-inference_files/figure-revealjs/two-peaked-posterior-1.svg" alt="Three curves over values from -6 to 6. The gray posterior has two equal peaks, at -2 and 2, and is nearly 0 between them. A solid blue curve lies almost exactly over the left peak and is twice as tall. A dashed orange curve is low and wide, has its center at 0, and is highest where the posterior is nearly 0." width="672"></a></p>
+<figure><p><a href="variational-inference_files/figure-html/two-peaked-posterior-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: A two-peaked posterior and the bell curve that is closest to it in each direction."><img data-src="variational-inference_files/figure-html/two-peaked-posterior-1.svg" alt="Three curves over values from -6 to 6. The gray posterior has two equal peaks, at -2 and 2, and is nearly 0 between them. A solid blue curve lies almost exactly over the left peak and is twice as tall. A dashed orange curve is low and wide, has its center at 0, and is highest where the posterior is nearly 0." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -626,7 +626,7 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/probability-basic
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="variational-inference_files/figure-revealjs/mean-field-update-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The probability q_1(1) after each round of updates, from five starting values."><img data-src="variational-inference_files/figure-revealjs/mean-field-update-1.svg" alt="Five lines showing the stand-in's probability that part 1 is 1, against the number of rounds from 0 to 20. The lines that start at 0.55 and 0.95 both approach 0.75. The lines that start at 0.45 and 0.05 both approach 0.25. The line that starts at 0.5 stays at 0.5." width="672"></a></p>
+<figure><p><a href="variational-inference_files/figure-html/mean-field-update-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The probability q_1(1) after each round of updates, from five starting values."><img data-src="variational-inference_files/figure-html/mean-field-update-1.svg" alt="Five lines showing the stand-in's probability that part 1 is 1, against the number of rounds from 0 to 20. The lines that start at 0.55 and 0.95 both approach 0.75. The lines that start at 0.45 and 0.05 both approach 0.25. The line that starts at 0.5 stays at 0.5." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1136,41 +1136,6 @@ MacKay, David J. C. 2003. <em>Information Theory, Inference, and Learning Algori
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

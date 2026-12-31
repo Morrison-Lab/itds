@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:37:57 (PST)
+Last modified: 2026-12-31 10:00:16 (PST)
 
 A [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) often has more [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature) than a [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) needs. The [mutual information](mutual-information.llms.md#def-mutual-information) between some features and the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) is the drop that they allow in the [best expected logarithmic score](proper-scoring-rules.llms.md#thm-forecast-information). So it compares sets of features before anyone chooses a model.
 
@@ -301,11 +301,9 @@ A [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-s
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 2*. Each switch alone has $0$ [bits](entropy.llms.md#def-bit) about the lamp. The photograph is the lamp’s state sent through a [binary symmetric channel](channel-capacity.llms.md#def-binary-symmetric-channel):
 >
-> Each switch alone has $0$ [bits](entropy.llms.md#def-bit) about the lamp. The photograph is the lamp’s state sent through a [binary symmetric channel](channel-capacity.llms.md#def-binary-symmetric-channel):
->
-> $${\mathbb{I}\mathopen{}\left(X_3 ; Y\right)\mathclose{}} = 1 - h(0.1) \approx 0.531. \tag{11}$$
+> $${\mathbb{I}\mathopen{}\left(X_3 ; Y\right)\mathclose{}} = 1 - {h\mathopen{}\left(0.1\right)\mathclose{}} \approx 0.531. \tag{11}$$
 >
 > Here $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). So [forward selection](#def-forward-selection) chooses the photograph first. The best [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) is the two switches, with $1$ bit, and the photograph is not in it.
 

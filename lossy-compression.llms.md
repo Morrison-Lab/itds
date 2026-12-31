@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:37:57 (PST)
+Last modified: 2026-12-31 10:00:16 (PST)
 
 Photos, songs, and videos are stored as copies that are close to the original, not equal to it. A copy without mistakes needs at least the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), as the [source coding theorem](source-coding.llms.md#thm-source-coding) shows. Rough copies need fewer [bits](entropy.llms.md#def-bit), and [mutual information](mutual-information.llms.md#def-mutual-information) says how many.
 
@@ -74,7 +74,7 @@ Photos, songs, and videos are stored as copies that are close to the original, n
 >
 > Let $X$ be a [Bernoulli](https://morrison-lab.github.io/pds/distributions.html#def-bernoulli) variable that is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p \le 1/2$, and let the copy also be $0$ or $1$, with the [Hamming distortion](#def-hamming-distortion). For an allowed distortion $D$ from $0$ to $p$, the [rate-distortion function](#def-rate-distortion-function) is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ minus the entropy of a digit that is $1$ with probability $D$, in [bits](entropy.llms.md#def-bit):
 >
-> $$R(D) = h(p) - h(D). \tag{6}$$
+> $$R(D) = {h\mathopen{}\left(p\right)\mathclose{}} - {h\mathopen{}\left(D\right)\mathclose{}}. \tag{6}$$
 >
 > For $D \ge p$ it is $0$. Here $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy).
 
@@ -87,10 +87,10 @@ Photos, songs, and videos are stored as copies that are close to the original, n
 > $$\begin{aligned}
 > {\mathbb{I}\mathopen{}\left(X ; \hat{X}\right)\mathclose{}}
 > &= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(X \mid\hat{X}\right)\mathclose{}} && \text{(information as a reduction in entropy)} \\
-> &= h(p) - {\mathbb{H}\mathopen{}\left(E \mid\hat{X}\right)\mathclose{}} && \text{(the same uncertainty)} \\
-> &\ge h(p) - {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} && \text{(conditioning reduces entropy)} \\
-> &= h(p) - h(q) && \text{(probability of a mistake)} \\
-> &\ge h(p) - h(D). && \text{(} h \text{ grows up to } 1/2 \text{)}
+> &= {h\mathopen{}\left(p\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(E \mid\hat{X}\right)\mathclose{}} && \text{(the same uncertainty)} \\
+> &\ge {h\mathopen{}\left(p\right)\mathclose{}} - {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} && \text{(conditioning reduces entropy)} \\
+> &= {h\mathopen{}\left(p\right)\mathclose{}} - {h\mathopen{}\left(q\right)\mathclose{}} && \text{(probability of a mistake)} \\
+> &\ge {h\mathopen{}\left(p\right)\mathclose{}} - {h\mathopen{}\left(D\right)\mathclose{}}. && \text{(} h\text{ grows up to } 1/2 \text{)}
 > \end{aligned}
 > \tag{7}$$
 >
@@ -102,7 +102,12 @@ Photos, songs, and videos are stored as copies that are close to the original, n
 >
 > This $r$ is a probability, because $D < p$ and $p \le 1/2$. The mistakes are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the copy, so knowing the copy leaves their entropy unchanged:
 >
-> $${\mathbb{H}\mathopen{}\left(E \mid\hat{X}\right)\mathclose{}} = {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} = h(D). \tag{9}$$
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(E \mid\hat{X}\right)\mathclose{}}
+> &= {\mathbb{H}\mathopen{}\left(E\right)\mathclose{}} && \text{(independence)} \\
+> &= {h\mathopen{}\left(D\right)\mathclose{}}. && \text{(probability of a mistake)}
+> \end{aligned}
+> \tag{9}$$
 >
 > So every step of [Equation 7](#eq-binary-rate-distortion-lower) is an equality.
 
@@ -112,7 +117,7 @@ Photos, songs, and videos are stored as copies that are close to the original, n
 >
 > The rule of [Example 2](#exm-hamming-distortion) stores $1/3$ of a [bit](entropy.llms.md#def-bit) per digit, and gets a quarter of the digits wrong. For [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) digits, [Theorem 1](#thm-binary-rate-distortion) gives
 >
-> $$R(0.25) = 1 - h(0.25) \approx 0.189 \tag{10}$$
+> $$R(0.25) = 1 - {h\mathopen{}\left(0.25\right)\mathclose{}} \approx 0.189 \tag{10}$$
 >
 > bits per digit. [Figure 1](#fig-binary-rate-distortion) shows the whole curve.
 >
@@ -285,7 +290,7 @@ Photos, songs, and videos are stored as copies that are close to the original, n
 >
 > A file holds a million [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) binary digits, and a copy may get $11\%$ of them wrong on average. By [Theorem 2](#thm-lossy-code-size) and [Theorem 1](#thm-binary-rate-distortion), every [lossy code](#def-lossy-code) for the job needs at least
 >
-> $$10^6 \, \mathopen{}\left(1 - h(0.11)\right)\mathclose{} \approx 500{,}084 \tag{21}$$
+> $$10^6 \, \mathopen{}\left(1 - {h\mathopen{}\left(0.11\right)\mathclose{}}\right)\mathclose{} \approx 500{,}084 \tag{21}$$
 >
 > [bits](entropy.llms.md#def-bit), where $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). So a copy that gets $11\%$ of the digits wrong can save at most half of the file.
 
@@ -413,13 +418,13 @@ Photos, songs, and videos are stored as copies that are close to the original, n
 >
 > $$\begin{aligned}
 > R(0.05)
-> &= h(0.2) - h(0.05) \\
-> &\approx 0.7219 - 0.2864 \\
-> &= 0.4355
+> &= {h\mathopen{}\left(0.2\right)\mathclose{}} - {h\mathopen{}\left(0.05\right)\mathclose{}} && \text{(the formula of the theorem)} \\
+> &\approx 0.7219 - 0.2864 && \text{(evaluate)} \\
+> &= 0.4355 && \text{(subtract)}
 > \end{aligned}
 > \tag{32}$$
 >
-> [bits](entropy.llms.md#def-bit) per digit. [Theorem 2](#thm-lossy-code-size) says that no [lossy code](#def-lossy-code) needs less, and [Theorem 3](#thm-rate-distortion) that long ones come as close as we like. A copy without mistakes would need $h(0.2) \approx 0.722$ bits per digit.
+> [bits](entropy.llms.md#def-bit) per digit. [Theorem 2](#thm-lossy-code-size) says that no [lossy code](#def-lossy-code) needs less, and [Theorem 3](#thm-rate-distortion) that long ones come as close as we like. A copy without mistakes would need ${h\mathopen{}\left(0.2\right)\mathclose{}} \approx 0.722$ bits per digit.
 
 > **NOTE:**
 >

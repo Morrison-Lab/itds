@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:37:57 (PST)
+Last modified: 2026-12-31 10:00:16 (PST)
 
 A radio, a wire, and a measuring instrument all send numbers, and each adds some [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise). If the numbers could be as large as we like, widely spaced values would get through almost any noise. When their size is restricted, the noise decides how many [bits](entropy.llms.md#def-bit) get through.
 
@@ -322,7 +322,7 @@ A radio, a wire, and a measuring instrument all send numbers, and each adds some
 >
 > where $\Phi$ is the [cumulative distribution function](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) variable with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$. The [noise](#def-gaussian-channel) is as likely to be above $1$ as below $-1$, so the probability is the same for the voltage $-1$. The [binary symmetric channel](channel-capacity.llms.md#def-binary-symmetric-channel) has crossover probability $0.159$, and by the [formula for its capacity](channel-capacity.llms.md#thm-bsc-capacity),
 >
-> $$1 - h(0.159) \approx 0.37, \tag{15}$$
+> $$1 - {h\mathopen{}\left(0.159\right)\mathclose{}} \approx 0.37, \tag{15}$$
 >
 > where $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy).
 >

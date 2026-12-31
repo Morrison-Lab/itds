@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:37:57 (PST)
+Last modified: 2026-12-31 10:00:16 (PST)
 
 Suppose that one of many possibilities is true, such as which one of $1024$ treatments works, and that we [guess](#def-guess) which one from some [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If the observations carry little [information](mutual-information.llms.md#def-mutual-information) about it, the guess is often wrong, whatever method we use. Fano’s [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on how often. [Testing between two distributions](testing-two-distributions.llms.md) covers the case of two possibilities.
 
@@ -39,14 +39,14 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > **Lemma 1 (The entropy is small if one value is nearly certain)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes one of $m \ge 2$ values, and let $a$ be one of those values. Let $\delta$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mathbb{P}\mathopen{}\left(X \ne a\right)\mathclose{}}$ of the other values together. With $h$ the [binary entropy function](channel-capacity.llms.md#def-binary-entropy), the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of $X$ in [bits](entropy.llms.md#def-bit) satisfies
 >
-> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le h(\delta) + \delta\log_2 (m - 1).
+> $${\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} \le {h\mathopen{}\left(\delta\right)\mathclose{}} + \delta\log_2 (m - 1).
 > \tag{2}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $Z = {\mathbb{1}\mathopen{}\left(X \ne a\right)\mathclose{}}$, which is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\delta$ and $0$ otherwise. Its [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is
 >
-> $${\mathbb{H}\mathopen{}\left(Z\right)\mathclose{}} = h(\delta).
+> $${\mathbb{H}\mathopen{}\left(Z\right)\mathclose{}} = {h\mathopen{}\left(\delta\right)\mathclose{}}.
 > \tag{3}$$
 >
 > The value of $X$ determines $Z$, so nothing about $Z$ is uncertain once $X$ is known:
@@ -61,7 +61,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(Z \mid X\right)\mathclose{}} && \text{(} {\mathbb{H}\mathopen{}\left(Z \mid X\right)\mathclose{}} = 0 \text{)} \\
 > &= {\mathbb{H}\mathopen{}\left(X, Z\right)\mathclose{}} && \text{(chain rule)} \\
 > &= {\mathbb{H}\mathopen{}\left(Z\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X \mid Z\right)\mathclose{}} && \text{(chain rule, other order)} \\
-> &= h(\delta) + {\mathbb{H}\mathopen{}\left(X \mid Z\right)\mathclose{}}. && \text{(entropy of } Z \text{)}
+> &= {h\mathopen{}\left(\delta\right)\mathclose{}} + {\mathbb{H}\mathopen{}\left(X \mid Z\right)\mathclose{}}. && \text{(entropy of } Z \text{)}
 > \end{aligned}
 > \tag{5}$$
 >
@@ -84,11 +84,11 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > Someone takes the bus to work with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$. Otherwise they walk, cycle, drive, or take the train. With the bus, there are five ways to travel, and the four rarer ones have probability $\delta= 0.1$ together.
 >
 > - If the other four ways each have probability $0.025$, the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) is $0.669$ [bits](entropy.llms.md#def-bit).
-> - If the only other way ever used is the train, the entropy is $h(0.1) \approx 0.469$ bits.
+> - If the only other way ever used is the train, the entropy is ${h\mathopen{}\left(0.1\right)\mathclose{}} \approx 0.469$ bits.
 >
 > The [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in [Lemma 1](#lem-entropy-one-value) is
 >
-> $$h(0.1) + 0.1 \log_2 4 \approx 0.669 \text{ bits}, \tag{8}$$
+> $${h\mathopen{}\left(0.1\right)\mathclose{}} + 0.1 \log_2 4 \approx 0.669 \text{ bits}, \tag{8}$$
 >
 > where $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). The first case reaches the bound, because its rare ways are equally likely.
 
@@ -96,7 +96,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > **Theorem 1 (Fano’s inequality: The uncertainty left by a guess is small if the guess is rarely wrong)** Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) that takes one of $m \ge 2$ values, let $\hat{X}$ be a [guess](#def-guess) of $X$, and let $\delta$ be its [error probability](#def-guess-error). With $h$ the [binary entropy function](channel-capacity.llms.md#def-binary-entropy), the [conditional entropy](entropy.llms.md#def-conditional-entropy) of $X$ given the guess, in [bits](entropy.llms.md#def-bit), satisfies
 >
-> $${\mathbb{H}\mathopen{}\left(X \mid\hat{X}\right)\mathclose{}} \le h(\delta) + \delta\log_2 (m - 1).
+> $${\mathbb{H}\mathopen{}\left(X \mid\hat{X}\right)\mathclose{}} \le {h\mathopen{}\left(\delta\right)\mathclose{}} + \delta\log_2 (m - 1).
 > \tag{9}$$
 
 > **NOTE:**
@@ -106,16 +106,16 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > $$\sum_a {\mathbb{P}\mathopen{}\left(\hat{X} = a\right)\mathclose{}} \, \delta_a = \delta.
 > \tag{10}$$
 >
-> Given $\hat{X} = a$, the variable $Z$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\delta_a$, so its [entropy given that value](entropy.llms.md#def-entropy-given-value) is $h(\delta_a)$. Then
+> Given $\hat{X} = a$, the variable $Z$ is $1$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\delta_a$, so its [entropy given that value](entropy.llms.md#def-entropy-given-value) is ${h\mathopen{}\left(\delta_a\right)\mathclose{}}$. Then
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X \mid\hat{X}\right)\mathclose{}}
 > &= \sum_a {\mathbb{P}\mathopen{}\left(\hat{X} = a\right)\mathclose{}} \, {\mathbb{H}\mathopen{}\left(X \mid\hat{X} = a\right)\mathclose{}} && \text{(average over the guesses)} \\
-> &\le \sum_a {\mathbb{P}\mathopen{}\left(\hat{X} = a\right)\mathclose{}} \mathopen{}\left[h(\delta_a) + \delta_a \log_2 (m - 1)\right]\mathclose{} && \text{(one likely value)} \\
-> &= \sum_a {\mathbb{P}\mathopen{}\left(\hat{X} = a\right)\mathclose{}} \, h(\delta_a) + \delta\log_2 (m - 1) && \text{(average of the } \delta_a \text{)} \\
+> &\le \sum_a {\mathbb{P}\mathopen{}\left(\hat{X} = a\right)\mathclose{}} \mathopen{}\left[{h\mathopen{}\left(\delta_a\right)\mathclose{}} + \delta_a \log_2 (m - 1)\right]\mathclose{} && \text{(one likely value)} \\
+> &= \sum_a {\mathbb{P}\mathopen{}\left(\hat{X} = a\right)\mathclose{}} \, {h\mathopen{}\left(\delta_a\right)\mathclose{}} + \delta\log_2 (m - 1) && \text{(average of the } \delta_a \text{)} \\
 > &= {\mathbb{H}\mathopen{}\left(Z \mid\hat{X}\right)\mathclose{}} + \delta\log_2 (m - 1) && \text{(average over the guesses)} \\
 > &\le {\mathbb{H}\mathopen{}\left(Z\right)\mathclose{}} + \delta\log_2 (m - 1) && \text{(conditioning reduces entropy)} \\
-> &= h(\delta) + \delta\log_2 (m - 1). && \text{(} Z \text{ is } 1 \text{ with probability } \delta\text{)}
+> &= {h\mathopen{}\left(\delta\right)\mathclose{}} + \delta\log_2 (m - 1). && \text{(} Z \text{ is } 1 \text{ with probability } \delta\text{)}
 > \end{aligned}
 > \tag{11}$$
 >
@@ -165,10 +165,10 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > $$\begin{aligned}
 > {\mathbb{H}\mathopen{}\left(X \mid\hat{X}\right)\mathclose{}}
-> &= -0.6 \log_2 0.6 - 7 \cdot \tfrac{0.4}{7} \log_2 \tfrac{0.4}{7} \\
-> &= -0.6 \log_2 0.6 - 0.4 \log_2 0.4 + 0.4 \log_2 7 \\
-> &= h(0.4) + 0.4 \log_2 7 \\
-> &\approx 2.09 \text{ bits}.
+> &= -0.6 \log_2 0.6 - 7 \cdot \tfrac{0.4}{7} \log_2 \tfrac{0.4}{7} && \text{(entropy)} \\
+> &= -0.6 \log_2 0.6 - 0.4 \log_2 0.4 + 0.4 \log_2 7 && \text{(log of a ratio)} \\
+> &= {h\mathopen{}\left(0.4\right)\mathclose{}} + 0.4 \log_2 7 && \text{(definition of } h\text{)} \\
+> &\approx 2.09 \text{ bits}. && \text{(evaluate)}
 > \end{aligned}
 > \tag{12}$$
 
@@ -190,12 +190,12 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > &\le \log_2 m - {\mathbb{I}\mathopen{}\left(X ; \hat{X}\right)\mathclose{}} && \text{(data processing inequality)} \\
 > &= {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} - {\mathbb{I}\mathopen{}\left(X ; \hat{X}\right)\mathclose{}} && \text{(} X \text{ is uniform)} \\
 > &= {\mathbb{H}\mathopen{}\left(X \mid\hat{X}\right)\mathclose{}} && \text{(information as a reduction in entropy)} \\
-> &\le h(\delta) + \delta\log_2 (m - 1) && \text{(Fano's inequality)} \\
-> &\le 1 + \delta\log_2 m. && \text{(} h(\delta) \le 1 \text{ and } m - 1 \le m \text{)}
+> &\le {h\mathopen{}\left(\delta\right)\mathclose{}} + \delta\log_2 (m - 1) && \text{(Fano's inequality)} \\
+> &\le 1 + \delta\log_2 m. && \text{(} {h\mathopen{}\left(\delta\right)\mathclose{}} \le 1 \text{ and } m - 1 \le m \text{)}
 > \end{aligned}
 > \tag{14}$$
 >
-> The first step is the [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality), the third is the [reduction formula for mutual information](mutual-information.llms.md#thm-mutual-information-reduction), and the fourth is [Theorem 1](#thm-fano). In the last step, $h(\delta)$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a variable with at most two values, so it is at most $\log_2 2 = 1$. Subtract $1$ from both ends of the chain, and divide by $\log_2 m$, which is positive:
+> The first step is the [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality), the third is the [reduction formula for mutual information](mutual-information.llms.md#thm-mutual-information-reduction), and the fourth is [Theorem 1](#thm-fano). In the last step, ${h\mathopen{}\left(\delta\right)\mathclose{}}$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a variable with at most two values, so it is at most $\log_2 2 = 1$. Subtract $1$ from both ends of the chain, and divide by $\log_2 m$, which is positive:
 >
 > $$1 - \frac{{\mathbb{I}\mathopen{}\left(X ; Y\right)\mathclose{}} + 1}{\log_2 m} \le \delta.
 > \tag{15}$$
@@ -432,7 +432,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 >
 > *Solution 2*. The [guess](#def-guess) is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the list of replies, so it takes at most $2^r$ values. A guess can be right only if the object is one of those values. Each object has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/m$, so the guess is right with probability at most $2^r / m$, and the [error probability](#def-guess-error) is at least $1 - 2^r / m$.
 >
-> For $m = 1024$ objects and $r = 5$ questions, the counting [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is $1 - 32/1024 \approx 0.97$, and the bound from [Exercise 1](#exr-fano-yes-no) is $1 - 6/10 = 0.4$. Counting does better here, but it uses only the number of lists. Suppose that there are $200$ questions, and that each reply is true with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others. Now $2^{200} / 1024$ is far above $1$, and the counting bound says nothing. False replies carry less [information](mutual-information.llms.md#def-mutual-information), at most $1 - h(0.6) \approx 0.029$ [bits](entropy.llms.md#def-bit) each, where $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). So [Corollary 1](#cor-fano-uniform) still gives an error probability of at least $1 - (200 \cdot 0.029 + 1) / 10 \approx 0.32$.
+> For $m = 1024$ objects and $r = 5$ questions, the counting [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) is $1 - 32/1024 \approx 0.97$, and the bound from [Exercise 1](#exr-fano-yes-no) is $1 - 6/10 = 0.4$. Counting does better here, but it uses only the number of lists. Suppose that there are $200$ questions, and that each reply is true with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.6$, [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others. Now $2^{200} / 1024$ is far above $1$, and the counting bound says nothing. False replies carry less [information](mutual-information.llms.md#def-mutual-information), at most $1 - {h\mathopen{}\left(0.6\right)\mathclose{}} \approx 0.029$ [bits](entropy.llms.md#def-bit) each, where $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). So [Corollary 1](#cor-fano-uniform) still gives an error probability of at least $1 - (200 \cdot 0.029 + 1) / 10 \approx 0.32$.
 
 > **NOTE:**
 >
@@ -527,7 +527,7 @@ Suppose that one of many possibilities is true, such as which one of $1024$ trea
 > \end{aligned}
 > \tag{34}$$
 >
-> The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the list is about $1.680$ bits. Given the digit, each output has entropy $h(0.1) \approx 0.469$ bits, so the [mutual information](mutual-information.llms.md#def-mutual-information) is about $1.680 - 2 \cdot 0.469 = 0.742$ bits.
+> The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the list is about $1.680$ bits. Given the digit, each output has entropy ${h\mathopen{}\left(0.1\right)\mathclose{}} \approx 0.469$ bits, so the [mutual information](mutual-information.llms.md#def-mutual-information) is about $1.680 - 2 \cdot 0.469 = 0.742$ bits.
 
 > **NOTE:**
 >

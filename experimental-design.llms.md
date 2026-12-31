@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:37:57 (PST)
+Last modified: 2026-12-31 10:00:16 (PST)
 
 An experiment costs time and money, so we want to choose one that will tell us much. We must choose before we see the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [mutual information](mutual-information.llms.md#def-mutual-information) between the unknown quantity and the data is the amount that an experiment tells us [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation). For [linear models](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) it is half the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of a [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant). When we know little before the experiment, the most [informative](https://morrison-lab.github.io/sds/bayesian-inference.html#def-informative-prior) [design](#def-experimental-design) is a [D-optimal design](#def-d-optimal-design).
 
@@ -83,14 +83,14 @@ An experiment costs time and money, so we want to choose one that will tell us m
 >
 > In [Example 1](#exm-experimental-design), the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of infected people determines the result, so ${\mathbb{H}\mathopen{}\left(Y \mid T\right)\mathclose{}} = 0$. By [Theorem 1](#thm-expected-information-gain), the [expected information gain](#def-expected-information-gain) is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the result. The result is negative with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9^k$, so
 >
-> $$G(k) = h\mathopen{}\left(0.9^k\right)\mathclose{} \text{ bits},
+> $$G(k) = {h\mathopen{}\left(0.9^k\right)\mathclose{}} \text{ bits},
 > \tag{5}$$
 >
 > where $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). This function is largest at $1/2$, so the best pool is one that is negative about half of the time, as [Figure 1](#fig-pool-information) shows:
 >
-> - A pool of $1$ person gives $h(0.9) \approx 0.469$ [bits](entropy.llms.md#def-bit).
-> - A pool of $7$ people gives $h(0.478) \approx 0.999$ bits.
-> - A pool of $20$ people gives $h(0.122) \approx 0.534$ bits, because it is usually positive.
+> - A pool of $1$ person gives ${h\mathopen{}\left(0.9\right)\mathclose{}} \approx 0.469$ [bits](entropy.llms.md#def-bit).
+> - A pool of $7$ people gives ${h\mathopen{}\left(0.478\right)\mathclose{}} \approx 0.999$ bits.
+> - A pool of $20$ people gives ${h\mathopen{}\left(0.122\right)\mathclose{}} \approx 0.534$ bits, because it is usually positive.
 >
 > Show code
 >
@@ -650,10 +650,10 @@ An experiment costs time and money, so we want to choose one that will tell us m
 >
 > *Solution 1*.
 >
-> A pool of $k$ people gives a negative result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8^k$. As in [Example 3](#exm-expected-information-gain), the [gain](#def-expected-information-gain) is $h\mathopen{}\left(0.8^k\right)\mathclose{}$ [bits](entropy.llms.md#def-bit), where $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). This function increases up to $1/2$ and decreases after it, so the best $k$ is one of the two values with $0.8^k$ next to $1/2$ on either side:
+> A pool of $k$ people gives a negative result with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.8^k$. As in [Example 3](#exm-expected-information-gain), the [gain](#def-expected-information-gain) is ${h\mathopen{}\left(0.8^k\right)\mathclose{}}$ [bits](entropy.llms.md#def-bit), where $h$ is the [binary entropy function](channel-capacity.llms.md#def-binary-entropy). This function increases up to $1/2$ and decreases after it, so the best $k$ is one of the two values with $0.8^k$ next to $1/2$ on either side:
 >
-> - For $k = 3$ the probability is $0.512$, and the gain is $h(0.512) \approx 0.9996$ bits.
-> - For $k = 4$ the probability is $0.4096$, and the gain is $h(0.4096) \approx 0.976$ bits.
+> - For $k = 3$ the probability is $0.512$, and the gain is ${h\mathopen{}\left(0.512\right)\mathclose{}} \approx 0.9996$ bits.
+> - For $k = 4$ the probability is $0.4096$, and the gain is ${h\mathopen{}\left(0.4096\right)\mathclose{}} \approx 0.976$ bits.
 >
 > So the best pool has $3$ people.
 

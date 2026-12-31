@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 10:00:13 (PST)</p>
 </section><section class="slide level2"><p>An experiment costs time and money, so we want to choose one that will tell us much. We must choose before we see the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>. The <a href="./mutual-information.html#def-mutual-information">mutual information</a> between the unknown quantity and the data is the amount that an experiment tells us <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">on average</a>. For <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression">linear models</a> with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a> it is half the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> of a <a href="https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant">determinant</a>. When we know little before the experiment, the most <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-informative-prior">informative</a> <a href="#/def-experimental-design">design</a> is a <a href="#/def-d-optimal-design">D-optimal design</a>.</p>
 </section><section><section id="sec-expected-information-gain" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The information that an experiment gives</h1>
@@ -404,16 +404,16 @@ G(d)
 </section><section class="slide level2"><div id="exm-expected-information-gain" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (The most informative pool)</strong></span> &nbsp;</p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- letters: T is the unknown parameter; Y the data; k the number of people in the pool; G the expected information gain; h the binary entropy function. No macro names them. -->
+<!-- letters: T is the unknown parameter; Y the data; k the number of people in the pool; G the expected information gain. No macro names them. -->
 <p>In <a href="#/exm-experimental-design" class="quarto-xref">Example&nbsp;1</a>, the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">set</a> of infected people determines the result, so <span class="math inline">\({\mathbb{H}\mathopen{}\left(Y \mid T\right)\mathclose{}} = 0\)</span>. By <a href="#/thm-expected-information-gain" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="#/def-expected-information-gain">expected information gain</a> is the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of the result. The result is negative with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.9^k\)</span>, so</p>
 <p><span id="eq-pool-information"><span class="math display">\[
-G(k) = h\mathopen{}\left(0.9^k\right)\mathclose{} \text{ bits},
+G(k) = {h\mathopen{}\left(0.9^k\right)\mathclose{}} \text{ bits},
 \tag{5}\]</span></span></p>
 <p>where <span class="math inline">\(h\)</span> is the <a href="./channel-capacity.html#def-binary-entropy">binary entropy function</a>. This function is largest at <span class="math inline">\(1/2\)</span>, so the best pool is one that is negative about half of the time, as <a href="#/fig-pool-information" class="quarto-xref">Figure&nbsp;1</a> shows:</p>
 <ul>
-<li>A pool of <span class="math inline">\(1\)</span> person gives <span class="math inline">\(h(0.9) \approx 0.469\)</span> <a href="./entropy.html#def-bit">bits</a>.</li>
-<li>A pool of <span class="math inline">\(7\)</span> people gives <span class="math inline">\(h(0.478) \approx 0.999\)</span> bits.</li>
-<li>A pool of <span class="math inline">\(20\)</span> people gives <span class="math inline">\(h(0.122) \approx 0.534\)</span> bits, because it is usually positive.</li>
+<li>A pool of <span class="math inline">\(1\)</span> person gives <span class="math inline">\({h\mathopen{}\left(0.9\right)\mathclose{}} \approx 0.469\)</span> <a href="./entropy.html#def-bit">bits</a>.</li>
+<li>A pool of <span class="math inline">\(7\)</span> people gives <span class="math inline">\({h\mathopen{}\left(0.478\right)\mathclose{}} \approx 0.999\)</span> bits.</li>
+<li>A pool of <span class="math inline">\(20\)</span> people gives <span class="math inline">\({h\mathopen{}\left(0.122\right)\mathclose{}} \approx 0.534\)</span> bits, because it is usually positive.</li>
 </ul>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># expected information gain of one result for a pool of people</span></span>
 <span id="cb1-2"><a aria-label="2"></a>n_pooled <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span></span>
@@ -964,11 +964,11 @@ G({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphanto
 </section><section class="slide level2"><div id="sol-pool-size" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span></p>
 <!-- check-literal-math-letters: ignore-file -->
-<!-- letters: k is the number of people in the pool; h the binary entropy function. No macro names them. -->
-<p>A pool of <span class="math inline">\(k\)</span> people gives a negative result with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.8^k\)</span>. As in <a href="#/exm-expected-information-gain" class="quarto-xref">Example&nbsp;3</a>, the <a href="#/def-expected-information-gain">gain</a> is <span class="math inline">\(h\mathopen{}\left(0.8^k\right)\mathclose{}\)</span> <a href="./entropy.html#def-bit">bits</a>, where <span class="math inline">\(h\)</span> is the <a href="./channel-capacity.html#def-binary-entropy">binary entropy function</a>. This function increases up to <span class="math inline">\(1/2\)</span> and decreases after it, so the best <span class="math inline">\(k\)</span> is one of the two values with <span class="math inline">\(0.8^k\)</span> next to <span class="math inline">\(1/2\)</span> on either side:</p>
+<!-- letters: k is the number of people in the pool. No macro names them. -->
+<p>A pool of <span class="math inline">\(k\)</span> people gives a negative result with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.8^k\)</span>. As in <a href="#/exm-expected-information-gain" class="quarto-xref">Example&nbsp;3</a>, the <a href="#/def-expected-information-gain">gain</a> is <span class="math inline">\({h\mathopen{}\left(0.8^k\right)\mathclose{}}\)</span> <a href="./entropy.html#def-bit">bits</a>, where <span class="math inline">\(h\)</span> is the <a href="./channel-capacity.html#def-binary-entropy">binary entropy function</a>. This function increases up to <span class="math inline">\(1/2\)</span> and decreases after it, so the best <span class="math inline">\(k\)</span> is one of the two values with <span class="math inline">\(0.8^k\)</span> next to <span class="math inline">\(1/2\)</span> on either side:</p>
 <ul>
-<li>For <span class="math inline">\(k = 3\)</span> the probability is <span class="math inline">\(0.512\)</span>, and the gain is <span class="math inline">\(h(0.512) \approx 0.9996\)</span> bits.</li>
-<li>For <span class="math inline">\(k = 4\)</span> the probability is <span class="math inline">\(0.4096\)</span>, and the gain is <span class="math inline">\(h(0.4096) \approx 0.976\)</span> bits.</li>
+<li>For <span class="math inline">\(k = 3\)</span> the probability is <span class="math inline">\(0.512\)</span>, and the gain is <span class="math inline">\({h\mathopen{}\left(0.512\right)\mathclose{}} \approx 0.9996\)</span> bits.</li>
+<li>For <span class="math inline">\(k = 4\)</span> the probability is <span class="math inline">\(0.4096\)</span>, and the gain is <span class="math inline">\({h\mathopen{}\left(0.4096\right)\mathclose{}} \approx 0.976\)</span> bits.</li>
 </ul>
 <p>So the best pool has <span class="math inline">\(3\)</span> people.</p>
 </div>

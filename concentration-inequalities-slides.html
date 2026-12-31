@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 10:00:13 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of a large <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> is usually close to the mean of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population">population</a>. A concentration <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> is an <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bound</a> on the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that it is not. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bounds</a> on this page hold for every sample size. They need a condition on the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> of one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observation</a>, such as an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a> that contains all of its values. One section shows that the condition for the simplest of these bounds is a <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition">statement</a> about <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-sub-gaussian" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Sub-Gaussian variables</h1>
@@ -427,7 +427,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/mds/algebra-exponenti
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="concentration-inequalities_files/figure-revealjs/bounded-variance-proxy-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The logarithm of the mean of {\operatorname{exp}\mathopen{}\left\{\lambda(X- 0.1)\right\}\mathclose{}} for a coin with probability 0.1 of heads. The curve \lambda^2 / 8 is never below it. The curve 0.09 \, \lambda^2 / 2, which uses the variance, is not."><img data-src="concentration-inequalities_files/figure-revealjs/bounded-variance-proxy-1.svg" width="672"></a></p>
+<figure><p><a href="concentration-inequalities_files/figure-html/bounded-variance-proxy-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The logarithm of the mean of {\operatorname{exp}\mathopen{}\left\{\lambda(X- 0.1)\right\}\mathclose{}} for a coin with probability 0.1 of heads. The curve \lambda^2 / 8 is never below it. The curve 0.09 \, \lambda^2 / 2, which uses the variance, is not."><img data-src="concentration-inequalities_files/figure-html/bounded-variance-proxy-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -743,7 +743,7 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/probability-basic
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="concentration-inequalities_files/figure-revealjs/bernstein-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The probability that the fraction with a side effect among 2000 patients is too large by at least the number on the horizontal axis, when the true probability is 0.01. Bernstein’s inequality uses the small variance, so it is much closer to the actual probability than Hoeffding’s inequality."><img data-src="concentration-inequalities_files/figure-revealjs/bernstein-1.svg" width="672"></a></p>
+<figure><p><a href="concentration-inequalities_files/figure-html/bernstein-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The probability that the fraction with a side effect among 2000 patients is too large by at least the number on the horizontal axis, when the true probability is 0.01. Bernstein’s inequality uses the small variance, so it is much closer to the actual probability than Hoeffding’s inequality."><img data-src="concentration-inequalities_files/figure-html/bernstein-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1242,41 +1242,6 @@ Duchi, John. 2026. <em>Information Theory, Learning, and Statistics</em>. <a hre
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

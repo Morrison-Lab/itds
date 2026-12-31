@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:38:00 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 10:00:13 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./channel-capacity.html#thm-channel-coding">noisy-channel coding theorem</a> says that <a href="./channel-capacity.html#def-channel-code">channel codes</a> with a small <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of error exist at every <a href="./channel-capacity.html#def-code-rate">rate</a> below <a href="./channel-capacity.html#def-channel-capacity">capacity</a>. The proof of that part does not construct a good one. Instead it shows that a <a href="./channel-capacity.html#def-channel-code">code</a> drawn <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice">at random</a> is good on average, so at least one is good.</p>
 </section><section><section id="sec-information-density" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Information density</h1>
@@ -510,7 +510,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="random-codes_files/figure-revealjs/random-coding-bound-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The bound of Theorem&nbsp;1 at two rates below the capacity of the channel."><img data-src="random-codes_files/figure-revealjs/random-coding-bound-1.svg" alt="Line chart of an upper bound on the error against the number of channel uses, from 20 to 1000, for two rates. Both curves fall toward 0, with small rises on the way. The curve for rate 0.25 is below 0.05 by about 150 uses. The curve for rate 0.4 starts near 0.73, falls more slowly, and is still near 0.02 at 1000 uses." width="672"></a></p>
+<figure><p><a href="random-codes_files/figure-html/random-coding-bound-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The bound of Theorem&nbsp;1 at two rates below the capacity of the channel."><img data-src="random-codes_files/figure-html/random-coding-bound-1.svg" alt="Line chart of an upper bound on the error against the number of channel uses, from 20 to 1000, for two rates. Both curves fall toward 0, with small rises on the way. The curve for rate 0.25 is below 0.05 by about 150 uses. The curve for rate 0.4 starts near 0.73, falls more slowly, and is still near 0.02 at 1000 uses." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1085,41 +1085,6 @@ Shannon, Claude E. 1957. <span>“Certain Results in Coding Theory for Noisy Cha
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

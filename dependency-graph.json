@@ -7155,6 +7155,10 @@
    "pds/random-variables#def-realization"
   ],
   [
+   "itds/channel-capacity#def-binary-entropy",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
    "itds/channel-capacity#def-binary-erasure-channel",
    "itds/channel-capacity#def-channel"
   ],
