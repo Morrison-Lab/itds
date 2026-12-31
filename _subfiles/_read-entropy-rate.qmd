@@ -1,0 +1,5 @@
+<!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
+
+::: {.reading}
+- @cover2006elements [chapter 4]: the [entropy rate](entropy-rate.qmd#def-entropy-rate) and its [formula for a Markov chain](entropy-rate.qmd#thm-entropy-rate-markov).
+:::

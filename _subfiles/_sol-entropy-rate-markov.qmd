@@ -1,0 +1,55 @@
+::: {#sol-entropy-rate-markov}
+<!-- check-literal-math-letters: ignore-file: m is the number of values, n is the number of variables, P is the transition matrix with entries p, i and j are values, r is the entropy rate, and c is the average row entropy -->
+
+*One [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row).*
+Take a value $i$ with $\stationary_i > 0$.
+If the present value is $i$,
+then the next value is $j$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_{ij}$.
+So the [entropy given the value](#def-entropy-given-value) $i$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the probabilities $p_{i1}, \ldots, p_{im}$ in that row:
+
+$$
+\entropyf{\Rvar_2 \given \Rvar_1 = i}
+= -\sum_{j : p_{ij} > 0} p_{ij} \log p_{ij}
+$$ {#eq-sol-entropy-rate-markov-row}
+
+*The next value.*
+Take any $n \ge 1$.
+In a [Markov chain](https://morrison-lab.github.io/pds/markov-chains.html#def-markov-chain),
+the probabilities of the next value depend on the history only through the present value.
+Take a whole history that has positive probability and ends in the value $i$.
+Given that history,
+the entropy of the next value is still the entropy of row $i$.
+A chain that starts in a [stationary distribution](https://morrison-lab.github.io/pds/markov-chains.html#def-stationary-distribution) [keeps it](https://morrison-lab.github.io/pds/markov-chains.html#cor-stationary-stays),
+so $\Prf{\Rvar_n = i} = \stationary_i$.
+The [conditional entropy is an average](#thm-conditional-entropy-average) over the histories:
+
+$$
+\begin{aligned}
+\entropyf{\Rvar_{n+1} \given \dsn{\Rvar}}
+&= \sum_{i : \stationary_i > 0} \Prf{\Rvar_n = i} \, \entropyf{\Rvar_2 \given \Rvar_1 = i}
+&& \text{(group the histories by } i \text{)} \\
+&= \sum_{i : \stationary_i > 0} \stationary_i \, \entropyf{\Rvar_2 \given \Rvar_1 = i}
+&& \text{(stationary distribution)}
+\end{aligned}
+$$ {#eq-sol-entropy-rate-markov-step}
+
+The last line does not depend on $n$.
+Let $c$ be its value.
+
+*All of the values.*
+The [chain rule](#thm-entropy-chain-rule-n) adds the entropy of $\Rvar_1$ and $n - 1$ terms that all equal $c$:
+
+$$
+\begin{aligned}
+\frac{1}{n} \, \entropyf{\dsn{\Rvar}}
+&= \frac{1}{n} \sb{\entropyf{\Rvar_1} + (n - 1) \, c}
+&& \text{(chain rule)} \\
+&= c + \frac{\entropyf{\Rvar_1} - c}{n}
+&& \text{(collect the terms with } c \text{)}
+\end{aligned}
+$$ {#eq-sol-entropy-rate-markov-all}
+
+The second term has the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) $0$ as $n$ grows,
+so the [entropy rate](#def-entropy-rate) is $r = c$.
+
+:::

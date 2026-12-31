@@ -164,6 +164,10 @@ resources:
         locator: chapter 2
         covers: >-
           the chain rules and the [data processing inequality](chain-rules.qmd#thm-data-processing-inequality).
+      entropy-rate:
+        locator: chapter 4
+        covers: >-
+          the [entropy rate](entropy-rate.qmd#def-entropy-rate) and its [formula for a Markov chain](entropy-rate.qmd#thm-entropy-rate-markov).
       typical-sets:
         locator: chapter 3
         covers: >-

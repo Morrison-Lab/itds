@@ -1,0 +1,8 @@
+::: {#rem-markov-chain-triple}
+#### Consecutive variables of a longer Markov chain
+
+A [Markov chain with one set of values](https://morrison-lab.github.io/pds/markov-chains.html#def-markov-chain) is an endless [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable).
+Any three consecutive variables of that sequence form a Markov chain in the sense of @def-markov-chain.
+In @def-markov-chain, the three variables may instead take values in different [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set).
+
+:::

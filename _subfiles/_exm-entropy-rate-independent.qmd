@@ -1,0 +1,31 @@
+::: {#exm-entropy-rate-independent}
+#### Independent tosses have the entropy of one toss as their entropy rate
+<!-- check-literal-math-letters: ignore-file: n is the number of tosses -->
+<!-- no-figure: the entropy per toss is the same number for every number of tosses -->
+
+Toss a coin again and again,
+and let $\Rvar_1, \Rvar_2, \ldots$ be the tosses.
+Each toss is heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$,
+[independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others.
+Conditioning on the other tosses [leaves the entropy the same](#cor-conditioning-reduces-entropy),
+so the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of each toss given the earlier ones is the entropy $\entropyf{\Rvar_1}$ of one toss.
+For $n$ tosses, the [chain rule](#thm-entropy-chain-rule-n) adds $n$ of these equal terms:
+
+$$
+\begin{aligned}
+\frac{1}{n} \, \entropyf{\dsn{\Rvar}}
+&= \frac{1}{n} \cdot n \, \entropyf{\Rvar_1}
+&& \text{(chain rule)} \\
+&= \entropyf{\Rvar_1}
+&& \text{(cancel } n \text{)} \\
+&= -0.1 \log_2 0.1 - 0.9 \log_2 0.9
+&& \text{(entropy)} \\
+&\approx 0.469 \text{ bits}
+&& \text{(evaluate)}
+\end{aligned}
+$$ {#eq-exm-entropy-rate-independent}
+
+The entropy per toss does not change with $n$,
+so the [entropy rate](#def-entropy-rate) is about $0.469$ [bits](#def-bit) per toss.
+
+:::
