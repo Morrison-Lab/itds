@@ -3,13 +3,15 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- d is the number of means, as in the rest of this page -->
 
-@prp-aic-last-mean says that the model with $d$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)
+The exercise compares models with $d$ and $d - 1$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+@prp-aic-last-mean says that the model with $d$ means has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)
 exactly when
 
 $$
-\nobs \cd 0.15^2 > 2.
+\frac{\nobs \cd 0.15^2}{1} > 2.
 $$ {#eq-sol-aic-sample-size}
 
+The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
 Dividing both sides by $0.15^2 = 0.0225$ gives $\nobs > 88.9$.
 So the smallest [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size is $89$.
 
