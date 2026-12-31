@@ -7,7 +7,7 @@ Put $R = 2C$ in the [lower bound](https://morrison-lab.github.io/mds/algebra-con
 
 $$
 \ba
-\bar{\lambda}
+\avgmsgerr
 &\ge 1 - \frac{C}{2C} - \frac{1}{2nC} \\
 &= \frac{1}{2} - \frac{1}{2nC}.
 \ea

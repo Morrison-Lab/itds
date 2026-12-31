@@ -32,7 +32,7 @@ $$\Expfc{q}{\ln \pf{x, z}} = \Expfc{q_j}{g(z_j)}.$$ {#eq-mean-field-update-2}
 
 Together,
 
-$$\mathrm{ELBO}(q) = \Expfc{q_j}{g(z_j)} - \Expfc{q_j}{\ln q_j(z_j)} + a.$$ {#eq-mean-field-update-3}
+$$\elbof{q} = \Expfc{q_j}{g(z_j)} - \Expfc{q_j}{\ln q_j(z_j)} + a.$$ {#eq-mean-field-update-3}
 
 Add up $\expf{g(z_j)}$ for the [values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $z_j$,
 call the result $c$,
@@ -48,10 +48,10 @@ Substitute this value of $g(z_j)$ into the [ELBO](#def-evidence-lower-bound):
 
 $$
 \ba
-\mathrm{ELBO}(q)
-&= \Expfc{q_j}{\ln r(z_j)} + \ln c - \Expfc{q_j}{\ln q_j(z_j)} + a \\
-&= -\Expfc{q_j}{\ln \frac{q_j(z_j)}{r(z_j)}} + \ln c + a \\
-&= -\kldivf{q_j}{r} + \ln c + a.
+\elbof{q}
+&= \Expfc{q_j}{\ln r(z_j)} + \ln c - \Expfc{q_j}{\ln q_j(z_j)} + a && \text{(substitute)} \\
+&= -\Expfc{q_j}{\ln \frac{q_j(z_j)}{r(z_j)}} + \ln c + a && \text{(combine the logarithms)} \\
+&= -\kldivf{q_j}{r} + \ln c + a. && \text{(definition of the divergence)}
 \ea
 $$ {#eq-mean-field-update-5}
 

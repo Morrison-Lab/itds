@@ -1,10 +1,16 @@
 :::{#def-maximal-probability-of-error}
 #### Maximal probability of error
 
-The **maximal probability of error** $\lambda^{(n)}$
-of an $(M, n)$ [channel code](#def-channel-code)
-is the largest, over messages $w$,
-of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder's guess is wrong when $w$ is sent.
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n, M and w are the block length, the number of messages and a message, as in @def-channel-code -->
+
+For an $(M, n)$ [channel code](#def-channel-code),
+let $\msgerrof{w}$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the decoder is wrong
+when message $w$ is sent.
+The **maximal probability of error** $\maxmsgerr{n}$ of the [channel code](#def-channel-code) is the largest of these $M$ probabilities:
+
+$$\maxmsgerr{n} \eqdef \max_w \msgerrof{w}.$$ {#eq-def-maximal-probability-of-error}
+
 @cover2006elements [section 7.5] define the maximal probability of error the same way.
 
 :::

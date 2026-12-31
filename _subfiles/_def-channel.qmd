@@ -1,7 +1,7 @@
 :::{#def-channel}
 #### Discrete memoryless channel
 
-A **discrete memoryless channel** is a [collection](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-collection) of [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p(y \given x)$ on a finite *output alphabet* $\mathcal{Y}$,
+A **discrete memoryless channel** is a [collection](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-collection) of [probability mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) $p(y \given x)$ on a finite *output alphabet* $\outalph$,
 one for each [input](#def-channel) $x$ in a finite *input alphabet* $\srcalph$.
 The value $p(y \given x)$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the channel outputs $y$ when it is sent $x$.
 It is *memoryless*:

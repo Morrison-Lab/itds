@@ -4,7 +4,7 @@
 <!-- check-literal-math-letters: ignore-file -->
 <!-- X, Y, x, y and p are the input, the output, their values and the channel of @def-channel; n, M, R and w are as in @def-channel-code and @def-code-rate. -->
 
-A $(4M, n)$ [channel code](channel-capacity.qmd#def-channel-code) has [average probability of error](#def-average-probability-of-error) $\bar{\lambda}$.
+A $(4M, n)$ [channel code](channel-capacity.qmd#def-channel-code) has [average probability of error](#def-average-probability-of-error) $\avgmsgerr$.
 Drop the $M$ messages that its decoder gets wrong most often,
 as @lem-better-half-of-a-code drops half of them.
 

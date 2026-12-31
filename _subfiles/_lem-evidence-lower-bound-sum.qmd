@@ -1,0 +1,19 @@
+::: {#lem-evidence-lower-bound-sum}
+#### The evidence lower bound is a sum over the values of the unobserved variable
+
+<!-- check-literal-math-letters: ignore-file: the letters x, z, and q are those of the definition -->
+
+Let $x$, $z$, and $q$ be as in @def-evidence-lower-bound.
+The [evidence lower bound](#def-evidence-lower-bound) of $q$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the values $z$ with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $q(z)$:
+
+$$\elbof{q} = \sum_z q(z) \paren{\logf{\pf{x, z}} - \logf{q(z)}}.$$ {#eq-evidence-lower-bound-2}
+
+:::
+
+::: proof
+
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a function of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) is the sum of its values,
+each multiplied by its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+In @eq-evidence-lower-bound the probability of $z$ is $q(z)$.
+
+:::

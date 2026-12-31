@@ -2,7 +2,7 @@
 #### Capacity of the binary erasure channel
 
 The [binary erasure channel](#def-binary-erasure-channel) of @exr-bec-output-entropy
-has erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha \in (0, 1)$.
+has erasure [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\eraseprob \in (0, 1)$.
 
 Find the [capacity](channel-capacity.qmd#def-channel-capacity) of this [channel](#def-channel) in [bits](entropy.qmd#def-bit) per use.
 
