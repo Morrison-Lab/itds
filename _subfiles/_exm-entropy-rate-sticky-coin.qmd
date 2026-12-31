@@ -5,7 +5,8 @@
 
 The [sticky coin](#exm-stationary-sequence) is a [Markov chain](https://morrison-lab.github.io/pds/markov-chains.html#def-markov-chain) with two values.
 The tosses are coded $0$ and $1$.
-Here, let $0$ be value $1$ of the chain, and let $1$ be value $2$.
+Here, let $0$ be value $1$ of the chain,
+and let $1$ be value $2$.
 Every toss repeats the one before it with the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.9$,
 so the chain is [time-homogeneous](https://morrison-lab.github.io/pds/markov-chains.html#def-time-homogeneous).
 Its [transition matrix](https://morrison-lab.github.io/pds/markov-chains.html#def-transition-matrix) is
@@ -36,7 +37,8 @@ r
 \end{aligned}
 $$ {#eq-exm-entropy-rate-sticky-coin-2}
 
-One toss alone has $1$ [bit](#def-bit) of entropy, because it is fair.
+One toss alone has $1$ [bit](#def-bit) of entropy,
+because it is fair.
 Each toss after the first adds only about $0.469$ bits,
 as much as a toss of the coin in @exm-entropy-rate-independent.
 

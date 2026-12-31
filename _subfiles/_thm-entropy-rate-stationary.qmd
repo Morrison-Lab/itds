@@ -20,13 +20,15 @@ Let $a_1 \eqdef \entropyf{\Rvar_1}$,
 and let $a_i \eqdef \entropyf{\Rvar_i \given \Rvar_1, \ldots, \Rvar_{i-1}}$ for each $i \ge 2$.
 
 *The [conditional entropies](#def-conditional-entropy) have a [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit).*
-The numbers $a_1, a_2, \ldots$ never go up, as @thm-next-entropy-stationary says.
+The numbers $a_1, a_2, \ldots$ never go up,
+as @thm-next-entropy-stationary says.
 A conditional entropy of [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) is at least $0$,
 since [no surprisal of a discrete value is negative](https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative).
 Numbers that never go up and stay at least $0$ have a limit
 [@wikipedia_monotone_convergence_theorem].
 Let $L$ be that limit.
-Since the numbers never go up, no $a_i$ is less than $L$.
+Since the numbers never go up,
+no $a_i$ is less than $L$.
 
 *The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) per variable has the same limit.*
 The [chain rule](#thm-entropy-chain-rule-n) turns the entropy per variable into an average of the conditional entropies:

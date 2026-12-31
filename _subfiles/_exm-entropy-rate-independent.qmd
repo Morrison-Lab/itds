@@ -3,7 +3,8 @@
 <!-- check-literal-math-letters: ignore-file: n is the number of tosses -->
 <!-- no-figure: the entropy per toss is the same number for every number of tosses -->
 
-Toss a coin again and again, and let $\Rvar_1, \Rvar_2, \ldots$ be the tosses.
+Toss a coin again and again,
+and let $\Rvar_1, \Rvar_2, \ldots$ be the tosses.
 Each toss is heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$,
 [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others.
 Conditioning on the other tosses [leaves the entropy the same](#cor-conditioning-reduces-entropy),

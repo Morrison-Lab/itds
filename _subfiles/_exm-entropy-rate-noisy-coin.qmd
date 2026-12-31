@@ -47,7 +47,8 @@ legend(
 )
 ```
 
-As @thm-entropy-rate-stationary says, both have the [entropy rate](#def-entropy-rate) as their [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit).
+As @thm-entropy-rate-stationary says,
+both have the [entropy rate](#def-entropy-rate) as their [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit).
 The conditional entropy comes close to the limit much sooner:
 its value at $n = `r n_max`$ is `r sprintf("%.3f", next_bits[n_max])` [bits](#def-bit),
 and the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) per reading is still `r sprintf("%.3f", mean_bits[n_max])` bits.

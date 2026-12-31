@@ -3,7 +3,8 @@
 
 *One [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row).*
 Take a value $i$ with $\stationary_i > 0$.
-If the present value is $i$, then the next value is $j$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_{ij}$.
+If the present value is $i$,
+then the next value is $j$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p_{ij}$.
 So the [entropy given the value](#def-entropy-given-value) $i$ is the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of the probabilities $p_{i1}, \ldots, p_{im}$ in that row:
 
 $$

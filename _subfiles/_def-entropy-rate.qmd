@@ -11,6 +11,7 @@ $$
 r \eqdef \lim_{n \to \infty} \frac{1}{n} \, \entropyf{\dsn{\Rvar}}
 $$ {#eq-def-entropy-rate}
 
-Some sequences have no such limit, and then they have no entropy rate.
+Some sequences have no such limit,
+and then they have no entropy rate.
 
 :::
