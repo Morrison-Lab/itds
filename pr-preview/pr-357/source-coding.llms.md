@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:58:13 (PST)
+Last modified: 2026-12-30 16:11:29 (PST)
 
 A [binary code](#def-code) writes each value of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) in [bits](entropy.llms.md#def-bit). This page asks how few bits a [code](#def-code) can use [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation). The [source coding theorem](#thm-source-coding) shows that a code that can be read in only one way needs at least the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), and that some code comes within one bit of it. [Coding with the wrong distribution](#sec-wrong-code) counts the extra bits that a code costs when it was built for a different [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
 

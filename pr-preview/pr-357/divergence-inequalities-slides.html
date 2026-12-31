@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 15:58:25 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 16:11:29 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> gives the <a href="./testing-two-distributions.html#thm-least-testing-error">least total error of a test</a>, but it is hard to compute for many <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>. The <a href="./f-divergences.html#def-hellinger-distance">Hellinger distance</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>, and the <a href="./f-divergences.html#def-chi-squared-divergence">chi-squared divergence</a> have simple formulas for independent observations. This page compares these four quantities, so that a value of one of them gives a <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> on another.</p>
 </section><section><section id="sec-hellinger-total-variation" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Hellinger distance and total variation distance</h1>
@@ -919,10 +919,7 @@ n\ge \frac{{\ln\mathopen{}\left(1 / \delta\right)\mathclose{}}}{{{d_{\mathrm{H}}
 <p>So <span class="math inline">\({{D_{\chi^{2}}}\mathopen{}\left({p^{\otimes n}} \,\Vert\, {q^{\otimes n}}\right)\mathclose{}} = \mathopen{}\left(1 + {{D_{\chi^{2}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\right)\mathclose{}^{n} - 1\)</span>. For two different <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass functions</a>, it grows exponentially with the number of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>, but the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> grows only <a href="./testing-two-distributions.html#thm-kl-divergence-n-fold">in proportion to the number of observations</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-flips-too-few" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Too few flips to tell two coins apart)</strong></span> &nbsp;</p>
-<!-- check-literal-math-letters: ignore-file -->
-<!-- p and q are the notation of pds for two mass functions -->
-<p>A coin shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> or <span class="math inline">\(0.6\)</span>, as in <a href="#/exm-testing-hellinger" class="quarto-xref">Example&nbsp;10</a>. Suppose that we want a <a href="./testing-two-distributions.html#def-total-testing-error">total error</a> of at most <span class="math inline">\(0.1\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Too few flips to tell two coins apart)</strong></span> A coin shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> or <span class="math inline">\(0.6\)</span>, as in <a href="#/exm-testing-hellinger" class="quarto-xref">Example&nbsp;10</a>. Suppose that we want a <a href="./testing-two-distributions.html#def-total-testing-error">total error</a> of at most <span class="math inline">\(0.1\)</span>.</p>
 <p>Which numbers of flips does <a href="#/cor-total-error-exponential" class="quarto-xref">Corollary&nbsp;3</a> rule out for every <a href="./testing-two-distributions.html#def-two-distribution-test">test</a>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-flips-too-few" class="proof solution">
