@@ -1,0 +1,77 @@
+---
+title: "Entropy rate"
+home-summary: |
+  the [entropy rate](entropy-rate.qmd#def-entropy-rate) of a [stationary sequence](chain-rules.qmd#def-stationary-sequence), and its [formula for a Markov chain](entropy-rate.qmd#thm-entropy-rate-markov)
+format:
+  html: default
+  revealjs:
+    output-file: entropy-rate-slides.html
+  pdf:
+    output-file: entropy-rate-handout.pdf
+  docx:
+    output-file: entropy-rate.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a long [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) usually grows with the length of the list.
+This page finds how much each new variable adds in the long run.
+
+# Entropy per variable {#sec-entropy-per-variable}
+
+<!-- No slidebreak here: the heading shares its slide with the def-entropy-rate div. -->
+
+{{< include ids/_subfiles/_def-entropy-rate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-entropy-rate-independent.qmd >}}
+
+# Stationary sequences {#sec-entropy-rate-stationary}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-next-entropy-stationary div. -->
+
+{{< include ids/_subfiles/_thm-next-entropy-stationary.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-next-entropy-noisy-coin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-entropy-rate-stationary.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-entropy-rate-noisy-coin.qmd >}}
+
+# Markov chains {#sec-entropy-rate-markov}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-entropy-rate-markov div. -->
+
+{{< include ids/_subfiles/_exr-entropy-rate-markov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_sol-entropy-rate-markov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_thm-entropy-rate-markov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-entropy-rate-sticky-coin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-entropy-rate-storm.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include ids/_subfiles/_read-entropy-rate.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

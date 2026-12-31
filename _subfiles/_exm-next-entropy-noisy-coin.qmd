@@ -1,0 +1,58 @@
+::: {#exm-next-entropy-noisy-coin}
+#### A longer past helps to predict a noisy reading of the sticky coin
+<!-- check-literal-math-letters: ignore-file: n is the number of variables, as in the chain rule for many variables -->
+
+A scanner reads the tosses of the [sticky coin](#exm-stationary-sequence).
+It reads each toss wrongly with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$,
+[independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of everything else.
+The tosses form a [stationary sequence](#def-stationary-sequence)
+and the scanner works the same way at every toss,
+so the readings $\Rvar_1, \Rvar_2, \ldots$ form a stationary sequence too.
+
+One earlier reading may be wrong,
+so older readings still tell something about the next one.
+The chunk adds up the probability of every possible [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of up to ten readings,
+and turns the [joint entropies](#def-joint-entropy) into the [conditional entropy](#def-conditional-entropy) of each reading given the earlier ones,
+in [bits](#def-bit).
+
+```{r}
+#| label: noisy-sticky-coin
+#| code-fold: true
+#| file: ids/_subfiles/_noisy-sticky-coin.R
+```
+
+```{r}
+#| label: next-reading-bits
+#| code-fold: show
+round(next_bits, 3)
+```
+
+```{r}
+#| label: fig-next-reading-bits
+#| fig-cap: >-
+#|   The entropy of the next reading of the noisy sticky coin,
+#|   for each number of earlier readings.
+#| fig-alt: >-
+#|   Ten points that never rise from left to right. The entropy is 1 bit with
+#|   no earlier reading, about 0.80 bits with one, and about 0.77 bits with
+#|   two or more.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+plot(
+  seq_len(n_max) - 1,
+  next_bits,
+  pch = 19,
+  ylim = c(0.7, 1),
+  las = 1,
+  xlab = "Number of earlier readings",
+  ylab = "Entropy of the next reading (bits)"
+)
+grid()
+```
+
+As @thm-next-entropy-stationary says,
+the [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy) in @fig-next-reading-bits never go up.
+They settle near `r sprintf("%.3f", next_bits[n_max])` bits.
+
+:::

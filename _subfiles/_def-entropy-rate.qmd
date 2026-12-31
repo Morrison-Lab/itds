@@ -1,0 +1,16 @@
+::: {#def-entropy-rate}
+#### Entropy rate
+<!-- check-literal-math-letters: ignore-file: n is the number of variables, as in the chain rule for many variables -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be a [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv)
+with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+The **entropy rate** of the sequence is the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) of the [joint entropy](#def-joint-entropy) per variable
+[@cover2006elements, section 4.2; @wikipedia_entropy_rate]:
+
+$$
+\lim_{n \to \infty} \frac{1}{n} \, \entropyf{\dsn{\Rvar}}
+$$ {#eq-def-entropy-rate}
+
+Some sequences have no such limit, and then they have no entropy rate.
+
+:::

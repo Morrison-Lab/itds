@@ -1,0 +1,14 @@
+::: {#exr-entropy-rate-markov}
+#### Find the entropy rate of a Markov chain
+<!-- check-literal-math-letters: ignore-file: m is the number of values, P is the transition matrix with entries p, and i and j are values -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be a [time-homogeneous Markov chain](https://morrison-lab.github.io/pds/markov-chains.html#def-time-homogeneous)
+with values in $\set{1, \ldots, m}$ and [transition matrix](https://morrison-lab.github.io/pds/markov-chains.html#def-transition-matrix) $\matr{P}$,
+whose entries are $p_{ij}$.
+Suppose that the chain starts in a [stationary distribution](https://morrison-lab.github.io/pds/markov-chains.html#def-stationary-distribution) $\stationary_1, \ldots, \stationary_m$ of $\matr{P}$,
+so that $\Prf{\Rvar_1 = i} = \stationary_i$ for every value $i$.
+
+Find the [entropy rate](#def-entropy-rate) of the chain
+in terms of $\stationary_1, \ldots, \stationary_m$ and the entries of $\matr{P}$.
+
+:::

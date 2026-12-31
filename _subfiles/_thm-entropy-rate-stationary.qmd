@@ -1,0 +1,71 @@
+::: {#thm-entropy-rate-stationary}
+#### The entropy rate of a stationary sequence is the limiting entropy of the next variable
+<!-- check-literal-math-letters: ignore-file: n is the number of variables, i and s count variables, a is a conditional entropy, and L is a limit -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be a [stationary sequence](#def-stationary-sequence)
+with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+Then $\Rvar_1, \Rvar_2, \ldots$ has an [entropy rate](#def-entropy-rate),
+and it equals the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) of the [conditional entropies](#def-conditional-entropy) of the next variable:
+
+$$
+\lim_{n \to \infty} \frac{1}{n} \, \entropyf{\dsn{\Rvar}}
+= \lim_{n \to \infty} \entropyf{\Rvar_n \given \Rvar_1, \ldots, \Rvar_{n-1}}
+$$ {#eq-entropy-rate-stationary}
+
+:::
+
+::: {.proof}
+
+Let $a_1 \eqdef \entropyf{\Rvar_1}$,
+and let $a_i \eqdef \entropyf{\Rvar_i \given \Rvar_1, \ldots, \Rvar_{i-1}}$ for each $i \ge 2$.
+
+*The right side has a [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit).*
+The numbers $a_1, a_2, \ldots$ never go up, as @thm-next-entropy-stationary says.
+A [conditional entropy](#def-conditional-entropy) of [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) is at least $0$,
+since [no surprisal of a discrete value is negative](https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative).
+Numbers that never go up and stay at least $0$ have a limit
+[@wikipedia_monotone_convergence_theorem].
+Let $L$ be that limit.
+Then $a_i \ge L$ for every $i$.
+
+*The [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) have the same limit.*
+The [chain rule](#thm-entropy-chain-rule-n) turns the left side into an average:
+
+$$
+\begin{aligned}
+\frac{1}{n} \, \entropyf{\dsn{\Rvar}} - L
+&= \avgto{i}{n} a_i - L
+&& \text{(chain rule)} \\
+&= \avgto{i}{n} (a_i - L)
+&& \text{(move } L \text{ into the sum)}
+\end{aligned}
+$$ {#eq-entropy-rate-stationary-2}
+
+Every term $a_i - L$ is at least $0$,
+so the average is at least $0$ too.
+
+Take any $\epsilon > 0$.
+Since $a_i$ has the limit $L$,
+there is a number $s$ with $a_i - L \le \epsilon$ for every $i > s$.
+For every $n > s$, split the sum at $s$:
+
+$$
+\begin{aligned}
+\avgto{i}{n} (a_i - L)
+&= \frac{1}{n} \sumto{i}{s} (a_i - L) + \frac{1}{n} \sum_{i=s+1}^{n} (a_i - L)
+&& \text{(split the sum)} \\
+&\le \frac{1}{n} \sumto{i}{s} (a_i - L) + \frac{n - s}{n} \, \epsilon
+&& \text{(} a_i - L \le \epsilon \text{ for } i > s \text{)} \\
+&\le \frac{1}{n} \sumto{i}{s} (a_i - L) + \epsilon
+&& \text{(} n - s \le n \text{)}
+\end{aligned}
+$$ {#eq-entropy-rate-stationary-3}
+
+The sum up to $s$ does not depend on $n$,
+so dividing it by a large enough $n$ makes it at most $\epsilon$.
+From then on, the average is between $0$ and $2 \epsilon$.
+The same is true for every $\epsilon > 0$,
+so the average of the $a_i - L$ has the limit $0$,
+and $\frac{1}{n} \, \entropyf{\dsn{\Rvar}}$ has the limit $L$.
+
+:::

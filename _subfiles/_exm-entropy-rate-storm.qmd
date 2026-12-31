@@ -1,0 +1,78 @@
+::: {#exm-entropy-rate-storm}
+#### The past of a storm removes most of the entropy of its next record
+<!-- check-literal-math-letters: ignore-file: n is the number of records, and P is the transition matrix -->
+
+The pds notes build a [Markov chain model of a storm](https://morrison-lab.github.io/pds/markov-chains.html#exm-markov-chain).
+Every six hours, the storm is recorded as weaker (value $1$) or as a hurricane (value $2$).
+Its [transition matrix](https://morrison-lab.github.io/pds/markov-chains.html#exm-transition-matrix), rounded from the records of past storms,
+and its [stationary distribution](https://morrison-lab.github.io/pds/markov-chains.html#exm-stationary-distribution) are
+
+$$
+\begin{aligned}
+\matr{P} &= \begin{bmatrix}
+0.96 & 0.04 \\
+0.07 & 0.93
+\end{bmatrix} \\
+(\stationary_1, \stationary_2) &= \paren{\tfrac{7}{11}, \tfrac{4}{11}}
+\end{aligned}
+$$ {#eq-exm-entropy-rate-storm}
+
+The chunk finds the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), in [bits](#def-bit),
+and [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) them as in @thm-entropy-rate-markov.
+
+```{r}
+#| label: storm-entropy-rate
+#| code-fold: show
+bits_of <- function(p) -sum(p * log2(p))
+storm_steps <- matrix(c(0.96, 0.04, 0.07, 0.93), nrow = 2, byrow = TRUE)
+storm_start <- c(7, 4) / 11
+row_bits <- apply(storm_steps, 1, bits_of)
+storm_rate <- sum(storm_start * row_bits)
+one_record <- bits_of(storm_start)
+storm_bits <- c(
+  weaker = row_bits[1],
+  hurricane = row_bits[2],
+  rate = storm_rate,
+  one_record = one_record
+)
+round(storm_bits, 3)
+```
+
+The [entropy rate](#def-entropy-rate) is about `r sprintf("%.3f", storm_rate)` bits per record.
+A single record, with nothing known about the past, has `r sprintf("%.3f", one_record)` bits.
+So the present strength of the storm removes about `r round(100 * (1 - storm_rate / one_record))`% of the entropy of the next record.
+
+```{r}
+#| label: fig-entropy-rate-storm
+#| fig-cap: >-
+#|   The entropy per record of the storm model, for one to forty records.
+#|   The dashed line is the entropy rate.
+#|   The gray line is the entropy per record if the records were independent.
+#| fig-alt: >-
+#|   Points fall from about 0.95 bits for one record toward a dashed line at
+#|   about 0.29 bits, and are near 0.30 bits at forty records. A gray line
+#|   stays level at about 0.95 bits.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+n_records <- 1:40
+per_record <- (one_record + (n_records - 1) * storm_rate) / n_records
+plot(
+  n_records,
+  per_record,
+  pch = 19,
+  ylim = c(0, 1),
+  las = 1,
+  xlab = "Number of records (n)",
+  ylab = "Entropy per record (bits)"
+)
+abline(h = storm_rate, lty = 2)
+abline(h = one_record, col = "grey50")
+```
+
+@fig-entropy-rate-storm uses @eq-sol-entropy-rate-markov-all.
+The first record adds `r sprintf("%.3f", one_record)` bits.
+Every later record adds `r sprintf("%.3f", storm_rate)` bits,
+so the average falls toward the entropy rate as the first record counts for less.
+
+:::

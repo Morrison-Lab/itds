@@ -1,0 +1,44 @@
+::: {#thm-next-entropy-stationary}
+#### In a stationary sequence, a longer past never raises the entropy of the next variable
+<!-- check-literal-math-letters: ignore-file: n is the number of variables, as in the chain rule for many variables -->
+
+Let $\Rvar_1, \Rvar_2, \ldots$ be a [stationary sequence](#def-stationary-sequence)
+with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
+Then a longer past never raises the [conditional entropy](#def-conditional-entropy) of the next variable.
+For every number of variables $n \ge 2$:
+
+$$
+\entropyf{\Rvar_{n+1} \given \dsn{\Rvar}}
+\le \entropyf{\Rvar_n \given \Rvar_1, \ldots, \Rvar_{n-1}}
+$$ {#eq-next-entropy-stationary}
+
+Also, $\entropyf{\Rvar_2 \given \Rvar_1} \le \entropyf{\Rvar_1}$.
+
+:::
+
+::: {.proof}
+
+The [conditional mutual information is never negative](#thm-conditional-mutual-information-nonnegative),
+so learning $\Rvar_1$ on top of $\Rvar_2, \ldots, \Rvar_n$ cannot raise the [conditional entropy](#def-conditional-entropy) of $\Rvar_{n+1}$.
+Then shift every variable back by one place:
+
+$$
+\begin{aligned}
+\entropyf{\Rvar_{n+1} \given \dsn{\Rvar}}
+&\le \entropyf{\Rvar_{n+1} \given \Rvar_2, \ldots, \Rvar_n}
+&& \text{(drop } \Rvar_1 \text{)} \\
+&= \entropyf{\Rvar_n \given \Rvar_1, \ldots, \Rvar_{n-1}}
+&& \text{(stationary sequence)}
+\end{aligned}
+$$ {#eq-next-entropy-stationary-2}
+
+The second line holds
+because a conditional entropy depends only on the [joint probability mass function](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pmf) of its variables,
+and the shift leaves that function the same.
+
+For two variables, [conditioning reduces entropy](#cor-conditioning-reduces-entropy),
+so $\entropyf{\Rvar_2 \given \Rvar_1} \le \entropyf{\Rvar_2}$,
+and $\entropyf{\Rvar_2} = \entropyf{\Rvar_1}$
+because the [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) is stationary.
+
+:::

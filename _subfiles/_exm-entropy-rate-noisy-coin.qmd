@@ -1,0 +1,56 @@
+::: {#exm-entropy-rate-noisy-coin}
+#### Two ways to approach the entropy rate of the noisy sticky coin
+<!-- check-literal-math-letters: ignore-file: n is the number of variables, as in the chain rule for many variables -->
+
+@fig-entropy-rate-noisy-coin returns to the readings of @exm-next-entropy-noisy-coin.
+For each number $n$ of readings it shows both sides of @eq-entropy-rate-stationary before the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit):
+
+- the [joint entropy](#def-joint-entropy) of $n$ readings, divided by $n$
+- the [conditional entropy](#def-conditional-entropy) of reading $n$ given the ones before it
+
+```{r}
+#| label: noisy-sticky-coin-again
+#| include: false
+#| file: ids/_subfiles/_noisy-sticky-coin.R
+```
+
+```{r}
+#| label: fig-entropy-rate-noisy-coin
+#| fig-cap: >-
+#|   The entropy per reading and the entropy of the last reading given the
+#|   earlier ones, for one to ten readings of the noisy sticky coin.
+#| fig-alt: >-
+#|   Two series of points that start together at 1 bit. The entropy of the
+#|   last reading drops to about 0.77 bits by the third reading and stays
+#|   there. The entropy per reading falls more slowly and is about 0.79 bits
+#|   at ten readings.
+#| fig-width: 6
+#| fig-height: 3.5
+#| code-fold: true
+plot(
+  seq_len(n_max),
+  mean_bits,
+  pch = 19,
+  ylim = c(0.7, 1),
+  las = 1,
+  xlab = "Number of readings (n)",
+  ylab = "Entropy (bits)"
+)
+points(seq_len(n_max), next_bits, pch = 1)
+grid()
+legend(
+  "topright",
+  legend = c("Per reading", "Last reading, given the earlier ones"),
+  pch = c(19, 1),
+  bty = "n"
+)
+```
+
+As @thm-entropy-rate-stationary says, both have the [entropy rate](#def-entropy-rate) as their limit.
+The conditional entropy gets there much sooner:
+its value at $n = `r n_max`$ is `r sprintf("%.3f", next_bits[n_max])` [bits](#def-bit),
+and the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) per reading is still `r sprintf("%.3f", mean_bits[n_max])` bits.
+The entropy per reading is an [average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) over all of the readings,
+and the first readings have the highest conditional entropies.
+
+:::

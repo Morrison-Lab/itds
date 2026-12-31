@@ -51,6 +51,7 @@ website:
           - entropy.qmd
           - mutual-information.qmd
           - chain-rules.qmd
+          - entropy-rate.qmd
           - min-entropy.qmd
       - text: "Coding"
         menu: &coding-pages
