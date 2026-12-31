@@ -1,0 +1,12 @@
+:::{#exr-aic-sample-size}
+#### The sample size at which AIC keeps a small mean
+
+<!-- check-literal-math-letters: ignore-file -->
+<!-- d is the number of means, as in the rest of this page -->
+
+The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in the [leading-means models](#def-first-means-model) is $1$.
+The [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of number $d$ is $0.15$.
+
+What is the smallest [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size for which the model with $d$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) has a smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) than the model with $d - 1$?
+
+:::
