@@ -2,7 +2,7 @@
 #### The most informative pool
 
 <!-- check-literal-math-letters: ignore-file -->
-<!-- letters: T is the unknown parameter; Y the data; k the number of people in the pool; G the expected information gain; h the binary entropy function. No macro names them. -->
+<!-- letters: T is the unknown parameter; Y the data; k the number of people in the pool; G the expected information gain. No macro names them. -->
 
 In @exm-experimental-design, the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of infected people determines the result,
 so $\entropyf{Y \given T} = 0$.
@@ -12,17 +12,17 @@ The result is negative with [probability](https://morrison-lab.github.io/pds/pro
 so
 
 $$
-G(k) = h\paren{0.9^k} \text{ bits},
+G(k) = \binentropyf{0.9^k} \text{ bits},
 $$ {#eq-pool-information}
 
-where $h$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
+where $\binentropy$ is the [binary entropy function](channel-capacity.qmd#def-binary-entropy).
 This function is largest at $1/2$,
 so the best pool is one that is negative about half of the time,
 as @fig-pool-information shows:
 
-- A pool of $1$ person gives $h(0.9) \approx 0.469$ [bits](entropy.qmd#def-bit).
-- A pool of $7$ people gives $h(0.478) \approx 0.999$ bits.
-- A pool of $20$ people gives $h(0.122) \approx 0.534$ bits,
+- A pool of $1$ person gives $\binentropyf{0.9} \approx 0.469$ [bits](entropy.qmd#def-bit).
+- A pool of $7$ people gives $\binentropyf{0.478} \approx 0.999$ bits.
+- A pool of $20$ people gives $\binentropyf{0.122} \approx 0.534$ bits,
   because it is usually positive.
 
 ::: {#fig-pool-information fig-alt="Expected information gain in bits against the number of people in the pool, from 1 to 20, as one point for each number: the points rise from 0.47 at 1 to almost 1 at 7, and then fall to 0.53 at 20."}

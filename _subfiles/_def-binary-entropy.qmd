@@ -1,10 +1,11 @@
 :::{#def-binary-entropy}
 #### Binary entropy function
 
-The **binary entropy function** is
+With [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) to base 2,
+the **binary entropy function** $\binentropy$ is, for $\prob \in (0, 1)$,
 
-$$h(\epsilon) \eqdef -\epsilon \log_2 \epsilon - (1 - \epsilon) \log_2 (1 - \epsilon)$$ {#eq-def-binary-entropy}
+$$\binentropyf{\prob} \eqdef -\prob \log_2 \prob - (1 - \prob) \log_2 (1 - \prob).$$ {#eq-def-binary-entropy}
 
-for $0 < \epsilon < 1$, with $h(0) = h(1) \eqdef 0$.
+Its value is defined to be $0$ at $\prob = 0$ and at $\prob = 1$.
 
 :::
