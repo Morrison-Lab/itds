@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 21:25:33 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 21:58:56 (PST)</p>
 </section><section class="slide level2"><p>An <a href="./f-divergences.html#def-f-divergence">f-divergence</a> compares two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratios</a> of their <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>. This page compares them by the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> of one function of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> instead. Every such function gives a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the f-divergence, and for a <a href="./f-divergences.html#def-divergence-generator">generator</a> with a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a>, the best function gives the f-divergence itself. For the <a href="./f-divergences.html#def-chi-squared-divergence">chi-squared divergence</a>, this idea leads to a lower bound on the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of an <a href="https://morrison-lab.github.io/sds/estimation.html#def-unbiased">unbiased estimator</a>.</p>
 </section><section><section id="sec-divergence-conjugates" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Convex conjugates</h1>
@@ -406,7 +406,7 @@ Figure&nbsp;1: The line <span class="math inline">\(1.5 \, t\)</span> and the cu
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="divergence-lower-bounds_files/figure-revealjs/divergence-generator-conjugate-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The line 1.5 \, t and the curve t \ln t, for positive numbers t. The widest vertical gap between them is the convex conjugate of t \ln t at 1.5."><img data-src="divergence-lower-bounds_files/figure-revealjs/divergence-generator-conjugate-1.svg" alt="A dashed straight line through the origin with slope 1.5, and the curve t ln t below it, for t from 0 to 3.5. A dotted vertical segment at t about 1.65 joins the curve to the line where the gap is widest, and its label is 1.65." width="672"></a></p>
+<figure><p><a href="divergence-lower-bounds_files/figure-html/divergence-generator-conjugate-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The line 1.5 \, t and the curve t \ln t, for positive numbers t. The widest vertical gap between them is the convex conjugate of t \ln t at 1.5."><img data-src="divergence-lower-bounds_files/figure-html/divergence-generator-conjugate-1.svg" alt="A dashed straight line through the origin with slope 1.5, and the curve t ln t below it, for t from 0 to 3.5. A dotted vertical segment at t about 1.65 joins the curve to the line where the gap is widest, and its label is 1.65." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -476,7 +476,7 @@ Figure&nbsp;2: The <a href="./f-divergences.html#def-divergence-generator">diver
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="divergence-lower-bounds_files/figure-revealjs/generator-above-tangent-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The divergence generator {\mathopen{}\left(t - 1\right)\mathclose{}}^{2} and its tangent line at 2. The line touches the curve at one point and is below it everywhere else."><img data-src="divergence-lower-bounds_files/figure-revealjs/generator-above-tangent-1.svg" alt="A parabola with its lowest point at 0 when t is 1, for t from 0 to 3. A dashed straight line with slope 2 touches it at the point where t is 2 and the height is 1, and is below it everywhere else." width="672"></a></p>
+<figure><p><a href="divergence-lower-bounds_files/figure-html/generator-above-tangent-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The divergence generator {\mathopen{}\left(t - 1\right)\mathclose{}}^{2} and its tangent line at 2. The line touches the curve at one point and is below it everywhere else."><img data-src="divergence-lower-bounds_files/figure-html/generator-above-tangent-1.svg" alt="A parabola with its lowest point at 0 when t is 1, for t from 0 to 3. A dashed straight line with slope 2 touches it at the point where t is 2 and the height is 1, and is below it everywhere else." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -568,7 +568,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-convexity.htm
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="divergence-lower-bounds_files/figure-revealjs/f-divergence-variational-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Lower bounds on the Kullback–Leibler divergence {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} between a fair coin p and a coin q that shows heads with probability 0.9. Each multiplier c gives the bound from the function 1 + c {\ln\mathopen{}\left(p_k / q_k\right)\mathclose{}} of the outcome k."><img data-src="divergence-lower-bounds_files/figure-revealjs/f-divergence-variational-1.svg" alt="One curve that rises from 0 at c equal to 0, touches a dashed horizontal line at about 0.51 when c is 1, and falls to about 0.15 at c equal to 1.6." width="672"></a></p>
+<figure><p><a href="divergence-lower-bounds_files/figure-html/f-divergence-variational-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Lower bounds on the Kullback–Leibler divergence {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}} between a fair coin p and a coin q that shows heads with probability 0.9. Each multiplier c gives the bound from the function 1 + c {\ln\mathopen{}\left(p_k / q_k\right)\mathclose{}} of the outcome k."><img data-src="divergence-lower-bounds_files/figure-html/f-divergence-variational-1.svg" alt="One curve that rises from 0 at c equal to 0, touches a dashed horizontal line at about 0.51 when c is 1, and falls to about 0.15 at c equal to 1.6." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -732,7 +732,7 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/mds/algebra-convexity.htm
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="divergence-lower-bounds_files/figure-revealjs/chapman-robbins-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Lower bounds on the variance of an unbiased estimator of the probability of heads, from ten flips of a fair coin. Each other value of the probability gives one bound."><img data-src="divergence-lower-bounds_files/figure-revealjs/chapman-robbins-1.svg" alt="A symmetric hump-shaped curve against the other value of the parameter, from 0.02 to 0.98. It peaks at 0.025 near 0.5, where it touches a dashed horizontal line, and falls to nearly zero at both ends." width="672"></a></p>
+<figure><p><a href="divergence-lower-bounds_files/figure-html/chapman-robbins-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Lower bounds on the variance of an unbiased estimator of the probability of heads, from ten flips of a fair coin. Each other value of the probability gives one bound."><img data-src="divergence-lower-bounds_files/figure-html/chapman-robbins-1.svg" alt="A symmetric hump-shaped curve against the other value of the parameter, from 0.02 to 0.98. It peaks at 0.025 near 0.5, where it touches a dashed horizontal line, and falls to nearly zero at both ends." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1523,41 +1523,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

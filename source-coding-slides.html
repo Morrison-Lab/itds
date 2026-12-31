@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 21:25:33 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 21:58:56 (PST)</p>
 </section><section class="slide level2"><p>A <a href="#/def-code">binary code</a> writes each value of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> in <a href="./entropy.html#def-bit">bits</a>. This page asks how few bits a <a href="#/def-code">code</a> can use <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">on average</a>. The <a href="#/thm-source-coding">source coding theorem</a> shows that a code that can be read in only one way needs at least the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a>, and that some code comes within one bit of it. <a href="#/sec-wrong-code">Coding with the wrong distribution</a> counts the extra bits that a code costs <!-- check-title-references: allow --> when it was built for a different <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a>.</p>
 </section><section id="sec-codes" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Codes</h2>
@@ -562,7 +562,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/entropy.html#def-
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="source-coding_files/figure-html/cross-entropy-decomposition-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The cross-entropy for each choice of the first probability (solid), with a dot at the uniform choice."><img data-src="source-coding_files/figure-html/cross-entropy-decomposition-figure-1.svg" alt="Line chart of cross-entropy in bits against the probability assigned to the first value, from 0.02 to 0.98. The curve is a valley. It touches a dashed horizontal line, the entropy of 1.5 bits, at one half. A dot at one third is a little above the line, at 1.585 bits." width="672"></a></p>
+<figure><p><a href="source-coding_files/figure-revealjs/cross-entropy-decomposition-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The cross-entropy for each choice of the first probability (solid), with a dot at the uniform choice."><img data-src="source-coding_files/figure-revealjs/cross-entropy-decomposition-figure-1.svg" alt="Line chart of cross-entropy in bits against the probability assigned to the first value, from 0.02 to 0.98. The curve is a valley. It touches a dashed horizontal line, the entropy of 1.5 bits, at one half. A dot at one third is a little above the line, at 1.585 bits." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -603,6 +603,54 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/entropy.html#def-
 = \tfrac{1}{2} + 0 - \tfrac{1}{4}
 = 0.25.
 \tag{22}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: p, q and x are the letters of the theorem this exercise applies --><div id="exr-code-for-survivors" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (A code built from the survivors of the Titanic)</strong></span> R’s <code>Titanic</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> count the people on board the <em>Titanic</em> by passenger class.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>everyone <span class="ot">&lt;-</span> <span class="fu">apply</span>(Titanic, <span class="st">"Class"</span>, sum)</span>
+<span id="cb4-2"><a aria-label="2"></a>survivors <span class="ot">&lt;-</span> <span class="fu">apply</span>(Titanic, <span class="fu">c</span>(<span class="st">"Class"</span>, <span class="st">"Survived"</span>), sum)[, <span class="st">"Yes"</span>]</span>
+<span id="cb4-3"><a aria-label="3"></a><span class="fu">rbind</span>(everyone, survivors)</span>
+<span id="cb4-4"><a aria-label="4"></a><span class="co">#&gt;           1st 2nd 3rd Crew</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="co">#&gt; everyone  325 285 706  885</span></span>
+<span id="cb4-6"><a aria-label="6"></a><span class="co">#&gt; survivors 203 118 178  212</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>A clerk builds a <a href="#/def-code">binary code</a> for the four passenger classes from the survivors alone. Each passenger class gets the length that <a href="#/thm-wrong-code" class="quarto-xref">Theorem&nbsp;3</a> uses, with <span class="math inline">\(q\)</span> as the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction">fraction</a> of the survivors in that passenger class. The clerk then uses the <a href="#/def-code">code</a> for the passenger class of every person on board.</p>
+<p>Between which two numbers of <a href="./entropy.html#def-bit">bits</a> per person does <a href="#/thm-wrong-code" class="quarto-xref">Theorem&nbsp;3</a> put the <a href="#/def-expected-length">expected length</a> of this code?</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: p, q and x are the letters of the theorem this exercise applies --><div id="sol-code-for-survivors" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span></p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>true_pmf <span class="ot">&lt;-</span> everyone <span class="sc">/</span> <span class="fu">sum</span>(everyone)</span>
+<span id="cb5-2"><a aria-label="2"></a>code_pmf <span class="ot">&lt;-</span> survivors <span class="sc">/</span> <span class="fu">sum</span>(survivors)</span>
+<span id="cb5-3"><a aria-label="3"></a>code_lengths <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="sc">-</span><span class="fu">log2</span>(code_pmf))</span>
+<span id="cb5-4"><a aria-label="4"></a>cross_entropy <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">sum</span>(true_pmf <span class="sc">*</span> <span class="fu">log2</span>(code_pmf))</span>
+<span id="cb5-5"><a aria-label="5"></a>mean_length <span class="ot">&lt;-</span> <span class="fu">sum</span>(true_pmf <span class="sc">*</span> code_lengths)</span>
+<span id="cb5-6"><a aria-label="6"></a><span class="fu">round</span>(<span class="fu">rbind</span>(true_pmf, code_pmf, code_lengths), <span class="dv">3</span>)</span>
+<span id="cb5-7"><a aria-label="7"></a><span class="co">#&gt;                1st   2nd   3rd  Crew</span></span>
+<span id="cb5-8"><a aria-label="8"></a><span class="co">#&gt; true_pmf     0.148 0.129 0.321 0.402</span></span>
+<span id="cb5-9"><a aria-label="9"></a><span class="co">#&gt; code_pmf     0.286 0.166 0.250 0.298</span></span>
+<span id="cb5-10"><a aria-label="10"></a><span class="co">#&gt; code_lengths 2.000 3.000 2.000 2.000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The true <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(p\)</span> are the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction">fractions</a> of everyone on board, and <span class="math inline">\(q\)</span> holds the fractions of the survivors. The <a href="https://morrison-lab.github.io/pds/cross-entropy.html#def-cross-entropy">cross-entropy</a> of <span class="math inline">\(q\)</span> relative to <span class="math inline">\(p\)</span> is</p>
+<p><span id="eq-sol-code-for-survivors"><span class="math display">\[
+\begin{aligned}
+{\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
+&amp;= -\sum_{x} p(x) \log_2 q(x)
+\\ &amp;\approx 1.945.
+\end{aligned}
+\tag{23}\]</span></span></p>
+<p>So <a href="#/thm-wrong-code" class="quarto-xref">Theorem&nbsp;3</a> puts the <a href="#/def-expected-length">expected length</a> at <span class="math inline">\(1.945\)</span> <a href="./entropy.html#def-bit">bits</a> per person or more, and below <span class="math inline">\(2.945\)</span> bits.</p>
+<p>The <a href="#/def-code">code</a> gives second class 3 bits, and each other passenger class 2 bits. Its expected length is</p>
+<p><span id="eq-sol-code-for-survivors-2"><span class="math display">\[
+\begin{aligned}
+L
+&amp;= \sum_{x} p(x) {\ell\mathopen{}\left(x\right)\mathclose{}}
+\\ &amp;\approx 2.129,
+\end{aligned}
+\tag{24}\]</span></span></p>
+<p>which is between the two numbers.</p>
 </div>
 </section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
 <!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
@@ -1337,6 +1385,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

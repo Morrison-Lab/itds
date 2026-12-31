@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 21:25:35 (PST)
+Last modified: 2026-12-30 21:58:40 (PST)
 
 A [binary code](#def-code) writes each value of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) in [bits](entropy.llms.md#def-bit). This page asks how few bits a [code](#def-code) can use [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation). The [source coding theorem](#thm-source-coding) shows that a code that can be read in only one way needs at least the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy), and that some code comes within one bit of it. [Coding with the wrong distribution](#sec-wrong-code) counts the extra bits that a code costs when it was built for a different [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
 
@@ -315,6 +315,66 @@ A [binary code](#def-code) writes each value of a [discrete random variable](htt
 > = \tfrac{1}{2} + 0 - \tfrac{1}{4}
 > = 0.25.
 > \tag{22}$$
+
+> **NOTE:**
+>
+> **Exercise 3 (A code built from the survivors of the Titanic)** R’s `Titanic` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) count the people on board the *Titanic* by passenger class.
+>
+> Show code
+>
+> ``` downlit
+> everyone <- apply(Titanic, "Class", sum)
+> survivors <- apply(Titanic, c("Class", "Survived"), sum)[, "Yes"]
+> rbind(everyone, survivors)
+> #>           1st 2nd 3rd Crew
+> #> everyone  325 285 706  885
+> #> survivors 203 118 178  212
+> ```
+>
+> A clerk builds a [binary code](#def-code) for the four passenger classes from the survivors alone. Each passenger class gets the length that [Theorem 3](#thm-wrong-code) uses, with $q$ as the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the survivors in that passenger class. The clerk then uses the [code](#def-code) for the passenger class of every person on board.
+>
+> Between which two numbers of [bits](entropy.llms.md#def-bit) per person does [Theorem 3](#thm-wrong-code) put the [expected length](#def-expected-length) of this code?
+
+> **NOTE:**
+>
+> *Solution 3*.
+>
+> Show code
+>
+> ``` downlit
+> true_pmf <- everyone / sum(everyone)
+> code_pmf <- survivors / sum(survivors)
+> code_lengths <- ceiling(-log2(code_pmf))
+> cross_entropy <- -sum(true_pmf * log2(code_pmf))
+> mean_length <- sum(true_pmf * code_lengths)
+> round(rbind(true_pmf, code_pmf, code_lengths), 3)
+> #>                1st   2nd   3rd  Crew
+> #> true_pmf     0.148 0.129 0.321 0.402
+> #> code_pmf     0.286 0.166 0.250 0.298
+> #> code_lengths 2.000 3.000 2.000 2.000
+> ```
+>
+> The true [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$ are the [fractions](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of everyone on board, and $q$ holds the fractions of the survivors. The [cross-entropy](https://morrison-lab.github.io/pds/cross-entropy.html#def-cross-entropy) of $q$ relative to $p$ is
+>
+> $$\begin{aligned}
+> {\mathbb{H}\mathopen{}\left(p, q\right)\mathclose{}}
+> &= -\sum_{x} p(x) \log_2 q(x)
+> \\ &\approx 1.945.
+> \end{aligned}
+> \tag{23}$$
+>
+> So [Theorem 3](#thm-wrong-code) puts the [expected length](#def-expected-length) at $1.945$ [bits](entropy.llms.md#def-bit) per person or more, and below $2.945$ bits.
+>
+> The [code](#def-code) gives second class 3 bits, and each other passenger class 2 bits. Its expected length is
+>
+> $$\begin{aligned}
+> L
+> &= \sum_{x} p(x) {\ell\mathopen{}\left(x\right)\mathclose{}}
+> \\ &\approx 2.129,
+> \end{aligned}
+> \tag{24}$$
+>
+> which is between the two numbers.
 
 ## Further reading
 

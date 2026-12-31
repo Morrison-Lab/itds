@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 21:25:35 (PST)
+Last modified: 2026-12-30 21:58:40 (PST)
 
 The [conditional entropy](entropy.llms.md#def-conditional-entropy) is the uncertainty that is left in one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) once we know another. The uncertainty that is removed is the [mutual information](#def-mutual-information) of the two variables. It also tells us which questions are worth asking.
 
