@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 19:54:17 (PST)
+Last modified: 2026-12-30 21:25:35 (PST)
 
 Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) more than one number. A trial estimates the success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of every treatment, and a regression estimates one [coefficient](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) for every [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). A [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) of such an estimate shows how much any other method could improve it. [Assouad’s method](minimax-lower-bounds.llms.md#thm-assouad) finds one by asking a separate question for each component: which of two values does it have? Its simple form uses one separation and one [divergence](https://morrison-lab.github.io/pds/entropy.html#def-divergence) [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) the [components](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), so the worst component [limits](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) every term. [A stronger form](#thm-assouad-averages) has a separate term for each component, and gives lower bounds for groups of different sizes, for [logistic regression](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression), and for a whole curve. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so divergences are in [nats](entropy.llms.md#def-nat).
 
@@ -567,7 +567,7 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 >
 > The block size in the proof of [Theorem 3](#thm-curve-rate) grows with the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size. It is about ${\mathopen{}\left(n/ L\right)\mathclose{}}^{2/3}$, so for $L= 1$ it is $100$ people out of $1000$ and $10{,}000$ people out of $1{,}000{,}000$. A much smaller block has too few [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) to average, and in a much larger block the curve can change too much.
 
-# 5 Exercise and sources
+# 5 Exercises and sources
 
 > **NOTE:**
 >
@@ -583,6 +583,25 @@ Many studies [estimate](https://morrison-lab.github.io/sds/estimation.html#def-e
 > \tag{35}$$
 >
 > In [Equation 13](#eq-unequal-groups), every term is a constant divided by a group size. So the lower bound for the success [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is halved when every group has twice as many patients.
+
+> **NOTE:**
+>
+> **Exercise 2 (Ages in decades)** A [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in [Theorem 2](#thm-logistic-lower-bound) is a person’s age in years. We record the same ages in decades instead.
+>
+> By what factor does the term for this covariate in [Equation 22](#eq-logistic-lower-bound) change?
+
+> **NOTE:**
+>
+> *Solution 2*. An age in decades is one tenth of the age in years, so each value $x_{ij}$ is divided by $10$. The term for the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) becomes
+>
+> $$\begin{aligned}
+> \frac{1}{4 \sum_{i=1}^{n} {\mathopen{}\left(x_{ij} / 10\right)\mathclose{}}^{2}}
+> &= \frac{1}{4 \cdot\tfrac{1}{100} \sum_{i=1}^{n} x_{ij}^2} && \text{(factor)} \\
+> &= 100 \cdot\frac{1}{4 \sum_{i=1}^{n} x_{ij}^2}. && \text{(divide)}
+> \end{aligned}
+> \tag{36}$$
+>
+> The term is $100$ times as large. The [coefficient](https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression) is now the change in the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) for ten years of age, which is ten times the change for one year. Its errors are ten times as large, and their [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) are $100$ times as large.
 
 > **NOTE:**
 >

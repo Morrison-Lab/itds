@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 19:54:13 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 21:25:33 (PST)</p>
 </section><section class="slide level2"><p>A classifier should make few wrong <a href="./fano-inequality.html#def-guess">guesses</a>. The number of wrong guesses is hard to minimize, so most methods minimize a <a href="https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on">convex</a> <a href="#/def-margin-loss">margin loss</a> instead, such as the logistic <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">loss</a>. Such a replacement is a <a href="#/def-surrogate-loss">surrogate loss</a>. This page asks when minimizing a surrogate loss also brings the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of a wrong guess close to its smallest possible value. This probability is the <a href="https://morrison-lab.github.io/sds/classification.html#def-classification">classification</a> error. The answer depends on <a href="#/def-wrong-sign-cost">the cost of the wrong sign</a>. For the logistic loss, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">Shannon entropy</a> and <a href="./testing-two-distributions.html#thm-pinsker">Pinsker’s inequality</a> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> this cost. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>.</p>
 </section><section><section id="sec-margins" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Margins</h1>
@@ -430,7 +430,7 @@ Figure&nbsp;1: The colored curves are the four <a href="#/def-margin-loss">margi
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="surrogate-losses_files/figure-revealjs/margin-losses-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The colored curves are the four margin losses of Example&nbsp;3, against the margin. The gray step is the number of wrong guesses."><img data-src="surrogate-losses_files/figure-revealjs/margin-losses-1.svg" width="672"></a></p>
+<figure><p><a href="surrogate-losses_files/figure-html/margin-losses-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The colored curves are the four margin losses of Example&nbsp;3, against the margin. The gray step is the number of wrong guesses."><img data-src="surrogate-losses_files/figure-html/margin-losses-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -623,7 +623,7 @@ Figure&nbsp;2: The curves are the <a href="#/def-conditional-margin-risk">condit
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="surrogate-losses_files/figure-revealjs/conditional-margin-risk-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The curves are the conditional margin risks under four margin losses, for a label that is 1 with probability 0.7. Each dot marks the lowest place of one curve."><img data-src="surrogate-losses_files/figure-revealjs/conditional-margin-risk-1.svg" width="672"></a></p>
+<figure><p><a href="surrogate-losses_files/figure-html/conditional-margin-risk-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The curves are the conditional margin risks under four margin losses, for a label that is 1 with probability 0.7. Each dot marks the lowest place of one curve."><img data-src="surrogate-losses_files/figure-html/conditional-margin-risk-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -872,7 +872,7 @@ Figure&nbsp;3: Each curve is the <a href="#/def-wrong-sign-cost">cost of the wro
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="surrogate-losses_files/figure-revealjs/wrong-sign-costs-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Each curve is the cost of the wrong sign under one of the four margin losses. The horizontal axis is \delta, the probability of the more probable label minus that of the other."><img data-src="surrogate-losses_files/figure-revealjs/wrong-sign-costs-1.svg" width="672"></a></p>
+<figure><p><a href="surrogate-losses_files/figure-html/wrong-sign-costs-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Each curve is the cost of the wrong sign under one of the four margin losses. The horizontal axis is \delta, the probability of the more probable label minus that of the other."><img data-src="surrogate-losses_files/figure-html/wrong-sign-costs-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1658,41 +1658,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

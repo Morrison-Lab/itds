@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 19:54:17 (PST)
+Last modified: 2026-12-30 21:25:35 (PST)
 
 Fit a small model and a [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) that contains it by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle). The larger model always fits the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) at least as well. The larger model can still be worse for new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). This page compares models by their [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) from the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the data, and shows how much too good a [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) looks on its own sample. The correction gives the [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
 
@@ -370,7 +370,7 @@ Fit a small model and a [larger model](https://morrison-lab.github.io/sds/r-squa
 >
 > *Remark 6* (Sources). Akaike ([1974](#ref-akaike1974new)) describes the criterion and its connection with the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence). Hastie et al. ([2009, sec. 7.4](#ref-hastie2009elements) to 7.7) study a closely related gap, which the book calls the optimism of the [training error](https://morrison-lab.github.io/sds/model-validation.html#def-training-mse), and compare [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) with the [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic).
 
-# 4 Exercise
+# 4 Exercises
 
 > **NOTE:**
 >
@@ -392,6 +392,25 @@ Fit a small model and a [larger model](https://morrison-lab.github.io/sds/r-squa
 > \tag{16}$$
 >
 > The [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Z^2$ does not depend on $n$, and ${\ln\mathopen{}\left(n\right)\mathclose{}}$ tends to infinity, so this probability tends to zero.
+
+> **NOTE:**
+>
+> **Exercise 2 (The sample size at which AIC keeps a small mean)**  
+>
+> Let $d$ be the number of [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in the larger of two [leading-means models](#def-first-means-model). The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in both models is $1$. The [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of number $d$ is $0.15$.
+>
+> What is the smallest [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size for which the model with $d$ means has a smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) than the model with $d - 1$?
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> The exercise compares models with $d$ and $d - 1$ [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation). [Proposition 3](#prp-aic-last-mean) says that the model with $d$ means has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) exactly when
+>
+> $$\frac{n\cdot 0.15^2}{1} > 2.
+> \tag{17}$$
+>
+> The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). Dividing both sides by $0.15^2 = 0.0225$ gives $n> 88.9$. So the smallest [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size is $89$.
 
 # Further reading
 

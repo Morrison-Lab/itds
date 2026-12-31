@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 19:54:17 (PST)
+Last modified: 2026-12-30 21:25:35 (PST)
 
 An [f-divergence](f-divergences.llms.md#def-f-divergence) compares two [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) by the [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). This page compares them by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of one function of the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) instead. Every such function gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the f-divergence, and for a [generator](f-divergences.llms.md#def-divergence-generator) with a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), the best function gives the f-divergence itself. For the [chi-squared divergence](f-divergences.llms.md#def-chi-squared-divergence), this idea leads to a lower bound on the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased).
 
@@ -412,7 +412,7 @@ An [f-divergence](f-divergences.llms.md#def-f-divergence) compares two [distribu
 >
 > The [Cramér–Rao lower bound](https://morrison-lab.github.io/sds/estimator-properties.html#thm-cramer-rao) needs [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) with respect to the parameter. [Corollary 1](#cor-chapman-robbins) does not need them, so it also works for a parameter that takes only separate values, such as the number of defective items in a box. For a [smooth family of mass functions](van-trees-inequality.llms.md#def-smooth-family) with positive [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf), the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the right side of [Equation 18](#eq-chapman-robbins) as $\theta_1$ tends to $\theta$ is one over the expected information, which is the Cramér–Rao lower bound. [Exercise 1](#exr-chi-squared-information) asks for the main step.
 
-# 4 Exercise
+# 4 Exercises
 
 > **NOTE:**
 >
@@ -439,6 +439,29 @@ An [f-divergence](f-divergences.llms.md#def-f-divergence) compares two [distribu
 > \tag{21}$$
 >
 > The fraction $p'_{\theta}(x) / p_{\theta}(x)$ is the derivative of ${\ln\mathopen{}\left(p_{\theta}(x)\right)\mathclose{}}$ with respect to $\theta$, which is the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score). By the [information equality](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-information-equality), the mean of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) score is the [expected information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-einf) ${\mathcal{I}\mathopen{}\left(\theta\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Exercise 2 (The number of defective items in a box)** A box has ten items, and five of them are defective. An inspector draws one item [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) and sees whether it is defective. The parameter is the number of defective items in the box, which can be any whole number from $0$ to $10$.
+>
+> Compare five defective items with six in [Equation 18](#eq-chapman-robbins) to give a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of every [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of this parameter.
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> Let $p_6$ and $p_5$ be the [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) for six and for five defective items. The [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a defective item and of a good one are $(0.6, 0.4)$ with six defective items, and $(0.5, 0.5)$ with five. The [chi-squared divergence](f-divergences.llms.md#def-chi-squared-divergence) is
+>
+> $$\begin{aligned}
+> {{D_{\chi^{2}}}\mathopen{}\left(p_6 \,\Vert\, p_5\right)\mathclose{}}
+> &= \frac{{\mathopen{}\left(0.6 - 0.5\right)\mathclose{}}^2}{0.5} + \frac{{\mathopen{}\left(0.4 - 0.5\right)\mathclose{}}^2}{0.5} && \text{(definition)} \\
+> &= 0.04. && \text{(add)}
+> \end{aligned}
+> \tag{22}$$
+>
+> The two values of the parameter differ by $1$, so the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is at least $1^2 / 0.04 = 25$ when five items are defective.
+>
+> One [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) reaches this [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound). It is $10$ if the item is defective and $0$ if it is good. With five defective items, its variance is $10^2 \cdot 0.5 \cdot 0.5 = 25$.
 
 > **NOTE:**
 >

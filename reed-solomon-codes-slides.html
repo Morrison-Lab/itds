@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 19:54:13 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 21:25:33 (PST)</p>
 </section><section class="slide level2"><p>A <a href="./error-correcting-codes.html#def-reed-solomon-code">Reed–Solomon code</a> recovers the message when fewer than <span class="math inline">\(d / 2\)</span> symbols are corrupted, where <span class="math inline">\(d\)</span> is its <a href="./error-correcting-codes.html#def-hamming-distance">minimum distance</a>. Past that point a received word can be near several codewords, and a decoder can return all of them as a list.</p>
 </section><section id="sec-list-decoding" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> List decoding</h2>
@@ -405,7 +405,7 @@ Figure&nbsp;1: The received word and the two codewords within <a href="./error-c
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="reed-solomon-codes_files/figure-html/list-decoding-reed-solomon-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The received word and the two codewords within distance 2 of it."><img data-src="reed-solomon-codes_files/figure-html/list-decoding-reed-solomon-figure-1.svg" alt="Chart of a symbol from 0 to 4 at each of five positions, 0 to 4. Open circles mark the received word 1, 3, 1, 0, 4. Orange triangles mark the codeword 1, 3, 0, 2, 4, inside the circles at positions 0, 1 and 4. Blue squares mark the codeword 3, 2, 1, 0, 4, inside them at 2, 3 and 4." width="672"></a></p>
+<figure><p><a href="reed-solomon-codes_files/figure-revealjs/list-decoding-reed-solomon-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The received word and the two codewords within distance 2 of it."><img data-src="reed-solomon-codes_files/figure-revealjs/list-decoding-reed-solomon-figure-1.svg" alt="Chart of a symbol from 0 to 4 at each of five positions, 0 to 4. Open circles mark the received word 1, 3, 1, 0, 4. Orange triangles mark the codeword 1, 3, 0, 2, 4, inside the circles at positions 0, 1 and 4. Blue squares mark the codeword 3, 2, 1, 0, 4, inside them at 2, 3 and 4." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -453,6 +453,27 @@ Figure&nbsp;1: The received word and the two codewords within <a href="./error-c
 <p><a href="#/thm-reed-solomon-list-size" class="quarto-xref">Theorem&nbsp;1</a> gives a weaker answer here:</p>
 <p><span id="eq-sol-list-within-two"><span class="math display">\[\frac{\binom{7}{2}}{\binom{5}{2}} = \frac{21}{10} = 2.1, \tag{3}\]</span></span></p>
 <p>so at most two codewords. The theorem gives the better answer at larger distances: within distance <span class="math inline">\(4\)</span>, the <a href="./error-correcting-codes.html#def-hamming-distance">minimum distance</a> gives no such answer, and the theorem still allows at most <span class="math inline">\(\binom{7}{2} / \binom{3}{2} = 7\)</span> codewords.</p>
+</div>
+</section><section class="slide level2"><div id="exr-ten-codewords" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (A list of at most ten codewords)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n, k, and e are the letters of the theorem this exercise uses -->
+<p>Take a <a href="./error-correcting-codes.html#def-reed-solomon-code">Reed–Solomon code</a> with length <span class="math inline">\(n = 15\)</span> and <span class="math inline">\(k = 3\)</span> message symbols.</p>
+<p>What is the largest <a href="./error-correcting-codes.html#def-hamming-distance">distance</a> <span class="math inline">\(e\)</span> at which <a href="#/thm-reed-solomon-list-size" class="quarto-xref">Theorem&nbsp;1</a> gives at most ten <a href="./error-correcting-codes.html#def-block-code">codewords</a>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-ten-codewords" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- n, k, and e are the letters of the theorem this solution uses -->
+<p><a href="#/thm-reed-solomon-list-size" class="quarto-xref">Theorem&nbsp;1</a> gives <span class="math inline">\({\binom{15}{3}} / {\binom{15 - e}{3}}\)</span>, and <span class="math inline">\({\binom{15}{3}} = 455\)</span>. At <a href="./error-correcting-codes.html#def-hamming-distance">distances</a> <span class="math inline">\(7\)</span> and <span class="math inline">\(8\)</span> the values are</p>
+<p><span id="eq-sol-ten-codewords"><span class="math display">\[
+\begin{aligned}
+\frac{455}{{\binom{8}{3}}} &amp;\approx 8.1 &amp;&amp; (e = 7), \\
+\frac{455}{{\binom{7}{3}}} &amp;= 13 &amp;&amp; (e = 8).
+\end{aligned}
+\tag{4}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a> gets smaller as <span class="math inline">\(e\)</span> increases, so every distance above <span class="math inline">\(8\)</span> gives more than <span class="math inline">\(13\)</span>. The largest distance is therefore <span class="math inline">\(e = 7\)</span>.</p>
+<p>The <a href="./error-correcting-codes.html#def-hamming-distance">minimum distance</a> of this <a href="./error-correcting-codes.html#def-block-code">code</a> is <span class="math inline">\(15 - 3 + 1 = 13\)</span>. A decoder that returns one <a href="./error-correcting-codes.html#def-block-code">codeword</a> can correct any <span class="math inline">\(6\)</span> corrupted symbols, because <span class="math inline">\(6\)</span> is less than <span class="math inline">\(13 / 2\)</span>. A decoder that returns all codewords within distance <span class="math inline">\(7\)</span> returns at most <span class="math inline">\(8\)</span> of them, and the right one is there after <span class="math inline">\(7\)</span> corrupted symbols.</p>
 </div>
 </section><section id="further-reading" class="slide level2 unnumbered"><h2>Further reading</h2>
 <!-- Written by tools/reading_list.py from data/resources.yml; edit that file and rerun the script. -->
@@ -1176,6 +1197,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

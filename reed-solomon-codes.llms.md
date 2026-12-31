@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 19:54:17 (PST)
+Last modified: 2026-12-30 21:25:35 (PST)
 
 A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) recovers the message when fewer than $d / 2$ symbols are corrupted, where $d$ is its [minimum distance](error-correcting-codes.llms.md#def-hamming-distance). Past that point a received word can be near several codewords, and a decoder can return all of them as a list.
 
@@ -150,6 +150,30 @@ A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) re
 > $$\frac{\binom{7}{2}}{\binom{5}{2}} = \frac{21}{10} = 2.1, \tag{3}$$
 >
 > so at most two codewords. The theorem gives the better answer at larger distances: within distance $4$, the [minimum distance](error-correcting-codes.llms.md#def-hamming-distance) gives no such answer, and the theorem still allows at most $\binom{7}{2} / \binom{3}{2} = 7$ codewords.
+
+> **NOTE:**
+>
+> **Exercise 2 (A list of at most ten codewords)**  
+>
+> Take a [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) with length $n = 15$ and $k = 3$ message symbols.
+>
+> What is the largest [distance](error-correcting-codes.llms.md#def-hamming-distance) $e$ at which [Theorem 1](#thm-reed-solomon-list-size) gives at most ten [codewords](error-correcting-codes.llms.md#def-block-code)?
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> [Theorem 1](#thm-reed-solomon-list-size) gives ${\binom{15}{3}} / {\binom{15 - e}{3}}$, and ${\binom{15}{3}} = 455$. At [distances](error-correcting-codes.llms.md#def-hamming-distance) $7$ and $8$ the values are
+>
+> $$\begin{aligned}
+> \frac{455}{{\binom{8}{3}}} &\approx 8.1 && (e = 7), \\
+> \frac{455}{{\binom{7}{3}}} &= 13 && (e = 8).
+> \end{aligned}
+> \tag{4}$$
+>
+> The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) gets smaller as $e$ increases, so every distance above $8$ gives more than $13$. The largest distance is therefore $e = 7$.
+>
+> The [minimum distance](error-correcting-codes.llms.md#def-hamming-distance) of this [code](error-correcting-codes.llms.md#def-block-code) is $15 - 3 + 1 = 13$. A decoder that returns one [codeword](error-correcting-codes.llms.md#def-block-code) can correct any $6$ corrupted symbols, because $6$ is less than $13 / 2$. A decoder that returns all codewords within distance $7$ returns at most $8$ of them, and the right one is there after $7$ corrupted symbols.
 
 ## Further reading
 
