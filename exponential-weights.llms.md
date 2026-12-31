@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 19:11:02 (PST)
+Last modified: 2026-12-30 19:54:17 (PST)
 
 For the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score), [a mixture of experts does almost as well as the best of them](online-learning.llms.md#thm-mixture-regret). The mixture gives more [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) to the experts with smaller [total scores](online-learning.llms.md#def-total-logarithmic-score). This page uses the same kind of weights for every [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) with values between $0$ and $1$. Then it uses the mixture to learn a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) from a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 
@@ -158,7 +158,7 @@ For the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score),
 >
 > For two coins, the [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) is the difference between their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a one. By [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker) and [Jensen’s inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen), the expected difference is at most $\sqrt{0.0046 / 2} \approx 0.048$.
 
-# 3 Sources and an exercise
+# 3 Sources and exercises
 
 > **NOTE:**
 >
@@ -166,16 +166,68 @@ For the [logarithmic score](proper-scoring-rules.llms.md#def-logarithmic-score),
 
 > **NOTE:**
 >
-> **Exercise 1 (Enough tosses to learn a coin)** Let the [experts](online-learning.llms.md#def-expert) be $1000$ coins, and let one of them make the tosses.
+> **Exercise 1 (A learning rate that favors the better expert)** As in [Example 1](#exm-exponential-weights), the [losses](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) of two [experts](online-learning.llms.md#def-expert) add to $1$ and $3$ so far.
+>
+> Find the [learning rate](#def-exponential-weights) $\alpha$ that gives the first expert an [exponential weight](#def-exponential-weights) of $0.9$.
+
+> **NOTE:**
+>
+> *Solution 1*. The [exponential weight](#def-exponential-weights) of the first [expert](online-learning.llms.md#def-expert) is
+>
+> $$\frac{{\operatorname{exp}\mathopen{}\left\{-\alpha\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{-\alpha\right\}\mathclose{}} + {\operatorname{exp}\mathopen{}\left\{-3\alpha\right\}\mathclose{}}}
+> = \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{-2\alpha\right\}\mathclose{}}}.
+> \tag{14}$$
+>
+> It is $0.9$ when $1 + {\operatorname{exp}\mathopen{}\left\{-2\alpha\right\}\mathclose{}} = 10 / 9$, which is the same as ${\operatorname{exp}\mathopen{}\left\{-2\alpha\right\}\mathclose{}} = 1 / 9$. Take [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm):
+>
+> $$\alpha= \frac{{\ln\mathopen{}\left(9\right)\mathclose{}}}{2} \approx 1.10.
+> \tag{15}$$
+>
+> [Figure 2](#fig-learning-rate-for-weight) shows this [learning rate](#def-exponential-weights). With a learning rate close to $0$, the past hardly matters, and both [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) are close to $0.5$. As the learning rate grows, the weight of the first expert approaches $1$.
+>
+> Show code
+>
+> ``` downlit
+> rate <- seq(0, 3, by = 0.02)
+> target_rate <- log(9) / 2
+> old_par <- par(mar = c(4.5, 4.5, 1, 1), las = 1)
+> plot(
+>   x = rate,
+>   y = 1 / (1 + exp(-2 * rate)),
+>   type = "l",
+>   lwd = 2,
+>   col = "#0072B2",
+>   ylim = c(0.5, 1),
+>   xlab = "Learning rate",
+>   ylab = "Weight of the first expert"
+> )
+> segments(
+>   x0 = c(target_rate, 0),
+>   y0 = c(0.5, 0.9),
+>   x1 = target_rate,
+>   y1 = 0.9,
+>   lty = 2
+> )
+> points(x = target_rate, y = 0.9, pch = 19)
+> par(old_par)
+> ```
+>
+> [![A curve of the first expert's weight against the learning rate from 0 to 3. It rises from 0.5 at rate 0 and levels off just below 1. Dashed lines mark the weight 0.9 at a rate of about 1.1.](exponential-weights_files/figure-html/learning-rate-for-weight-1.svg)](exponential-weights_files/figure-html/learning-rate-for-weight-1.svg "Figure 2: The exponential weight of the first expert against the learning rate. The dot marks the weight 0.9.")
+>
+> Figure 2: The [exponential weight](#def-exponential-weights) of the first [expert](online-learning.llms.md#def-expert) against the [learning rate](#def-exponential-weights). The dot marks the [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $0.9$.
+
+> **NOTE:**
+>
+> **Exercise 2 (Enough tosses to learn a coin)** Let the [experts](online-learning.llms.md#def-expert) be $1000$ coins, and let one of them make the tosses.
 >
 > Find a number of tosses that makes the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) in [Theorem 3](#thm-online-to-batch) at most $0.01$ [nats](entropy.llms.md#def-nat).
 
 > **NOTE:**
 >
-> *Solution 1*. By [Equation 11](#eq-online-to-batch), it is enough that ${\ln\mathopen{}\left(1000\right)\mathclose{}} / n\le 0.01$. This [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is the same as
+> *Solution 2*. By [Equation 11](#eq-online-to-batch), it is enough that ${\ln\mathopen{}\left(1000\right)\mathclose{}} / n\le 0.01$. This [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is the same as
 >
 > $$n\ge \frac{{\ln\mathopen{}\left(1000\right)\mathclose{}}}{0.01}.
-> \tag{14}$$
+> \tag{16}$$
 >
 > The right side is about $690.8$, so $691$ tosses are enough. Ten times as many coins would need only ${\ln\mathopen{}\left(10\right)\mathclose{}} / 0.01 \approx 230$ more tosses.
 

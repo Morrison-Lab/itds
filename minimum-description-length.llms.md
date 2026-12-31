@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 19:11:02 (PST)
+Last modified: 2026-12-30 19:54:17 (PST)
 
 A model that fits the data well gives the data a short [code](source-coding.llms.md#def-code), but a model that is itself long to describe costs [bits](entropy.llms.md#def-bit) of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.
 
@@ -159,6 +159,28 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 > \tag{2}$$
 >
 > The second is smaller when $1 + n > 3 + 0.152 \, n$, that is, when $n > 2 / 0.848 \approx 2.36$. After two heads the lengths are $3$ and about $3.30$ bits, so the principle keeps the fair coin. After three they are $4$ and about $3.46$ bits, so it chooses the second model.
+
+> **NOTE:**
+>
+> **Exercise 2 (The longest codeword that a better model can have)** A coin lands heads in $16$ of $20$ flips. The fair coin has a [codeword](source-coding.llms.md#def-code) of $1$ [bit](entropy.llms.md#def-bit). A second model has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of heads $0.8$.
+>
+> At most how many bits can the codeword of the second model have if the [minimum description length principle](#def-minimum-description-length) chooses this model?
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> The [codeword](source-coding.llms.md#def-code) can have at most $6$ [bits](entropy.llms.md#def-bit). Let the codeword of the second model have $\ell$ bits. The [two-part description lengths](#def-two-part-description-length) in bits are
+>
+> $$\begin{aligned}
+> \text{fair coin}: \quad & 1 + 20 \log_2 2 = 21, \\
+> \text{second model}: \quad & \ell + 16 \log_2 \frac{1}{0.8} + 4 \log_2 \frac{1}{0.2} \approx \ell + 14.44.
+> \end{aligned}
+> \tag{3}$$
+>
+> The [principle](#def-minimum-description-length) chooses the second model when $\ell + 14.44 < 21$, and this [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality) is the same as $\ell < 6.56$. The number of bits is an [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers), so it is at most $6$.
+>
+> The second model describes the flips with about $5.56$ fewer bits than the fair coin does, and its own codeword may use up to that many more bits than the codeword of the fair coin.
 
 ## Further reading
 

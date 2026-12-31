@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 19:11:02 (PST)
+Last modified: 2026-12-30 19:54:17 (PST)
 
 The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#def-tv-distance) gives the [least total error of a test](testing-two-distributions.llms.md#thm-least-testing-error), but it is hard to compute for many [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). The [Hellinger distance](f-divergences.llms.md#def-hellinger-distance), the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence), and the [chi-squared divergence](f-divergences.llms.md#def-chi-squared-divergence) have simple formulas for independent observations. This page compares these four quantities, so that a value of one of them gives a [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) on another.
 
@@ -550,7 +550,7 @@ The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#d
 >
 > For the coins in [Example 10](#exm-testing-hellinger), the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [Hellinger distance](f-divergences.llms.md#def-hellinger-distance) is about $0.0051$. By [Corollary 4](#cor-hellinger-sample-size), $455$ flips are enough for a [total error](testing-two-distributions.llms.md#def-total-testing-error) of at most $0.1$. The [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) in [Theorem 4](#thm-testing-hellinger) says that fewer than $159$ flips are too few. The best [test](testing-two-distributions.llms.md#def-two-distribution-test) first reaches this total error at $267$ flips.
 
-# 4 Exercise
+# 4 Exercises
 
 > **NOTE:**
 >
@@ -575,6 +575,37 @@ The [total variation distance](https://morrison-lab.github.io/pds/entropy.html#d
 > \tag{27}$$
 >
 > So ${{D_{\chi^{2}}}\mathopen{}\left({p^{\otimes n}} \,\Vert\, {q^{\otimes n}}\right)\mathclose{}} = \mathopen{}\left(1 + {{D_{\chi^{2}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\right)\mathclose{}^{n} - 1$. For two different [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf), it grows exponentially with the number of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), but the [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) grows only [in proportion to the number of observations](testing-two-distributions.llms.md#thm-kl-divergence-n-fold).
+
+> **NOTE:**
+>
+> **Exercise 2 (Too few flips to tell two coins apart)** A coin shows heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.5$ or $0.6$, as in [Example 10](#exm-testing-hellinger). Suppose that we want a [total error](testing-two-distributions.llms.md#def-total-testing-error) of at most $0.1$.
+>
+> Which numbers of flips does [Corollary 3](#cor-total-error-exponential) rule out for every [test](testing-two-distributions.llms.md#def-two-distribution-test)?
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> [Corollary 3](#cor-total-error-exponential) rules out $78$ flips and every smaller number. Let $p$ be the fair coin and $q$ the other coin. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) for one flip is
+>
+> $$\begin{aligned}
+> {{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+> &= 0.5 {\ln\mathopen{}\left(\frac{0.5}{0.6}\right)\mathclose{}} + 0.5 {\ln\mathopen{}\left(\frac{0.5}{0.4}\right)\mathclose{}} \\
+> &\approx 0.0204 \text{ nats}.
+> \end{aligned}
+> \tag{28}$$
+>
+> The [divergence](https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence) for $n$ flips is $n$ times as large. So [Corollary 3](#cor-total-error-exponential) gives a [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) on the [total error](testing-two-distributions.llms.md#def-total-testing-error) of every [test](testing-two-distributions.llms.md#def-two-distribution-test):
+>
+> $${{\operatorname{err}_{{p^{\otimes n}}, {q^{\otimes n}}}}\mathopen{}\left(\Psi\right)\mathclose{}} \ge \tfrac{1}{2} {\operatorname{exp}\mathopen{}\left\{-0.0204 n\right\}\mathclose{}}.
+> \tag{29}$$
+>
+> The right side is more than $0.1$ as long as
+>
+> $$n< \frac{{\ln\mathopen{}\left(5\right)\mathclose{}}}{0.0204} \approx 78.9.
+> \tag{30}$$
+>
+> [Example 11](#exm-hellinger-sample-size) rules out more flips, because the [Bhattacharyya coefficient](#def-bhattacharyya-coefficient) gives a larger lower bound than the divergence does.
 
 > **NOTE:**
 >

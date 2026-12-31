@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 19:10:59 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 19:54:13 (PST)</p>
 </section><section class="slide level2"><p>For the <a href="./proper-scoring-rules.html#def-logarithmic-score">logarithmic score</a>, <a href="./online-learning.html#thm-mixture-regret">a mixture of experts does almost as well as the best of them</a>. The mixture gives more <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight">weight</a> to the experts with smaller <a href="./online-learning.html#def-total-logarithmic-score">total scores</a>. This page uses the same kind of weights for every <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">loss</a> with values between <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>. Then it uses the mixture to learn a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> from a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>.</p>
 </section><section><section id="sec-exponential-weights" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Exponential weights</h1>
@@ -433,7 +433,7 @@ Figure&nbsp;1: The solid curve is the extra <a href="https://morrison-lab.github
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="exponential-weights_files/figure-html/exponential-weights-regret-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The solid curve is the extra loss of the learner on the Old Faithful data. The dashed curve is its bound."><img data-src="exponential-weights_files/figure-html/exponential-weights-regret-1.svg" width="672"></a></p>
+<figure><p><a href="exponential-weights_files/figure-revealjs/exponential-weights-regret-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The solid curve is the extra loss of the learner on the Old Faithful data. The dashed curve is its bound."><img data-src="exponential-weights_files/figure-revealjs/exponential-weights-regret-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -473,20 +473,73 @@ Figure&nbsp;1: The solid curve is the extra <a href="https://morrison-lab.github
 <p>For two coins, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> is the difference between their <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> of a one. By <a href="./testing-two-distributions.html#thm-pinsker">Pinsker’s inequality</a> and <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen">Jensen’s inequality</a>, the expected difference is at most <span class="math inline">\(\sqrt{0.0046 / 2} \approx 0.048\)</span>.</p>
 </div>
 </section></section><section><section id="sec-exponential-weights-exercise" class="title-slide slide level1 center" data-number="3"><h1>
-<span class="header-section-number">3</span> Sources and an exercise</h1>
+<span class="header-section-number">3</span> Sources and exercises</h1>
 
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the rem-exponential-weights-sources div. --><div id="rem-exponential-weights-sources" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Sources). </span><span class="citation" data-cites="freund1997decision">Freund and Schapire (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span> introduced the <a href="#/def-exponential-weights">exponential weights</a> for general <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bounded</a> <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">losses</a>, under the name Hedge. Chapter 2 of <span class="citation" data-cites="cesabianchi2006prediction">Cesa-Bianchi and Lugosi (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span> proves <a href="#/thm-exponential-weights-regret" class="quarto-xref">Theorem&nbsp;2</a> with <a href="https://morrison-lab.github.io/pds/limit-theorems.html#lem-hoeffding">Hoeffding’s lemma</a>. <span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026</a>, equation 17.0.3)</span> turns a sequential method into one for a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> when the loss is <a href="https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on">convex</a>. <a href="#/thm-online-to-batch" class="quarto-xref">Theorem&nbsp;3</a> is this step for the <a href="./proper-scoring-rules.html#def-logarithmic-score">logarithmic score</a>.</p>
 </div>
+</section><section class="slide level2"><div id="exr-learning-rate-for-weight" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (A learning rate that favors the better expert)</strong></span> As in <a href="#/exm-exponential-weights" class="quarto-xref">Example&nbsp;1</a>, the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">losses</a> of two <a href="./online-learning.html#def-expert">experts</a> add to <span class="math inline">\(1\)</span> and <span class="math inline">\(3\)</span> so far.</p>
+<p>Find the <a href="#/def-exponential-weights">learning rate</a> <span class="math inline">\(\alpha\)</span> that gives the first expert an <a href="#/def-exponential-weights">exponential weight</a> of <span class="math inline">\(0.9\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-learning-rate-for-weight" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>The <a href="#/def-exponential-weights">exponential weight</a> of the first <a href="./online-learning.html#def-expert">expert</a> is</p>
+<p><span id="eq-sol-learning-rate-weight"><span class="math display">\[
+\frac{{\operatorname{exp}\mathopen{}\left\{-\alpha\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{-\alpha\right\}\mathclose{}} + {\operatorname{exp}\mathopen{}\left\{-3\alpha\right\}\mathclose{}}}
+= \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{-2\alpha\right\}\mathclose{}}}.
+\tag{14}\]</span></span></p>
+<p>It is <span class="math inline">\(0.9\)</span> when <span class="math inline">\(1 + {\operatorname{exp}\mathopen{}\left\{-2\alpha\right\}\mathclose{}} = 10 / 9\)</span>, which is the same as <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-2\alpha\right\}\mathclose{}} = 1 / 9\)</span>. Take <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>:</p>
+<p><span id="eq-sol-learning-rate-value"><span class="math display">\[
+\alpha= \frac{{\ln\mathopen{}\left(9\right)\mathclose{}}}{2} \approx 1.10.
+\tag{15}\]</span></span></p>
+<p><a href="#/fig-learning-rate-for-weight" class="quarto-xref">Figure&nbsp;2</a> shows this <a href="#/def-exponential-weights">learning rate</a>. With a learning rate close to <span class="math inline">\(0\)</span>, the past hardly matters, and both <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight">weights</a> are close to <span class="math inline">\(0.5\)</span>. As the learning rate grows, the weight of the first expert approaches <span class="math inline">\(1\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>rate <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">3</span>, <span class="at">by =</span> <span class="fl">0.02</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a>target_rate <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">9</span>) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb2-3"><a aria-label="3"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="fl">4.5</span>, <span class="fl">4.5</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a><span class="fu">plot</span>(</span>
+<span id="cb2-5"><a aria-label="5"></a>  <span class="at">x =</span> rate,</span>
+<span id="cb2-6"><a aria-label="6"></a>  <span class="at">y =</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> rate)),</span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb2-8"><a aria-label="8"></a>  <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb2-9"><a aria-label="9"></a>  <span class="at">col =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb2-10"><a aria-label="10"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>),</span>
+<span id="cb2-11"><a aria-label="11"></a>  <span class="at">xlab =</span> <span class="st">"Learning rate"</span>,</span>
+<span id="cb2-12"><a aria-label="12"></a>  <span class="at">ylab =</span> <span class="st">"Weight of the first expert"</span></span>
+<span id="cb2-13"><a aria-label="13"></a>)</span>
+<span id="cb2-14"><a aria-label="14"></a><span class="fu">segments</span>(</span>
+<span id="cb2-15"><a aria-label="15"></a>  <span class="at">x0 =</span> <span class="fu">c</span>(target_rate, <span class="dv">0</span>),</span>
+<span id="cb2-16"><a aria-label="16"></a>  <span class="at">y0 =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.9</span>),</span>
+<span id="cb2-17"><a aria-label="17"></a>  <span class="at">x1 =</span> target_rate,</span>
+<span id="cb2-18"><a aria-label="18"></a>  <span class="at">y1 =</span> <span class="fl">0.9</span>,</span>
+<span id="cb2-19"><a aria-label="19"></a>  <span class="at">lty =</span> <span class="dv">2</span></span>
+<span id="cb2-20"><a aria-label="20"></a>)</span>
+<span id="cb2-21"><a aria-label="21"></a><span class="fu">points</span>(<span class="at">x =</span> target_rate, <span class="at">y =</span> <span class="fl">0.9</span>, <span class="at">pch =</span> <span class="dv">19</span>)</span>
+<span id="cb2-22"><a aria-label="22"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-learning-rate-for-weight" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-learning-rate-for-weight-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The <a href="#/def-exponential-weights">exponential weight</a> of the first <a href="./online-learning.html#def-expert">expert</a> against the <a href="#/def-exponential-weights">learning rate</a>. The dot marks the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight">weight</a> <span class="math inline">\(0.9\)</span>.
+</figcaption><div aria-describedby="fig-learning-rate-for-weight-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="exponential-weights_files/figure-revealjs/learning-rate-for-weight-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The exponential weight of the first expert against the learning rate. The dot marks the weight 0.9."><img data-src="exponential-weights_files/figure-revealjs/learning-rate-for-weight-1.svg" alt="A curve of the first expert's weight against the learning rate from 0 to 3. It rises from 0.5 at rate 0 and levels off just below 1. Dashed lines mark the weight 0.9 at a rate of about 1.1." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="exr-online-to-batch-size" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Enough tosses to learn a coin)</strong></span> Let the <a href="./online-learning.html#def-expert">experts</a> be <span class="math inline">\(1000\)</span> coins, and let one of them make the tosses.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Enough tosses to learn a coin)</strong></span> Let the <a href="./online-learning.html#def-expert">experts</a> be <span class="math inline">\(1000\)</span> coins, and let one of them make the tosses.</p>
 <p>Find a number of tosses that makes the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected</a> <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> in <a href="#/thm-online-to-batch" class="quarto-xref">Theorem&nbsp;3</a> at most <span class="math inline">\(0.01\)</span> <a href="./entropy.html#def-nat">nats</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-online-to-batch-size" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>By <a href="#/eq-online-to-batch" class="quarto-xref">Equation&nbsp;11</a>, it is enough that <span class="math inline">\({\ln\mathopen{}\left(1000\right)\mathclose{}} / n\le 0.01\)</span>. This <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> is the same as</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>By <a href="#/eq-online-to-batch" class="quarto-xref">Equation&nbsp;11</a>, it is enough that <span class="math inline">\({\ln\mathopen{}\left(1000\right)\mathclose{}} / n\le 0.01\)</span>. This <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequality</a> is the same as</p>
 <p><span id="eq-sol-online-to-batch-size"><span class="math display">\[
 n\ge \frac{{\ln\mathopen{}\left(1000\right)\mathclose{}}}{0.01}.
-\tag{14}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p>The right side is about <span class="math inline">\(690.8\)</span>, so <span class="math inline">\(691\)</span> tosses are enough. Ten times as many coins would need only <span class="math inline">\({\ln\mathopen{}\left(10\right)\mathclose{}} / 0.01 \approx 230\)</span> more tosses.</p>
 </div>
 </section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
@@ -1218,6 +1271,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 19:11:02 (PST)
+Last modified: 2026-12-30 19:54:17 (PST)
 
 A classifier should make few wrong [guesses](fano-inequality.llms.md#def-guess). The number of wrong guesses is hard to minimize, so most methods minimize a [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) [margin loss](#def-margin-loss) instead, such as the logistic [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function). Such a replacement is a [surrogate loss](#def-surrogate-loss). This page asks when minimizing a surrogate loss also brings the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a wrong guess close to its smallest possible value. This probability is the [classification](https://morrison-lab.github.io/sds/classification.html#def-classification) error. The answer depends on [the cost of the wrong sign](#def-wrong-sign-cost). For the logistic loss, the [Shannon entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) and [Pinsker’s inequality](testing-two-distributions.llms.md#thm-pinsker) [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) this cost. All [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) on this page are [natural](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
 
@@ -599,7 +599,7 @@ A classifier should make few wrong [guesses](fano-inequality.llms.md#def-guess).
 >
 > Figure 3: Each curve is the [cost of the wrong sign](#def-wrong-sign-cost) under one of the four [margin losses](#def-margin-loss). The horizontal axis is $\delta$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the more probable [label](https://morrison-lab.github.io/sds/classification.html#def-class) minus that of the other.
 
-# 5 Sources and an exercise
+# 5 Sources and exercises
 
 > **NOTE:**
 >
@@ -633,6 +633,28 @@ A classifier should make few wrong [guesses](fano-inequality.llms.md#def-guess).
 > \tag{38}$$
 >
 > Now let $\delta= 1$. A large prediction $s$ makes the conditional margin risk $\text{e}^{-s}$ as close to $0$ as we like, so the formula also holds here.
+
+> **NOTE:**
+>
+> **Exercise 2 (Bounding the classification error through the exponential loss)** Let $m$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that gives a [prediction](#def-real-valued-prediction) for each value of the [features](https://morrison-lab.github.io/sds/model-validation.html#def-feature). Its [excess margin risk](#def-margin-risk) under the [exponential loss](#exm-margin-losses) is $0.02$.
+>
+> At most how large is the [excess error](#def-excess-error) of $m$?
+
+> **NOTE:**
+>
+> *Solution 2*.
+>
+> The [excess error](#def-excess-error) is at most about $0.199$. [Solution 1](#sol-exponential-loss-cost) gives the [cost of the wrong sign](#def-wrong-sign-cost), $1 - \sqrt{1 - \delta^2}$. This cost is $0$ at $\delta= 0$. It is also [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on), because its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\delta/ \sqrt{1 - \delta^2}$ increases with $\delta$. So [Theorem 3](#thm-surrogate-bound) applies with ${\psi\mathopen{}\left(\delta\right)\mathclose{}} = 1 - \sqrt{1 - \delta^2}$. It gives a [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) on the excess error ${R\mathopen{}\left(m\right)\mathclose{}} - {R^{*}}$:
+>
+> $$1 - \sqrt{1 - \mathopen{}\left({R\mathopen{}\left(m\right)\mathclose{}} - {R^{*}}\right)\mathclose{}^2} \le 0.02.
+> \tag{39}$$
+>
+> Solve for the excess error:
+>
+> $${R\mathopen{}\left(m\right)\mathclose{}} - {R^{*}}\le \sqrt{1 - 0.98^2} \approx 0.199.
+> \tag{40}$$
+>
+> An [excess margin risk](#def-margin-risk) of $0.02$ allows an excess error about ten times as large. Under the [hinge loss](#exm-margin-losses), [Example 15](#exm-surrogate-bound) allows an excess error of only $0.02$.
 
 # Further reading
 
