@@ -28,7 +28,7 @@ So @thm-wrong-code puts the [expected length](#def-expected-length) at $`r round
 and below $`r round(cross_entropy + 1, 3)`$ bits.
 
 The [code](#def-code) gives second class `r code_lengths[["2nd"]]` bits,
-and each other class `r code_lengths[["1st"]]` bits.
+and each other passenger class `r code_lengths[["1st"]]` bits.
 Its expected length is
 
 $$

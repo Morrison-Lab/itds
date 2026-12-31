@@ -12,10 +12,10 @@ survivors <- apply(Titanic, c("Class", "Survived"), sum)[, "Yes"]
 rbind(everyone, survivors)
 ```
 
-A clerk builds a [binary code](#def-code) for the four classes from the survivors alone.
-Each class gets the length that @thm-wrong-code uses,
-with $q$ as the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the survivors in that class.
-The clerk then uses the [code](#def-code) for the class of every person on board.
+A clerk builds a [binary code](#def-code) for the four passenger classes from the survivors alone.
+Each passenger class gets the length that @thm-wrong-code uses,
+with $q$ as the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the survivors in that passenger class.
+The clerk then uses the [code](#def-code) for the passenger class of every person on board.
 
 Between which two numbers of [bits](entropy.qmd#def-bit) per person does @thm-wrong-code put the [expected length](#def-expected-length) of this code?
 
