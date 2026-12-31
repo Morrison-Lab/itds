@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 15:42:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 15:58:25 (PST)</p>
 </section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a> gives the <a href="./testing-two-distributions.html#thm-least-testing-error">least total error of a test</a>, but it is hard to compute for many <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>. The <a href="./f-divergences.html#def-hellinger-distance">Hellinger distance</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>, and the <a href="./f-divergences.html#def-chi-squared-divergence">chi-squared divergence</a> have simple formulas for independent observations. This page compares these four quantities, so that a value of one of them gives a <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> on another.</p>
 </section><section><section id="sec-hellinger-total-variation" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Hellinger distance and total variation distance</h1>
@@ -473,7 +473,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-d
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="divergence-inequalities_files/figure-html/hellinger-total-variation-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Total variation distance and squared Hellinger distance between two coins. Each gray point is one pair of heads probabilities, and the curves are the lower bound and the upper bound on the total variation distance."><img data-src="divergence-inequalities_files/figure-html/hellinger-total-variation-1.svg" alt="A cloud of small gray points between two curves, with the squared Hellinger distance from 0 to 1 on the horizontal axis and the total variation distance from 0 to 1 on the vertical axis. The lower curve is the straight diagonal line. The upper curve rises steeply from 0 and flattens as it reaches 1. The two curves meet at 0 and at 1." width="672"></a></p>
+<figure><p><a href="divergence-inequalities_files/figure-revealjs/hellinger-total-variation-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Total variation distance and squared Hellinger distance between two coins. Each gray point is one pair of heads probabilities, and the curves are the lower bound and the upper bound on the total variation distance."><img data-src="divergence-inequalities_files/figure-revealjs/hellinger-total-variation-1.svg" alt="A cloud of small gray points between two curves, with the squared Hellinger distance from 0 to 1 on the horizontal axis and the total variation distance from 0 to 1 on the vertical axis. The lower curve is the straight diagonal line. The upper curve rises steeply from 0 and flattens as it reaches 1. The two curves meet at 0 and at 1." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -624,7 +624,7 @@ Figure&nbsp;2: Four <a href="https://morrison-lab.github.io/pds/entropy.html#def
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="divergence-inequalities_files/figure-html/divergence-chain-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Four divergences of a second coin from a fair coin, for each heads probability of the second coin. The Kullback–Leibler divergence is in nats."><img data-src="divergence-inequalities_files/figure-html/divergence-chain-1.svg" alt="Four U-shaped curves against the heads probability of the second coin, from 0.05 to 0.95. All are 0 at 0.5. At both ends, twice the squared Hellinger distance is about 0.3, the Kullback-Leibler divergence is about 0.8, the logarithm of one plus the chi-squared divergence is about 1.7, and the chi-squared divergence is above the top of the figure at 2." width="672"></a></p>
+<figure><p><a href="divergence-inequalities_files/figure-revealjs/divergence-chain-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Four divergences of a second coin from a fair coin, for each heads probability of the second coin. The Kullback–Leibler divergence is in nats."><img data-src="divergence-inequalities_files/figure-revealjs/divergence-chain-1.svg" alt="Four U-shaped curves against the heads probability of the second coin, from 0.05 to 0.95. All are 0 at 0.5. At both ends, twice the squared Hellinger distance is about 0.3, the Kullback-Leibler divergence is about 0.8, the logarithm of one plus the chi-squared divergence is about 1.7, and the chi-squared divergence is above the top of the figure at 2." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -703,7 +703,7 @@ Figure&nbsp;3: Two <a href="https://morrison-lab.github.io/mds/algebra-convexity
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="divergence-inequalities_files/figure-html/bretagnolle-huber-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Two upper bounds on the total variation distance, from the Kullback–Leibler divergence. The dotted line is at 1, the largest possible total variation distance."><img data-src="divergence-inequalities_files/figure-html/bretagnolle-huber-1.svg" alt="Two rising curves against the divergence from 0 to 5 nats. The dashed curve for Pinsker's inequality starts lower, crosses the solid curve at about 1.6 nats, and passes a dotted horizontal line at height 1 at 2 nats. The solid Bretagnolle-Huber curve bends below the dotted line and approaches it." width="672"></a></p>
+<figure><p><a href="divergence-inequalities_files/figure-revealjs/bretagnolle-huber-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Two upper bounds on the total variation distance, from the Kullback–Leibler divergence. The dotted line is at 1, the largest possible total variation distance."><img data-src="divergence-inequalities_files/figure-revealjs/bretagnolle-huber-1.svg" alt="Two rising curves against the divergence from 0 to 5 nats. The dashed curve for Pinsker's inequality starts lower, crosses the solid curve at about 1.6 nats, and passes a dotted horizontal line at height 1 at 2 nats. The solid Bretagnolle-Huber curve bends below the dotted line and approaches it." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -853,7 +853,7 @@ Figure&nbsp;4: Least <a href="./testing-two-distributions.html#def-total-testing
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="divergence-inequalities_files/figure-html/testing-hellinger-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Least total error of a test between a fair coin and a coin that shows heads with probability 0.6, with an upper bound and a lower bound from the Bhattacharyya coefficient of one flip."><img data-src="divergence-inequalities_files/figure-html/testing-hellinger-1.svg" alt="Three falling curves on a logarithmic vertical axis from 0.0001 to 1, against the number of flips from 0 to 1000. The upper bound is a straight line from 1 to about 0.006. The least total error is a slightly curved line just below it, down to about 0.001. The lower bound is a straight line that starts at 0.5 and falls twice as fast, to 0.0001 before 900 flips." width="672"></a></p>
+<figure><p><a href="divergence-inequalities_files/figure-revealjs/testing-hellinger-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Least total error of a test between a fair coin and a coin that shows heads with probability 0.6, with an upper bound and a lower bound from the Bhattacharyya coefficient of one flip."><img data-src="divergence-inequalities_files/figure-revealjs/testing-hellinger-1.svg" alt="Three falling curves on a logarithmic vertical axis from 0.0001 to 1, against the number of flips from 0 to 1000. The upper bound is a straight line from 1 to about 0.006. The least total error is a slightly curved line just below it, down to about 0.001. The lower bound is a straight line that starts at 0.5 and falls twice as fast, to 0.0001 before 900 flips." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -894,7 +894,7 @@ n\ge \frac{{\ln\mathopen{}\left(1 / \delta\right)\mathclose{}}}{{{d_{\mathrm{H}}
 <p>For the coins in <a href="#/exm-testing-hellinger" class="quarto-xref">Example&nbsp;10</a>, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">squared</a> <a href="./f-divergences.html#def-hellinger-distance">Hellinger distance</a> is about <span class="math inline">\(0.0051\)</span>. By <a href="#/cor-hellinger-sample-size" class="quarto-xref">Corollary&nbsp;4</a>, <span class="math inline">\(455\)</span> flips are enough for a <a href="./testing-two-distributions.html#def-total-testing-error">total error</a> of at most <span class="math inline">\(0.1\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> in <a href="#/thm-testing-hellinger" class="quarto-xref">Theorem&nbsp;4</a> says that fewer than <span class="math inline">\(159\)</span> flips are too few. The best <a href="./testing-two-distributions.html#def-two-distribution-test">test</a> first reaches this total error at <span class="math inline">\(267\)</span> flips.</p>
 </div>
 </section></section><section><section id="sec-divergence-inequalities-exercise" class="title-slide slide level1 center" data-number="4"><h1>
-<span class="header-section-number">4</span> Exercise</h1>
+<span class="header-section-number">4</span> Exercises</h1>
 
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the exr-chi-squared-n-fold div. --><div id="exr-chi-squared-n-fold" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (The chi-squared divergence of independent observations)</strong></span> &nbsp;</p>
@@ -917,6 +917,36 @@ n\ge \frac{{\ln\mathopen{}\left(1 / \delta\right)\mathclose{}}}{{{d_{\mathrm{H}}
 \end{aligned}
 \tag{27}\]</span></span></p>
 <p>So <span class="math inline">\({{D_{\chi^{2}}}\mathopen{}\left({p^{\otimes n}} \,\Vert\, {q^{\otimes n}}\right)\mathclose{}} = \mathopen{}\left(1 + {{D_{\chi^{2}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}\right)\mathclose{}^{n} - 1\)</span>. For two different <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass functions</a>, it grows exponentially with the number of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>, but the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> grows only <a href="./testing-two-distributions.html#thm-kl-divergence-n-fold">in proportion to the number of observations</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-flips-too-few" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Too few flips to tell two coins apart)</strong></span> &nbsp;</p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are the notation of pds for two mass functions -->
+<p>A coin shows heads with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(0.5\)</span> or <span class="math inline">\(0.6\)</span>, as in <a href="#/exm-testing-hellinger" class="quarto-xref">Example&nbsp;10</a>. Suppose that we want a <a href="./testing-two-distributions.html#def-total-testing-error">total error</a> of at most <span class="math inline">\(0.1\)</span>.</p>
+<p>Which numbers of flips does <a href="#/cor-total-error-exponential" class="quarto-xref">Corollary&nbsp;3</a> rule out for every <a href="./testing-two-distributions.html#def-two-distribution-test">test</a>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-flips-too-few" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<!-- check-literal-math-letters: ignore-file -->
+<!-- p and q are the notation of pds for two mass functions -->
+<!-- no-figure: the solution is one short calculation, and @fig-testing-hellinger draws the least total error -->
+<p><a href="#/cor-total-error-exponential" class="quarto-xref">Corollary&nbsp;3</a> rules out <span class="math inline">\(78\)</span> flips and every smaller number. Let <span class="math inline">\(p\)</span> be the fair coin and <span class="math inline">\(q\)</span> the other coin. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> for one flip is</p>
+<p><span id="eq-sol-flips-too-few-one"><span class="math display">\[
+\begin{aligned}
+{{D_{\mathrm{KL}}}\mathopen{}\left(p \,\Vert\, q\right)\mathclose{}}
+&amp;= 0.5 {\ln\mathopen{}\left(\frac{0.5}{0.6}\right)\mathclose{}} + 0.5 {\ln\mathopen{}\left(\frac{0.5}{0.4}\right)\mathclose{}} \\
+&amp;\approx 0.0204 \text{ nats}.
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> for <span class="math inline">\(n\)</span> flips is <a href="./testing-two-distributions.html#thm-kl-divergence-n-fold"><span class="math inline">\(n\)</span> times as large</a>. So <a href="#/cor-total-error-exponential" class="quarto-xref">Corollary&nbsp;3</a> gives a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="./testing-two-distributions.html#def-total-testing-error">total error</a> of every <a href="./testing-two-distributions.html#def-two-distribution-test">test</a>:</p>
+<p><span id="eq-sol-flips-too-few-bound"><span class="math display">\[
+{{\operatorname{err}_{{p^{\otimes n}}, {q^{\otimes n}}}}\mathopen{}\left(\Psi\right)\mathclose{}} \ge \tfrac{1}{2} {\operatorname{exp}\mathopen{}\left\{-0.0204 n\right\}\mathclose{}}.
+\tag{29}\]</span></span></p>
+<p>The right side is more than <span class="math inline">\(0.1\)</span> as long as</p>
+<p><span id="eq-sol-flips-too-few-number"><span class="math display">\[
+n&lt; \frac{{\ln\mathopen{}\left(5\right)\mathclose{}}}{0.0204} \approx 78.9.
+\tag{30}\]</span></span></p>
+<p><a href="#/exm-hellinger-sample-size" class="quarto-xref">Example&nbsp;11</a> rules out more flips, because the <a href="#/def-bhattacharyya-coefficient">Bhattacharyya coefficient</a> gives a larger lower bound than the divergence does.</p>
 </div>
 </section><section class="slide level2"><div id="rem-divergence-inequalities-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Sources). </span><span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span> proves most of these <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality">inequalities</a> for general <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a>. Section 2.2.4 there has the two <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bounds</a> from the <a href="./f-divergences.html#def-hellinger-distance">Hellinger distance</a>, the Bretagnolle–Huber inequality, and the bounds on the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>. Section 9.2.2 there gives the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">squared</a> Hellinger distance between products.</p>
@@ -1639,6 +1669,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 15:42:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 15:58:25 (PST)</p>
 </section><section class="slide level2"><p>A classifier should make few wrong <a href="./fano-inequality.html#def-guess">guesses</a>. The number of wrong guesses is hard to minimize, so most methods minimize a <a href="https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on">convex</a> <a href="#/def-margin-loss">margin loss</a> instead, such as the logistic <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">loss</a>. Such a replacement is a <a href="#/def-surrogate-loss">surrogate loss</a>. This page asks when minimizing a surrogate loss also brings the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of a wrong guess close to its smallest possible value. This probability is the <a href="https://morrison-lab.github.io/sds/classification.html#def-classification">classification</a> error. The answer depends on <a href="#/def-wrong-sign-cost">the cost of the wrong sign</a>. For the logistic loss, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">Shannon entropy</a> and <a href="./testing-two-distributions.html#thm-pinsker">Pinsker’s inequality</a> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> this cost. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>.</p>
 </section><section><section id="sec-margins" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Margins</h1>
@@ -430,7 +430,7 @@ Figure&nbsp;1: The colored curves are the four <a href="#/def-margin-loss">margi
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="surrogate-losses_files/figure-html/margin-losses-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The colored curves are the four margin losses of Example&nbsp;3, against the margin. The gray step is the number of wrong guesses."><img data-src="surrogate-losses_files/figure-html/margin-losses-1.svg" width="672"></a></p>
+<figure><p><a href="surrogate-losses_files/figure-revealjs/margin-losses-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The colored curves are the four margin losses of Example&nbsp;3, against the margin. The gray step is the number of wrong guesses."><img data-src="surrogate-losses_files/figure-revealjs/margin-losses-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -623,7 +623,7 @@ Figure&nbsp;2: The curves are the <a href="#/def-conditional-margin-risk">condit
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="surrogate-losses_files/figure-html/conditional-margin-risk-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The curves are the conditional margin risks under four margin losses, for a label that is 1 with probability 0.7. Each dot marks the lowest place of one curve."><img data-src="surrogate-losses_files/figure-html/conditional-margin-risk-1.svg" width="672"></a></p>
+<figure><p><a href="surrogate-losses_files/figure-revealjs/conditional-margin-risk-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The curves are the conditional margin risks under four margin losses, for a label that is 1 with probability 0.7. Each dot marks the lowest place of one curve."><img data-src="surrogate-losses_files/figure-revealjs/conditional-margin-risk-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -872,7 +872,7 @@ Figure&nbsp;3: Each curve is the <a href="#/def-wrong-sign-cost">cost of the wro
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="surrogate-losses_files/figure-html/wrong-sign-costs-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Each curve is the cost of the wrong sign under one of the four margin losses. The horizontal axis is \delta, the probability of the more probable label minus that of the other."><img data-src="surrogate-losses_files/figure-html/wrong-sign-costs-1.svg" width="672"></a></p>
+<figure><p><a href="surrogate-losses_files/figure-revealjs/wrong-sign-costs-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Each curve is the cost of the wrong sign under one of the four margin losses. The horizontal axis is \delta, the probability of the more probable label minus that of the other."><img data-src="surrogate-losses_files/figure-revealjs/wrong-sign-costs-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -882,7 +882,7 @@ Figure&nbsp;3: Each curve is the <a href="#/def-wrong-sign-cost">cost of the wro
 </div>
 </div>
 </section></section><section><section id="sec-surrogate-sources" class="title-slide slide level1 center" data-number="5"><h1>
-<span class="header-section-number">5</span> Sources and an exercise</h1>
+<span class="header-section-number">5</span> Sources and exercises</h1>
 
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the rem-surrogate-sources div. --><div id="rem-surrogate-sources" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Sources, and what this page leaves out). </span><span class="citation" data-cites="bartlett2006convexity">Bartlett et al. (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span> proved <a href="#/thm-convex-calibrated" class="quarto-xref">Theorem&nbsp;2</a> and <a href="#/thm-surrogate-bound" class="quarto-xref">Theorem&nbsp;3</a>. Their versions allow <a href="https://morrison-lab.github.io/sds/model-validation.html#def-feature">features</a> with any <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a>, and they use the largest <a href="https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on">convex function</a> below the <a href="#/def-wrong-sign-cost">cost of the wrong sign</a>. They also show that a <a href="https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on">convex</a> <a href="#/def-margin-loss">margin loss</a> without a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> at <span class="math inline">\(0\)</span> is never <a href="#/def-classification-calibrated">classification-calibrated</a>. This page follows section 16.1 of <span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-infimum">infimum</a> <span class="math inline">\({R^{*}_{\varphi}}\)</span> is over all <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">functions</a> of the features. If only some functions are allowed, such as the linear ones in <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression">logistic regression</a>, <a href="#/thm-surrogate-bound" class="quarto-xref">Theorem&nbsp;3</a> does not compare <span class="math inline">\(m\)</span> with the best allowed function. <span class="citation" data-cites="duchi2026information">Duchi (<a href="#/references" role="doc-biblioref" onclick="">2026, sec. 16.6</a>)</span> calls this a well-known limitation. Section 14.3 there has a general form of <a href="#/thm-conjugate-loss" class="quarto-xref">Theorem&nbsp;1</a>, and section 16.2 treats more than two <a href="https://morrison-lab.github.io/sds/classification.html#def-class">labels</a>.</p>
@@ -909,6 +909,23 @@ s= \frac{1}{2} {\ln\mathopen{}\left(\frac{\pi}{1 - \pi}\right)\mathclose{}}.
 \end{aligned}
 \tag{38}\]</span></span></p>
 <p>Now let <span class="math inline">\(\delta= 1\)</span>. A large prediction <span class="math inline">\(s\)</span> makes the conditional margin risk <span class="math inline">\(\text{e}^{-s}\)</span> as close to <span class="math inline">\(0\)</span> as we like, so the formula also holds here.</p>
+</div>
+</section><section class="slide level2"><div id="exr-exponential-excess-error" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Bounding the classification error through the exponential loss)</strong></span> Let <span class="math inline">\(m\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">function</a> that gives a <a href="#/def-real-valued-prediction">prediction</a> for each value of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-feature">features</a>. Its <a href="#/def-margin-risk">excess margin risk</a> under the <a href="#/exm-margin-losses">exponential loss</a> is <span class="math inline">\(0.02\)</span>.</p>
+<p>At most how large is the <a href="#/def-excess-error">excess error</a> of <span class="math inline">\(m\)</span>?</p>
+</div>
+</section><section class="slide level2"><div id="sol-exponential-excess-error" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<!-- no-figure: the solution is one short calculation, and @fig-wrong-sign-costs draws the cost that it uses -->
+<p>The <a href="#/def-excess-error">excess error</a> is at most about <span class="math inline">\(0.199\)</span>. <a href="#/sol-exponential-loss-cost" class="quarto-xref">Solution&nbsp;1</a> gives the <a href="#/def-wrong-sign-cost">cost of the wrong sign</a>, <span class="math inline">\(1 - \sqrt{1 - \delta^2}\)</span>. This cost is <span class="math inline">\(0\)</span> at <span class="math inline">\(\delta= 0\)</span>. It is also <a href="https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on">convex</a>, because its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> <span class="math inline">\(\delta/ \sqrt{1 - \delta^2}\)</span> increases with <span class="math inline">\(\delta\)</span>. So <a href="#/thm-surrogate-bound" class="quarto-xref">Theorem&nbsp;3</a> applies with <span class="math inline">\({\psi\mathopen{}\left(\delta\right)\mathclose{}} = 1 - \sqrt{1 - \delta^2}\)</span>. It gives a <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a> on the excess error <span class="math inline">\({R\mathopen{}\left(m\right)\mathclose{}} - {R^{*}}\)</span>:</p>
+<p><span id="eq-sol-exponential-excess-error-bound"><span class="math display">\[
+1 - \sqrt{1 - \mathopen{}\left({R\mathopen{}\left(m\right)\mathclose{}} - {R^{*}}\right)\mathclose{}^2} \le 0.02.
+\tag{39}\]</span></span></p>
+<p>Solve for the excess error:</p>
+<p><span id="eq-sol-exponential-excess-error-value"><span class="math display">\[
+{R\mathopen{}\left(m\right)\mathclose{}} - {R^{*}}\le \sqrt{1 - 0.98^2} \approx 0.199.
+\tag{40}\]</span></span></p>
+<p>An <a href="#/def-margin-risk">excess margin risk</a> of <span class="math inline">\(0.02\)</span> allows an excess error about ten times as large. Under the <a href="#/exm-margin-losses">hinge loss</a>, <a href="#/exm-surrogate-bound" class="quarto-xref">Example&nbsp;15</a> allows an excess error of only <span class="math inline">\(0.02\)</span>.</p>
 </div>
 </section></section><section><section id="further-reading" class="title-slide slide level1 unnumbered center"><h1>Further reading</h1>
 
@@ -1641,6 +1658,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
