@@ -1,15 +1,15 @@
 ::: {#thm-entropy-rate-stationary}
 #### The entropy rate of a stationary sequence is the limiting entropy of the next variable
-<!-- check-literal-math-letters: ignore-file: n is the number of variables, i and s count variables, a is a conditional entropy, and L is a limit -->
+<!-- check-literal-math-letters: ignore-file: r is the entropy rate, n is the number of variables, i and s count variables, a is a conditional entropy, and L is a limit -->
 
 Let $\Rvar_1, \Rvar_2, \ldots$ be a [stationary sequence](#def-stationary-sequence)
 with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
-Then $\Rvar_1, \Rvar_2, \ldots$ has an [entropy rate](#def-entropy-rate),
-and it equals the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) of the [conditional entropies](#def-conditional-entropy) of the next variable:
+Then $\Rvar_1, \Rvar_2, \ldots$ has an [entropy rate](#def-entropy-rate) $r$.
+The entropy rate equals the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) of the [conditional entropies](#def-conditional-entropy) of the next variable
+[@cover2006elements, section 4.2]:
 
 $$
-\lim_{n \to \infty} \frac{1}{n} \, \entropyf{\dsn{\Rvar}}
-= \lim_{n \to \infty} \entropyf{\Rvar_n \given \Rvar_1, \ldots, \Rvar_{n-1}}
+r = \lim_{n \to \infty} \entropyf{\Rvar_n \given \Rvar_1, \ldots, \Rvar_{n-1}}
 $$ {#eq-entropy-rate-stationary}
 
 :::
@@ -19,17 +19,17 @@ $$ {#eq-entropy-rate-stationary}
 Let $a_1 \eqdef \entropyf{\Rvar_1}$,
 and let $a_i \eqdef \entropyf{\Rvar_i \given \Rvar_1, \ldots, \Rvar_{i-1}}$ for each $i \ge 2$.
 
-*The right side has a [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit).*
+*The [conditional entropies](#def-conditional-entropy) have a [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit).*
 The numbers $a_1, a_2, \ldots$ never go up, as @thm-next-entropy-stationary says.
-A [conditional entropy](#def-conditional-entropy) of [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) is at least $0$,
+A conditional entropy of [discrete random variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) is at least $0$,
 since [no surprisal of a discrete value is negative](https://morrison-lab.github.io/pds/entropy.html#cor-surprisal-discrete-nonnegative).
 Numbers that never go up and stay at least $0$ have a limit
 [@wikipedia_monotone_convergence_theorem].
 Let $L$ be that limit.
-Then $a_i \ge L$ for every $i$.
+Since the numbers never go up, no $a_i$ is less than $L$.
 
-*The [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) have the same limit.*
-The [chain rule](#thm-entropy-chain-rule-n) turns the left side into an average:
+*The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) per variable has the same limit.*
+The [chain rule](#thm-entropy-chain-rule-n) turns the entropy per variable into an average of the conditional entropies:
 
 $$
 \begin{aligned}
@@ -46,7 +46,7 @@ so the average is at least $0$ too.
 
 Take any $\epsilon > 0$.
 Since $a_i$ has the limit $L$,
-there is a number $s$ with $a_i - L \le \epsilon$ for every $i > s$.
+there is a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $s$ with $a_i - L \le \epsilon$ for every $i > s$.
 For every $n > s$, split the sum at $s$:
 
 $$
@@ -67,5 +67,6 @@ From then on, the average is between $0$ and $2 \epsilon$.
 The same is true for every $\epsilon > 0$,
 so the average of the $a_i - L$ has the limit $0$,
 and $\frac{1}{n} \, \entropyf{\dsn{\Rvar}}$ has the limit $L$.
+Both sides of @eq-entropy-rate-stationary are therefore equal to $L$.
 
 :::

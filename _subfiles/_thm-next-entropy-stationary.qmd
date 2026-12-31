@@ -4,7 +4,8 @@
 
 Let $\Rvar_1, \Rvar_2, \ldots$ be a [stationary sequence](#def-stationary-sequence)
 with finite [entropies](https://morrison-lab.github.io/pds/entropy.html#def-entropy).
-Then a longer past never raises the [conditional entropy](#def-conditional-entropy) of the next variable.
+Then a longer past never raises the [conditional entropy](#def-conditional-entropy) of the next variable
+[@cover2006elements, section 4.2].
 For every number of variables $n \ge 2$:
 
 $$
@@ -19,7 +20,7 @@ Also, $\entropyf{\Rvar_2 \given \Rvar_1} \le \entropyf{\Rvar_1}$.
 ::: {.proof}
 
 The [conditional mutual information is never negative](#thm-conditional-mutual-information-nonnegative),
-so learning $\Rvar_1$ on top of $\Rvar_2, \ldots, \Rvar_n$ cannot raise the [conditional entropy](#def-conditional-entropy) of $\Rvar_{n+1}$.
+so conditioning on $\Rvar_1$ as well as $\Rvar_2, \ldots, \Rvar_n$ cannot raise the [conditional entropy](#def-conditional-entropy) of $\Rvar_{n+1}$.
 Then shift every variable back by one place:
 
 $$

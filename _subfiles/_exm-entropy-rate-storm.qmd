@@ -1,5 +1,5 @@
 ::: {#exm-entropy-rate-storm}
-#### The past of a storm removes most of the entropy of its next record
+#### In a storm model, the past removes most of the entropy of the next record
 <!-- check-literal-math-letters: ignore-file: n is the number of records, and P is the transition matrix -->
 
 The pds notes build a [Markov chain model of a storm](https://morrison-lab.github.io/pds/markov-chains.html#exm-markov-chain).
@@ -16,6 +16,9 @@ $$
 (\stationary_1, \stationary_2) &= \paren{\tfrac{7}{11}, \tfrac{4}{11}}
 \end{aligned}
 $$ {#eq-exm-entropy-rate-storm}
+
+Suppose that the first record is a hurricane with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $4/11$,
+so that the chain [starts in its stationary distribution](https://morrison-lab.github.io/pds/markov-chains.html#exm-stationary-stays).
 
 The chunk finds the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), in [bits](#def-bit),
 and [averages](https://morrison-lab.github.io/pds/expectation.html#def-expectation) them as in @thm-entropy-rate-markov.
@@ -40,14 +43,15 @@ round(storm_bits, 3)
 
 The [entropy rate](#def-entropy-rate) is about `r sprintf("%.3f", storm_rate)` bits per record.
 A single record, with nothing known about the past, has `r sprintf("%.3f", one_record)` bits.
-So the present strength of the storm removes about `r round(100 * (1 - storm_rate / one_record))`% of the entropy of the next record.
+So in this model, the present strength of the storm removes [on average](https://morrison-lab.github.io/pds/expectation.html#def-expectation) about `r round(100 * (1 - storm_rate / one_record))`% of the entropy of the next record.
 
 ```{r}
 #| label: fig-entropy-rate-storm
 #| fig-cap: >-
 #|   The entropy per record of the storm model, for one to forty records.
 #|   The dashed line is the entropy rate.
-#|   The gray line is the entropy per record if the records were independent.
+#|   The gray line is the entropy per record if the records were independent,
+#|   with the same probabilities 7/11 and 4/11.
 #| fig-alt: >-
 #|   Points fall from about 0.95 bits for one record toward a dashed line at
 #|   about 0.29 bits, and are near 0.30 bits at forty records. A gray line

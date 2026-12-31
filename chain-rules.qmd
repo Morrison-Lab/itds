@@ -67,6 +67,10 @@ and to [mutual information](mutual-information.qmd#def-mutual-information).
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_rem-markov-chain-triple.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_exm-markov-chain-noisy-copies.qmd >}}
 
 {{< slidebreak >}}

@@ -3,11 +3,12 @@
 <!-- check-literal-math-letters: ignore-file: n is the number of tosses -->
 <!-- no-figure: the entropy per toss is the same number for every number of tosses -->
 
-Toss a coin again and again.
+Toss a coin again and again, and let $\Rvar_1, \Rvar_2, \ldots$ be the tosses.
 Each toss is heads with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.1$,
-[independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others.
-Then the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of each toss given the earlier ones is the entropy $\entropyf{\Rvar_1}$ of one toss.
-The [chain rule](#thm-entropy-chain-rule-n) adds $n$ of these equal terms:
+[independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the others.
+Conditioning on the other tosses [leaves the entropy the same](#cor-conditioning-reduces-entropy),
+so the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of each toss given the earlier ones is the entropy $\entropyf{\Rvar_1}$ of one toss.
+For $n$ tosses, the [chain rule](#thm-entropy-chain-rule-n) adds $n$ of these equal terms:
 
 $$
 \begin{aligned}
