@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:10:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:39:21 (PST)</p>
 </section><section class="slide level2"><p>There are many ways to say how different two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> are. Four of them are the <a href="https://morrison-lab.github.io/pds/entropy.html#def-tv-distance">total variation distance</a>, the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a>, the <a href="#/def-chi-squared-divergence">chi-squared divergence</a>, and the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">squared</a> <a href="#/def-hellinger-distance">Hellinger distance</a>. The proofs of their basic properties repeat the same steps. This page gives one definition that covers all four, and proves those properties once.</p>
 </section><section><section id="sec-f-divergences" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Convex functions of a ratio</h1>
@@ -405,7 +405,7 @@ Figure&nbsp;1: Four <a href="#/def-divergence-generator">divergence generators</
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="f-divergences_files/figure-html/divergence-generator-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Four divergence generators, as functions of a positive number t. Each one compares t with 1. Three of the curves bend upward everywhere. The fourth is made of two straight pieces, and it bends upward where they meet."><img data-src="f-divergences_files/figure-html/divergence-generator-1.svg" alt="Four curves against t, from 0 to 3, that all pass through zero at t equal to 1. The squared curve is a parabola that ends highest, at 4 for t equal to 3. The t ln t curve is slightly negative between 0 and 1 and rises to about 3.3. The absolute difference is a V that falls from 0.5 to zero and then rises to 1. The Hellinger curve falls from about 0.47 to zero and then rises to about 0.27, and it is the flattest curve to the right of 1." width="672"></a></p>
+<figure><p><a href="f-divergences_files/figure-revealjs/divergence-generator-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Four divergence generators, as functions of a positive number t. Each one compares t with 1. Three of the curves bend upward everywhere. The fourth is made of two straight pieces, and it bends upward where they meet."><img data-src="f-divergences_files/figure-revealjs/divergence-generator-1.svg" alt="Four curves against t, from 0 to 3, that all pass through zero at t equal to 1. The squared curve is a parabola that ends highest, at 4 for t equal to 3. The t ln t curve is slightly negative between 0 and 1 and rises to about 3.3. The absolute difference is a V that falls from 0.5 to zero and then rises to 1. The Hellinger curve falls from about 0.47 to zero and then rises to about 0.27, and it is the flattest curve to the right of 1." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -551,7 +551,7 @@ Figure&nbsp;2: A fair coin, and a coin that shows heads with <a href="https://mo
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="f-divergences_files/figure-html/hellinger-distance-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: A fair coin, and a coin that shows heads with probability 0.9, as points on the circle of radius 1. The Hellinger distance is the length of the dashed line segment divided by \sqrt{2}."><img data-src="f-divergences_files/figure-html/hellinger-distance-1.svg" alt="A quarter circle of radius 1 with two points on it. The fair coin is at about 0.71 on both axes. The biased coin is at about 0.95 on the horizontal axis and 0.32 on the vertical axis. A straight dashed segment joins the two points." width="441"></a></p>
+<figure><p><a href="f-divergences_files/figure-revealjs/hellinger-distance-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: A fair coin, and a coin that shows heads with probability 0.9, as points on the circle of radius 1. The Hellinger distance is the length of the dashed line segment divided by \sqrt{2}."><img data-src="f-divergences_files/figure-revealjs/hellinger-distance-1.svg" alt="A quarter circle of radius 1 with two points on it. The fair coin is at about 0.71 on both axes. The biased coin is at about 0.95 on the horizontal axis and 0.32 on the vertical axis. A straight dashed segment joins the two points." width="441"></a></p>
 </figure>
 </div>
 </div>
@@ -635,7 +635,7 @@ Figure&nbsp;3: Five quantities that compare a fair coin <span class="math inline
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="f-divergences_files/figure-html/f-divergence-generators-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Five quantities that compare a fair coin p with a coin q that shows heads with probability 0.9. “KL” is short for Kullback–Leibler."><img data-src="f-divergences_files/figure-html/f-divergence-generators-1.svg" alt="Horizontal bars for five quantities. The chi-squared divergence is the longest, about 1.78. The Kullback-Leibler divergence of q from p is about 0.51, the total variation distance is 0.4, the divergence of p from q is about 0.37, and the squared Hellinger distance is the shortest, about 0.11." width="672"></a></p>
+<figure><p><a href="f-divergences_files/figure-revealjs/f-divergence-generators-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Five quantities that compare a fair coin p with a coin q that shows heads with probability 0.9. “KL” is short for Kullback–Leibler."><img data-src="f-divergences_files/figure-revealjs/f-divergence-generators-1.svg" alt="Horizontal bars for five quantities. The chi-squared divergence is the longest, about 1.78. The Kullback-Leibler divergence of q from p is about 0.51, the total variation distance is 0.4, the divergence of p from q is about 0.37, and the squared Hellinger distance is the shortest, about 0.11." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -829,7 +829,7 @@ Figure&nbsp;4: Fraction of each <a href="#/def-f-divergence">f-divergence</a> of
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="f-divergences_files/figure-html/f-divergence-data-processing-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Fraction of each f-divergence of q from p that is left after someone reports the flips with errors. The coin p is fair, and q shows heads with probability 0.9."><img data-src="f-divergences_files/figure-html/f-divergence-data-processing-1.svg" alt="Four decreasing curves against the probability of a reading error, from 0 to 0.5. All compare the fair coin p with the biased coin q, start at 1, and end at 0. The total variation distance falls along a straight line and is the highest. The squared Hellinger distance, the Kullback-Leibler divergence, and the chi-squared divergence fall faster, in that order." width="672"></a></p>
+<figure><p><a href="f-divergences_files/figure-revealjs/f-divergence-data-processing-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Fraction of each f-divergence of q from p that is left after someone reports the flips with errors. The coin p is fair, and q shows heads with probability 0.9."><img data-src="f-divergences_files/figure-revealjs/f-divergence-data-processing-1.svg" alt="Four decreasing curves against the probability of a reading error, from 0 to 0.5. All compare the fair coin p with the biased coin q, start at 1, and end at 0. The total variation distance falls along a straight line and is the highest. The squared Hellinger distance, the Kullback-Leibler divergence, and the chi-squared divergence fall faster, in that order." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1647,6 +1647,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

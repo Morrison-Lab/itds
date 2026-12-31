@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 22:10:09 (PST)
+Last modified: 2026-12-31 01:39:20 (PST)
 
 The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the entropy of a pair of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable). The same [argument](https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument) extends to longer lists of variables and to [mutual information](mutual-information.llms.md#def-mutual-information).
 
@@ -254,6 +254,10 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
+> *Remark 1* (Consecutive variables of a longer Markov chain). A [Markov chain with one set of values](https://morrison-lab.github.io/pds/markov-chains.html#def-markov-chain) is an endless [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable). Any three consecutive variables of that sequence form a Markov chain in the sense of [Definition 2](#def-markov-chain). In [Definition 2](#def-markov-chain), the three variables may instead take values in different [sets](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set).
+
+> **NOTE:**
+>
 > **Example 6 (A chain of noisy copies is a Markov chain)**  
 >
 > In [Example 2](#exm-entropy-chain-rule-n-copies), each of $X_2$ and $X_3$ is a noisy copy of the variable before it. So $X_3$ depends on $X_1$ only through $X_2$. The chunk builds the [joint probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pmf) of $(X_1, X_2, X_3)$ and checks the defining equation of the chain $X_1 \to X_2 \to X_3$ for each value of $X_2$.
@@ -460,7 +464,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
-> *Remark 1* (Guessing a text backward). A reader can guess a text one character at a time from its start, guessing each character from the characters already read. The reader can also guess it from its end, guessing each character from the characters that follow it. Most people find the backward game harder. That raises a question: does a reversed text carry more information per character than the text read forward ([MacKay 2003](#ref-mackay2003information), exercise 8.11)?
+> *Remark 2* (Guessing a text backward). A reader can guess a text one character at a time from its start, guessing each character from the characters already read. The reader can also guess it from its end, guessing each character from the characters that follow it. Most people find the backward game harder. That raises a question: does a reversed text carry more information per character than the text read forward ([MacKay 2003](#ref-mackay2003information), exercise 8.11)?
 
 > **NOTE:**
 >
@@ -659,7 +663,7 @@ The [chain rule for entropy](entropy.llms.md#thm-entropy-chain-rule) splits the 
 
 > **NOTE:**
 >
-> **Exercise 5 (Which guessing game is harder?)** Use [Exercise 1](#exr-reversed-text-total-entropy), [Exercise 2](#exr-forward-n-gram-conditional-entropy) and [Exercise 4](#exr-backward-n-gram-conditional-entropy) to compare the information per character in a reversed text and in the text read forward, and use that comparison to explain the difference in difficulty described in [Remark 1](#rem-reversed-text-guessing).
+> **Exercise 5 (Which guessing game is harder?)** Use [Exercise 1](#exr-reversed-text-total-entropy), [Exercise 2](#exr-forward-n-gram-conditional-entropy) and [Exercise 4](#exr-backward-n-gram-conditional-entropy) to compare the information per character in a reversed text and in the text read forward, and use that comparison to explain the difference in difficulty described in [Remark 2](#rem-reversed-text-guessing).
 
 > **NOTE:**
 >

@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:10:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:39:21 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./concentration-inequalities.html">concentration inequalities</a> say how far one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> can be from its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a>. An <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> often uses many sample means. For example, a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a> estimator compares the average <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> of every parameter value. This page <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bounds</a> the largest of these errors, and then uses the bound for estimators that minimize an average <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function">loss</a>. The number of <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function">functions</a> enters only through its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a>, which is a number of <a href="./entropy.html#def-nat">nats</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-uniform-deviation" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The largest deviation over a set of functions</h1>
@@ -397,7 +397,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/sds/nonparametric-mod
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="uniform-laws_files/figure-html/uniform-deviation-cdf-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The empirical CDF of 40 simulated observations from the uniform distribution on the interval from 0 to 1, and the CDF. The uniform deviation is the length of the vertical segment."><img data-src="uniform-laws_files/figure-html/uniform-deviation-cdf-1.svg" width="672"></a></p>
+<figure><p><a href="uniform-laws_files/figure-revealjs/uniform-deviation-cdf-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The empirical CDF of 40 simulated observations from the uniform distribution on the interval from 0 to 1, and the CDF. The uniform deviation is the length of the vertical segment."><img data-src="uniform-laws_files/figure-revealjs/uniform-deviation-cdf-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -625,7 +625,7 @@ Figure&nbsp;2: The <a href="#/def-metric-entropy">metric entropy</a> of the line
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="uniform-laws_files/figure-html/covering-number-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The metric entropy of the lines through the origin with slopes between 0 and 1."><img data-src="uniform-laws_files/figure-html/covering-number-1.svg" width="672"></a></p>
+<figure><p><a href="uniform-laws_files/figure-revealjs/covering-number-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The metric entropy of the lines through the origin with slopes between 0 and 1."><img data-src="uniform-laws_files/figure-revealjs/covering-number-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -721,7 +721,7 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/pds/loss-risk.html#de
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="uniform-laws_files/figure-html/m-estimator-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The risk for a fair coin and the empirical risk for 30 heads in 50 flips. Each dot is at the lowest value of its curve."><img data-src="uniform-laws_files/figure-html/m-estimator-1.svg" width="672"></a></p>
+<figure><p><a href="uniform-laws_files/figure-revealjs/m-estimator-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The risk for a fair coin and the empirical risk for 30 heads in 50 flips. Each dot is at the lowest value of its curve."><img data-src="uniform-laws_files/figure-revealjs/m-estimator-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1577,6 +1577,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

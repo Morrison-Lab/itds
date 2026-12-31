@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:10:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:39:21 (PST)</p>
 </section><section class="slide level2"><p>Flip a coin <span class="math inline">\(100\)</span> times. There are <span class="math inline">\(2^{100}\)</span> possible <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-finite-sequence">sequences</a> of heads and tails. If the coin is biased, almost all of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> is on a tiny fraction of them. The <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of one flip tells us roughly how many are in this fraction, so it also tells us how many <a href="./entropy.html#def-bit">bits</a> we need to store each flip of a long sequence. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page have base <span class="math inline">\(2\)</span>, so entropies and <a href="https://morrison-lab.github.io/pds/entropy.html#def-surprisal">surprisals</a> are in bits.</p>
 </section><section><section id="sec-average-surprisal" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The average surprisal of a sequence</h1>
@@ -441,7 +441,7 @@ Figure&nbsp;1: <a href="#/def-average-surprisal">Average surprisal</a> of the fi
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="typical-sets_files/figure-html/asymptotic-equipartition-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Average surprisal of the first flips of a coin that shows heads with probability 0.9, for eight simulated people."><img data-src="typical-sets_files/figure-html/asymptotic-equipartition-1.svg" alt="Average surprisal in bits against the number of flips, from 1 to 5000, on a logarithmic horizontal axis. Eight thin blue lines, one per person, all begin at 0.15, and some jump above 1 within the first ten flips. They draw together as the number of flips grows. At 5000 flips all eight are within about 0.03 of a dashed horizontal line at 0.469, the entropy." width="672"></a></p>
+<figure><p><a href="typical-sets_files/figure-revealjs/asymptotic-equipartition-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Average surprisal of the first flips of a coin that shows heads with probability 0.9, for eight simulated people."><img data-src="typical-sets_files/figure-revealjs/asymptotic-equipartition-1.svg" alt="Average surprisal in bits against the number of flips, from 1 to 5000, on a logarithmic horizontal axis. Eight thin blue lines, one per person, all begin at 0.15, and some jump above 1 within the first ten flips. They draw together as the number of flips grows. At 5000 flips all eight are within about 0.03 of a dashed horizontal line at 0.469, the entropy." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -523,7 +523,7 @@ Figure&nbsp;2: <a href="#/def-average-surprisal">Average surprisal</a> of <span 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="typical-sets_files/figure-html/typical-set-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Average surprisal of 100 flips. The gray band is the entropy plus or minus 0.1."><img data-src="typical-sets_files/figure-html/typical-set-1.svg" alt="Average surprisal in bits against the number of tails in 100 flips, from 0 to 30. The points lie on a rising straight line, from 0.15 at no tails to about 1.1 at 30 tails. A gray horizontal band from 0.369 to 0.569 surrounds a dashed line at the entropy, 0.469. The points for 7 to 13 tails are filled and lie in the band. The other points are hollow and lie outside it." width="672"></a></p>
+<figure><p><a href="typical-sets_files/figure-revealjs/typical-set-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Average surprisal of 100 flips. The gray band is the entropy plus or minus 0.1."><img data-src="typical-sets_files/figure-revealjs/typical-set-1.svg" alt="Average surprisal in bits against the number of tails in 100 flips, from 0 to 30. The points lie on a rising straight line, from 0.15 at no tails to about 1.1 at 30 tails. A gray horizontal band from 0.369 to 0.569 surrounds a dashed line at the entropy, 0.469. The points for 7 to 13 tails are filled and lie in the band. The other points are hollow and lie outside it." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -624,7 +624,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="typical-sets_files/figure-html/typical-set-probability-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Probability that the average surprisal of the flips is within 0.1 bits of the entropy, and its lower bound."><img data-src="typical-sets_files/figure-html/typical-set-probability-1.svg" alt="Probability against the number of flips, from 20 to 5000, on a logarithmic horizontal axis. Blue dots for the true probability rise unevenly from about 0.3 at 20 flips to 0.76 at 100 and almost 1 at 1000. An orange dashed curve for the lower bound is 0 until about 90 flips, then rises to 0.91 at 1000 and 0.98 at 5000. The dots are above the curve everywhere." width="672"></a></p>
+<figure><p><a href="typical-sets_files/figure-revealjs/typical-set-probability-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Probability that the average surprisal of the flips is within 0.1 bits of the entropy, and its lower bound."><img data-src="typical-sets_files/figure-revealjs/typical-set-probability-1.svg" alt="Probability against the number of flips, from 20 to 5000, on a logarithmic horizontal axis. Blue dots for the true probability rise unevenly from about 0.3 at 20 flips to 0.76 at 100 and almost 1 at 1000. An orange dashed curve for the lower bound is 0 until about 90 flips, then rises to 0.91 at 1000 and 0.98 at 5000. The dots are above the curve everywhere." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -836,7 +836,7 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="typical-sets_files/figure-html/fixed-length-code-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Probability that the best fixed-length code can store the flips of a coin that shows heads with probability 0.9."><img data-src="typical-sets_files/figure-html/fixed-length-code-1.svg" alt="Probability that the best fixed-length code works, against the number of binary digits per flip, from 0 to 1. The light blue line for 10 flips rises gradually from 0.35 at 0 to 1 at 1. The medium blue line for 100 flips is near 0 up to 0.2, crosses 0.5 at about 0.43, and is near 1 from 0.65 on. The dark blue line for 1000 flips is near 0 up to 0.39 and near 1 from 0.55 on, with a steep rise between them. A vertical dashed line marks the entropy, 0.469." width="672"></a></p>
+<figure><p><a href="typical-sets_files/figure-revealjs/fixed-length-code-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Probability that the best fixed-length code can store the flips of a coin that shows heads with probability 0.9."><img data-src="typical-sets_files/figure-revealjs/fixed-length-code-1.svg" alt="Probability that the best fixed-length code works, against the number of binary digits per flip, from 0 to 1. The light blue line for 10 flips rises gradually from 0.35 at 0 to 1 at 1. The medium blue line for 100 flips is near 0 up to 0.2, crosses 0.5 at about 0.43, and is near 1 from 0.65 on. The dark blue line for 1000 flips is near 0 up to 0.39 and near 1 from 0.55 on, with a steep rise between them. A vertical dashed line marks the entropy, 0.469." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1643,6 +1643,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

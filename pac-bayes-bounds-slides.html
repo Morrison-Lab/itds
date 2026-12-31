@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:10:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:39:21 (PST)</p>
 </section><section class="slide level2"><p>An analyst often looks at a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> first, and then decides which <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> to <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a>. The largest of several <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample means</a> tends to be larger than the mean that it estimates. Two results give <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound">upper bounds</a> on the error of a sample mean chosen after seeing the sample. The first uses the <a href="./mutual-information.html#def-mutual-information">information</a> that the choice contains about the sample. The second is a PAC-Bayes <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound">bound</a>, which uses the <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">divergence</a> between <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight">weights</a> chosen before and after seeing the sample. Both follow from <a href="#/thm-change-of-distribution">one inequality</a>. All <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a> on this page are <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">natural</a>, so <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropies</a> are in <a href="./entropy.html#def-nat">nats</a>.</p>
 </section><section><section id="sec-change-of-distribution" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Changing the distribution of a mean</h1>
@@ -438,7 +438,7 @@ Figure&nbsp;1: Average fraction of throws that show the most frequent face of th
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="pac-bayes-bounds_files/figure-html/selection-gap-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Average fraction of throws that show the most frequent face of the sample, and the average probability of that face in the population."><img data-src="pac-bayes-bounds_files/figure-html/selection-gap-1.svg" width="672"></a></p>
+<figure><p><a href="pac-bayes-bounds_files/figure-revealjs/selection-gap-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Average fraction of throws that show the most frequent face of the sample, and the average probability of that face in the population."><img data-src="pac-bayes-bounds_files/figure-revealjs/selection-gap-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -554,7 +554,7 @@ Figure&nbsp;2: <a href="#/def-selection-gap">Selection gap</a> of the most frequ
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="pac-bayes-bounds_files/figure-html/selection-gap-count-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Selection gap of the most frequent face, and the two upper bounds of Corollary&nbsp;1."><img data-src="pac-bayes-bounds_files/figure-html/selection-gap-count-1.svg" width="672"></a></p>
+<figure><p><a href="pac-bayes-bounds_files/figure-revealjs/selection-gap-count-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Selection gap of the most frequent face, and the two upper bounds of Corollary&nbsp;1."><img data-src="pac-bayes-bounds_files/figure-revealjs/selection-gap-count-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -685,7 +685,7 @@ Figure&nbsp;3: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="pac-bayes-bounds_files/figure-html/pac-bayes-one-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Fraction of Wolf’s throws that show each face. The bars show the error bounds of Corollary&nbsp;3 for a uniform q and the level of the example. The dashed line is at 1 / 6, the probability of each face of a fair die."><img data-src="pac-bayes-bounds_files/figure-html/pac-bayes-one-1.svg" width="672"></a></p>
+<figure><p><a href="pac-bayes-bounds_files/figure-revealjs/pac-bayes-one-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Fraction of Wolf’s throws that show each face. The bars show the error bounds of Corollary&nbsp;3 for a uniform q and the level of the example. The dashed line is at 1 / 6, the probability of each face of a fair die."><img data-src="pac-bayes-bounds_files/figure-revealjs/pac-bayes-one-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -780,7 +780,7 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/mds/algebra-convexity.htm
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="pac-bayes-bounds_files/figure-html/rounded-answers-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Upper bound of Theorem&nbsp;4 on the selection gap, when each reply is rounded to two decimals."><img data-src="pac-bayes-bounds_files/figure-html/rounded-answers-1.svg" width="672"></a></p>
+<figure><p><a href="pac-bayes-bounds_files/figure-revealjs/rounded-answers-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Upper bound of Theorem&nbsp;4 on the selection gap, when each reply is rounded to two decimals."><img data-src="pac-bayes-bounds_files/figure-revealjs/rounded-answers-1.svg" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1584,6 +1584,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

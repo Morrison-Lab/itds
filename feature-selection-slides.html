@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:10:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:39:21 (PST)</p>
 </section><section class="slide level2"><p>A <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data set</a> often has more <a href="https://morrison-lab.github.io/sds/model-validation.html#def-feature">features</a> than a <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction">prediction</a> needs. The <a href="./mutual-information.html#def-mutual-information">mutual information</a> between some features and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome">outcome</a> is the drop that they allow in the <a href="./proper-scoring-rules.html#thm-forecast-information">best expected logarithmic score</a>. So it compares sets of features before anyone chooses a model.</p>
 </section><section><section id="sec-what-each-feature-adds" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Adding features one by one</h1>
@@ -429,7 +429,7 @@ Figure&nbsp;1: What each fact adds to the ones before it about survival on the T
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="feature-selection_files/figure-html/titanic-feature-order-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: What each fact adds to the ones before it about survival on the Titanic. Cabin type adds 0.056 bits after sex and 0.071 after age."><img data-src="feature-selection_files/figure-html/titanic-feature-order-1.svg" alt="Two stacked horizontal bars of equal length, about 0.22 bits. In the top bar sex comes first with 0.142 bits, then cabin adds 0.056 and age 0.022. In the bottom bar age comes first with 0.006 bits, then cabin adds 0.071 and sex 0.143." width="672"></a></p>
+<figure><p><a href="feature-selection_files/figure-revealjs/titanic-feature-order-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: What each fact adds to the ones before it about survival on the Titanic. Cabin type adds 0.056 bits after sex and 0.071 after age."><img data-src="feature-selection_files/figure-revealjs/titanic-feature-order-1.svg" alt="Two stacked horizontal bars of equal length, about 0.22 bits. In the top bar sex comes first with 0.142 bits, then cabin adds 0.056 and age 0.022. In the bottom bar age comes first with 0.006 bits, then cabin adds 0.071 and sex 0.143." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -560,7 +560,7 @@ Figure&nbsp;2: The average <a href="#/def-plug-in-information">plug-in estimate<
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="feature-selection_files/figure-html/plug-in-too-high-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The average plug-in estimate for labels that say nothing about survival."><img data-src="feature-selection_files/figure-html/plug-in-too-high-1.svg" alt="A rising curve of estimated bits about survival against the number of possible labels, from 2 to 2201 on a logarithmic scale. The estimate is near 0 for 2 labels, passes the 0.142 bits of sex at about 350 labels, and reaches about 0.58 at 2201. A dotted line marks the 0.908 bits of the entropy of survival, which numbering the passengers would reach." width="672"></a></p>
+<figure><p><a href="feature-selection_files/figure-revealjs/plug-in-too-high-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The average plug-in estimate for labels that say nothing about survival."><img data-src="feature-selection_files/figure-revealjs/plug-in-too-high-1.svg" alt="A rising curve of estimated bits about survival against the number of possible labels, from 2 to 2201 on a logarithmic scale. The estimate is near 0 for 2 labels, passes the 0.142 bits of sex at about 350 labels, and reaches about 0.58 at 2201. A dotted line marks the 0.908 bits of the entropy of survival, which numbering the passengers would reach." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1344,6 +1344,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

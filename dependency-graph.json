@@ -20,6 +20,10 @@
      "title": "Chain rules and stationary sequences"
     },
     {
+     "page": "entropy-rate",
+     "title": "Entropy rate"
+    },
+    {
      "page": "min-entropy",
      "title": "Min-entropy"
     }
@@ -1372,6 +1376,46 @@
    "title": "Surprisal of a continuous value is the logarithm of the rarity",
    "external": false,
    "position": 8
+  },
+  {
+   "id": "itds/entropy-rate#def-entropy-rate",
+   "site": "itds",
+   "page": "entropy-rate",
+   "div": "def-entropy-rate",
+   "kind": "def",
+   "title": "Entropy rate",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "itds/entropy-rate#thm-entropy-rate-markov",
+   "site": "itds",
+   "page": "entropy-rate",
+   "div": "thm-entropy-rate-markov",
+   "kind": "thm",
+   "title": "The entropy rate of a stationary Markov chain is the average entropy of its rows",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "itds/entropy-rate#thm-entropy-rate-stationary",
+   "site": "itds",
+   "page": "entropy-rate",
+   "div": "thm-entropy-rate-stationary",
+   "kind": "thm",
+   "title": "The entropy rate of a stationary sequence is the limiting entropy of the next variable",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "itds/entropy-rate#thm-next-entropy-stationary",
+   "site": "itds",
+   "page": "entropy-rate",
+   "div": "thm-next-entropy-stationary",
+   "kind": "thm",
+   "title": "In a stationary sequence, a longer past never raises the entropy of the next variable",
+   "external": false,
+   "position": 1
   },
   {
    "id": "itds/error-correcting-codes#def-block-code",
@@ -4834,6 +4878,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree"
   },
   {
+   "id": "mds/algebra-polynomials#def-sequence-limit",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-sequence-limit",
+   "kind": "def",
+   "title": "sequence limit",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit"
+  },
+  {
    "id": "mds/algebra-polynomials#def-slope",
    "site": "mds",
    "page": "algebra-polynomials",
@@ -5562,6 +5616,36 @@
    "title": "risk",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-risk"
+  },
+  {
+   "id": "pds/markov-chains#def-stationary-distribution",
+   "site": "pds",
+   "page": "markov-chains",
+   "div": "def-stationary-distribution",
+   "kind": "def",
+   "title": "stationary distribution",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/markov-chains.html#def-stationary-distribution"
+  },
+  {
+   "id": "pds/markov-chains#def-time-homogeneous",
+   "site": "pds",
+   "page": "markov-chains",
+   "div": "def-time-homogeneous",
+   "kind": "def",
+   "title": "time homogeneous",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/markov-chains.html#def-time-homogeneous"
+  },
+  {
+   "id": "pds/markov-chains#def-transition-matrix",
+   "site": "pds",
+   "page": "markov-chains",
+   "div": "def-transition-matrix",
+   "kind": "def",
+   "title": "transition matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/markov-chains.html#def-transition-matrix"
   },
   {
    "id": "pds/multivariate-gaussian#def-mvn",
@@ -9618,6 +9702,114 @@
   [
    "itds/entropy#thm-surprisal-log-rarity-continuous",
    "pds/random-variables#def-pdf"
+  ],
+  [
+   "itds/entropy-rate#def-entropy-rate",
+   "itds/entropy#def-joint-entropy"
+  ],
+  [
+   "itds/entropy-rate#def-entropy-rate",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "itds/entropy-rate#def-entropy-rate",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "itds/entropy-rate#def-entropy-rate",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-markov",
+   "itds/entropy-rate#def-entropy-rate"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-markov",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-markov",
+   "lads/linear-algebra-vectors#def-weight"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-markov",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-markov",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-markov",
+   "pds/markov-chains#def-stationary-distribution"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-markov",
+   "pds/markov-chains#def-time-homogeneous"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-markov",
+   "pds/markov-chains#def-transition-matrix"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-stationary",
+   "itds/chain-rules#def-stationary-sequence"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-stationary",
+   "itds/chain-rules#thm-entropy-chain-rule-n"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-stationary",
+   "itds/entropy#def-conditional-entropy"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-stationary",
+   "itds/entropy-rate#def-entropy-rate"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-stationary",
+   "itds/entropy-rate#thm-next-entropy-stationary"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-stationary",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-stationary",
+   "pds/entropy#cor-surprisal-discrete-nonnegative"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-stationary",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "itds/entropy-rate#thm-entropy-rate-stationary",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "itds/entropy-rate#thm-next-entropy-stationary",
+   "itds/chain-rules#def-stationary-sequence"
+  ],
+  [
+   "itds/entropy-rate#thm-next-entropy-stationary",
+   "itds/chain-rules#thm-conditional-mutual-information-nonnegative"
+  ],
+  [
+   "itds/entropy-rate#thm-next-entropy-stationary",
+   "itds/entropy#def-conditional-entropy"
+  ],
+  [
+   "itds/entropy-rate#thm-next-entropy-stationary",
+   "itds/mutual-information#cor-conditioning-reduces-entropy"
+  ],
+  [
+   "itds/entropy-rate#thm-next-entropy-stationary",
+   "pds/entropy#def-entropy"
+  ],
+  [
+   "itds/entropy-rate#thm-next-entropy-stationary",
+   "pds/joint-conditional#def-joint-pmf"
   ],
   [
    "itds/error-correcting-codes#def-block-code",

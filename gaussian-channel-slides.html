@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:10:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:39:21 (PST)</p>
 </section><section class="slide level2"><p>A radio, a wire, and a measuring instrument all send numbers, and each adds some <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise">noise</a>. If the numbers could be as large as we like, widely spaced values would get through almost any noise. When their size is restricted, the noise decides how many <a href="./entropy.html#def-bit">bits</a> get through.</p>
 </section><section><section id="sec-gaussian-channel" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Adding noise to a number</h1>
@@ -388,7 +388,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/random-variables.
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="gaussian-channel_files/figure-html/gaussian-channel-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The density of the output for each voltage, and the overall density."><img data-src="gaussian-channel_files/figure-html/gaussian-channel-1.svg" alt="Three density curves against the output, from minus 5 to 5. A blue dashed bell is centered at minus 1, and an orange dotted bell is centered at 1. The two bells overlap a great deal. A black solid curve, the average of the two bells, is lower and wider, with a flat top around 0." width="672"></a></p>
+<figure><p><a href="gaussian-channel_files/figure-revealjs/gaussian-channel-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The density of the output for each voltage, and the overall density."><img data-src="gaussian-channel_files/figure-revealjs/gaussian-channel-1.svg" alt="Three density curves against the output, from minus 5 to 5. A blue dashed bell is centered at minus 1, and an orange dotted bell is centered at 1. The two bells overlap a great deal. A black solid curve, the average of the two bells, is lower and wider, with a flat top around 0." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -572,7 +572,7 @@ Figure&nbsp;2: The <a href="#/def-gaussian-channel-capacity">capacity of a Gauss
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="gaussian-channel_files/figure-html/gaussian-channel-capacity-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The capacity of a Gaussian channel, and the information that two voltages carry."><img data-src="gaussian-channel_files/figure-html/gaussian-channel-capacity-1.svg" alt="Two curves of bits per use against the signal-to-noise ratio, from 0.1 to 20. Both start near 0.07 bits and are close together up to a ratio of about 1. The capacity keeps rising, to about 2.2 bits at a ratio of 20. The curve for two voltages levels off just below 1 bit from a ratio of about 8." width="672"></a></p>
+<figure><p><a href="gaussian-channel_files/figure-revealjs/gaussian-channel-capacity-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The capacity of a Gaussian channel, and the information that two voltages carry."><img data-src="gaussian-channel_files/figure-revealjs/gaussian-channel-capacity-1.svg" alt="Two curves of bits per use against the signal-to-noise ratio, from 0.1 to 20. Both start near 0.07 bits and are close together up to a ratio of about 1. The capacity keeps rising, to about 2.2 bits at a ratio of 20. The curve for two voltages levels off just below 1 bit from a ratio of about 8." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1348,6 +1348,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

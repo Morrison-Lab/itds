@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:10:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:39:21 (PST)</p>
 </section><section class="slide level2"><p><a href="./source-coding.html">Source coding</a> shows that the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of a source is the least average length of a <a href="./source-coding.html#def-code">code</a> for it, up to one <a href="./entropy.html#def-bit">bit</a>. This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.</p>
 </section><section id="sec-prefix-codes" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Prefix codes</h2>
@@ -558,7 +558,7 @@ Figure&nbsp;1: The <a href="#/def-huffman-code">Huffman code</a> of this example
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="huffman-codes_files/figure-html/huffman-code-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The Huffman code of this example as a tree, with each codeword above the probability p of its value."><img data-src="huffman-codes_files/figure-html/huffman-code-figure-1.svg" alt="Binary tree with five leaves, one for each value of X. Each branch to the left is labeled 0 and each branch to the right is labeled 1. Each leaf shows the probability of its value, and the path of digits from the top to the leaf is its codeword." width="672"></a></p>
+<figure><p><a href="huffman-codes_files/figure-revealjs/huffman-code-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The Huffman code of this example as a tree, with each codeword above the probability p of its value."><img data-src="huffman-codes_files/figure-revealjs/huffman-code-figure-1.svg" alt="Binary tree with five leaves, one for each value of X. Each branch to the left is labeled 0 and each branch to the right is labeled 1. Each leaf shows the probability of its value, and the path of digits from the top to the leaf is its codeword." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1416,6 +1416,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

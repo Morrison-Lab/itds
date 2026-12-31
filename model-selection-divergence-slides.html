@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:10:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:39:21 (PST)</p>
 </section><section class="slide level2"><p>Fit a small model and a <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models">larger model</a> that contains it by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood</a>. The larger model always fits the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> at least as well. The larger model can still be worse for new <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>. This page compares models by their <a href="https://morrison-lab.github.io/pds/entropy.html#def-kl-divergence">Kullback–Leibler divergence</a> from the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> of the data, and shows how much too good a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted model</a> looks on its own sample. The correction gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">Akaike information criterion</a>.</p>
 </section><section><section id="sec-expected-log-loss" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Loss on a sample and loss on new data</h1>
@@ -579,7 +579,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/expectation.html#def-
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="model-selection-divergence_files/figure-html/optimism-means-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Means, over many samples of 20 patients, of the expected log loss and the average log loss of fitted models of ten blood measurements. Each model estimates the means of the first few measurements and sets the others to 0. The smallest possible expected log loss is subtracted from both."><img data-src="model-selection-divergence_files/figure-html/optimism-means-1.svg" alt="Two sets of connected points show mean losses against the number of estimated means, from 0 to 10. Both start at the same height, about 0.77 nats, at 0 means and fall steeply at first. The solid line for new observations is lowest at 4 means, at about 0.16 nats, and rises slowly to 0.25 at 10. The dashed line for the sample keeps falling, to about minus 0.25 at 10." width="672"></a></p>
+<figure><p><a href="model-selection-divergence_files/figure-revealjs/optimism-means-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Means, over many samples of 20 patients, of the expected log loss and the average log loss of fitted models of ten blood measurements. Each model estimates the means of the first few measurements and sets the others to 0. The smallest possible expected log loss is subtracted from both."><img data-src="model-selection-divergence_files/figure-revealjs/optimism-means-1.svg" alt="Two sets of connected points show mean losses against the number of estimated means, from 0 to 10. Both start at the same height, about 0.77 nats, at 0 means and fall steeply at first. The solid line for new observations is lowest at 4 means, at about 0.16 nats, and rises slowly to 0.25 at 10. The dashed line for the sample keeps falling, to about minus 0.25 at 10." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -695,7 +695,7 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="model-selection-divergence_files/figure-html/aic-last-mean-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Probability that AIC keeps one more mean in a Gaussian model with variance 1, for a true mean of 0.2 and for a true mean of 0."><img data-src="model-selection-divergence_files/figure-html/aic-last-mean-1.svg" alt="Two curves of the probability of keeping the last mean against the number of observations, from 1 to 500. For a true mean of 0, a dashed line is flat at about 0.16. For a true mean of 0.2, a solid curve starts at about 0.17, passes one half near 50 observations, and is almost 1 from about 300." width="672"></a></p>
+<figure><p><a href="model-selection-divergence_files/figure-revealjs/aic-last-mean-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Probability that AIC keeps one more mean in a Gaussian model with variance 1, for a true mean of 0.2 and for a true mean of 0."><img data-src="model-selection-divergence_files/figure-revealjs/aic-last-mean-1.svg" alt="Two curves of the probability of keeping the last mean against the number of observations, from 1 to 500. For a true mean of 0, a dashed line is flat at about 0.16. For a true mean of 0.2, a solid curve starts at about 0.17, passes one half near 50 observations, and is almost 1 from about 300." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1485,6 +1485,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

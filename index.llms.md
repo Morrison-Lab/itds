@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 22:10:09 (PST)
+Last modified: 2026-12-31 01:39:20 (PST)
 
 ## Welcome
 
@@ -23,6 +23,7 @@ A planned topic still to come is [channel codes](channel-capacity.llms.md#def-ch
 - [Surprisal and conditional entropy](entropy.llms.md): [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) and its units, and [joint](entropy.llms.md#def-joint-entropy) and [conditional entropy](entropy.llms.md#def-conditional-entropy)
 - [Mutual information and questions](mutual-information.llms.md): [mutual information](mutual-information.llms.md#def-mutual-information), the [information gain](mutual-information.llms.md#def-information-gain) of decision trees, and how much a question can tell us
 - [Chain rules and stationary sequences](chain-rules.llms.md): the [data processing inequality](chain-rules.llms.md#thm-data-processing-inequality), and text read forward and backward
+- [Entropy rate](entropy-rate.llms.md): the [entropy rate](entropy-rate.llms.md#def-entropy-rate) of a [stationary sequence](chain-rules.llms.md#def-stationary-sequence), and its [formula for a Markov chain](entropy-rate.llms.md#thm-entropy-rate-markov)
 - [Min-entropy](min-entropy.llms.md): the [min-entropy](min-entropy.llms.md#def-min-entropy), which measures how hard a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) is to guess in one try
 
 ### Coding

@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:10:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:39:21 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> is the uncertainty that is left in one <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> once we know another. The uncertainty that is removed is the <a href="#/def-mutual-information">mutual information</a> of the two variables. It also tells us which questions are worth asking.</p>
 </section><section><section id="sec-mutual-information" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Mutual information</h1>
@@ -498,7 +498,7 @@
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hair-eye-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The percentage of students with each eye color, for each hair color.
 </figcaption><div aria-describedby="fig-hair-eye-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="mutual-information_files/figure-html/fig-hair-eye-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The percentage of students with each eye color, for each hair color."><img data-src="mutual-information_files/figure-html/fig-hair-eye-1.png" alt="Four stacked horizontal bars, one for each hair color, split by eye color. Brown eyes fill about 63 percent of the bar for black hair and 6 percent of the bar for blond hair. Blue eyes fill about 19 percent of the bar for black hair and 74 percent of the bar for blond hair. Hazel and green eyes appear in every bar." width="672"></a>
+<a href="mutual-information_files/figure-revealjs/fig-hair-eye-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The percentage of students with each eye color, for each hair color."><img data-src="mutual-information_files/figure-revealjs/fig-hair-eye-1.png" alt="Four stacked horizontal bars, one for each hair color, split by eye color. Brown eyes fill about 63 percent of the bar for black hair and 6 percent of the bar for blond hair. Blue eyes fill about 19 percent of the bar for black hair and 74 percent of the bar for blond hair. Hazel and green eyes appear in every bar." width="672"></a>
 </div>
 </figure>
 </div>
@@ -664,7 +664,7 @@ Figure&nbsp;1: The percentage of students with each eye color, for each hair col
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mutual-information-bars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The entropies of a fair coin <span class="math inline">\(X\)</span> and its noisy copy <span class="math inline">\(Y\)</span>, in bits, as bars. The bottom row splits the joint entropy into the two conditional entropies and the mutual information. Adapted from the bar diagram of <span class="citation" data-cites="mackay2003information">(<a href="#/references" role="doc-biblioref" onclick="">MacKay 2003, fig. 8.1</a>)</span>.
 </figcaption><div aria-describedby="fig-mutual-information-bars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="mutual-information_files/figure-html/fig-mutual-information-bars-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The entropies of a fair coin X and its noisy copy Y, in bits, as bars. The bottom row splits the joint entropy into the two conditional entropies and the mutual information. Adapted from the bar diagram of [@mackay2003information, Figure 8.1]."><img data-src="mutual-information_files/figure-html/fig-mutual-information-bars-1.svg" alt="Four rows of horizontal bars on a common axis in bits. The top bar, the joint entropy of X and Y, runs from 0 to about 1.72. The second, the entropy of X, runs from 0 to 1. The third, the entropy of Y, runs from about 0.72 to 1.72. The bottom row splits the top bar into three pieces: the conditional entropy of X given Y from 0 to about 0.72, the mutual information from about 0.72 to 1, and the conditional entropy of Y given X from 1 to about 1.72." width="672"></a>
+<a href="mutual-information_files/figure-revealjs/fig-mutual-information-bars-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The entropies of a fair coin X and its noisy copy Y, in bits, as bars. The bottom row splits the joint entropy into the two conditional entropies and the mutual information. Adapted from the bar diagram of [@mackay2003information, Figure 8.1]."><img data-src="mutual-information_files/figure-revealjs/fig-mutual-information-bars-1.svg" alt="Four rows of horizontal bars on a common axis in bits. The top bar, the joint entropy of X and Y, runs from 0 to about 1.72. The second, the entropy of X, runs from 0 to 1. The third, the entropy of Y, runs from about 0.72 to 1.72. The bottom row splits the top bar into three pieces: the conditional entropy of X given Y from 0 to about 0.72, the mutual information from about 0.72 to 1, and the conditional entropy of Y given X from 1 to about 1.72." width="672"></a>
 </div>
 </figure>
 </div>
@@ -913,7 +913,7 @@ p(x) \ln \frac{q(x)}{p(x)} \le q(x) - p(x),
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-titanic-class-entropy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: The entropy of survival within each class. The dashed line is the entropy with the class unknown, and the dotted line is the conditional entropy given the class.
 </figcaption><div aria-describedby="fig-titanic-class-entropy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="mutual-information_files/figure-html/fig-titanic-class-entropy-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The entropy of survival within each class. The dashed line is the entropy with the class unknown, and the dotted line is the conditional entropy given the class."><img data-src="mutual-information_files/figure-html/fig-titanic-class-entropy-1.png" alt="Four bars. First class at about 0.95 bits and second class at about 0.98 bits rise above the dashed line at about 0.91 bits. Third class at about 0.81 bits and the crew at about 0.79 bits stay below the dashed line and below the dotted line at about 0.85 bits." width="576"></a>
+<a href="mutual-information_files/figure-revealjs/fig-titanic-class-entropy-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The entropy of survival within each class. The dashed line is the entropy with the class unknown, and the dotted line is the conditional entropy given the class."><img data-src="mutual-information_files/figure-revealjs/fig-titanic-class-entropy-1.png" alt="Four bars. First class at about 0.95 bits and second class at about 0.98 bits rise above the dashed line at about 0.91 bits. Third class at about 0.81 bits and the crew at about 0.79 bits stay below the dashed line and below the dotted line at about 0.85 bits." width="576"></a>
 </div>
 </figure>
 </div>
@@ -1261,7 +1261,7 @@ Table&nbsp;2: The colors in each branch of split B.
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-first-weighing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: The mutual information of the odd coin and the answer of the first weighing. The dashed line is the most that three possible answers can carry.
 </figcaption><div aria-describedby="fig-first-weighing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="mutual-information_files/figure-html/fig-first-weighing-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The mutual information of the odd coin and the answer of the first weighing. The dashed line is the most that three possible answers can carry."><img data-src="mutual-information_files/figure-html/fig-first-weighing-1.png" alt="Six points, for 1 to 6 coins on each side. The mutual information rises from about 0.82 bits at 1 coin to the dashed line at about 1.58 bits at 4 coins, and falls to 1 bit at 6 coins." width="576"></a>
+<a href="mutual-information_files/figure-revealjs/fig-first-weighing-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The mutual information of the odd coin and the answer of the first weighing. The dashed line is the most that three possible answers can carry."><img data-src="mutual-information_files/figure-revealjs/fig-first-weighing-1.png" alt="Six points, for 1 to 6 coins on each side. The mutual information rises from about 0.82 bits at 1 coin to the dashed line at about 1.58 bits at 4 coins, and falls to 1 bit at 6 coins." width="576"></a>
 </div>
 </figure>
 </div>
@@ -2027,6 +2027,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

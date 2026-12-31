@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:10:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:39:21 (PST)</p>
 </section><section class="slide level2"><p>A cipher hides a message from an eavesdropper who sees only the ciphertext. <a href="./mutual-information.html#def-mutual-information">Mutual information</a> says exactly how much the ciphertext can reveal, and so how much key a cipher needs.</p>
 </section><section id="sec-perfect-secrecy" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Perfect secrecy</h2>
@@ -457,7 +457,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/probability-basic
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="perfect-secrecy_files/figure-html/perfect-secrecy-key-entropy-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The probability of each message before and after the ciphertext 0 is seen."><img data-src="perfect-secrecy_files/figure-html/perfect-secrecy-key-entropy-figure-1.svg" alt="Grouped bars for the four messages 0, 1, 2 and 3. Before the ciphertext is seen, their probabilities are 0.4, 0.3, 0.2 and 0.1. With the two-digit key they stay the same after it is seen. With the one-digit key they become 0.8, 0, 0 and 0.2." width="672"></a></p>
+<figure><p><a href="perfect-secrecy_files/figure-revealjs/perfect-secrecy-key-entropy-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The probability of each message before and after the ciphertext 0 is seen."><img data-src="perfect-secrecy_files/figure-revealjs/perfect-secrecy-key-entropy-figure-1.svg" alt="Grouped bars for the four messages 0, 1, 2 and 3. Before the ciphertext is seen, their probabilities are 0.4, 0.3, 0.2 and 0.1. With the two-digit key they stay the same after it is seen. With the one-digit key they become 0.8, 0, 0 and 0.2." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1213,6 +1213,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

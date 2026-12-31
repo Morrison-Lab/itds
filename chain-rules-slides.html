@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:10:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 01:39:21 (PST)</p>
 </section><section class="slide level2"><p>The <a href="./entropy.html#thm-entropy-chain-rule">chain rule for entropy</a> splits the entropy of a pair of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>. The same <a href="https://morrison-lab.github.io/mcs/chapters/rules-of-inference.html#def-logical-argument">argument</a> extends to longer lists of variables and to <a href="./mutual-information.html#def-mutual-information">mutual information</a>.</p>
 </section><section><section id="sec-chain-rules" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Chain rules</h1>
@@ -523,6 +523,9 @@
 <p><span class="theorem-title"><strong>Definition 2 (Markov chain of three random variables)</strong></span> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">Discrete random variables</a> <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> form a <strong>Markov chain</strong> <span class="math inline">\(X \to Y \to Z\)</span> <span class="citation" data-cites="cover2006elements">(<a href="#/references" role="doc-biblioref" onclick="">Cover and Thomas 2006, sec. 2.8</a>)</span> if <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-cind">conditionally independent</a> given <span class="math inline">\(Y\)</span>: for every value <span class="math inline">\(y\)</span> with <span class="math inline">\(\mathbb{P}(Y=y) &gt; 0\)</span> and all values <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span>,</p>
 <p><span id="eq-markov-chain"><span class="math display">\[\mathbb{P}(X=x, Z=z \mid Y=y) = \mathbb{P}(X=x \mid Y=y) \, \mathbb{P}(Z=z \mid Y=y). \tag{13}\]</span></span></p>
 </div>
+</section><section class="slide level2"><div id="rem-markov-chain-triple" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Consecutive variables of a longer Markov chain). </span>A <a href="https://morrison-lab.github.io/pds/markov-chains.html#def-markov-chain">Markov chain with one set of values</a> is an endless <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence">sequence</a> of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>. Any three consecutive variables of that sequence form a Markov chain in the sense of <a href="#/def-markov-chain" class="quarto-xref">Definition&nbsp;2</a>. In <a href="#/def-markov-chain" class="quarto-xref">Definition&nbsp;2</a>, the three variables may instead take values in different <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set">sets</a>.</p>
+</div>
 </section><section class="slide level2"><div id="exm-markov-chain-noisy-copies" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (A chain of noisy copies is a Markov chain)</strong></span> &nbsp;</p>
 <!-- no-figure: the example reports a handful of numbers, with nothing to plot -->
@@ -641,7 +644,7 @@ Figure&nbsp;1: The <a href="./mutual-information.html#def-mutual-information">mu
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="chain-rules_files/figure-html/data-processing-inequality-noisy-copies-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The mutual information of the first variable with the last one in a chain of noisy copies."><img data-src="chain-rules_files/figure-html/data-processing-inequality-noisy-copies-figure-1.svg" alt="Bar chart of bits about the first variable against the number of noisy copies, from 0 to 10. The bars fall quickly: 1 bit with no copy, 0.278 after one, 0.096 after two, 0.034 after three, and almost nothing after five." width="672"></a></p>
+<figure><p><a href="chain-rules_files/figure-revealjs/data-processing-inequality-noisy-copies-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The mutual information of the first variable with the last one in a chain of noisy copies."><img data-src="chain-rules_files/figure-revealjs/data-processing-inequality-noisy-copies-figure-1.svg" alt="Bar chart of bits about the first variable against the number of noisy copies, from 0 to 10. The bars fall quickly: 1 bit with no copy, 0.278 after one, 0.096 after two, 0.034 after three, and almost nothing after five." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -697,7 +700,7 @@ Figure&nbsp;1: The <a href="./mutual-information.html#def-mutual-information">mu
 <p>The sequence is a 3-gram model, because <span class="math inline">\(X_t\)</span> is fixed by <span class="math inline">\(X_{t-2}\)</span>, one of the two variables just before it.</p>
 </div>
 </section><section class="slide level2"><div id="rem-reversed-text-guessing" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Guessing a text backward). </span>A reader can guess a text one character at a time from its start, guessing each character from the characters already read. The reader can also guess it from its end, guessing each character from the characters that follow it. Most people find the backward game harder. That raises a question: does a reversed text carry more information per character than the text read forward <span class="citation" data-cites="mackay2003information">(<a href="#/references" role="doc-biblioref" onclick="">MacKay 2003</a>, exercise 8.11)</span>?</p>
+<p><span class="proof-title"><em>Remark 2</em> (Guessing a text backward). </span>A reader can guess a text one character at a time from its start, guessing each character from the characters already read. The reader can also guess it from its end, guessing each character from the characters that follow it. Most people find the backward game harder. That raises a question: does a reversed text carry more information per character than the text read forward <span class="citation" data-cites="mackay2003information">(<a href="#/references" role="doc-biblioref" onclick="">MacKay 2003</a>, exercise 8.11)</span>?</p>
 </div>
 </section><section class="slide level2"><div id="exr-reversed-text-total-entropy" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (The whole text has the same entropy in both orders)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variables</a>. Read the variables forward, and add up the <a href="https://morrison-lab.github.io/pds/entropy.html#def-entropy">entropy</a> of each one given those before it. Then read them backward and do the same:</p>
@@ -861,7 +864,7 @@ p(x_t \mid x_{t+1}, \ldots, x_n)
 \tag{48}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-reversed-text-information" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Which guessing game is harder?)</strong></span> Use <a href="#/exr-reversed-text-total-entropy" class="quarto-xref">Exercise&nbsp;1</a>, <a href="#/exr-forward-n-gram-conditional-entropy" class="quarto-xref">Exercise&nbsp;2</a> and <a href="#/exr-backward-n-gram-conditional-entropy" class="quarto-xref">Exercise&nbsp;4</a> to compare the information per character in a reversed text and in the text read forward, and use that comparison to explain the difference in difficulty described in <a href="#/rem-reversed-text-guessing" class="quarto-xref">Remark&nbsp;1</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Which guessing game is harder?)</strong></span> Use <a href="#/exr-reversed-text-total-entropy" class="quarto-xref">Exercise&nbsp;1</a>, <a href="#/exr-forward-n-gram-conditional-entropy" class="quarto-xref">Exercise&nbsp;2</a> and <a href="#/exr-backward-n-gram-conditional-entropy" class="quarto-xref">Exercise&nbsp;4</a> to compare the information per character in a reversed text and in the text read forward, and use that comparison to explain the difference in difficulty described in <a href="#/rem-reversed-text-guessing" class="quarto-xref">Remark&nbsp;2</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-reversed-text-information" class="proof solution">
 <p><span class="proof-title"><em>Solution 5</em>. </span><a href="#/exr-forward-n-gram-conditional-entropy" class="quarto-xref">Exercise&nbsp;2</a> and <a href="#/exr-backward-n-gram-conditional-entropy" class="quarto-xref">Exercise&nbsp;4</a> give each character away from the ends of the text the same <a href="./entropy.html#def-conditional-entropy">conditional entropy</a> forward and backward, and <a href="#/exr-reversed-text-total-entropy" class="quarto-xref">Exercise&nbsp;1</a> gives the whole text the same sum of conditional entropies forward and backward. So the reversed text carries no more information per character than the text read forward. The two games tie only on average: in English, “q” is almost always followed by “u”, but “u” is rarely preceded by “q”, so a single guess can be easy one way and hard the other.</p>
@@ -1595,6 +1598,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
