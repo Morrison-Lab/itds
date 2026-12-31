@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 01:39:21 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 02:04:40 (PST)</p>
 </section><section class="slide level2"><p>An error-correcting code adds redundancy to a message so that the receiver can still recover it after some symbols are changed. This page covers the basic definitions, the Hamming and <a href="#/def-reed-solomon-code">Reed–Solomon codes</a>, and then how codes that can be decoded by reading only a few symbols lead to central results of computational complexity.</p>
 </section><section id="sec-codes-and-distance" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Codes and distance</h2>
@@ -428,7 +428,7 @@ Figure&nbsp;1: The <a href="#/def-hamming-distance">Hamming distance</a> between
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="error-correcting-codes_files/figure-revealjs/hamming-distance-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The Hamming distance between each two of the four codewords."><img data-src="error-correcting-codes_files/figure-revealjs/hamming-distance-figure-1.svg" alt="Square with one of the codewords 0000, 0011, 1111 and 1100 at each corner. Each of the four sides is labeled 2, and each of the two dashed diagonals is labeled 4." width="672"></a></p>
+<figure><p><a href="error-correcting-codes_files/figure-html/hamming-distance-figure-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The Hamming distance between each two of the four codewords."><img data-src="error-correcting-codes_files/figure-html/hamming-distance-figure-1.svg" alt="Square with one of the codewords 0000, 0011, 1111 and 1100 at each corner. Each of the four sides is labeled 2, and each of the two dashed diagonals is labeled 4." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -520,7 +520,7 @@ Figure&nbsp;2: The eight words that can arrive when the <a href="./channel-capac
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="error-correcting-codes_files/figure-revealjs/repetition-code-distance-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The eight words that can arrive when the repetition code sends 000 or 111, the two large markers. Every word is one edge or less from exactly one of the two codewords."><img data-src="error-correcting-codes_files/figure-revealjs/repetition-code-distance-1.svg" alt="A cube with the eight three-digit binary words at its corners. The corner 000 and the three corners one edge away from it, 100, 010 and 001, are blue circles. The corner 111 and the three corners one edge away from it, 011, 101 and 110, are orange squares. The corners 000 and 111 are larger than the others." width="672"></a></p>
+<figure><p><a href="error-correcting-codes_files/figure-html/repetition-code-distance-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The eight words that can arrive when the repetition code sends 000 or 111, the two large markers. Every word is one edge or less from exactly one of the two codewords."><img data-src="error-correcting-codes_files/figure-html/repetition-code-distance-1.svg" alt="A cube with the eight three-digit binary words at its corners. The corner 000 and the three corners one edge away from it, 100, 010 and 001, are blue circles. The corner 111 and the three corners one edge away from it, 011, 101 and 110, are orange squares. The corners 000 and 111 are larger than the others." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -628,7 +628,7 @@ Figure&nbsp;3: The received word <span class="math inline">\(0101110\)</span> ag
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="error-correcting-codes_files/figure-revealjs/hamming-code-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The received word 0101110 against the rows of H. A row’s check fails when the received word has an odd number of 1s in its blue columns. Column 5 is the only one with a 1 in the first and third rows and a 0 in the second."><img data-src="error-correcting-codes_files/figure-revealjs/hamming-code-1.svg" alt="A grid with three rows and seven columns that shows the parity-check matrix. Blue cells are ones and white cells are zeros. Under the columns is the received word, 0 1 0 1 1 1 0. The first row has ones in columns 4 to 7 and is marked &quot;fails&quot;. The second row has ones in columns 2, 3, 6 and 7 and is marked &quot;passes&quot;. The third row has ones in columns 1, 3, 5 and 7 and is marked &quot;fails&quot;. An orange box surrounds column 5, which has ones in the first and third rows only." width="672"></a></p>
+<figure><p><a href="error-correcting-codes_files/figure-html/hamming-code-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The received word 0101110 against the rows of H. A row’s check fails when the received word has an odd number of 1s in its blue columns. Column 5 is the only one with a 1 in the first and third rows and a 0 in the second."><img data-src="error-correcting-codes_files/figure-html/hamming-code-1.svg" alt="A grid with three rows and seven columns that shows the parity-check matrix. Blue cells are ones and white cells are zeros. Under the columns is the received word, 0 1 0 1 1 1 0. The first row has ones in columns 4 to 7 and is marked &quot;fails&quot;. The second row has ones in columns 2, 3, 6 and 7 and is marked &quot;passes&quot;. The third row has ones in columns 1, 3, 5 and 7 and is marked &quot;fails&quot;. An orange box surrounds column 5, which has ones in the first and third rows only." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -734,7 +734,7 @@ Figure&nbsp;4: The codeword <span class="math inline">\((1, 3, 0, 2, 4)\)</span>
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="error-correcting-codes_files/figure-revealjs/reed-solomon-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The codeword (1, 3, 0, 2, 4) arrives as (1, 3, 0, 1, 4). The dashed line is 1 + 2t modulo 5, which wraps from 5 to 0 at t = 2. Four of the five received values lie on it."><img data-src="error-correcting-codes_files/figure-revealjs/reed-solomon-1.svg" alt="Value modulo 5 against the position, from 0 to 4. Filled blue points at (0, 1), (1, 3), (2, 0) and (4, 4) are received values that lie on the true line, 1 plus 2t modulo 5. The line is drawn as two rising dashed segments, because it wraps from 5 to 0 at position 2. An orange cross at (3, 1) is the received value with the error, and a hollow blue circle at (3, 2), on the line, is the value that was sent." width="576"></a></p>
+<figure><p><a href="error-correcting-codes_files/figure-html/reed-solomon-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The codeword (1, 3, 0, 2, 4) arrives as (1, 3, 0, 1, 4). The dashed line is 1 + 2t modulo 5, which wraps from 5 to 0 at t = 2. Four of the five received values lie on it."><img data-src="error-correcting-codes_files/figure-html/reed-solomon-1.svg" alt="Value modulo 5 against the position, from 0 to 4. Filled blue points at (0, 1), (1, 3), (2, 0) and (4, 4) are received values that lie on the true line, 1 plus 2t modulo 5. The line is drawn as two rising dashed segments, because it wraps from 5 to 0 at position 2. An orange cross at (3, 1) is the received value with the error, and a hollow blue circle at (3, 2), on the line, is the value that was sent." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -844,7 +844,7 @@ Figure&nbsp;5: The <a href="#/def-block-code">codewords</a> of the <a href="#/de
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="error-correcting-codes_files/figure-revealjs/hadamard-code-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: The codewords of the Hadamard code for messages of two digits."><img data-src="error-correcting-codes_files/figure-revealjs/hadamard-code-1.svg" alt="A grid with four rows, the messages 00, 01, 10 and 11, and four columns, the positions 00, 01, 10 and 11. Digits of 1 are in dark cells and digits of 0 are in white cells. The rows are 0000, 0101, 0011 and 0110. Every row except the first has two dark cells." width="576"></a></p>
+<figure><p><a href="error-correcting-codes_files/figure-html/hadamard-code-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: The codewords of the Hadamard code for messages of two digits."><img data-src="error-correcting-codes_files/figure-html/hadamard-code-1.svg" alt="A grid with four rows, the messages 00, 01, 10 and 11, and four columns, the positions 00, 01, 10 and 11. Digits of 1 are in dark cells and digits of 0 are in white cells. The rows are 0000, 0101, 0011 and 0110. Every row except the first has two dark cells." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -980,279 +980,6 @@ Shannon, C. E. 1948. <span>“A Mathematical Theory of Communication.”</span> 
 
 
 <script>
-function getQuartoHeadingAnchorIcon() {
-  const afterBodyScript = document.getElementById("quarto-html-after-body");
-  if (!afterBodyScript) {
-    return null;
-  }
-
-  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
-  return match ? match[1] : null;
-}
-
-// Quarto chain-link glyph from Bootstrap Icons.
-const chainLinkIconFallback = "\ue9cb";
-const headingAnchorIcon = getQuartoHeadingAnchorIcon();
-const defaultAnchorIconFallback =
-  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
-
-function getDefaultAnchorTemplate() {
-  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
-  const defaultAnchor =
-    document.querySelector(".anchored > a.anchorjs-link") ||
-    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
-  if (!defaultAnchor) {
-    return null;
-  }
-
-  return {
-    // Detect icon value from the template anchor's attribute or text.
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
-    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
-    style: defaultAnchor.getAttribute("style")
-  };
-}
-
-function normalizeAnchorIcon(icon) {
-  if (!icon || icon === "#") {
-    return defaultAnchorIconFallback;
-  }
-
-  return icon;
-}
-
-function createChainLinkSvgIcon() {
-  const svgNs = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(svgNs, "svg");
-  svg.setAttribute("viewBox", "0 0 16 16");
-  svg.setAttribute("fill", "currentColor");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  svg.setAttribute("class", "equation-anchor-icon");
-
-  [
-    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
-    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
-    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
-  ].forEach(function (pathData) {
-    const path = document.createElementNS(svgNs, "path");
-    path.setAttribute("d", pathData);
-    svg.appendChild(path);
-  });
-
-  return svg;
-}
-
-function alignEquationAnchorWithDefault(anchor, template) {
-  if (!anchor) {
-    return;
-  }
-
-  anchor.classList.remove("external");
-  anchor.classList.add("no-external");
-
-  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
-  if (normalizedIcon === chainLinkIconFallback) {
-    anchor.removeAttribute("data-anchorjs-icon");
-    anchor.textContent = "";
-    anchor.appendChild(createChainLinkSvgIcon());
-  } else if (template && template.hasDataIcon) {
-    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
-    anchor.textContent = normalizedIcon;
-  } else {
-    anchor.removeAttribute("data-anchorjs-icon");
-    anchor.textContent = normalizedIcon;
-  }
-
-  if (template && template.style) {
-    anchor.setAttribute("style", template.style);
-  } else {
-    anchor.removeAttribute("style");
-  }
-}
-
-function alignEquationAnchorsWithDefault() {
-  const template = getDefaultAnchorTemplate();
-  document.querySelectorAll("a.equation-anchor").forEach(function (anchor) {
-    alignEquationAnchorWithDefault(anchor, template);
-  });
-}
-
-function markCollapseTogglesExpanded(collapseEl) {
-  const toggleTargets = [];
-  if (collapseEl.id) {
-    toggleTargets.push("#" + collapseEl.id);
-  }
-
-  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
-  collapseEl.classList.forEach(function (className) {
-    if (!genericCollapseClasses.has(className)) {
-      toggleTargets.push("." + className);
-    }
-  });
-
-  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
-    if (
-      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
-      toggleTargets.includes(toggle.getAttribute("href"))
-    ) {
-      toggle.classList.remove("collapsed");
-      toggle.setAttribute("aria-expanded", "true");
-    }
-  });
-}
-
-function expandCollapsedAncestors(target) {
-  if (!target) {
-    return;
-  }
-
-  const collapsedAncestors = [];
-  let current = target.parentElement;
-  while (current) {
-    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
-      collapsedAncestors.unshift(current);
-    }
-    current = current.parentElement;
-  }
-
-  collapsedAncestors.forEach(function (collapseEl) {
-    if (window.bootstrap && window.bootstrap.Collapse) {
-      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
-    } else {
-      collapseEl.classList.add("show");
-      collapseEl.style.height = "";
-    }
-
-    markCollapseTogglesExpanded(collapseEl);
-  });
-}
-
-// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
-// in page order. A link saved from then still lands on the Nth unlabeled
-// equation, which is the one it named if no equation was added above it.
-function legacyCounterTarget(id) {
-  const match = id.match(/^eq-anchor-(\d+)$/);
-  if (!match) {
-    return null;
-  }
-
-  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
-  return autoTargets[Number(match[1]) - 1] || null;
-}
-
-function revealEquationHashTarget() {
-  if (!window.location.hash) {
-    return;
-  }
-
-  const rawId = window.location.hash.slice(1);
-  let id = rawId;
-  try {
-    id = decodeURIComponent(rawId);
-  } catch (error) {
-    // A malformed percent-escape: look the hash up as written.
-  }
-  if (!id) {
-    return;
-  }
-
-  const target = document.getElementById(id) || legacyCounterTarget(id);
-  if (!target) {
-    return;
-  }
-
-  expandCollapsedAncestors(target);
-
-  window.setTimeout(function () {
-    target.scrollIntoView({ block: "center" });
-  }, 400);
-}
-
-function ensureEquationAnchorStyles() {
-  if (document.getElementById("equation-anchor-styles")) {
-    return;
-  }
-
-  const style = document.createElement("style");
-  style.id = "equation-anchor-styles";
-  style.textContent = `
-    .equation-anchor-target {
-      --equation-anchor-offset: 1.2rem;
-      position: relative;
-      display: block;
-    }
-    .equation-anchor {
-      position: absolute;
-      left: calc(-1 * var(--equation-anchor-offset));
-      top: 50%;
-      transform: translateY(-50%);
-      text-decoration: none;
-      opacity: 0.7;
-      font-size: 0.9em;
-    }
-    .equation-anchor:hover {
-      opacity: 1;
-    }
-    .equation-anchor-icon {
-      width: 0.9em;
-      height: 0.9em;
-      vertical-align: -0.125em;
-    }
-  `;
-  document.head.appendChild(style);
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  ensureEquationAnchorStyles();
-
-  let counter = 0;
-
-  document.querySelectorAll(".math.display").forEach(function (mathEl) {
-    // For labeled equations, Quarto wraps the math display span in an eq-* span.
-    // For unlabeled equations, the Lua filter wraps it in a span whose id is
-    // a hash of the equation's TeX, so the id survives reordering.
-    // Only output this filter did not process falls back to the parent element.
-    const labeledContainer =
-      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
-    const target = labeledContainer || mathEl.parentElement;
-
-    if (!target) {
-      return;
-    }
-
-    // Skip if already processed.
-    if (target.querySelector(".equation-anchor")) {
-      return;
-    }
-
-    // Use the labeled container's id, or assign an auto-generated id.
-    let id = labeledContainer ? labeledContainer.id : target.id;
-    if (!id) {
-      counter++;
-      id = "eq-anchor-" + counter;
-      target.id = id;
-    }
-
-    target.classList.add("equation-anchor-target");
-
-    const anchor = document.createElement("a");
-    anchor.className = "equation-anchor anchorjs-link";
-    anchor.href = "#" + id;
-    anchor.setAttribute("aria-label", "Permalink to this equation");
-    target.appendChild(anchor);
-  });
-
-  alignEquationAnchorsWithDefault();
-  revealEquationHashTarget();
-});
-
-window.addEventListener("load", function () {
-  alignEquationAnchorsWithDefault();
-  revealEquationHashTarget();
-});
-window.addEventListener("hashchange", revealEquationHashTarget);
-</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -1680,41 +1407,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
