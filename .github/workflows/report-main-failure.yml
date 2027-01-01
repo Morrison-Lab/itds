@@ -19,6 +19,7 @@ on:  # zizmor: ignore[dangerous-triggers] -- the job checks out nothing and runs
       - Check div ids
       - Check duplicate definitions
       - Check Equation Labels
+      - Check format output files
       - Check generated files
       - Check junk files
       - Check Non-Standard Characters
