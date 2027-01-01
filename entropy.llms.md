@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 02:02:51 (PST)
+Last modified: 2027-01-01 06:56:12 (PST)
 
 This page builds on the definitions of [entropy, cross-entropy and Kullback–Leibler divergence](https://morrison-lab.github.io/pds/entropy.html#sec-entropy) in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 02:02:51 (PST)
+Last modified: 2027-01-01 06:56:12 (PST)
 
 A channel carries symbols from a sender to a receiver, and some of them are corrupted along the way. This page asks how much information a channel can carry, using the [mutual information](mutual-information.llms.md#sec-mutual-information) between what goes in and what comes out.
 
