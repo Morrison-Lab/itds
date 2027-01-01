@@ -36,8 +36,8 @@ $$ {#eq-selection-gap-change}
 We take the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of both sides over $S$.
 The mean of $\kldivf{p_S}{q}$ is $\mutinfof{J}{S}$,
 by the [formula for mutual information as a divergence](mutual-information.qmd#thm-mutual-information-kl).
-The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave),
-so by [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen)
+The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) on the positive numbers,
+so by [Jensen's inequality](https://morrison-lab.github.io/pds/jensens-inequality.html#cor-jensen-expectation-concave)
 the mean of the last term is at most the logarithm of the mean:
 
 $$

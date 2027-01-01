@@ -1,6 +1,9 @@
 :::{#thm-collision-entropy-at-most-entropy}
 #### The collision entropy is at most the Shannon entropy
 
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X is any discrete random variable with values x_1 to x_n, not a predictor -->
+
 Let $X$ be a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) with values $x_1, \ldots, x_n$.
 Then the [collision entropy](#def-renyi-entropy) is at most the [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy):
 
@@ -12,15 +15,17 @@ The two coincide exactly when each value that $X$ takes with positive [probabili
 
 ::: proof
 
-Write $\Pf{X}$ for the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) evaluated at $X$.
-The function $-\log$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function),
-so [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) gives
+As in @def-renyi-entropy, $\Pf{X}$ is the [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) evaluated at $X$.
+Leave out each value of $X$ that has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0$,
+so that $\Pf{X}$ is always positive.
+The function $-\log$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) on the positive numbers,
+so [Jensen's inequality](https://morrison-lab.github.io/pds/jensens-inequality.html#thm-jensen-expectation) gives
 
-$$\E{-\log \Pf{X}} \ge -\log \E{\Pf{X}},$$ {#eq-collision-entropy-at-most-entropy-2}
+$$\E{-\log \Pf{X}} \ge -\log \E{\Pf{X}}.$$ {#eq-collision-entropy-at-most-entropy-2}
 
-with equality exactly when $\Pf{X}$ is constant.
+For a [strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex), the two sides are [equal exactly when](https://morrison-lab.github.io/pds/jensens-inequality.html#thm-jensen-equality) the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $\Pf{X}$ is constant.
 The left side is $\entropyf{X}$.
 The right side is $\renyientropyf{2}{X}$ by its definition.
-The function $\Pf{X}$ is constant exactly when every value that $X$ takes with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) has that same probability. <!-- check-term-links: allow -->
+The random variable $\Pf{X}$ is constant exactly when every value that $X$ takes with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) has that same probability.
 
 :::

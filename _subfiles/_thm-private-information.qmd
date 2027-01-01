@@ -48,8 +48,9 @@ The [weights](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#de
 By @lem-private-values, $v_x(y) \le \e{\privparam} v_{x'}(y)$ for every two values $x$ and $x'$ with positive probability.
 
 The mass function $p_{i-1}$ is the weighted average $\bar{v}(y) = \sum_{x'} u(x') v_{x'}(y)$.
-The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $-\lnf{t}$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function),
-so by [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen),
+It is an [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) over an $x'$ that has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $u(x')$.
+The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $-\lnf{t}$ is [convex on](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) the positive numbers,
+so by [Jensen's inequality](https://morrison-lab.github.io/pds/jensens-inequality.html#thm-jensen-expectation),
 
 $$
 \ba

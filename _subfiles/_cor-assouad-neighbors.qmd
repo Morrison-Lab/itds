@@ -44,8 +44,11 @@ when its two [mass functions](https://morrison-lab.github.io/pds/random-variable
 So it is half of the sum over all lists,
 which gives @eq-assouad-neighbors-distance.
 
-For the second claim,
-we average @eq-assouad-neighbors-distance over the [blocks](#def-hypercube-family):
+If $\infobudget$ is infinite,
+the right side of the second claim is $-\infty$,
+so the claim is true.
+Now suppose that $\infobudget$ is finite.
+We average @eq-assouad-neighbors-distance over the [blocks](#def-hypercube-family):
 
 $$
 \ba
@@ -57,8 +60,10 @@ $$
 $$ {#eq-assouad-neighbors-root}
 
 The second step is [Pinsker's inequality](testing-two-distributions.qmd#thm-pinsker).
-The third step is [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen),
-because the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) is a [concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave).
+The third step is [Jensen's inequality](https://morrison-lab.github.io/pds/jensens-inequality.html#cor-jensen-expectation-concave),
+because the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) on the numbers that are at least $0$.
+The average over the lists and the blocks is an [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+choose one list and one block, and give every choice the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 We insert this [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) into @eq-assouad-averages with $\change_{\compidx} = \change$.
 
 :::

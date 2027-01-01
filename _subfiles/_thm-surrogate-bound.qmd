@@ -16,8 +16,9 @@ $$ {#eq-surrogate-bound}
 
 Use the notation of @lem-excess-error,
 and let $\probgap\paren{\predvar} = \abs{2 \prob\paren{\predvar} - 1}$.
-The proof of [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) needs [convexity](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on) only on an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) that contains the values,
-so
+The values of $\probgap\paren{\Predvar} \guessdiff$ are in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\sb{0, 1}$,
+where $\comparefn$ is [convex](https://morrison-lab.github.io/vcods/optimization-convex-sets.html#def-convex-on).
+So [Jensen's inequality](https://morrison-lab.github.io/pds/jensens-inequality.html#thm-jensen-expectation) gives
 
 $$
 \comparefnf{\popriskf{\predfn} - \leastrisk} = \comparefnf{\E{\probgap\paren{\Predvar} \guessdiff}} \le \E{\comparefnf{\probgap\paren{\Predvar} \guessdiff}}.

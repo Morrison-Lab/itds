@@ -25,7 +25,9 @@ when we do not know how many values the [observations](https://morrison-lab.gith
 The inequality compares the entropy of the [sample fractions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) with its own mean.
 The mean of each fraction is the true probability.
 So the mean of the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) entropy is at most the entropy of the true [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
-by [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen),
-because the entropy is a [concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) of the fractions.
+by [Jensen's inequality](https://morrison-lab.github.io/pds/jensens-inequality.html#cor-jensen-expectation-concave) for each face:
+the entropy is a sum with one term for each face,
+and each term is a [concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) of the fraction of that face,
+which is between $0$ and $1$.
 
 :::
