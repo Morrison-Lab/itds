@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:12:16 (PST)
+Last modified: 2027-01-01 00:27:11 (PST)
 
 The [entropy](https://morrison-lab.github.io/pds/entropy.html#def-entropy) of a long [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) usually grows with the length of the list. This page finds how much each new variable adds in the long run.
 
