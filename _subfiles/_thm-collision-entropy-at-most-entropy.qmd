@@ -21,11 +21,11 @@ so that $\Pf{X}$ is always positive.
 The function $-\log$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) on the positive numbers,
 so [Jensen's inequality](https://morrison-lab.github.io/pds/jensens-inequality.html#thm-jensen-expectation) gives
 
-$$\E{-\log \Pf{X}} \ge -\log \E{\Pf{X}},$$ {#eq-collision-entropy-at-most-entropy-2}
+$$\E{-\log \Pf{X}} \ge -\log \E{\Pf{X}}.$$ {#eq-collision-entropy-at-most-entropy-2}
 
 For a [strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex), the two sides are [equal exactly when](https://morrison-lab.github.io/pds/jensens-inequality.html#thm-jensen-equality) the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $\Pf{X}$ is constant.
 The left side is $\entropyf{X}$.
 The right side is $\renyientropyf{2}{X}$ by its definition.
-The function $\Pf{X}$ is constant exactly when every value that $X$ takes with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) has that same probability. <!-- check-term-links: allow -->
+The random variable $\Pf{X}$ is constant exactly when every value that $X$ takes with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) has that same probability.
 
 :::

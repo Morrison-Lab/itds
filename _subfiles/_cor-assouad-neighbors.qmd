@@ -44,8 +44,11 @@ when its two [mass functions](https://morrison-lab.github.io/pds/random-variable
 So it is half of the sum over all lists,
 which gives @eq-assouad-neighbors-distance.
 
-For the second claim,
-we average @eq-assouad-neighbors-distance over the [blocks](#def-hypercube-family):
+If $\infobudget$ is infinite,
+the right side of the second claim is $-\infty$,
+so the claim is true.
+Now suppose that $\infobudget$ is finite.
+We average @eq-assouad-neighbors-distance over the [blocks](#def-hypercube-family):
 
 $$
 \ba

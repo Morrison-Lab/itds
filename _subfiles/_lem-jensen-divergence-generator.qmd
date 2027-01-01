@@ -31,7 +31,7 @@ $$
 \ea
 $$ {#eq-jensen-divergence-generator-proof}
 
-The first and last lines are the [formula for the mean of a function of a random variable](https://morrison-lab.github.io/pds/expectation.html#thm-lotus),
-and the second line is [Jensen's inequality for an expectation](https://morrison-lab.github.io/pds/jensens-inequality.html#thm-jensen-expectation).
+The first and last lines use the [formula for the mean of a function of a random variable](https://morrison-lab.github.io/pds/expectation.html#thm-lotus),
+and the second line uses [Jensen's inequality for an expectation](https://morrison-lab.github.io/pds/jensens-inequality.html#thm-jensen-expectation).
 
 :::
