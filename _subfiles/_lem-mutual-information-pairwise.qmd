@@ -19,7 +19,7 @@ $$ {#eq-mutual-information-pairwise}
 
 The [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) of $Y$ is the average $\bar{p}(y) = \avgto{z}{m} p_z(y)$.
 The function $-\log_2$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on the positive numbers,
-so by [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) there,
+so by [Jensen's inequality](https://morrison-lab.github.io/pds/jensens-inequality.html#thm-jensen-expectation) for a [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform-set) $z$,
 for each [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) $y$ of positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
 
 $$

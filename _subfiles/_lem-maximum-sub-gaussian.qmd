@@ -20,7 +20,7 @@ $$ {#eq-maximum-sub-gaussian}
 
 Let $\mgfarg > 0$.
 The [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function),
-so [Jensen's inequality](https://morrison-lab.github.io/mds/algebra-convexity.html#thm-jensen) gives the first step.
+so [Jensen's inequality](https://morrison-lab.github.io/pds/jensens-inequality.html#thm-jensen-expectation) gives the first step.
 The number $\expf{\mgfarg \abs{\Stdgauss_k}}$ is the larger of $\expf{\mgfarg \Stdgauss_k}$ and $\expf{-\mgfarg \Stdgauss_k}$.
 The largest of positive numbers is at most their sum,
 which gives the second step.
