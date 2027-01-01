@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:39:34 (PST)
+Last modified: 2026-12-31 21:39:08 (PST)
 
 A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) recovers the message when fewer than $d / 2$ symbols are corrupted, where $d$ is its [minimum distance](error-correcting-codes.llms.md#def-hamming-distance). Past that point a received word can be near several codewords, and a decoder can return all of them as a list.
 
