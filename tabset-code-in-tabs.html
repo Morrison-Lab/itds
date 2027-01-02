@@ -6,6 +6,7 @@
 // that holds it), match each fold to a tab by language, and move it to the top of that tab.
 // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
 // with several outputs has one fold per output), give each chunk's folds back to its output instead.
+// When the summaries cannot tell the chunks apart, match the folds to the outputs one by one.
 // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
 document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
   var anchor = tabset.closest("div.quarto-float") || tabset;
@@ -54,6 +55,29 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
       });
     });
     if (cells.length !== groups.length) {
+      // On a site where every fold has the same summary, such as "Show code", adjacent chunks
+      // of one language merge into one group. Each output still has its own fold, in document
+      // order, so when the two counts agree, the i-th fold goes just above the i-th output.
+      // Move nothing when that would put a fold in another language's tab: the counts can also
+      // agree by chance, when one chunk hides its code and another has no output.
+      var allOutputs = [];
+      cells.forEach(function (cell) {
+        allOutputs.push.apply(allOutputs, Array.prototype.slice.call(cell.children));
+      });
+      var labels = tabs.map(function (tab) {
+        return tab.textContent.trim().toLowerCase();
+      });
+      var fits = allOutputs.length === folds.length && folds.every(function (fold, i) {
+        var pane = panes.findIndex(function (candidate) {
+          return candidate.contains(allOutputs[i]);
+        });
+        return labels.indexOf(language(fold)) < 0 || labels[pane] === language(fold);
+      });
+      if (fits) {
+        folds.forEach(function (fold, i) {
+          allOutputs[i].parentNode.insertBefore(fold, allOutputs[i]);
+        });
+      }
       return;
     }
     groups.forEach(function (group, i) {
@@ -96,7 +120,7 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
 // and redraws it only on a window resize, so this sends one when the hidden part appears.
 // The event reaches each figure's own copy of plotly.js,
 // which `Plotly.Plots.resize()` would not on a page that loads two versions (one from R, one from Python).
-// R's figures need nothing here: htmlwidgets resizes them already.
+// R's figures need no event, since htmlwidgets listens for the same two; the next script corrects the size it uses.
 (function () {
   var refit = function () {
     var shown = Array.prototype.some.call(
@@ -112,5 +136,34 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
   // Bootstrap sends "shown.bs.tab" on the website; Quarto sends "slideenter" for a slide or a slide's tab.
   document.addEventListener("shown.bs.tab", refit);
   document.addEventListener("slideenter", refit);
+})();
+
+// Draw each htmlwidgets figure, such as an R plotly figure, at the size of its box on a scaled slide.
+// reveal.js scales the whole slide to the screen,
+// and htmlwidgets measures the box after that scaling (`getBoundingClientRect()`).
+// The figure is then scaled a second time and runs past the right edge of its slide,
+// so this divides the scale out of the size that htmlwidgets passes on.
+(function () {
+  var widgets = (window.HTMLWidgets && window.HTMLWidgets.widgets) || [];
+  // `length` is a size before scaling, and `scaled` is the same size on the screen.
+  var unscale = function (size, length, scaled) {
+    return length > 0 && scaled > 0 ? (size * length) / scaled : size;
+  };
+  widgets.forEach(function (widget) {
+    var resize = widget.resize;
+    if (!resize) {
+      return;
+    }
+    widget.resize = function (el, width, height, instance) {
+      var box = el.getBoundingClientRect();
+      return resize.call(
+        this,
+        el,
+        unscale(width, el.offsetWidth, box.width),
+        unscale(height, el.offsetHeight, box.height),
+        instance
+      );
+    };
+  });
 })();
 </script>
