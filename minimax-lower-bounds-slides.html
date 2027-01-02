@@ -333,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-02 02:32:49 (PST)</p>
+  <p class="date">Last modified: 2027-01-02 02:50:47 (PST)</p>
 </section><section class="slide level2"><p>Suppose that we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that a treatment works from <span class="math inline">\(100\)</span> patients. We might ask for a better <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> than the fraction of successes, and how much better any estimator could be. A <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound">lower bound</a> on the <a href="#/def-minimax-risk">minimax risk</a> shows how much improvement is still possible: it is a <a href="#/def-mse-parameter-value">mean squared error</a> that every estimator reaches or exceeds for some value of the true probability. The proofs turn an accurate estimator into an accurate <a href="./fano-inequality.html#def-guess">guess</a>, and use the results on wrong guesses from <a href="./testing-two-distributions.html">Testing between two distributions</a> <!-- check-title-references: allow --> and <a href="./fano-inequality.html">Fano’s inequality</a>. <!-- check-title-references: allow --></p>
 </section><section><section id="sec-worst-case-error" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> The worst case of an estimator</h1>
@@ -1243,6 +1243,7 @@ Wikipedia contributors. 2026. <em>Minimax Estimator — <span>Wikipedia</span><s
     // that holds it), match each fold to a tab by language, and move it to the top of that tab.
     // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
     // with several outputs has one fold per output), give each chunk's folds back to its output instead.
+    // When the summaries cannot tell the chunks apart, match the folds to the outputs one by one.
     // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
     document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
       var anchor = tabset.closest("div.quarto-float") || tabset;
@@ -1291,6 +1292,29 @@ Wikipedia contributors. 2026. <em>Minimax Estimator — <span>Wikipedia</span><s
           });
         });
         if (cells.length !== groups.length) {
+          // On a site where every fold has the same summary, such as "Show code", adjacent chunks
+          // of one language merge into one group. Each output still has its own fold, in document
+          // order, so when the two counts agree, the i-th fold goes just above the i-th output.
+          // Move nothing when that would put a fold in another language's tab: the counts can also
+          // agree by chance, when one chunk hides its code and another has no output.
+          var allOutputs = [];
+          cells.forEach(function (cell) {
+            allOutputs.push.apply(allOutputs, Array.prototype.slice.call(cell.children));
+          });
+          var labels = tabs.map(function (tab) {
+            return tab.textContent.trim().toLowerCase();
+          });
+          var fits = allOutputs.length === folds.length && folds.every(function (fold, i) {
+            var pane = panes.findIndex(function (candidate) {
+              return candidate.contains(allOutputs[i]);
+            });
+            return labels.indexOf(language(fold)) < 0 || labels[pane] === language(fold);
+          });
+          if (fits) {
+            folds.forEach(function (fold, i) {
+              allOutputs[i].parentNode.insertBefore(fold, allOutputs[i]);
+            });
+          }
           return;
         }
         groups.forEach(function (group, i) {
@@ -1333,7 +1357,7 @@ Wikipedia contributors. 2026. <em>Minimax Estimator — <span>Wikipedia</span><s
     // and redraws it only on a window resize, so this sends one when the hidden part appears.
     // The event reaches each figure's own copy of plotly.js,
     // which `Plotly.Plots.resize()` would not on a page that loads two versions (one from R, one from Python).
-    // R's figures need nothing here: htmlwidgets resizes them already.
+    // R's figures need no event, since htmlwidgets listens for the same two; the next script corrects the size it uses.
     (function () {
       var refit = function () {
         var shown = Array.prototype.some.call(
@@ -1349,6 +1373,35 @@ Wikipedia contributors. 2026. <em>Minimax Estimator — <span>Wikipedia</span><s
       // Bootstrap sends "shown.bs.tab" on the website; Quarto sends "slideenter" for a slide or a slide's tab.
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
+    })();
+
+    // Draw each htmlwidgets figure, such as an R plotly figure, at the size of its box on a scaled slide.
+    // reveal.js scales the whole slide to the screen,
+    // and htmlwidgets measures the box after that scaling (`getBoundingClientRect()`).
+    // The figure is then scaled a second time and runs past the right edge of its slide,
+    // so this divides the scale out of the size that htmlwidgets passes on.
+    (function () {
+      var widgets = (window.HTMLWidgets && window.HTMLWidgets.widgets) || [];
+      // `length` is a size before scaling, and `scaled` is the same size on the screen.
+      var unscale = function (size, length, scaled) {
+        return length > 0 && scaled > 0 ? (size * length) / scaled : size;
+      };
+      widgets.forEach(function (widget) {
+        var resize = widget.resize;
+        if (!resize) {
+          return;
+        }
+        widget.resize = function (el, width, height, instance) {
+          var box = el.getBoundingClientRect();
+          return resize.call(
+            this,
+            el,
+            unscale(width, el.offsetWidth, box.width),
+            unscale(height, el.offsetHeight, box.height),
+            instance
+          );
+        };
+      });
     })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
