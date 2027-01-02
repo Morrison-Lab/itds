@@ -5,8 +5,6 @@ In @exm-block-code, the [codewords](#def-block-code) $0011$ and $1100$ differ in
 so their [Hamming distance](#def-hamming-distance) is $4$.
 The codewords $0000$ and $0011$ differ in two positions.
 @fig-hamming-distance draws all six [distances](#def-hamming-distance).
-The smallest is $2$,
-so the [minimum distance](#def-hamming-distance) is $2$.
 
 ::: {#fig-hamming-distance}
 

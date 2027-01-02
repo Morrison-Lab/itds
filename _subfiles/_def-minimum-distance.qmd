@@ -1,0 +1,10 @@
+:::{#def-minimum-distance}
+#### Minimum distance
+<!-- check-literal-math-letters: ignore-file: d is the minimum distance and C is the set of codewords, as on the rest of the page -->
+
+The **minimum distance** of a [block code](#def-block-code) with [codewords](#def-block-code) $C$
+is the smallest [Hamming distance](#def-hamming-distance) between two different codewords [@mackay2003information, chapter 13]:
+
+$$d \eqdef \min \setbuild{\hamdist{c}{c'}}{c, c' \in C, \ c \ne c'}.$$ {#eq-minimum-distance}
+
+:::

@@ -1,6 +1,6 @@
 :::{#sol-single-parity-check}
 
-The [minimum distance](#def-hamming-distance) is $2$.
+The [minimum distance](#def-minimum-distance) is $2$.
 The codewords are the [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) of four binary digits whose [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) modulo $2$ is $0$,
 which is a [linear code](#def-linear-code) with [parity-check matrix](#def-linear-code) $(1 \; 1 \; 1 \; 1)$.
 By @rem-linear-code-weight its minimum distance is the smallest [weight](#def-weight) of a nonzero codeword.

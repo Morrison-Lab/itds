@@ -18,7 +18,7 @@ The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denom
 so every distance above $8$ gives more than $13$.
 The largest distance is therefore $e = 7$.
 
-The [minimum distance](error-correcting-codes.qmd#def-hamming-distance) of this [code](error-correcting-codes.qmd#def-block-code) is $15 - 3 + 1 = 13$.
+The [minimum distance](error-correcting-codes.qmd#def-minimum-distance) of this [code](error-correcting-codes.qmd#def-block-code) is $15 - 3 + 1 = 13$.
 A decoder that returns one [codeword](error-correcting-codes.qmd#def-block-code) can correct any $6$ corrupted symbols,
 because $6$ is less than $13 / 2$.
 A decoder that returns all codewords within distance $7$ returns at most $8$ of them,
