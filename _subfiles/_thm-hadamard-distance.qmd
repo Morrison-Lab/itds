@@ -2,7 +2,7 @@
 #### Minimum distance of the Hadamard code
 
 The [Hadamard code](#def-hadamard-code) is a [linear code](#def-linear-code)
-with [minimum distance](#def-hamming-distance) $2^{k-1}$.
+with [minimum distance](#def-minimum-distance) $2^{k-1}$.
 
 :::
 
@@ -17,6 +17,6 @@ Each entry $\dprod{x}{a}$ is [linear](https://morrison-lab.github.io/lads/linear
 so the encoding map is linear,
 and only the zero message has the zero codeword,
 so the map is one-to-one and the code is linear.
-Then @rem-linear-code-weight gives the [minimum distance](#def-hamming-distance).
+Then @rem-linear-code-weight gives the [minimum distance](#def-minimum-distance).
 
 :::

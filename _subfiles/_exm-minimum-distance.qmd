@@ -1,0 +1,9 @@
+::: {#exm-minimum-distance}
+#### The minimum distance of a code with four codewords
+
+@fig-hamming-distance shows the six [Hamming distances](#def-hamming-distance) between the [codewords](#def-block-code) of @exm-block-code:
+four are $2$ and two are $4$.
+The smallest is $2$,
+so the [minimum distance](#def-minimum-distance) is $2$.
+
+:::

@@ -2,7 +2,7 @@
 #### Minimum distance sets how many errors a code handles
 
 Let a [block code](#def-block-code) have
-[minimum distance](#def-hamming-distance) $d$,
+[minimum distance](#def-minimum-distance) $d$,
 and let $y$ be a codeword $c$ with some of its symbols changed.
 
 1. If at most $d - 1$ symbols changed and at least one did,
@@ -18,7 +18,7 @@ and let $y$ be a codeword $c$ with some of its symbols changed.
 For part 1, $0 < \hamdist{c}{y} \le d - 1 < d$,
 so $y \ne c$.
 If $y$ were another codeword $c'$, then $\hamdist{c}{c'} = \hamdist{c}{y} < d$,
-which the [minimum distance](#def-hamming-distance) rules out.
+which the [minimum distance](#def-minimum-distance) rules out.
 
 For part 2, a position where $c$ and $c'$ differ is a position
 where $y$ differs from $c$ or from $c'$,

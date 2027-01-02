@@ -43,6 +43,14 @@ lead to central results of computational complexity.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_def-minimum-distance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-minimum-distance.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_thm-distance-corrects-errors.qmd >}}
 
 {{< slidebreak >}}

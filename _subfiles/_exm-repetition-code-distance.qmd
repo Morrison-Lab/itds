@@ -3,7 +3,7 @@
 
 The repetition code sends each [bit](entropy.qmd#def-bit) three times:
 $E(0) = 000$ and $E(1) = 111$.
-Its [minimum distance](#def-hamming-distance) is $d = 3$,
+Its [minimum distance](#def-minimum-distance) is $d = 3$,
 so by @thm-distance-corrects-errors it corrects $t = 1$ error:
 a received $010$ decodes to $000$, the codeword it is nearest to.
 The price is the [rate](channel-capacity.qmd#def-code-rate), $R = 1/3$.

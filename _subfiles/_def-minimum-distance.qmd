@@ -1,0 +1,9 @@
+:::{#def-minimum-distance}
+#### Minimum distance
+
+The **minimum distance** of a [block code](#def-block-code) with codewords $C$ is
+the smallest [Hamming distance](#def-hamming-distance) between two different codewords:
+
+$$d \eqdef \min \set{\hamdist{c}{c'} : c, c' \in C, \ c \ne c'}.$$ {#eq-minimum-distance}
+
+:::

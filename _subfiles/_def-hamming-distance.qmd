@@ -1,10 +1,8 @@
 :::{#def-hamming-distance}
-#### Hamming distance and minimum distance
+#### Hamming distance
 
-The **Hamming distance** $\hamdist{x}{y}$ between two strings
-$x, y \in \codealph^n$ is the number of positions $i$ with $x_i \ne y_i$.
-The **minimum distance** of a [block code](#def-block-code) with codewords $C$ is
+The **Hamming distance** between two strings $x, y \in \codealph^n$ is the number of positions where they differ:
 
-$$d \eqdef \min \set{\hamdist{c}{c'} : c, c' \in C, \ c \ne c'}.$$ {#eq-hamming-distance}
+$$\hamdist{x}{y} \eqdef \card{\set{i : x_i \ne y_i}}.$$ {#eq-hamming-distance}
 
 :::
