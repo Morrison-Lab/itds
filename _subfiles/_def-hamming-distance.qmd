@@ -3,7 +3,8 @@
 <!-- check-literal-math-letters: ignore-file: x and y are strings and n is their length, as on the rest of the page -->
 
 The **Hamming distance** between two [strings](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-string) $x, y \in \codealph^n$
-is the number of positions where they differ [@wikipedia_hamming_distance; @wiktionary_hamming_distance]:
+is the number of positions where they differ
+[@wikipedia_hamming_distance; @wiktionary_hamming_distance]:
 
 $$\hamdist{x}{y} \eqdef \card{\setbuild{i}{x_i \ne y_i}}.$$ {#eq-hamming-distance}
 
