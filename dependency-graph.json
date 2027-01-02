@@ -1436,7 +1436,7 @@
    "kind": "def",
    "title": "Hadamard code",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "itds/error-correcting-codes#def-hamming-distance",
@@ -1444,7 +1444,7 @@
    "page": "error-correcting-codes",
    "div": "def-hamming-distance",
    "kind": "def",
-   "title": "Hamming distance and minimum distance",
+   "title": "Hamming distance",
    "external": false,
    "position": 1
   },
@@ -1456,7 +1456,7 @@
    "kind": "def",
    "title": "Linear code",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "itds/error-correcting-codes#def-locally-decodable",
@@ -1466,7 +1466,17 @@
    "kind": "def",
    "title": "Locally decodable code",
    "external": false,
-   "position": 11
+   "position": 12
+  },
+  {
+   "id": "itds/error-correcting-codes#def-minimum-distance",
+   "site": "itds",
+   "page": "error-correcting-codes",
+   "div": "def-minimum-distance",
+   "kind": "def",
+   "title": "Minimum distance",
+   "external": false,
+   "position": 2
   },
   {
    "id": "itds/error-correcting-codes#def-reed-solomon-code",
@@ -1476,7 +1486,7 @@
    "kind": "def",
    "title": "Reed--Solomon code",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "itds/error-correcting-codes#def-weight",
@@ -1486,7 +1496,7 @@
    "kind": "def",
    "title": "Weight",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "itds/error-correcting-codes#thm-distance-corrects-errors",
@@ -1496,7 +1506,7 @@
    "kind": "thm",
    "title": "Minimum distance sets how many errors a code handles",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "itds/error-correcting-codes#thm-hadamard-distance",
@@ -1506,7 +1516,7 @@
    "kind": "thm",
    "title": "Minimum distance of the Hadamard code",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "itds/error-correcting-codes#thm-hadamard-local-decoding",
@@ -1516,7 +1526,7 @@
    "kind": "thm",
    "title": "Two-query decoding of the Hadamard code",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "itds/error-correcting-codes#thm-reed-solomon-distance",
@@ -1526,7 +1536,7 @@
    "kind": "thm",
    "title": "Reed--Solomon codes meet the Singleton bound",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "itds/error-correcting-codes#thm-singleton-bound",
@@ -1536,7 +1546,7 @@
    "kind": "thm",
    "title": "Singleton bound",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "itds/experimental-design#cor-wide-prior-d-optimal",
@@ -10410,7 +10420,7 @@
   ],
   [
    "itds/error-correcting-codes#def-hamming-distance",
-   "itds/error-correcting-codes#def-block-code"
+   "mcs/recursion#def-string"
   ],
   [
    "itds/error-correcting-codes#def-linear-code",
@@ -10418,7 +10428,7 @@
   ],
   [
    "itds/error-correcting-codes#def-linear-code",
-   "itds/error-correcting-codes#def-hamming-distance"
+   "itds/error-correcting-codes#def-minimum-distance"
   ],
   [
    "itds/error-correcting-codes#def-linear-code",
@@ -10453,6 +10463,14 @@
    "pds/probability-basics#def-probability"
   ],
   [
+   "itds/error-correcting-codes#def-minimum-distance",
+   "itds/error-correcting-codes#def-block-code"
+  ],
+  [
+   "itds/error-correcting-codes#def-minimum-distance",
+   "itds/error-correcting-codes#def-hamming-distance"
+  ],
+  [
    "itds/error-correcting-codes#def-reed-solomon-code",
    "mcs/sets#def-element"
   ],
@@ -10473,16 +10491,20 @@
    "itds/error-correcting-codes#def-hamming-distance"
   ],
   [
+   "itds/error-correcting-codes#thm-distance-corrects-errors",
+   "itds/error-correcting-codes#def-minimum-distance"
+  ],
+  [
    "itds/error-correcting-codes#thm-hadamard-distance",
    "itds/error-correcting-codes#def-hadamard-code"
   ],
   [
    "itds/error-correcting-codes#thm-hadamard-distance",
-   "itds/error-correcting-codes#def-hamming-distance"
+   "itds/error-correcting-codes#def-linear-code"
   ],
   [
    "itds/error-correcting-codes#thm-hadamard-distance",
-   "itds/error-correcting-codes#def-linear-code"
+   "itds/error-correcting-codes#def-minimum-distance"
   ],
   [
    "itds/error-correcting-codes#thm-hadamard-distance",
@@ -10506,11 +10528,11 @@
   ],
   [
    "itds/error-correcting-codes#thm-reed-solomon-distance",
-   "itds/error-correcting-codes#def-hamming-distance"
+   "itds/error-correcting-codes#def-linear-code"
   ],
   [
    "itds/error-correcting-codes#thm-reed-solomon-distance",
-   "itds/error-correcting-codes#def-linear-code"
+   "itds/error-correcting-codes#def-minimum-distance"
   ],
   [
    "itds/error-correcting-codes#thm-reed-solomon-distance",
@@ -10546,7 +10568,7 @@
   ],
   [
    "itds/error-correcting-codes#thm-singleton-bound",
-   "itds/error-correcting-codes#def-hamming-distance"
+   "itds/error-correcting-codes#def-minimum-distance"
   ],
   [
    "itds/experimental-design#cor-wide-prior-d-optimal",

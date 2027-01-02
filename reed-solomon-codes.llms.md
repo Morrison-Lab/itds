@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2027-01-02 02:50:49 (PST)
+Last modified: 2027-01-02 05:19:42 (PST)
 
-A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) recovers the message when fewer than $d / 2$ symbols are corrupted, where $d$ is its [minimum distance](error-correcting-codes.llms.md#def-hamming-distance). Past that point a received word can be near several codewords, and a decoder can return all of them as a list.
+A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) recovers the message when fewer than $d / 2$ symbols are corrupted, where $d$ is its [minimum distance](error-correcting-codes.llms.md#def-minimum-distance). Past that point a received word can be near several codewords, and a decoder can return all of them as a list.
 
 ## 1 List decoding
 
@@ -26,7 +26,7 @@ A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) re
 
 > **NOTE:**
 >
-> **Example 1 (A received word with two codewords nearby)** Take the [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) with $q = n = 5$ and $k = 2$ from [the small example](error-correcting-codes.llms.md#exm-reed-solomon), whose codewords are the values of the 25 lines $m_0 + m_1 t$ at the points $0, 1, 2, 3, 4$. Its [minimum distance](error-correcting-codes.llms.md#def-hamming-distance) is $4$, so every received word has at most one codeword within distance $1$. Within distance $2$ it can have more. The R chunk below lists the lines within distance $2$ of the received word $r = (1, 3, 1, 0, 4)$.
+> **Example 1 (A received word with two codewords nearby)** Take the [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) with $q = n = 5$ and $k = 2$ from [the small example](error-correcting-codes.llms.md#exm-reed-solomon), whose codewords are the values of the 25 lines $m_0 + m_1 t$ at the points $0, 1, 2, 3, 4$. Its [minimum distance](error-correcting-codes.llms.md#def-minimum-distance) is $4$, so every received word has at most one codeword within distance $1$. Within distance $2$ it can have more. The R chunk below lists the lines within distance $2$ of the received word $r = (1, 3, 1, 0, 4)$.
 >
 > Show code
 >
@@ -143,13 +143,13 @@ A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) re
 
 > **NOTE:**
 >
-> *Solution 1*. At most one codeword does. The [code](error-correcting-codes.llms.md#def-reed-solomon-code) has [minimum distance](error-correcting-codes.llms.md#def-hamming-distance) $n - k + 1 = 6$, by [the distance theorem](error-correcting-codes.llms.md#thm-reed-solomon-distance). If two codewords were both within distance $2$ of the received word, they would be within distance $4$ of each other, which is less than $6$.
+> *Solution 1*. At most one codeword does. The [code](error-correcting-codes.llms.md#def-reed-solomon-code) has [minimum distance](error-correcting-codes.llms.md#def-minimum-distance) $n - k + 1 = 6$, by [the distance theorem](error-correcting-codes.llms.md#thm-reed-solomon-distance). If two codewords were both within distance $2$ of the received word, they would be within distance $4$ of each other, which is less than $6$.
 >
 > [Theorem 1](#thm-reed-solomon-list-size) gives a weaker answer here:
 >
 > $$\frac{\binom{7}{2}}{\binom{5}{2}} = \frac{21}{10} = 2.1, \tag{3}$$
 >
-> so at most two codewords. The theorem gives the better answer at larger distances: within distance $4$, the [minimum distance](error-correcting-codes.llms.md#def-hamming-distance) gives no such answer, and the theorem still allows at most $\binom{7}{2} / \binom{3}{2} = 7$ codewords.
+> so at most two codewords. The theorem gives the better answer at larger distances: within distance $4$, the [minimum distance](error-correcting-codes.llms.md#def-minimum-distance) gives no such answer, and the theorem still allows at most $\binom{7}{2} / \binom{3}{2} = 7$ codewords.
 
 > **NOTE:**
 >
@@ -173,7 +173,7 @@ A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) re
 >
 > The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) gets smaller as $e$ increases, so every distance above $8$ gives more than $13$. The largest distance is therefore $e = 7$.
 >
-> The [minimum distance](error-correcting-codes.llms.md#def-hamming-distance) of this [code](error-correcting-codes.llms.md#def-block-code) is $15 - 3 + 1 = 13$. A decoder that returns one [codeword](error-correcting-codes.llms.md#def-block-code) can correct any $6$ corrupted symbols, because $6$ is less than $13 / 2$. A decoder that returns all codewords within distance $7$ returns at most $8$ of them, and the right one is there after $7$ corrupted symbols.
+> The [minimum distance](error-correcting-codes.llms.md#def-minimum-distance) of this [code](error-correcting-codes.llms.md#def-block-code) is $15 - 3 + 1 = 13$. A decoder that returns one [codeword](error-correcting-codes.llms.md#def-block-code) can correct any $6$ corrupted symbols, because $6$ is less than $13 / 2$. A decoder that returns all codewords within distance $7$ returns at most $8$ of them, and the right one is there after $7$ corrupted symbols.
 
 ## Further reading
 
