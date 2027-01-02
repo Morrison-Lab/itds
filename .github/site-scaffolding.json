@@ -57,9 +57,9 @@
     {
       "path": "dependency-graph.js",
       "source_path": "build-dependency-graph/dependency-graph.js",
-      "commit": "6802d0f371bf5f9237db36763e55503fbdc54845",
-      "sha256": "c5fec7fe7366c2b29983cecc79932a378c7eef15bfa86f1ba5354fe8e6e87b42",
-      "source_url": "https://github.com/Morrison-Lab/gha/blob/6802d0f371bf5f9237db36763e55503fbdc54845/build-dependency-graph/dependency-graph.js",
+      "commit": "d51ababb9d00b0b50997ed59d5c9da3f4d47570c",
+      "sha256": "75db2a0a3a4675778d6d47064a0068bf3d67bae5ab7d7824459291960106de4c",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/d51ababb9d00b0b50997ed59d5c9da3f4d47570c/build-dependency-graph/dependency-graph.js",
       "source_repo": "Morrison-Lab/gha",
       "source_ref": "main"
     },
@@ -84,9 +84,9 @@
     {
       "path": "tabset-code-in-tabs.html",
       "source_path": "tabset-code-in-tabs.html",
-      "commit": "600a00d98e005235684bd0c98934fed9e4a81cf1",
-      "sha256": "872df8cd65c9f31078ee78b9fc3cb1a4be0d8b3672608e238b40fb6b7e77f658",
-      "source_url": "https://github.com/Morrison-Lab/qwt/blob/600a00d98e005235684bd0c98934fed9e4a81cf1/tabset-code-in-tabs.html",
+      "commit": "efd45c88483c14ffa2889bc65a2e36ea3654d3ad",
+      "sha256": "0c27c0b31ee0fea4a8d5efd0b15f2ca8a612b3790b55a2b5399c160b6f58a272",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/efd45c88483c14ffa2889bc65a2e36ea3654d3ad/tabset-code-in-tabs.html",
       "source_repo": "Morrison-Lab/qwt",
       "source_ref": "main"
     },
